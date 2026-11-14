@@ -1,0 +1,16 @@
+\begin{tikzpicture}[x=1cm,y=1cm,>=latex,
+ box/.style={draw,rounded corners=2pt,minimum height=7mm,align=center,font=\small}]
+ \node[box,fill=black!5,minimum width=42mm] (geo) at (0,0) {Elliptic geometry};
+ \node[box,fill=RoyalBlue!8,minimum width=40mm] (mat) at (-2.55,-1.03) {Fiber matter};
+ \node[box,fill=BrickRed!7,minimum width=40mm] (cur) at (2.55,-1.03) {Gauge-curve pairing};
+ \node[box,minimum width=40mm] (loop) at (-2.55,-2.06) {Chiral loop \(I_{\rm loop}\)};
+ \node[box,minimum width=40mm] (gs) at (2.55,-2.06) {Tensor source \(I_{\rm GS}\)};
+ \node[box,fill=black!5,minimum width=58mm] (proj) at (0,-3.13)
+  {\(\mathcal P_{\rm g}(I_{\rm loop}+I_{\rm GS})\)};
+ \draw[->] (geo.south) -- (mat.north);
+ \draw[->] (geo.south) -- (cur.north);
+ \draw[->] (mat) -- (loop);
+ \draw[->] (cur) -- (gs);
+ \draw[->] (loop.south) -- (proj.north west);
+ \draw[->] (gs.south) -- (proj.north east);
+\end{tikzpicture}

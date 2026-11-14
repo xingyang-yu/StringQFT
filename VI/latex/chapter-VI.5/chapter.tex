@@ -1,0 +1,1047 @@
+\chapter{Fractional branes and the wrapped-brane interpretation}
+\label{ch:V5-fractional}
+
+\section{What is left to say about the fractional brane}
+\label{sec:V5-intro}
+
+The orbifold D3 probe has one fractional brane for each irreducible representation of
+$\Gamma\subset SU(2)$, yet resolving $\mathbb{C}^2/\Gamma$ produces one fewer exceptional
+curves. The missing direction is the point charge of a mobile D3. A fractional brane generally
+has both point and wrapped charge; the regular combination cancels the wrapped charge and can
+leave the fixed locus. To see why, we first recall how the two descriptions arise.
+
+Chapter~2 put a D-brane at the $\mathbb{C}^2/\Gamma$ singularity
+and read off, from the orbifold projection, an \emph{operational} fractional brane: a single
+irreducible representation $R_i$ in the Chan--Paton choice, the rank vector
+$(0,\dots,1,\dots,0)$, the smallest piece into which the regular brane decomposes. It came with
+two slogans, ``it wraps a collapsed cycle'' and ``it is stuck,'' used as names, not as
+statements. Chapter~3 organized the $r{+}1$ pieces into the nodes of the affine ADE quiver,
+with the Dynkin marks $m_i=\dim R_i$ as multiplicities. Chapter~4 resolved the singularity and
+built the geometry the pieces were meant to live on, the ALE (asymptotically locally Euclidean)
+space, but produced only $r$ compact exceptional curves $C_a\cong\mathbb{P}^1$, one per
+\emph{nontrivial} node, paired by an intersection form equal to minus the finite ADE Cartan
+matrix. So the first slogan cannot literally mean ``one independent curve per fractional
+brane'': there are $r{+}1$ fractional branes and only $r$ curves. Resolving that mismatch, by
+computing the actual charge vectors, is the whole of this chapter.
+
+\begin{keybox}{Recalled from Chapters 1--4 (used, not re-derived).}
+\textbf{Ch.~1} the D3 probe and its worldvolume gauge theory; moduli space $=$ transverse
+geometry; the probe reads the local geometry up to $\alpha'/g_s$ corrections.\\
+\textbf{Ch.~2} the operational fractional brane $=$ one irrep in the Chan--Paton choice,
+rank vector $(0,\dots,1,\dots,0)$; the regular brane $=$ the regular representation $=$ a
+bound state of fractionals; the twisted-sector boundary state; ``stuck at the singularity.''\\
+\textbf{Ch.~3} the affine ADE McKay quiver: nodes $=$ irreps $R_i$, Dynkin marks $\dim R_i$,
+adjacency $a_{ij}$; the marks are the null vector of the affine Cartan matrix.\\
+\textbf{Ch.~4} the resolved $\mathbb{C}^2/\Gamma$ (the ALE space): $r=(\#\text{nodes}-1)$
+exceptional curves $C_i\cong\mathbb{P}^1$, one per nontrivial node; $\operatorname{vol}(C_i)
+\propto\zeta_i^{\mathbb{R}}$; intersection form $C_i\!\cdot\!C_j=-C^{\,\mathrm{fin}}_{ij}$
+(the $(-2)$-curves of the du~Val resolution).
+\end{keybox}
+
+The question is not whether the fractional branes are ``wrapped branes,'' a name already in
+hand, but what their actual charge \emph{vectors} are. The answer, derived below, is that the
+charge calculation uses the rank-$(r{+}1)$ point-and-curve lattice
+$H_0(X)\oplus H_2(X)$. In the torsion-free local sector, the fractional classes form a
+different integral basis after a charge convention is chosen. Their \emph{projections} to
+the root lattice, rather than the full classes, obey the affine-root relation:
+\begin{equation}
+\begin{gathered}
+  \pi_{H_2}(f_a)=C_a \ \ (a=1,\dots,r), \qquad
+  \pi_{H_2}(f_0)=-\theta=-\sum_{a=1}^r m_a C_a, \\
+  R_{\mathrm{reg}}=\sum_{i=0}^r m_i f_i\in H_0(X),
+\end{gathered}
+  \label{eq:V5-deliverable}
+\end{equation}
+The nontrivial nodes project to simple curves, the affine node to minus the highest root
+$\theta$, and their marks-weighted sum to zero. That sum is the mobile bulk D3. The
+$A_1$ and $D_4$ examples compute these relations and separate collapsed area from finite
+fractional-brane tension.
+
+We start with the $A_1$ counterexample (\S\ref{sec:V5-threefaces}), then use the
+wrapped-D5 coupling and the charge lattice to identify the affine node
+(\S\ref{sec:V5-wrapped}--\S\ref{sec:V5-charge}). The tension and continuation sections
+explain what changes as the curve collapses (\S\ref{sec:V5-tension}--\S\ref{sec:V5-spine}).
+Worked $A_1$ and $D_4$ examples follow (\S\ref{sec:V5-examples}); the optional
+K-theory section refines the charge description (\S\ref{sec:V5-derived}).
+
+\section{The first puzzle: \texorpdfstring{$r{+}1$}{r+1} fractional branes, \texorpdfstring{$r$}{r} curves}
+\label{sec:V5-threefaces}
+
+The mismatch of \S\ref{sec:V5-intro} is the place to start, because the obvious way to fix it is
+wrong, and seeing exactly why is most of the construction. The naive dictionary matches each
+fractional brane to a homology generator, the affine node to the point class and each nontrivial
+node to its curve,
+\begin{equation}
+  f_0 \stackrel{?}{=} [\mathrm{pt}]\in H_0, \qquad f_a \stackrel{?}{=} [C_a]\in H_2 \quad (a=1,\dots,r).
+  \label{eq:V5-naive}
+\end{equation}
+It has the right count, one point direction and $r$ curves filling out a rank-$(r{+}1)$ lattice,
+and it is what ``$f_0$ is the trivial representation, so it carries no curve'' seems to suggest.
+It is also false, and $A_1$ kills it in two lines.
+
+For $A_1=\mathbb{C}^2/\mathbb{Z}_2$ there are two nodes and one curve $C$. The charge pairing on
+the fractional branes is the affine Cartan matrix of the $\widehat{A}_1$ quiver (the identity
+charge pairing $=$ affine Cartan is derived in \S\ref{sec:V5-charge}; here we just use it),
+\begin{equation}
+  \widehat{C}=\begin{pmatrix}2&-2\\-2&2\end{pmatrix}.
+  \label{eq:V5-A1cartan-puzzle}
+\end{equation}
+If $f_0$ were the pure point charge it would lie in the \emph{radical} of this pairing, pairing
+to zero with every node: a point charge wraps nothing, so it meets no curve. But
+$\widehat{C}_{01}=-2\neq0$, so $f_0$ pairs nontrivially with $f_1$ and is not in the radical. The
+vector that does pair to zero with both nodes is the null vector,
+\begin{equation}
+  \widehat{C}\begin{pmatrix}1\\1\end{pmatrix}=0,
+  \label{eq:V5-A1null-puzzle}
+\end{equation}
+namely $f_0+f_1$, the \emph{regular} brane, not $f_0$. The pure point charge is a marks-weighted
+\emph{combination} of fractional branes, never a single one. That two-line calculation forces the
+chapter: the fractional branes are one basis of the charge lattice, the homological generators
+$H_0\oplus H_2$ are another, and the two bases are not aligned.
+
+Three descriptions of the fractional charge fix vocabulary for what follows; two are
+recalled, the third is the new one.
+\begin{center}\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+face & description & natural regime \\
+\midrule
+algebraic (Ch.~2) & irrep $R_i$, a simple Chan--Paton choice & the quiver \\
+worldsheet (Ch.~2) & twisted Cardy state $|R_i\rangle\!\rangle$, twisted RR charge & orbifold point \\
+geometric (this ch.) & charge vector $f_i\in H_0(X)\oplus H_2(X)$ & large radius \\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent The geometric face is the new content, and the table already flags the trap: it is a
+\emph{charge vector}, not ``one curve per node.'' Its wrapped projection is $C_a$ for a
+nontrivial node and $-\theta$ for the affine node (\S\ref{sec:V5-charge}); only the
+marks-weighted regular representation,
+\begin{equation}
+  R_{\mathrm{reg}}=\bigoplus_i (\dim R_i)\,R_i,
+  \qquad \sum_i (\dim R_i)^2 = |\Gamma|,
+  \label{eq:V5-regdecomp}
+\end{equation}
+has the charge of a mobile point brane. The three faces match conserved charge classes;
+the module and binding maps that specify an object enter in \S\ref{sec:V5-derived}.
+Their natural regimes are compared in \S\ref{sec:V5-spine}. The rest of the chapter builds the
+dictionary: the wrapped-brane interpretation (\S\ref{sec:V5-wrapped}), the charge
+it carries (\S\ref{sec:V5-charge}), its tension (\S\ref{sec:V5-tension}), and the continuation
+of the orbifold-point and large-radius faces into one another (\S\ref{sec:V5-spine}).
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[scale=1.0]
+  \node at (0,2.55) {\footnotesize \textbf{algebraic}};
+  \node at (4.2,2.55) {\footnotesize \textbf{worldsheet}};
+  \node at (8.4,2.55) {\footnotesize \textbf{geometric}};
+  \begin{scope}[shift={(0,0)}]
+    \node[gaugenode,fill=RoyalBlue!12] (a) at (0,1) {$R_i$};
+    \node at (0,-0.1) {\footnotesize one irrep};
+    \node at (0,-0.65) {\footnotesize $(0,\dots,1,\dots,0)$};
+  \end{scope}
+  \begin{scope}[shift={(4.2,0)}]
+    \draw[thick] (0,0.2) -- (0,1.8);
+    \fill (0,0.2) circle (1.6pt);
+    \draw[thick,fill=RoyalBlue!12] (0,1.0) ellipse (0.55 and 0.32);
+    \node at (0,1.0) {\footnotesize $|R_i\rangle\!\rangle$};
+    \node at (0,-0.1) {\footnotesize twisted};
+    \node at (0,-0.65) {\footnotesize boundary state};
+  \end{scope}
+  \begin{scope}[shift={(8.4,0)}]
+    \draw[->,thick,gray] (-0.55,0.45) -- (0.7,0.45) node[right]{\tiny $H_2$};
+    \draw[->,thick,gray] (-0.55,0.45) -- (-0.55,1.7) node[above]{\tiny $H_0$};
+    \draw[->,very thick,RoyalBlue] (-0.55,0.45) -- (0.35,1.35);
+    \node[RoyalBlue] at (0.6,1.5) {\footnotesize $f_i$};
+    \node at (0,-0.1) {\footnotesize charge vector};
+    \node at (0,-0.65) {\footnotesize $f_i\in H_0\oplus H_2$};
+  \end{scope}
+  \draw[-{Stealth[length=2mm]},thick,gray] (1.0,1.0) -- (3.2,1.0);
+  \draw[-{Stealth[length=2mm]},thick,gray] (3.2,1.0) -- (1.0,1.0);
+  \draw[-{Stealth[length=2mm]},thick,gray] (5.3,1.0) -- (7.6,1.0);
+  \draw[-{Stealth[length=2mm]},thick,gray] (7.6,1.0) -- (5.3,1.0);
+\end{tikzpicture}
+\caption{Three descriptions of a fractional-brane charge (schematic). The algebraic face (an
+irrep / a one-entry rank vector) and the worldsheet face (a twisted-sector boundary state)
+are the orbifold-point descriptions of Chapter~2; the geometric face is the large-radius
+description of this chapter, a \emph{charge vector} $f_i\in H_0\oplus H_2$, not one independent
+curve per node. Its wrapped projection is $\pi_{H_2}(f_a)=C_a$ for a nontrivial node and
+$\pi_{H_2}(f_0)=-\theta$ for the affine node, and only the marks-weighted regular brane is a
+pure point charge (\S\ref{sec:V5-charge}). The double arrows match conserved charge classes
+across descriptions. The binding data needed to specify an object are discussed in
+\S\ref{sec:V5-derived}.}
+\label{fig:V5-threefaces}
+\end{figure}
+
+\begin{keybox}{Warm-up: $A_1=\mathbb{C}^2/\mathbb{Z}_2$ at a glance.}
+This calculation already gives the answer for the smallest orbifold: two irreps (trivial and
+sign), marks $(m_0,m_1)=(1,1)$, one exceptional curve $C$. Writing $\pi_{H_2}$ for the wrapped
+($H_2$) charge (made precise in \S\ref{sec:V5-charge}):
+\begin{center}\small
+\begin{tabular}{@{}llll@{}}
+\toprule
+brane & Chan--Paton & $\pi_{H_2}$ & mobility \\
+\midrule
+$f_0$ & trivial & $-C$ & stuck \\
+$f_1$ & sign & $+C$ & stuck \\
+$R_{\mathrm{reg}}=f_0+f_1$ & regular & $0$ & bulk-D3 charge \\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent Both fractional branes wrap the single curve with opposite charge; only their
+marks-weighted sum, the null vector $(1,1)$ of $\widehat{C}$ above, has zero wrapped charge.
+The corresponding mobile point object also requires binding maps. The general
+$\pi_{H_2}(f_0)=-\theta$ of \S\ref{sec:V5-charge} is just ``$-C$'' here. We
+return to $A_1$ as a running check, and in full in \S\ref{sec:V5-examples}.
+\end{keybox}
+
+\section{The wrapped-brane identity}
+\label{sec:V5-wrapped}
+
+Why is the wrapped object a $D(p{+}2)$, and what kind of D3 charge can it carry? The first
+question begins with dimensions. A $Dp$-brane fills $p{+}1$ noncompact worldvolume directions; if
+the same brane is really a $D(p{+}q)$ wrapping a compact $q$-cycle in the internal space, then to
+an observer in the noncompact directions it still looks like a $Dp$-brane, because
+\begin{equation}
+  (p{+}q){+}1=(p{+}1)+q,
+  \label{eq:V5-dimcount}
+\end{equation}
+the $q$ wrapped directions being invisible at long distance. The geometry must supply the
+compact cycle. This count alone does not establish a decoupled worldvolume theory for every
+$p$; the D3 probe is the case used here.
+
+The resolved ALE space answers it. Its compact homology is
+\begin{equation}
+  H_0(X)\oplus H_2(X), \qquad \operatorname{rank}H_2(X)=r=\#\text{nodes}-1, \qquad H_4(X)=0,
+  \label{eq:V5-homology}
+\end{equation}
+a non-compact four-manifold whose only compact cycles are the point class and the $r$ exceptional
+curves; there is no compact four-cycle. A brane can sit at a point (it does not wrap) or wrap a
+$2$-cycle, and nothing else. Within this wrapped-brane interpretation $q=2$,
+\begin{equation}
+  \text{fractional } Dp \;=\; D(p{+}2)\ \text{wrapped on a compact}\ 2\text{-cycle}.
+  \label{eq:V5-general}
+\end{equation}
+For the D3 probe of Chapters~1--4, $p=3$, so the wrapped brane is a D5, whose six-dimensional
+worldvolume splits as
+\begin{equation}
+  \text{(D5 worldvolume)}\;=\;\mathbb{R}^{1,3}\times C_a,
+  \qquad \text{at a point of } \mathbb{C}_{z_3},
+  \label{eq:V5-worldvol}
+\end{equation}
+filling the four spacetime directions of the probe and wrapping the two real dimensions of a
+curve $C_a$, at a fixed point of the spectator line $\mathbb{C}_{z_3}$. From four dimensions it
+looks like a spacetime-filling D3, but it is a wrapped D5. The familiar template, named once, is
+the conifold: a fractional brane there is a D5 wrapping the single $\mathbb{P}^1$ of the resolved
+conifold, a Calabi--Yau threefold treated on its own terms in Chapter~6; we borrow only the
+picture, a D5 on a small two-sphere.
+
+A wrapped D5 is never \emph{only} a wrapped class, and this too is forced, by its couplings.
+Through the Wess--Zumino term a D-brane couples to the Ramond--Ramond potentials as
+\begin{equation}
+  S_{\mathrm{WZ}}=\mu_5\int_{\mathbb{R}^{1,3}\times C}\sum_q C_q\wedge e^{B+2\pi\alpha' F},
+  \label{eq:V5-wz}
+\end{equation}
+so the $C_4$ coupling picks up a signed flux period over the oriented cycle. Its
+brane-source contribution is
+\begin{equation}
+  Q_{\mathrm{D3}}^{\mathrm{source}}\;\propto\;\int_C\!\big(B+2\pi\alpha' F\big),
+  \label{eq:V5-induced}
+\end{equation}
+Reversing the orientation of $C$ reverses this signed period. The $B$-dependent source
+coupling is distinct from quantized Page charge: in a fixed $B$ gauge the latter removes
+the $B$ factor from the RR charge vector and retains the worldvolume flux, including any
+required shifts. The lattice below concerns integral charge classes, while the displayed
+$C_4$ coupling can vary with $B$. A wrapped D5 can have both point and wrapped components,
+and a combination can cancel the wrapped part.
+
+The orbifold boundary state supplies a separate normalization. Assign unit untwisted charge
+to one bulk D3. A single irrep-labelled constituent then carries
+\begin{equation}
+  Q_{\mathrm{untw}}(f_i)=\frac{\dim R_i}{|\Gamma|},\qquad
+  Q_{\mathrm{untw}}(R_{\mathrm{reg}})
+  =\sum_i(\dim R_i)\frac{\dim R_i}{|\Gamma|}=1.
+  \label{eq:V5-untwisted}
+\end{equation}
+The first $\dim R_i$ measures one constituent's untwisted charge; the second is its
+multiplicity in the regular representation. This normalization alone does not select
+an integer Page-flux representative at large radius.
+
+That combination is the marks-weighted regular brane,
+\begin{equation}
+  [\text{mobile D3}] \;=\; [R_{\mathrm{reg}}] \;=\; \sum_i (\dim R_i)\,[f_i],
+  \label{eq:V5-mobile}
+\end{equation}
+a combination of $\sum_i\dim R_i$ fractional constituents of Chapter~2. The number
+$|\Gamma|=\sum_i(\dim R_i)^2$ instead counts Chan--Paton dimensions; this is
+where the name comes from, each $f_i$ carrying only a \emph{fraction} of the mobile brane's
+charge, so that it takes the whole marks-weighted set to assemble a brane that can leave the
+fixed point, and conversely a single regular D3 brought to the singularity can split into them.
+``D5 on a curve'' is still shorthand, though. The next section computes the actual $H_2$
+projections of all $r{+}1$ fractional branes, and shows in particular that the affine node is
+\emph{not} a pure point charge but carries wrapped charge $-\theta$; which brane carries which
+charge, and which one moves, is settled there.
+
+\section{The charge lattice}
+\label{sec:V5-charge}
+
+This is the main derivation, and it is pure linear algebra. There are two ways to label charges
+and they must be kept apart. The \emph{geometric} basis is the local homological approximation
+$H_0(X)\oplus H_2(X)$: one point-charge direction and the $r$ exceptional curves. The
+\emph{fractional-brane} basis is the $r{+}1$ simple branes $f_i$, one per node. Let
+$\pi_{H_2}:H_0\oplus H_2\to H_2$ forget the point component and record only the wrapped part.
+The mismatch of \S\ref{sec:V5-threefaces} is now sharp: $\pi_{H_2}$ sends $r{+}1$ fractional
+branes into a rank-$r$ wrapped lattice, so the $f_i$ cannot project to independent curves.
+\S\ref{sec:V5-wrapped} supplied the extra rank: a wrapped D5 carries an induced point
+charge~\eqref{eq:V5-induced}, so the point-and-curve charge lattice used here is
+\begin{equation}
+  \text{charge lattice} \;=\; H_0(X)\oplus H_2(X), \qquad \operatorname{rank}=r+1=\#\text{nodes},
+  \label{eq:V5-lattice}
+\end{equation}
+the $r$ curves spanning the wrapped sublattice $H_2$ and the point class supplying the extra
+rank-one direction.
+
+Fix the convention on the nontrivial nodes,
+\begin{equation}
+  \pi_{H_2}(f_a)=C_a \qquad (a=1,\dots,r).
+  \label{eq:V5-conv}
+\end{equation}
+The affine node's projection is then \emph{forced}, not chosen. The mobile brane is the
+marks-weighted regular brane $R_{\mathrm{reg}}=\sum_i m_i f_i$ (marks $m_i=\dim R_i$, $m_0=1$),
+and a point brane in the bulk wraps nothing, $\pi_{H_2}(R_{\mathrm{reg}})=0$; expanding,
+\begin{equation}
+  0=\pi_{H_2}(R_{\mathrm{reg}})=m_0\,\pi_{H_2}(f_0)+\sum_{a=1}^r m_a C_a
+  \quad\Longrightarrow\quad
+  \pi_{H_2}(f_0)=-\sum_{a=1}^r m_a C_a=-\theta,
+  \label{eq:V5-proj}
+\end{equation}
+minus the highest root $\theta=\sum_a m_a C_a$. The affine node thus has no curve of its own yet
+carries a definite wrapped charge: a genuine fractional brane, not a point brane.
+The $r{+}1$ fractional classes span the point-and-curve lattice, while their wrapped
+projections are affine roots satisfying one relation. Their point components lift that
+relation, so the full classes remain independent. No single $f_i$ is the mobile point brane.
+
+The pairing makes this rigid. In the fractional-brane basis the charge pairing is the
+symmetric Calabi--Yau-two Euler form, which equals the affine Cartan matrix
+\begin{equation}
+  \widehat{C}_{ij} \;=\; 2\delta_{ij}-a_{ij},
+  \label{eq:V5-euler}
+\end{equation}
+with $a_{ij}$ the McKay adjacency of Chapter~3. Set $\alpha_a=C_a$ ($a=1,\dots,r$) and
+$\alpha_0=-\theta$, so $(\alpha_i,\alpha_j)=\widehat{C}_{ij}$. The projection~\eqref{eq:V5-proj}
+is exactly the affine-root relation
+\begin{equation}
+  \sum_{i=0}^r m_i\,\alpha_i \;=\; m_0\alpha_0+\sum_{a=1}^r m_a\alpha_a \;=\; -\theta+\theta \;=\; 0,
+  \label{eq:V5-rootrel}
+\end{equation}
+and pairing it with each $\alpha_j$ gives the regular brane's pairing with every node,
+\begin{equation}
+  \mathbf{m}^{\mathsf T}\widehat{C}=0,
+  \label{eq:V5-regnull}
+\end{equation}
+so the marks-weighted regular brane carries \emph{zero net wrapped charge}. Equivalently, since
+$\widehat{C}$ is symmetric,
+\begin{equation}
+  \widehat{C}\,\mathbf{m}=0 ,\qquad \mathbf{m}=(\dim R_i)_i ,\qquad \det\widehat{C}=0 :
+  \label{eq:V5-radical}
+\end{equation}
+the marks are the one-dimensional null vector, and the regular brane spans the radical of the
+charge pairing. This is the same null vector Chapter~3 read off the representation theory: from
+$Q\otimes R_i=\bigoplus_j a_{ij}R_j$, taking dimensions with $\dim Q=2$,
+\begin{equation}
+  2\dim R_i=\sum_j a_{ij}\dim R_j
+  \quad\Longleftrightarrow\quad
+  \sum_j\widehat{C}_{ij}\,m_j=0,
+  \label{eq:V5-mckaydim}
+\end{equation}
+the McKay dimension identity, agreeing with~\eqref{eq:V5-radical}. The one-dimensional
+regular radical gives the charge-level condition for a bulk D3 branch: motion in the
+transverse geometry requires no net wrapped charge. A mobile point object also requires
+nontrivial quiver maps, as the $A_1$ example in \S\ref{sec:V5-derived} shows.
+
+Quotient the lattice by this radical. The images of the nontrivial nodes form a
+basis of the finite root lattice; deleting the affine row and column displays
+its non-degenerate Cartan matrix $C^{\,\mathrm{fin}}$, with
+\begin{equation}
+  \det C^{\,\mathrm{fin}} = (\text{ADE index}), \qquad
+  C_a\!\cdot\!C_b = -C^{\,\mathrm{fin}}_{ab},
+  \label{eq:V5-finite}
+\end{equation}
+the right-hand identity being Chapter~4's intersection form on the exceptional curves: $(-2)$ on
+the diagonal (the self-intersection of each $\mathbb{P}^1$), the McKay adjacency off it. So the
+wrapped sublattice $H_2$ is the finite ADE root lattice with Chapter~4's pairing, and the whole
+charge lattice assembles as
+\begin{equation}
+  \underbrace{H_0(X)}_{\text{radical }=\,\text{marks}\,=\,\text{D3 charge}}
+  \;\oplus\;
+  \underbrace{H_2(X)}_{\text{root lattice, pairing }-C^{\,\mathrm{fin}}},
+  \label{eq:V5-split}
+\end{equation}
+rank $1+r$. Three pairings are in play and must not be conflated: the symmetric CY$_2$ Euler form
+$\widehat{C}$ in the fractional basis (degenerate, its radical the regular brane), the geometric
+intersection form $-C^{\,\mathrm{fin}}$ on the wrapped sublattice $H_2$ alone (non-degenerate),
+and the point direction $H_0$ that decouples from both. Nothing here is new geometry: it is
+Chapter~4's intersection form read as a charge pairing, with the one extra point-charge direction
+the bulk D3 occupies.
+
+\begin{keybox}{Two bases, and which brane is which.}
+The same rank-$(r{+}1)$ lattice has two charge descriptions. The
+\emph{geometric} basis is $H_0\oplus H_2$: one point direction and the $r$ curves. The
+\emph{fractional-brane} basis is the $r{+}1$ simple branes $f_i$, with $\pi_{H_2}(f_a)=C_a$ and
+$\pi_{H_2}(f_0)=-\theta$; the wrapped projections obey an affine-root relation and are
+\emph{not} the $H_0\oplus H_2$ coordinates.
+Per brane:\\[2pt]
+\textbf{Nontrivial node $a$:} $\pi_{H_2}=C_a$, with a convention-dependent point component; stuck.\\
+\textbf{Affine node $0$:} $\pi_{H_2}=-\theta$, with a convention-dependent point component, \emph{not} a point brane; stuck.\\
+\textbf{Regular class $\sum_i m_i[f_i]$:} $\pi_{H_2}=0$, the radical of $\widehat{C}$, the pure-$H_0$ D3 charge.
+\end{keybox}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[scale=1.0]
+  \draw[->,thick] (-2.0,0) -- (2.4,0) node[right]{\footnotesize $H_2$ (wrapped, $-C^{\mathrm{fin}}$)};
+  \foreach \x in {-1.5,-1,-0.5,0.5,1,1.5} \fill[gray] (\x,0) circle (1pt);
+  \draw[->,thick,RoyalBlue] (0,-0.2) -- (0,2.0) node[above]{\footnotesize $H_0$ (point, radical $=$ marks)};
+  \fill[RoyalBlue] (0,1.0) circle (1.8pt);
+  \node[RoyalBlue,right] at (0.1,1.0) {\footnotesize D3 charge $=\sum_i(\dim R_i)\,$frac$_i$};
+  \fill (1.0,0.7) circle (1.8pt); \node[right] at (1.05,0.7) {\footnotesize frac$_i$ (mixed)};
+  \fill (-1.0,0.7) circle (1.8pt); \node[left] at (-1.05,0.7) {\footnotesize frac$_j$ (mixed)};
+  \draw[dashed,gray] (1.0,0.7) -- (1.0,0) -- (1.0,0.7);
+  \draw[dashed,gray] (-1.0,0.7) -- (-1.0,0);
+\end{tikzpicture}
+\caption{The fractional-brane charge lattice $H_0\oplus H_2$ (schematic). The vertical axis is
+the pure point direction $H_0$, the radical of the affine Cartan pairing; the horizontal plane
+is the wrapped sublattice $H_2$, the finite ADE root lattice with pairing $-C^{\,\mathrm{fin}}$.
+Individual fractional branes have nonzero wrapped charge and may have a point component; the marks-weighted regular class lands on the
+$H_0$ axis with zero wrapped charge, as a mobile bulk D3 does. This equality of classes
+does not specify the point object. For $A_1$ the reading is
+$\pi_{H_2}(f_1)=+C$, $\pi_{H_2}(f_0)=-C$, and $f_0+f_1$ vertical. The exact classes are
+basis-dependent (\S\ref{sec:V5-derived}); the radical and the $H_2$ pairing are not.}
+\label{fig:V5-lattice}
+\end{figure}
+
+\section{Tension, and what ``stuck'' means}
+\label{sec:V5-tension}
+
+The wrapped-brane picture invites a quick and wrong conclusion. A D5 wrapping a curve $C_a$ has
+a leading geometric tension equal to the brane tension times the wrapped area,
+\begin{equation}
+  T_{\mathrm{area}}\;=\; T_{\mathrm{D}5}\,\operatorname{vol}(C_a),
+  \qquad \operatorname{vol}(C_a)\propto\zeta_a^{\mathbb{R}}\xrightarrow[\ \zeta\to0\ ]{}0,
+  \label{eq:V5-area}
+\end{equation}
+the exceptional area being proportional to the real Fayet--Iliopoulos level in the chosen local
+K\"ahler chamber (Chapter~4). As the
+cycle collapses at the orbifold point $\zeta\to0$ this \emph{geometric area term} vanishes, and
+one might conclude that the fractional brane becomes tensionless. That is wrong, and the reason
+is the heart of what ``stuck'' means.
+
+For the standard orbifold constituents the full tension stays finite. A BPS wrapped brane has
+tension given by the modulus of a
+central charge,
+\begin{equation}
+  T_{\text{frac},i}\;=\;|Z_i|.
+  \label{eq:V5-bps}
+\end{equation}
+Write the fractional charge schematically as a point part plus a wrapped part, and the
+complexified Kähler parameter of each curve as $t_a=b_a+i\,j_a$, with
+$j_a=(4\pi^2\alpha')^{-1}\int_{C_a}J$ and
+$b_a=(4\pi^2\alpha')^{-1}\int_{C_a}B$ the dimensionless periods. In the chosen
+local real-FI/K\"ahler chamber, $j_a$ is proportional to $\zeta_a^{\mathbb{R}}$:
+\begin{equation}
+  \Gamma_i=q_{0,i}\,[\mathrm{pt}]+\sum_a q_{a,i}\,[C_a],
+  \qquad
+  Z_i(t)=q_{0,i}+\sum_a q_{a,i}\,t_a+\cdots,
+  \label{eq:V5-Z}
+\end{equation}
+the dots standing for corrections to this leading large-radius expression
+(\S\ref{sec:V5-honest}). The fixed coefficients are charge data in a specified
+frame; the $B$-dependent central charge is not the Page charge. The geometric
+area piece is the imaginary part, $\sum_a q_{a,i}\,j_a$. At the orbifold point the metric area
+collapses, $j_a\to0$, but the $B$-period stays nonzero, $b_a=b_a^{\mathrm{orb}}\neq0$ (in a
+standard normalization $b=\tfrac12$ for $A_1$, the value at which the orbifold conformal field
+theory is non-singular). In $A_1$ the wrapped contribution is proportional to
+$t=b+ij=\tfrac12+i\,0\neq0$. It must be combined with the point term in the same
+charge frame; the explicit frame comparison appears in \S\ref{sec:V5-derived}.
+The area piece vanishes while each standard orbifold constituent has the nonzero
+untwisted normalization of \eqref{eq:V5-untwisted}. Thus the two statements sit side by side,
+\begin{equation}
+  \zeta\to0:\qquad
+  T_{\mathrm{area}}=T_{\mathrm{D}5}\operatorname{vol}(C_a)\longrightarrow 0,
+  \qquad\text{but}\qquad
+  T_{\text{frac},i}=|Z_i|\longrightarrow\text{finite}.
+  \label{eq:V5-tensioncompare}
+\end{equation}
+The collapse of the cycle is the collapse of one term in $Z_i$, not of the brane. The exact
+$Z_i$, with its normalization and induced charges, requires further stringy input
+deferred to \S\ref{sec:V5-honest}; \eqref{eq:V5-Z} keeps only the leading point and wrapped terms.
+
+So ``stuck at the singularity'' is not ``tensionless,'' and the worldsheet face says why in one
+line. In the sector twisted by a nontrivial group element $g\neq e$, the fractional brane $f_i$
+carries twisted Ramond--Ramond charge proportional to the character $\chi_i(g)$; the regular
+brane, the marks-weighted sum, therefore carries
+\begin{equation}
+  Q_{\mathrm{tw}}(R_{\mathrm{reg}};g)\;\propto\;\sum_i(\dim R_i)\,\chi_i(g)
+  \;=\;\chi_{\mathrm{reg}}(g)\;=\;0 \qquad (g\neq e),
+  \label{eq:V5-twistcancel}
+\end{equation}
+since the regular-representation character vanishes off the identity. The regular brane thus
+has \emph{no} net twisted charge and is free to move into the bulk, while an individual
+fractional brane generically does carry twisted charge. That twisted charge is localized at the
+fixed locus, where the twisted sectors live, and an ordinary bulk D3 cannot carry it off, so the
+fractional brane is pinned there by charge conservation, with a finite BPS tension rather than a
+vanishing one. This is the geometric face of the operational ``stuck'' of Chapter~2. The main
+calculation isolates the geometric area term; the precise central
+charge is a deferred refinement (\S\ref{sec:V5-honest}).
+
+\section{The worldsheet and geometric charge descriptions}
+\label{sec:V5-spine}
+
+How does the charge of an orbifold boundary state, where the curve has collapsed, compare
+with the charge of a large-radius wrapped brane? The common quantity in this comparison is the
+conserved charge class; its representative and central charge depend on the chamber:
+\begin{equation}
+\begin{gathered}
+  \Gamma_i\in H_0\oplus H_2\ \text{fixed};\qquad Z_i(t)\ \text{varies with } t; \\
+  \text{the convenient description varies with } t.
+\end{gathered}
+  \label{eq:V5-invariant}
+\end{equation}
+The parameter is the complexified Kähler class $t=b+ij$ of \S\ref{sec:V5-tension}, the metric
+area $j$ complexified by the $B$-period $b$. The charge descriptions at the two ends are:
+\begin{center}\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+region & best description & what is fixed \\
+\midrule
+$j=0,\ b=b^{\mathrm{orb}}$ & twisted Cardy state $|R_i\rangle\!\rangle$ & $\Gamma_i$, the twisted charge \\
+$j$ large & large-radius brane object & $\Gamma_i$, its $H_2$ projection \\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent Crucially the orbifold point is \emph{not} $t=0$: the area $j\to0$, but the $B$-period
+$b=b^{\mathrm{orb}}\neq0$ (for $A_1$, $b=\tfrac12$) keeps the conformal field theory non-singular,
+and gives the standard constituents finite leading central charges there
+(\S\ref{sec:V5-tension}). The two faces are not ``before and after a singularity'' but the two
+ends of a charge comparison in the Kähler moduli space. Existence and stability of a
+particular object along a path require further data.
+
+This charge-level continuation is the brane-level McKay dictionary used here. The twisted
+boundary state is not literally a D5 wrapping $C_a$ at the orbifold point, where there is no
+$C_a$ to wrap. The derived McKay equivalence in \S\ref{sec:V5-derived} supplies a
+categorical setting, but charge matching alone does not identify objects. The correspondence of
+Chapter~3 (irreps $\leftrightarrow$ nodes) and Chapter~4 (geometric McKay, nontrivial irreps
+$\leftrightarrow$ exceptional curves) is thereby lifted from representations and cycles to the
+D-brane charge classes,
+\begin{equation}
+  \underbrace{\text{twisted boundary state }|R_a\rangle\!\rangle}_{\text{orbifold point}}
+  \ \longleftrightarrow\
+  \underbrace{\text{large-radius brane, }\pi_{H_2}=C_a}_{\text{large radius, node } a},
+  \label{eq:V5-spine}
+\end{equation}
+and the same way for the affine node, whose large-radius projection is $-\theta$ rather than a
+curve of its own. The marks-weighted sum has bulk-D3 charge at both ends: its twisted charge
+cancels at the orbifold point and its wrapped charge vanishes at large radius. A mobile point
+object also needs the appropriate quiver module or extension maps.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[scale=1.0]
+  \draw[->,thick] (0,0) -- (9,0);
+  \node at (0.4,-0.45) {\footnotesize $\zeta=0$};
+  \node at (8.6,-0.45) {\footnotesize $\zeta$ large};
+  \node at (4.5,-0.5) {\footnotesize $\zeta$ (K\"ahler / FI level)};
+  \begin{scope}[shift={(1.5,1.5)}]
+    \draw[thick] (0,-1.2) -- (0,0.6);
+    \fill (0,-1.2) circle (1.6pt);
+    \draw[thick,fill=RoyalBlue!12] (0,-0.2) ellipse (0.5 and 0.30);
+    \node at (0,-0.2) {\footnotesize $|R_i\rangle\!\rangle$};
+    \node at (0,1.0) {\footnotesize twisted boundary state};
+    \node at (0,-1.7) {\footnotesize cycle collapsed};
+  \end{scope}
+  \begin{scope}[shift={(7.5,1.5)}]
+    \draw[thick,fill=RoyalBlue!12] (0,0.0) ellipse (0.5 and 0.22);
+    \draw[thick] (-0.5,0.0) arc (180:360:0.5 and 0.6);
+    \node at (0,1.0) {\footnotesize large-radius brane};
+    \node at (0,-1.0) {\footnotesize $\pi_{H_2}=C_a$};
+  \end{scope}
+  \draw[{Stealth[length=2mm]}-{Stealth[length=2mm]},thick,RoyalBlue] (3.0,1.5) -- (6.0,1.5)
+     node[midway,above]{\footnotesize matched charge};
+  \node at (4.5,1.05) {\footnotesize (continuation in $\zeta$)};
+\end{tikzpicture}
+\caption{The charge dictionary in two regimes (schematic), drawn for a nontrivial node $a$. At
+$\zeta=0$ (orbifold point) the fractional brane is the twisted-sector boundary state
+$|R_a\rangle\!\rangle$ of Chapter~2; at large $\zeta$ (resolved) it is a large-radius brane
+object with $H_2$ projection $C_a$ (the affine node $i{=}0$ continues the same way, to its
+projection $-\theta$, with no curve of its own). Along the arrow the charge $\Gamma_i$ is fixed,
+the central charge $Z_i(t)$ varies, and the convenient description changes; the arrow tracks
+the conserved class. It does not identify a unique object or establish stability along the path.}
+\label{fig:V5-spine}
+\end{figure}
+
+What is identified in this comparison is the conserved charge class. The twisted boundary state carries a
+definite twisted Ramond--Ramond charge labelled by $R_i$, the large-radius brane a definite
+class in $H_0\oplus H_2$ (\S\ref{sec:V5-charge}), and the continuation identifies them,
+\begin{equation}
+  \Gamma\big(\,|R_i\rangle\!\rangle\,\big)\Big|_{\text{orbifold}}
+  \;=\;
+  \Gamma\big(f_i\big)\Big|_{\text{large radius}}
+  \;\in\; H_0\oplus H_2,
+  \label{eq:V5-chargematch}
+\end{equation}
+the same class in a chosen charge frame. This is what ``charge-preserving'' means: $Z_i(t)$ varies continuously,
+but the class in the lattice does not\footnote{Which bound states are \emph{stable} can change
+along the path, at walls of marginal stability; that concerns the BPS spectrum, not the charge
+lattice, and belongs to the dynamics of later volumes. Here we follow only the conserved
+charge.}. The fractional branes carry the indivisible classes, the regular brane the radical
+class, at both ends. In $A_1$ the brane whose large-radius projection is $+C$ becomes the Cardy
+state at $j=0,\,b=\tfrac12$; its companion projects to $-C$; their sum is the point charge at
+every $t$. The three readings of one McKay correspondence line up: representations $\to$ nodes
+(Chapter~3), geometry $\to$ finite curves (Chapter~4), branes $\to$ charge classes (here).
+
+\section{Worked examples: \texorpdfstring{$A_1$}{A1} and \texorpdfstring{$D_4$}{D4}}
+\label{sec:V5-examples}
+
+\subsection*{\texorpdfstring{$A_1=\mathbb{C}^2/\mathbb{Z}_2$}{A1 = C2/Z2}: the template}
+
+The general derivation runs the same way on every case, and $A_1$ shows the full procedure on the
+smallest one. Tabulate the data; there is a single curve $C$:
+\begin{center}\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+node & irrep & mark \\
+\midrule
+$0$ & trivial & $1$ \\
+$1$ & sign & $1$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent The highest root is the marks-weighted sum of the finite curves, here $\theta=m_1C=C$,
+so the projections are
+\begin{equation}
+  \pi_{H_2}(f_1)=C_1, \qquad \pi_{H_2}(f_0)=-\theta=-C_1.
+  \label{eq:V5-A1frac}
+\end{equation}
+Build the Cartan matrix from the root pairing, in which each curve is a root of squared length
+$(\alpha,\alpha)=2=-(C\!\cdot\!C)$, minus its self-intersection $-2$. With $\alpha_1=C$ and the
+affine root $\alpha_0=-\theta=-C$,
+\begin{equation}
+  (\alpha_1,\alpha_1)=2 ,\quad (\alpha_0,\alpha_1)=(-C,C)=-2 ,\quad (\alpha_0,\alpha_0)=2
+  \ \Longrightarrow\ \widehat{C}=\begin{pmatrix}2&-2\\-2&2\end{pmatrix},
+\end{equation}
+whose null vector is the marks $(1,1)$, the regular brane,
+\begin{equation}
+\begin{gathered}
+  R_{\mathrm{reg}}=f_0+f_1 ,\quad \pi_{H_2}(R_{\mathrm{reg}})=-C_1+C_1=0 ,\quad
+  \widehat{C}\,(1,1)^{\mathsf T}=0, \\
+  \sum_i(\dim R_i)^2=2=|\mathbb{Z}_2|,
+\end{gathered}
+  \label{eq:V5-A1reg}
+\end{equation}
+not either node alone: were the naive $f_0=H_0$ true, $f_0$ would be the radical, but
+$(\alpha_0,\alpha_1)=-2\neq0$ rules it out. Deleting either node leaves the $1\times1$ finite
+Cartan $C^{\,\mathrm{fin}}=(2)$, so the $A_1$ index is $\det C^{\,\mathrm{fin}}=2$ and the curve
+has self-intersection $C\!\cdot\!C=-2$.
+
+\subsection*{\texorpdfstring{$D_4=\mathbb{C}^2/Q_8$}{D4 = C2/Q8}: the same template, non-abelian}
+
+The non-abelian case runs identically, with one node of mark $2$. The binary group $Q_8$ has five
+irreps, four of dimension one and one of dimension two, so the quiver is affine $\hat{D}_4$, a
+central node (the two-dimensional irrep, mark $2$) joined to four outer nodes (the
+one-dimensional irreps, marks $1$). Take the trivial node as one outer node; the marks are
+$(1,1,1,1,2)$,
+\begin{equation}
+  \sum_i(\dim R_i)^2=1+1+1+1+4=8=|Q_8|,
+  \label{eq:V5-D4reg}
+\end{equation}
+The normalized untwisted charges of the four outer constituents are each $1/8$,
+whereas the central constituent has charge $2/8=1/4$. The regular brane has five irrep
+types but six constituents, including two central ones; its Chan--Paton dimension is eight,
+and its untwisted charge is $4(1/8)+2(1/4)=1$. The central mark
+is a multiplicity in this sum, not an extra factor in one constituent's charge.
+The resolution has $r=4$ curves, three outer $C_1,C_2,C_3$ and the central $C_{\text{c}}$.
+The highest root weights the central curve by its mark,
+\begin{equation}
+  \theta=C_1+C_2+C_3+2C_{\text{c}} ,\qquad
+  \pi_{H_2}(f_a)=C_a\ (a=1,2,3,\text{c}),\qquad \pi_{H_2}(f_0)=-\theta,
+  \label{eq:V5-D4proj}
+\end{equation}
+the affine node again not a point charge. To see \emph{why} the affine node attaches to the
+central node, compute its pairings from the finite $D_4$ root data $(C_a,C_a)=2$,
+$(C_a,C_{\text{c}})=-1$, $(C_a,C_b)=0$ for outer $a\neq b$, and $(C_{\text{c}},C_{\text{c}})=2$:
+\begin{equation}
+\begin{aligned}
+  (-\theta,C_a)&=-\big[(C_a,C_a)+2(C_{\text{c}},C_a)\big]=-(2-2)=0\quad (a=1,2,3),\\
+  (-\theta,C_{\text{c}})&=-\big[3(-1)+2\cdot2\big]=-1,
+\end{aligned}
+\end{equation}
+so $\alpha_0=-\theta$ is orthogonal to the outer roots and meets only the central one. That gives
+the affine $\hat{D}_4$ Cartan matrix in node order $(0,1,2,3,\text{c})$,
+\begin{equation}
+  \widehat{C}_{\hat{D}_4}=
+  \begin{pmatrix}
+    2&0&0&0&-1\\ 0&2&0&0&-1\\ 0&0&2&0&-1\\ 0&0&0&2&-1\\ -1&-1&-1&-1&2
+  \end{pmatrix},
+  \qquad
+  \widehat{C}_{\hat{D}_4}\,(1,1,1,1,2)^{\mathsf T}=0,
+  \label{eq:V5-D4cartan}
+\end{equation}
+with the marks as its null vector. The regular brane is therefore
+\begin{equation}
+  R_{\mathrm{reg}}=f_0+f_1+f_2+f_3+2\,f_{\text{c}},
+  \qquad \pi_{H_2}(R_{\mathrm{reg}})=-\theta+(C_1+C_2+C_3+2C_{\text{c}})=0,
+  \label{eq:V5-D4mobile}
+\end{equation}
+the mark $2$ of the central node a line of linear algebra, not just a Dynkin label. Deleting the
+affine node leaves the finite $D_4$ Cartan with
+\begin{equation}
+  \det C^{\,\mathrm{fin}}_{D_4}=4,
+  \label{eq:V5-D4det}
+\end{equation}
+the $D_4$ index. Per node, and side by side with $A_1$:
+\begin{center}\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+node & mark & $\pi_{H_2}$ \\
+\midrule
+$0$ & $1$ & $-(C_1+C_2+C_3+2C_{\text{c}})$ \\
+$1,2,3$ & $1$ & $C_1,\ C_2,\ C_3$ \\
+$\text{c}$ & $2$ & $C_{\text{c}}$ \\
+$R_{\mathrm{reg}}$ & (sum) & $0$ \\
+\bottomrule
+\end{tabular}
+\qquad
+\begin{tabular}{@{}lll@{}}
+\toprule
+feature & $A_1$ & $D_4$ \\
+\midrule
+\# curves & $1$ & $4$ \\
+\# fractional types & $2$ & $5$ \\
+nontrivial marks & $1$ & $1,1,1,2$ \\
+affine $\pi_{H_2}$ & $-C$ & $-(C_1{+}C_2{+}C_3{+}2C_{\text{c}})$ \\
+$\det C^{\,\mathrm{fin}}$ & $2$ & $4$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent The reader can run the same template on $A_2=\mathbb{C}^2/\mathbb{Z}_3$: three nodes,
+two curves $C_1,C_2$, marks $(1,1,1)$, highest root $\theta=C_1+C_2$, so $\pi_{H_2}(f_0)=-(C_1+C_2)$
+and the regular brane $R_{\mathrm{reg}}=f_0+f_1+f_2$ has zero wrapped charge, the marks $(1,1,1)$
+the null vector of the affine $\widehat{A}_2$ Cartan. In every case the charge lattice is
+$H_0\oplus H_2$ of rank $r{+}1$ in the stated local homological approximation; the arithmetic is Chapter~4's, read now as the charges of the
+fractional branes rather than the geometry of the curves.
+
+\optionalsection{D-brane charges and the derived category}
+\label{sec:V5-derived}
+
+\emph{(Optional.)} This section may be skipped on a first reading. The main line used only the
+homological lattice $H_0(X)\oplus H_2(X)$ and the Chapter~4 intersection form, the right level
+for the wrapped-brane interpretation. The price was two suppressed structures: the integral
+charge group, and the open strings between branes. We record both in the smallest form the
+chapter needs, with one explicit $A_1$ calculation. Homology records the Chern-character image,
+K-theory the additive charge class, and the derived category the object and maps by which branes
+bind. A physical B-brane interpretation additionally uses a heart and stability condition.
+
+\begin{keybox}{Dictionary for the optional refinement.}
+\textbf{Homology $H_0\oplus H_2$:} the Chern-character image of the charge class.\\
+\textbf{K-theory $K(X)$:} the additive charge group itself.\\
+\textbf{Derived category $D^b(\mathrm{coh}\,X)$:} the brane object with its open strings.\\
+\textbf{$\operatorname{Ext}^1$:} the quiver arrows, the first-order bindings.\\
+\textbf{Euler form $\chi$:} the charge pairing, equal to the affine Cartan matrix.\\
+\textbf{Shift $[1]$:} flips the K-theory charge.\quad
+\textbf{$\mathcal{O}_p$:} the point brane, the mobile D3.
+\end{keybox}
+
+\subsection*{From homology charge to K-theory charge}
+For a B-type brane on the resolved ALE surface $X$ the charge is not a homology class but a class
+in (compactly supported) topological K-theory, $[E]\in K(X)$, represented by sheaves or complexes
+supported on the exceptional curves and on points. The homological charge of the main line is its
+Chern-character image,
+\begin{equation}
+  [E]\in K(X)\;\longmapsto\;\Gamma(E)=\operatorname{ch}(E)\sqrt{\operatorname{Td}(X)}
+  \;\leadsto\;\Gamma_0(E)+\Gamma_2(E)\in H_0(X)\oplus H_2(X),
+  \label{eq:V5-chern}
+\end{equation}
+of which only the point and curve components entered \S\ref{sec:V5-charge}. Two rules suffice.
+Charge is additive in exact sequences: $0\to A\to B\to C\to0$ gives $[B]=[A]+[C]$, the statement
+that a bound state's charge is the sum of its constituents'; and a shift flips the charge,
+$[E[1]]=-[E]$, which is how one fractional brane can carry the charge opposite to another.
+K-theory refines the charge group but still forgets the open strings from $E$ to another brane;
+for those one needs the category.
+
+\subsection*{The \texorpdfstring{$A_1$}{A1} calculation in K-theory}
+Everything is transparent for $A_1=\mathbb{C}^2/\mathbb{Z}_2$, and it reproduces the charge
+calculation of \S\ref{sec:V5-examples} with explicit objects. Let $i:C\hookrightarrow X$ be the
+exceptional $\mathbb{P}^1$ (normal bundle $\mathcal{O}_C(-2)$), and take, up to convention, the
+two brane objects
+\begin{equation}
+  F_1=i_{\ast}\mathcal{O}_C ,\qquad F_0=i_{\ast}\mathcal{O}_C(-1)[1],
+  \label{eq:V5-A1objs}
+\end{equation}
+the shift $[1]$ reversing $F_0$'s charge by $[E[1]]=-[E]$. The point brane follows from the
+elementary sequence on $C$ (with $p\in C$ a point), the additivity rule applied to it,
+\begin{equation}
+  0\to\mathcal{O}_C(-1)\to\mathcal{O}_C\to\mathcal{O}_p\to0
+  \;\;\Longrightarrow\;\;
+  [\mathcal{O}_p]=[i_{\ast}\mathcal{O}_C]-[i_{\ast}\mathcal{O}_C(-1)]=[F_1]+[F_0],
+  \label{eq:V5-A1ktheory}
+\end{equation}
+the K-class identity $[R_{\mathrm{reg}}]=[F_0]+[F_1]=[\mathcal{O}_p]$, with the shift
+turning a difference into a sum. The map $\mathcal{O}_C(-1)\to\mathcal{O}_C$ is nonzero;
+its cone is $\mathcal{O}_p$. This map supplies binding data beyond the two summands.
+Indeed $F_0\oplus F_1$ has the same K-class as $\mathcal{O}_p$ but is not isomorphic to it:
+the split object has cohomology sheaves in degrees $-1$ and $0$ and two scalar
+endomorphisms, while $\mathcal{O}_p$ is a degree-zero sheaf with one scalar
+endomorphism. In the orbifold/quiver heart, the regular dimension vector likewise
+needs arrow maps or extension data to select a point object. The Chern character reproduces
+the wrapped charges: with the degree-$(-2)$ normal bundle,
+$\operatorname{ch}(i_{\ast}\mathcal{O}_C)=[C]+[p]$ and
+$\operatorname{ch}(i_{\ast}\mathcal{O}_C(-1))=[C]$ (suppressing the common Todd factor), so
+\begin{equation}
+  \operatorname{ch}(F_1)=[C]+[p],\qquad \operatorname{ch}(F_0)=-[C],\qquad
+  \operatorname{ch}(F_0)+\operatorname{ch}(F_1)=[p],
+  \label{eq:V5-A1ch}
+\end{equation}
+that is $\pi_{H_2}(F_1)=C$, $\pi_{H_2}(F_0)=-C$, and zero net wrapped charge in the sum, exactly
+the homological statement of \S\ref{sec:V5-examples} lifted to K-theory. These are integral
+classes in one large-radius frame. To compare their $B$-dependent source coupling with the
+orbifold normalization, use the equivalent orbifold representative $b=-\tfrac12$ (rather
+than $+\tfrac12$ modulo an integral $B$ shift). With the oriented-curve convention of
+\eqref{eq:V5-induced}, their point-plus-$B$ periods are
+\begin{equation}
+  Q^{\mathrm{source}}_0(F_0)=0+(-1)(-\tfrac12)=\tfrac12,\qquad
+  Q^{\mathrm{source}}_0(F_1)=1+(+1)(-\tfrac12)=\tfrac12.
+  \label{eq:V5-A1bframe}
+\end{equation}
+Their sum is still one D3. Under $b\mapsto b+1$ the same source period $q_0+bq_2$
+requires $q_0\mapsto q_0-q_2$. Thus $b=+\tfrac12$ represents the same background only
+with this Page-basis change; holding the displayed classes fixed would instead give
+$-\tfrac12$ and $\tfrac32$. Which node carries which shifted sheaf is
+a convention; the invariant content is their opposite wrapped projections and point-brane sum.
+
+\subsection*{The Euler form is the affine Cartan matrix}
+The same objects also carry the open strings, which homology cannot see. A topological B-brane is
+an object $E\in D^b(\mathrm{coh}\,X)$; the open strings from $E$ to $F$ are counted by
+$\operatorname{Ext}^k(E,F)$, and their alternating sum is the Euler pairing
+\begin{equation}
+  \chi(E,F)=\sum_k(-1)^k\dim\operatorname{Ext}^k(E,F),
+  \label{eq:V5-euler-cat}
+\end{equation}
+the categorical version of the charge pairing of \S\ref{sec:V5-charge}. For the fractional branes
+choose the orbifold/quiver heart inside the derived category. Its \emph{simple} objects $S_i$
+are indexed by irreps $R_i$. A simple object has only
+scalar endomorphisms, $\dim\operatorname{Ext}^0(S_i,S_j)=\delta_{ij}$; the surface is Calabi--Yau
+of dimension two, so Serre duality gives
+$\operatorname{Ext}^2(S_i,S_j)\cong\operatorname{Ext}^0(S_j,S_i)^{\ast}$, hence
+$\dim\operatorname{Ext}^2(S_i,S_j)=\delta_{ij}$; and the middle group carries the quiver arrows,
+\begin{equation}
+  \dim\operatorname{Ext}^1(S_i,S_j)=\dim\operatorname{Hom}_\Gamma(R_j,Q\otimes R_i)=a_{ij},
+  \label{eq:V5-ext}
+\end{equation}
+the McKay adjacency of Chapter~3 read as open-string states. In $A_1$ this is the same defining
+representation as just used, $Q=R_1\oplus R_1$, so $Q\otimes R_0=2R_1$ and $Q\otimes R_1=2R_0$,
+giving $a_{01}=a_{10}=2$ and $a_{00}=a_{11}=0$. Adding the three groups,
+\begin{equation}
+  \chi(S_i,S_j)=\delta_{ij}-a_{ij}+\delta_{ij}=2\delta_{ij}-a_{ij}=\widehat{C}_{ij},
+  \label{eq:V5-eulercartan}
+\end{equation}
+so the affine Cartan matrix of \S\ref{sec:V5-charge} is the symmetric CY$_2$ Euler
+form of the simple objects. The Ext$^1$ matrix is the McKay adjacency $a$; the distinct
+Euler/Cartan matrix is $\widehat C=2I-a$. For $A_1$, these are respectively
+$\bigl(\begin{smallmatrix}0&2\\2&0\end{smallmatrix}\bigr)$ and
+$\bigl(\begin{smallmatrix}2&-2\\-2&2\end{smallmatrix}\bigr)$. The regular brane, whose class is
+the regular representation, has the marks as the null vector of $\widehat{C}$; under the
+large-radius dictionary a point object $\mathcal{O}_p$ has this class. The module or extension
+data distinguish it from the split regular-class object.
+
+\subsection*{The derived McKay statement}
+The precise statement behind these calculations is the derived McKay correspondence: for
+$\Gamma\subset SU(2)$ with minimal resolution $X\to\mathbb{C}^2/\Gamma$ there is an equivalence
+\begin{equation}
+  D^b_\Gamma(\mathrm{coh}\,\mathbb{C}^2)\;\simeq\;D^b(\mathrm{coh}\,X),
+  \label{eq:V5-derivedmckay}
+\end{equation}
+the orbifold/quiver side on the left, the resolved geometry on the right. With the chosen
+heart and conventions, the simple objects $S_i$ correspond to the fractional objects $F_i$.
+A $\Gamma$-cluster has regular global representation together with its scheme/module
+structure, and its image is a point object $\mathcal{O}_p$; the regular representation
+alone fixes only the K-class. The equivalence is quoted, not proved (its home is the B-brane machinery of Volume~V, the
+K-theory of D-brane charge that of Volume~III); what matters here is that it preserves the two
+structures we use, the K-theory classes (the charge lattice) and the Ext groups (the arrows and
+the Euler form). This is the formal version of the brane-level McKay dictionary of
+\S\ref{sec:V5-spine}.
+
+For larger ADE the mechanism is the same: the theorem supplies objects $F_i$ whose Ext-quiver is
+the affine ADE diagram and whose classes project to $\pi_{H_2}(F_a)=C_a$ and
+$\pi_{H_2}(F_0)=-\theta=-\sum_a m_a C_a$, with $\sum_i m_i[F_i]=[\mathcal{O}_p]$ as a class.
+The point object requires corresponding nontrivial maps; stability remains a separate
+physical question.
+The derived category is used here only as the precise language for three structures already used
+in the main line: the charges (here K-theory classes), the quiver arrows (here
+$\operatorname{Ext}^1$ open strings), and the affine Cartan matrix (here their Euler pairing).
+
+\section{What the construction does and does not give}
+\label{sec:V5-honest}
+
+With the charge lattice in hand the reader can now compute the fractional-brane data for any ADE
+case: write the mobile brane $R_{\mathrm{reg}}=\sum_i m_i f_i$ from the marks, obtain the affine
+node's projection $\pi_{H_2}(f_0)=-\theta$ as forced by $\pi_{H_2}(R_{\mathrm{reg}})=0$, verify the
+null-vector relation $\widehat{C}\,\mathbf{m}=0$, read the mobile brane off as the pure-$H_0$
+radical, and tell the vanishing wrapped \emph{area} at the orbifold point from the finite brane
+\emph{tension} there. That is the charge dictionary promised at the
+outset,~\eqref{eq:V5-deliverable}: the fractional classes span the
+rank-$(r{+}1)$ point-and-curve lattice, their wrapped projections obey the affine-root
+relation, and the wrapped $H_2$ sublattice carries Chapter~4's intersection form.
+The marks span the radical. Four limits of this calculation remain.
+
+First, the tension. The main line controls only the geometric area term $\propto
+\operatorname{vol}(C_a)\propto\zeta_a^{\mathbb{R}}$, which vanishes as the cycle collapses; the
+\emph{full} tension does not. The collapsed cycle keeps a $B$-period (the half-integer value for
+$A_1$) and the brane carries induced lower charges, so the BPS central charge
+$Z_i\sim\int_{C}(B+iJ)+(\text{induced})+\cdots$ is finite there: ``stuck'' is the localization of
+the conserved twisted charge at the fixed point, a finite tension, not tensionlessness. The exact
+$Z_i$ with all normalizations is a stringy refinement living in Volumes~III and~IV, and the
+probe caveat of Chapter~1 stands: the probe reads the holomorphic charge
+while the full metric and tension are leading classical statements, corrected at finite $\alpha'$
+and $g_s$.
+
+Second, the categorical statement. The optional \S\ref{sec:V5-derived} derives the Ext-quiver and
+the Euler-form $=$ affine-Cartan identity and works the $A_1$ K-theory calculation in full, but
+the derived McKay \emph{equivalence} is quoted, not proved, its proof routed to Volume~V and the
+K-theory refining the homology to Volume~II. The main-line charge arithmetic follows
+from homology and the Chapter~3--4 data alone.
+
+Third, a distinction not to blur. The wrapped branes here are \emph{probe constituents}, pieces of
+the probe brane whose worldvolume gauge theory is the quiver of Chapters~2--3. They are not
+spacetime states: the enhanced ADE gauge symmetry that arises when a wrapped brane becomes a
+massless \emph{spacetime} particle as a cycle shrinks, the W-bosons of geometric engineering, is a
+different construction with its home in Volume~IX. The two share the ADE label but are physically
+distinct; this chapter is about the worldvolume side.
+
+Finally, the construction here uses ordinary finite $SU(2)$ orbifolds, for which nontrivial
+discrete torsion does not occur. Chapter~9 changes the orbifold class, for example to a
+suitable finite $SU(3)$ action with nontrivial $H^2(\Gamma,U(1))$. There the Chan--Paton
+representations are projective and the quiver and charge dictionary change.
+
+\section*{Status and sources}
+\addcontentsline{toc}{section}{Status and sources}
+\markboth{Status and sources}{Status and sources}
+{\footnotesize
+\noindent The evidence-code tags (\ec{WS} physical worldsheet derivation, \ec{MATH} cited mathematical theorem), the
+convention pointers, and the source anchors are collected here, keyed by section. The chapter gives the geometric identity of the fractional brane of Chapter~2 on the
+resolved ALE space of Chapter~4: a wrapped D-brane on an exceptional cycle (the fractional
+branes spanning $H_0\oplus H_2$ with affine-root wrapped projections, the affine node projecting to $-\theta$, the
+marks-weighted regular brane the pure-$H_0$ mobile D3), after
+\textcite{Diaconescu:1999dt} (boundary states $\leftrightarrow$ branes on holomorphic cycles)
+and the fractional-brane / wrapped-brane analyses of \textcite{Bertolini:2001qa}, read through
+the probe of \textcite{Douglas:1996sw}. It recalls Chapter~2 (operational fractional brane,
+orbifold action), Chapter~3 (McKay quiver, marks, adjacency, McKay multiplicities), and Chapter~4 (exceptional
+cycles and intersection form, resolution and discrete data). The charge-lattice arithmetic (the affine Cartan as
+the charge Euler form, its radical the marks, the regular brane's zero net wrapped charge, the
+finite Cartan determinant and the $(-2)$-curve intersection form, the geometric area term
+$\propto\zeta$, and the affine-node projection $\pi_{H_2}(f_0)=-\theta$) follows from the stated charge dictionary and the explicit finite examples.
+
+\medskip\noindent\textsf{\textcolor{RoyalBlue}{\textbf{\S\ref{sec:V5-intro}\enspace What is left to say.}}}\enspace
+Framing: the mismatch of $r{+}1$ fractional branes against $r$ curves, the recall box, and the
+chapter's deliverable~\eqref{eq:V5-deliverable} (the charge dictionary previewed here, derived in
+\S\ref{sec:V5-charge}; orbifold action, McKay multiplicities, resolution and discrete data).
+
+\medskip\noindent\textsf{\textcolor{RoyalBlue}{\textbf{\S\ref{sec:V5-threefaces}\enspace The first puzzle.}}}\enspace
+The mismatch $r{+}1$ branes versus $r$ curves and the naive dictionary~\eqref{eq:V5-naive},
+killed on the spot by the $A_1$ affine Cartan (the radical is $(1,1)$, not
+$f_0$)~\eqref{eq:V5-A1cartan-puzzle}--\eqref{eq:V5-A1null-puzzle}; the three-face table with the
+regular decomposition~\eqref{eq:V5-regdecomp} (Figure~\ref{fig:V5-threefaces}). The first two
+faces recalled from Chapter~2, the geometric face the new content. No standalone claim-atom; sets
+up Q1/Q4.
+
+\medskip\noindent\textsf{\textcolor{RoyalBlue}{\textbf{\S\ref{sec:V5-wrapped}\enspace The wrapped-brane identity.}}}\enspace
+By dimension counting~\eqref{eq:V5-dimcount} the general rule fractional $Dp=D(p{+}2)$ on a
+compact $2$-cycle~\eqref{eq:V5-general}, so a D5 for the D3 probe; the ALE compact homology
+$H_0\oplus H_2$ with $H_4=0$~\eqref{eq:V5-homology} forcing the $2$-cycle; the Wess--Zumino
+induced point charge~\eqref{eq:V5-wz}--\eqref{eq:V5-induced} making the wrapped D5 a charge
+mixture; and the mobile D3 the marks-weighted regular brane~\eqref{eq:V5-mobile} (the affine-node
+wrapped charge $-\theta$, not pure $H_0$, previewed here and derived in \S\ref{sec:V5-charge}):
+(source-backed physical dictionary, without a worldsheet derivation here) (orbifold action, McKay multiplicities, resolution and discrete data;
+\textcite{Diaconescu:1999dt}, \textcite{Bertolini:2001qa}; the conifold template
+\textcite{Klebanov:2000hb}). The trivial-node / mobile-D3 distinction and the homology rank are
+This files (the
+precise sense of ``wraps a collapsed cycle'': a $D(p{+}2)$ on a $2$-cycle, $p$-dependent; a
+definite charge; a probe constituent, not a spacetime gauge boson).
+
+\medskip\noindent\textsf{\textcolor{RoyalBlue}{\textbf{\S\ref{sec:V5-charge}\enspace The charge lattice.}}}\enspace
+The charge lattice $H_0\oplus H_2$ of rank $r{+}1$~\eqref{eq:V5-lattice}; the finite-node
+convention~\eqref{eq:V5-conv} forcing the affine-node projection $\pi_{H_2}(f_0)=-\theta$ via
+$\pi_{H_2}(R_{\mathrm{reg}})=0$~\eqref{eq:V5-proj}; the charge Euler form $=$ affine
+Cartan~\eqref{eq:V5-euler}; the affine-root relation~\eqref{eq:V5-rootrel} giving the radical $=$
+the marks $=$ the mobile D3~\eqref{eq:V5-regnull}--\eqref{eq:V5-radical}; the non-degenerate
+quotient $=$ the finite Cartan $=$ minus the intersection
+form~\eqref{eq:V5-finite}--\eqref{eq:V5-split}: \ec{MATH} for the conditional lattice algebra (McKay multiplicities, resolution and discrete data). The identification of this homological group with the full physical charge lattice is a separate physical premise with integral refinements. The finite lattice algebra is $\widehat{C}=2I-a$,
+$\widehat{C}\,\mathbf{m}=0$, $\det\widehat{C}=0$, $\mathbf{m}^{\mathsf T}\widehat{C}=0$,
+$\det C^{\,\mathrm{fin}}=$ ADE index, the $(-2)$-curves. The cycle lattice is the wrapped
+sublattice, not the whole charge lattice.
+
+\medskip\noindent\textsf{\textcolor{RoyalBlue}{\textbf{\S\ref{sec:V5-tension}\enspace Tension and ``stuck.''}}}\enspace
+The geometric area term $T_{\mathrm{D}5}\operatorname{vol}(C_a)\propto\zeta_a^{\mathbb{R}}\to0$
+at the orbifold point~\eqref{eq:V5-area}, against the finite full BPS tension $|Z_i|$ with
+$Z_i(t)=q_{0,i}+\sum_a q_{a,i}t_a+\cdots$~\eqref{eq:V5-Z} (area part $\sum_a q_{a,i}j_a\to0$,
+$b_a$ and induced charges remaining); the regular brane's twisted charge cancels by
+$\chi_{\mathrm{reg}}(g{\neq}e)=0$~\eqref{eq:V5-twistcancel}; ``stuck'' $=$ twisted-charge
+localization, not tensionlessness: (\ec{MATH} only for the conditional area limit; the area/FI identification and full tension are physical premises; \ec{WS} only for the recalled twisted-sector charge). The area term's vanishing at $\zeta=0$ is
+evaluated, and only the area term: the full tension is finite there,
+the honest gap, with no ``full tension $=0$'' check. The mass dimensions $[T_{\mathrm{D}5}]+[\operatorname{vol}]=[\text{tension}_{4d}]$
+are in the dimensional and consistency checks.
+
+\medskip\noindent\textsf{\textcolor{RoyalBlue}{\textbf{\S\ref{sec:V5-spine}\enspace The charge descriptions.}}}\enspace
+The fixed-charge invariant~\eqref{eq:V5-invariant} ($\Gamma_i$ fixed, $Z_i(t)$ varying, the
+description varying); the twisted boundary state (orbifold point) $\leftrightarrow$ the
+large-radius brane (projection $C_a$ for a nontrivial node, $-\theta$ for the affine node) as the
+matched conserved class across $\zeta$~\eqref{eq:V5-spine}, the brane-level McKay dictionary, a
+charge-preserving continuation
+(the precise derived statement is \S\ref{sec:V5-derived}), not a literal naive D5 on a curve:
+(source-backed continuation; \ec{WS} applies to the orbifold boundary state)
+(\textcite{Diaconescu:1999dt}; McKay multiplicities; recall orbifold CFT and boundary states for the boundary-state side, home
+Vol.~II/II). The continuation statement is qualitative (no separate machine check); its
+consistency is the $\operatorname{Ext}$-quiver of~\S\ref{sec:V5-derived}.
+
+\medskip\noindent\textsf{\textcolor{RoyalBlue}{\textbf{\S\ref{sec:V5-examples}\enspace Worked $A_1$ and $D_4$.}}}\enspace
+The two worked instances, \ec{MATH} for the displayed arithmetic (McKay multiplicities, resolution and discrete data): $A_1=\mathbb{C}^2/\mathbb{Z}_2$
+(two fractional types, the affine Cartan $\bigl(\begin{smallmatrix}2&-2\\-2&2\end{smallmatrix}\bigr)$
+with radical $(1,1)$, the single $(-2)$-curve, $\det C^{\,\mathrm{fin}}=2$, the regular brane the
+mobile-D3 charge)~\eqref{eq:V5-A1frac}--\eqref{eq:V5-A1reg}; and $D_4=\mathbb{C}^2/Q_8$ (five types,
+six regular constituents, eight Chan--Paton dimensions,
+the mark-$2$ central node, $\sum(\dim R_i)^2=8$, four $D_4$ curves, $\det C^{\,\mathrm{fin}}=4$,
+the regular brane $f_0{+}f_1{+}f_2{+}f_3{+}2f_{\text{centre}}$)~\eqref{eq:V5-D4reg}--\eqref{eq:V5-D4mobile}.
+The identities hold in the three finite examples ($\mathbb{Z}_2$, $\mathbb{Z}_3$, $Q_8$)
+by using the McKay and intersection data of Chapters~3 and~4.
+
+\medskip\noindent\textsf{\textcolor{RoyalBlue}{\textbf{\S\ref{sec:V5-derived}\enspace D-brane charges and the derived category.}}}\enspace
+K-theory as the decategorified charge, the Chern-character image~\eqref{eq:V5-chern} ($\to$
+Vol.~III; \textcite{Minasian:1997mm}, \textcite{Witten:1998cd}), and the bounded derived category
+$D^b(\mathrm{coh}\,X)$ as the full brane data: the Euler pairing~\eqref{eq:V5-euler-cat} of the
+simple objects $S_i$ (with $\dim\operatorname{Ext}^{0}=\dim\operatorname{Ext}^{2}=\delta_{ij}$ by
+Serre duality on the CY${}_2$ surface and $\dim\operatorname{Ext}^{1}=a_{ij}$~\eqref{eq:V5-ext})
+\emph{equals} the affine Cartan matrix $\widehat{C}=2\delta-a$~\eqref{eq:V5-eulercartan}; the
+derived McKay equivalence $D^b_\Gamma(\mathbb{C}^2)\simeq D^b(X)$~\eqref{eq:V5-derivedmckay}
+($S_i\leftrightarrow F_i$ in a chosen heart; a regular-class cluster with its module structure
+maps to $\mathcal{O}_p$); and the worked $A_1$
+K-theory calculation, the exact sequence $0\to\mathcal{O}_C(-1)\to\mathcal{O}_C\to\mathcal{O}_p\to0$
+giving $[\mathcal{O}_p]=[F_1]+[F_0]$~\eqref{eq:V5-A1ktheory} and the Chern characters
+$\operatorname{ch}(F_1)=[C]+[p]$, $\operatorname{ch}(F_0)=-[C]$~\eqref{eq:V5-A1ch}: \ec{MATH} only for the exact-sequence, conditional Euler-sum, and quoted derived-equivalence statements; the physical K-theory/B-brane identification and stability remain separate unclassified premises (\textcite{Bridgeland:2001xf}; the B-brane formulation \textcite{Aspinwall:2004jr};
+the surface derived McKay correspondence, home Vol.~V ch.~6). The derived equivalence is quoted, not proved; the
+$\operatorname{Ext}$-quiver $=$ affine Dynkin / Euler form $=$ affine Cartan consistency is
+evaluated, not a proof of the
+equivalence. The shift rule $[E[1]]=-[E]$ and additivity in exact sequences are the two K-theory
+facts used. This files (K-theory $=$ the charge / the decategorified class;
+the derived category retains maps and $\operatorname{Ext}$ beyond the charge; the charge is not the
+complete information).
+
+\medskip\noindent\textsf{\textcolor{RoyalBlue}{\textbf{\S\ref{sec:V5-honest}\enspace What it does and does not give.}}}\enspace
+The full tension finite at the orbifold point (the exact central charge $\to$ Vol.~III/IV; the
+probe $\alpha'/g_s$ caveat, the stated distinction from Chapter~1); the derived equivalence quoted
+not proved (the surface derived McKay correspondence, Vol.~V); the probe-constituent (worldvolume) versus
+geometric-engineering (spacetime) distinction, enhanced ADE gauge symmetry deferred to Volume~IX.
+
+\par}
+
+\section*{References}
+\addcontentsline{toc}{section}{References}
+\markboth{References}{References}
+\printbibliography[heading=none]

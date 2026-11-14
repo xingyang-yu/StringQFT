@@ -1,0 +1,45 @@
+\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth,
+  every node/.style={font=\footnotesize}]
+  % The local ruling: the base is represented by its one-dimensional projection.
+  \draw[rounded corners=2mm,fill=RoyalBlue!3,draw=RoyalBlue!45]
+    (0,0.15) rectangle (6.25,4.75);
+  \node[font=\small\bfseries,anchor=west] at (0.22,4.46)
+    {Local $F_0=\mathbb P^1_b\times\mathbb P^1_f$};
+  \draw[RoyalBlue,very thick] (0.78,1.45) -- (5.55,1.45);
+  \fill[RoyalBlue] (0.78,1.45) circle (1.5pt);
+  \fill[RoyalBlue] (5.55,1.45) circle (1.5pt);
+  \node[RoyalBlue,below] at (3.15,1.43)
+    {$b$: $A_b\sim4\log x$, $|Q_b|\propto(\epsilon\Lambda)^4$};
+  \foreach \x in {1.32,3.15,5.02} {
+    \draw[BrickRed,thick] (\x,2.55) ellipse [x radius=0.34,y radius=0.72];
+    \draw[BrickRed!65] (\x,2.55) -- (\x,1.46);
+  }
+  \node[BrickRed,anchor=west] at (0.34,3.70)
+    {$f$: $T_f=\epsilon a_W\to0$};
+  \draw[->,BrickRed,thick] (3.55,2.65) -- (5.38,3.18);
+  \node[BrickRed,anchor=east,align=right] at (5.90,3.65)
+    {D2 on $f$\\$M_W=a_W$ fixed};
+  \node[align=center] at (3.1,0.48)
+    {base grows in string units; fiber contracts};
+
+  % Asymptotic logarithmic energy chart. Levels are order data, not a metric scale.
+  \draw[rounded corners=2mm,fill=Gray!5,draw=Gray!50]
+    (6.55,0.15) rectangle (13.15,4.75);
+  \node[font=\small\bfseries] at (9.85,4.46)
+    {Finite-energy scale chart};
+  \draw[->,thick] (7.20,0.62) -- (7.20,4.05);
+  \node[rotate=90] at (6.87,2.37) {$\log E$};
+  \foreach \y in {0.95,2.10,3.08,3.94} {
+    \draw[thick] (7.08,\y) -- (7.43,\y);
+  }
+  \node[anchor=west,BrickRed] at (7.55,0.95)
+    {$a_W,\Lambda$ fixed};
+  \node[anchor=west,RoyalBlue] at (7.55,2.10)
+    {$M_{KK,b}\sim M_s/\sqrt{\log x}\to\infty$};
+  \node[anchor=west] at (7.55,3.08)
+    {$M_s,\ M_{D0}\to\infty$};
+  \node[anchor=west] at (7.55,3.94)
+    {$M_{D2,b}\sim M_s\log x\to\infty$};
+  \node[anchor=west,black!70] at (7.55,0.40)
+    {bulk gap/coupling: separate condition};
+\end{tikzpicture}

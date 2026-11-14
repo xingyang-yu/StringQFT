@@ -1,0 +1,17 @@
+\begin{tikzpicture}[x=1cm,y=1cm,>=stealth,
+  box/.style={draw=blue!55!black,rounded corners=2pt,fill=blue!4,
+              text width=2.7cm,minimum height=1.15cm,align=center,
+              inner sep=3pt,font=\small},
+  arrow/.style={->,thick,blue!65!black}]
+\node[box] (field) at (0,2.0) {bulk fields\\metric and forms};
+\node[box] (source) at (3.7,2.0) {charged D3 or M2\\warp factor $H(r)$};
+\node[box] (flux) at (7.4,2.0) {electric flux\\classical radius $R$};
+\node[box] (control) at (0,0) {classical bulk control\\$g_{\mathrm s}N\gg1$, $g_{\mathrm s}\ll1$};
+\node[box] (limit) at (3.7,0) {low-energy limit\\$E\ell_s\to0$};
+\node[box] (circle) at (7.4,0) {physical circle\\$2\pi R_{10}$};
+\draw[arrow] (field.east) -- (source.west);
+\draw[arrow] (source.east) -- (flux.west);
+\draw[arrow] (flux.south) -- (circle.north);
+\draw[arrow] (source.south) -- (limit.north);
+\draw[arrow] (limit.west) -- (control.east);
+\end{tikzpicture}

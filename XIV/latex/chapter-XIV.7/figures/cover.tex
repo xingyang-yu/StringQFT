@@ -1,0 +1,14 @@
+\begin{tikzpicture}[>=Latex,
+  obj/.style={draw=black!45,rounded corners=2pt,inner xsep=7pt,inner ysep=5pt,font=\small,align=center}]
+ \node[obj] (parent) at (0,0) {$P_1=0$\\$(u,v,w,s)$};
+ \node[obj] (blow) at (4.25,0) {$P_{\rm b}=0$\\$(u',v',w')$};
+ \node[obj,draw=RoyalBlue!75] (child) at (8.5,0) {$X:\ z^2=F$\\$(u',v',z)$};
+ \node[obj] (y) at (8.5,-2.15) {$Y:\ [u':v']$};
+ \node[obj] (base) at (8.5,-3.65) {$B:\ [X_0:\cdots:X_3]$};
+ \draw[->,thick] (parent.east) -- node[above,font=\small] {$(su,v,sw)$} (blow.west);
+ \draw[->,thick] (blow.east) -- node[above,font=\small] {add $c_4v'^4$}
+       node[below=2pt,font=\small] {set $z$} (child.west);
+ \draw[->,thick,RoyalBlue] (child) -- node[left,font=\small,black] {$\pi$: degree two} (y);
+ \draw[->,thick] (y) -- node[left,font=\small] {$p$: $\mathbb P^1$ bundle} (base);
+ \draw[->,thick,black!65] (parent) |- node[pos=.37,left,font=\small,black] {parent fibration} (base.west);
+\end{tikzpicture}

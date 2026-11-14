@@ -1,0 +1,43 @@
+{
+  "version": "volume-v-gv-v1",
+  "citation": "V.8.3–V.8.4",
+  "conventions": "Connected positive-degree GW coefficients on one free ray. Rows g=0..G, columns d=1..D, lambda=scale*u, scale positive. Exact integers or rational strings, no floats.",
+  "tools": [
+    {
+      "name": "gv_forward",
+      "command": ["python", "tool.py", "forward"],
+      "description": "Compute connected rational GW coefficients from primitive input. Omitted entries are zero.",
+      "inputSchema": {
+        "type": "object", "additionalProperties": false,
+        "required": ["degree", "genus", "scale", "primitives"],
+        "properties": {
+          "degree": {"type": "integer", "minimum": 1, "maximum": 6},
+          "genus": {"type": "integer", "minimum": 0, "maximum": 5},
+          "scale": {"type": ["string", "integer"]},
+          "primitives": {"type": "array", "maxItems": 36, "items": {
+            "type": "object", "additionalProperties": false, "required": ["degree", "genus", "value"],
+            "properties": {"degree": {"type": "integer", "minimum": 1, "maximum": 6},
+                           "genus": {"type": "integer", "minimum": 0, "maximum": 5},
+                           "value": {"type": ["string", "integer"]}}
+          }}
+        }
+      },
+      "output_fields": ["gw"]
+    },
+    {
+      "name": "gv_inverse",
+      "command": ["python", "tool.py", "inverse"],
+      "description": "Invert a rectangular GW table, identify noninteger primitive candidates and verify by exact forward replay.",
+      "inputSchema": {
+        "type": "object", "additionalProperties": false, "required": ["scale", "gw"],
+        "properties": {
+          "scale": {"type": ["string", "integer"]},
+          "gw": {"type": "array", "minItems": 1, "maxItems": 6,
+                 "items": {"type": "array", "minItems": 1, "maxItems": 6,
+                           "items": {"type": ["string", "integer"]}}}
+        }
+      },
+      "output_fields": ["primitives", "noninteger_positions", "forward_roundtrip"]
+    }
+  ]
+}

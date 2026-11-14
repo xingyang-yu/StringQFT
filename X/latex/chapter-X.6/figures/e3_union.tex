@@ -1,0 +1,44 @@
+\begin{tikzpicture}[x=0.75cm,y=0.75cm,>=stealth,every node/.style={font=\scriptsize}]
+\definecolor{eRed}{RGB}{190,48,46}
+\definecolor{eBlue}{RGB}{44,91,190}
+\definecolor{eGreen}{RGB}{35,135,81}
+\node[font=\small] at (-3.5,2.45) {(a) three opposite pairs};
+\node[font=\small] at (3.5,2.45) {(b) two balanced Y subwebs};
+\begin{scope}[shift={(-3.5,0.9)}]
+\draw[eRed,very thick] (-1.2,1.2)--(1.2,-1.2);
+\draw[eBlue,very thick] (0,1.2)--(0,-1.2);
+\draw[eGreen,very thick] (-1.2,0)--(1.2,0);
+\foreach \x/\y in {-1.2/1.2,0/1.2,-1.2/0,1.2/0,0/-1.2,1.2/-1.2}
+ \draw[fill=white] (\x,\y) circle (0.10);
+\end{scope}
+\begin{scope}[shift={(3.5,0.9)}]
+\draw[eRed,very thick] (-1.2,1.2)--(0,0)--(1.2,0);
+\draw[eRed,very thick] (0,0)--(0,-1.2);
+\draw[eBlue,very thick] (0,1.2)--(0,0)--(1.2,-1.2);
+\draw[eBlue,very thick] (-1.2,0)--(0,0);
+\foreach \x/\y in {-1.2/1.2,0/1.2,-1.2/0,1.2/0,0/-1.2,1.2/-1.2}
+ \draw[fill=white] (\x,\y) circle (0.10);
+\end{scope}
+\node[align=center] at (0,-0.72) {same six endpoints};
+\node[align=center] at (0,-1.12) {red $(1,-1)$; blue $(0,1)$; green $(1,0)$ in (a)};
+\begin{scope}[shift={(-3.5,-2.15)}]
+\coordinate (A) at (-0.9,0.55); \coordinate (B) at (0.9,0.55); \coordinate (C) at (0,-0.55);
+\draw[thick] (A)--(B)--(C)--(A);
+\foreach \p in {A,B,C} \node[circle,draw,fill=white,minimum size=5.5mm] at (\p) {$1$};
+\node at (0,-1.15) {triangle, $\dim_{\mathbb H}=2$};
+\end{scope}
+\begin{scope}[shift={(3.5,-2.15)}]
+\draw[thick] (-0.85,0.12)--(0.85,0.12);
+\draw[thick] (-0.85,-0.12)--(0.85,-0.12);
+\node[circle,draw,fill=white,minimum size=5.5mm] at (-0.85,0) {$1$};
+\node[circle,draw,fill=white,minimum size=5.5mm] at (0.85,0) {$1$};
+\node at (0,-1.15) {double link, $\dim_{\mathbb H}=1$};
+\end{scope}
+\node[align=center] at (0,-3.88) {dual subdivision after generic displacement};
+\foreach \left/\right in {-0.7/-0.08,0.08/0.7}{
+ \draw[eRed,thick] (\left,-4.17)--(\right,-4.17) (\left,-4.65)--(\right,-4.65);
+ \draw[eBlue,thick] (\left,-4.17)--(\left,-4.65) (\right,-4.17)--(\right,-4.65);
+}
+\node at (2.65,-4.4) {$SI=1+1=2$};
+\node at (0,-5.1) {$\mathcal C_{A_2}\cup_{\{0\}}\mathcal C_{A_1}$};
+\end{tikzpicture}

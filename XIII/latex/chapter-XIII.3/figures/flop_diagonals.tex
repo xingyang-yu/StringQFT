@@ -1,0 +1,36 @@
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+  \foreach \dx/\flopped in {0/0,5.2/1}{
+    \begin{scope}[shift={(\dx,0)}]
+      \coordinate (o) at (0,0);
+      \coordinate (l) at (1.2,0);
+      \coordinate (r) at (0,1.2);
+      \coordinate (e) at (1.2,1.2);
+      \draw[gray] (o)--(l)--(e)--(r)--cycle;
+      \ifnum\flopped=0
+        \draw[BrickRed,very thick] (o)--(e);
+      \else
+        \draw[NavyBlue,very thick] (l)--(r);
+      \fi
+      \foreach \p/\pos/\n in {o/below left/O,l/below right/L,r/above left/R,e/above right/E}
+        \fill (\p) circle (1.5pt) node[\pos] {$\n$};
+    \end{scope}
+    \begin{scope}[shift={(\dx,-2.35)}]
+      \coordinate (o) at (0,0);
+      \coordinate (b) at (-1.2,0);
+      \coordinate (e) at (1.2,1.2);
+      \coordinate (r) at (0,1.2);
+      \draw[gray] (o)--(e)--(r)--(b)--cycle;
+      \ifnum\flopped=0
+        \draw[BrickRed,very thick] (o)--(r);
+      \else
+        \draw[NavyBlue,very thick] (e)--(b);
+      \fi
+      \foreach \p/\pos/\n in {o/below right/O,b/below left/B,r/above left/R,e/above right/E}
+        \fill (\p) circle (1.5pt) node[\pos] {$\n$};
+    \end{scope}
+  }
+  \draw[-{Stealth},thick] (2.1,.6)--(3.6,.6)
+    node[midway,above] {$m=a$};
+  \draw[-{Stealth},thick] (2.1,-1.75)--(3.6,-1.75)
+    node[midway,above] {$m=-a$};
+\end{tikzpicture}

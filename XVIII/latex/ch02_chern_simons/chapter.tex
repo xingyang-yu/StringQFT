@@ -1,0 +1,362 @@
+\chapter{Open A-model on $T^*M$: Chern--Simons theory}
+\label{ch:XII2}
+
+A Chern--Simons gauge field is a one-form on a three-manifold. In the open A-model on $T^*M$, the same one-form is a ghost-number-one boundary string field. This identification is more than a match of state spaces. The cyclic order of three boundary insertions produces the nonabelian cubic interaction, while the two-string pairing supplies the kinetic term. Together they assemble the Chern--Simons action.
+
+We take $M$ to be a closed oriented three-manifold and put $N$ zero-section branes on it, with a flat unitary reference bundle $E$ and $B=0$. Chapter~1 identified the reduced open-string field complex with $\Omega^\bullet(M,\operatorname{End}E)$ and its integrated strip with the propagator on nonharmonic forms. Here we use those ingredients to construct the gauge action. We then ask which further quantum information is needed to compute a partition function. The answer will involve a shifted coupling and a choice of two-framing. Neither follows by varying the classical action.
+
+The compact calculation in this chapter concerns $SU(2)$ Chern--Simons theory at positive integer level. It is an additional quantum field-theory input, connected to the worldsheet construction by the action and coupling dictionary. The local $U(N)$ brane action by itself does not determine its global quantum completion. Chapters~3 and~4 will develop Wilson loops and large-$N$ relations; the present chapter supplies the gauge and framing conventions they need.
+
+\section{How a boundary vertex becomes a gauge interaction}
+\label{sec:XII2-vertex}
+
+The low-lying ghost-one string field is $\Psi=\chi^a A_a(q)$. The zero modes $\chi^a$ behave as anticommuting basis one-forms, so $A=A_a\,dq^a$ is an $\operatorname{End}E$-valued one-form. The boundary product combines exterior multiplication with ordered matrix multiplication. For three possibly different fields, the disk correlator has the form
+\begin{equation}
+ \int d^3q\,d^3\chi\,\operatorname{Tr}
+ [ (\chi^a A_a)(\chi^b B_b)(\chi^c C_c)]
+ =\int_M\operatorname{Tr}(A\wedge B\wedge C),
+ \qquad \int d^3\chi\,\chi^1\chi^2\chi^3=1.
+ \label{eq:XII2-ordered}
+\end{equation}
+The right-hand side retains the boundary order. Exchanging two insertions changes both an exterior sign and the matrix order. The sourced worldsheet identification and cyclic action are needed to turn this formal zero-mode integral into a string interaction.
+
+One small matrix calculation shows why order matters. Put $H=\operatorname{diag}(1,-1)$ and let $E_{12},E_{21}$ be the elementary $2\times2$ matrices. On a unit-period coordinate chart with orientation $dx\wedge dy\wedge dz$, choose three polarized insertions
+\begin{equation}
+ A_1=aH\,dx,\qquad A_2=bE_{12}\,dy,\qquad
+ A_3=cE_{21}\,dz.
+ \label{eq:XII2-polarized}
+\end{equation}
+Since $\operatorname{Tr}(HE_{12}E_{21})=1$, their single ordered vertex is $abc$. If instead $A=A_1+A_2+A_3$ is one field, expansion of $\operatorname{Tr}(A^3)$ includes all six permutations. Exterior signs and matrix commutators combine to give
+\begin{equation}
+ \operatorname{Tr}(A^3)=3\operatorname{Tr}
+ \bigl(A_x[A_y,A_z]\bigr)\,dx\wedge dy\wedge dz
+ =6abc\,dx\wedge dy\wedge dz.
+ \label{eq:XII2-six}
+\end{equation}
+Replacing the matrices by commuting numbers would set this cubic to zero. The factor six also explains why one polarized disk vertex must not be identified with the full cubic polynomial.
+
+It is useful to account for the six terms rather than absorb them into the notation $A^3$. The three cyclic words $HE_{12}E_{21}$, $E_{12}E_{21}H$ and $E_{21}HE_{12}$ have trace $+1$ and preserve the orientation of $dx\wedge dy\wedge dz$. The other three words have trace $-1$ and reverse that orientation. Thus every term contributes $+abc$ to the oriented volume form. A cyclic disk vertex chooses one boundary order; the polynomial $\operatorname{Tr}(A^3)$ substitutes the same sum $A_1+A_2+A_3$ into all three slots. This distinction is also why the noncommutative Chan--Paton product is a structural part of the gauge interaction.
+
+\input{figures/ordered_disk.tex}
+
+The cyclic open-string field action supplies a quadratic coefficient $1/2$ and a cubic coefficient $1/3$. With $Q=d_E$, its reduced functional is
+\begin{equation}
+ \begin{gathered}
+ I[A]=\int_M\operatorname{Tr}
+ \left(\frac12 A\wedge d_E A+\frac13 A^3\right),\\
+ S_k[A]=\frac{k}{2\pi}I[A]
+ =\frac{k}{4\pi}\int_M\operatorname{Tr}
+ \left(A\wedge d_E A+\frac23 A^3\right).
+ \end{gathered}
+ \label{eq:XII2-action}
+\end{equation}
+Thus the coefficient of $I$ is $\kappa=k/(2\pi)$, where $k$ is the bare level. The matrix example has $dA=0$ and $I[A]=2abc$. It tests the cubic normalization but cannot measure the kinetic coefficient; the latter comes from the sourced two-string pairing. For a nonzero flat reference connection, $d_E$ acts on fluctuations and the full action also retains the reference value and global bundle information.
+
+The two terms in $I$ have different jobs. The pairing $\int_M\operatorname{Tr}(A\wedge d_EA)$ connects two off-shell one-forms and supplies the inverse kinetic operator after gauge fixing. The ordered product $\int_M\operatorname{Tr}(A^3)$ joins three such fields. Degree counting selects both: $A\wedge d_EA$ and $A^3$ are three-forms and can be integrated over $M$. The one-form field itself is not replaced by its cohomology class before these operations are formed. In particular, the nonharmonic field modes whose propagator was derived in Chapter~1 can appear between the cubic vertices. This is the concrete sense in which the worldsheet product constructs a field theory rather than just a finite vector space of states.
+
+We use the formal matrix connection $A$, fundamental trace and $F=dA+A^2$. The polynomial witness uses complex matrices and therefore does not choose a compact integration contour. For a comparison written with a Hermitian connection $A_H$ and $A=-iA_H$, the trace polynomial becomes $-\operatorname{Tr}(A_HdA_H-2iA_H^3/3)$. Its overall minus must travel with the corresponding level and orientation convention. The positive-level quantum formulas below use one fixed sourced convention; they are not deduced from a Hermiticity label in another presentation.
+
+\section{Flatness, finite gauge changes and the center}
+\label{sec:XII2-gauge}
+
+What equation does the action impose? For $\operatorname{CS}_3(A)=\operatorname{Tr}(A\,dA+2A^3/3)$, the graded product rule and cyclic trace give
+\begin{equation}
+ \delta\operatorname{CS}_3(A)
+ =2\operatorname{Tr}(\delta A\wedge F)
+ -d\operatorname{Tr}(A\wedge\delta A),
+ \qquad F=dA+A^2.
+ \label{eq:XII2-variation}
+\end{equation}
+To see the origin of the total derivative, vary the two pieces separately. Integration by parts is encoded in
+\begin{equation}
+ \delta\operatorname{Tr}(A\wedge dA)
+ =\operatorname{Tr}(\delta A\wedge dA+A\wedge d\delta A)
+ =2\operatorname{Tr}(\delta A\wedge dA)
+ -d\operatorname{Tr}(A\wedge\delta A).
+ \label{eq:XII2-quadratic-variation}
+\end{equation}
+For the cubic piece, cyclically moving a degree-one variation past two degree-one factors gives no sign, so $\delta\operatorname{Tr}(A^3)=3\operatorname{Tr}(\delta A\wedge A^2)$. These two calculations produce~\eqref{eq:XII2-variation}, including its boundary term. The same graded multiplication gives $d_AF=dF+A\wedge F-F\wedge A=0$ from $F=dA+A^2$; this is the Bianchi identity used in the infinitesimal gauge argument.
+On closed $M$ the total derivative integrates to zero. Therefore
+\begin{equation}
+ \delta S_k=\frac{k}{2\pi}\int_M
+ \operatorname{Tr}(\delta A\wedge F),\qquad
+ k\ne0\quad\Longrightarrow\quad F=0
+ \label{eq:XII2-flat}
+\end{equation}
+for a nondegenerate trace pairing and unrestricted local variations. A manifold with boundary needs a boundary condition or boundary action. Infinitesimally, $\delta_\epsilon A=d_A\epsilon$, and $d_AF=0$ turns the variation into a total derivative. This local argument does not impose level quantization.
+
+The constant field from~\eqref{eq:XII2-polarized} illustrates the force of $A^2$. On the unit-period three-torus its curvature components are
+\begin{equation}
+ F_{xy}=2abE_{12},\qquad F_{yz}=bcH,\qquad
+ F_{zx}=2acE_{21}.
+ \label{eq:XII2-curvature}
+\end{equation}
+Although every derivative vanishes, the field is flat within this ansatz only if $ab=bc=ca=0$. The action is $S_k=kabc/\pi$, and differentiation of $I=2abc$ gives $(2bc,2ac,2ab)$. Contracting $\delta A$ with the three components of $F$ in~\eqref{eq:XII2-flat} produces the same coefficients. This is an off-shell algebraic example, not a classification of flat $SU(2)$ connections.
+
+For example, changing only $a$ gives $\delta A=\delta a\,Hdx$. Only the $dy\wedge dz$ curvature component contributes to the integral, and $\operatorname{Tr}(H\cdot bcH)=2bc$. Hence $\delta I=2bc\,\delta a$, exactly the derivative of $2abc$. The $b$ and $c$ variations work by the same oriented wedge pairing with $F_{zx}$ and $F_{xy}$. This calculation separates two statements that are easy to conflate: the field is constant in position, but its connection matrices fail to commute.
+
+\input{figures/torus_curvature.tex}
+
+A finite gauge transformation carries information that an infinitesimal one misses. Set $A^g=g^{-1}Ag+g^{-1}dg$ and $\theta=g^{-1}dg$. The Maurer--Cartan equation $d\theta=-\theta^2$ yields
+\begin{equation}
+ \operatorname{CS}_3(A^g)-\operatorname{CS}_3(A)
+ =-d\operatorname{Tr}(dg\,g^{-1}\wedge A)
+ -\frac13\operatorname{Tr}(\theta^3).
+ \label{eq:XII2-transgression}
+\end{equation}
+In particular, a pure gauge has $\operatorname{CS}_3(\theta)=-\operatorname{Tr}(\theta^3)/3$. For maps into $SU(N)$, $N\ge2$, define the winding orientation by
+\begin{equation}
+ w(g)=-\frac{1}{24\pi^2}\int_M\operatorname{Tr}(\theta^3)
+ \in\mathbb Z,\qquad
+ S_k[A^g]-S_k[A]=2\pi k\,w(g).
+ \label{eq:XII2-winding}
+\end{equation}
+The integrality is a topological input for the stated group and trace normalization. It makes $e^{iS_k}$ invariant for integer $k$. Neither the local variation nor the differential-form manipulation alone proves this integrality or settles other global gauge groups.
+
+There is a useful local $U(N)$ decomposition. Write $A=B+aI_N$ with $\operatorname{Tr}B=0$. In the cubic term, $\operatorname{Tr}(B\wedge B)$ is the trace of a commutator and vanishes; also $a\wedge a=0$. Consequently,
+\begin{equation}
+ \operatorname{CS}_3(B+aI_N)
+ =\operatorname{CS}_3(B)+N a\wedge da.
+ \label{eq:XII2-center}
+\end{equation}
+The quadratic cross terms vanish because $\operatorname{Tr}B=0$ and $d\operatorname{Tr}B=0$. The remaining central quadratic piece is $\operatorname{Tr}(I_N^2)a\wedge da=N a\wedge da$. In the cubic expansion the only possible term linear in $a$ is proportional to $a\wedge\operatorname{Tr}(B\wedge B)$, which is zero. This direct expansion fixes the coefficient for the charge-one central field without treating the quotient group as a product of independent quantum theories.
+The charge-one central generator is $I_N$, so its local coefficient is $Nk$. Normalizing that generator to $I_N/\sqrt N$ while still calling its charge one would change the question. Globally $U(N)=(SU(N)\times U(1))/\mathbb Z_N$; the quotient and line and spin choices prevent~\eqref{eq:XII2-center} from being a factorization of complete partition functions. The $SU(2)$ example below is a separately specified simple-group theory.
+
+\section{The empty disk is not an empty perturbation series}
+\label{sec:XII2-disks}
+
+The vanishing of smooth disk instantons is a sharp property of the zero section. On $T^*M$ let $\theta_{\rm can}=p_a\,dq^a$ and $\omega=d\theta_{\rm can}$. Because $\theta_{\rm can}$ restricts to zero on $M$, a smooth compact unpunctured $J$-holomorphic disk $u$ with boundary on $M$ obeys
+\begin{equation}
+ \int_Du^*\omega
+ =\int_{\partial D}u^*\theta_{\rm can}=0.
+ \label{eq:XII2-area}
+\end{equation}
+For compatible $J$, positivity of holomorphic area makes such a disk constant. Exactness and the boundary restriction, rather than noncompactness of $T^*M$, do the work. The statement concerns this class of smooth disks.
+
+The perturbation series also probes the boundaries of worldsheet moduli space. Two disk vertices can be joined by a long strip. Chapter~1 showed that the integrated strip becomes $d_E^*G$ on the complement of residual modes, even though a fixed-length kernel has a vanishing large-deformation limit. The worldsheet Ward identity, measure and sewing prescription used in that conclusion are imported from the selected open A-model construction. Thus~\eqref{eq:XII2-area} does not erase the sewn graphs. It also does not establish a full nonperturbative equivalence between the open string and quantum Chern--Simons theory.
+
+One positive Laplace eigenvalue $\lambda$ displays the mechanism without repeating the Hodge construction. In the low-lying form model of Chapter~1, write $L=a\Delta$ and $b=ad_E^*$, with $a>0$ tending to zero in the large-deformation limit. The strip-length integral has the scalar factor
+\begin{equation}
+ a\int_0^R e^{-a\lambda\ell}\,d\ell
+ =\frac{1-e^{-a\lambda R}}{\lambda}
+ \quad\longrightarrow_{R\to\infty}\quad\frac1\lambda.
+ \label{eq:XII2-strip-factor}
+\end{equation}
+At each fixed $R$, sending $a$ to zero instead gives zero. The two limits select different parts of moduli space. The long strip contributes an inverse eigenvalue when its full length range is included; a harmonic mode with $\lambda=0$ remains a residual field and receives no inverse. This elementary spectral comparison explains how a degeneration survives the smooth-disk argument, while the physical measure and sewing remain sourced premises.
+
+The topology of a sewn diagram can be read directly from its ribbon graph. Suppose a connected vacuum graph has $V$ cubic vertices, $E_{\rm g}$ propagator edges, $b$ index faces and ribbon genus $g$. A vertex from $I/u$ carries $u^{-1}$, a propagator carries $u$, and each closed index face carries $N$. Thickening the graph gives a surface retracting to it, hence
+\begin{equation}
+ V-E_{\rm g}=2-2g-b,\qquad
+ u^{E_{\rm g}-V}N^b=u^{2g-2+b}N^b.
+ \label{eq:XII2-ribbon}
+\end{equation}
+This counts powers only; no graph integral or symmetry factor has been evaluated. The subscript on $E_{\rm g}$ distinguishes the number of graph edges from the Chan--Paton bundle $E$.
+
+For the theta graph, $V=2$ and $E_{\rm g}=3$. Its cyclic orders can give either three faces on a sphere or one face on a torus. The corresponding powers are $uN^3$ and $uN$. Their equal $u$ power is fixed by the same abstract counts $E_{\rm g}-V=1$; their different $N$ powers remember the cyclic order at the vertices. This is the first reason ribbon structure matters for the large-$N$ discussion in Chapter~3. At the classical action match $u=u_0=2\pi/k$. The quantum expansion parameter introduced next is different.
+
+The face count can be reconstructed from half-edges rather than guessed from a drawing. Number the six darts $0,\ldots,5$ and pair opposite ends of edges by $\alpha=(03)(14)(25)$. A vertex permutation $\sigma$ records the cyclic order of the three incident darts at each vertex. Follow an index face by applying $\alpha$ and then $\sigma$, so its cycles are those of $\sigma\alpha$. The two choices in Figure~\ref{fig:XII2-ribbon-faces} give
+\begin{equation}
+ \begin{aligned}
+ \sigma_0=(012)(354)&:\quad \sigma_0\alpha=(05)(13)(24),\\
+ \sigma_1=(012)(345)&:\quad \sigma_1\alpha=(042315).
+ \end{aligned}
+ \label{eq:XII2-face-cycles}
+\end{equation}
+The first has three boundary cycles and the second has one. Capping those boundaries changes the genus through $2-2g=V-E_{\rm g}+b$. This procedure is the precise index-loop meaning of the powers $N^3$ and $N$.
+
+\input{figures/ribbon_faces.tex}
+
+\section{Three coupling symbols with different jobs}
+\label{sec:XII2-coupling}
+
+The coefficient in~\eqref{eq:XII2-action} gives a bare expansion variable when $k\ne0$,
+\begin{equation}
+ S_k=\frac{I}{u_0},\qquad u_0=\frac{2\pi}{k}.
+ \label{eq:XII2-bare}
+\end{equation}
+Matching a disk vertex fixes this number. A regulator and its phase enter a quantum path integral; they are not contained in that classical comparison. For compact positive-level $SU(N)$ theory, the sourced quantum result uses $K_{\rm eff}=k+h^\vee$ with $h^\vee=N$. In that convention $c_2(\mathrm{adj})=2N$, so $h^\vee=c_2(\mathrm{adj})/2$. We therefore keep three symbols distinct:
+\begin{equation}
+ u_0=\frac{2\pi}{k},\qquad
+ u=\frac{2\pi}{k+h^\vee},\qquad
+ x=iu,\qquad q=e^x.
+ \label{eq:XII2-couplings}
+\end{equation}
+The real $u$ and imaginary $x$ follow the sourced topological-string parameter translation. Neither is the physical type-II string coupling or the sigma-model deformation parameter of Chapter~1. The quantum shift does not instruct us to replace $k$ by $k+h^\vee$ in the bare action.
+
+The distinction can be expressed as a ratio,
+\begin{equation}
+ \frac{u}{u_0}=\frac{k}{k+h^\vee}.
+ \label{eq:XII2-ratio}
+\end{equation}
+At large $k$ this tends to one, which explains why the tree-level coefficient is a useful first approximation. At finite $k$ it is different from one even before a particular observable is computed. The shift encodes a quantum choice in the compact gauge theory, including the regulator and phase convention, while $u_0$ records the disk action coefficient. Figure~\ref{fig:XII2-couplings} keeps those operations on separate paths. The imaginary variable $x$ is the exponent used in $q=e^x$; dropping its factor of $i$ would replace a unit-modulus root of unity at positive integral $k$ by a real exponential.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=Stealth,font=\small,box/.style={draw,rounded corners,align=center,minimum width=2.25cm,minimum height=.75cm}]
+\node[box] (k) {$k$ bare};
+\node[box,right=1.4cm of k] (u0) {$u_0=2\pi/k$};
+\node[box,below=.9cm of k] (K) {$K_{\rm eff}=k+h^\vee$};
+\node[box,right=1.4cm of K] (u) {$u=2\pi/K_{\rm eff}$};
+\node[box,right=1.4cm of u] (x) {$x=iu$, $q=e^x$};
+\draw[->] (k)--(u0);
+\draw[->] (k)--node[left,font=\scriptsize]{quantum shift}(K);
+\draw[->] (K)--(u); \draw[->] (u)--(x);
+\end{tikzpicture}
+\caption{The bare action coefficient fixes $u_0$. The positive-level quantum shift defines a separate effective parameter and its imaginary continuation.}
+\label{fig:XII2-couplings}
+\end{figure}
+
+The difference is visible at large positive $k$,
+\begin{equation}
+ u=\frac{2\pi}{k}
+ \left(1-\frac{h^\vee}{k}+\frac{(h^\vee)^2}{k^2}
+ +O(k^{-3})\right).
+ \label{eq:XII2-expansion}
+\end{equation}
+For $SU(2)$ at $k=1$, $u_0=2\pi$ but $u=2\pi/3$ and $x=2\pi i/3$. This low-level value is a useful convention check, though the large-$k$ series is not accurate there. The local charge-one $U(1)$ term in~\eqref{eq:XII2-center} has no nonabelian adjoint shift deduced from this formula. A complete $U(N)$ quantum package needs global information beyond the local split. At $k=0$ the bare inverse-coupling expansion is unavailable, and the positive-level quantum formulas do not cover negative $k$ without an orientation and phase translation.
+
+In particular, the $k=1$ example has $q=e^{2\pi i/3}$. Substituting $k$ instead of $k+2$ would give $q=e^{2\pi i}=1$ and would also alter the modular denominator in the next section. This is a concrete way to catch a bare/effective coupling mix-up. It does not mean the $SU(2)$ modular Hilbert space was obtained from the local $U(2)$ center decomposition.
+
+\section{Compute a partition function by gluing}
+\label{sec:XII2-gluing}
+
+We now import the compact $SU(2)_k$ quantum Chern--Simons construction, with $k$ a positive integer. A solid torus prepares a state in the Hilbert space of its boundary torus. Basis states are labelled $n=0,\ldots,k$, corresponding to spins $n/2$, and the empty core prepares $|0\rangle$. Gluing two solid tori by the identity gives $S^2\times S^1$ and pairs normalized vacuum states to $1$. Gluing by the modular transformation $S$, which exchanges meridian and longitude, gives $S^3$. Therefore
+\begin{equation}
+ Z(S^2\times S^1)=\langle0|0\rangle=1,
+ \qquad Z(S^3;f_0)=\langle0|S|0\rangle=S_{00}.
+ \label{eq:XII2-gluing}
+\end{equation}
+The reference two-framing $f_0$ will be fixed in the next section. This construction of the compact Hilbert space and gluing map is additional quantum field-theory input; it is not a computation of the full $U(2)$ brane partition function.
+
+The two gluings differ by a geometric operation on the boundary torus. A meridian bounds a disk inside each solid torus; a longitude runs along its core. Under the identity identification, the two meridians are matched in the product decomposition. Under $S$, a meridian on one side is identified with a longitude on the other. This is why the same pair of vacuum states can produce two different closed three-manifolds. The amplitude is a matrix element of the gluing map, not simply the product of two scalar solid-torus amplitudes.
+
+\input{figures/gluing_cycles.tex}
+
+Set $r=k+2$. The sourced modular matrix is the finite sine transform
+\begin{equation}
+ S_{mn}=\sqrt{\frac2r}\,
+ \sin\frac{\pi(m+1)(n+1)}r,
+ \qquad 0\le m,n\le k.
+ \label{eq:XII2-S}
+\end{equation}
+Its normalization can be checked without assuming the answer. For $1\le a,b<r$, use $2\sin A\sin B=\cos(A-B)-\cos(A+B)$ and define $C_\ell=\sum_{j=1}^{r-1}\cos(\pi\ell j/r)$. Then $C_0=r-1$. If $\ell$ is odd, pairing $j$ with $r-j$ gives $C_\ell=0$. If $\ell$ is nonzero and even with $|\ell|<2r$, a nontrivial $r$th-root sum including $j=0$ vanishes, so $C_\ell=-1$. Hence
+\begin{equation}
+ \sum_{j=1}^{r-1}
+ \sin\frac{\pi aj}{r}\sin\frac{\pi bj}{r}
+ =\frac{C_{a-b}-C_{a+b}}2
+ =\frac r2\delta_{ab},\qquad S^{\mathsf T}S=1.
+ \label{eq:XII2-orthogonal}
+\end{equation}
+The finite sum proves the orthogonality for every integer $r\ge3$; a few numerical levels would not suffice.
+
+At the smallest allowed level, $k=1$ and $r=3$, the matrix is
+\begin{equation}
+ S=\frac1{\sqrt2}
+ \begin{pmatrix}1&1\\[2pt]1&-1\end{pmatrix},
+ \qquad S^{\mathsf T}S=1,
+ \qquad S_{00}=\frac1{\sqrt2}.
+ \label{eq:XII2-level-one}
+\end{equation}
+This two-state calculation makes the gluing interpretation tangible. The identity pairing uses the norm of $|0\rangle$, while $S$ takes the overlap between the vacuum and its meridian-longitude transform. At higher level the same distinction remains, with the finite sine transform replacing this $2\times2$ matrix.
+
+The vacuum element gives the promised partition function,
+\begin{equation}
+ Z(S^3;f_0)=\sqrt{\frac2r}\sin\frac\pi r,
+ \qquad r=k+2.
+ \label{eq:XII2-S3}
+\end{equation}
+At $k=1,2,4$ the values are respectively $1/\sqrt2$, $1/2$ and $1/(2\sqrt3)$. Expanding the sine at large $r$ yields
+\begin{equation}
+ Z(S^3;f_0)=\pi\sqrt2\,r^{-3/2}
+ \left(1-\frac{\pi^2}{6r^2}
+ +\frac{\pi^4}{120r^4}+O(r^{-6})\right).
+ \label{eq:XII2-asymptotic}
+\end{equation}
+Using $k$ in place of $r$ already gives the wrong $k=1$ value. Although $S^3$ has only the trivial flat connection up to gauge equivalence, that connection has a three-dimensional adjoint $H^0$ stabilizer. It is not an acyclic isolated saddle. The gluing formula supplies the normalization; deleting zero modes from a naive determinant is no derivation of~\eqref{eq:XII2-S3}.
+
+The stabilizer can be seen without evaluating a determinant. For the trivial flat connection, the covariant differential on adjoint-valued zero-forms is the ordinary differential. Constant $\mathfrak{su}(2)$-valued functions are therefore closed, and there is no degree-minus-one space from which they could be exact. Thus $H^0(S^3;\operatorname{ad}A_{\rm triv})\simeq\mathfrak{su}(2)$ has dimension three. A single gauge-equivalence class of flat connections says nothing about the absence of these automorphisms. In a stationary-phase calculation they must be treated as gauge stabilizer modes, not discarded as if the saddle were acyclic.
+
+\section{Why the quantum answer remembers framing}
+\label{sec:XII2-framing}
+
+The classical action uses orientation but no metric. Its quantum partition function has a framing anomaly. The relevant choice here is a two-framing of the natural $\operatorname{Spin}(6)$ bundle $TM\oplus TM$, with the diagonal $SO(3)$ lift. The canonical reference $f_0$ is fixed through a bounding four-manifold by $\operatorname{Sign}(W)=p_1(2TW,f_0)/6$. Differences of two-framings form an integer torsor; the relative $p_1/2$ fixes its unit. This is a three-manifold choice, distinct from the normal-vector framing of an individual Wilson loop.
+
+We first calculate the coefficient entering the anomaly, conditional on the supplied affine $SU(2)_k$ current algebra and Sugawara state. With $t^a=\sigma^a/2$, $\epsilon_{012}=+1$ and vacuum annihilated by $J_m^a$ for $m\ge0$, these inputs read
+\begin{equation}
+ [J_m^a,J_n^b]=i\epsilon_{abc}J_{m+n}^c
+ +\frac{k}{2}m\delta_{ab}\delta_{m+n,0},
+ \qquad L_{-2}|0\rangle
+ =\frac{\sum_aJ_{-1}^aJ_{-1}^a|0\rangle}{k+2}.
+ \label{eq:XII2-currents}
+\end{equation}
+Commute the two positive modes through the two negative modes in the vacuum norm. The central contractions and the two structure-constant contractions combine as
+\begin{equation}
+ J_1^a\sum_bJ_{-1}^bJ_{-1}^b|0\rangle
+ =(k+2)J_{-1}^a|0\rangle.
+ \label{eq:XII2-one-current}
+\end{equation}
+The two central commutators each contribute $kJ_{-1}^a/2$. For the remaining term, commute $J_0^c$ through $J_{-1}^b$ and use
+$\sum_{b,c}\epsilon_{abc}\epsilon_{cbd}=-2\delta_{ad}$; the two factors of $i$ then contribute $+2J_{-1}^a$. A final contraction with $\langle0|J_1^a$ gives $k/2$ for each of the three colors. Therefore
+\begin{equation}
+ \sum_{a,b}\langle0|J_1^aJ_1^aJ_{-1}^bJ_{-1}^b|0\rangle
+ =\frac{3k(k+2)}2.
+ \label{eq:XII2-four-current}
+\end{equation}
+Since $\langle0|L_2L_{-2}|0\rangle=c/2$, division by $(k+2)^2$ gives
+\begin{equation}
+ c=\frac{3k}{k+2}.
+ \label{eq:XII2-central}
+\end{equation}
+This verifies a consequence of the stated quantum realization; the classical disk calculation did not construct that realization. The four-current norm alone is even in the structure-constant sign. The Pauli orientation in~\eqref{eq:XII2-currents} also fixes $\langle J_1^0J_0^1J_{-1}^2\rangle=ik/2$, while the central term gives $\langle J_m^aJ_{-m}^a\rangle=km/2$ for $m>0$. Its linear dependence on $m$ is required by the current Jacobi identity.
+
+Indeed, write the central part of a same-color commutator as $f(m)\delta_{m+n,0}$. Antisymmetry requires $f(-m)=-f(m)$. The Jacobi identity for three different colors and modes $m,n,-m-n$ leaves a central combination proportional to
+\begin{equation}
+ f(m+n)+f(-m)+f(-n)=0.
+ \label{eq:XII2-central-jacobi}
+\end{equation}
+The stated $f(m)=km/2$ satisfies this for arbitrary integer modes. Low-mode inner products alone would not determine the entire central function; the Jacobi relation supplies a general algebraic constraint. Neither calculation, by itself, proves that the affine representation is physically realized by the brane construction.
+
+The sourced two-framing generator needs a sign translation. Its integer $n_{\rm FG}$ rises by one under a right Dehn twist $T$, and its phase is $\exp(-2\pi i n_{\rm FG}c/24)$. The relative characteristic-class construction fixes this as one generator, rather than an unknown multiple. Define this chapter's coordinate $s=-n_{\rm FG}$. Then the imported framing law reads
+\begin{equation}
+ Z(M;f+s)=\exp\!\left(\frac{2\pi i s c}{24}\right)Z(M;f),
+ \qquad c=\frac{3k}{k+2}.
+ \label{eq:XII2-frame-phase}
+\end{equation}
+\input{figures/framing_phase.tex}
+
+In this notation a positive right twist has $s=-1$. The modular matrix has $T_{nn}=\exp[2\pi i(h_n-c/24)]$, where $h_n=n(n+2)/(4r)$. Therefore right multiplication by $T$ on the vacuum gluing amplitude multiplies it by $T_{00}=\exp(-2\pi i c/24)$, precisely the $s=-1$ phase. We use this right-twist comparison with the stated source orientation; it does not require a rule for every possible left twist.
+
+The order of operations matters in this comparison. Starting with $\langle0|S|0\rangle$, right multiplication gives $\langle0|ST|0\rangle=T_{00}S_{00}$ because $T$ acts first on the right vacuum state. The phase is therefore determined by $h_0=0$. A left multiplication would act on the bra and requires its own gluing and orientation convention; we do not infer its sign by moving $T$ through $S$. Figure~\ref{fig:XII2-framing-phase} displays the right-twist sign relative to the book's positive $s$ coordinate.
+
+At $k=1$, $c=1$, and a positive unit of $s$ multiplies the partition function by $e^{i\pi/12}$. At $k=3$, $c=9/5$, so a shift by $s=24$ multiplies it by $e^{18\pi i/5}$, which is not one. In the large-$k$ limit $c$ approaches $3=\dim SU(2)$, but replacing it by $3$ at finite $k$ changes the phase. Quantum framing dependence is compatible with classical metric independence. The distinct framing of Wilson loops enters the observables of Chapter~3.
+
+\input{reading_guide.tex}
+
+\section*{Exercises}
+\begin{enumerate}
+\item Compute the ordered vertex for $aHdx$, $bE_{12}dy$, $cE_{21}dz$, then expand $\operatorname{Tr}(A^3)$ for their sum. Use the supplied cyclic coefficients to recover $\kappa=k/(2\pi)$. Explain why this constant example does not determine the quadratic normalization.
+\item For the constant torus connection in~\eqref{eq:XII2-polarized}, calculate all three independent curvature components and vary $I=2abc$. Compare your gradients with~\eqref{eq:XII2-flat}.
+\item Derive the charge-one central term for $A=B+aI_N$. Separately take closed oriented $M$, fundamental trace, $g:M\to SU(N)$ with $N\ge2$, and $A=\theta=g^{-1}dg$. Use $d\theta=-\theta^2$ and the stated integrality of $w(g)$ to compute the finite gauge shift. Name the global information absent from the local central split.
+\item A theta graph has darts $0,\ldots,5$, edge involution $(03)(14)(25)$, and either vertex permutation $(012)(354)$ or $(012)(345)$. Count face cycles, find $g,b$, and give the powers of $u,N$. Explain why the smooth-disk area argument does not remove the sewn diagrams.
+\item Expand $u$ through order $k^{-3}$, find $x$ and $q$, and explain why replacing $k$ by $k+N$ in the bare action would change the disk coefficient.
+\item Prove~\eqref{eq:XII2-orthogonal} for general integer $r\ge3$. Evaluate~\eqref{eq:XII2-S3} at $k=1,2,4$ and its large-$r$ expansion. Explain why the unique flat connection on $S^3$ is not acyclic.
+\item Starting from~\eqref{eq:XII2-currents}, evaluate the four-current norm and $c$. Compare a positive $s$ shift with right multiplication by $T$, converting explicitly from $n_{\rm FG}$. Test whether $s=24$ has trivial phase at $k=3$.
+\end{enumerate}
+
+\section*{Sources and scope}
+\small
+The perturbative open-sector construction uses the form sector and integrated strip of Chapter~1. The bare level, shifted coupling and two-framing conventions are specified above. The compact quantum $SU(2)$ calculation uses the separate field-theory input cited below and leaves the full $U(N)$ quantum theory open.
+
+\medskip\noindent\textbf{\S1.} \ec{WS-T} Ghost-one forms and ordered disk vertices use \textcite{Witten1992}, arXiv v2 pp.~28--30, (4.6)--(4.9), together with the form-sector identification of Chapter~1. \ec{MATH} Coefficient matching follows from the stated cyclic action and the bare trace normalization. The polarized vertex and six-term polynomial are computed here.
+
+\medskip\noindent\textbf{\S2.} \ec{MATH} Graded variation, transgression, constant matrix curvature and the local charge-one center are derived here. Normalized $SU(N)$ winding integrality and the compact phase convention use \textcite{Witten1989}; general global $U(N)$ completion is not supplied.
+
+\medskip\noindent\textbf{\S3.} \ec{MATH} Exactness, zero-section boundary condition and compatible positivity prove the compact smooth-disk statement. \ec{WS-T} The sewn open-sector conclusion uses the measure and degeneration prescription of \textcite{Witten1992}, pp.~30--38, and the integrated strip of Chapter~1. \ec{MATH} The ribbon power follows from Euler characteristic and the stated vertex and propagator weights.
+
+\medskip\noindent\textbf{\S4--5.} \ec{MATH} $u_0,u,x$ are a conditional parameter translation; the positive-level shift is an imported quantum result from \textcite{Witten1989}, pp.~359--360, (2.16)--(2.17), and the open-string notation follows \textcite{Marino2004}, (2.10), (2.14), (3.11), (5.14). \ec{MATH} $SU(2)_k$ torus states and $S$ gluing use \textcite{Witten1989}, pp.~389--390, (4.37)--(4.39). \ec{MATH} Sine orthogonality and the asymptotic series are derived here. The nonacyclic trivial-connection warning is in \textcite{Witten1989}, p.~362.
+
+\medskip\noindent\textbf{\S6.} \ec{MATH} The current-mode norm implies $c$ conditional on the affine and Sugawara inputs. \ec{ANOM} The imported quantum framing coefficient follows \textcite{Witten1989}, (2.25), with the canonical origin from \textcite{Atiyah1990}, \S2 and Proposition~1, and the generator unit and sign from \textcite{FreedGompf1991}, (1.3)--(1.5), before Theorem~2.3 and Appendix~B. \ec{MATH} The right-$T$ and $k=3$ phase comparisons follow algebraically. A knot's normal framing is a separate observable choice.
+
+\medskip\noindent
+The worldsheet measure and the quantum current representation are inputs. The global $U(N)$ theory requires additional data beyond the perturbative identification and compact $SU(2)$ example.
+\normalsize

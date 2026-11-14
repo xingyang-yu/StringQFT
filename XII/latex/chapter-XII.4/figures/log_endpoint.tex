@@ -1,0 +1,14 @@
+\begin{tikzpicture}[x=1.42cm,y=1cm,font=\small,>=Stealth,line cap=round]
+  \draw[->,gray!75] (-1.8,0)--(3.23,0) node[right] {$u$};
+  \draw[RoyalBlue,thick,fill=RoyalBlue!12]
+    (-1,0) arc[start angle=180,end angle=0,radius=1]--cycle;
+  \draw[BurntOrange,thick,fill=BurntOrange!12]
+    (1,0) -- plot[domain=1:2.59,samples=65] (\x,{.58*sqrt(\x*\x-1)})
+    -- (2.59,0)--cycle;
+  \draw[BurntOrange,dashed] (2.59,0)--(2.59,1.42);
+  \fill (-1,0) circle (1.4pt) node[below=4pt] {$-\sqrt h/k$};
+  \fill (1,0) circle (1.4pt) node[below=4pt] {$+\sqrt h/k$};
+  \node[below=4pt] at (2.59,0) {$u_0$};
+  \node[RoyalBlue] at (0,1.27) {shrinking \(L\)};
+  \node[BurntOrange] at (2.12,1.58) {near part of \(R\)};
+\end{tikzpicture}

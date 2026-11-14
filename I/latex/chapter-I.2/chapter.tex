@@ -1,0 +1,1136 @@
+\chapter{Common SUSY-QFT grammar: multiplets, local terms, vacua, anomalies}
+\label{ch:V02}
+
+\noindent\textbf{Reader contract.}\enspace
+A field may sit in a chiral multiplet, but that name alone does not tell us
+which interactions it admits or which vacua it produces.  The supercharges
+and R-symmetry fixed in Chapter~1 specify the algebra; the multiplets and
+local terms supply a theory in which that algebra acts.  To find a vacuum we
+then solve the local equations, identify gauge-equivalent solutions, and ask
+which operators and anomalies persist beyond a chosen Lagrangian frame.
+
+The same sequence works as a reading guide when a convenient Lagrangian is
+absent.  We develop it through small calculations: eliminating an auxiliary
+field, taking a gauge quotient, constructing a ring of vacua, and tracing
+fermion charges.  Each example fixes a shared physical question that the
+later dimension chapters answer with their own local tools.
+
+\begin{keybox}{What this chapter delivers}
+A local supersymmetric description has three linked parts: its multiplets
+and allowed terms, its vacuum equations and gauge equivalences, and its
+protected operators and symmetry responses.  We calculate each part in a
+small example and show how it changes when the spacetime dimension changes.
+The detailed tools then belong to the dimension chapters: E/J systems and GLSMs live in $2d$, Chern--Simons terms and
+monopoles in $3d$, a-maximization and Seiberg-type technology in $4d$,
+prepotentials and instanton operators in $5d$, tensor-branch and
+Green--Schwarz anomaly technology in $6d$.
+\end{keybox}
+
+\section{Multiplets are representations with local descendants}
+\label{sec:V02-multiplets}
+
+A supersymmetric field theory begins with an ordinary spacetime and a
+super-Poincar\'e algebra, but the fields do not appear one at a time.  They
+appear in representations of the algebra.  We call such a representation a
+\emph{multiplet}.  The word is intentionally neutral: a multiplet can be
+off-shell in a convenient formalism, on-shell in a more economical one, or
+non-Lagrangian if the theory is known by protected data rather than by a
+field list.  What survives across all these cases is that supersymmetry
+relates bosons and fermions and packages their local descendants into a
+common object.
+
+The smallest useful distinction is between three pieces of data.
+\begin{enumerate}
+\item The \emph{spacetime dimension} and the amount of supersymmetry,
+fixed by Chapter~1.
+\item The \emph{multiplet type}, such as chiral, vector, hyper, tensor,
+or Fermi.
+\item The \emph{local terms} allowed by supersymmetry: kinetic terms,
+superpotential-type terms, moment-map or D-type terms, and in special
+dimensions topological couplings.
+\end{enumerate}
+For example, a four-dimensional \(\mathcal N=1\) chiral multiplet is not
+the same representation as a two-dimensional \((0,2)\) chiral multiplet,
+even though the same word ``chiral'' is used.  The label is meaningful only
+after the algebra and dimension have been fixed.
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{@{}p{0.16\linewidth}p{0.24\linewidth}p{0.47\linewidth}@{}}
+\toprule
+\textbf{Multiplet} & \textbf{Typical use} & \textbf{Book-level rule} \\
+\midrule
+Chiral & complex scalar plus fermions in $4d$ \(\mathcal N=1\), and related lower-dimensional systems
+& Carries holomorphic local data.  Its detailed component content is dimension-dependent. \\
+\midrule
+Vector & gauge field plus superpartners & Carries gauge redundancy and a moment-map/D-type constraint when a Lagrangian description exists; a $3d$ \(\mathcal N=2\) vector also contains a real scalar after reduction. \\
+\midrule
+Hyper & extended-SUSY matter & Usually best viewed as paired chiral data from a smaller-SUSY perspective; its quaternionic structure is dimension-specific. \\
+\midrule
+Tensor & higher-form field strength plus partners & Essential in $6d$.  Tensor branches and Green--Schwarz terms are owned by the $6d$ chapter. \\
+\midrule
+Fermi & left-moving fermionic multiplet in $2d$ \((0,2)\) language & Carries \(E\)- and \(J\)-type data.  Here we name the words; the $2d$ chapter does the real work. \\
+\midrule
+Current multiplet & conserved currents and stress tensor & Encodes global symmetries, R-currents, anomalies, and protected observables. \\
+\bottomrule
+\end{tabular}
+\caption{Multiplet types and the book-level reading rule. The table is a reading aid, not a classification theorem.}
+\label{tab:V02-multiplets}
+\end{table}
+
+Table~\ref{tab:V02-multiplets} is not a classification theorem.  It is a reading aid.  A dimension
+chapter may refine a row, split it, or replace it by a more natural
+language.  The reading rule is that a multiplet name is not a promise of a
+universal component formula.  It is a promise that the later chapter will
+state which algebra is acting and what local data the multiplet carries.
+
+\subsection*{A minimal superspace slogan}
+
+Superspace is a powerful notation, but we will use only its slogan here.
+One introduces anticommuting coordinates \(\theta\) so that some
+supersymmetry transformations become translations in \(\theta\).  A
+constraint on a superfield then defines a multiplet, and an integral over
+part or all of the \(\theta\)-space defines a supersymmetric local term.
+
+For a four-dimensional \(\mathcal N=1\) Lagrangian, the familiar schematic
+form is
+\begin{equation}
+\label{eq:V02-4dN1-schematic}
+  \mathcal L
+  =
+  \int d^4\theta\, K(\Phi^\dagger e^V,\Phi)
+  +
+  \left(
+    \int d^2\theta\, W(\Phi)
+    +
+    \int d^2\theta\, \frac{\tau}{16\pi i}\,
+       \operatorname{Tr} W^\alpha W_\alpha
+    + \text{c.c.}
+  \right)
+  .
+\end{equation}
+Here \(\Phi\) denotes chiral multiplets, \(V\) vector multiplets,
+\(K\) a Kähler potential, \(W\) a holomorphic superpotential, and
+\(\tau\) a complexified gauge coupling.  The two integration measures in
+Equation~\eqref{eq:V02-4dN1-schematic} distinguish full-superspace D-type
+terms from chiral-superspace F-type terms.  In particular, the same chiral
+measure carries both the superpotential and the holomorphic gauge kinetic
+coupling; their component equations play different physical roles.
+
+The available measures and multiplets change with dimension.  In $2d$
+\((0,2)\), the natural language uses chiral and Fermi multiplets with
+\(E\)- and \(J\)-functions.  In $3d$, Chern--Simons couplings and monopole
+operators become central.  In $5d$, a cubic prepotential controls the Coulomb
+branch.  In $6d$, tensor multiplets and anomaly polynomials organize the
+story.  The common question is which local term the chosen superalgebra permits and
+what equation or protected coupling it produces.
+
+\subsection*{Off-shell convenience versus physical content}
+
+The reader will often meet phrases such as ``off-shell multiplet'' and
+``auxiliary field''.  We use them in a pragmatic way.  An off-shell
+description realizes the supersymmetry transformations without imposing the
+equations of motion, usually by adding auxiliary fields.  This can make
+local terms compact to write and vacuum equations mechanically visible.  It
+is not, by itself, the physical definition of the theory.
+
+The Wess--Zumino example in
+Equation~\eqref{eq:V02-wz-superpotential} has an auxiliary field \(F\).
+Before eliminating it, the bosonic part contains
+\begin{equation}
+\label{eq:V02-offshell-F}
+  |F|^2
+  +
+  F\,\frac{\partial W}{\partial\phi}
+  +
+  \overline F\,\frac{\partial\overline W}{\partial\overline\phi}.
+\end{equation}
+The equation of motion sets \(F=-\partial\overline W/\partial\overline\phi\),
+equivalently \(\overline F=-\partial W/\partial\phi\), and the positive
+potential \(V_F=|\partial W|^2\) follows.  The auxiliary field makes the positive potential and its zero locus
+visible algebraically.  It has no propagating degree of freedom.
+Indeed, writing the displayed terms as
+\(\lvert F+\overline{W_\phi}\rvert^2-\lvert W_\phi\rvert^2\)
+shows both the stationary value of \(F\) and the sign of the potential.
+
+This distinction becomes useful later because different dimensions have
+different off-shell technologies.  Four-dimensional \(\mathcal N=1\)
+superspace is economical.  Extended supersymmetry can force one to use a
+smaller visible subalgebra, harmonic or projective superspace, or no compact
+off-shell formalism at all.  Volume~0 will not standardize those choices.
+It will standardize the questions: what are the multiplets, what local
+terms are allowed, which auxiliary or protected equations follow, and what
+physical data remain after quotienting redundancies?
+
+\subsection*{Smaller-SUSY language is often a chart}
+
+A common move is to describe a theory with a smaller visible supersymmetry
+than the theory actually has.  A four-dimensional \(\mathcal N=2\) vector
+multiplet can be described, in \(\mathcal N=1\) language, by a vector
+multiplet plus an adjoint chiral multiplet.  A hypermultiplet can be
+described by a pair of chiral multiplets in conjugate representations.
+This is a chart on the local grammar, not a statement that the extra
+supersymmetry has disappeared.
+
+The same idea appears after dimensional reduction.  A component that was a
+gauge field in a higher dimension can become a scalar in a lower dimension.
+The multiplet name then changes with the algebra.  This is why the volume
+keeps Chapter~1 and the present bridge separate: Chapter~1 says how the
+supercharges and R-symmetries reduce; this chapter says how the local
+objects are named once a dimension and visible algebra have been chosen.
+
+\section{F-terms, D-terms, and the first vacuum equations}
+\label{sec:V02-local-terms}
+
+In a Lagrangian frame, supersymmetric vacua are often found by eliminating
+auxiliary fields.  This is the most useful entry point for the later
+chapters, because it turns a local term into an equation.  We record the
+minimal pattern.
+
+Consider a single four-dimensional \(\mathcal N=1\) chiral multiplet
+\(\Phi\) with scalar component \(\phi\) and superpotential
+\begin{equation}
+\label{eq:V02-wz-superpotential}
+  W(\Phi) = \frac{m}{2}\Phi^2 + \frac{\lambda}{3}\Phi^3 .
+\end{equation}
+The auxiliary field \(F\) is eliminated by
+\begin{equation}
+\label{eq:V02-F-elim}
+  F = -\frac{\partial \overline W}{\partial \overline\phi},
+  \qquad
+  V_F(\phi)=\left|\frac{\partial W}{\partial\phi}\right|^2
+  =
+  \left|m\phi+\lambda\phi^2\right|^2 .
+\end{equation}
+A supersymmetric vacuum in this sector solves
+\begin{equation}
+\label{eq:V02-F-flat}
+  \frac{\partial W}{\partial\phi}=0 .
+\end{equation}
+If \(m\lambda\ne0\), the equation has two isolated solutions,
+\(\phi=0\) and \(\phi=-m/\lambda\).  The potential vanishes at both,
+so the holomorphic derivative identifies the supersymmetric vacua in this
+ungauged example.  An \emph{F-flat equation} is the vanishing of that
+derivative, or of the corresponding local equation in another dimension.
+
+For a gauge theory with chiral fields \(\phi_i\) of charges \(q_i\) under a
+U(1), a D-type auxiliary field gives
+\begin{equation}
+\label{eq:V02-D-term}
+  D = \sum_i q_i |\phi_i|^2 - \zeta,
+  \qquad
+  V_D = \frac{g^2}{2}D^2 .
+\end{equation}
+Here \(\zeta\) is a Fayet--Iliopoulos parameter when the dimension and
+supersymmetry allow it.  The D-flat equation is
+\begin{equation}
+\label{eq:V02-D-flat}
+  \sum_i q_i |\phi_i|^2 = \zeta .
+\end{equation}
+For a general compact gauge group the same statement becomes a moment-map equation
+\begin{equation}
+\label{eq:V02-moment-map}
+  \mu(\phi)=\zeta_{\text{central}} .
+\end{equation}
+The level \(\zeta_{\text{central}}\) must lie in the gauge-invariant
+central part of the Lie algebra dual.  For a semisimple nonabelian factor
+the corresponding level is zero.  Thus one often writes \(\mu^a=0\) for
+nonabelian generators and \(\mu_{U(1)}=\zeta\) for abelian trace factors.
+The exact normalization of \(\mu\) depends on conventions.  The invariant
+content is that D-type terms impose real moment-map equations before one
+divides by gauge equivalence.
+
+\begin{keybox}{Common misconception: F-terms and D-terms are specific local terms}
+``F-term'' and ``D-term'' do not mean ``everything holomorphic'' and
+``everything non-holomorphic'' in a dimension-independent way.  They mean
+specific supersymmetric local terms in a specified algebra.  We
+use the four-dimensional \(\mathcal N=1\) notation only as a compact
+example, not as a universal formalism.
+\end{keybox}
+
+\subsection*{The quotient is part of the equation}
+
+Solving the equations is not yet the vacuum space.  Gauge-equivalent
+solutions represent the same physical vacuum.  A basic U(1) example makes
+the point.  Let \(Q\) and \(\widetilde Q\) have charges \(+1\) and \(-1\),
+with no superpotential and \(\zeta=0\).  The D-flat equation is
+\begin{equation}
+\label{eq:V02-U1-plus-minus}
+  |Q|^2-|\widetilde Q|^2=0 .
+\end{equation}
+Modulo the U(1) action
+\begin{equation}
+\label{eq:V02-U1-action}
+  (Q,\widetilde Q)\mapsto
+  (e^{i\alpha}Q,e^{-i\alpha}\widetilde Q),
+\end{equation}
+the gauge-invariant coordinate is
+\begin{equation}
+\label{eq:V02-meson}
+  M=Q\widetilde Q .
+\end{equation}
+For the complexified action, a monomial \(Q^a\widetilde Q^b\), with
+\(a,b\geq0\), transforms by \(\lambda^{a-b}\) for \(\lambda\in\mathbb C^*\).
+An invariant polynomial therefore contains only monomials with \(a=b\),
+each equal to \(M^a\). Thus the polynomial invariant ring is
+\(\mathbb C[Q,\widetilde Q]^{\mathbb C^*}=\mathbb C[M]\).
+The D-flat condition fixes the difference of the two magnitudes, while the
+gauge action removes their relative phase.  Their product retains the
+remaining complex magnitude and phase, so the quotient is parameterized by
+\(M\in\mathbb C\).  At \(M=0\) both fields vanish.  The coordinate is
+obtained only after imposing the equation and dividing by the gauge action.
+
+A slightly different U(1) example explains why the sign of a real parameter
+can change the description.  Let \(X_1\) and \(X_2\) both have charge \(+1\)
+and take \(\zeta>0\).  The D-flat equation
+\begin{equation}
+\label{eq:V02-CP1-D}
+  |X_1|^2+|X_2|^2=\zeta
+\end{equation}
+modulo the common phase gives \(\mathbb P^1\).  At \(\zeta=0\), the quotient
+collapses to the origin in the gauge-invariant affine description.  The
+later $2d$ GLSM chapter will make this kind of statement precise using its own
+language.  Here we only keep the reading rule: an FI-like parameter can
+separate phases, and a quotient by gauge equivalence is part of the vacuum
+construction.
+
+\subsection*{Complex quotient language}
+
+There is an equivalent algebraic way to package many of these examples.
+Instead of solving the real moment-map equation and dividing by the compact
+gauge group, one often solves the holomorphic F-flat equations and divides
+by the complexified gauge group, with a stability condition determined by
+the FI parameter.  For the \(X_1,X_2\) example with \(\zeta>0\), the
+complexified group is \(\mathbb C^\ast\) acting by
+\begin{equation}
+\label{eq:V02-Cstar-action}
+  (X_1,X_2)\mapsto (\lambda X_1,\lambda X_2),
+  \qquad
+  \lambda\in \mathbb C^\ast .
+\end{equation}
+The stable locus removes the origin because it cannot satisfy the positive
+D level \(\zeta>0\).  The resulting quotient is
+\begin{equation}
+\label{eq:V02-CP1-complex-quotient}
+  (\mathbb C^2-\{0\})/\mathbb C^\ast \simeq \mathbb P^1 .
+\end{equation}
+This is the same physical quotient as the D-flat sphere modulo U(1).  The
+bridge does not develop geometric invariant theory.  It only records why
+the same vacuum may be written in a differential form, as a moment-map
+quotient, or in an algebraic form, as equations modulo a complexified
+redundancy.
+
+The distinction matters because the later chapters use both languages.  A
+$2d$ GLSM phase is usually clearest in quotient language.  A $3d$ Coulomb branch
+may require quantum coordinates that are not visible in a naive classical
+quotient.  A $4d$ chiral ring is often presented algebraically, while its
+unitary vacuum interpretation remembers D-flatness.  These are not three
+different theories.  They are three controlled coordinate systems on the
+same local problem when the assumptions of the chosen frame apply.
+
+\subsection*{A superpotential ideal}
+
+The simplest F-term ideal already shows how relations enter a protected
+ring.  Take three chiral multiplets \(X,Y,Z\) and
+\begin{equation}
+\label{eq:V02-XYZ-W}
+  W = XYZ .
+\end{equation}
+The F-flat equations are
+\begin{equation}
+\label{eq:V02-XYZ-F}
+  YZ=0,
+  \qquad
+  XZ=0,
+  \qquad
+  XY=0 .
+\end{equation}
+The classical chiral ring in this frame is
+\begin{equation}
+\label{eq:V02-XYZ-ring}
+  \mathcal R_{XYZ}
+  =
+  \mathbb C[X,Y,Z]/(XY,XZ,YZ).
+\end{equation}
+Any point on one axis makes two fields vanish, so every pairwise product
+vanishes.  Conversely, the three relations force at most one of \(X,Y,Z\)
+to be nonzero at a point.  The vacuum set is therefore the union of three
+coordinate axes meeting at the origin.  The relations reveal both the
+separate components and their singular intersection.
+
+\section{Branches, protected rings, and local coordinates}
+\label{sec:V02-branches}
+
+Supersymmetric vacua often form families.  A connected component or
+irreducible piece of such a family is called a \emph{branch}.  The name of a
+branch is physical shorthand, not a theorem by itself.  A Higgs branch is
+usually visible in a frame where charged matter has expectation values.  A
+Coulomb branch is usually visible in a frame where vector-multiplet scalars,
+dual photons, or related abelianized data parameterize the vacuum.  A mixed
+branch contains both kinds of data.
+
+The word ``usually'' matters.  Dualities can exchange descriptions, and
+strong-coupling physics can introduce coordinates not visible in a weakly
+coupled Lagrangian.  A branch label therefore records how the branch is seen
+in a chosen frame.  It is not an invariant name that every dual frame must
+use in the same way.
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{@{}p{0.16\linewidth}p{0.31\linewidth}p{0.42\linewidth}@{}}
+\toprule
+\textbf{Label} & \textbf{Typical weak-frame signal} & \textbf{Reading rule} \\
+\midrule
+Higgs branch & charged matter expectation values and gauge symmetry broken partly or fully
+& Use the label when matter coordinates or gauge-invariant composites are the natural local coordinates. \\
+\midrule
+Coulomb branch & vector-multiplet scalars, abelianization, dual photons, monopole or instanton coordinates in suitable dimensions
+& Use the label only after the dimension-specific chapter states the appropriate coordinates. \\
+\midrule
+Mixed branch & simultaneous matter and vector-multiplet coordinates
+& Treat as an intersection or fibration when the later chapter supplies the local structure. \\
+\midrule
+Conformal manifold & exactly marginal deformations modulo redundancies
+& We name it; the dimension chapter supplies the protected marginality tests. \\
+\bottomrule
+\end{tabular}
+\caption{Branch labels and their frame-dependent weak-coupling signals.}
+\label{tab:V02-branches}
+\end{table}
+
+Protected chiral or BPS operator rings are a second way to describe vacuum
+data.  In a Lagrangian example, one begins with gauge-invariant polynomials
+in fields and divides by relations generated by F-flat equations.  If
+\begin{equation}
+\label{eq:V02-ring-example}
+  \mathcal R = \mathbb C[x,y,z]/(xy),
+\end{equation}
+then the relation \(xy=0\) says that the affine variety is the union of two
+coordinate planes meeting along the \(z\)-axis.  A coarse Hilbert series is
+\begin{equation}
+\label{eq:V02-hilbert-toy}
+  H_{\mathcal R}(t)=\frac{1-t^2}{(1-t)^3}.
+\end{equation}
+This formula is included only to normalize the vocabulary.  Volume~VI uses
+Hilbert-series and perfect-matching technology in a sharper way, and later
+parts of the project use protected rings as computational tools.  Volume~0
+only needs the reader to recognize that a ring presentation consists of
+generators, relations, and gradings.
+
+\subsection*{What a Hilbert series is allowed to mean here}
+
+A Hilbert series is a counting device for graded operators.  In the toy
+ring \(\mathcal R=\mathbb C[x,y,z]/(xy)\), assign
+\(\deg x=\deg y=\deg z=1\).  The polynomial ring has generating function
+\((1-t)^{-3}\).  Multiplication by \(xy\) injects the degree-shifted polynomial ring
+into \(\mathbb C[x,y,z]\), so the ideal contributes
+\(t^2/(1-t)^3\).  Subtracting it gives
+Equation~\eqref{eq:V02-hilbert-toy}.  That is the entire level of detail
+needed in this chapter.
+
+The later chapters will be more careful.  A physically meaningful Hilbert
+series may refine the grading by flavor fugacities, impose gauge
+invariance through an integral or a Molien sum, or include quantum
+coordinates.  It may also fail to capture the full geometry if the chosen
+ring is not the right protected object.  The displayed \((1-t^2)/(1-t)^3\) form follows from the single
+nonzero-divisor relation \(xy\); it does not apply unchanged to an
+arbitrary ideal.  The resulting coefficients \(1,3,5,7,\ldots\) count
+independent operators at successive degrees in this ring.
+
+\begin{keybox}{Common misconception: not every vacuum component is a Higgs branch}
+The chapter does not identify every vacuum component with a Higgs
+branch.  A Higgs/Coulomb/mixed label depends on which multiplets provide the
+coordinates in the chosen description, and in some dimensions the natural
+Coulomb coordinates are intrinsically quantum.
+\end{keybox}
+
+\subsection*{When no Lagrangian is available}
+
+Some supersymmetric field theories are not best introduced by a weakly
+coupled Lagrangian.  The same questions still apply.  A theory can be
+specified, partly or wholly, by protected data:
+\begin{equation}
+\label{eq:V02-protected-data}
+  \mathfrak D_{\text{protected}}
+  =
+  \left\{
+  \begin{array}{l}
+  \text{superalgebra and R-symmetry},\\
+  \text{global symmetry and anomaly data},\\
+  \text{protected operators and rings},\\
+  \text{deformations, defects, and boundary data}
+  \end{array}
+  \right\}.
+\end{equation}
+This list is not a replacement for dynamics.  It is a way to read the later
+chapters without assuming that every supersymmetric QFT has a convenient
+elementary-field Lagrangian.  In particular, non-Lagrangian four-dimensional
+\(\mathcal N=2\) theories and six-dimensional SCFTs are not exceptions to
+the grammar; they are cases where the grammar is applied to protected
+observables and deformation data rather than to a microscopic component
+action.
+
+There is a discipline to this.  Calling a theory non-Lagrangian should not
+license vague prose.  One should still be able to say which supersymmetry
+algebra is realized, which global symmetries act on protected operators,
+which deformations are allowed, which anomalies are known, and what
+evidence supports an identification with another description.  A later
+chapter may use a curve, a category of defects, a BPS spectrum, or an
+anomaly polynomial as primary data.  These can provide field-theoretic data once their symmetry and observable
+content is specified.
+
+\section{Symmetries, currents, and anomaly traces}
+\label{sec:V02-anomalies}
+
+Supersymmetric theories come with several kinds of symmetries.  The most
+important distinction is between gauge redundancy and global symmetry.  A
+gauge symmetry is not an ordinary physical symmetry acting faithfully on the
+Hilbert space; it is a redundancy in the description.  A global symmetry
+acts on operators and states.  An R-symmetry is a global symmetry that also
+acts on the supercharges.  A flavor symmetry commutes with the
+supercharges.
+
+This distinction controls anomaly language.  A gauge anomaly is a
+consistency obstruction for a dynamical gauge symmetry unless it is
+cancelled, for example by a local counterterm, by anomaly inflow, or by a
+Green--Schwarz-type mechanism when such a mechanism exists in that
+dimension.  A 't Hooft
+anomaly of a global symmetry is protected response data: it must match
+across dual descriptions and becomes an obstruction only if one tries to
+gauge that global symmetry.  An R-symmetry anomaly can be both a diagnostic
+and, in special dimensions, part of an extremization principle.
+
+For a four-dimensional chiral fermion in representation \(\rho\) of a
+symmetry group, the perturbative cubic anomaly is measured schematically by
+\begin{equation}
+\label{eq:V02-cubic-anomaly}
+  \mathcal A^{abc}
+  =
+  \operatorname{Tr}_{\text{left fermions}}
+  \rho(T^a)\{\rho(T^b),\rho(T^c)\}.
+\end{equation}
+For a mixed R-flavor-flavor anomaly one similarly traces the R-charge of the
+fermion times the two flavor generators:
+\begin{equation}
+\label{eq:V02-RFF-anomaly}
+  \mathcal A_{RFF}
+  =
+  \operatorname{Tr}_{\text{left fermions}}
+  R_{\psi}\, \rho(T^a)\rho(T^b).
+\end{equation}
+The subscript \(\psi\) is deliberate.  In a four-dimensional \(\mathcal N=1\)
+chiral multiplet, if the scalar has R-charge \(R_\phi\), then the fermion
+has R-charge
+\begin{equation}
+\label{eq:V02-fermion-R}
+  R_\psi = R_\phi - 1 .
+\end{equation}
+Anomaly traces are fermion traces.  Forgetting this shift is one of the most
+common ways to get the wrong answer.
+
+\subsection*{Gauge cancellation in a vectorlike fixture}
+
+As a minimal four-dimensional fixture, take an SU\((N_c)\) gauge theory
+with a chiral multiplet \(Q\) in the fundamental representation and a
+chiral multiplet \(\widetilde Q\) in the antifundamental.  The left-handed
+fermion in \(Q\) contributes the cubic gauge anomaly coefficient
+\(A(\mathbf N)\), while the left-handed fermion in \(\widetilde Q\)
+contributes \(A(\overline{\mathbf N})=-A(\mathbf N)\).  The pair is
+therefore vectorlike with respect to the gauge group:
+\begin{equation}
+\label{eq:V02-vectorlike-cancel}
+  A(\mathbf N)+A(\overline{\mathbf N})=0 .
+\end{equation}
+For conjugate generators \(T^a_{\overline{\mathbf N}}=-(T^a_{\mathbf N})^T\),
+the cubic symmetric trace gains three minus signs, giving the stated
+opposite coefficients. For SU(2) the perturbative cubic coefficient of
+each representation vanishes separately.
+This is not a statement about the flavor anomalies of the same fields.  The
+flavor symmetry can still have nonzero 't Hooft anomalies, and those
+anomalies are meaningful infrared data.  The same fermions participate in
+both computations; what changes is whether the traced generators belong to
+a gauge redundancy or to a global symmetry.
+
+This fixture also explains why the word ``matter'' is too imprecise for an
+anomaly computation.  Scalars contribute to the multiplet and to the vacuum
+coordinates, but perturbative chiral anomalies are fermion traces.  Gauge
+representations, chirality, and R-charge shifts have to be read at the
+fermion level.
+
+\begin{keybox}{Common misconception: gauge anomalies versus 't Hooft anomalies}
+A gauge anomaly and a 't Hooft anomaly of a global symmetry play different
+roles.  Gauge anomalies must be removed for the description to be
+consistent.  't Hooft anomalies are protected response data; they are
+allowed because they are observable constraints, and they must match across
+dual descriptions.
+\end{keybox}
+
+\subsection*{A minimal anomaly-matching fixture}
+
+Suppose two descriptions claim to flow to the same infrared theory.  If they
+have the same non-anomalous global symmetry \(G_F\), then the 't Hooft
+anomalies for \(G_F\) and for any preserved R-symmetry must match.  In a
+four-dimensional \(\mathcal N=1\) frame the two basic fermion anomaly traces are
+\begin{equation}
+\label{eq:V02-a-anomaly-traces}
+  \operatorname{Tr} R
+  =
+  \sum_{\psi} R_\psi,
+  \qquad
+  \operatorname{Tr} R^3
+  =
+  \sum_{\psi} R_\psi^3 .
+\end{equation}
+The trial central charge built from these traces is
+\begin{equation}
+\label{eq:V02-a-trial}
+  a_{\text{trial}}(R)
+  =
+  \frac{3}{32}
+  \left(3\operatorname{Tr} R^3-\operatorname{Tr} R\right).
+\end{equation}
+This equation is here only as vocabulary.  The actual a-maximization
+principle belongs to the $4d$ chapter, where four-dimensional dynamics
+is the subject.  We record the ingredients: a candidate
+R-symmetry, a list of fermions, and anomaly traces.  One caution is
+worth stating now.  Matching anomalies is a necessary consistency check
+on a proposed duality, not a proof of it.  Two theories can share all
+their 't Hooft anomalies and still be different; the dimension chapters
+supply the further evidence a duality claim requires.
+
+The same caution applies in other dimensions.  Two-dimensional gravitational
+and flavor anomalies are naturally chiral and lead into c-extremization in
+\((0,2)\) theories.  Three-dimensional parity anomalies and contact terms
+are tied to Chern--Simons levels.  Six-dimensional theories organize
+anomalies in an eight-form polynomial, often with tensor-branch
+Green--Schwarz cancellation.  These are not variants of
+Equation~\eqref{eq:V02-cubic-anomaly} with the dimension label changed.
+They are distinct technologies whose shared concept is anomaly as protected
+local or global data.
+
+\begin{keybox}{Common misconception: the R-symmetry is not ``whatever U(1) is convenient''}
+R-symmetry is not ``whatever U(1) is convenient''.  It is the symmetry that
+acts on the supercharges, and in interacting theories the exact infrared
+R-symmetry can mix with flavor symmetries.  We name this fact; the
+dimension chapter performs the relevant extremization or replacement
+principle.
+\end{keybox}
+
+\subsection*{Background fields as a unifying language}
+
+A clean way to remember the gauge/global distinction is to couple global
+symmetries to nondynamical background fields.  If the background field is
+made dynamical, the symmetry has become a gauge redundancy and the anomaly
+must be cancelled.  If the field remains a background, the anomaly is a
+well-defined response of the quantum theory.  This response can be encoded
+as a phase of the partition function, a contact term, or an anomaly
+polynomial, depending on dimension.
+
+This language lets the same bridge sentence cover several later cases
+without pretending they are identical.  In $2d$, a chiral imbalance of
+left-moving and right-moving fermions produces gravitational and flavor
+anomalies.  In $3d$, integrating out massive fermions can shift
+Chern--Simons contact terms, and the parity anomaly constrains allowed
+backgrounds and levels.  In $4d$, cubic and mixed 't Hooft anomalies constrain
+dual descriptions and feed R-symmetry tests.  In $6d$, the anomaly polynomial
+and Green--Schwarz terms are central data.  The common statement is only
+this: anomalies are local or global obstructions/responses attached to
+background or dynamical symmetry fields, and the dimension chapter tells
+which mathematical object represents them.
+
+\section{Deformations and parameters}
+\label{sec:V02-deformations}
+
+The same local grammar also organizes deformations of a theory.
+At a specified fixed point, a deformation by an operator of scaling
+dimension \(\Delta\) is \emph{relevant} when \(\Delta<d\),
+\emph{marginal} when \(\Delta=d\), and \emph{irrelevant} when
+\(\Delta>d\).  An \emph{exactly marginal} coupling lies along a
+conformal manifold after quantum effects and redundancies are taken into
+account.  A \emph{mass parameter} is a coefficient of a mass deformation; when a
+suitable flavor symmetry and supersymmetric background multiplet exist, it
+can be packaged as a background value.  A \emph{coupling} is a coefficient
+of a local term.  An \emph{FI parameter}, when available, is a parameter in
+a moment-map equation.
+
+We use this vocabulary without asserting that the same parameter
+exists in every dimension.  This is especially important for supersymmetric
+field theories in dimensions above four, where Yang--Mills couplings are
+dimensionful.  With the standard normalization \((1/g^2)\int F^2\), the
+coupling has \([g^2]=4-d\), while the inverse coefficient has
+\([1/g^2]=d-4\).  Thus the existence of a UV fixed point is a dynamical
+question, not a consequence of the local term alone.  It is also important
+in two and three dimensions, where real masses, FI terms, twisted masses,
+Chern--Simons levels, and monopole operators have their own protected
+roles.
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{@{}p{0.20\linewidth}p{0.31\linewidth}p{0.39\linewidth}@{}}
+\toprule
+\textbf{Word} & \textbf{Bridge meaning} & \textbf{Where details live} \\
+\midrule
+Superpotential deformation & Holomorphic local deformation of chiral data & $2d$, $3d$, and $4d$ chapters in their own notation \\
+\midrule
+Mass parameter & Background value associated to a flavor symmetry & Dimension chapters, especially $3d$ and $4d$ examples \\
+\midrule
+FI parameter & Moment-map parameter when the algebra allows it & $2d$ GLSMs and $3d$ gauge dynamics \\
+\midrule
+Exactly marginal coupling & Protected marginal deformation modulo redundancies & $4d$ conformal-manifold discussion \\
+\midrule
+Topological level & Quantized coefficient such as a Chern--Simons level & $3d$ chapter \\
+\midrule
+Tensor-branch parameter & Scalar expectation value in tensor multiplet data & $6d$ chapter \\
+\bottomrule
+\end{tabular}
+\caption{Deformation and parameter vocabulary, and the chapters that own the technical details.}
+\label{tab:V02-deformations}
+\end{table}
+
+\begin{keybox}{Common misconception: a deformation is not specified by its name alone}
+A deformation is not specified by its name alone.  One must say which
+operator is being added, which symmetry protects or forbids it, what its
+dimension is, and whether the parameter is continuous, quantized, or
+background-field data.
+\end{keybox}
+
+\subsection*{Relevant, marginal, and protected are different adjectives}
+
+We keep three adjectives separate.  A deformation is
+\emph{relevant}, \emph{marginal}, or \emph{irrelevant} according to the
+scaling dimension of the operator at the fixed point under discussion.  It
+is \emph{supersymmetric} if it can be written as an allowed supersymmetric
+local term.  It is \emph{protected} if supersymmetry and other symmetries
+constrain its quantum behavior strongly enough that a finite computation or
+index captures it.
+
+These adjectives often correlate, but they are not synonyms.  A
+superpotential mass term can be relevant and supersymmetric.  A gauge
+kinetic term may be marginal in four dimensions but dimensionful in five.
+A Chern--Simons level in three dimensions is supersymmetric and quantized,
+but it is not a continuous exactly marginal parameter.  A tensor-branch
+coefficient in six dimensions is not a four-dimensional gauge coupling in
+disguise.
+
+The operational rule is to ask four questions:
+\begin{enumerate}
+\item What operator or background multiplet is being turned on?
+\item What symmetries, including R-symmetry, allow the term?
+\item What is the mass dimension of the parameter at the point being
+studied?
+\item Is the parameter continuous, discrete, quantized, or a background
+choice?
+\end{enumerate}
+This rule prevents the bridge from importing a four-dimensional intuition
+into every dimension.
+
+\subsection*{Masses as background multiplet data}
+
+Mass parameters are a useful place to see the local/global vocabulary at
+work.  A flavor symmetry current lives in a current multiplet.  Coupling
+that current multiplet to a nondynamical background vector multiplet and
+giving the background scalar a value produces a mass parameter, when the
+dimension and supersymmetry allow such a coupling.  In a weak
+four-dimensional \(\mathcal N=1\) frame, a holomorphic mass can appear in a
+superpotential term
+\begin{equation}
+\label{eq:V02-holomorphic-mass}
+  W_{\text{mass}} = m\, Q\widetilde Q .
+\end{equation}
+In lower dimensions, real masses and twisted masses are often more natural.
+This chapter does not equate these.  It records the shared logic: a mass is
+not merely a number in a Lagrangian; it is usually tied to a flavor
+symmetry, a background multiplet, and a choice of preserved supersymmetry.
+
+This statement has dimension-specific realizations.  Holomorphic masses in
+a four-dimensional \(\mathcal N=1\) frame are naturally superpotential or
+chiral-spurion data, whereas real masses in three dimensions and twisted
+masses in two dimensions are often background-vector-multiplet scalar data.
+We record the shared flavor-symmetry organization without
+identifying these mechanisms.
+
+This viewpoint is especially useful when comparing two descriptions.  If a
+duality maps a flavor symmetry \(G_F\) on one side to the same symmetry on
+the other, its mass deformations should map as background values for
+\(G_F\).  If an FI parameter is present, it should map according to the
+topological or gauge symmetry structure of that dimension.  The details are
+dimension-specific, but the elementary sentence is stable: deformations
+are organized by the multiplets and symmetries to which their parameters
+belong.
+
+\section{The routing table for the dimension chapters}
+\label{sec:V02-routing}
+
+The Wess--Zumino derivative and the quotient examples answered two common
+questions, but a new dimension changes which multiplets and protected
+coordinates can answer them.  Table~\ref{tab:V02-routing} identifies the
+additional tools needed in each case.
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{@{}p{0.10\linewidth}p{0.35\linewidth}p{0.43\linewidth}@{}}
+\toprule
+\textbf{Dim.} & \textbf{Owns} & \textbf{This chapter says} \\
+\midrule
+$2d$ & \((2,2)\) and \((0,2)\) multiplets, GLSMs, \(E/J\) data, elliptic genera, c-extremization
+& Chiral, vector, and Fermi multiplets are local representations; \(E\) and \(J\) are dimension-specific local data. \\
+\midrule
+$3d$ & Chern--Simons terms, parity anomaly, monopole operators, mirror symmetry, F-maximization
+& Topological terms and disorder operators are part of the local/protected grammar in $3d$. \\
+\midrule
+$4d$ & \(\mathcal N=1\) chiral/vector grammar, Seiberg duality, a-maximization, \(\mathcal N=2\) Seiberg--Witten data, class S
+& F-terms, D-terms, chiral rings, and anomaly traces have a familiar compact notation. \\
+\midrule
+$5d$ & Coulomb-branch prepotentials, instanton particles/operators, enhanced flavor symmetry, $5d$ SCFT limits
+& Couplings and Coulomb coordinates are dimensionful and can signal UV fixed-point data. \\
+\midrule
+$6d$ & tensor branches, anomaly polynomials, Green--Schwarz cancellation, BPS strings
+& Tensor multiplets and anomaly data are essential; this chapter does not compute the eight-form. \\
+\midrule
+$7d$--$10d$ & high-dimensional supersymmetric field theories used as boundary/interface or reduction inputs
+& The common words still apply, but these chapters are compact and field-theory-first. \\
+\bottomrule
+\end{tabular}
+\caption{The routing table: which dimension chapter owns which technology, and what the bridge alone fixes.}
+\label{tab:V02-routing}
+\end{table}
+
+The examples differ because each dimension has characteristic operators and
+couplings.  In $2d$ a Fermi multiplet brings $E$ and $J$ data into the
+vacuum problem.  In $3d$ monopole operators may supply protected
+coordinates absent from a polynomial ring of elementary fields.  In $4d$
+the same fermion traces used above constrain exact R-symmetry and proposed
+dualities.  In $5d$ a prepotential and instanton particles enter the
+Coulomb description, while $6d$ tensor branches require anomaly-polynomial
+and Green--Schwarz data.  The shared questions remain useful precisely
+because their answers change.
+
+This is also the reason for the title ``supersymmetric field theories''
+rather than a gauge-centered title.  Gauge theories provide many of the most
+explicit frames, but they are not the whole subject.  The
+dimension chapters must be able to discuss sigma models, Landau--Ginzburg
+models, non-Lagrangian SCFTs, boundary/interface systems, and compact
+higher-dimensional field theories without pretending that every example is
+best introduced by a gauge field and charged matter.
+
+\begin{keybox}{Common misconception: non-Lagrangian does not mean non-field-theoretic}
+Non-Lagrangian does not mean non-field-theoretic.  A theory can be defined
+or constrained by symmetry, anomalies, protected rings, defects, and
+deformation data even when no weakly coupled elementary Lagrangian is the
+right starting point.
+\end{keybox}
+
+\subsection*{Near-misses that the bridge forbids}
+
+This chapter is as much about preventing false identifications as about
+introducing terms.  A four-dimensional F-term and a two-dimensional
+\((0,2)\) \(J\)-term are related by family resemblance, but they are not
+the same object with a new name.  A three-dimensional monopole operator is
+a protected disorder operator, not merely a scalar expectation value that
+was forgotten in the elementary field list.  A five-dimensional instanton
+particle is tied to the topological current and UV completion data, not to
+the four-dimensional instanton correction story by a change of notation.
+The six-dimensional tensor branch has its own anomaly-cancellation
+mechanism, not a D-term quotient written in a larger font.
+
+The appropriate first question is therefore specific to the object.  For
+a local term, identify the available supersymmetric measure or protected
+coupling.  For a vacuum, identify both its equations and the equivalence
+relation.  For an anomaly, decide whether the symmetry is dynamical or
+background and which anomaly object exists in that dimension.  These
+choices determine which calculation can follow; a change of dimension is
+not merely a change of notation.
+
+\section{Theory cards: the reading format}
+\label{sec:V02-theory-cards}
+
+For later use it is helpful to compress the shared vocabulary into a
+standard ``theory card''.  This is not a mathematical definition of QFT.  It
+is a reading format.  When a dimension chapter introduces a theory
+\(\mathcal T\), the first pass should identify
+\begin{equation}
+\label{eq:V02-theory-card}
+  \mathcal T:
+  \quad
+  (d,\mathcal Q,G_R;\ \mathfrak M_{\text{local}};
+  \mathcal I_{\text{terms}};
+  \mathcal V_{\text{vac}};
+  \mathfrak D_{\text{protected}}).
+\end{equation}
+Here \(d\) is the spacetime dimension, \(\mathcal Q\) the supersymmetry
+algebra data from Chapter~1, \(G_R\) the R-symmetry,
+\(\mathfrak M_{\text{local}}\) the multiplet or protected local-data list,
+\(\mathcal I_{\text{terms}}\) the allowed local interactions,
+\(\mathcal V_{\text{vac}}\) the visible vacuum equations and quotient, and
+\(\mathfrak D_{\text{protected}}\) the protected data used for comparison.
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{@{}p{0.22\linewidth}p{0.30\linewidth}p{0.38\linewidth}@{}}
+\toprule
+\textbf{Card entry} & \textbf{Question} & \textbf{Examples of acceptable answers} \\
+\midrule
+Algebra & Which SUSY algebra and R-symmetry? & $4d$ \(\mathcal N=1\) with U(1)\(_R\); $2d$ \((0,2)\) with U(1)\(_R\); $6d$ \((1,0)\) with SU(2)\(_R\). \\
+\midrule
+Local data & What carries the fields or protected observables? & Chiral and vector multiplets; Fermi multiplets; tensor multiplets; current multiplets; protected operator data. \\
+\midrule
+Local terms & What interactions are allowed here? & Superpotential, D-term, FI term, Chern--Simons level, prepotential term, Green--Schwarz coupling, each only in its proper dimension. \\
+\midrule
+Vacua & What equations and equivalences are visible? & F-flat equations, moment-map equations, complex quotient, quantum Coulomb coordinates, branch decomposition. \\
+\midrule
+Symmetries & Which symmetries are redundancies or physical? & Gauge group, flavor group, topological symmetry, R-symmetry, higher-form symmetry when the chapter introduces it. \\
+\midrule
+Protected data & What must match or be preserved? & Anomaly traces, protected rings, BPS spectra, indices, conformal-manifold data, defect or boundary data. \\
+\bottomrule
+\end{tabular}
+\caption{The theory-card reading format: the question each card entry answers.}
+\label{tab:V02-card}
+\end{table}
+
+The card format keeps examples honest.  If a theory is Lagrangian, the
+local-data entry may be a literal field list.  If a theory is
+non-Lagrangian, the local-data entry may instead be a protected operator
+spectrum, an anomaly package, or a deformation pattern.  If a theory has a
+gauge-theory frame in one regime, the card records that frame without
+declaring it to be the unique definition of the theory.  If two descriptions
+are dual, their cards need not have identical local-data entries, but their
+protected data and deformation responses must be compatible.
+
+\subsection*{A sample card}
+
+Return to the simple U(1) theory with \(Q\) and \(\widetilde Q\) of charges
+\(+1\) and \(-1\), no superpotential, and \(\zeta=0\).  Its elementary card
+is
+\begin{equation}
+\label{eq:V02-sample-card}
+  \begin{array}{ll}
+  d,\mathcal Q: & \text{chosen from the dimension chapter},\\
+  \mathfrak M_{\text{local}}: & Q,\widetilde Q \text{ plus a U(1) vector multiplet},\\
+  \mathcal I_{\text{terms}}: & \text{kinetic terms, no } W, \zeta=0,\\
+  \mathcal V_{\text{vac}}: & |Q|^2-|\widetilde Q|^2=0 \text{ modulo U(1)},\\
+  \text{invariant coordinate}: & M=Q\widetilde Q .
+  \end{array}
+\end{equation}
+This card does not determine all dynamics.  It does determine what the
+bridge is allowed to say: the vacuum quotient has a coordinate \(M\), the
+branch label depends on the dimension and frame, and any anomaly statement
+must specify the fermions and symmetries being traced.
+
+The same card can be refined in several directions.  A two-dimensional
+version may add \(E/J\) data and GLSM phases.  A three-dimensional version
+may add real masses, FI parameters, and monopole operators.  A
+four-dimensional version may add anomaly matching and an exact R-symmetry
+problem.  This chapter does not perform these refinements, but it prevents
+the reader from losing track of which entry of the card is being modified.
+
+\section{Worked dictionary: one frame, many later uses}
+\label{sec:V02-worked-dictionary}
+
+We close with a small dictionary calculation that will be reused in several
+dimensions.  Take chiral fields \(\Phi_i\), a holomorphic superpotential
+\(W(\Phi_i)\), and a gauge group \(G\).  In a Lagrangian frame, the local
+supersymmetric data determine the classical vacuum equations
+\begin{equation}
+\label{eq:V02-master-vacuum}
+  \frac{\partial W}{\partial \Phi_i}=0,
+  \qquad
+  \mu(\phi)=\zeta_{\text{central}},
+  \qquad
+  \text{modulo } G .
+\end{equation}
+The first equation is F-flatness, the second is D-flatness or moment-map
+flatness, with nonzero levels only in central or abelian directions; the
+last phrase is gauge equivalence.  The protected ring in this frame is
+represented schematically by
+\begin{equation}
+\label{eq:V02-master-ring}
+  \mathcal R
+  =
+  \frac{\mathbb C[\text{gauge-invariant chiral words}]}
+  {\left(\partial W=0\right)} .
+\end{equation}
+Equation~\eqref{eq:V02-master-ring} is not a universal theorem.  Quantum
+effects can deform it, monopole or instanton operators can add coordinates,
+and non-Lagrangian theories can require a different presentation.  Its use
+is pedagogical: it identifies the ingredients that later chapters will keep
+modifying.
+
+The same frame has candidate global symmetries \(G_F\), candidate
+R-symmetries, and possible anomalies.  To compute an anomaly one lists the
+fermions and traces their charges, not the scalar charges directly.  To
+test a duality one compares protected data: symmetries, anomaly traces,
+operator maps, branch dimensions, and deformations.  To study a family of
+vacua one decides which coordinates remain light and which equivalences have
+already been divided out.
+
+\subsection*{Reading a new theory}
+
+When later chapters present a new supersymmetric field theory, read it in
+the following order.  First identify the algebra: dimension, number of
+supercharges, and R-symmetry.  Second identify the visible multiplets or,
+if the theory is non-Lagrangian, the protected data standing in for
+multiplets.  Third list the local supersymmetric terms.  Fourth derive the
+vacuum equations or protected-ring relations that are visible in the chosen
+frame.  Fifth separate gauge redundancies from global symmetries.  Sixth
+record anomalies and other protected quantities that have to survive along
+renormalization-group flow.
+
+This order keeps distinct operations from being conflated.  If one
+starts from a branch name before identifying the multiplets, one can call a
+quantum Coulomb coordinate a Higgs coordinate by accident.  If one starts
+from scalar R-charges before shifting to fermion R-charges, the anomaly
+trace is wrong.  If one writes a quotient before stating the stability
+condition or FI chamber, one may collapse the wrong locus.  If one treats a
+'t Hooft anomaly of a global symmetry like a gauge anomaly, one may
+incorrectly discard physical data.
+
+Table~\ref{tab:V02-card} identifies the data;
+Table~\ref{tab:V02-parsing} orders the questions needed to use them.
+For example, the symmetry role must be fixed before its anomaly can be
+interpreted, and the quotient must be specified before a vacuum coordinate
+is counted.
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{@{}p{0.20\linewidth}p{0.34\linewidth}p{0.36\linewidth}@{}}
+\toprule
+\textbf{Checkpoint} & \textbf{Action before moving on} & \textbf{Mistake it blocks} \\
+\midrule
+Algebra fixed & Name the dimension, supercharges, and R-symmetry from Chapter~1. & Treating the same multiplet word as dimension-independent. \\
+\midrule
+Local frame chosen & Say whether the data are elementary fields, protected data, or both. & Importing full superspace or a gauge-theory frame when not given. \\
+\midrule
+Equations and quotient & Write the visible equations together with the quotient or stability condition. & Forgetting gauge equivalence or complexified stability. \\
+\midrule
+Protected coordinates & State whether ring, index, BPS, monopole, or instanton data add coordinates. & Assuming all coordinates are elementary fields. \\
+\midrule
+Symmetry role separated & Mark each symmetry as gauge, flavor, topological, or R before tracing anomalies. & Cancelling a 't Hooft anomaly of a global symmetry or matching a gauge redundancy. \\
+\midrule
+Handoff chosen & Route to the dimension chapter only after the previous entries are fixed. & Running extremization, monopole, or tensor-branch machinery too early. \\
+\bottomrule
+\end{tabular}
+\caption{The handoff checklist for entering a dimension chapter. It is the operational use of Table~\ref{tab:V02-card}, not a second theory-card schema.}
+\label{tab:V02-parsing}
+\end{table}
+
+The card records a theory's available local and protected data; the
+checklist asks which of those data enter a proposed calculation.
+The answer will look different in $2d$, $3d$, $4d$, $5d$, $6d$, and $7d$--$10d$.  The
+grammar is common; the physics is dimensional.
+
+\section*{Exit checklist}
+\addcontentsline{toc}{section}{Exit checklist}
+\markboth{Exit checklist}{Exit checklist}
+
+The chapter has done its job if the reader can perform the following
+translation without importing dimension-specific machinery too early.
+\begin{center}
+\small
+\begin{tabular}{@{}p{0.39\linewidth}p{0.49\linewidth}@{}}
+\toprule
+\textbf{Prompt} & \textbf{Expected translation} \\
+\midrule
+``Write the F-flat equations.'' & Differentiate the holomorphic local term in the appropriate multiplet language. \\
+\midrule
+``Take the vacuum quotient.'' & Solve the equations and divide by gauge equivalence, or describe the invariant coordinate ring. \\
+\midrule
+``Name the branch.'' & State which local coordinates define the branch in this frame; do not assume the label is duality-invariant. \\
+\midrule
+``Check the anomaly.'' & Trace over fermions, distinguish gauge consistency from global protected data, and use the dimension's anomaly technology. \\
+\midrule
+``Route the topic.'' & Put \(E/J\), GLSM, Chern--Simons, monopoles, extremization, Seiberg--Witten, prepotentials, tensor branches, and anomaly polynomials in their dimension chapters. \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section*{Status and sources}
+\addcontentsline{toc}{section}{Status and sources}
+\markboth{Status and sources}{Status and sources}
+
+{\small
+
+This chapter uses the spinor and real-supercharge conventions of Chapter~1.
+
+\medskip\noindent\textsf{\textcolor{RoyalBlue}{\textbf{\S\ref{sec:V02-multiplets}\enspace Multiplets.}}}\enspace
+A multiplet is a representation of the super-Poincar\'e algebra; a multiplet name is dimension- and
+algebra-dependent, not a universal component formula (Table~\ref{tab:V02-multiplets}).
+The four-dimensional
+chiral and vector entries use \textcite{Wess:1992cp}; the two-dimensional $(0,2)$ Fermi entry uses
+\textcite{Distler:1995oz}; the six-dimensional tensor entry uses \textcite{Bergshoeff:1996sf}.
+
+\medskip\noindent\textsf{\textcolor{RoyalBlue}{\textbf{\S\ref{sec:V02-local-terms}\enspace F-terms, D-terms, and vacua.}}}\enspace
+The F-flat equation $\partial W/\partial\phi=0$, the D-flat / moment-map equation
+$\mu(\phi)=\zeta_{\text{central}}$, and the gauge quotient, in the four-dimensional $\mathcal{N}=1$
+notation used as a compact example, with the $U(1)$ meson $M=Q\widetilde Q$ and the
+$\mathbb{C}^\ast$-quotient $\mathbb{P}^1$ (\textcite{Wess:1992cp} for the superspace grammar;
+\textcite{Witten:1993yc} for the positive-FI quotient example). Under the displayed charges,
+$Q\widetilde Q$ is neutral and generates the invariant polynomial ring. \ec{MATH} by the
+integer weight condition. The identification of the D-flat quotient with that affine coordinate
+is derived above. The two-charge-one positive-level
+$S^3/U(1)\simeq\mathbb P^1$ quotient is a separate conditional argument. \ec{MATH}.
+The $XYZ$ F-term ideal is given in \eqref{eq:V02-XYZ-ring}. Computing the moduli space requires the gauge quotient as well as $F=0$ and $D=0$. The compact-group moment-map statement has a wider scope than the cited two-dimensional GLSM example.
+
+\medskip\noindent\textsf{\textcolor{RoyalBlue}{\textbf{\S\ref{sec:V02-branches}\enspace Branches and protected rings.}}}\enspace
+A branch label is frame-dependent shorthand (Table~\ref{tab:V02-branches}); a protected ring is
+generators modulo F-flat relations, counted by a graded Hilbert series at the dictionary level only
+(\textcite{Benvenuti:2010pq} for the Hilbert-series language;
+\textcite{Gaiotto:2009we,Seiberg:1996vs} for examples beyond elementary Lagrangians).
+For the degree-one toy ring $\mathbb{C}[x,y,z]/(xy)$, multiplication by the nonzero polynomial
+$xy$ is injective, so subtracting its shifted polynomial-ring series gives
+$(1-t^2)/(1-t)^3$. \ec{MATH}. The ring-to-series implication follows from this multiplication map.
+The branch names and the schematic protected-data list are supported by selected
+four- and six-dimensional examples, not by a universal classification.
+
+\medskip\noindent\textsf{\textcolor{RoyalBlue}{\textbf{\S\ref{sec:V02-anomalies}\enspace Symmetries, currents, and anomaly traces.}}}\enspace
+The gauge / 't~Hooft distinction; anomaly traces are fermion traces with the
+$R_\psi=R_\phi-1$ shift; the vectorlike cancellation $A(\mathbf N)+A(\overline{\mathbf N})=0$; the
+trace data $\operatorname{Tr}R,\operatorname{Tr}R^3$ and $a_{\text{trial}}$ named as vocabulary only
+(\textcite{Intriligator:2003jj} for the $a$-maximization ingredients;
+\textcite{Seiberg:1994pq} 't~Hooft matching across duals). The two-fermion example illustrates the R-shift and trial-$a$ arithmetic. For a conjugate pair of
+four-dimensional left-handed SU($N_c$) representations, the cubic symmetric trace changes
+sign under conjugation, so the perturbative local coefficients sum to zero. \ec{MATH}
+for that representation-theoretic implication; it says nothing about global anomalies.
+Gauge anomaly cancellation is a consistency condition. 't~Hooft anomaly matching constrains a proposed duality.
+
+\medskip\noindent\textsf{\textcolor{RoyalBlue}{\textbf{\S\ref{sec:V02-deformations}\enspace Deformations and parameters.}}}\enspace
+Relevant / marginal / exactly-marginal / mass / coupling / FI vocabulary (Table~\ref{tab:V02-deformations}),
+with the dimensionful-coupling analysis $[g^2]=4-d$ flagging that a UV fixed point is dynamical.
+Given $[F]=2$ and a dimensionless action, $[1/g^2]+4=d$, hence $[g^2]=4-d$.
+\ec{MATH} for this dimensional implication only. 
+
+\medskip\noindent\textsf{\textcolor{RoyalBlue}{\textbf{\S\S\ref{sec:V02-routing}--\ref{sec:V02-worked-dictionary}\enspace Routing, theory cards, and the reading sequence.}}}\enspace
+The routing table (Table~\ref{tab:V02-routing}) assigning $E/J$+GLSM+$c$-extremization to $2d$,
+Chern--Simons+monopoles+$F$-maximization to $3d$, $a$-maximization+Seiberg--Witten+class~S to $4d$,
+prepotentials+instanton operators to $5d$, tensor branches+anomaly polynomials to $6d$; the
+theory-card format (Table~\ref{tab:V02-card}) and the reading sequence (Table~\ref{tab:V02-parsing}).
+These are reading and routing choices, not mathematical theorems
+(\textcite{Gadde:2013wq} a forward pointer for the $3d$ protected-data vocabulary).
+The theory card \eqref{eq:V02-theory-card} also applies to theories without a conventional Lagrangian. The examples do not establish a general fixed-point deformation classification.
+
+
+}
+
+\subsection*{Further reading}
+\addcontentsline{toc}{subsection}{Further reading}
+The chiral, vector, and current multiplets and the superspace formalism are developed in
+\textcite{Wess:1992cp}; the founding superfield papers are \textcite{Salam:1974jj,Ferrara:1974ac}. The
+supercurrent and the supersymmetry multiplets of conserved currents are treated in
+\textcite{Komargodski:2010rb}, and rigid supersymmetry on curved backgrounds in
+\textcite{Festuccia:2011ws,Dumitrescu:2016ltq}. Non-renormalization from holomorphy is explained in
+\textcite{Seiberg:1993vc}, the four-dimensional $a$-theorem constraining renormalization-group flows in
+\textcite{Komargodski:2011vj}, and supersymmetry breaking as a general phenomenon in
+\textcite{Luty:2005sn}.
+
+Modern extensions of the symmetry-and-anomaly dictionary to higher-form and higher-group symmetries
+are reviewed pedagogically in \textcite{Gomes:2023ahz,Bhardwaj:2023kri}.
+
+\section*{References}
+\addcontentsline{toc}{section}{References}
+\markboth{References}{References}
+\printbibliography[heading=none]

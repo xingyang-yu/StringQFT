@@ -1,0 +1,1071 @@
+\chapter{Worldsheet instantons become gauge instantons}
+\label{GE-IX-A-7-chapter}
+
+\section{Which degree counts gauge instantons}
+\label{GE-IX-A-7-degree}
+
+A worldsheet in the local Calabi--Yau has two degrees. The instanton expansion of pure 4D $\mathcal N=2$ $SU(2)$ gauge theory has only one. To see how the two expansions are related, we will fix the degree along the base and sum over the degree along the fiber. A single worldsheet contribution then tends to zero in the field theory limit, while the sum at fixed base degree can remain finite. This chapter calculates that finite contribution at the first two instanton orders and compares it with the electric and magnetic periods of the preceding chapter. We then repeat the construction at one instanton order for an $A_2$ fibration, where two fiber sums determine the Coulomb dependence of a rank-two prepotential.
+
+The geometry is still the total space of the canonical bundle of $F_0=\mathbb P^1_b\times\mathbb P^1_f$. In its zero section choose the oriented holomorphic curves
+\begin{equation}
+ B=\mathbb P^1_b\times\{\mathrm{pt}\},\qquad
+ F=\{\mathrm{pt}\}\times\mathbb P^1_f .
+\end{equation}
+The first sphere is the base. The second is the fiber whose wrapped D2-brane gives the electric $W$ state. We use the flat coordinates from the local limit,
+\begin{equation}
+ T_C=-2\pi i t_C
+     =\frac{1}{2\pi\alpha'}\int_C(J-iB_{\rm NS}),\qquad
+ Q_C=e^{-T_C},\qquad C=B,F .
+ \label{GE-IX-A-7-flat}
+\end{equation}
+These dimensionless coordinates enter the worldsheet weight. Their real parts measure area in string units and their imaginary parts fix the phase. The area determines the suppression of a term; the phase identifies the topological sector in which it occurs. These are different uses of the same complex coordinate. In particular $Q_b$ and $Q_f$ are the exponentials of flat coordinates, rather than the algebraic coefficients of the Laurent mirror curve. Subscripts $b,f$ will denote the two curves; $B_{\rm NS}$ is the two-form.
+
+Projection to $\mathbb P^1_b$ sends $B$ to the fundamental class and contracts $F$. For a contribution with class $dB+mF$ and cover order $r\geq1$, the total class, worldsheet weight and base phase are therefore
+\begin{align}
+ [\Sigma] &=rdB+rmF ,\\
+ e^{-r(dT_b+mT_f)} &= Q_b^{rd}Q_f^{rm},\\
+ Q_b^{rd}&=e^{-rd\,\operatorname{Re} T_b}\,e^{ird\theta_b},\qquad
+ \theta_b=\frac{1}{2\pi\alpha'}\int_B B_{\rm NS}.
+ \label{GE-IX-A-7-phase}
+\end{align}
+In the local engineering limit, the unit-base phase is the positive Yang--Mills instanton phase. The spacetime argument for this identification uses the field equation for the NS two-form. A worldsheet wrapping the base is a point source in 4D, and the flux measured on a linking three-sphere records the number of base wrappings. In the reduction of the ALE gauge sector, the Yang--Mills instanton density sources the same flux. We use this identification with the background curvature contribution separated, and assume the isolated protected sector of the field theory limit. In the unit phase convention of the reduction, the Fourier mode $e^{ik\theta_b}$ then has
+\begin{equation}
+ k=rd .
+ \label{GE-IX-A-7-degree-map}
+\end{equation}
+This argument labels terms in a protected expansion. It requires no correspondence between individual worldsheet maps and individual gauge field configurations.
+
+One can check the degree assignment without the spacetime reduction. Write $\pi_b:F_0\to\mathbb P^1_b$ for the projection. Applying its pushforward before and after covering gives
+\begin{equation}
+ (\pi_b)_*(dB+mF)=d[\mathbb P^1_b],\qquad
+ (\pi_b)_*\big(r(dB+mF)\big)=rd[\mathbb P^1_b].
+ \label{GE-IX-A-7-projection}
+\end{equation}
+The fiber coefficient disappears in this operation because the fiber maps to a point. The physical identification then uses this integer as the Fourier exponent of the gauge instanton weight. For example, a cover with $(d,m,r)=(2,1,2)$ gives total degree $(4,2)$ and phase $e^{4i\theta_b}$. A different fiber degree changes the Coulomb dependence of its contribution, while leaving this phase unchanged. This is why the entire row at fixed total base degree must be collected before comparing with one coefficient of the gauge expansion.
+
+In making that collection, $Q_b$ and $Q_f$ are initially independent formal variables. A coefficient of $Q_b^k$ is therefore a function of $Q_f$, rather than a single curve invariant. Only after determining that function do we impose the field theory trajectory relating the two variables. This order keeps track of which infinite fiber sum accompanies each instanton order.
+
+\begin{figure}[htbp]
+ \centering
+ \input{chapter-XI.7/figures/degree_map.tex}
+ \caption{Base degree $d$ is vertical and fiber degree $m$ is horizontal. The blue rows are the sums of single genus-zero contributions before covering. The orange arrow shows a double cover from $(1,3)$ to the total degree $(2,6)$. The gray row has no base wrapping. The lower axis shows the scaled fiber degree used in the local limit. The dots locate possible degrees, including degrees whose invariant vanishes.}
+ \label{GE-IX-A-7-degree-figure}
+\end{figure}
+
+Figure~\ref{GE-IX-A-7-degree-figure} separates the two roles. Moving to the right leaves $k$ fixed when $r$ is fixed. A double cover, however, multiplies both degrees. For example, the two distinct inputs
+\begin{equation}
+ (d,m,r)=(1,3,2)\qquad\text{and}\qquad(2,6,1)
+\end{equation}
+both contribute at $Q_b^2Q_f^6$. They have different weights in the prepotential. In particular, knowing the total bidegree does not determine whether a term arose by covering. Nor does a single contribution require a primitive vector in $H_2(F_0,\mathbb Z)$: a coefficient of class $2B+2F$ can appear before taking any covers. To distinguish these terms, we need the connected amplitude.
+
+\section{Connected amplitudes and the fiber factor}
+\label{GE-IX-A-7-connected}
+
+The 4D prepotential comes from the connected genus-zero amplitude. To extract it, we use the closed A-model expansion recalled in Volume IV. Let $\lambda$ denote the topological expansion parameter, independent of the physical string coupling. With $n^{(g)}_{d,m}$ the signed Gopakumar--Vafa coefficient of class $dB+mF$ and index label $g$, the positive-curve part is
+\begin{equation}
+ \log Z_{\rm curve}=
+ \sum_{\substack{d,m\geq0\\(d,m)\ne(0,0)}}\ \sum_{r\geq1,\,g\geq0}
+ \frac{n^{(g)}_{d,m}}{r}
+ \left[2\sin\!\left(\frac{r\lambda}{2}\right)\right]^{2g-2}
+ Q_b^{rd}Q_f^{rm}.
+ \label{GE-IX-A-7-sine}
+\end{equation}
+At fixed curve class the term of order $\lambda^{-2}$ comes from $g=0$. To see which terms can mix at the next order, expand the inverse sine kernel itself:
+\begin{equation}
+ \frac1{[2\sin(r\lambda/2)]^2}
+     =\frac1{r^2\lambda^2}+\frac1{12}+O(\lambda^2),
+ \qquad
+ [2\sin(r\lambda/2)]^0=1.
+ \label{GE-IX-A-7-kernel-expansion}
+\end{equation}
+Both a genus-zero label and a genus-one label can therefore contribute to a term of order $\lambda^0$. The coefficient of $\lambda^{-2}$ is distinguished because no higher label can enter it. Its factor $r^{-3}$ combines $r^{-1}$ in the cover sum with $(r\lambda)^{-2}$ from the kernel. Thus the coefficient of $\lambda^{-2}$ in the connected curve contribution is
+\begin{equation}
+ F_0^{\rm curve}=
+ \sum_{(d,m)\ne(0,0)}
+ n^{(0)}_{d,m}\operatorname{Li}_3(Q_b^d Q_f^m),\qquad
+ \operatorname{Li}_3(y)=\sum_{r\geq1}\frac{y^r}{r^3}.
+ \label{GE-IX-A-7-trilog}
+\end{equation}
+The cover of $B+3F$ in the previous example carries $1/8$ of its single contribution's coefficient. The term from $2B+6F$ carries the coefficient of that class itself. This distinction holds at finite string scale.
+
+To use the local partition product, set
+\begin{equation}
+ x=Q_f,\qquad q=e^{i\lambda},\qquad
+ S_r=(q^{r/2}-q^{-r/2})^2=-[2\sin(r\lambda/2)]^2 .
+ \label{GE-IX-A-7-q}
+\end{equation}
+A hat will indicate the coefficient in the $S_r$ kernel. Changing from the sine kernel to this kernel leaves the amplitude unchanged if
+\begin{equation}
+ \widehat n^{(g)}_{d,m}=(-1)^{g-1} n^{(g)}_{d,m},\qquad
+ \widehat f_{dg}(x)=\sum_m\widehat n^{(g)}_{d,m}x^m,\qquad
+ G_d(q,x)=\sum_g S_1^{g-1}\widehat f_{dg}(x).
+ \label{GE-IX-A-7-hats}
+\end{equation}
+For a fixed positive power $k$ of $Q_b$, the integer equation $rd=k$ gives the coefficient
+\begin{equation}
+ [Q_b^k]\log Z_{\rm curve}
+    =\sum_{r\mid k}\frac{G_{k/r}(q^r,x^r)}{r}.
+ \label{GE-IX-A-7-divisors}
+\end{equation}
+The change of sign at $g=0$ comes from the kernel and applies at both base degrees. It is useful to write out the first two instances of the divisor relation:
+\begin{equation}
+ [Q_b]\log Z_{\rm curve}=G_1(q,x),\qquad
+ [Q_b^2]\log Z_{\rm curve}
+       =G_2(q,x)+\frac12G_1(q^2,x^2).
+ \label{GE-IX-A-7-two-divisors}
+\end{equation}
+The doubled arguments encode the doubled fiber degree and the doubled topological parameter in the same cover. Replacing $G_1(q^2,x^2)$ by $G_1(q,x)$ would preserve neither of these operations. In particular the factor $1/2$ in this formula becomes $1/8$ at genus zero, since the small-$\lambda$ part of $G_1(q^2,x^2)$ supplies another factor $1/4$.
+
+There are two separate normalizations to perform. First, we extract the positive-base part at fixed $x,q$. For this operation all invertible factors that are independent of $Q_b$ cancel:
+\begin{equation}
+ Z_{\rm red}=\frac{Z(Q_b,x;q)}{Z(0,x;q)}
+     =1+Q_bZ_1+Q_b^2Z_2+\cdots .
+ \label{GE-IX-A-7-red}
+\end{equation}
+Here $Z$ is the curve partition product, with any separately specified degree-zero normalization. This division removes a constant-map factor, if present, and the pure-fiber factor. A constant-map factor independent of $a$ has no gauge derivative at fixed background. The pure-fiber factor does have a gauge derivative: the fiber modulus is precisely the one we vary. It is removed to define an instanton contribution, and retained when computing the perturbative coupling. A factor with a nonzero positive-base connected coefficient would change the quantity in \eqref{GE-IX-A-7-red} if divided out. The separately specified classical polynomial is likewise kept distinct from the positive-degree curve expansion.
+
+The logarithm in this prescription has a direct role. If $c_1,c_2$ are the connected coefficients at orders one and two, exponentiating them produces
+\begin{align}
+ \exp(Q_bc_1+Q_b^2c_2+\cdots)
+     &=1+Q_bc_1+Q_b^2\left(c_2+\frac12c_1^2\right)+\cdots,\\
+ c_1&=Z_1,\qquad c_2=Z_2-\frac12Z_1^2.
+ \label{GE-IX-A-7-log-algebra}
+\end{align}
+The square of the order-one term describes two disconnected contributions whose total degree is two. A cover, in contrast, is already a connected map. It remains in $c_2$ and is removed only if the aim is to recover $G_2$ rather than the full connected amplitude.
+
+There is a similarly direct way to test a proposed division. Suppose $A(x,q)$ is independent of $Q_b$, whereas $H=\exp[Q_b b_1(x,q)+O(Q_b^2)]$. Then
+\begin{equation}
+ \frac{AZ}{(AZ)|_{Q_b=0}}=\frac{Z}{Z|_{Q_b=0}},\qquad
+ [Q_b]\log(Z_{\rm red}/H)=Z_1-b_1(x,q).
+ \label{GE-IX-A-7-factor-test}
+\end{equation}
+The first equality explains the cancellation of a base-zero factor. The second shows exactly how a positive-base division would change an instanton coefficient. Neither equality says that $A$ has a vanishing electric derivative: that requires $A$ to be independent of the electric variable as well. In the actual fiber factor this extra condition fails.
+
+Second, we fix the overall unit of the 4D prepotential before computing any positive-base term. We can do this with the perturbative contribution we just separated. The empty pair of partitions in the local product gives
+\begin{equation}
+ \log Z_{\rm fiber}
+   =2\sum_{r\geq1}\frac{x^r}{r S_r},
+ \qquad F_0^{\rm fiber}=-2\operatorname{Li}_3(x).
+ \label{GE-IX-A-7-fiber}
+\end{equation}
+The plus sign in the $S_r$ expression and the minus sign in $F_0^{\rm fiber}$ follow from \eqref{GE-IX-A-7-q}. To compare with the periods, work first on the real electric patch $u>L>0$ of the preceding chapter. Use $L=\Lambda_{\rm SW}^2$, the electric period $a>0$, the electric separation $w=\sqrt2 a$, and the length $\epsilon=2\pi g_s/M_s$, with $M_s=1/\sqrt{\alpha'}$. Then $T_f=\epsilon w+O(\epsilon^3)$ on a smooth weak patch. These asymptotics can be differentiated there at fixed $L$. The derivative can be taken directly from the convergent fiber sum on $0<x<1$. With $x=e^{-\epsilon\sqrt2a}$ to leading order,
+\begin{equation}
+ \partial_a\operatorname{Li}_s(x)
+      =-\epsilon\sqrt2\operatorname{Li}_{s-1}(x),\qquad
+ \partial_a^2\operatorname{Li}_3(x)
+      =2\epsilon^2\operatorname{Li}_1(x).
+ \label{GE-IX-A-7-polylog-derivatives}
+\end{equation}
+Each derivative lowers the polylogarithm index because it multiplies the term of fiber degree $m$ by $m$. Two derivatives expose the logarithmic singularity at $x=1$. The protected geometric identification relates $\epsilon^{-2}F_0$ to a mass-dimension-two prepotential.
+
+At leading order $\partial_a^2$ brings down two factors of $\epsilon\sqrt2$ from the fiber weight. Using $\operatorname{Li}_1(x)=-\log(1-x)$ gives
+\begin{align}
+ \partial_a^2\big[\epsilon^{-2}F_0^{\rm fiber}\big]
+    &=-4\operatorname{Li}_1(e^{-\epsilon\sqrt2 a})+o(1)\\
+    &=4\log(1-e^{-\epsilon\sqrt2 a})+o(1)\\
+    &=4\log(\epsilon\sqrt2 a)+o(1).
+ \label{GE-IX-A-7-fiber-log}
+\end{align}
+The argument of the last logarithm is dimensionless. For the comparison, write it as the sum of $\log(a/\mu)$ and $\log(\epsilon\sqrt2\mu)$ with fixed reference mass $\mu$. Only the first term has a slope in $\log a$. A polynomial in the large-radius $T_b,T_f$, whose leading variation in this limit is affine in $a$, does not supply this logarithmic slope. It can affect the subtraction of terms analytic in $a$. In particular, matching the log does not fix the perturbative additive constant in the coupling.
+
+The signed period frame has $a_D=\partial_a\mathcal F_{\rm SW}$. At weak coupling its curvature is
+\begin{equation}
+ \tau=\partial_a^2\mathcal F_{\rm SW}
+     \ \sim\ \frac{i}{\pi}\log\!\left(\frac{4a^2}{L}\right).
+ \label{GE-IX-A-7-weak-log}
+\end{equation}
+The two slopes are $4$ and $2i/\pi$. Equivalently, taking $a\partial_a$ of the curvature removes any additive perturbative constant and gives
+\begin{equation}
+ \lim_{\epsilon\to0}a\partial_a\partial_a^2
+       [\epsilon^{-2}F_0^{\rm fiber}]=4,\qquad
+ a\partial_a\tau_{\rm pert}=\frac{2i}{\pi}.
+ \label{GE-IX-A-7-slope-ratio}
+\end{equation}
+The ratio of these numbers fixes a multiplicative unit, whereas an additive shift in $\tau$ belongs to a separate choice. Therefore the conversion factor multiplying the scaled sine coefficient is $i/(2\pi)$, under the common protected prepotential identification. The comparison below keeps the fixed period frame and its perturbative subtraction. It does not remove further functions of $a$ from the instanton series.
+
+\section{Enumerating the first two base sectors}
+\label{GE-IX-A-7-enumeration}
+
+At first sight the fiber sum at fixed base degree requires an infinite collection of curve invariants. The local $F_0$ partition product instead gives a finite sum of rational functions of $x$ at each base degree. Here we import that product and evaluate it explicitly through total size two. For a pair of Young diagrams $R,U$, with total size $|R|+|U|=k$, it gives
+\begin{equation}
+ Z_k=\sum_{|R|+|U|=k}
+       \frac{W_R^2 W_U^2}{\displaystyle\prod_{\ell}
+                 (1-q^\ell x)^{2C_\ell(R,U)}} .
+ \label{GE-IX-A-7-product}
+\end{equation}
+Only three nonempty diagrams occur here. A box $(i,j)$ has content $j-i$, and its hook length $H$ counts that box, the boxes to its right and the boxes below it. Figure~\ref{GE-IX-A-7-young-figure} shows both quantities for the diagrams needed in the sum. The weights and the cross factors in \eqref{GE-IX-A-7-product} are
+\begin{align}
+ \kappa_R&=2\sum_{(i,j)\in R}(j-i),&
+ W_R^2&=\frac{q^{\kappa_R/2}}{\prod_{(i,j)\in R} S_{H(i,j)}} ,\\
+ f_R(q)&=\sum_{(i,j)\in R}q^{j-i},&
+ \sum_\ell C_\ell(R,U)q^\ell
+   &=f_R+f_U+(q-2+q^{-1})f_R f_U .
+ \label{GE-IX-A-7-content}
+\end{align}
+For the empty diagram take $W_\varnothing=1$ and $f_\varnothing=0$.
+
+The low-order product can now be reconstructed one diagram at a time. A row of length two has contents $0,1$, hooks $2,1$ and $\kappa=2$. Its square weight is $q/(S_1S_2)$; an empty partner gives one cross exponent at each of $\ell=0,1$. The column reverses the nonzero content and replaces $q$ by $q^{-1}$. A single box in each diagram has no nonzero content, but the cross term in \eqref{GE-IX-A-7-content} changes its two zero shifts to one positive and one negative shift. The contributions are listed below; each summand is for one ordering.
+\begin{center}
+\small
+\begin{tabular}{ccl}
+\toprule
+Pair family & Number & Summand \\
+\midrule
+$(\square,\varnothing)$ & $2$ & $[S_1(1-x)^2]^{-1}$ \\
+$([2],\varnothing)$ & $2$ & $q[S_1S_2(1-x)^2(1-qx)^2]^{-1}$ \\
+$([1,1],\varnothing)$ & $2$ & $q^{-1}[S_1S_2(1-x)^2(1-q^{-1}x)^2]^{-1}$ \\
+$(\square,\square)$ & $1$ & $[S_1^2(1-qx)^2(1-q^{-1}x)^2]^{-1}$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+In the first three rows the number includes exchanging the two diagrams. The last row has only one ordering. Thus there are two ordered pairs at size one and five at size two, with no extra factor for the split pair.
+
+\begin{figure}[htbp]
+ \centering
+ \input{chapter-XI.7/figures/young_terms.tex}
+ \caption{The nonempty diagrams through size two. The numbers inside the boxes are the contents, with the upper left box at $(1,1)$. The hook lengths below each diagram are read starting with that box. The row and column have the same hooks and opposite sums of contents.}
+ \label{GE-IX-A-7-young-figure}
+\end{figure}
+
+For the split pair, the cross polynomial is explicitly
+\begin{equation}
+ f_\square+f_\square+(q-2+q^{-1})f_\square^2
+       =q+q^{-1}.
+\end{equation}
+The two diagrams in this pair both have hook length one. Adding the contributions gives
+\begin{align}
+ Z_1&=\frac{2}{S_1(1-x)^2},\label{GE-IX-A-7-Z1}\\
+ Z_2&=\frac{2}{S_1S_2(1-x)^2}
+     \left[\frac{q}{(1-qx)^2}+\frac{q^{-1}}{(1-q^{-1}x)^2}\right]
+       +\frac{1}{S_1^2(1-qx)^2(1-q^{-1}x)^2}.
+ \label{GE-IX-A-7-Z2}
+\end{align}
+The dependence on $x$ is already summed in these expressions. In particular the single box gives $(1-x)^{-2}$ and includes every fiber degree even though its base degree is one.
+
+We now separate the two operations that affect order two. Expanding the logarithm removes the disconnected product of two order-one terms. In the result the cover of the order-one contribution still occurs. Applying \eqref{GE-IX-A-7-divisors} after taking the logarithm gives
+\begin{align}
+ [Q_b^2]\log Z_{\rm red}&=Z_2-\tfrac12 Z_1^2,\\
+ G_1&=Z_1,&
+ G_2&=Z_2-\tfrac12 Z_1^2-\tfrac12 Z_1(q^2,x^2).
+ \label{GE-IX-A-7-G2}
+\end{align}
+Thus the disconnected subtraction belongs to the connected partition function, and the cover subtraction belongs to the reconstruction of the single GV labels. At $x=0$, the connected sine genus-zero coefficient of $Q_b^2$ is $-1/4$ from the double cover of the base. Assigning it to $G_2$ would give a spurious fractional invariant for class $2B$. This example can be checked before any genus expansion. Put $s=S_1$, so that $q+q^{-1}=2+s$ and $S_2=s(4+s)$. Setting $x=0$ in the product gives
+\begin{align}
+ Z_1(q,0)&=\frac2s,\qquad
+ Z_2(q,0)=\frac{2(2+s)}{s^2(4+s)}+\frac1{s^2},\\
+ Z_2(q,0)-\frac12Z_1(q,0)^2
+      &=\frac1{s(4+s)}=\frac1{S_2},\\
+ \frac12Z_1(q^2,0)&=\frac1{S_2},\qquad G_2(q,0)=0.
+ \label{GE-IX-A-7-pure-base-control}
+\end{align}
+The complete connected order-two term at this fiber degree is exactly a cover. Its $s^{-2}$ terms cancel when the disconnected product is removed. Its remaining $S_2^{-1}$ term cancels only in the single-contribution function. This calculation gives a practical way to distinguish the two subtractions without relying on the value of any particular enumerative invariant.
+
+For completeness, both required GV coefficients at base two can be read without expanding in fiber degree. Write $D=1-x$ and $s=S_1$. The product and the symmetric sum appearing in \eqref{GE-IX-A-7-Z2} satisfy
+\begin{align}
+ (1-qx)(1-q^{-1}x)&=D^2-xs,\qquad S_2=s(4+s),\\
+ \frac{q}{(1-qx)^2}+\frac{q^{-1}}{(1-q^{-1}x)^2}
+     &=\frac{2D^2+(1+x^2)s}{(D^2-xs)^2}.
+\end{align}
+The first identity follows by writing $q+q^{-1}=2+s$. For the numerator in the second, combine the two terms over the common denominator and use the same sum. Substituting gives an expression regular at $s=0$ for fixed $x$ away from its poles:
+\begin{equation}
+ sG_2=
+ \frac1s\left[
+ \frac{1+\dfrac{2[2D^2+(1+x^2)s]}{(4+s)D^2}}{(D^2-xs)^2}
+   -\frac{2}{D^4}\right]-\frac{1}{(4+s)(1-x^2)^2}.
+ \label{GE-IX-A-7-common}
+\end{equation}
+In fact the term in square brackets vanishes at $s=0$, the cancellation due to connectedness. To expand it, put $\alpha=x/D^2$ and use $(1-xs/D^2)^{-2}=1+2\alpha s+3\alpha^2s^2+\cdots$. The bracket becomes
+\begin{equation}
+ \frac{1}{D^4}\left[
+  \left(5\alpha+\frac14\right)s
+  +\left(8\alpha^2+\frac{\alpha}{4}-\frac1{16}\right)s^2
+  +O(s^3)\right].
+\end{equation}
+The last term in \eqref{GE-IX-A-7-common} then subtracts the cover. The constant and linear coefficients of $sG_2$, together with the single-box result, are
+\begin{align}
+ \widehat f_{10}(x)&=\frac{2}{(1-x)^2},\qquad \widehat f_{11}(x)=0,\\
+ \widehat f_{20}(x)&=\frac{6x+8x^2+6x^3}{(1-x)^6(1+x)^2},\\
+ \widehat f_{21}(x)&=\frac{9x^2+14x^3+9x^4}{(1-x)^8(1+x)^2}.
+ \label{GE-IX-A-7-rational}
+\end{align}
+For example, the first terms of $-\widehat f_{20}(x)$ are $-6x-32x^2-110x^3$. These are the signed genus-zero invariants at base degree two and fiber degrees one, two and three. The three coefficients agree with those from the local mirror calculation at large radius. For the 4D limit, what matters instead is the pole at $x=1$.
+
+
+\section{The field theory limit of the fiber sums}
+\label{GE-IX-A-7-limit}
+
+Why can the connected result survive when the base weight goes to zero? The answer is already visible in $\widehat f_{10}$. As $Q_f$ tends to one, the weights of fibers with increasingly large degree cease to be small. We need the pole of the entire sum, and its order must compensate for the vanishing base weight.
+
+Fix $a,L$ in the weak electric frame and take $\epsilon\to0$. Introduce a dimension-four parameter $P$, the coefficient of the leading base weight. The flat-coordinate relation of the preceding chapter gives
+\begin{align}
+ T_f &=\epsilon w+O(\epsilon^3),\qquad w=\sqrt2 a,\\
+ \frac{Q_b}{Q_f}&=\epsilon^4P,\qquad P=\frac{L^2}{4},\\
+ Q_b&=\epsilon^4P\,[1+O(\epsilon)],\qquad 1-Q_f=\epsilon w+O(\epsilon^2).
+ \label{GE-IX-A-7-scaling}
+\end{align}
+In the physical IIA normalization this is $P=C_{\rm IIA}e^{i\theta_b}\Lambda_{\rm IIA}^4$, with a fixed finite matching constant $C_{\rm IIA}$. Thus $L^2$ already includes the phase if continued to complex scale. We take the positive real branch for the limiting argument. The electric separation $w$ is holomorphic under local continuation, while the mass is $\sqrt2|a|$ in the chamber of the $W$ state.
+
+The partition product is often expressed with length $\beta$, Coulomb variable $a_{\rm IKP}$ and scale $\Lambda_{\rm IKP}$. With $Q_F=e^{-2\beta a_{\rm IKP}}$ and $Q_B=(\beta\Lambda_{\rm IKP}/2)^4$, the limiting map is
+\begin{equation}
+ \beta=\epsilon,\qquad a_{\rm IKP}=\frac a{\sqrt2},
+ \qquad \Lambda_{\rm IKP}^4=16P=4L^2 .
+ \label{GE-IX-A-7-map}
+\end{equation}
+The paths in the two flat coordinates agree to the leading orders in \eqref{GE-IX-A-7-scaling}; they need not agree at finite length. For the continued genus parameter we write $q=e^{\epsilon h}$, so $\lambda=-i\epsilon h$. The parameters $a,w,h,\Lambda_{\rm SW}$ have mass dimension one and $L,u$ have dimension two. This conversion of genus parameter is independent of the physical ten-dimensional string coupling in $\epsilon$.
+
+Consider a finite truncation of the base-one fiber sum. For each fixed upper limit $M$, and fixed $w>0$,
+\begin{equation}
+ \lim_{\epsilon\to0}\epsilon^2
+     \sum_{m=0}^{M}2(m+1)e^{-\epsilon wm}=0 .
+ \label{GE-IX-A-7-cutoff}
+\end{equation}
+The $\epsilon^2$ here is $\epsilon^{-2}$ from converting the prepotential times $\epsilon^4$ from the base. With the entire sum present, the limit instead gives
+\begin{equation}
+ \lim_{\epsilon\to0}\epsilon^2
+     \sum_{m\geq0}2(m+1)e^{-\epsilon wm}
+ =\lim_{\epsilon\to0}\frac{2\epsilon^2}{(1-e^{-\epsilon w})^2}
+ =\frac{2}{w^2}.
+ \label{GE-IX-A-7-resum}
+\end{equation}
+The difference can be seen in the scaled degree of Fig.~\ref{GE-IX-A-7-degree-figure}. The distance between adjacent values of $\epsilon m$ is $\epsilon$. For a polynomial weight with leading growth $m^p$ the corresponding Riemann sum is
+\begin{equation}
+ \epsilon\sum_{m\geq0}(\epsilon m)^p e^{-w\epsilon m}
+ \ \longrightarrow\ \int_0^\infty s^p e^{-ws}\,ds
+ =\frac{\Gamma(p+1)}{w^{p+1}} .
+ \label{GE-IX-A-7-riemann}
+\end{equation}
+The exponential bounds the large-$s$ tail for $w>0$. Thus a range of fiber degrees of order $\epsilon^{-1}$ contributes even though every fixed finite list of such degrees would miss the pole. Base two illustrates the same mechanism with a stronger pole. The leading numerator of $\widehat f_{20}$ at $x=1$ is $5$ after pulling out $(1-x)^{-6}$. Because $[x^m](1-x)^{-6}=\binom{m+5}{5}$, the signed genus-zero growth is $-m^5/24$. The pole at $x=-1$ gives only an alternating term of order at most $m$, which does not affect this leading estimate.
+
+It remains to see what happens to the covers. The three nonzero pole orders from \eqref{GE-IX-A-7-rational} are
+\begin{equation}
+ p_{10}=2,\qquad p_{20}=6,\qquad p_{21}=8,\qquad
+ p_{dg}=4d+2g-2\quad\text{for these three labels}.
+\end{equation}
+Define $\widehat A_{dg}=\lim_{x\to1}(1-x)^{p_{dg}}\widehat f_{dg}(x)$. For a fixed positive base degree $d$ and cover $r$ in this calculation, $S_r\simeq(r\epsilon h)^2$ and $1-x^r\simeq r\epsilon w$. The covered term of the continued logarithm scales as
+\begin{equation}
+ \frac{Q_b^{rd}}r S_r^{g-1}\widehat f_{dg}(x^r)
+ \ \sim\ \frac{P^{rd}\widehat A_{dg}}r
+       \frac{(rh)^{2g-2}}{(rw)^{p_{dg}}}
+       \epsilon^{4d(r-1)} .
+ \label{GE-IX-A-7-cover-power}
+\end{equation}
+The double cover at total base degree two has $d=1,r=2$. For its genus-zero piece this expression is $\epsilon^4P^2/(16h^2w^2)$ to leading order. So it contributes at finite scale but disappears from the 4D coefficient. This power counting concerns fixed labels at positive base degree. The pure-fiber covers at $d=0$ were instead responsible for the perturbative log.
+
+We can now extract the two prepotential terms. For the sine coefficient the two surviving numerators are $-2,-5$. The field theory result for the rescaled positive-base genus-zero coefficient through order two is
+\begin{equation}
+ \lim_{\epsilon\to0}\epsilon^{-2}F_0^{+}
+      =-\frac{2P}{w^2}-\frac{5P^2}{w^6}
+       \qquad \text{through }P^2 ,
+ \label{GE-IX-A-7-sine-limit}
+\end{equation}
+where $F_0^+$ means the positive-base part of $F_0^{\rm curve}$. The limit is taken coefficient by coefficient. We have used \eqref{GE-IX-A-7-scaling} after extracting the coefficients in the independent flat variables. On the chosen trajectory the extra factor $Q_f$ in $Q_b$ tends to one and cannot change the two leading coefficients.
+
+Multiplying by the common factor fixed from the one-loop log, then inserting $w=\sqrt2 a$, gives
+\begin{align}
+ \frac{\pi}{i}\mathcal F_{\rm inst}(a)
+   &=-\frac{P}{2a^2}-\frac{5P^2}{16a^6}
+     =-\frac{L^2}{8a^2}-\frac{5L^4}{256a^6},
+     \label{GE-IX-A-7-F-final}\\
+ \frac{\pi}{i}\tau_{\rm inst}(a)
+   &=-\frac{3L^2}{4a^4}-\frac{105L^4}{128a^8}.
+ \label{GE-IX-A-7-tau-final}
+\end{align}
+Here and below these expressions omit orders above two. Each term in $\mathcal F_{\rm inst}$ has mass dimension two and is even in $a$. Two derivatives at fixed $L$ give the dimensionless coupling terms. In the equivalent continued calculation $\lambda^{-2}=-\epsilon^{-2}h^{-2}$, so one multiplies the $h^{-2}$ coefficient of the connected 4D instanton expansion by $-i/(2\pi)$. The scale and sign are now fixed. The two numbers can be tested against the periods without using them to fix a new parameter.
+
+\section{How much of the fiber tower survives?}
+\label{GE-IX-A-7-tower}
+
+A fixed number of fiber degrees misses the field theory limit. How fast must a cutoff grow to retain a specified part of the result? This question makes the resummation mechanism quantitative. We keep $w>0$ on the real electric slice and use $x=e^{-\epsilon w}$ for the leading limit. The smooth higher corrections to $T_f$ in \eqref{GE-IX-A-7-scaling} do not change the limits below. The cutoff is a way to approximate the fiber sum, without interpreting the truncated list as a separate gauge theory.
+
+For base one the finite sum is elementary but instructive. Differentiate the finite geometric series once, or subtract its infinite tail, to obtain
+\begin{equation}
+ \sum_{m=0}^M2(m+1)x^m
+   =\frac{2\{1-(M+2)x^{M+1}+(M+1)x^{M+2}\}}{(1-x)^2}.
+ \label{GE-IX-A-7-finite-sum}
+\end{equation}
+For fixed $M$, the numerator cancels the pole as $x\to1$. To retain part of the pole, instead keep a fixed maximum scaled degree. Let $c>0$ be dimensionless and take
+\begin{equation}
+ M_\epsilon=\left\lfloor\frac{c}{\epsilon w}\right\rfloor,
+ \qquad \epsilon w M_\epsilon\longrightarrow c.
+ \label{GE-IX-A-7-moving-cutoff}
+\end{equation}
+There are now order $\epsilon^{-1}$ terms. Writing the numerator of \eqref{GE-IX-A-7-finite-sum} as
+$1-x^{M+1}[1+(M+1)(1-x)]$ makes its limit transparent. Since $x^{M_\epsilon+1}\to e^{-c}$ and $(M_\epsilon+1)(1-x)\to c$, we find
+\begin{equation}
+ \lim_{\epsilon\to0}\epsilon^2
+     \sum_{m=0}^{M_\epsilon}2(m+1)e^{-\epsilon wm}
+      =\frac{2}{w^2}\,R_1(c),\qquad
+ R_1(c)=1-(1+c)e^{-c}.
+ \label{GE-IX-A-7-fraction-one}
+\end{equation}
+The fraction $R_1$ tends to zero at $c=0$ and to one at $c=\infty$. For example, a cutoff at twice the inverse exponential decay scale captures about $59.4\%$ of the base-one limit. It is already much better than a fixed degree cutoff, but it has not saturated the sum.
+
+Base two weights the large degrees more heavily. We can extract this fact exactly from the rational function, rather than estimating a few of its coefficients. With $D=1-x$, partial fractions give
+\begin{equation}
+ \widehat f_{20}(x)=
+ \frac5{D^6}-\frac5{D^5}+\frac1{4D^4}
+  -\frac1{16D^2}-\frac1{16D}
+  -\frac1{16(1+x)^2}-\frac1{16(1+x)}.
+ \label{GE-IX-A-7-partial-fractions}
+\end{equation}
+The two poles have different jobs. The pole at $x=1$ produces an ordinary polynomial in $m$; the pole at $x=-1$ produces an alternating one. Using the binomial-series coefficients of each term yields the exact expression, for $m\geq0$,
+\begin{align}
+ A_m:=[x^m]\widehat f_{20}(x)
+ &=\frac{(m+2)(2m^4+16m^3+40m^2+32m+3)}{48}
+       -\frac{(-1)^m(m+2)}{16},\\
+ A_m&=\frac{m^5}{24}+O(m^4).
+ \label{GE-IX-A-7-degree-growth}
+\end{align}
+For $m=0,1,2$ this gives $0,6,32$, as in the direct series. The leading coefficient is $5/5!=1/24$. Its sine counterpart has the opposite sign. In particular the leading power is fixed by a sixth-order pole, while its coefficient requires the factorial from the binomial expansion.
+
+Rescale the sum by the base-two genus-zero power $\epsilon^6$. Terms growing as $m^4$ or less vanish in this limit, and the alternating term vanishes even under an absolute-value bound. For the leading term put $t=\epsilon wm$ in the Riemann sum. The same moving cutoff then gives
+\begin{align}
+ \lim_{\epsilon\to0}\epsilon^6
+      \sum_{m=0}^{M_\epsilon}A_m e^{-\epsilon wm}
+    &=\frac1{24w^6}\int_0^c t^5e^{-t}\,dt
+      =\frac5{w^6}\,R_5(c),\\
+ R_5(c)&=1-e^{-c}\sum_{j=0}^5\frac{c^j}{j!}.
+ \label{GE-IX-A-7-fraction-two}
+\end{align}
+Integrating by parts five times gives the last expression. The normalization agrees with the pole numerator $5$ because the full integral is $5!=120$. This verifies the fiber-growth argument independently of taking the rational function directly to $x=1$.
+
+\begin{figure}[htbp]
+ \centering
+ \input{chapter-XI.7/figures/fiber_fraction.tex}
+ \caption{Fraction of the leading resummed fiber contribution retained by a cutoff $m\leq c/(\epsilon w)$ on the positive real slice. The blue curve is the base-one fraction $R_1(c)$ and the orange curve is the base-two fraction $R_5(c)$. The vertical dotted lines mark $c=2$ and $c=8$. The stronger degree growth at base two moves the contributing range to larger scaled fiber degree. These are fractions of the continued positive coefficients; the common sine sign cancels in each fraction.}
+ \label{GE-IX-A-7-fraction-figure}
+\end{figure}
+
+The changed base degree matters even though the same exponential $e^{-\epsilon wm}$ suppresses each term. At $c=2$ the base-two sum retains only about $1.66\%$, compared with $59.4\%$ at base one. At $c=8$ the two fractions are approximately $80.9\%$ and $99.7\%$, respectively. The dominant densities are $te^{-t}$ and $t^5e^{-t}$; their maxima occur at $t=1$ and $t=5$. A degree range sufficient for one instanton order can therefore be inadequate for the next.
+
+Changing the Coulomb separation also changes the necessary cutoff. Doubling $w$ at fixed $\epsilon,c$ halves $M_\epsilon$ up to integer rounding while retaining the same limiting fraction. It simultaneously changes the full coefficients by $w^{-2}$ and $w^{-6}$. The scaled range and the size of the contribution thus have separate roles. Taking $c\to\infty$ after the moving-cutoff limit recovers the full fiber sums used in the prepotential. Keeping $M$ fixed instead collapses the scaled range to zero and gives the vanishing limits found earlier.
+
+\section{Checking both orders from the periods}
+\label{GE-IX-A-7-periods}
+
+The instanton terms in the prepotential are sensitive to the physical period normalization. A useful comparison is to reconstruct them from the cubic with no worldsheet input. Recall from the preceding chapter the signed electric and magnetic periods of
+\begin{equation}
+ y^2=(x_{\rm SW}^2-L^2)(x_{\rm SW}-u).
+\end{equation}
+Here $x_{\rm SW}$ is a cubic coordinate, distinct from the fiber fugacity $x$ used above. The electric period is the integral around the cut $[-L,L]$. Changing variables from $x_{\rm SW}$ to $L\cos\vartheta$ gives
+\begin{equation}
+ a=\sqrt{2u}\left\langle
+       \left(1-\frac{L}{u}\cos\vartheta\right)^{1/2}
+     \right\rangle,\qquad
+ \langle f\rangle=\frac1{2\pi}\int_0^{2\pi} f(\vartheta)\,d\vartheta .
+ \label{GE-IX-A-7-electric}
+\end{equation}
+The normalization here includes both sides of the cut. The average of each odd power of $\cos\vartheta$ vanishes. For the even powers, the constant term of $(e^{i\vartheta}+e^{-i\vartheta})^{2j}/2^{2j}$ gives
+\begin{equation}
+ \langle\cos^{2j}\vartheta\rangle=\frac1{4^j}\binom{2j}{j}.
+\end{equation}
+For $t=L^2/u^2$ the binomial series then yields
+\begin{equation}
+ a=\sqrt{2u}\left(1-\frac{t}{16}-\frac{15t^2}{1024}+O(t^3)\right).
+ \label{GE-IX-A-7-a-series}
+\end{equation}
+In particular, keeping the classical formula $u=a^2/2$ beyond leading order would remove exactly the information needed for the instanton calculation.
+
+To invert the series, put $\xi=L^2/a^4$ and $u=(a^2/2)(1+b\xi+c\xi^2+\cdots)$. Then $t=4\xi-8b\xi^2+O(\xi^3)$. Substitution in \eqref{GE-IX-A-7-a-series} gives
+\begin{equation}
+ 1=1+\left(\frac b2-\frac14\right)\xi+
+ \left(\frac c2-\frac{b^2}{8}+\frac{3b}{8}-\frac{15}{64}\right)\xi^2
+   +O(\xi^3).
+\end{equation}
+Thus $b=1/2$ and $c=5/32$, giving the electric inverse
+\begin{equation}
+ u=\frac{a^2}{2}+\frac{L^2}{4a^2}
+                 +\frac{5L^4}{64a^6}+O(a^2\xi^3).
+ \label{GE-IX-A-7-u-series}
+\end{equation}
+
+To recover the magnetic information we use the same differential equation for both periods. With primes denoting derivatives in $u$ at fixed $L$, it is
+\begin{equation}
+ (u^2-L^2)y_{\rm per}''+\frac14y_{\rm per}=0,
+ \qquad y_{\rm per}=a,\ a_D .
+\end{equation}
+There is no first-derivative term. Consequently the Wronskian $W=a a_D'-a'a_D$ has $W'=a a_D''-a''a_D=0$. Its constant is determined by the large-$u$ behavior of the signed periods,
+\begin{equation}
+ a\sim\sqrt{2u},\qquad
+ \frac{a_D}{a}\sim\frac{i}{\pi}\left[\log(8u/L)-2\right],
+ \qquad
+ W=a^2\frac{d}{du}(a_D/a)=\frac{2i}{\pi}.
+ \label{GE-IX-A-7-wronskian}
+\end{equation}
+This is the one place where the ratio of periods is useful. The physical coupling itself is the derivative ratio $a_D'/a'$, since the derivative follows a change of the electric period.
+
+Converting the Wronskian to an $a$ derivative gives the prepotential directly. Use $a_D=\partial_a\mathcal F_{\rm SW}$ to obtain
+\begin{align}
+ a\,\partial_a a_D-a_D&=W\,\partial_a u,\\
+ \frac{d}{da}\big(a\partial_a\mathcal F_{\rm SW}-2\mathcal F_{\rm SW}\big)
+      &=\frac{2i}{\pi}\,\partial_a u .
+\end{align}
+After integration, the Euler derivative of $\mathcal F_{\rm SW}$ is $(2i/\pi)u$ up to an $a$-independent constant. The homogeneous quadratic term is part of the separately fixed perturbative frame. At order $k$, the Euler operator acts as
+\begin{equation}
+ (a\partial_a-2)a^{2-4k}=-4k\,a^{2-4k}.
+\end{equation}
+Using \eqref{GE-IX-A-7-u-series}, we find the two reduced prepotential coefficients
+\begin{equation}
+ \frac{2(1/4)}{-4}=-\frac18,\qquad
+ \frac{2(5/64)}{-8}=-\frac5{256}.
+ \label{GE-IX-A-7-period-comparison}
+\end{equation}
+These multiply $L^2/a^2$ and $L^4/a^6$ in units $i/\pi$. This reconstruction uses two different kinds of information. The electric inverse gives the coefficients of $u(a)$, while the Wronskian fixes how $u$ enters the Euler derivative. If the electric inverse is known but the period normalization is not fixed, the same two coefficients alone do not set the overall prepotential unit.
+
+The integration constants also have distinct effects. Define $\widetilde{\mathcal F}=(\pi/i)\mathcal F_{\rm SW}$. The integrated equation reads
+\begin{equation}
+ (a\partial_a-2)\widetilde{\mathcal F}=2u+C(L).
+ \label{GE-IX-A-7-euler-constant}
+\end{equation}
+An $a$-independent term $-C(L)/2$ is a particular solution for the last term and has no electric derivative. The homogeneous solution is $c(L)a^2$, which changes both $a_D$ and the constant part of $\tau$. Its coefficient is already determined by choosing the signed period frame and perturbative subtraction. At the inverse powers $a^{-2},a^{-6}$ used here the Euler eigenvalues are nonzero, so neither ambiguity changes the instanton coefficients. The reconstructed coefficients agree with \eqref{GE-IX-A-7-F-final}, including the relative and overall signs. As a check on the perturbative part, the leading $u=a^2/2$ gives $(i/\pi)a^2\log(a/\mu)$ plus a quadratic term, with the logarithmic slope used in \eqref{GE-IX-A-7-weak-log}. The agreement concerns the first two orders of the protected weak-coupling expansion in this frame.
+
+The parameter controlling the relative size of the two terms is $\xi=L^2/a^4$. It is useful to compare this suppression before and after taking electric derivatives. Denote the displayed one- and two-instanton parts by subscripts $1,2$. Their ratios are
+\begin{equation}
+ \frac{\mathcal F_2}{\mathcal F_1}=\frac5{32}\xi,
+ \qquad
+ \frac{\tau_2}{\tau_1}=\frac{35}{32}\xi.
+ \label{GE-IX-A-7-relative-orders}
+\end{equation}
+The second ratio is seven times larger: two derivatives weight the higher inverse power of $a$ more strongly. For a changed input, choose a reference mass $\mu$, $L=2\mu^2$ and $a=2\mu$. Then $\xi=1/4$, and the magnitudes of the two ratios are $5/128$ and $35/128$. These numbers compare the retained terms, rather than estimating the uncomputed remainder. Moving to $a=4\mu$ at the same scale divides both ratios by sixteen. This change gives a direct weak-coupling test of the Coulomb dependence on which the comparison rests.
+
+\section{Higher genus and the GV trace}
+\label{GE-IX-A-7-higher}
+
+The connected partition function contains coefficients besides the prepotential. To see one explicitly, keep the continued parameter $h$ finite while taking the field theory limit of the Young-diagram product. This reverses the order of the small-genus-parameter expansion and the limit used above. At either base order considered here, a diagram pair of total size $k$ has $k$ hooks. Each hook contributes a factor proportional to $\epsilon^{-2}$. In the cross factors,
+\begin{equation}
+ S_j\sim(j\epsilon h)^2,\qquad
+ 1-q^\ell x\sim\epsilon(w-\ell h),\qquad
+ \sum_\ell C_\ell(R,U)=|R|+|U|=k .
+ \label{GE-IX-A-7-shifts}
+\end{equation}
+The last equality follows from the content polynomial at $q=1$. The cross factors give another $\epsilon^{-2k}$, and together the two factors cancel $Q_b^k\sim\epsilon^{4k}P^k$. We exclude the poles $h=0,w=\pm h$ when evaluating the order-two rational functions. The later Laurent expansion is around $h=0$ at fixed $w\ne0$.
+
+Write the reduced limit as $1+Pz_1+P^2z_2+\cdots$. Applying \eqref{GE-IX-A-7-shifts} to the two terms of \eqref{GE-IX-A-7-Z2} gives
+\begin{align}
+ z_1&=\frac{2}{h^2w^2},\\
+ z_2&=\frac{1}{2h^4w^2}
+       \left[\frac1{(w-h)^2}+\frac1{(w+h)^2}\right]
+        +\frac{1}{h^4(w^2-h^2)^2}.
+\end{align}
+For instance, the factor $1/2$ in the first term is the product of the two equivalent orderings and the inverse square of the hook length two. The two signs of the shift come from the row and column. Without the logarithm, the $h^{-4}$ term would be the leading singularity of $z_2$. Taking the connected coefficient gives instead
+\begin{align}
+ z_2-\frac12 z_1^2
+ &=\frac{5w^2-2h^2}{h^2w^4(w^2-h^2)^2}\\
+ &=\frac{5}{h^2w^6}+\frac{8}{w^8}+O(h^2).
+ \label{GE-IX-A-7-h-expansion}
+\end{align}
+After restoring $P^2$, the pole is the continued prepotential coefficient from \eqref{GE-IX-A-7-sine-limit}. The constant agrees with the leading numerator $8$ of $\widehat f_{21}$, divided by $w^8$. The cancellation can also be displayed as an expansion in $v=h^2/w^2$:
+\begin{equation}
+ z_2-\frac12z_1^2
+    =\frac1{h^2w^6}\frac{5-2v}{(1-v)^2},\qquad
+ (5-2v)(1+2v+O(v^2))=5+8v+O(v^2).
+ \label{GE-IX-A-7-connected-laurent}
+\end{equation}
+The $h^{-4}$ behavior of the unconnected product has disappeared before the coefficients are interpreted. For example, changing $w$ from $2$ to $3$ in a common mass unit changes the $h^{-2}$ coefficient from $5/64$ to $5/729$, while the constant changes from $1/32$ to $8/6561$. The two changes follow different powers of $w$ and cannot be absorbed in a common shift of the rigid coupling.
+
+This agreement of the constant terms requires the limit. At finite $\epsilon$ the continued genus-zero kernel itself has an $h^0$ term,
+\begin{equation}
+ \frac1{S_1}=\frac1{\epsilon^2h^2}-\frac1{12}+O(\epsilon^2h^2).
+\end{equation}
+It contributes to the genus expansion but is not a genus-one GV label. At positive base degree two this particular constant, multiplied by $Q_b^2$ and the genus-zero fiber pole, is $O(\epsilon^2)$ and drops out. In the resulting protected amplitude the $h^0$ term belongs to the genus-one sector. With the gravitational background included it contributes to a curvature-squared coupling. It does not alter the two-derivative prepotential of the flat rigid theory. The distinction is between two coefficients of one connected function, with different physical uses.
+
+The fact that GV invariants are protected also limits the spectral information they retain. Consider a massive short sector at fixed charge in the wrapped-brane interpretation. Its 5D little group has two spin labels, $j_L,j_R$. Strip the universal left short factor $I_1=2[0]+[1/2]$, of ordinary dimension four. The GV trace retains the left representation after weighting each right spin by its signed dimension:
+\begin{equation}
+ \sum_{j_L,j_R} N_{j_L,j_R}(j_L,j_R)
+    \ \longmapsto\
+ \sum_{j_L,j_R}(-1)^{2j_R}(2j_R+1)N_{j_L,j_R}[j_L].
+ \label{GE-IX-A-7-spin}
+\end{equation}
+For example, the reduced representation $2(0,0)\oplus(0,\tfrac12)$ has two right singlets and one right doublet. Their contributions to the trace cancel,
+\begin{equation}
+ \operatorname{ind}_{R}=2[0]-2[0]=0,\qquad
+ \dim_{\rm red}=2+2=4,\qquad
+ \dim(I_1\otimes\mathrm{red})=16.
+\end{equation}
+This is a representation example, not an assertion that this collection occurs in the local geometry. It shows why a signed invariant cannot recover all the multiplicities even within a short sector. In fact one can add any number of copies of this trace-zero reduced representation without changing the left representation retained by the trace. Even a nonzero index therefore has the same ambiguity. The two inventories
+\begin{equation}
+ (0,0),\qquad 3(0,0)\oplus(0,\tfrac12)
+ \label{GE-IX-A-7-equal-traces}
+\end{equation}
+both give $[0]$ after the right-spin trace, while their ordinary reduced dimensions are $1$ and $5$. Restoring $I_1$ gives $4$ and $20$ states. The difference is already invisible at fixed charge before addressing any change of stability chamber. The example concerns representations, rather than an asserted inventory of this geometry. Nor does the trace determine which 4D particles are stable in a chamber. In this chapter it organizes a definite protected calculation. The finite-radius theory and general instanton localization require further input.
+
+\section{A single base wrapping with two fibers}
+\label{GE-IX-A-7-su3-product}
+
+What changes when the shrinking fiber has two simple roots? The rank-one calculation suggests summing the fiber degrees at fixed base wrapping. For an $A_2$ fibration, however, there are three positive roots. The sphere associated with the sum of the simple roots must contribute along with the two simple-root spheres. We will calculate one base wrapping for this geometry and follow it to a prepotential with two independent electric variables.
+
+Take the resolved $A_2$ surface fibered over the base sphere in the triangular toric geometry with compact divisors $F_2,F_4$. Denote the fiber classes by $F_1,F_2$ and their flat fugacities by $x_f,y_f$. The three positive-root classes and their weights are
+\begin{equation}
+ F_1,\quad F_2,\quad F_1+F_2,
+ \qquad
+ Q_{12}=x_f,\quad Q_{23}=y_f,\quad Q_{13}=x_fy_f .
+ \label{GE-IX-A-7-su3-roots}
+\end{equation}
+Here $F_2$ as a curve class is distinguished from the Hirzebruch surface by context. Write $Q_B=e^{-T_B}$ for the flat base fugacity. The protected engineering dictionary identifies its exponent with instanton order in the rigid pure-$SU(3)$ sector. The isolation of this sector is still an assumption about the full compactification.
+
+Use $q_{\rm top}=e^{i\lambda}$ for the topological fugacity, reserving $q$ below for the scale in the genus-two curve. For the empty pair of partitions define
+\begin{equation}
+ K_{\varnothing\varnothing}(Q;q_{\rm top})
+   =\exp\!\left(\sum_{r\geq1}\frac{Q^r}{rS_r}\right),\qquad
+ S_r=(q_{\rm top}^{r/2}-q_{\rm top}^{-r/2})^2.
+ \label{GE-IX-A-7-su3-emptykernel}
+\end{equation}
+The partition function separates into a pure-fiber factor and a base expansion,
+\begin{align}
+ Z&=Z_{\rm fib}\widehat Z,\qquad
+ \widehat Z=1+Q_B Z_1+O(Q_B^2),\notag\\
+ Z_{\rm fib}&=K_{\varnothing\varnothing}(x_f;q_{\rm top})^2
+ K_{\varnothing\varnothing}(y_f;q_{\rm top})^2
+ K_{\varnothing\varnothing}(x_fy_f;q_{\rm top})^2.
+ \label{GE-IX-A-7-su3-normalized}
+\end{align}
+The three factors correspond to the three roots in \eqref{GE-IX-A-7-su3-roots}. They depend on the Coulomb variables even though they have no base degree. Consequently $[Q_B]\log Z=Z_1$, but removing $Z_{\rm fib}$ also removes a perturbative coupling.
+
+The fiber-resummed product is a sum over three partitions. Using the hook weights $W_R$ and content coefficients $C_\ell$ defined in the rank-one calculation, and writing $R^T$ for the transposed Young diagram, its form is
+\begin{equation}
+ \widehat Z=
+ \sum_{R_1,R_2,R_3}
+ \frac{\displaystyle
+  \prod_{i=1}^3 Q_{b_i}^{|R_i|}W_{R_i}(q_{\rm top})^2\,
+  (-1)^{\sum_i\alpha_i|R_i|}
+  q_{\rm top}^{\frac12\sum_i\alpha_i\kappa_{R_i}}}
+ {\displaystyle
+  \prod_{i<j}\prod_\ell
+  (1-q_{\rm top}^{\ell}Q_{ij})^{2C_\ell(R_i,R_j^T)}},
+ \quad (\alpha_1,\alpha_2,\alpha_3)=(4,2,0).
+ \label{GE-IX-A-7-su3-fullproduct}
+\end{equation}
+The base classes in this fibration are
+\begin{equation}
+ Q_{b_1}=Q_B x_f^4y_f^2,\qquad
+ Q_{b_2}=Q_B y_f^2,\qquad
+ Q_{b_3}=Q_B .
+ \label{GE-IX-A-7-su3-baseclasses}
+\end{equation}
+These are the geometric input to the calculation, including the indicated framing. We use the resummed product rather than deriving the general topological vertex. Its dependence on all fiber wrappings is essential to the limit.
+
+At total size one there are just three terms. A single box has one hook of length one, zero content and zero $\kappa$, hence
+\begin{equation}
+ W_{\square}^2=\frac1{S_1},\qquad
+ S_1=(q_{\rm top}^{1/2}-q_{\rm top}^{-1/2})^2,\qquad
+ C_\ell(\square,\varnothing)=\delta_{\ell0},\qquad
+ C_\ell(\varnothing,\varnothing)=0.
+ \label{GE-IX-A-7-su3-boxdata}
+\end{equation}
+An occupied position $i$ couples to the other two positions through the two corresponding root curves. Figure~\ref{GE-IX-A-7-su3-stripfigure} displays these pairings. All three framing signs are positive. Substituting the box in turn at each position gives
+\begin{align}
+ S_1 Z_1=f_3(x_f,y_f)
+ &=\frac{x_f^4y_f^2}{(1-x_f)^2(1-x_fy_f)^2}
+   +\frac{y_f^2}{(1-x_f)^2(1-y_f)^2}
+   \\
+ &\quad+\frac1{(1-y_f)^2(1-x_fy_f)^2}.
+ \label{GE-IX-A-7-su3-f3}
+\end{align}
+For example, the first term sees both $F_1$ and $F_1+F_2$, while the middle term sees the two simple-root curves. Dropping the third positive root would change the first and third denominators. It would change the Coulomb function, rather than merely its constant normalization.
+
+\begin{figure}[htbp]
+ \centering
+ \input{chapter-XI.7/figures/su3_strip.tex}
+ \caption{Three partition positions in the normalized $A_2$-fibration product. A single box at position $i$ couples to each other position $j$ through the root class shown at the right. The weights at the left are the corresponding base classes divided by $Q_B$. Only one box is placed at a time. The drawing records the root pairings; the external slopes of the full toric web are omitted.}
+ \label{GE-IX-A-7-su3-stripfigure}
+\end{figure}
+
+There is no positive-base covering subtraction at this order: $rd=1$ forces $r=d=1$. There is also no disconnected subtraction, since the linear coefficient of the logarithm is $Z_1$. In the sine convention the genus-zero fiber function is therefore $-f_3$. The box product has no additional dependence on $q_{\rm top}$ after multiplication by $S_1$, so the primitive functions with higher genus label vanish at this base order. The higher powers in the sine kernel itself remain distinct from such labels.
+
+\section{The higher-rank rational function}
+\label{GE-IX-A-7-su3-sums}
+
+How do two infinite fiber sums become one instanton coefficient? Work first in a real weak electric patch with $E_1<E_2<E_3$ and $E_1+E_2+E_3=0$. The two simple-root gaps are $d_1=E_2-E_1$ and $d_2=E_3-E_2$. Along the rigid trajectory set
+\begin{equation}
+ x_f=e^{-\beta d_1},\qquad y_f=e^{-\beta d_2},\qquad
+ Q_B=\beta^6 K_{\rm geo}+o(\beta^6),\qquad
+ q_{\rm top}=e^{\beta h}.
+ \label{GE-IX-A-7-su3-scaling}
+\end{equation}
+The parameter $\beta$ has inverse-mass dimension. It need not be identified numerically with the $\epsilon$ of the earlier local-$F_0$ chart. Here $[E_i]=[h]=1$ and $[K_{\rm geo}]=6$. The flat base coordinate is still independent of the algebraic coefficient $z_b$ of a mirror polynomial.
+
+Each denominator $1-e^{-\beta d}$ gives $\beta d$ at leading order. The fiber monomials in the numerators of \eqref{GE-IX-A-7-su3-f3} tend to one. Thus
+\begin{align}
+ \lim_{\beta\to0}\beta^4 f_3(e^{-\beta d_1},e^{-\beta d_2})
+ &=\frac1{d_1^2d_2^2}
+   +\frac1{d_2^2(d_1+d_2)^2}
+   +\frac1{d_1^2(d_1+d_2)^2}
+   \equiv R.
+ \label{GE-IX-A-7-su3-pole}
+\end{align}
+A change of fibration gives a useful second example. The $F_0,F_2$ fibration has instead
+\begin{equation}
+ f_1(x_f,y_f)=\frac1{(1-x_f)^2(1-y_f)^2}
+ +\frac1{(1-y_f)^2(1-x_fy_f)^2}
+ +\frac{x_f^2}{(1-x_f)^2(1-x_fy_f)^2}.
+ \label{GE-IX-A-7-su3-f1}
+\end{equation}
+Its finite fiber series differs from $f_3$, but its scaled limit is the same $R$. We can see which fiber degrees make this possible without expanding a long list of classes.
+
+Write $c_{nm}=[x_f^ny_f^m]f_1$. Expanding each squared geometric denominator gives the exact expression
+\begin{equation}
+ c_{nm}=(n+1)(m+1)
+ +\mathbf1_{m\geq n}(n+1)(m-n+1)
+ +\mathbf1_{n\geq m+2}(m+1)(n-m-1).
+ \label{GE-IX-A-7-su3-coefficients}
+\end{equation}
+For instance $c_{0,0}=2$, $c_{1,0}=2$, and $c_{0,1}=4$. The finite expression is sensitive to the chosen simple-root chart and the shifts in the base classes. Put $N=\beta n$, $M=\beta m$. Away from the separating diagonal the leading degree growth becomes
+\begin{equation}
+ \beta^2 c_{nm}\ \longrightarrow\
+ \rho(N,M)=NM+\mathbf1_{M\geq N}N(M-N)
+                  +\mathbf1_{N\geq M}M(N-M).
+ \label{GE-IX-A-7-su3-density}
+\end{equation}
+The finite shifts in $f_3$ have the same leading density. The two sums provide another $\beta^{-2}$ from their mesh, explaining the fourth-order fiber pole.
+
+The three terms in this density have separate geometric origins. On the first triangular region use $M=N+t$; on the second use $N=M+t$. Their Laplace integrals are
+\begin{align}
+ \int_0^\infty\!dN\int_0^\infty\!dM\,NM e^{-d_1N-d_2M}
+ &=\frac1{d_1^2d_2^2},\\
+ \int_0^\infty\!dN\int_0^\infty\!dt\,Nt e^{-(d_1+d_2)N-d_2t}
+ &=\frac1{(d_1+d_2)^2d_2^2},\\
+ \int_0^\infty\!dM\int_0^\infty\!dt\,Mt e^{-(d_1+d_2)M-d_1t}
+ &=\frac1{(d_1+d_2)^2d_1^2}.
+ \label{GE-IX-A-7-su3-cones}
+\end{align}
+Each integral factors into two copies of $\int_0^\infty t e^{-dt}\,dt=d^{-2}$. Their sum reproduces \eqref{GE-IX-A-7-su3-pole}. In particular, the two triangular regions retain the mixed-root gap $d_1+d_2$ even though there are only two independent fiber degrees.
+
+There is a simpler way to express the answer after the limit. Introduce the invariants of the exact electric periods,
+\begin{equation}
+ u_E=\frac12\sum_iE_i^2,\qquad v_E=E_1E_2E_3,\qquad
+ \Delta_E=\prod_{i<j}(E_i-E_j)^2=4u_E^3-27v_E^2.
+\end{equation}
+Putting the three terms over this common denominator, their numerators sum to $\sum_{i<j}(E_i-E_j)^2=6u_E$. Therefore
+\begin{equation}
+ R(E)=\sum_{i=1}^3\frac1{\prod_{j\ne i}(E_i-E_j)^2}
+      =\frac{6u_E}{\Delta_E}.
+ \label{GE-IX-A-7-su3-R}
+\end{equation}
+The result is Weyl invariant and has mass degree $-4$. At the prescribed electric input $E=(-2,-1,3)\mu$, one has $u_E=7\mu^2$, $v_E=6\mu^3$ and $\Delta_E=400\mu^6$, hence $R=21/(200\mu^4)$. The polynomial $\Delta_E$ is an electric Vandermonde, not the quantum discriminant of the genus-two curve. Its poles indicate the failure of the weak expansion as electric gaps close.
+
+Since $S_1\sim\beta^2h^2$, the factors in the one-base term combine as
+\begin{equation}
+ Q_B Z_1\longrightarrow\frac{K_{\rm geo}}{h^2}R(E),\qquad
+ \beta^{-2}F_{0,\rm inst}^{\rm sine}\longrightarrow-K_{\rm geo}R(E).
+ \label{GE-IX-A-7-su3-continued}
+\end{equation}
+To fix the physical prepotential unit, return to the pure-fiber factor. One root contributes $G_\beta(d)=-2\beta^{-2}\operatorname{Li}_3(e^{-\beta d})$. Its raw limit diverges. At the level of the coupling, the perturbative subtraction is explicit,
+\begin{equation}
+ G_\beta''(d)=2\log(1-e^{-\beta d}),\qquad
+ G_\beta''(d)-2\log(\beta\mu)\longrightarrow2\log(d/\mu).
+\end{equation}
+A third derivative removes this quadratic ambiguity before taking the limit,
+\begin{equation}
+ G_\beta'''(d)=\frac{2\beta}{e^{\beta d}-1}\longrightarrow\frac2d,
+ \qquad
+ \frac{d^3}{dd^3}\left[\frac{i}{4\pi}d^2\log\frac{d^2}{\mu^2}\right]
+ =\frac{i}{\pi d}.
+ \label{GE-IX-A-7-su3-unit}
+\end{equation}
+The sourced positive-root one-loop prepotential fixes the common conversion to $i/(2\pi)$ times the rescaled sine amplitude. Applying it to \eqref{GE-IX-A-7-su3-continued}, before any scale comparison with periods, gives
+\begin{equation}
+ \mathcal F_{{\rm geo},1}=\frac{K_{\rm geo}}{2\pi i}R(E).
+ \label{GE-IX-A-7-su3-geometricF}
+\end{equation}
+The perturbative quadratic frame must still be fixed by the periods. It cannot change this inverse-power term at a fixed instanton scale.
+
+\section{Reconstructing the coefficient from genus-two periods}
+\label{GE-IX-A-7-su3-periods}
+
+Can the Coulomb function be found without the fiber product? Recall the genus-two family and eigenvalue-period convention of the preceding chapter,
+\begin{equation}
+ P(X)=X^3-uX-v,\qquad y^2=P(X)^2-q,\qquad
+ \lambda=\frac{XP'(X)}{2\pi i y}\,dX,\qquad q=\Lambda_3^6.
+ \label{GE-IX-A-7-su3-curve}
+\end{equation}
+The spectral coordinate $X$ is distinct from $x_f$. Let $e_i$ be the three distinct roots of $P$ and orient the small electric contours so that $E_i\to e_i$ as $q\to0$. On a contour where $|q/P^2|<1$, the expansion of the differential is
+\begin{equation}
+ \lambda=\frac{XP'}{2\pi iP}\,dX
+   +\frac{q}{4\pi i}\frac{XP'}{P^3}\,dX+O(q^2).
+\end{equation}
+The leading residue is $e_i$. For the correction, integration of $d(X/P^2)$ around the contour vanishes, so
+\begin{equation}
+ \delta_i\equiv[q]E_i
+ =\frac12\operatorname{Res}_{e_i}\frac{XP'}{P^3}
+ =\frac14\operatorname{Res}_{e_i}\frac1{P^2}
+ =-\frac{P''(e_i)}{4P'(e_i)^3}.
+ \label{GE-IX-A-7-su3-electricresidue}
+\end{equation}
+The last step follows by putting $X=e_i+\xi$ and expanding $P=P'(e_i)\xi+P''(e_i)\xi^2/2+\cdots$. The residue of $P^{-2}$ is $-P''(e_i)/P'(e_i)^3$.
+
+To invert the invariant $u$, two residue identities suffice. At infinity, $P^{-2}$ has no $X^{-1}$ coefficient, so the sum of its finite residues vanishes. Similarly $X/P^2$ has no residue at infinity. Expressing its residue near $e_i$ gives
+\begin{equation}
+ \sum_i\delta_i=0,\qquad
+ \sum_i\left[\frac1{P'(e_i)^2}
+       -\frac{e_iP''(e_i)}{P'(e_i)^3}\right]=0,
+ \qquad \sum_i e_i\delta_i=-\frac14R(e).
+\end{equation}
+Since $u=\tfrac12\sum_i e_i^2$, the quadratic invariant of the exact electric periods is $u_E=u-qR(e)/4+O(q^2)$. Replacing $e$ by $E$ inside the already order-$q$ term therefore yields
+\begin{equation}
+ u=u_E+\frac q4R(E)+O(q^2).
+ \label{GE-IX-A-7-su3-inverse}
+\end{equation}
+For example, with $(u,v)=(7,6)$ in common mass units, the classical roots are $(-2,-1,3)$. The correction vector is
+\begin{equation}
+ E=e+q\left(\frac3{125},-\frac3{128},-\frac9{16000}\right)+O(q^2).
+ \label{GE-IX-A-7-su3-electricexample}
+\end{equation}
+At $q=.01$, direct integration gives $E=(-1.9997595521,-1.0002348229,2.9999943749)$. The sum stays zero. Substituting these periods in \eqref{GE-IX-A-7-su3-inverse} reconstructs $u=7$ with an error of order $q^2$, rather than treating the classical roots as exact electric coordinates.
+
+Recovering the prepotential also requires magnetic information. A higher-rank replacement for the rank-one Wronskian is the special-geometry residue identity at the two infinities. Let $\lambda_{\rm n}=2\pi i\lambda=X\,d\log(P+y)$ be the native differential, and write
+\begin{equation}
+ \mathcal D=E_1\partial_{E_1}+E_2\partial_{E_2}-2.
+\end{equation}
+In the canonical period frame this identity is
+\begin{equation}
+ \mathcal D\mathcal F=-\frac1{2\pi i}
+ \sum_{\sigma=\pm}
+ \operatorname{Res}_{\infty_\sigma}(\zeta_\sigma\lambda_{\rm n})
+ \operatorname{Res}_{\infty_\sigma}(\zeta_\sigma^{-1}\lambda_{\rm n}).
+ \label{GE-IX-A-7-su3-RGinput}
+\end{equation}
+We use the special-geometry identity as an input and evaluate its residues in this family. It supplies information about the prepotential beyond the electric inversion alone.
+
+Set $w=P+y$, so the exact curve relation is $2P=w+q/w$. At the two infinities take $w=\zeta_+^{-3}$ and $w=\zeta_-^3$, respectively. To invert $X$, insert $X=c/\zeta+d\zeta+\cdots$. The coefficients of $\zeta^{-3}$ and $\zeta^{-1}$ give
+\begin{equation}
+ 2c_+^3=1,\qquad 2c_-^3=q,\qquad
+ 6c_\pm^2d_\pm-2uc_\pm=0,
+ \qquad d_\pm=\frac{u}{3c_\pm}.
+ \label{GE-IX-A-7-su3-infinityinverse}
+\end{equation}
+On the first sheet $\lambda_{\rm n}=-3X\,d\zeta_+/\zeta_+$, while on the second it is $+3X\,d\zeta_-/\zeta_-$. Each product of residues is consequently $9c_\pm d_\pm=3u$, with the two signs canceling within the product. Thus
+\begin{equation}
+ \mathcal D\mathcal F=-\frac{6u}{2\pi i}=\frac{3i}{\pi}u.
+ \label{GE-IX-A-7-su3-Euler}
+\end{equation}
+The formal instanton expansion has $\mathcal F_{\rm inst}=\sum_{k\geq1}q^k f_k(E)$ with total mass degree two. Because $[q]=6$, $f_1$ has degree $-4$ in $E$, and $\mathcal Df_1=-6f_1$. Inserting \eqref{GE-IX-A-7-su3-inverse} then determines the first instanton term,
+\begin{equation}
+ -6\mathcal F_{{\rm curve},1}
+     =\frac{3i q}{4\pi}R(E),\qquad
+ \mathcal F_{{\rm curve},1}=\frac q{8\pi i}R(E)
+     =\frac{3q u_E}{4\pi i\Delta_E}.
+ \label{GE-IX-A-7-su3-periodF}
+\end{equation}
+The dimensional and formal-expansion hypotheses exclude a quadratic homogeneous term from this instanton coefficient. Such a term belongs to the separately specified perturbative frame.
+
+Equations \eqref{GE-IX-A-7-su3-geometricF} and \eqref{GE-IX-A-7-su3-periodF} give the same function of both electric periods. Their overall scale agrees if we choose
+\begin{equation}
+ q=4K_{\rm geo}.
+ \label{GE-IX-A-7-su3-scalematch}
+\end{equation}
+This is one instanton-scale matching choice made using the computed coefficient. The resulting scalar agreement is not an additional independent test. The functional Coulomb dependence, its derivatives and its heavy-root reduction remain nontrivial comparisons. In particular \eqref{GE-IX-A-7-su3-scalematch} is not derived from an exact flat mirror map or from identifying $Q_B$ with the algebraic $z_b$. The finite physical threshold relating the local sector to a chosen ultraviolet completion remains to be fixed in that completion.
+
+\section{Two coupling responses and a heavy eigenvalue}
+\label{GE-IX-A-7-su3-response}
+
+The rank-two prepotential predicts a matrix rather than a single coupling. Take the independent electric coordinates to be $a=E_1$, $b=E_2$, with $E_3=-a-b$, and differentiate at fixed $q$. The instanton correction is
+\begin{equation}
+ \delta\tau_{ij}=\frac q{8\pi i}\,
+ \partial_{E_i}\partial_{E_j}R(E_1,E_2,-E_1-E_2),
+ \qquad i,j=1,2.
+ \label{GE-IX-A-7-su3-tau}
+\end{equation}
+At $E=(-2,-1,3)\mu$ this yields the explicit response
+\begin{equation}
+ \operatorname{Hess}_{a,b}R=
+ \frac1{\mu^6}
+ \begin{pmatrix}
+  37407/40000&-10257/20000\\
+  -10257/20000&4107/10000
+ \end{pmatrix}.
+ \label{GE-IX-A-7-su3-hessian}
+\end{equation}
+The mixed response is nonzero. It expresses the fact that changing one independent electric period also changes the third eigenvalue and the mixed-root gap. At fixed $q$, doubling all three electric periods divides $R$ by sixteen and the response matrix by sixty-four. A value of $R$ at a single point would not determine this response; derivatives must be taken before substituting the chosen input. Nor should positivity of the complete kinetic term be tested on its isolated instanton correction.
+
+There is a direct magnetic check of this matrix. Recall that the moduli derivatives of the differential, modulo exact forms, are
+\begin{equation}
+ \partial_u\lambda\simeq\frac{X\,dX}{2\pi i y},\qquad
+ \partial_v\lambda\simeq\frac{dX}{2\pi i y}.
+\end{equation}
+Integrating these two holomorphic forms along both electric and both canonical magnetic cycles gives the Jacobians $J$ and $D$, hence $\tau_{\rm ex}=D J^{-1}$. These integrals use neither the fiber product nor the residue identity \eqref{GE-IX-A-7-su3-RGinput}. To compare inverse-power terms without fitting a constant coupling, subtract the known one-loop Hessian in the same frame. On a positive real $q$ patch define
+\begin{align}
+ \mathcal F_{\rm 1-loop}(E;q)
+ &=\frac{i}{4\pi}\sum_{i<j}(E_i-E_j)^2
+       \log\frac{(E_i-E_j)^2}{q^{1/3}},\\
+ T(q)&=\tau_{\rm ex}(u,v;q)
+          -\operatorname{Hess}_{E_1,E_2}\mathcal F_{\rm 1-loop}(E(q);q).
+\end{align}
+The unspecified constant quadratic frame contributes the same constant matrix $C$ to $T(q)$. The predicted difference between two values is therefore
+\begin{equation}
+ T(q_1)-T(q_2)=\frac1{8\pi i}
+  \left[q_1\operatorname{Hess}R(E(q_1))
+       -q_2\operatorname{Hess}R(E(q_2))\right]
+       +O(q_1^2)+O(q_2^2).
+ \label{GE-IX-A-7-su3-magneticdifference}
+\end{equation}
+The exact electric coordinates change with $q$ even when $u,v$ are kept fixed; the right hand side uses their actual values.
+
+For an observed matrix difference $\mathcal O=T(q_1)-T(q_2)$ and its leading prediction $\mathcal P$ in \eqref{GE-IX-A-7-su3-magneticdifference}, the relative error is $\|\mathcal O-\mathcal P\|_{\rm F}/\|\mathcal P\|_{\rm F}$. We use the Frobenius norm $\|M\|_{\rm F}^2=\sum_{ij}|M_{ij}|^2$; the absolute remainder is the numerator $\|\mathcal O-\mathcal P\|_{\rm F}$.
+
+For the example $(u,v)=(7,6)$, integrate around the three small cuts and through the two intervening gaps, then form $J,D$ in the canonical frame. At $q=0.01$, $0.0025$ and $0.000625$, the successive matrix differences agree with the displayed first-instanton prediction to relative errors $0.0026853$ and $0.00066885$. The absolute remainder decreases by a factor $16.0871$ when both $q$ values are divided by four. This is the expected quadratic remainder, while reversing the predicted sign fails already at leading order. It tests the response normalization within the curve convention independently of the geometric scale choice.
+
+Finally make one eigenvalue heavy while retaining a pair. To avoid changing the meaning of the independent $a,b$ above, write this new parametrization as
+\begin{equation}
+ (E_1,E_2,E_3)=(A+\mathfrak b,A-\mathfrak b,-2A),\qquad
+ |A|\longrightarrow\infty,\qquad \mathfrak b\ne0\ \text{fixed}.
+\end{equation}
+The root function becomes
+\begin{align}
+ R_3&=\frac1{4\mathfrak b^2(3A+\mathfrak b)^2}
+     +\frac1{4\mathfrak b^2(3A-\mathfrak b)^2}
+     +\frac1{(3A+\mathfrak b)^2(3A-\mathfrak b)^2}\\
+ &=\frac{3(3A^2+\mathfrak b^2)}
+          {2\mathfrak b^2(9A^2-\mathfrak b^2)^2},\qquad
+ 9A^2R_3\longrightarrow R_2=\frac1{2\mathfrak b^2}.
+ \label{GE-IX-A-7-su3-heavyR}
+\end{align}
+The last summand, involving only the heavy gaps, vanishes faster than the two terms coupling the retained pair to the heavy eigenvalue. Their leading contributions add to the rank-one root function.
+
+The scale that must accompany this limit follows from the curve. Write
+\begin{equation}
+ P(X)=(X+2A)\big((X-A)^2-U\big),\qquad
+ X=A+Z,\quad y=3A Y,\quad q_3=9A^2q_2.
+\end{equation}
+Its equation becomes
+\begin{equation}
+ Y^2=\left(1+\frac Z{3A}\right)^2(Z^2-U)^2-q_2
+      \longrightarrow (Z^2-U)^2-q_2.
+ \label{GE-IX-A-7-su3-heavycurve}
+\end{equation}
+The retained primitive rank-one electric period is $\mathfrak b$, with $\mathfrak b\to\sqrt U$ at weak coupling; $U$ is not set to its classical value beyond leading order. Write $K_3=K_{\rm geo}$ for the rank-two flat-base scale coefficient and $K_2$ for the retained rank-one flat-base scale coefficient. Combining the scale and root-function limits gives
+\begin{equation}
+ \mathcal F_{3,1}=\frac{q_3R_3}{8\pi i}
+     \longrightarrow\frac{q_2}{16\pi i\mathfrak b^2},\qquad
+ K_2=\frac{K_3}{9A^2},\qquad
+ \mathcal F_{{\rm geo},2,1}=\frac{K_2}{4\pi i\mathfrak b^2}.
+ \label{GE-IX-A-7-su3-heavyF}
+\end{equation}
+Thus the single scale choice $q=4K_{\rm geo}$ is preserved by the reduction. The spectator photon remains separate from this rank-one sector. The primitive period $\mathfrak b$ is not the original cubic period $a$ used earlier in the chapter. The preceding chapter derives the differential and cycle conversion, with the electric root difference $2\mathfrak b$ tending to that original $a$ and the right-to-left gap carrying the opposite original magnetic orientation. Keeping the primitive frame here makes the rank-two to rank-one comparison explicit without changing the earlier local-$F_0$ formulas. The limit concerns this protected local sector; isolation from the remaining compactification modes is the additional assumption already stated.
+
+\newpage
+\section*{Exercises}
+
+Give the requested entries as exact integers or fractions, in the specified order. Explain your reasoning separately.
+
+\begin{enumerate}
+\item An order-three cover is applied to class $2B+5F$. Find its total base and fiber degrees. Now consider the separate term with $d=1,r=2,g=0$. What power of $\epsilon$ suppresses it in the local limit? Finally, for fixed positive $w$, evaluate $\lim_{\epsilon\to0}\epsilon^2\sum_{m=0}^3 2(m+1)e^{-\epsilon wm}$. Report the four answers in that order. Explain why the last answer changes if the full fiber sum is performed first, and why knowing the total base degree does not determine how the contribution arose.
+\item Let $Z=7e^{5x}(1+3y+7y^2)$ with independent variables $x,y$ and $y$ the base fugacity. Find the $y,y^2$ coefficients of $\log(Z/Z|_{y=0})$, then compute $\partial_x\log Z|_{y=0}$. Finally, divide the normalized $Z$ by $e^{2y}$ and find the new linear coefficient of its logarithm. Report those four entries in order. Explain why a factor can be removable for the instanton calculation and still contribute to a derivative with respect to the fiber variable.
+\item Strip $P^2$ from the continued 4D base-two connected term and set $w=2$ in a fixed mass unit. Find the coefficients of $h^{-2}$ and $h^0$, in that order. Explain which coefficient enters the rigid prepotential and why a finite-$\epsilon$ term of order $h^0$ need not have genus-one GV label.
+\item Compare two reduced short representations at fixed charge, $A=(0,0)$ and $B=3(0,0)\oplus(0,\tfrac12)$, with left spin written first. Compute the two coefficients of $[0]$ in the right-spin trace, the two ordinary reduced dimensions, and the two ordinary dimensions after restoring $I_1$. Report the six entries in that order, taking $A$ first in each pair. Explain what information the trace loses and why it does not determine a 4D stability chamber.
+\item Use $P=L^2/4$ as the expansion variable and evaluate at $a=2$ in a fixed mass unit. Find the coefficients of $P,P^2$ in $(\pi/i)\mathcal F_{\rm inst}$, followed by the coefficients of $P,P^2$ in $(\pi/i)\tau_{\rm inst}$. Differentiate before setting $a=2$, keeping $P$ fixed. Explain why using $a_D/a$ in place of the coupling, or using $w=a$ without changing the rest of the parameter map, would change the comparison.
+\end{enumerate}
+
+\medskip
+\noindent\textbf{Written transfer practice.}
+These questions ask for derivations and explanations; they add no entries to the numerical submissions above.
+\begin{enumerate}
+\item At fixed $w>0$, choose $M_\epsilon=\lfloor c/(\epsilon w)\rfloor$. Derive $R_1(c)$ from the finite sum and $R_5(c)$ from the exact degree growth. Compare the errors for $c=2$ and $c=8$, then explain how $M_\epsilon$ should change when $w$ is doubled. Identify which step fails for a fixed cutoff.
+\item Starting from $(a\partial_a-2)\widetilde{\mathcal F}=2u+C(L)$, separate the particular constant solution, the quadratic homogeneous solution and the inverse-power terms. Explain which choices affect $a_D$, which affect $\tau$, and why a common factor must be fixed before comparing either instanton coefficient. Derive the two ratios in \eqref{GE-IX-A-7-relative-orders} without setting $a$ to a number before differentiation.
+\end{enumerate}
+
+\noindent\textbf{Further written transfer practice.}
+\begin{enumerate}
+\item Derive the shifted coefficient formula for $[x_f^ny_f^m]f_3$ directly from its three denominators. Compare it with \eqref{GE-IX-A-7-su3-coefficients} at $(n,m)=(0,0),(1,0),(0,1)$ and explain why the finite differences disappear from the leading cone density. At fixed $d_2>0$, find the leading behavior of $R$ as $d_1\to0$ and identify the weak-expansion hypothesis that is lost.
+\item Reconstruct \eqref{GE-IX-A-7-su3-periodF} from the two infinity expansions and the electric inverse without using the topological-string coefficient. Explain which step imports special geometry and which fixes a coordinate convention. If a geometric calculation used $Q_B=\beta^6\widetilde K$, state the single scale relation needed to compare its coefficient with the curve, and distinguish that choice from an independent test of its dependence on $E$.
+\item Differentiate $R(a,b,-a-b)$ before evaluating it at a nonzero electric input with three distinct eigenvalues. Determine how the Hessian transforms under a constant change from $(E_1,E_2)$ to simple-root electric coordinates. Then take the heavy-root limit with $q_3=9A^2q_2$ and explain why keeping $q_3$ fixed would remove the retained instanton correction.
+\end{enumerate}
+
+\section*{Status and sources}
+\label{GE-IX-A-7-status}
+
+\noindent\textcolor{blue}{\S\ref{GE-IX-A-7-degree}.}
+Projection, cover bidegree and phase in
+\eqref{GE-IX-A-7-flat}--\eqref{GE-IX-A-7-degree-map} are [MATH].
+The base phase measures instanton charge [GEO-E] with the brane-action normalization and base-period convention used above. See \parencite[hep-th/9609239v2, Eqs.~(2.1), (3.1)]{Katz:1996fh};
+the trace there is schematic and the curvature source is separated.
+Isolation remains [DEC].
+
+\smallskip\noindent\textcolor{blue}{\S\ref{GE-IX-A-7-connected}.}
+The sine expansion \eqref{GE-IX-A-7-sine} is [WS-T] in the stated domain of the topological string expansion;
+see \parencite[hep-th/9812127v1, Eqs.~(3.1)--(3.3)]{FI_IV_08_Gopakumar1998II}.
+The divisor expansion, base-zero normalization and curvature
+\eqref{GE-IX-A-7-fiber-log} are [MATH] given the sine kernel and
+\parencite[hep-th/0212279v4, Eqs.~(31), (39)--(46), Sec.~5.4]{GE_IXA07_IqbalKashaniPoor}.
+The rigid normalization is [GEO-E], using the Kähler-period normalization and weak period slope, with the classical polynomial and coupling subtraction fixed separately.
+
+\smallskip\noindent\textcolor{blue}{\S\ref{GE-IX-A-7-enumeration}.}
+The imported product \eqref{GE-IX-A-7-product} is [WS-T]; its size-two
+evaluation and both subtractions are [MATH]. See
+\parencite[Eqs.~(27), (35)--(39), (47)--(48)]{GE_IXA07_IqbalKashaniPoor}.
+The signed sine coefficients agree with \parencite[Sec.~5, Table~1]{Katz:1996fh}.
+Iqbal and Kashani-Poor's (50) gives the sine sign at base one; the product and
+the display preceding (61) give the positive continued sign, related by
+\eqref{GE-IX-A-7-q}. Covers start at one per (40)--(41), despite (58).
+
+\smallskip\noindent\textcolor{blue}{\S\ref{GE-IX-A-7-limit}.}
+The flat trajectory and masses use the complexified Kähler periods and local engineering in the weak period frame.
+Compare \parencite[Sec.~5, Eq.~(5.2)]{Katz:1996fh} and
+\parencite[Eq.~(1), Sec.~5.2]{GE_IXA07_IqbalKashaniPoor}.
+The resummation, cover powers and limits through base order two are
+[MATH] conditional on the product and map.
+
+\smallskip\noindent\textcolor{blue}{\S\ref{GE-IX-A-7-periods}.}
+The inversion and Wronskian are [MATH] in the weak period frame of Chapter~6, using
+\parencite[hep-th/9407087v1, Eqs.~(6.14)--(6.26)]{Seiberg:1994rs}.
+The match of \eqref{GE-IX-A-7-period-comparison} and \eqref{GE-IX-A-7-F-final}
+is [BPS:1/2|holo] through order two, on the stated weak electric patch with
+the given background and subtraction. It leaves the full spectrum, global
+line lattice and finite-radius theory open.
+
+\smallskip\noindent\textcolor{blue}{\S\ref{GE-IX-A-7-higher}.}
+The fixed-$h$ coefficient and the finite trace example are [MATH].
+See \parencite[Secs.~5.2--5.4, Eqs.~(66)--(69)]{GE_IXA07_IqbalKashaniPoor}.
+Their $q=e^{-\beta h}$ reverses the shift in \eqref{GE-IX-A-7-shifts};
+transposing both diagrams interchanges the signs. The genus-one
+background interpretation is [WS-T] in the stated background for the topological amplitude. The
+right-spin trace uses \parencite[Eq.~(3.1)]{FI_IV_08_Gopakumar1998II}.
+
+
+\smallskip\noindent\textcolor{blue}{Additional mathematical consequences.}
+The finite-sum, degree-growth and moving-cutoff calculations in
+\S\ref{GE-IX-A-7-tower}, including
+\eqref{GE-IX-A-7-partial-fractions}--\eqref{GE-IX-A-7-fraction-two},
+are [MATH] consequences of the same rational functions on $w>0$.
+The Euler-constant and relative-order calculations, and the further finite
+spin-inventory examples, use the same hypotheses as their parent sections.
+They introduce no new physical premise or extension beyond base order two.
+
+
+\smallskip\noindent\textcolor{blue}{\S\ref{GE-IX-A-7-su3-product}.}
+The $A_2$-fibration engineering dictionary is [GEO-E], with isolation [DEC],
+from \parencite[Sec.~6.1, Eqs.~(6.1)--(6.5)]{Katz:1996fh}.
+The normalized product \eqref{GE-IX-A-7-su3-fullproduct} is the imported
+[WS-T] input of \parencite[hep-th/0306032v2, Eqs.~(37), (49)--(56), Appendix, Fig.~16]{GE_IXA07_SU3Product};
+its fiber resummation uses the source's assumption (52).
+The single-box evaluation through \eqref{GE-IX-A-7-su3-f3} is [MATH],
+matching its (58). Only base order one is used.
+
+\smallskip\noindent\textcolor{blue}{\S\ref{GE-IX-A-7-su3-sums}.}
+The second fibration uses \parencite[Eq.~(60)]{GE_IXA07_SU3Product}.
+The finite coefficients, cone density, exact scaled pole and invariant
+form \eqref{GE-IX-A-7-su3-R} are [MATH]. The common physical prepotential
+unit is [GEO-E], fixed by the sourced positive-root one-loop expression
+\parencite[Eq.~(6.2)]{Katz:1996fh} and the finite third derivative
+\eqref{GE-IX-A-7-su3-unit}; its raw unsubtracted polylogarithm has no finite limit.
+The flat scale $K_{\rm geo}$ is not identified with an algebraic mirror coefficient.
+
+\smallskip\noindent\textcolor{blue}{\S\ref{GE-IX-A-7-su3-periods}.}
+The primitive curve, differential and cycle frame are those of Chapter~6;
+compare \parencite[hep-th/9609041v1, Eqs.~(2.2)--(2.7)]{GE_IXA07_DKPPrepotential}.
+The electric residue and invariant inversion are [MATH]. The special-geometry
+RG identity is imported from \parencite[Eqs.~(3.1)--(3.10)]{GE_IXA07_DKPRG}.
+Its infinity specialization and Euler reconstruction are [MATH] under
+the stated dimensional and formal-expansion hypotheses, agreeing with
+\parencite[Eq.~(4.33b), Sec.~V(b)]{GE_IXA07_DKPPrepotential} in its unredefined curve scale.
+The comparison is [BPS:1/2|holo] only at order one and conditional on
+\eqref{GE-IX-A-7-su3-scalematch}. That scalar scale choice is not independent
+evidence for a flat-coordinate threshold; the functional Coulomb dependence is calculated on both sides.
+
+\smallskip\noindent\textcolor{blue}{\S\ref{GE-IX-A-7-su3-response}.}
+The Hessian, direct magnetic-response comparison and protected heavy-root
+limit are [MATH] in the same primitive period frame. The magnetic quadrature
+uses the holomorphic Jacobians of Chapter~6 independently of the RG identity and worldsheet coefficients. The heavy curve and the conversion to the original cubic frame also use Chapter~6. The spectator sector, environmental isolation and
+absolute ultraviolet threshold are not determined by these comparisons.
+Any all-orders or finite-scale identity remains outside these comparisons.
+
+\printbibliography[heading=subbibliography,title=References]

@@ -1,0 +1,35 @@
+\begin{tikzpicture}[x=1cm,y=1cm,>=stealth,font=\small]
+  \draw[thick,->,black!70] (0,0) -- (11.25,0);
+  \node[above=2pt] at (7.4,0) {pencil base \(\mathbb P^1\)};
+  \foreach \x in {1.7,5.5,9.3}{
+    \draw[densely dashed,black!45] (\x,0.06) -- (\x,1.2);
+    \fill[black!70] (\x,0) circle (1.4pt);
+  }
+  \node[below=4pt] at (1.7,0) {generic \(t\)};
+  \node[below=4pt] at (5.5,0) {\(t=0\)};
+  \node[below=4pt] at (9.3,0) {generic \(t\)};
+  \foreach \x in {1.7,9.3}{
+    \begin{scope}[shift={(\x,1.84)}]
+      \fill[white] (0,0) ellipse (1.03 and 0.62);
+      \draw[thick,blue!66!black] (0,0) ellipse (1.03 and 0.62);
+      \draw[thick,blue!66!black] (-0.48,0.07)
+        .. controls (-0.28,0.3) and (0.28,0.3) .. (0.48,0.07)
+        .. controls (0.29,-0.15) and (-0.29,-0.15) .. (-0.48,0.07);
+    \end{scope}
+  }
+  \draw[thick,blue!66!black]
+    (5.5,1.84) .. controls (5.19,2.13) and (4.55,2.37) .. (4.55,1.84)
+    .. controls (4.55,1.31) and (5.19,1.55) .. (5.5,1.84)
+    .. controls (5.81,2.13) and (5.82,2.46) .. (6.09,2.46)
+    .. controls (6.44,2.46) and (6.63,2.13) .. (6.63,1.84)
+    .. controls (6.63,1.21) and (5.81,1.55) .. (5.5,1.84);
+  \draw[very thick,green!45!black] (0.5,2.46) -- (10.57,2.46)
+     node[right] {\(E\)};
+  \fill[green!45!black] (1.7,2.46) circle (2pt)
+                         (6.09,2.46) circle (2pt)
+                         (9.3,2.46) circle (2pt);
+  \fill[black] (5.5,1.84) circle (1.7pt);
+  \node[above=4pt] at (1.7,2.46) {smooth};
+  \node[above=4pt] at (5.5,2.46) {nodal};
+  \node[above=4pt] at (9.3,2.46) {smooth};
+\end{tikzpicture}

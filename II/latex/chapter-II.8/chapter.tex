@@ -1,0 +1,414 @@
+\chapter{Supergravity limits and decoupling}
+\label{FI-I-8-chapter}
+
+\section{What a charged brane leaves in the bulk}
+\label{FI-I-8-opening}
+
+A stack of D3-branes has two descriptions that are useful at different distances. Open strings ending on the stack give a four-dimensional gauge theory at low energy. Far from the stack, its charge and energy appear through ten-dimensional bulk fields. The latter description can become a curved throat. The immediate question is which parts of this relation follow from field equations and units, and which parts require a physical input about branes.
+
+This chapter follows a deliberately small set of fields. The D3 uses a metric and a self-dual five-form in Type IIB theory. The M2 uses an eleven-dimensional metric and an electric four-form. Their radial functions have different powers because their transverse spaces have different dimensions. A flux integral then gives the classical M2 geometric scale. Finally, wrapping the membrane on a physical circle fixes the IIA string and gravitational units. Figure~\ref{FI-I-8-fig-route} keeps these operations in their causal order.
+
+\begin{figure}[H]\centering
+\input{chapter-II.8/figures/route.tex}
+\caption{The route through the chapter. A bulk action identifies fields and their coupling weights. A sourced charged-brane solution then selects a warp factor; its radial exponent can be checked away from the source. Flux fixes a classical geometric scale. Circle reduction compares physical lengths and tensions. The low-energy limit and the additional conditions for a classical bulk approximation are separate final tests. Arrows denote uses of information, not equivalences proved by the diagram.}
+\label{FI-I-8-fig-route}
+\end{figure}
+
+The companion calculations can be reproduced with elementary differentiation and dimensional analysis. The full supersymmetric solutions, their source normalizations, and the existence of the corresponding branes are physical inputs. We will keep those inputs beside the calculations that use them. Chapter~4 supplied the massless string fields; the later D3 and M2 construction chapters will need the resulting scale and limit dictionary.
+
+\section{Bulk actions and fields}
+\label{FI-I-8-fields}
+
+Which massless bulk field can carry a brane charge, and what changes when we describe the same physics in another metric frame? The NS sector of a ten-dimensional Type II theory contains a string-frame metric $g^{(s)}_{MN}$, the total dilaton $\Phi$, and a two-form $B_2$ with $H_3=dB_2$. Its leading bosonic terms are
+\begin{equation}\label{FI-I-8-eq-ns-action}
+ S_{\rm NS}\sim
+ \int d^{10}x\,\sqrt{-\det g^{(s)}}\,e^{-2\Phi}
+ \left(R[g^{(s)}]+4(\partial\Phi)^2-\frac{1}{12}H_{MNP}H^{MNP}_{(s)}\right).
+\end{equation}
+The scalar $g_{\mathrm s}=e^{\Phi_\infty}$ below denotes the asymptotic string coupling and must not be confused with the string-frame tensor $g^{(s)}$. Johnson's Type IIA and IIB actions give the exact relative coefficients $+4$ and $-1/12$ in this leading bosonic NS sector. Here $H_{MNP}H^{MNP}_{(s)}$ is the raw contraction, whereas $|H_3|_s^2:=H_{MNP}H^{MNP}_{(s)}/3!$; thus the last term is also $-\tfrac12|H_3|_s^2$. More generally, $|F_p|^2:=F_{M_1\ldots M_p}F^{M_1\ldots M_p}/p!$, including the eleven-dimensional form below. Equation~\eqref{FI-I-8-eq-ns-action} suppresses only the common action normalization and the other fields and higher-order terms; it is not the complete Type II action. Johnson's $G$ is our $g^{(s)}$, and his $\Phi$ is our total dilaton. His Einstein metric $\widetilde G=e^{(\Phi_\infty-\Phi)/2}G$ differs from the book metric $g^{(E)}=e^{-\Phi/2}g^{(s)}$ by the constant factor $\widetilde G=e^{\Phi_\infty/2}g^{(E)}$. This frame translation does not redefine the physical circle radius used later. The physical asymptotic gravitational coefficient $\kappa_{10}$ is defined there by circle reduction. Changing frame in a curvature term also produces derivatives of $\Phi$ and a possible boundary term.
+
+The Einstein-frame metric is defined in ten dimensions by $g^{(E)}_{MN}=e^{-\Phi/2}g^{(s)}_{MN}$. Thus a constant local Weyl factor acts on the measure and every inverse metric separately:
+\begin{equation}\label{FI-I-8-eq-weyl-weights}
+ g^{(s)}_{MN}=e^{\Phi/2}g^{(E)}_{MN},\qquad
+ \sqrt{-\det g^{(s)}}=e^{5\Phi/2}\sqrt{-\det g^{(E)}},\qquad
+ g^{MN}_{(s)}=e^{-\Phi/2}g^{MN}_{(E)}.
+\end{equation}
+The first factor in the measure uses all ten metric directions. A three-form norm contracts three inverse metrics. Consequently its density is
+\begin{equation}\label{FI-I-8-eq-h3-frame}
+ \sqrt{-\det g^{(s)}}e^{-2\Phi}|H_3|_{s}^{2}
+ =\sqrt{-\det g^{(E)}}
+ e^{(5/2-2-3/2)\Phi}|H_3|_{E}^{2}
+ =\sqrt{-\det g^{(E)}}e^{-\Phi}|H_3|_{E}^{2}.
+\end{equation}
+This is a density identity for the same three-form components. It does not require $\Phi$ to be constant. For example, take $y=x^1$ and $\Phi(y)=\Phi_0+ay$ on a patch. The closed field $H_3=h(x^1)\,dx^1\wedge dx^2\wedge dx^3$ has a local potential $B_2=\bigl(\int^{x^1}h(t)\,dt\bigr)dx^2\wedge dx^3$. In a locally diagonal metric, the Einstein-frame coefficient of its contracted norm at $y$ and $y+\delta y$ changes by
+\begin{equation}\label{FI-I-8-eq-local-coupling-example}
+ \frac{e^{-\Phi(y+\delta y)}}{e^{-\Phi(y)}}=e^{-a\delta y}.
+\end{equation}
+The example concerns the density coefficient, not a solution of the dilaton and three-form equations. If one transformed the full $R[g^{(s)}]$ term by using only the algebra in \eqref{FI-I-8-eq-h3-frame}, one would miss the derivatives of the local Weyl factor.
+
+It is useful to do that distinct curvature calculation once. Use $R^P{}_{QMN}=\partial_M\Gamma^P_{NQ}-\partial_N\Gamma^P_{MQ}+\Gamma^P_{MR}\Gamma^R_{NQ}-\Gamma^P_{NR}\Gamma^R_{MQ}$ and $R_{QN}=R^P{}_{QPN}$. For $g'_{MN}=e^{2\omega}g_{MN}$, the connection difference is $C^P{}_{MN}=\delta^P_M\partial_N\omega+\delta^P_N\partial_M\omega-g_{MN}\partial^P\omega$. Substituting $\Gamma'=\Gamma+C$ into the Ricci tensor gives $R'_{MN}=R_{MN}-(D-2)\nabla_M\partial_N\omega-g_{MN}\nabla^2\omega+(D-2)[\partial_M\omega\partial_N\omega-g_{MN}(\partial\omega)^2]$. Contracting with $g'^{MN}=e^{-2\omega}g^{MN}$ yields $-(D-2)-D=-2(D-1)$ for $\nabla^2\omega$ and $(D-2)(1-D)=-(D-1)(D-2)$ for $(\partial\omega)^2$:
+\begin{equation}\label{FI-I-8-eq-ricci-weyl-general}
+ R[g']=e^{-2\omega}\left[R[g]-2(D-1)\nabla^2\omega
+ -(D-1)(D-2)(\partial\omega)^2\right].
+\end{equation}
+Set $D=10$ and $\omega=\Phi/4$, with $g'=g^{(s)}$ and $g=g^{(E)}$. The measure and explicit NS dilaton factor cancel the leading $e^{-\Phi/2}$ from the curvature, leaving
+\begin{equation}\label{FI-I-8-eq-ricci-weyl-ten}
+ \sqrt{-\det g^{(s)}}e^{-2\Phi}R[g^{(s)}]
+ =\sqrt{-\det g^{(E)}}
+ \left[R[g^{(E)}]-\frac92\nabla_E^2\Phi
+ -\frac92(\partial\Phi)^2_E\right].
+\end{equation}
+The original $4(\partial\Phi)^2_s$ term contributes $4(\partial\Phi)^2_E$ to the same density. On a patch where the integrated Laplacian has no boundary contribution, their sum is therefore
+\begin{equation}\label{FI-I-8-eq-einstein-dilaton}
+ \sqrt{-\det g^{(E)}}
+ \left[R[g^{(E)}]-\frac12(\partial\Phi)^2_E\right].
+\end{equation}
+The coefficient $-1/2$ depends on keeping both pieces. When a boundary is present, the discarded Laplacian must be paired with the appropriate boundary action. The three-form calculation in \eqref{FI-I-8-eq-h3-frame} was algebraic; the Ricci calculation is a transformation of derivatives of the metric. This distinction is a reusable diagnostic when a lower-dimensional effective action is written in a different frame.
+
+In Type IIB the Ramond--Ramond (RR) sector includes $C_0$, $C_2$, and $C_4$. The five-form relevant to a D3 is a gauge-invariant combination $\widetilde F_5$ of $dC_4$ and lower-form terms. Its physical field strength obeys
+\begin{equation}\label{FI-I-8-eq-selfdual}
+ \widetilde F_5=*_{10}\widetilde F_5.
+\end{equation}
+The familiar compact bosonic formula with a $|\widetilde F_5|^2$ term is a pseudo-action: its variations are accompanied by \eqref{FI-I-8-eq-selfdual}. This is a property of that conventional presentation. A covariant bosonic action with an auxiliary field also exists, so it would be false to infer that Type IIB has no covariant action. The distinction matters whenever a field equation or stress tensor is taken from a displayed five-form term.
+
+The eleven-dimensional low-energy bosons are a metric $g_{11}$ and a three-form potential $C_3$, with $F_4=dC_3$. Its bosonic action contains an Einstein term, a four-form kinetic term, and a $C_3\wedge F_4\wedge F_4$ coupling. Schematically, in the common length convention used below,
+\begin{equation}\label{FI-I-8-eq-eleven-action}
+ S_{11}\sim\frac{1}{2\kappa_{11}^{2}}
+ \int\!\sqrt{-g_{11}}\bigl(R_{11}-\tfrac12|F_4|^2\bigr)
+ \; +\;\text{a }C_3\wedge F_4\wedge F_4\text{ term}.
+\end{equation}
+We leave the last coefficient schematic because it is not needed for the electric branch calculated here. A membrane couples electrically to $C_3$. These field names tell us what a charged solution can excite. They do not derive its full projector, the fermionic completion, or the membrane worldvolume action. The next section uses sourced D3 and M2 solutions and asks what their radial dependence implies.
+
+The eleven-dimensional three-form supplies two types of ten-dimensional potential. On a circle product patch, its components with all legs in ten dimensions form a three-form. Components with one leg on the circle form a two-form. The latter becomes the IIA NS field after the physical circle and field normalization are translated.
+
+In a general Kaluza--Klein reduction, the invariant circle one-form includes the Kaluza--Klein vector. The ten-dimensional RR four-form also acquires a corresponding mixing. This component count identifies the fields, not their full reduced action. It explains one difference between wrapped and unwrapped membranes. The wrapped worldvolume samples the two-form component; an unwrapped membrane couples to the three-form component.
+
+The sectors in this section have different evidential roles. The Weyl factors are tensor algebra once the frame map is chosen. The existence and field content of the supergravity theories are physical inputs. The pseudo-action rule is needed to read the Type IIB five-form consistently. None of those facts alone says that a particular D3 or M2 field configuration solves every equation. That extra input arrives with the explicit sourced solutions, after which their radial geometry can be checked directly.
+Figure~\ref{FI-I-8-fig-route} places this field inventory before the sourced solutions. The frame change describes the same bulk fields and does not create a second theory.
+
+\section{Branes as charged solutions}
+\label{FI-I-8-solutions}
+
+Why do the D3 and M2 harmonic functions fall with the fourth and sixth powers of distance? Let $r$ be a physical radius in a flat Euclidean transverse space, measured away from the brane at $r=0$. We start with the standard positive D3 solution in Type IIB string frame. Its dilaton is constant, and its metric and harmonic function are
+\begin{equation}\label{FI-I-8-eq-d3-ansatz}
+ \begin{aligned}
+ ds_{10,s}^{2}&=H_3^{-1/2}ds^2(\mathbb R^{1,3})
+ +H_3^{1/2}(dr^2+r^2d\Omega_5^2),\\
+ H_3(r)&=1+\frac{L^4}{r^4},\qquad
+ L^4=4\pi g_{\mathrm s}N(\alpha')^2.
+ \end{aligned}
+\end{equation}
+The solution also carries an appropriate self-dual five-form. The coefficient $L^4$ and the BPS solution are sourced physical inputs. In the book's component-trace convention, $g_{\rm YM}^2=4\pi g_{\mathrm s}$ for the D3 theory; a source using $2\pi g_{\mathrm s}$ has a different gauge-action normalization. We do not derive the bulk coefficient by inserting one source's gauge coupling into another convention.
+Here $H_3(r)$ is the scalar D3 harmonic function, distinct from the NS three-form $H_3=dB_2$ used above.
+
+For a radial function on punctured flat $\mathbb R^d$, the angular derivatives vanish and the Laplacian reduces to
+\begin{equation}\label{FI-I-8-eq-radial-laplacian}
+ \Delta_d H=\frac{1}{r^{d-1}}\frac{d}{dr}
+ \left(r^{d-1}\frac{dH}{dr}\right),\qquad r>0.
+\end{equation}
+Integrating the homogeneous equation once gives $r^{d-1}H'=c$. If $d>2$, one more integration gives the full radial family
+\begin{equation}\label{FI-I-8-eq-radial-family}
+ H(r)=A+B r^{2-d},\qquad d>2.
+\end{equation}
+The additive constant may be fixed to one by the asymptotic flat-space normalization. The $d=2$ branch is logarithmic and cannot be obtained by simply setting $d=2$ in \eqref{FI-I-8-eq-radial-family}. Nor does this punctured-space equation determine a distributional source at $r=0$.
+
+The missing source coefficient can be seen without assigning it a brane charge. For the radial function in \eqref{FI-I-8-eq-radial-family}, the outward derivative flux through a sphere of radius $r$ is
+\begin{equation}\label{FI-I-8-eq-radial-gauss}
+ \int_{S_r^{d-1}}\partial_rH\,dA
+ =(2-d)B r^{1-d}\,\Omega_{d-1}r^{d-1}
+ =-(d-2)\Omega_{d-1}B.
+\end{equation}
+Here $\Omega_{d-1}$ is the area of the unit $(d-1)$-sphere. If a chosen Poisson equation had source $\Delta H=-Q\delta^{(d)}(x)$, integrating it over a small ball would set $B=Q/[(d-2)\Omega_{d-1}]$. That conditional mathematical statement still leaves the physical value of $Q$ to the field normalization and brane source action. In a supergravity solution even the effective Poisson equation follows from the full ansatz; \eqref{FI-I-8-eq-radial-gauss} alone cannot certify it. This is why the sourced coefficient in \eqref{FI-I-8-eq-d3-ansatz} remains an input.
+
+An explicit power test shows what information harmonicity does contain. Write $H=1+A r^{-a}$. Direct differentiation gives
+\begin{equation}\label{FI-I-8-eq-power-residual}
+ H'=-aA r^{-a-1},\qquad
+ \Delta_d H=a(a+2-d)A r^{-a-2}.
+\end{equation}
+For a nonconstant decaying branch $a>0$, the residual vanishes precisely when $a=d-2$. A D3 has six transverse spatial coordinates, so $a=4$. Substituting $d=6$ and $a=4$ yields $4(4+2-6)A r^{-6}=0$. If we instead tried $a=5$, the residual would be $5A r^{-7}$, which is nonzero. This simple counterexample keeps the local equation distinct from a guess based on dimensional appearance.
+
+\begin{figure}[H]\centering
+\input{chapter-II.8/figures/radial_powers.tex}
+\caption{The charge terms of the two sourced radial functions on dimensionless logarithmic axes. For the D3 take $a=L$ and $H-1=(r/a)^{-4}$; for the M2 take $a=R$ and $H-1=(r/a)^{-6}$. The slopes are the punctured-space harmonic exponents. The curves meet at $r=a$ by definition of each scale; the plot does not compare D3 and M2 charge units or show the source point $r=0$.}
+\label{FI-I-8-fig-radial}
+\end{figure}
+Figure~\ref{FI-I-8-fig-radial} turns the exponent calculation into a direct comparison. The M2 charge term rises faster as one moves inward in its own radius units. The graph does not fix either radius; that requires the sourced coefficient or a flux integral.
+
+An M2 has eight transverse spatial coordinates. Its sourced eleven-dimensional metric uses different warp powers,
+\begin{equation}\label{FI-I-8-eq-m2-ansatz}
+ ds_{11}^{2}=H_2^{-2/3}ds^2(\mathbb R^{1,2})
+ +H_2^{1/3}(dr^2+r^2d\Omega_7^2),\qquad
+ H_2(r)=1+\frac{R^6}{r^6}.
+\end{equation}
+Now \eqref{FI-I-8-eq-power-residual} gives $6(6+2-8)R^6r^{-8}=0$ for $r>0$. The flat $k=1$ source fixes $R^6=32\pi^2N\ell_p^6$ in its classical normalization. The exponent six follows from eight transverse dimensions; the coefficient and the warp exponents do not follow from this one radial calculation. A full solution also requires the form-field equation, Einstein equation, source convention, and supersymmetry conditions.
+
+The two sourced metrics have useful near-horizon limits. For the D3, $r\ll L$ permits $H_3\simeq L^4/r^4$. The coefficient of the parallel metric becomes $H_3^{-1/2}=r^2/L^2$, while the transverse radial coefficient becomes $H_3^{1/2}=L^2/r^2$. Hence
+\begin{equation}\label{FI-I-8-eq-d3-throat}
+ ds_{10,s}^2\simeq \frac{r^2}{L^2}ds^2(\mathbb R^{1,3})
+ +\frac{L^2}{r^2}dr^2+L^2d\Omega_5^2.
+\end{equation}
+With $z=L^2/r$, the first two terms become $(L^2/z^2)[ds^2(\mathbb R^{1,3})+dz^2]$. This identifies the local product geometry as a Poincar\'e patch of $\mathrm{AdS}_5\times S^5$ with common radius $L$. The coordinate change, rather than the label alone, tells the reader which radial end is the Poincar\'e horizon.
+
+One should keep track of where this approximation is taken. The original $H_3$ approaches one for $r\gg L$, and the metric there approaches flat ten-dimensional space. Near $r=0$, the constant one is negligible but the transverse sphere remains of radius $L$ rather than shrinking with the coordinate $r$. The radial proper distance is logarithmic:
+\begin{equation}\label{FI-I-8-eq-d3-proper-distance}
+ \int_{r_1}^{r_2}\sqrt{g_{rr}}\,dr
+ =L\int_{r_1}^{r_2}\frac{dr}{r}
+ =L\log\frac{r_2}{r_1}
+ \qquad (r_1,r_2\ll L).
+\end{equation}
+The coordinate origin lies at infinite proper distance within this limiting metric. This explains why the radial limit creates a throat rather than simply a small flat ball. It does not decide which excitations of the throat are described by a particular boundary theory.
+
+For the M2, $r\ll R$ gives $H_2\simeq R^6/r^6$, and its parallel and radial factors become $r^4/R^4$ and $R^2/r^2$. Define a new positive coordinate $z$ by
+\begin{equation}\label{FI-I-8-eq-m2-coordinate}
+ z=\frac{R^3}{2r^2},\qquad
+ \frac{r^4}{R^4}=\frac{R^2}{4z^2},\qquad
+ \frac{R^2}{r^2}dr^2=\frac{R^2}{4z^2}dz^2.
+\end{equation}
+The last identity follows from $dz/dr=-R^3/r^3$: inserting $dr=-(r^3/R^3)dz$ and $r^4=R^6/(4z^2)$ gives exactly the displayed factor. The metric is therefore
+\begin{equation}\label{FI-I-8-eq-m2-throat}
+ ds_{11}^{2}\simeq\frac{(R/2)^2}{z^2}
+ \left[ds^2(\mathbb R^{1,2})+dz^2\right]+R^2d\Omega_7^2,
+ \qquad R_{\mathrm{AdS}_4}=\frac{R_{S^7}}{2}.
+\end{equation}
+The coordinate $z$ has units of length, so no hidden dimensionless rescaling of the M2 worldvolume coordinates is needed. The factor of two is fixed by the actual radial change. The full supersymmetric interpretation of these sourced backgrounds is a separate physical result. Here their local geometry prepares the flux calculation and the later M2 discussion.
+
+The additive one in either harmonic function also sets an accuracy question for the near-horizon approximation. At $r=L/3$ for the D3, the charge term is $L^4/r^4=81$, so the ratio of the discarded one to that term is $1/81$. At $r=R/2$ for the M2, the corresponding ratio is $1/64$. At $r=L$ or $r=R$, by contrast, the charge term equals one and the approximation is not sharp. These ratios compare terms inside a sourced classical metric; they do not test whether string or quantum corrections are small. The latter depend on radius in fundamental units and will be treated separately in the last section.
+
+\section{Flux fixes a scale}
+\label{FI-I-8-flux}
+
+What sets the radius $R$ when the M2 transverse sphere is replaced by a free quotient? We use the common-phase action of $\mathbb Z_k$ on $S^7\subset\mathbb C^4$, with positive integer $k$. On the sphere this action is free. The unit-radius angular space $Y_7=S^7/\mathbb Z_k$ has a $k$-fold covering and volume
+\begin{equation}\label{FI-I-8-eq-quotient-volume}
+ \operatorname{Vol}(S^7)=\frac{\pi^4}{3},\qquad
+ \operatorname{Vol}(Y_7)=\frac{\pi^4}{3k}.
+\end{equation}
+The covering radius $R$ is also the physical radius multiplying the quotient metric locally. Quotienting divides the angular integral by $k$; it does not divide the local curvature radius by $k$.
+
+\begin{figure}[H]\centering
+\input{chapter-II.8/figures/quotient_flux.tex}
+\caption{Angular covering and quotient at the same local radius $R$. Each circle is a schematic section of the seven-dimensional angular geometry, not its topology or area. The radial arrows mark the positive outward orientation used for the electric dual flux. The free covering map has degree $k$, so integrating the same locally defined $*F_4$ over the quotient gives $1/k$ of the covering integral.}
+\label{FI-I-8-fig-quotient}
+\end{figure}
+Figure~\ref{FI-I-8-fig-quotient} separates the unchanged local radius from the changed integral. The radial arrows fix the positive angular orientation; the flux calculation below specifies its normalization.
+
+For completeness, the unit volume in \eqref{FI-I-8-eq-quotient-volume} can be recovered without memorizing a sphere formula. Evaluate the same Gaussian integral on $\mathbb R^8$ in Cartesian and polar coordinates:
+\begin{equation}\label{FI-I-8-eq-s7-gaussian}
+ \int_{\mathbb R^8}e^{-|x|^2}d^8x=\pi^4
+ =\Omega_7\int_0^\infty e^{-r^2}r^7dr
+ =3\Omega_7.
+\end{equation}
+Thus $\Omega_7=\pi^4/3$. The free quotient identifies $k$ points in each generic orbit, so the angular measure of one fundamental domain is $\Omega_7/k$. The fixed origin of the ambient cone is not on the unit sphere and does not change this volume division. A quotient with fixed points on the angular sphere would require more care; the free common-phase action avoids that issue in the calculation here.
+
+Choose an orthonormal four-volume $v_4$ on the $\mathrm{AdS}_4$ factor and an orthonormal seven-volume $v_7$ on the angular factor. We adopt the orientation $\operatorname{vol}_{11}=-v_4\wedge v_7$, so $*v_4=+v_7$ and $*v_7=-v_4$. The positive classical electric branch has
+\begin{equation}\label{FI-I-8-eq-electric-four-form}
+ F_4=\frac{6}{R}v_4,\qquad
+ *F_4=\frac{6}{R}v_7
+ =6R^6\,\widehat{\operatorname{vol}}_{Y_7}.
+\end{equation}
+The hat denotes the volume form of the unit-radius quotient. Its factor $R^7$ has been shown explicitly in the last equality. On the angular section of this pure electric branch, the $C_3\wedge F_4$ contribution to the classical Page form vanishes. We can therefore evaluate the classical electric integral through the angular seven-cycle without using that term.
+
+The membrane unit and eleven-dimensional gravitational coefficient are fixed in one asymptotic length convention,
+\begin{equation}\label{FI-I-8-eq-m2-units}
+ T_{\mathrm{M2}}=\frac{1}{(2\pi)^2\ell_p^3},\qquad
+ 2\kappa_{11}^{2}=(2\pi)^8\ell_p^9,\qquad
+ 2\kappa_{11}^{2}T_{\mathrm{M2}}=(2\pi)^6\ell_p^6.
+\end{equation}
+The last equality is multiplication, not a derivation of the minimal membrane unit from a classical solution. Using \eqref{FI-I-8-eq-quotient-volume} and \eqref{FI-I-8-eq-electric-four-form}, the positive classical count is
+\begin{equation}\label{FI-I-8-eq-classical-flux}
+ N_{\rm cl}:=\frac{1}{2\kappa_{11}^{2}T_{\mathrm{M2}}}
+ \int_{Y_7}*F_4
+ =\frac{6R^6}{(2\pi)^6\ell_p^6}\frac{\pi^4}{3k}
+ =\frac{R^6}{32\pi^2k\ell_p^6}.
+\end{equation}
+Thus $R^6=32\pi^2 kN_{\rm cl}\ell_p^6$. At $k=1$ this reproduces the flat M2 classical coefficient in \eqref{FI-I-8-eq-m2-ansatz}. This is a useful known-object comparison, not an independent proof that the quotient supports every desired global state.
+
+For a numerical geometric example, take $k=2$ and $N_{\rm cl}=3$. The quotient has volume $\pi^4/6$, which is half the covering volume. The radius relation gives
+\begin{equation}\label{FI-I-8-eq-flux-example}
+ \frac{R^6}{\ell_p^6}=32\pi^2(2)(3)=192\pi^2,
+ \qquad \frac{R}{\ell_p}=(192\pi^2)^{1/6}.
+\end{equation}
+If the same classical electric count were placed on the unquotiented sphere, the sixth power would be $96\pi^2$, since the full sphere has twice the angular volume. The quotient example demonstrates why the $k$ factor belongs in the integral before any radius is inferred. Neither example supplies a quantitative finite-$N$ error estimate for supergravity.
+
+The orientation is as important as the volume. Reversing the orientation of the angular integration cycle while keeping $F_4=(6/R)v_4$ fixed reverses the sign of the integral. That operation does not describe the same positive-charge branch with a harmless relabeling. Alternatively, reversing the electric field as well restores the positive count but changes the charge sector. The formula $R^6\propto kN_{\rm cl}$ assumes the positive branch and positive $k$. Its sign convention is an input to the calculation, just as the covering volume is.
+
+The same radius formula offers a limited approximation check. In the eleven-dimensional covering geometry, a large ratio $R/\ell_p$ asks for $32\pi^2kN_{\rm cl}$ to be parametrically large. It is useful to write
+\begin{equation}\label{FI-I-8-eq-m2-radius-control}
+ \left(\frac{\ell_p}{R}\right)^6
+ =\frac{1}{32\pi^2kN_{\rm cl}}.
+\end{equation}
+This only compares a local curvature scale with the Planck length. It is not a criterion for an exact quantum charge, nor does large $k$ alone validate every region of an IIA reduction. The size of a reduced circle is a different geometric question, developed in the next section.
+
+There is a separate global quantization statement for magnetic four-form flux. On the appropriate smooth spin M-theory space, in the normalization of \eqref{FI-I-8-eq-m2-units}, the shifted cohomology class obeys
+\begin{equation}\label{FI-I-8-eq-magnetic-shift}
+ \left[\frac{T_{\mathrm{M2}}F_4}{2\pi}\right]
+ -\frac{p_1}{4}
+ =\left[\frac{F_4}{(2\pi\ell_p)^3}\right]
+ -\frac{p_1}{4}\in H^4(X,\mathbb Z).
+\end{equation}
+Here $p_1$ is the first Pontryagin class of the eleven-dimensional spin geometry, with the cohomological normalization shown. The square brackets denote a de Rham class and the displayed integral condition is the sourced shifted law. It concerns magnetic four-cycles. Equation~\eqref{FI-I-8-eq-classical-flux} instead integrates an electric dual over a seven-cycle. One cannot replace $N_{\rm cl}$ by an exact quantum Page charge or field-theory rank merely by quoting \eqref{FI-I-8-eq-magnetic-shift}. Torsion and higher-derivative contributions require their own global treatment. This classical geometric scale will be used in the M2 construction chapters, while the topology chapters provide the tools for global flux questions.
+
+\section{Reduction on a physical circle}
+\label{FI-I-8-circle}
+
+When does an M2 wrapping the eleventh circle become a fundamental IIA string? Let $X^{10}$ be a physical length coordinate, with $X^{10}\sim X^{10}+2\pi R_{10}$. Equivalently, write $X^{10}=R_{10}\theta_{10}$ with $\theta_{10}\sim\theta_{10}+2\pi$. Figure~\ref{FI-I-8-fig-wrap} displays the spatial slice of a once-wrapped membrane.
+
+\begin{figure}[H]\centering
+\input{chapter-II.8/figures/wrapped_circle.tex}
+\caption{Spatial slice of an M2 wrapped once on the physical $X^{10}$ circle. The rectangle's upper and lower edges at $\theta_{10}=2\pi$ and $0$ are identified, making the vertical physical length $2\pi R_{10}$. Time is common and suppressed. Multiplying membrane tension by that length gives the string tension of the line along $x^1$. The drawing assumes an unwarped circle in the common asymptotic frame.}
+\label{FI-I-8-fig-wrap}
+\end{figure}
+
+In the unwarped asymptotic frame used for all tensions below, the effective string tension is
+\begin{equation}\label{FI-I-8-eq-wrapped-tension}
+ T_{\rm wrapped}=(2\pi R_{10})T_{\mathrm{M2}}
+ =\frac{R_{10}}{2\pi\ell_p^3}.
+\end{equation}
+This follows directly by taking a membrane worldvolume of area $(2\pi R_{10})$ times an unwrapped string worldsheet area. It is not a claim that every warped circle has the same proper circumference at every point.
+
+The fundamental IIA string has $T_{\mathrm{F1}}=1/(2\pi\alpha')$, and $\ell_s^2=\alpha'$. Equating it to \eqref{FI-I-8-eq-wrapped-tension} fixes
+\begin{equation}\label{FI-I-8-eq-planck-string}
+ \ell_p^3=R_{10}\alpha',\qquad
+ R_{10}=g_{\mathrm s}\ell_s,\qquad
+ \ell_p=g_{\mathrm s}^{1/3}\ell_s.
+\end{equation}
+The second equality is the physical IIA/M-theory circle relation in this asymptotic frame. Its source may use a differently rescaled eleven-dimensional metric and radius. Such a coordinate radius should not be set equal to $R_{10}$ before the frame is translated. The first and third equalities also show a useful dimension check: $\ell_p^3$, $R_{10}\alpha'$, and $g_{\mathrm s}\ell_s^3$ all have length cubed.
+
+The same circumference appears in the gravitational action. Restrict to circle-independent zero modes on an unwarped product patch. Integrating the eleven-dimensional Einstein coefficient over $X^{10}$ gives
+\begin{equation}\label{FI-I-8-eq-reduced-kappa}
+ \frac{1}{2\kappa_{10}^2}
+ =\frac{2\pi R_{10}}{2\kappa_{11}^2},\qquad
+ 2\kappa_{10}^2=\frac{2\kappa_{11}^2}{2\pi R_{10}}.
+\end{equation}
+Substitute \eqref{FI-I-8-eq-m2-units} and \eqref{FI-I-8-eq-planck-string}, retaining every power of the physical length:
+\begin{equation}\label{FI-I-8-eq-kappa-string}
+ 2\kappa_{10}^2=(2\pi)^7\frac{\ell_p^9}{R_{10}}
+ =(2\pi)^7 R_{10}^{2}(\alpha')^3
+ =(2\pi)^7g_{\mathrm s}^{2}(\alpha')^4.
+\end{equation}
+Here $\kappa_{10}$ is the asymptotic gravitational coupling in the stated ten-dimensional normalization. A full reduction with a varying circle and dilaton includes field-dependent Weyl factors; \eqref{FI-I-8-eq-reduced-kappa} is its simple constant-radius coefficient comparison.
+
+Take the asymmetric example $R_{10}=3\ell_s$. Then $g_{\mathrm s}=3$, $\ell_p^3=3\ell_s^3$, and $T_{\mathrm{M2}}=1/[3(2\pi)^2\ell_s^3]$. Multiplying by the full circumference yields
+\begin{equation}\label{FI-I-8-eq-circle-example}
+ (2\pi\,3\ell_s)\frac{1}{3(2\pi)^2\ell_s^3}
+ =\frac{1}{2\pi\ell_s^2}=T_{\mathrm{F1}},\qquad
+ 2\kappa_{10}^2=9(2\pi)^7\ell_s^8.
+\end{equation}
+Using $R_{10}$ instead of $2\pi R_{10}$ in the first multiplication would leave an erroneous $1/(2\pi)$ factor. Using the angle $\theta_{10}$ as though it had units of length would cause the same mistake in the gravity reduction. This dictionary supplies the physical units later used for circle lifts and Hopf-circle limits; it does not identify a general massive-IIA background with an eleven-dimensional product.
+
+A second circle radius tests whether the relation is really about length rather than a convenient numerical choice. Take $R_{10}=\ell_s/8$, so $g_{\mathrm s}=1/8$ and $\ell_p^3=\ell_s^3/8$. The wrapped membrane calculation now gives
+\begin{equation}\label{FI-I-8-eq-small-circle-example}
+ (2\pi\ell_s/8)\frac{8}{(2\pi)^2\ell_s^3}
+ =\frac{1}{2\pi\ell_s^2},\qquad
+ 2\kappa_{10}^2=\frac{(2\pi)^7}{64}\ell_s^8.
+\end{equation}
+The same fundamental string tension emerges although the eleven-dimensional circle and the ten-dimensional gravitational strength differ from the preceding example. In the first example $g_{\mathrm s}=3$, so a weakly coupled IIA perturbation series is not available merely because the algebra of wrapped tensions works. In this second example the asymptotic IIA coupling is smaller. Matching units is an exact dictionary within its assumptions, not a claim that one perturbative description works at every radius.
+
+There is also a simple spectral meaning to the physical circumference. A field periodic in $X^{10}$ has Fourier modes $e^{inX^{10}/R_{10}}$, with integer $n$. On an unwarped product background its Kaluza--Klein momentum is
+\begin{equation}\label{FI-I-8-eq-kk-mass}
+ p_{10}=\frac{n}{R_{10}},\qquad
+ M_n=\frac{|n|}{R_{10}}
+ \quad\text{for a mode massless before compactification}.
+\end{equation}
+The denominator is $R_{10}$ because the angular period is $2\pi$; the full $2\pi R_{10}$ entered the integrated action and the wrapped membrane tension. Confusing these two appearances of $2\pi$ is a common source of unit errors. The relation presumes the same unwarped circle used in \eqref{FI-I-8-eq-reduced-kappa}; a varying circle requires its local proper radius.
+
+\section{Decoupling versus control}
+\label{FI-I-8-limits}
+
+Can a low-energy D3 theory decouple from gravity while the corresponding curved bulk geometry is poorly approximated by classical supergravity? Yes. The low-energy limit holds the D3 count $N$, finite $g_{\mathrm s}$, a finite field-theory energy $E$, and $U=r/\alpha'$ fixed while $\alpha'\to0$. The string length $\ell_s=\sqrt{\alpha'}$ then goes to zero. Massive strings have energy of order $1/\ell_s$, so
+\begin{equation}\label{FI-I-8-eq-massive-limit}
+ E\ell_s=E\sqrt{\alpha'}\longrightarrow0.
+\end{equation}
+The dimensionless ten-dimensional gravitational interaction at energy $E$ scales as $\kappa_{10}^{2}E^8$. Equation~\eqref{FI-I-8-eq-kappa-string} makes its limit explicit:
+\begin{equation}\label{FI-I-8-eq-gravity-limit}
+ \kappa_{10}^{2}E^8\ \propto\ 
+ g_{\mathrm s}^{2}(\alpha')^4E^8
+ =g_{\mathrm s}^{2}(E\ell_s)^8\longrightarrow0.
+\end{equation}
+This is the fixed-energy decoupling argument in flat space. It suppresses exchange with ordinary bulk gravity while retaining a finite D3 gauge coupling in the chosen component convention. It does not make the dimensionless product $g_{\mathrm s}N$ large.
+
+To see the curved throat at fixed $U$, divide the sourced D3 scale by string units:
+\begin{equation}\label{FI-I-8-eq-throat-ratio}
+ \frac{L^4}{\ell_s^4}=\frac{L^4}{(\alpha')^2}
+ =4\pi g_{\mathrm s}N,\qquad
+ \frac{L}{\ell_s}=(4\pi g_{\mathrm s}N)^{1/4}.
+\end{equation}
+The ratio stays finite as $\alpha'\to0$ at fixed $g_{\mathrm s}$ and $N$. For a parametrically small string-scale curvature, one needs $g_{\mathrm s}N\gg1$. To suppress perturbative closed-string loops in the constant-dilaton D3 region, one separately needs $g_{\mathrm s}\ll1$. Both can hold in a large-$N$ regime, but neither is a logical consequence of \eqref{FI-I-8-eq-massive-limit}. Figure~\ref{FI-I-8-fig-regimes} keeps the two control axes distinct.
+
+The fixed-$U$ limit can also be read directly from the D3 metric rather than only from the radius ratio. Substitute $r=\alpha' U$ into \eqref{FI-I-8-eq-d3-ansatz}. In the region that survives the low-energy scaling, $H_3\simeq 4\pi g_{\mathrm s}N/[\alpha'^2 U^4]$. If $\lambda:=4\pi g_{\mathrm s}N$, the metric divided by $\alpha'$ becomes
+\begin{equation}\label{FI-I-8-eq-fixed-U-metric}
+ \frac{ds_{10,s}^2}{\alpha'}
+ =\frac{U^2}{\sqrt{\lambda}}ds^2(\mathbb R^{1,3})
+ +\sqrt{\lambda}\left(\frac{dU^2}{U^2}+d\Omega_5^2\right),
+ \qquad \lambda=4\pi g_{\mathrm s}N.
+\end{equation}
+For example, at $U=U_0$ and $U=2U_0$, the parallel metric coefficient increases by a factor of four while the angular sphere coefficient stays $\sqrt\lambda$. The ratio $L/\ell_s=\lambda^{1/4}$ controls the curvature in these string units. The overall $\alpha'$ of the dimensional metric vanishes, but the geometry measured in string units remains finite. Inferring ``only zero modes'' from that overall factor would miss the role of the redshift and the fixed $U$ scaling.
+
+The redshift can be made explicit for a static local excitation. At fixed $U$, the time component of the original metric satisfies $\sqrt{-g_{tt}}=\sqrt{\alpha'}\,U/\lambda^{1/4}$ if $t$ is the asymptotic time coordinate used in \eqref{FI-I-8-eq-fixed-U-metric}. A mode whose conserved asymptotic energy is $E$ has local proper energy $E_{\rm proper}=E/\sqrt{-g_{tt}}$. Therefore
+\begin{equation}\label{FI-I-8-eq-local-energy}
+ E_{\rm proper}\ell_s
+ =\frac{E\sqrt{\alpha'}}{\sqrt{-g_{tt}}}
+ =\frac{E\lambda^{1/4}}{U}.
+\end{equation}
+At fixed $E$ and $U$, this ratio is finite even though $E\ell_s\to0$ for an excitation measured at infinity. The calculation explains how finite local string-scale dynamics can coexist with decoupling of ordinary asymptotic massive strings. It uses the sourced D3 metric and a specified static observer; it does not construct the full spectrum of the throat or a duality map.
+
+\begin{figure}[H]\centering
+\input{chapter-II.8/figures/regimes.tex}
+\caption{Qualitative parameter plane for the D3 limit. The horizontal coordinate is $g_{\mathrm s}N$ and the vertical coordinate is $g_{\mathrm s}$; logarithmic placement only illustrates parametric inequalities and marks no numerical cutoff. Rightward motion makes $L/\ell_s$ parametrically large. Downward motion weakens string loops. The low-energy condition $E\ell_s\to0$ is an independent limiting operation and can be imposed at either marked point. The points show $g_{\mathrm s}=10^{-2}$ with $N=10$ and $N=10^4$.}
+\label{FI-I-8-fig-regimes}
+\end{figure}
+
+For the first marked example, $g_{\mathrm s}=10^{-2}$ and $N=10$. Then $g_{\mathrm s}N=0.1$ and $L/\ell_s=(0.4\pi)^{1/4}$, of order one. At any fixed finite $E$, \eqref{FI-I-8-eq-massive-limit} and \eqref{FI-I-8-eq-gravity-limit} still tend to zero. String loops are weak in the stated asymptotic coupling, yet the curvature is not parametrically small. The symbol $\gg1$ is essential: a value only just greater than one would not establish a controlled expansion.
+
+Keep the same $g_{\mathrm s}=10^{-2}$ but set $N=10^4$. Now $g_{\mathrm s}N=100$ and $L/\ell_s=(400\pi)^{1/4}$. This moves substantially toward a weak-curvature region while the loop parameter stays $10^{-2}$. The latter is a finite illustrative value, not an asymptotic proof of negligible every correction. If one wanted parametric control, one could take a sequence with $g_{\mathrm s}\to0$, $N\to\infty$, and $g_{\mathrm s}N\to\infty$. For example $g_{\mathrm s}=m^{-1}$ and $N=m^3$ give
+\begin{equation}\label{FI-I-8-eq-parametric-path}
+ g_{\mathrm s}\to0,\qquad g_{\mathrm s}N=m^2\to\infty,
+ \qquad \frac{L}{\ell_s}=(4\pi m^2)^{1/4}\to\infty
+ \quad(m\to\infty).
+\end{equation}
+The fixed-$N$ low-energy limit and this separate parameter family answer different questions. The first isolates low-energy degrees of freedom; the second makes a particular classical bulk expansion reliable. General D$p$ backgrounds have position-dependent curvature and dilaton, so these D3 inequalities should not be copied unchanged to every brane. The later D3-probe chapter uses this distinction before comparing a brane field theory to a gravity region. Neither the two limits nor the local metric algebra proves a complete holographic equivalence.
+
+For a converse finite example, take $g_{\mathrm s}=2$ and $N=10^4$. Then $g_{\mathrm s}N=2\times10^4$, so the radius in string units is large, but perturbative string loops are not weak. The fixed-energy $\alpha'\to0$ argument again removes ordinary massive strings and bulk gravity. These three examples occupy different parts of the same parameter plane; none changes the definition of the low-energy limit. In particular, replacing $g_{\mathrm s}\ll1$ by $g_{\mathrm s}N\gg1$ would incorrectly call this third case a controlled perturbative Type IIB solution.
+
+\section{Exercises}
+\label{FI-I-8-exercises}
+
+Work the intermediate steps before submitting the exact fields named below to the companion grader. The task IDs are \texttt{I08-E1} through \texttt{I08-E6}; the first five have bounded answers and the sixth asks for written interpretation. For public submissions, follow \path{benchmark/PROTOCOL.md}.
+\begin{enumerate}
+\item\label{FI-I-8-ex-E1} Convert $\sqrt{-\det g^{(s)}}e^{-2\Phi}|H_3|_s^2$ to Einstein frame in ten dimensions, using $g^{(E)}=e^{-\Phi/2}g^{(s)}$. Submit the integer field \texttt{einstein\_dilaton\_exponent}. Explain on paper why three inverse metrics appear.
+\item\label{FI-I-8-ex-E2} Solve the punctured radial harmonic equation for $H=1+A/r^a$ on flat transverse $\mathbb R^6$ and $\mathbb R^8$. Submit integer fields \texttt{d3\_power} and \texttt{m2\_power}. Show the nonzero residual if the D3 power is increased by one.
+\item\label{FI-I-8-ex-E3} Use the positive classical M2 electric branch $F_4=(6/R)v_4$ and $2\kappa_{11}^2T_{\mathrm{M2}}=(2\pi)^6\ell_p^6$. On the free quotient $S^7/\mathbb Z_2$ with unit volume $\pi^4/6$, take $N_{\rm cl}=3$. Write $R^6/\ell_p^6=C\pi^p$. Submit integer fields \texttt{radius\_six\_coefficient} and \texttt{pi\_power}, and the exact rational string \texttt{quotient\_volume\_ratio} for $\operatorname{Vol}(Y_7)/\operatorname{Vol}(S^7)$.
+\item\label{FI-I-8-ex-E4} Take $R_{10}=3\ell_s$, $T_{\mathrm{M2}}=1/[(2\pi)^2\ell_p^3]$, $T_{\mathrm{F1}}=1/(2\pi\alpha')$, and $2\kappa_{11}^2=(2\pi)^8\ell_p^9$. Submit the exact rational string \texttt{lp\_cubed\_over\_alpha\_prime\_over\_ell\_s} for $\ell_p^3/(\alpha'\ell_s)$ and the integer \texttt{gravity\_coefficient} in $2\kappa_{10}^2=(2\pi)^7 C\ell_s^8$. State which circumference enters both steps.
+\item\label{FI-I-8-ex-E5} Let $g_{\mathrm s}=1/100$, $N=10$, and $E$ be finite while $\alpha'\to0$. Submit Boolean fields \texttt{gravity\_decouples}, \texttt{small\_curvature}, and \texttt{weak\_loops}, using the separate criteria $E\ell_s\to0$, $g_{\mathrm s}N\gg1$, and $g_{\mathrm s}\ll1$. In writing, repeat the analysis for $N=10^4$ and distinguish a finite example from a parametric limit.
+\item\label{FI-I-8-ex-E6} Explain in writing why the classical electric integral over $S^7/\mathbb Z_k$ cannot alone be identified with an exact finite-$N$ Page or rank charge. Name one missing global or quantum ingredient, and distinguish it from the shifted magnetic cohomology condition.
+\end{enumerate}
+
+\section{Take-home message}
+\label{FI-I-8-takehome}
+
+\begin{keybox}{Take-home message}
+The massless bulk fields admit charged D3 and M2 solutions whose sourced warp factors become curved throats. Away from a source, radial harmonicity fixes the powers $r^{-4}$ and $r^{-6}$, while source and flux data fix their coefficients. A positive classical M2 electric integral on $S^7/\mathbb Z_k$ gives $R^6=32\pi^2kN_{\rm cl}\ell_p^6$ and $R_{\mathrm{AdS}_4}=R/2$. Wrapping an M2 on the full physical circle gives $\ell_p^3=R_{10}\alpha'$ and the ten-dimensional gravitational coefficient. At fixed finite $g_{\mathrm s}$ and $N$, low-energy D3 gravity decoupling does not require a large classical throat. Small curvature and weak string loops are additional, independent conditions.
+\end{keybox}
+
+The reader should now be able to change frame for a form density, solve a punctured radial warp-factor equation, compute a classical quotient flux scale, translate membrane and string units, and test decoupling separately from approximation control. Source-normalized brane solutions and the sourced flux-quantization law are used at their stated scope. The full projector, complete worldvolume action, quantum charge completion, and a holographic equivalence require further input.
+
+\section*{Status and sources}
+\addcontentsline{toc}{section}{Status and sources}
+\markboth{Status and sources}{Status and sources}
+
+\noindent\textbf{Section 1.} The D3/M2 route is an orientation to the sourced solutions below. It makes no independent equivalence claim. Chapter~4 supplies the massless field prerequisites.
+
+\noindent\textbf{Section 2.} The eleven-dimensional metric and three-form content is \ec{SUGRA} from \textcite[physical PDF pp.~11--12, sec.~2, eqs.~(2.9)--(2.13)]{FI_I_08_Witten1995Dynamics}; the displayed eleven-dimensional form terms remain schematic. The exact relative $+4$ dilaton and $-1/12$ raw three-form coefficients in the leading bosonic Type II NS action are an additional \ec{SUGRA} premise from \textcite[physical PDF p.~95, eqs.~(251)--(252)]{FI_I_08_Johnson2000Primer}. Johnson's $G$ and total $\Phi$ are translated to $g^{(s)}$ and $\Phi$; his $\widetilde G=e^{\Phi_\infty/2}g^{(E)}$ has an extra constant factor, as his physical PDF pp.~47 and 95, eqs.~(114) and (253), show. The NS three-form Weyl density is \ec{MATH} under a smooth positive frame factor and the stated factorial norm. The connection-difference contraction derives the curvature transformation, and combining it with the sourced $+4$ term gives the $-1/2$ Einstein-frame dilaton coefficient, \ec{MATH} when the integrated Laplacian has no boundary contribution. The IIB five-form constraint and distinction from the auxiliary-field action are \ec{SUGRA} from \textcite[physical PDF pp.~1--3, eqs.~(1)--(4)]{FI_I_08_DallAgata1997IIB}. The metric, string units and form notation are as stated above.
+
+\noindent\textbf{Section 3.} The flat D3 ansatz, coefficient and five-form content are \ec{SUGRA} from \textcite[physical PDF pp.~3--4, sec.~2, eqs.~(2.1)--(2.4)]{FI_I_08_Maldacena1997LargeN}. The flat M2 ansatz, coefficient and electric field are \ec{SUGRA} from \textcite[physical PDF p.~11, sec.~3.2, eq.~(3.3)]{FI_I_08_Maldacena1997LargeN}. Their BPS interpretation is sourced. The punctured radial solution is \ec{MATH} for a radial twice-differentiable function in $d>2$. The residuals, near-horizon coordinate changes and throat metrics are \ec{MATH} under the sourced ansatze. The source's gauge coupling is translated to the gauge-coupling normalization given above; its displayed coefficient is not an independent book coupling definition.
+
+\noindent\textbf{Section 4.} The positive electric orientation and minimal membrane and gravitational units are fixed above. The free quotient volume and classical electric integral are \ec{MATH} under that physical normalization. The $k=1$ coefficient agrees with \textcite[physical PDF p.~11, sec.~3.2]{FI_I_08_Maldacena1997LargeN}. The shifted spin-manifold magnetic class is \ec{ANOM} from \textcite[physical PDF p.~2, eq.~(1.2), and pp.~6--7, Section~2.2]{FI_I_08_Witten1996Flux}. Its cited membrane fermion-sign mechanism fixes one mod-two flux-period condition; no anomaly calculation is reproduced here. It is distinct from the electric count. The membrane unit is input, with \textcite[physical PDF p.~3, eq.~(1.5)]{FI_I_08_Lu1997Tension} only a normalization cross-check.
+
+\noindent\textbf{Section 5.} The physical-circle $R_{10}=g_{\mathrm s}\ell_s$ and membrane/gravity units are as defined above. The once-wrapped M2/F1 tension relation is \ec{MATH} in the common unwarped asymptotic frame. The reduced gravitational coefficient is \ec{MATH} for circle-independent zero modes in that frame. \textcite[physical PDF pp.~11--12, sec.~2]{FI_I_08_Witten1995Dynamics} gives a circle reduction in its own frame; \textcite[physical PDF p.~4, eq.~(1) and footnote~1]{FI_I_08_Itzhaki1998Supergravity} records the IIA/M units after translation. No equality of differently framed source radii is assumed.
+
+\noindent\textbf{Section 6.} The fixed-$U=r/\alpha'$ D3 decoupling limit as $\alpha'\to0$ is a \ec{DEC} assumption; the radius is a cited \ec{SUGRA} input from \textcite[physical PDF pp.~3--4, sec.~2, eqs.~(2.1)--(2.4)]{FI_I_08_Maldacena1997LargeN}. The suppression of massive asymptotic strings and ten-dimensional gravity at fixed finite $g_{\mathrm s}$, $N$ and $E$ follows mathematically under those inputs \ec{MATH}. The separate small-curvature and weak-loop test is \ec{MATH} under the sourced radius and constant dilaton. Curvature and dilaton control are kept distinct as in \textcite[physical PDF pp.~4--5, sec.~2, eqs.~(1), (5)]{FI_I_08_Itzhaki1998Supergravity}. Neither calculation establishes a full holographic duality.
+
+\noindent\textbf{Section 7.} Exercises 1--5 test bounded calculations; Exercise 6 is written-only.
+
+\noindent\textbf{Section 8.} The conclusion adds no new physical claim.
+
+\printbibliography[heading=subbibliography]

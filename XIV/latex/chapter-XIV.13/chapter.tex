@@ -1,0 +1,577 @@
+\chapter{Atlas of four-dimensional constructions}
+\label{ch:XA13}
+
+\section{Choosing a construction from field-theory data}
+\label{sec:XA13-s1}
+
+Suppose we want a four-dimensional gauge field with a primitive abelian charge direction over \(\mathbb P^3\). Does specifying the base and the gauge datum determine the geometry? Chapters~2--12 supplied examples in the opposite direction: choose a geometry, compute a divisor, a charged curve, a flux moment or an anomaly, and then ask what the result means in four dimensions. We will now use those calculations to narrow a choice of geometry. To use the chapter, recall the intersection charge of a wrapped M2-brane, the role of the Shioda projection, and the distinction between a holomorphic zero-mode count and a normalized interaction.
+
+A useful first question is what we actually want to compute. A split \(A_4\) gauge sector calls for a relatively minimal split \(I_5\) fiber along a surface. A primitive abelian direction calls for a section with an integrally normalized charge pairing. A neutral instanton calculation instead calls for a vertical divisor and an ordinary fermion zero-mode test. In particular, the existence of a specified section can answer a gauge question before any four-form flux is chosen. Its leading gauge kinetic term can still vary. In the two Morrison--Park (MP) section models below, write \(H\) for the hyperplane on \(\mathbb P^3\), with \(H^3=1\), and define the height \(b_\sigma\) using the fibration \(\pi\):
+\begin{equation}
+ b_\sigma=-\pi_*(\sigma^2)=hH,\qquad
+ h=\int_{\mathbb P^3}H^2 b_\sigma .
+ \label{eq:XA13-heightmeasure}
+\end{equation}
+The integral returns the coefficient in the specified primitive charge frame. Rescaling the generator by \(k\) rescales every charge by \(k\) and the height by \(k^2\); it cannot be used to identify heights computed in the same primitive frame. The two twists give the following bounded choices; we derive the entries in Section~\ref{sec:XA13-s5}.
+\begin{gather}
+ \{\,\mathbb P^3,\ \text{one primitive abelian direction}\,\}
+     \ \leadsto\ \{\mathrm{MP}(5),\mathrm{MP}(6)\},\\
+ h=14\ \leadsto\ \{\mathrm{MP}(5)\},\qquad
+ h=12\ \leadsto\ \{\mathrm{MP}(6)\}.
+ \label{eq:XA13-firstquery}
+\end{gather}
+Here and below a listed direction does not specify the full Mordell--Weil group. Even fixing the height leaves the admissible fluxes, Higgs expectation values and charged cohomology to be determined. If the target instead fixes \(h=13\), both known heights disagree:
+\begin{equation}
+ \{\,\mathbb P^3,\ \text{one primitive direction},\ h=13\,\}
+   \ \leadsto\ \varnothing\quad\text{among these choices}.
+ \label{eq:XA13-empty}
+\end{equation}
+This is an empty result within the comparison, with no consequence for existence in a different family.
+
+A second question is how to combine the requirements. First ask whether the requirements make sense for the observable. A Shioda height constrains a gauge section, so it does not constrain the dressed M5 boundary calculation. An ordinary neutral index must be an integer, not a yes-or-no label. These requests are ill posed and stop before any model is tested. For a well-posed request, retain the constructions that address the observable, then compare each supplied condition with a fact about them. Write \(p_i(M)\) for the truth of the \(i\)-th condition on a candidate \(M\). There are three outcomes for the conjunction:
+\begin{equation}
+ \bigwedge_i p_i(M)=
+ \begin{cases}
+  \text{confirmed}, & \text{all supplied conditions hold},\\
+  \text{excluded}, & \text{a supplied condition fails},\\
+  \text{unresolved}, & \text{none fails and at least one is unknown}.
+ \end{cases}
+ \label{eq:XA13-threeway}
+\end{equation}
+This is physical reasoning with partial information. An unknown global gauge group cannot rescue a model whose base is the wrong threefold. Conversely, absence of a base determination is not evidence for the wrong base. Figure~\ref{fig:XA13-choice} illustrates the distinction.
+
+\begin{figure}[htbp]
+ \centering\input{chapter-XIV.13/figures/choice.tex}
+ \caption{Three inverse questions. The height discriminates the two primitive section constructions on the same base. A known mismatch excludes the ordinary \(I_5\) candidate on a different base; missing base data leave the charged instanton example unresolved.}
+ \label{fig:XA13-choice}
+\end{figure}
+
+For example let \(B_{\rm bl}=\operatorname{Bl}_{p}\mathbb P^3\). The pullback hyperplane and the exceptional class are independent on \(B_{\rm bl}\), whereas \(\mathbb P^3\) has Picard rank one. The ordinary split \(A_4\) example \(\mathrm{SU5\!-\!Q}\) has base \(\mathbb P^3\); the \(T_{11}\) construction discussed below specifies a charged boundary calculation without a base determination for this comparison. Thus
+\begin{align}
+ \rho(\mathbb P^3)&=1,\qquad \rho(B_{\rm bl})=2,\\
+ p_{B_{\rm bl}}(\mathrm{SU5\!-\!Q})&=\text{false},&
+ p_{B_{\rm bl}}(T_{11})=p_{\mathbb P^3}(T_{11})&=\text{unknown}.
+ \label{eq:XA13-wrongbase}
+\end{align}
+The second line concerns different starting observables: the first example is a candidate for a gauge algebra, and the second is a candidate for a charged instanton insertion. The two are not alternatives within a single request. For the neutral M5 test there is instead a known support with the desired ordinary index on the blowup base:
+\begin{equation}
+ \{\,B_{\rm bl},\ \chi(\mathcal O_D)=1,\ \text{ordinary neutral test}\,\}
+ \ \leadsto\ \{\,\pi^{-1}(E)\,\}.
+ \label{eq:XA13-firstm5}
+\end{equation}
+Section~\ref{sec:XA13-s4} computes that index and the extra neutral counts for two comparison supports. These results neither rule out a split \(A_4\) construction on \(B_{\rm bl}\) nor identify the base of the charged instanton.
+
+Table~\ref{tab:XA13-catalog} gives the scope of the choices used in this chapter. Keep separate calculations on the same geometry in separate rows. Otherwise, combining an available flux period with an available local pairing can silently assert a compatibility that neither calculation addresses. The observation to carry into the next section is that even the ordinary gauge geometry supplies its matter data in several steps.
+
+\begin{table}[htbp]
+ \centering\small
+ \begin{tabular}{@{}>{\raggedright\arraybackslash}p{.24\linewidth}>{\raggedright\arraybackslash}p{.27\linewidth}>{\raggedright\arraybackslash}p{.40\linewidth}@{}}
+ \toprule
+ Construction & Base & Output used here\\
+ \midrule
+ SU5-Q geometry & \(\mathbb P^3\) & Ordinary split \(I_5\), matter supports\\ \midrule
+ SU5-Q flux & \(\mathbb P^3\) & Formal periods and D3 budget\\ \midrule
+ SU5-Q local pairing & \(\mathbb P^3\) (support) & Pairing on specified local modules\\ \midrule
+ MP(5), MP(6) parents & \(\mathbb P^3\) & Primitive direction, heights \(14H,12H\)\\ \midrule
+ MP(5) child & \(\mathbb P^3\) & Period and index two on the smooth open\\ \midrule
+ Witten \(E,H,H-E\) & \(\operatorname{Bl}_p\mathbb P^3\) & Three ordinary neutral tests\\ \midrule
+ \(T_{11}\) dressed & Undetermined here & Charged M2 boundary condition\\ \midrule
+ CM4-Q, CM4-C & \(\operatorname{Tot}\mathcal O_{\mathbb P^2}(-1),\,(-3)\) & Same local link, different reductions\\
+ \bottomrule
+ \end{tabular}
+ \caption{Geometric and protected data used in the comparison. Each grouped line lists distinct choices in the order of its outputs.}
+ \label{tab:XA13-catalog}
+\end{table}
+
+\section{Ordinary seven-brane sectors}
+\label{sec:XA13-s2}
+
+How much matter information follows from an ordinary split \(I_5\) stack? In the ordinary, relatively minimal seven-brane dictionary, the split fiber supplies the algebra \(\mathfrak{su}(5)\). The model of Chapter~2 places the fiber over a smooth quadric \(Q=(w=0)\subset\mathbb P^3\). In the named split Tate presentation the coefficients are
+\begin{equation}
+ (a_1,a_2,a_3,a_4,a_6)=(b_5,wb_4,w^2b_3,w^3b_2,w^5b_0).
+ \label{eq:XA13-tate}
+\end{equation}
+Each \(a_i\) is a section of \(\mathcal O(4iH)\) and \(w\) has degree two. Thus the five \(b\)'s in descending order have degrees \(4,6,8,10,14\). Over a generic point of \(Q\), \(b_5\) and the leading residual polynomial \(P\) are nonzero. The Tate discriminant has order five there. The leading double-root quadratic for the multiplicative fiber splits because its tangent slopes are determined by \(b_5\) in the function field. Along \(Q\) the two ordinary matter loci are cut by
+\begin{equation}
+ C_{10}:\ b_5=0,\qquad C_5:\ P=b_4b_3^2-b_5b_3b_2+b_5^2b_0=0 .
+ \label{eq:XA13-curves}
+\end{equation}
+All terms of \(P\) have degree 22. Since the embedding of \(Q=\mathbb P^1\times\mathbb P^1\) is the Segre embedding, the hyperplane restricts to \(h_1+h_2\), the sum of the two ruling classes. Hence \(C_{10}\) and \(C_5\) have bidegrees \((4,4)\) and \((22,22)\).
+
+To find the genus, write \(C=dh_1+eh_2\) on \(Q\). The ruling squares vanish, \(h_1h_2=1\), and \(K_Q=-2h_1-2h_2\), so adjunction gives
+\begin{align}
+ 2p_a(C)-2&=C\cdot(C+K_Q)=2de-2d-2e,\\
+ p_a(C)&=(d-1)(e-1),\qquad
+ \bigl(g(C_{10}),p_a(C_5)\bigr)=(9,441).
+ \label{eq:XA13-genera}
+\end{align}
+Take the open with \(C_{10}\) smooth and \(C_5\) integral with precisely the 64 ordinary nodes. The node count uses the intersection of \(b_5=b_3=0\) on \(Q\), of degrees \((4,4),(8,8)\). Locally \(P\) is quadratic in these two transverse coordinates, with a nondegenerate quadratic term on the stated open. Each node removes a one-dimensional quotient between the normalization and the original structure sheaf. Therefore
+\begin{equation}
+ \#\mathrm{nodes}=(4h_1+4h_2)(8h_1+8h_2)=64,\qquad
+ g(\widetilde C_5)=441-64=377 .
+ \label{eq:XA13-nodes}
+\end{equation}
+Computing cohomology on the normalization then requires deciding how values at the two branches are glued. The number 377 alone does not count any modes of the singular support.
+
+The next step is to choose the oriented fibral curve whose charge will be measured. In the first resolved phase let \(V=D_2D_4\) denote the shared effective surface over \(C_{10}\), with generic fiber \(\gamma_{\rm sh}\). For the strict Cartans \(D_i\), the ambient intersection reduction of Chapter~4 gives \(\int_V HD_i=(8,-8,8,-8)\). Since \(\deg H|_{C_{10}}=8\), dividing by eight gives the actual fiber intersections. The electric convention reverses their signs. For \(\lambda_i=\mathbf e_i-\sum_j\mathbf e_j/5\), the weight \(\lambda_2+\lambda_4\) has simple-coroot pairings given by successive differences of \((0,1,0,1,0)\). We obtain
+\begin{equation}
+ q_{\rm geom}=(1,-1,1,-1),\qquad
+ q_{\rm el}=(-1,1,-1,1).
+ \label{eq:XA13-charge}
+\end{equation}
+The electric charge lists the coroot pairings of a weight of \(\wedge^2\mathbf 5\). The five strict fiber divisors sum to the pullback of \(Q\), which has degree zero on the fiber. The four strict Cartan entries sum to zero, so the affine intersection also vanishes. Reversing the charge label is a convention change; reversing the orientation of \(V\) would instead negate every period of \(V\).
+
+The formal four-form \(G_*\) of Chapter~3 is expressed using the ordered ambient products \(U=(H^2,ZH,HD_1,HD_2,HD_3,HD_4)\), with \(Z\) the zero section. The first two intersections of \(U\) with \(V\) vanish by dimension over the base curve and disjointness from \(Z\). With \(\int V^2=-16\) and \(\int_V c_2/2=8\) in the stated crepant phase, the period is
+\begin{align}
+ G_*&=(91,24,-12,-18,-30,-14)\cdot U-2V-\tfrac12 c_2,\\
+ \int_V G_*&=8(-12+18-30+14)-2(-16)-8=-56.
+ \label{eq:XA13-period}
+\end{align}
+This calculation uses the complex orientation of \(V\), even in the electric convention. Replacing \(V\) by the full second Cartan over \(C_{10}\) would give zero: \(D_2(4H)\) lies among the ambient test products on which \(G_*\) has zero periods. The calculation identifies a formal flux period on one oriented weight surface. Physical chirality would additionally need a compatible background and the matter-sheaf identification.
+
+Even when a chiral index has a sheaf interpretation, it does not give both dimensions. To see the difference explicitly, on the smooth genus-nine curve \(C=C_{10}\) take the prescribed lines \(M_q=\mathcal O_C(1+q,1-q)\). These are a separate comparison, with spin factor \(\mathcal O_C(1,1)\) and ruling difference \(\mathcal O_C(1,-1)\). For any of these lines, Riemann--Roch gives
+\begin{equation}
+ \deg M_q=4(1+q)+4(1-q)=8,\qquad
+ h^0(M_q)-h^1(M_q)=8+1-9=0.
+ \label{eq:XA13-index}
+\end{equation}
+To compute the dimensions choose the smooth quartic whose affine equation is \(F=1+x^4+y^4+2x^4y^4\). The restriction exact sequence is
+\begin{equation}
+ 0\longrightarrow\mathcal O_Q(a-4,b-4)
+ \xrightarrow{F}\mathcal O_Q(a,b)
+ \longrightarrow\mathcal O_C(a,b)\longrightarrow0.
+ \label{eq:XA13-restrict}
+\end{equation}
+For \(q=1\), the three sections of \(\mathcal O_Q(2,0)\) restrict isomorphically on \(H^0\), since \(H^0\) and \(H^1\) of the source \(\mathcal O_Q(-2,-4)\) vanish. For \(q=-4\), sections are the kernel of \(H^1(-7,1)\to H^1(-3,5)\). Each target Laurent exponent of \(x\) receives linear polynomials in \(y\) multiplied by \(1+y^4\) and \(1+2y^4\). These span \(1,y,y^4,y^5\). The two target \(x\) exponents are independent, so the rank is eight and the dimension of the kernel is \(12-8=4\). For \(q=6\), Serre duality and the zero index let us compute \(q=-6\) instead. For that line the map \(H^1(-9,3)\to H^1(-5,7)\) has four target Laurent exponents of \(x\); in each, the same two multipliers now act on cubics in \(y\). They span the eight powers \(1,\ldots,y^7\). The rank is \(32\) in a \(32\)-dimensional target and the kernel is zero. We conclude
+\begin{equation}
+ (h^0,h^1)(M_{-4},M_1,M_6)
+       =\bigl((4,4),(3,3),(0,0)\bigr).
+ \label{eq:XA13-modepairs}
+\end{equation}
+Adding \(x^2y^2\) to \(F\) adds the two missing powers \(y^2,y^3\) for each target exponent in the \(q=-4\) map. The rank becomes twelve without changing the degree or index. This change takes place in the map of Laurent classes. It cannot be detected by an integrated charge. These degree-eight lines are prescribed comparisons. The separate rational Chow restriction for the shared component of \(G_*+K\) instead has representative \(\mathcal O_C(-6,-8)\), giving spin-twisted degree \(-48\) and \((0,56)\) for that representative. It does not determine a globally compatible physical sheaf.
+
+A local interaction needs still different data. In the transverse residue of Chapter~5, the two defining equations have Jacobian determinant \(-1\) at the point in the chosen order. Evaluating profiles \((1,x)\) on the specified local generator gives \(Y=\operatorname{diag}(-1,0)\). In the distinct double-point comparison, let \(t\) be the local coordinate in the quotient \(\mathcal A=\mathbb C[t]/(t^2)\). If \(h=h_0+h_1t\) represents the third profile in the quotient, the residue on two profiles \(a,b\) is \(-[t](hab)\). On \((1,t)\) it gives
+\begin{equation}
+ Y_h=-\begin{pmatrix}h_1&h_0\\ h_0&0\end{pmatrix},\qquad
+ \operatorname{rk}(Y_1,Y_t,Y_{t^2})=(2,1,0).
+ \label{eq:XA13-residue}
+\end{equation}
+Here changing the external profile changes the rank while the support and local module stay fixed. These profiles are not three Higgs vacua. Figure~\ref{fig:XA13-ordinary} compares the inputs for the index and residue calculations. Neither the representative line nor the residue provides a global generation basis or a metric normalization for this cubic.
+
+\begin{figure}[htbp]
+ \centering\input{chapter-XIV.13/figures/ordinary.tex}
+ \caption{Two different maps at fixed numerical or geometric input. Left: the Laurent multiplication rank gives different pairs at index zero. Right: multiplication in the length-two quotient followed by extraction of the \(t\) coefficient detects different profiles on the same support.}
+ \label{fig:XA13-ordinary}
+\end{figure}
+
+The leading Tate weak-coupling limit gives an independent geometric comparison.
+
+The D7 factor is \((B_4^2-B_2B_6)/4\), where \(B_2=a_1^2+4a_2\), \(B_4=a_1a_3+2a_4\), \(B_6=a_3^2+4a_6\) are evaluated before scaling. Substituting~\eqref{eq:XA13-tate}, the two terms of order four cancel:
+\begin{equation}
+ \frac{B_4^2-B_2B_6}{4}
+ =w^5\big[-P+w(b_2^2-4b_4b_0)\big].
+ \label{eq:XA13-sen}
+\end{equation}
+At \(b_5P\ne0\), this reproduces multiplicity five on the distinct local cover sheets. If \(b_5=b_3=b_2=b_0=1\) and \(b_4=0\), the leading D7 polynomial instead starts at \(w^6\); that change does not compute a finite-coupling enhancement. Neither comparison supplies global ordered monodromy or identifies this model with the K3 orientation example of Chapter~1. The next section asks what a different fiber geometry can say about a gauge group even before these flux and spectrum choices.
+
+\section{Continuous and discrete gauge data}
+\label{sec:XA13-s3}
+
+When can the circle of an abelian gauge symmetry be replaced by a sign? There are two pieces to the answer. A smooth genus-one fibration can carry a bisection in place of the two sections of its elliptic parent. Separately, a four-dimensional field of charge two can leave a group of order two when it acquires an allowed expectation value. We can test the geometry and the stabilizer in the same charge frame without assuming a compact vacuum interpolates between them.
+
+Use the \(\beta=5\) Morrison--Park parent on \(\mathbb P^3\). In the resolved toric fiber write the coordinates \(u,v,w,s\); the ambient divisors \(u=0\) and \(s=0\) restrict to \(U\) and \(S\). The section polynomial is
+\begin{align}
+ P_1={}&sw^2+(b_0s^2u^2+b_1suv+b_2v^2)w\notag\\
+ &+c_0s^3u^4+c_1s^2u^3v+c_2su^2v^2+c_3uv^3 .
+ \label{eq:XA13-parent}
+\end{align}
+The toric blowdown uses \(u'=su,\ v'=v,\ w'=sw\) of fiber weights \((1,1,2)\). Multiplying \(P_1\) by \(s\) and substituting gives \(w'^2+B_2 w'+C_4^{(0)}\), where \(B_2=b_0u'^2+b_1u'v'+b_2v'^2\) and \(C_4^{(0)}\) has no \(v'^4\) term. At \(u'=0\) the equation factors as \(w'(w'+b_2v'^2)=0\). The ordered images are
+\begin{equation}
+ U\mapsto[0:1:-b_2],\qquad S\mapsto[0:1:0].
+ \label{eq:XA13-sections}
+\end{equation}
+In particular these are distinct over \(b_2\ne0\). The degree-six term \(c_4v'^4\) is allowed in this child. Putting \(C_4=C_4^{(0)}+c_4v'^4\), we complete the square:
+\begin{align}
+ z&=2w'+B_2,\qquad z^2=F=B_2^2-4C_4,\\
+ u'=0:\quad \delta_2&=b_2^2-4c_4 .
+ \label{eq:XA13-delta2}
+\end{align}
+The equation \(u'=0\) cuts a degree-two divisor over the base function field \(K_B^{\rm rat}=\mathbb C(\mathbb P^3)\). A nonsquare \(\delta_2\) prevents this divisor from splitting over that field. This does not yet rule out a rational point somewhere else on the generic fiber.
+
+To rule one out in the full smooth family, place \(F\) on
+\(Y=\mathbb P_{\mathbb P^3}(\mathcal O\oplus\mathcal O(H))\), the projective bundle of one-dimensional quotients. If \(\zeta\) is its quotient class, the two coordinates have classes \(\zeta-H,\zeta\). Set \(L=2\zeta+3H\), so \(F\) is a section of \(2L\). The quotient class is induced by the generated bundle embedding into \(\mathbb P^3\times\mathbb P^4\); \(L\) is ample as the restriction of \(\mathcal O(3,2)\). At fixed \(b_i\) the coefficients of the binary quartic \(F\) can vary independently with base degrees \(10,9,8,7,6\) by varying all the \(c_i\). Thus this is a full linear system, rather than a claim about a fixed one-parameter \(c_4\) slice. Its sections generate \(2L\): the leading and trailing coefficients are basepoint free, and at least one of \(u',v'\) is nonzero. Over \(\mathbb C\) a general branch divisor \(\mathcal B=(F=0)\) is smooth. We restrict to the smooth open and take the double cover \(q:X\to Y\) defined by \(z^2=F\).
+
+Let \(\mathcal R=(z=0)\) on \(X\). The map \(\mathcal R\to\mathcal B\) is an isomorphism, \(\mathcal B\) is ample, and \(\mathcal R\) is ample by finite pullback. The two ambient fourfolds are smooth. The integral Picard restriction theorem applies to both pairs: regular local rings supply the depth and parafactoriality hypotheses, and for \(i=1,2\) the needed groups on each smooth threefold divisor \(A\) vanish:
+\begin{equation}
+ H^i(A,\mathcal O_A(-nA))^\vee
+   =H^{3-i}(A,K_A\otimes\mathcal O_A(nA))=0,\qquad n>0 .
+ \label{eq:XA13-lefschetz}
+\end{equation}
+The last step is Kodaira vanishing. The two restriction isomorphisms commute with \(q^*\). Since the pullback on the divisors is an isomorphism, so is the pullback
+\begin{equation}
+ q^*:\operatorname{Pic}(Y)\xrightarrow{\;\sim\;}\operatorname{Pic}(X).
+ \label{eq:XA13-pic}
+\end{equation}
+The integral statement matters: equal Picard ranks alone do not exclude a degree-one line on \(X\).
+
+The generic curve \(X_K\) (write \(K=K_B^{\rm rat}\)) is a smooth degree-two cover of \(\mathbb P^1_K\) with four simple branch points, hence genus one. The closure of any closed point \(P\) of \(X_K\) is a Cartier divisor in the regular \(X\). Its line descends by~\eqref{eq:XA13-pic}, so
+\begin{equation}
+ [K(P):K]=\deg(\mathcal O_{X_K}(P))=2\deg(\mathcal M|_{Y_K})
+ \quad\text{for some }\mathcal M\in\operatorname{Pic}(Y).
+ \label{eq:XA13-even}
+\end{equation}
+The displayed degree-two divisor supplies the upper bound on the index; evenness gives the lower bound. Moreover the curve is a nontrivial torsor for its Jacobian \(J_K\) since it has no \(K\)-point. The torsor \(\operatorname{Pic}^d(X_K)\) has class \(d[X_K]\): choosing a geometric point as origin for the line of degree one multiplies the corresponding Galois cocycle by \(d\). The degree-two divisor gives a \(K\)-point on \(\operatorname{Pic}^2\). Thus
+\begin{equation}
+ \operatorname{ind}(X_K)=2,\qquad 0\ne[X_K]\in H^1(K,J_K),
+ \qquad 2[X_K]=0 .
+ \label{eq:XA13-periodindex}
+\end{equation}
+\begin{figure}[!t]
+ \centering\input{chapter-XIV.13/figures/kernels.tex}
+ \caption{Left: a charge-two VEV leaves two angles on the four-dimensional gauge circle; an additional periodic charge three removes the angle \(\pi\). Right: the line \(\alpha=2\theta\bmod 2\pi\) wraps the angle torus with generator \((2,1)\), so its separated segments in the square are parts of one connected circle.}
+ \label{fig:XA13-kernels}
+\end{figure}
+
+The Weil--Ch\^atelet period is two. No claim of local triviality over the base follows. To see why the hypotheses matter, take \(F=v'(X_0^9u'^3+X_0^5(X_0+X_1)v'^3)\). The branch polynomial is nonsquare at \(u'=0\) by its odd \(X_0\) valuation, but \(v'=z=0\) gives a rational point elsewhere. The branch is singular at \([0:1:0:0]\), \(v'=0\), where its base derivatives and its \(v'\) derivative vanish. A nonsplit displayed divisor by itself could not have given~\eqref{eq:XA13-even}.
+
+The charge test is independent. On the resolved parent the two \(C_1\) curves in exceptional, residual order have abelian charges \((-2,2)\); the \(C_2\) curves in the section order described in Section~\ref{sec:XA13-s5} have \((1,-1)\). Suppose a charge-two field acquires a four-dimensional expectation value and there are no further charged backgrounds. In the primitive frame \(\theta\sim\theta+2\pi\), a state of charge \(Q\) transforms by \(e^{iQ\theta}\). The VEV and an optional periodic axion of integer charge \(a\) constrain \(\theta\) by
+\begin{equation}
+ 2\theta\in2\pi\mathbb Z,\quad a\theta\in2\pi\mathbb Z,\qquad
+ |\operatorname{Stab}_{4d}|=\gcd(2,a).
+ \label{eq:XA13-gcd}
+\end{equation}
+This follows because the subgroup of \(\mathbb Z\) generated by \(2,a\) is \(\gcd(2,a)\mathbb Z\). At \(a=0\) the \(C_2\) states are odd and the \(C_1\) charges are even. In the ordinary local square degeneration of the \(\beta=5\) child, the two \(C_2\) branches are graphs \(z=\pm Q(u',v')\) with distinct marked points at \(u'=0\). Each graph is met once by the bisection, so its intersection agrees modulo two with the corresponding parent charge. At \(a=3\) there is no order-two group in the stated joint stabilizer. The child is therefore excluded for an order-two target with that extra gauging, although its geometric index is unchanged. The integer \(a\) is extra periodic gauging data, not a real coefficient extracted from a leading flux calculation.
+
+At finite circle radius the comparison instead uses two angles, one for momentum and one for the gauge symmetry. In the frame where the condensing mode has charge \((1,-2)\), the kernel equation is
+\begin{equation}
+ \alpha-2\theta=0\pmod{2\pi},\qquad
+ \ker(1,-2)=\{(2\theta,\theta):\theta\in\mathbb R/2\pi\mathbb Z\}.
+ \label{eq:XA13-circle}
+\end{equation}
+Every solution has this form; the kernel is connected with integer generator \((2,1)\). Figure~\ref{fig:XA13-kernels} contrasts this circle with the isolated four-dimensional angles. The different kernels refer to different gauge groups. Neither the geometric period nor the connected finite-circle kernel proves an allowed compact Higgs transition.
+
+
+\section{Instanton supports and strongly coupled sectors}
+\label{sec:XA13-s4}
+
+What can geometry tell us before computing either an instanton amplitude or strong dynamics? For the instanton the first test concerns the internal fermions and the allowed boundary of an inserted membrane. For conformal matter it concerns the transformed base geometry and the anomaly of a protected current. The two operations use different cycles and characteristic classes. In both cases a numerical match can be decisive for one test without completing the dynamics.
+
+Start with the compact Witten example of Chapter~10. Let \(H\) be the pullback hyperplane and \(E\) the exceptional plane of the blowup at a point of \(\mathbb P^3\). Write \(D\) for the inverse image of a smooth base surface \(S_0\) under the elliptic map. It is vertical, type (b) in Witten's terminology. For the ordinary neutral, unfluxed calculation, the direct images of the structure sheaf are \(\mathcal O_{S_0}\) and \(L^{-1}|_{S_0}\), in degrees zero and one, where \(L=-K_{B_{\rm bl}}\). The three rational supports have \(H^1(\mathcal O)=H^2(\mathcal O)=0\), so there are no surviving differentials between the rows of Leray. Serre duality on \(S_0\) gives
+\begin{equation}
+ h^{0,p}(D)=h^p(S_0,\mathcal O_{S_0})+
+                h^{p-1}(S_0,L^{-1}|_{S_0}),\qquad
+ h^{0,3}(D)=h^0(S_0,K_{S_0}+L|_{S_0}).
+ \label{eq:XA13-leray}
+\end{equation}
+For these three supports the other \(L^{-1}\) contributions vanish. On a plane this is line-bundle cohomology. On the blowup of the plane, the dual line consists of lines through one point: the evaluation map of the three linear forms at the center surjects onto one value and \(H^1\) of its kernel line vanishes. Its \(H^2\) also vanishes by duality with the negative \(L^{-1}\).
+
+Indeed \(L=4H-2E\). On the exceptional plane \(H|_E=0,\ E|_E=-h\), where \(h\) is its line class; on the plane away from the center \(E\) restricts trivially. On the plane through the center the restrictions of \(H,E\) are the pullback line \(h\) and exceptional curve \(e\), with \(K_{S_0}=-3h+e\). Therefore
+\begin{equation}
+ \begin{array}{cccc}
+ S_0&E&H&H-E\\ \hline
+ K_{S_0}+L|_{S_0}&-h&h&h-e\\ \hline
+ h^{0,p}(D)&(1,0,0,0)&(1,0,0,3)&(1,0,0,2)\\ \hline
+ \chi(\mathcal O_D)&1&-2&-1
+ \end{array}
+ \label{eq:XA13-neutral}
+\end{equation}
+The exceptional support passes the ordinary neutral superpotential screen; its contribution remains conditional. Neither this index nor the full neutral vector evaluates the determinant or tests charged modes and their lifting.
+
+The volumes depend on the Kähler polarization. For \(J=aH-bE\), an exceptional line and the strict transform of a line through the center have respective areas \(b\) and \(a-b\); the interior cone here is \(a>b>0\).
+
+Here \(H^3=E^3=1\) and the mixed products vanish. The resulting volumes are
+\begin{align}
+ \tau(S_0)&=\tfrac12\int_{B_{\rm bl}}J^2 S_0,\\
+ (\tau_E,\tau_H,\tau_{H-E})&=\tfrac12(b^2,a^2,a^2-b^2),\\
+ (\tau_E,\tau_H,\tau_{H-E})\big|_{(a,b)=(7,3)}
+     &= (9/2,49/2,20).
+ \label{eq:XA13-volumes}
+\end{align}
+The leading Einstein-frame real E3 action in this normalization is \(2\pi\tau\). Moving the support to the plane through the point changes both the action and the neutral count; a smaller or larger volume alone does not tell us whether a term is allowed. In a different test, \((a,b)=(3,7)\) makes the strict-transform line area negative. The positive exceptional volume formula at that input does not give a Kähler action.
+
+The \(T_{11}\) example changes the fourfold, not just the instanton support. Here a flux restricted to \(D\) has a specified dual curve class. A cohomological boundary condition for the three-form on the M5 is
+\begin{equation}
+ dT_3=G_4|_D-\delta_4(C),\qquad
+ [C]=\operatorname{PD}_D[G_4|_D]
+ \label{eq:XA13-bianchi}
+\end{equation}
+in the tested cohomology. At one transverse matter point the flux restriction has signed curve \(5c_{24}+2r_1-r_2+r_3-2r_4\), where \(r_i\) are root curves split over the point. In the ordered components \(c_{14},c_{2B},c_{24},c_{3C},c_{4D}\) of this phase it becomes \((0,-1,2,1,-2)\). The five membrane ends are
+\begin{equation}
+ c_{24}+c_{3C},\quad c_{14}+c_{24},\quad -c_{4D},\quad
+ -c_{2B},\quad -c_{14}-c_{4D}.
+ \label{eq:XA13-ends}
+\end{equation}
+Adding the columns cancels \(c_{14}\) and gives exactly the flux restriction. For the Cartan pairing, the \(c_{24}\) weight is \((1,-1,1,-1)\) in the convention of this \(T_{11}\) calculation and each root curve pairs by the negative Cartan column. The signed root coefficients \((2,-1,1,-2)\) have \(A_4(2,-1,1,-2)^{\mathsf T}=5(1,-1,1,-1)^{\mathsf T}\); the two contributions cancel. The section \(S_{\rm MW}\) meets only \(c_{3C}\) once and the zero section meets none of the five components. In the ordered pairing with \((D_1,D_2,D_3,D_4,S_{\rm MW},Z)\) the net boundary has
+\begin{equation}
+ (q_{\rm Cartan},q_{S_{\rm MW}},q_Z)
+       =\bigl((0,0,0,0),1,0\bigr),\qquad q_X=5.
+ \label{eq:XA13-t11}
+\end{equation}
+The \(X\) generator has coefficient five on the section in this normalization, with the vertical pairing zero and the summed Cartan pairing zero. This is not the primitive MP unit. Without the curve insertion the section witness remains nonzero; omitting a curve from the specified sum also leaves a residual pairing. The match is a condition for a dressed term, separate from neutral zero modes, quantized worldvolume flux and a nonzero contraction.
+
+For the strong sector, take \(B=\operatorname{Tot}\mathcal O_{\mathbb P^2}(n)\), \(z\) its normal coordinate in a line frame, and \(F_d\) a smooth Fermat plane polynomial of degree \(d\). The compact curve is \(\Sigma=(z=F_d=0)\). Since the vertical tangent is the pullback of \(\mathcal O(n)\), \(L=-K_B\) has class \(3+n\) in line units. The ansatz \(f=0,\ g=(zF_d)^4\) then gives
+\begin{align}
+ 4(n+d)&=6(3+n),&4d&=18+2n,\\
+ K_\Sigma&=\mathcal O_\Sigma(d-3),&
+ 2g_\Sigma-2&=d(d-3).
+ \label{eq:XA13-plane}
+\end{align}
+This yields \((n,d,g_\Sigma)=(-1,4,3)\) for CM4-Q and \((-3,3,1)\) for CM4-C. Changing degree alone would no longer match the bundle of \(g\). The normal degrees from \(z\) and \(F_d\) are \(nd\) and \(d^2\), so the two compact curves have different normal data even though the transverse equation is the same.
+
+In transverse coordinates \(u=z,\ v=F_d\), the generic end divisors have split IV\(^*\) fibers: their leading \(g\) coefficients \(v^4,u^4\) are squares in the divisor function fields. At the crossing the order of \(g\) in \((u,v)\) is eight. Under the blowup of the smooth curve, \(K_{B'}=\beta^*K_B+E_{\rm exc}\). Hence the chart \(u=e,\ v=ex\) requires the new section coefficients \(f'=\beta^*f/e^4\), \(g'=\beta^*g/e^6\). The same divisions apply in the other chart. With \(\Delta=4f^3+27g^2\), three tests are
+\begin{equation}
+ \begin{array}{ccc}
+ (f,g)&\operatorname{ord}_{(u,v)}(f,g,\Delta)&(f',g')\\ \hline
+ (0,u^2v^2)&(\infty,4,8)&(0,e^{-2}x^2)\\ \hline
+ (0,u^4v^4)&(\infty,8,16)&(0,e^2x^4)\\ \hline
+ (u^2v^2,u^3v^3)&(4,6,12)&(x^2,x^3)
+ \end{array}
+ \label{eq:XA13-firstblowup}
+\end{equation}
+In the last line the discriminant is \(31u^6v^6\), so no leading cancellation changes the order. The lower-order collision has an actual pole, whereas both other germs pass this first local test. This is not an obstruction theorem for other constructions.
+
+For the Fermat collision the other chart has \(g'=x^4e^2\) with \(e\) now the exceptional coordinate along the other end. The two corners of the exceptional line have total order six. Blowing up each once therefore gives a new exceptional with generic \(g\)-order zero. The first exceptional goes from self-intersection \(-1\) to \(-3\) in the transverse surface after the two corner blowups. The chain is \((-1,-3,-1)\), with the middle fiber split IV from the square leading coefficient of the order-two \(g\). This is the transverse base slice of the rank-one \(E_6\) link. Figure~\ref{fig:XA13-blowups} shows both the exceptional division and where the three curves lie. The slice does not establish a smooth resolution of every total-space stratum.
+
+\begin{figure}[htbp]
+ \centering\input{chapter-XIV.13/figures/blowups.tex}
+ \caption{The first exceptional power of \(g'\) is the total order of \(g\) minus six. For the Fermat \(E_6\) germ, two more blowups at the end corners leave a central \(-3\) curve between the new \(-1\) curves. The distinct \((4,6,12)\) control is only compared at the first blowup.}
+ \label{fig:XA13-blowups}
+\end{figure}
+
+The genus changes the protected calculation. Put \(C=c_2(R_6)\), \(p=p_1(T_6)\), \(p_2=p_2(T_6)\), and \(Y_i=\mathrm{Tr}F_i^2/4\) with \(\mathrm{Tr}=\mathrm{tr}_{\rm adj}/h^\vee\) on each end. The sourced interacting six-dimensional polynomial has had both the center-of-mass free tensor and its Green--Schwarz term removed. Its specialization is
+\begin{align}
+ I_8={}&\frac{319}{24}C^2-\frac{89}{48}Cp+
+       \frac{553}{5760}p^2-\frac{79}{1440}p_2 \notag\\
+       &-6C(Y_L+Y_R)+\tfrac12p(Y_L+Y_R)
+          +Y_L^2+Y_R^2+Y_LY_R .
+ \label{eq:XA13-I8}
+\end{align}
+For the genus-three no-flux twist, write \(r=c_1(R_4)\) and let \(\eta\) integrate to one on \(\Sigma\). The twist replaces \(C\) by \(-(r+(g_\Sigma-1)\eta)^2\). With \(\eta^2=0\) and no internal flavor curvature, \(p\) has no linear internal term either. Only \(C^2,Cp,CY_i\) contribute. In particular
+\begin{equation}
+ [\eta](C^2,Cp,CY_i)=(g_\Sigma-1)(4r^3,-2rp,-2rY_i).
+ \label{eq:XA13-push}
+\end{equation}
+At \(g_\Sigma=3\) the four surviving coefficients are
+\begin{equation}
+ I_6=\frac{319}{3}r^3+\frac{89}{12}rp+24rY_L+24rY_R.
+ \label{eq:XA13-I6}
+\end{equation}
+In left-Weyl trace conventions the pure terms give
+\(\operatorname{Tr} R^3=638,\ \operatorname{Tr}R=-178\).
+The mixed term uses \(k_{\rm poly}=-2\operatorname{Tr}(RT^aT^b)/\delta^{ab}=24\). An \(\mathcal N=1\) vector on the left contributes \(-2h^\vee rY_L=-24rY_L\); hence the left slot cancels algebraically, while the right stays 24. If the inherited \(R\) is the exact ungauged superconformal \(R\), the current multiplet identity gives the matter screening contribution for weak gauging without other charged sectors:
+\begin{equation}
+ b_{\rm matter}=-3\frac{\operatorname{Tr}(R_{\rm SC}T^aT^b)}{\delta^{ab}}
+   =\tfrac32 k_{\rm poly}=36,\qquad b_{\rm weak}=3(12)-36=0.
+ \label{eq:XA13-weak}
+\end{equation}
+The algebraic slot cancellation does not require this current interpretation. The weak coefficient, even under its assumptions, does not establish a fixed point at finite gauge coupling.
+
+For the cubic, compare the separately sourced very-Higgsable compactification on a periodic flat torus without flux or holonomies. There is no twist curvature leg, so the push of~\eqref{eq:XA13-I8} with \(g_\Sigma=1\) is zero and does not compute the torus anomalies. The independent prescription uses the coefficient of \(p\,\mathrm{Tr}F_L^2\), namely \(1/8\), to give
+\begin{gather}
+ k_{\mathcal N=2}=192(1/8)=24, \notag\\
+ b_{{\rm matter},T^2}=k_{\mathcal N=2}/2=12,\qquad
+ b_{{\rm weak},T^2}=36-12=24 .
+ \label{eq:XA13-torus}
+\end{gather}
+The last comparison uses only the \(\mathcal N=1\) vector in the specified weak gauging of the torus block. Despite the equal numbers 24, \(k_{\mathcal N=2}\) and \(k_{\rm poly}\) are different coefficients in different prescriptions. The two models share the local six-dimensional link, not the four-dimensional reduction. We now return to a case where a single line class changes and can follow exactly which earlier calculation survives.
+
+\section{Changing one input and checking the output}
+\label{sec:XA13-s5}
+
+Which of the section and action results survive changing the twist? Keep \(\mathbb P^3\), the toric fiber and its oriented sections fixed, and change the integer \(\beta\) from five to six. Write \(\bar K=4H\) and \(\alpha=(\beta-4)H\). The fiber coordinates have classes
+\begin{equation}
+ [u]=U,\quad [v]=U+S+\alpha,\quad
+ [w]=2U+S+\beta H,\quad [s]=S .
+ \label{eq:XA13-coordclasses}
+\end{equation}
+The anticanonical class is their sum plus \(\bar K\), namely \(4U+3S+2\beta H\). Subtract the class of each monomial in~\eqref{eq:XA13-parent}. For instance \(v^2w\) leaves \(2\bar K-\beta H\) and \(uv^3\) leaves \(3\bar K-\beta H\). For \(c_4\) subtract the class of \(v'^4\) from the class of \(sP_1\). In units of \(H\), the result is
+\begin{equation}
+ \begin{array}{crrrrrrrr}
+ &b_0&b_1&b_2&c_0&c_1&c_2&c_3&c_4\\ \hline
+ \deg &\beta&4&8-\beta&2\beta&4+\beta&8&12-\beta&16-2\beta\\ \hline
+ \beta=5&5&4&3&10&9&8&7&6\\ \hline
+ \beta=6&6&4&2&12&10&8&6&4
+ \end{array}
+ \label{eq:XA13-degree}
+\end{equation}
+In particular the old degree-six \(c_4\) cannot be used as a degree-four section. No statement about the period or index of the retwisted child is needed for the parent comparison.
+
+In the absence of an ordinary nonabelian divisor in this section construction, project \(S-U\) by subtracting \(d_\sigma H\) to make its pushforward against \(U\) vanish. The self-pushforwards of the two sections are \(-\bar K\) by adjunction in the Calabi--Yau model. From~\eqref{eq:XA13-sections} they meet over \(b_2=0\) with a simple generic intersection, giving \(\pi_*(SU)=(8-\beta)H\). Also \(\pi_*(UH)=\pi_*(SH)=H\) because each section has degree one, and \(\pi_*(H^2)=0\). Hence
+\begin{align}
+ \pi_*(U(S-U-d_\sigma H))&=(12-\beta-d_\sigma)H,\\
+ \sigma&=S-U-(12-\beta)H,\\
+ -\pi_*(\sigma^2)&=2(12-\beta)H .
+ \label{eq:XA13-project}
+\end{align}
+For the height, the terms with a vertical factor vanish because \(\pi_*(S-U)=0\); the remaining square is \(-2\bar K-2\pi_*(SU)\) before the overall minus sign. This explains why keeping the old subtraction \(7H\) at \(\beta=6\) can leave the new height unchanged while giving a wrong gauge divisor: the mixed pushforward becomes \(-H\). Both tests are needed.
+
+The ordinary charge-two support \(C_1\) has equations \(b_2=c_3=0\). On the smooth complete-intersection open let \(d_1=8-\beta,\ d_2=12-\beta\). Its degree is \(d_1d_2\), and its canonical line is \(\mathcal O_{C_1}(d_1+d_2-4)\) by adjunction. Thus
+\begin{equation}
+ (\deg C_1,g(C_1))_{\beta=5}=(21,64),\qquad
+ (\deg C_1,g(C_1))_{\beta=6}=(12,25).
+ \label{eq:XA13-C1degree}
+\end{equation}
+These genus statements concern the smooth open; the following sparse coefficient tuple tests two specified local fibers instead.
+
+To realize those fibers for \(\beta=6\), take \(p=[1:0:0:0]\) and \(q=[0:1:0:0]\) in base coordinates \(X_i\). For a coefficient of degree \(d\), \(X_0^d,X_1^d\) prescribe its values at \(p,q\), and \(X_0^{d-1}X_i,X_1^{d-1}X_i\) for \(i=2,3\) prescribe derivatives in two transverse directions. All degrees used are at least two, so the desired value and transverse derivative at one point do not constrain the other. Use the following sections:
+\begin{align}
+ b_0&=5X_1^6,& b_1&=2X_1^4,& b_2&=2X_0X_2+X_1^2,\notag\\
+ c_0&=-X_0^{12}+6X_1^{12}+5X_1^{11}X_2,&
+ c_1&=5X_1^{10}+7X_1^9X_3,\notag\\
+ c_2&=-X_0^8+3X_1^8,& c_3&=3X_0^5X_3+X_1^6 .
+ \label{eq:XA13-homogeneous}
+\end{align}
+At \(p\), \(b_2=c_3=0\); their Jacobian in \((X_2,X_3)\) in the chart \(X_0=1\) is \(\operatorname{diag}(2,3)\). In \(u=1\) the parent factors as \(s(w^2-v^2-s^2)\). The conic is smooth (determinant \(1\)); it meets \(s=0\) at the two simple points \(w/v=\pm1\). Thus the \(C_1\) cut and the ordinary two-component fiber are both visible at \(p\). In the \(v=1\) chart the residual toric weights of \((u,w,s)\) are \((1,1,-1)\). The exceptional component is the full \([u:w]\) line. On it \(u=0\) cuts one point and \(s=0\) has degree \(-1\), since the divisor contains the component and its coordinate has weight \(-1\). On the residual conic \(u\ne0\) and \(s=0\) cuts the two simple points. The differences of section degrees give \((-1-1,2-0)=(-2,2)\) in exceptional, residual order.
+
+At \(q\), \(b_2=1\). To find the \(C_2\) locus for \(b_2\ne0\), try the factors \(w+A su^2+Buv\) and \(sw+D s^2u^2+E suv+b_2v^2\). The coefficients of \(w\) and the terms with highest \(v\) powers give
+\begin{align}
+ B&=c_3/b_2,& E&=b_1-B,& A&=(c_2-BE)/b_2,& D&=b_0-A,\\
+ f_0&=c_0-AD,& f_1&=c_1-AE-BD .
+ \label{eq:XA13-factors}
+\end{align}
+The last two equations \(f_0=f_1=0\) enforce the remaining constant terms. At \(q\), \((A,B,D,E)=(2,1,3,1)\) and the factorization is
+\begin{equation}
+ F_q=2su^2+uv+w,\qquad G_q=3s^2u^2+suv+sw+v^2 .
+ \label{eq:XA13-qfactors}
+\end{equation}
+In the chart \(s=u=1\), put \(w=-2-v\) on \(F_q=0\). Then \(G_q=1+v^2\) has two simple roots. The first derivatives of \(A,B,D,E\) in the two prescribed directions vanish, so the cut Jacobian is that of \(c_0,c_1\):
+\begin{equation}
+ J_{C_2}=\frac{\partial(f_0,f_1)}{\partial(X_2,X_3)}
+    =\begin{pmatrix}5&0\\0&7\end{pmatrix}.
+ \label{eq:XA13-jet}
+\end{equation}
+Move the \(c_1\) jet from \(X_3\) to \(X_2\), replacing its last term by \(7X_1^9X_2\). The values at \(q\) and the two nodes stay fixed. Yet the rows of \(J_{C_2}\) become \((5,0),(7,0)\) and its rank drops to one. The transverse rank test fails even though the fiber polynomial and its component degrees are unchanged.
+
+The sections meet the two branches once each. On \(s=0,u=v=1\), \(F_q=w+1\) and \(G_q=1\), so \(S\) meets the first branch. On \(u=0,v=w=1\), \(F_q=1,\ G_q=s+1\), so \(U\) meets the second branch. The toric exclusions permit these charts at the corresponding intersections. The vertical subtraction has zero degree on each fiber curve, giving ordered charges \((1,-1)\). A unit pairing with an integral curve rules out divisibility of this normalized direction in the integral charge frame. Figure~\ref{fig:XA13-witness} compares the two jet directions and shows which section pairs with which factor. Along \(X_0=X_1=0\) the sparse tuple instead has all coefficients zero and \(P_1=sw^2\); even the fibers of this one tuple need not be ordinary. The witness supplies one primitive direction from local fiber geometry, with no global smoothness, full Mordell--Weil rank or physical spectrum assertion.
+
+\begin{figure}[htbp]
+ \centering\input{chapter-XIV.13/figures/witness.tex}
+ \caption{Two transverse Jacobians for the \(\beta=6\) construction. At \(q\) the sections meet opposite factors, giving \(+1,-1\) in the displayed order. Moving the \(c_1\) derivative into the \(X_2\) direction keeps the factors but makes the two defining differentials dependent.}
+ \label{fig:XA13-witness}
+\end{figure}
+
+We can now transport the height to the leading action under a specified trial flux. Keep \(J_B=tH\), \(t>0\), and \(G=mH\sigma\) with fixed integer coefficient \(m\), without assuming admissibility of that flux. In the real gauge kinetic frame of Chapter~8 take \(\tau=\operatorname{Re}T=t^2/2,\ K=-3\log\tau\) up to an additive constant, and \(h\) the numerical height coefficient. Denote the unhalved flux pairing by \(P\).
+
+The covariant derivative uses the half-pairing \(\Theta\). The leading kinetic coefficient and the two pairings are
+\begin{equation}
+ P=\int G\,H\sigma=-hm,\qquad
+ \Theta=P/2,\qquad \operatorname{Re} f=ht^2/2.
+ \label{eq:XA13-actionframe}
+\end{equation}
+The raw pairing follows from \(\pi_*(\sigma^2)=-hH\) and \(H^3=1\). The factor \(1/2\) in \(\Theta\) is part of the leading reduction convention. It does not fix a primitive periodic axion charge. Since \(\partial_T\tau=1/2\), we have
+\begin{equation}
+ K_T=-\frac{3}{2\tau},\qquad K_{T\bar T}=\frac{3}{4\tau^2}.
+ \label{eq:XA13-Kderivs}
+\end{equation}
+Inserting these derivatives in the leading one-vector action gives
+\begin{align}
+ D&=K_T\Theta=\frac{3hm}{2t^2},\\
+ V_D&=\frac{D^2}{2\operatorname{Re} f}=\frac{9hm^2}{4t^6},\\
+ m_A^2&=\frac{2K_{T\bar T}\Theta^2}{\operatorname{Re} f}
+             =\frac{3hm^2}{t^6}.
+ \label{eq:XA13-action}
+\end{align}
+The last expression uses a canonically normalized vector and is the leading mass diagnostic in this action, not a full mass eigenvalue in an arbitrary compactification. At \(t=8,m=1\), changing \(\beta\) gives
+\begin{equation}
+ \begin{array}{crrrr}
+ \beta&\operatorname{Re} f&D&V_D&m_A^2\\ \hline
+ 5&448&21/64&63/524288&21/131072\\ \hline
+ 6&384&9/32&27/262144&9/65536
+ \end{array}
+ \label{eq:XA13-actionvalues}
+\end{equation}
+At either nonzero \(m\), using \(P\) as \(\Theta\) instead would double \(D\) and multiply both quadratic observables by four. At \(m=0\) those three observables vanish, while \(\operatorname{Re} f\) still distinguishes the two heights. The old \(\beta=5\) trial flux contribution \(\tfrac12\int G^2=-7m^2\) follows from its height and does not supply flux data for a different child. A controlled parent comparison thus transports the form of the leading action and recomputes its coefficients. It leaves the existence of compatible backgrounds to a separate test.
+
+\section{What remains unspecified}
+\label{sec:XA13-s6}
+
+Can an apparently satisfactory compact charge budget certify a physical background? Return to the named smooth crepant phase of SU5-Q. Chapter~11 constructs an integral algebraic cycle \(K\) from differences of Cartan surfaces over the two rulings of \(Q\). If \(f=h_1-h_2\), then \(f\cdot H|_Q=0\) and \(f^2=-2\). For the ordered Cartans let \(A_4\) denote the Cartan matrix and \(v=(2,4,6,3)\) the integral coefficients up to common sign. Combining the negative Cartan intersection form with the negative ruling square gives
+\begin{equation}
+ K^2=2v^{\mathsf T}A_4v
+     =2(2,4,6,3)\cdot(0,0,5,0)=60 .
+ \label{eq:XA13-Ksquare}
+\end{equation}
+In this phase \(G_*^2=140\) and \(G_*\cdot K=0\). To see the cross pairing, write \(\Gamma_i(f)\) for the difference of the two ruling surfaces in the \(i\)-th Cartan. An inherited product \(P_2\) of two divisors pairs with \(\Gamma_i(f)\) by first pushing \(P_2|_{D_i}\) to \(Q\). At the level of the ambient construction, exchanging the rulings preserves the ambient blowup centers, divisor classes and hypersurface class. The pushed divisor is therefore symmetric in \(h_1,h_2\), and its pairing with \(f\) vanishes. This argument does not require the chosen Tate coefficients to be symmetric. The Chern term of \(G_*\) is ambient as well, and the zero section has the rational Chow representative \(r/3\) for the cubic coordinate class \(r\). The same projection then gives \(G_*\cdot K=0\). Under the inclusion \(i:Q\hookrightarrow\mathbb P^3\), each ruling is a line of degree one and both push to the same class:
+\begin{equation}
+ i_*h_1=i_*h_2=H^2,\qquad i_*f=0.
+ \label{eq:XA13-basepush}
+\end{equation}
+This last test can remove the specified leading hypercharge mass obstruction in the corresponding reduction; it does not solve the full gauging or vacuum problem.
+
+For integer \(n\), define \(G_n=G_*+nK\). The characteristic and pairing numbers in the stated normalization give
+\begin{align}
+ \tfrac12\int G_n^2&=\tfrac12(140+2n\cdot0+60n^2)
+                       =70+30n^2,\\
+ N_{\rm formal}(n)&=\frac{\chi(\widetilde Y)}{24}-\tfrac12\int G_n^2
+                =\frac{6768}{24}-70-30n^2=212-30n^2 .
+ \label{eq:XA13-budget}
+\end{align}
+The integral cycle is \(K\), not the rational \(K/5\) in the root normalization; the latter has square \(12/5\) and fails the separate free quantization test for the named perturbation. Using its square here would answer a different question. Figure~\ref{fig:XA13-budget} gives the integer comparison. At \(n=1\), the formal residual budget is 182. At \(n=3\) it is \(-58\), so the ordinary compact D3 charge equation with nonnegative mobile D3 number rejects that flux choice under its stated assumptions. This sign condition retains only \(|n|\le2\) within the integer family; it does not promote the surviving entries to vacua.
+
+\begin{figure}[htbp]
+ \centering\input{chapter-XIV.13/figures/budget.tex}
+ \caption{The D3 budget for integer multiples of the integral ruling-difference cycle. The positive values at \(|n|\le2\) pass the necessary sign test. The \(|n|=3\) value would require a negative mobile D3 number under the stated convention.}
+ \label{fig:XA13-budget}
+\end{figure}
+
+What would a surviving entry require? In the stipulated smooth member \(G_*\) passes the stated shifted free-lattice test, and adding an integral cycle preserves it:
+\begin{equation}
+ G_n+\tfrac12c_2=(G_*+\tfrac12c_2)+nK .
+ \label{eq:XA13-shiftedtest}
+\end{equation}
+This is a separate calculation: positivity of \(N_{\rm formal}\) neither proves the shift condition nor checks refined flux data. For the usual resolved Calabi--Yau supersymmetry test one also asks that
+\begin{equation}
+ G_n\in H^{2,2}(\widetilde Y),\qquad J\wedge G_n=0 .
+ \label{eq:XA13-susytest}
+\end{equation}
+The condition on \(J\) is sensitive to the choice of Kähler chamber. At finite resolved volume the named flux direction in Chapter~11 retains its explicit Kähler-wall obstruction. It cannot be discarded on the strength of the sign test; the physical F-theory limit needs its own analysis.
+
+For matter, one needs the map from the refined background to compatible defect sheaves, not just their proposed degrees or a formal period. Then the spaces of holomorphic modes and their pairings must be computed on those actual sheaves. For a normalized action one also needs a metric, the identification and normalization of the gauge and axion variables, and a limit in which the desired degrees of freedom can be isolated. A leading pairing does not give the periodic data that appeared in~\eqref{eq:XA13-gcd}. These are different calculations. The value of a selective comparison is that it tells us which ones we can already perform and which inputs we would have to supply next.
+
+\section{Exercises}
+\label{sec:XA13-exercises}
+
+Use the signed charge frames and the volume conventions of the chapter. Exact rational arithmetic is sufficient for the bounded answers. Explanations, including the final comparison, are assessed by a reader.
+
+\begin{enumerate}
+ \item \textbf{Select a section model.} \label{ex:XA13-select}
+ For a primitive abelian direction over \(\mathbb P^3\), list the candidates with no height constraint, at height \(12H\), and at height \(14H\). Use the row names \texttt{mp-parent-beta5} and \texttt{mp-parent-beta6}. Explain why an unresolved base for \(T_{11}\) is different from the known base mismatch for SU5-Q.
+
+ \item \textbf{Transport the action and test a jet.} \label{ex:XA13-retwist}
+ At \(\beta=6,t=4,m=-2\), calculate the subtraction \(d_\sigma\), the degree and genus of smooth \(C_1\), the signed raw pairing \(P\), \(\Theta,\operatorname{Re} f,D,V_D,m_A^2\). With the original \(c_0\) derivative from~\eqref{eq:XA13-homogeneous}, replace the \(c_1\) transverse jet at \(q\) by \(3X_2+4X_3\) in the chart \(X_1=1\). Submit the new cut rank, and submit the ordered abelian charges at \(p\) (exceptional, residual) and \(q\) (\(F_q,G_q\)). Explain why an aligned \(c_1\) jet would leave the factorization in place.
+
+ \item \textbf{Impose two periodic conditions.} \label{ex:XA13-stabilizer}
+ For a charge-two Higgs VEV and axion charges \(0,3,4\), give the three orders of the joint four-dimensional stabilizer. For the finite-circle vector \((1,-2)\) give the integer generator with positive second coordinate and the order of the component group.
+
+ \item \textbf{Test the budget.} \label{ex:XA13-flux}
+ Compute the formal budget at \(n=2\) in integral \(K\) units. State whether the sign rejects this class and whether the sign alone certifies a physical background.
+
+ \item \textbf{Move the instanton support.} \label{ex:XA13-instanton}
+ At \((a,b)=(8,5)\), give the real action factors \(S_{\rm E3}/(2\pi)\) and the ordinary neutral vectors for \(E,H-E\), in that order. At \((a,b)=(4,5)\), give both curve areas and decide whether this is in the cone.
+
+ \item \textbf{Compare the protected quantities.} \label{ex:XA13-protected}
+ For the quartic give the left mixed slot, the conditional matter screening and the conditional weak coefficient. For the cubic give the separately sourced torus current central charge, screening and weak coefficient. Explain why substituting \(g_\Sigma=1\) in the twist formula does not reproduce the torus result.
+
+ \item \textbf{Specify what would have to be computed.} \label{ex:XA13-written}
+ Give one flux-to-sheaf step and one metric or periodic-gauging step that the chapter leaves open. For each, name the extra input and calculation, then explain why a matched finite invariant would not perform it.
+\end{enumerate}
+
+\section*{Status and sources}
+
+\noindent\textcolor{RoyalBlue}{\textbf{\S1. Selection.}}
+The two primitive section choices and their height and base predicates are \ec{MATH} at the scope of the examples in Chapters~6 and~8. The calculation uses the stated ordered geometric charges and the leading action of Chapter~8.
+
+\medskip\noindent\textcolor{RoyalBlue}{\textbf{\S2. Ordinary sectors.}}
+The ordinary split \(I_5\) reading is \ec{GEO-E}. The genus, oriented charge, period and curve cohomology are \ec{MATH}; see Chapters~2--5 and~11, \textcite{XA13HLS}, v2 \S3, (3.12)--(3.14), and \textcite{XA13BMW}, v1 (2.15), (2.17), (2.21). The local pairing uses \textcite{XA13CCHV}, v2 (3.45)--(3.46), in the stated Chapter~5 modules. The leading Sen comparison is contextual from Chapter~9. See \textcite{XA13Sen}, v2 (4)--(7) for the starting ansatz, (18) for the cover, and (21)--(23) (PDF pp.~5--6) for the \(\chi\) deformation and leading discriminant. No finite-coupling monodromy is deduced here. The \(G_*\) and \(K\) calculations retain the phase and orientations of Chapters~2, 4 and~11.
+
+\medskip\noindent\textcolor{RoyalBlue}{\textbf{\S3. Discrete data.}}
+The full smooth double-cover Picard, index and period result and the two kernel calculations are \ec{MATH}; the VEV is a physical premise. See Chapter~7, \textcite{XA13MPTW}, v4 (2.1)--(2.3), (2.12)--(2.17), and \textcite{XA13SGA}, Expos\'e XII, \S3, Corollaries~3.5--3.6. The index and period concern the stated curve over the base function field.
+
+\medskip\noindent\textcolor{RoyalBlue}{\textbf{\S4. Instantons and strong sectors.}}
+The ordinary neutral vectors, \(T_{11}\) boundary pairing, local blowups and plane-curve computations are \ec{MATH} in their named settings. The conditional neutral interpretation is \ec{GEO-E}; see \textcite{XA13Witten}, v2 (2.9), \S3 type (b) and the exceptional example (PDF pp.~15,17), and \textcite{XA13MW}, v2 (2.10)--(2.12), (5.12)--(5.13), with Chapter~10. The quartic anomaly and conditional screening comparison are \ec{ANOM}; see Chapter~12, \textcite{XA13AHMT}, v2 (5.10)--(5.14), Appendix B (B.1), (B.16), (B.19)--(B.21), and \textcite{XA13OSTY}, v1 (6.42)--(6.46). The latter uses a different compactification prescription.
+
+\medskip\noindent\textcolor{RoyalBlue}{\textbf{\S5. Retwist.}}
+The projection, height, homogeneous local witness and degree change are \ec{MATH}; see Chapters~6--7 and \textcite{XA13MP}, v2 (3.4)--(3.8), for the projection framework. The action comparison is \ec{SUGRA} in the leading Chapter~8 frame; compare \textcite{XA13Grimm}, v2 (3.38), (5.16). The physical use of a non-torsional Shioda direction presumes the ordinary F-theory limit and a background that leaves the direction available.
+
+\medskip\noindent\textcolor{RoyalBlue}{\textbf{\S6. Compact budget.}}
+The quadratic intersection calculation is \ec{MATH}; the compact D3 sign test is \ec{SUGRA}. See Chapters~3 and~11 for the shifted lattice, the exact cycle and finite-resolution obstruction. No compact physical completion is established by the budget.

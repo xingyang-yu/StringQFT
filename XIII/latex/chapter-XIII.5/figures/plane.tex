@@ -1,0 +1,33 @@
+\begin{tikzpicture}[x=1.05cm,y=1.00cm,>=stealth, font=\small]
+\tikzset{dot/.style={circle,fill=black,inner sep=1.5pt}}
+\begin{scope}[shift={(-3.1,0.4)}]
+\coordinate (p) at (1,0);
+\coordinate (q) at (0,1);
+\coordinate (s) at (-1,-1);
+\coordinate (r) at (0,0);
+\draw[thick,fill=NavyBlue!8] (p)--(q)--(s)--cycle;
+\draw[dashed,NavyBlue] (p)--(r)--(q) (r)--(s);
+\node[dot,label=right:{$v_1$}] at (p) {};
+\node[dot,label=above:{$v_2$}] at (q) {};
+\node[dot,label=left:{$v_3$}] at (s) {};
+\node[dot,label=below right:{$r$}] at (r) {};
+\node[below] at (0,-1.27) {Resolved fan};
+\end{scope}
+\begin{scope}[shift={(3.1,0.4)}]
+\coordinate (p) at (1,0);
+\coordinate (q) at (0,1);
+\coordinate (s) at (-1,-1);
+\draw[thick,fill=NavyBlue!8] (p)--(q)--(s)--cycle;
+\node[dot,label=right:{$v_1$}] at (p) {};
+\node[dot,label=above:{$v_2$}] at (q) {};
+\node[dot,label=left:{$v_3$}] at (s) {};
+\node[below] at (0,-1.27) {Cone over the triangle};
+\end{scope}
+\draw[->,thick,NavyBlue] (-1.12,0.4)--(1.12,0.4)
+  node[midway,above,black] {$S\mapsto\text{apex}$};
+\draw[->,thick] (-3.1,-1.93)--(3.9,-1.93) node[right] {$t$};
+\fill (0,-1.93) circle (1.6pt) node[below] {$0$};
+\draw[->,very thick,NavyBlue] (2.6,-1.93)--(0.10,-1.93)
+ node[midway,above,black] {$t=3a>0$};
+\node[below,NavyBlue] at (0,-2.34) {$E_0$};
+\end{tikzpicture}

@@ -1,0 +1,818 @@
+\chapter{Worldsheet CFT toolkit: OPE, state--operator map, current algebras}
+\label{FI-I-2-chapter}
+
+\section{Why an insertion can describe a string state}
+\label{FI-I-2-opening}
+
+A string vibration was a mode of the embedding $X^\mu(\tau,\sigma)$ in
+Chapter~1. On a Euclidean worldsheet, the same excitation can be prepared
+by inserting an operator at a point. This change of viewpoint is useful
+because a small circle around the insertion measures its energy and charges.
+Bringing two insertions together then tells us which states can appear when
+they combine. The operator product expansion (OPE) is the local rule for that
+combination, rather than a list of formal singularities.
+
+We will follow one free coordinate far enough to see the whole route. Its
+regulated two-point function fixes the OPE of momentum exponentials. The
+stress tensor reads their scale weights, a logarithmic map carries them to
+cylinder states, and a current contour reads their charge. A compact
+coordinate adds winding and a locality test. Finally, conformal gauge adds
+ghost fields; their central charges show when the standard critical BRST
+construction can be used. The explicit free-field calculations do not prove
+the general state--operator correspondence or the no-ghost theorem.
+
+After this chapter, the reader should be able to
+\begin{itemize}
+\item calculate a free-boson bulk OPE and the weight of a momentum vertex;
+\item translate a plane primary into cylinder energy, angular momentum and
+an oscillator state in the conventions of Chapter~1;
+\item compute compact-boson charges, weights and full-bulk monodromy;
+\item separate matter, ghost and total central charges from the number of
+light-cone transverse coordinates;
+\item state the conditions under which the cited BRST and no-ghost results
+apply.
+\end{itemize}
+
+\section{A local insertion from a regulated free boson}
+\label{FI-I-2-free}
+
+What singular product does the string action assign to nearby insertions?
+Use Euclidean coordinates $\sigma^1=\tau_E$, $\sigma^2=\sigma$ and
+$z=\sigma^1+i\sigma^2$ on a bulk patch. We start with spacelike target
+coordinates $X^i$ so their Gaussian integral is well defined. The continued
+time coordinate will enter only after the local calculation. The tension
+normalization of Chapter~1 gives
+\begin{equation}\label{FI-I-2-eq-action}
+ S_E=\frac{1}{4\pi\alpha'}\int d^2\sigma\,
+ \partial_aX^i\partial_aX^i,\qquad \alpha'>0.
+\end{equation}
+The constant mode of $X$ has no quadratic action. We remove it while
+inverting the Laplacian, choose a translation-invariant infrared
+prescription, and integrate it separately in momentum correlators. Thus a
+bare $\langle XX\rangle$ carries an additive infrared constant, whereas
+neutral products of consistently normalized vertices have a definite
+coordinate dependence.
+
+Integration by parts puts the quadratic kernel at
+$-\Delta/(2\pi\alpha')$. Since
+$\Delta\ln|z-w|^2=4\pi\delta^{(2)}(z-w)$, its inverse has the local form
+\begin{equation}\label{FI-I-2-eq-green}
+ \langle X^i(z,\bar z)X^j(w,\bar w)\rangle_{\ne0}
+ =-\frac{\alpha'}2\delta^{ij}\ln|z-w|^2+C\delta^{ij},
+ \qquad -\frac{\Delta}{2\pi\alpha'}G=\delta^{(2)}.
+\end{equation}
+Here $C$ records the infrared choice and $\ne0$ indicates that the
+constant mode has been removed. Locally $X=X_L(z)+X_R(\bar z)$, with
+$X_L^i(z)X_L^j(w)\sim-\alpha'\delta^{ij}\ln(z-w)/2$. Differentiating
+first at $w$ and then at $z$ fixes the sign that is easy to miss,
+\begin{equation}\label{FI-I-2-eq-derivative-ope}
+ \partial X_L^i(z)\partial X_L^j(w)
+ \sim-\frac{\alpha'\delta^{ij}}{2(z-w)^2},\qquad
+ \partial X_L^i(z)X_L^j(w)\sim
+ -\frac{\alpha'\delta^{ij}}{2(z-w)}.
+\end{equation}
+The symbol $\sim$ retains singular terms as $z\to w$ inside a correlator
+with spectator insertions outside the small circle. Figure~\ref{FI-I-2-fig-ope}
+shows that scale ordering. A bulk holomorphic contraction is not yet an
+open-string boundary contraction. A boundary changes the Green function
+through its boundary condition, which Chapter~III.2 will supply.
+
+\begin{figure}[H]\centering
+\input{chapter-II.2/figures/ope_annulus.tex}
+\caption{A disk of radius $\epsilon$ surrounds the insertion at $w$;
+$z$ lies in the annulus $\epsilon<|z-w|<R_0$, and spectator operators
+remain outside the outer contour. The OPE organizes the $z\to w$ limit
+after the same short-distance subtraction is used for each insertion.
+The arrows mark counterclockwise positive contours on the $z$ plane.}
+\label{FI-I-2-fig-ope}\end{figure}
+
+Normal ordering subtracts the chosen self-contraction. Define the bulk
+momentum vertex $V_k=:e^{ik\cdot X}:$. Wick's theorem joins different
+insertions but leaves each exponential internally normal ordered. For
+spacelike $k,q$ with zero time components, it gives
+\begin{equation}\label{FI-I-2-eq-vertex-ope}
+ \begin{aligned}
+ V_k(z,\bar z)V_q(w,\bar w)\sim
+ |z-w|^{\alpha' k\cdot q}\bigl[&V_{k+q}(w,\bar w)\\
+ &+(z-w):ik\cdot\partial X_L V_{k+q}:(w,\bar w)\\
+ &+(\bar z-\bar w):ik\cdot\bar\partial X_R V_{k+q}:(w,\bar w)
+ +\cdots\bigr].
+ \end{aligned}
+\end{equation}
+The factor follows directly from
+$\exp[-k\cdot q\langle X(z)X(w)\rangle]$; the displayed descendants
+come from expanding $X(z)$ about $w$. The exponent is therefore a
+calculated physical scale, not a convention assigned to the OPE.
+
+The zero mode integral enforces $\sum_a k_a=0$. In the same prescription,
+the nonzero-mode Gaussian gives
+\begin{equation}\label{FI-I-2-eq-gaussian-n}
+ \left\langle\prod_{a=1}^N V_{k_a}(z_a,\bar z_a)\right\rangle
+ \propto \delta\!\left(\sum_a k_a\right)
+ \prod_{a<b}|z_a-z_b|^{\alpha' k_a\cdot k_b}.
+\end{equation}
+The proportionality contains the common normalization and zero-mode
+measure. Shifting $G\mapsto G+C$ changes the product of vertex
+normalizations by
+$\exp[-C\sum_{a<b}k_a\cdot k_b]
+=\exp[(C/2)\sum_a k_a^2]$ under neutrality. A matched redefinition of
+each vertex absorbs it; the coordinate powers do not change.
+
+Here is a four-insertion example with all momenta spacelike. The charges
+$(k,-k,q,-q)$ sit at $(0,x,1,\infty)$, respectively.
+The insertion at infinity means
+\begin{equation}\label{FI-I-2-eq-infinity}
+ V_{-q}(\infty)=\lim_{y\to\infty}|y|^{\alpha' q^2}V_{-q}(y).
+\end{equation}
+Pairs involving $y$ combine to precisely that scaling because the total
+charge is zero. The remaining variable pairs yield
+\begin{equation}\label{FI-I-2-eq-fourpoint}
+ \langle V_k(0)V_{-k}(x)V_q(1)V_{-q}(\infty)\rangle
+ \propto |x|^{-\alpha' k^2}|1-x|^{-\alpha' k\cdot q}.
+\end{equation}
+For example, with $\alpha'=2$, $k=1$ and $q=2$ in one spacelike
+direction, the powers are $-2$ and $-4$. The $x\to0$ behavior is exactly
+the $k,-k$ OPE into the identity channel. This is a Gaussian correlator,
+not a string scattering amplitude. An amplitude also needs the appropriate
+ghost insertions and moduli integration. Chapter~6 will use local
+products for twist fields, while Chapter~3 changes the allowed momenta.
+
+The same example also shows how an OPE selects an intermediate charge.
+If instead $x\to1$, the nearby charges are $-k$ and $q$; their combined
+vertex is $V_{q-k}$ and their bulk singular power is
+$-\alpha' k\cdot q$. The two limits refer to distinct pairings of the
+same four insertions. No crossing equation was required to calculate
+either local limit, because the Gaussian correlator already fixed all
+pairwise contractions. In an interacting CFT, consistency between
+channels becomes a separate problem. This distinction will matter for
+the twist fields of Chapter~6, whose products are not given by one
+free exponential formula.
+
+\section{Stress tensor and primary weights}
+\label{FI-I-2-stress}
+
+How can a small contour tell whether an insertion is a permissible
+worldsheet field? The holomorphic stress tensor measures the response to
+local coordinate changes. For the free coordinates it is
+\begin{equation}\label{FI-I-2-eq-stress}
+ T(z)=-\frac1{\alpha'}:\partial X^i\partial X^i:(z).
+\end{equation}
+An operator $\mathcal O$ is a holomorphic primary of weight $h$ if its
+singular stress-tensor product is
+\begin{equation}\label{FI-I-2-eq-primary-def}
+ T(z)\mathcal O(w)\sim
+ \frac{h\mathcal O(w)}{(z-w)^2}
+ +\frac{\partial\mathcal O(w)}{z-w}.
+\end{equation}
+The antiholomorphic product independently defines $\tilde h$. A weight
+is a local transformation exponent; it becomes a cylinder energy in the
+next section. We first calculate it instead of assigning it by analogy.
+
+One contraction of $\partial X^i(z)$ with the exponential gives
+\begin{equation}\label{FI-I-2-eq-dxv}
+ \partial X^i(z)V_k(w,\bar w)
+ \sim-\frac{i\alpha' k^i}{2(z-w)}V_k(w,\bar w).
+\end{equation}
+In $T V_k$, the two ways to make one contraction combine into
+$\partial V_k/(z-w)$. The double contraction produces the second-order
+pole. Explicitly,
+\begin{equation}\label{FI-I-2-eq-tv}
+ T(z)V_k(w,\bar w)\sim
+ \frac{\alpha' k^2}{4(z-w)^2}V_k(w,\bar w)
+ +\frac{\partial V_k(w,\bar w)}{z-w},\qquad
+ h=\tilde h=\frac{\alpha' k^2}{4}.
+\end{equation}
+This also explains why normal ordering matters. If a self-contraction
+remained inside $V_k$, the supposed operator would depend on its own
+regulator rather than transform with a fixed weight.
+
+The two terms in Eq.~\eqref{FI-I-2-eq-tv} have different jobs. The
+double pole measures the rescaling of an insertion, while the simple
+pole translates it along the local coordinate. A small contour weighted
+by a vector field $\varepsilon(z)$ therefore gives
+\begin{equation}\label{FI-I-2-eq-primary-variation}
+ \delta_\varepsilon V_k(w)=\oint_w\frac{dz}{2\pi i}
+ \varepsilon(z)T(z)V_k(w)
+ =\bigl(\varepsilon(w)\partial
+ +h\partial\varepsilon(w)\bigr)V_k(w).
+\end{equation}
+For a translation, $\partial\varepsilon=0$ and the insertion moves.
+For a local dilation, the second term supplies its weight. The
+antiholomorphic contour acts in the same way with $\tilde h$.
+
+The derivative field supplies a second check. Contracting one of the two
+factors in $T$ with $\partial X^i$ yields
+\begin{equation}\label{FI-I-2-eq-tdx}
+ T(z)\partial X^i(w)\sim
+ \frac{\partial X^i(w)}{(z-w)^2}
+ +\frac{\partial^2X^i(w)}{z-w}.
+\end{equation}
+Thus $\partial X^i$ is primary with $h=1$. Differentiating this OPE at
+$w$ produces a third-order pole $2\partial X^i/(z-w)^3$ in
+$T(z)\partial^2X^i(w)$. Although $\partial^2X^i$ has scale weight two,
+the extra pole shows that it is a descendant, not a primary. Scale weight
+alone cannot distinguish those two statements.
+
+To see the central charge, contract two stress tensors. There are two
+double pairings of the free fields, each contributing a fourth-order
+pole. The remaining single pairings reconstruct the stress tensor and
+its derivative,
+\begin{equation}\label{FI-I-2-eq-tt}
+ T(z)T(w)\sim\frac{D/2}{(z-w)^4}
+ +\frac{2T(w)}{(z-w)^2}+\frac{\partial T(w)}{z-w}.
+\end{equation}
+The standard coefficient $c/2$ of the fourth pole therefore gives
+$c_m=D$ for $D$ free matter coordinates. This is a chiral central charge,
+not a count of physical transverse oscillators.
+
+Each double pairing of two copies of
+Eq.~\eqref{FI-I-2-eq-derivative-ope} contributes
+$\alpha'^2\delta^{ij}\delta^{ij}/[4(z-w)^4]$ before the two
+stress-tensor prefactors. The two pairings total $D/[2(z-w)^4]$.
+A single contraction leaves a normal-ordered pair of derivatives.
+Its zeroth Taylor term gives $2T/(z-w)^2$; the next gives
+$\partial T/(z-w)$. The fourth pole is thus a local count of free
+scalar contractions, rather than a count obtained by imposing
+target-space constraints.
+
+Target time requires a separate physical step. Continue the spacelike
+calculation to the mostly-plus target metric $\eta_{\mu\nu}$, with a
+choice of contour for $X^0$ rather than a convergent real Euclidean
+Gaussian. Every single contraction replaces $\delta^{ij}$ by
+$\eta^{\mu\nu}$. The two contractions in the vertex weight therefore
+produce $k^2=\eta^{\mu\nu}k_\mu k_\nu$, while the fourth pole of $TT$
+contains $\eta_{\mu\nu}\eta^{\mu\nu}=D$; the time sign is squared.
+The continued formula reads
+\begin{equation}\label{FI-I-2-eq-lorentz-weight}
+ h=\tilde h=\frac{\alpha'}4\eta^{\mu\nu}k_\mu k_\nu,
+ \qquad c_m=D.
+\end{equation}
+As a concrete mass-shell use, an unexcited closed momentum vertex in the
+standard flat critical bosonic construction needs $(h,\tilde h)=(1,1)$.
+Equation~\eqref{FI-I-2-eq-lorentz-weight} then gives
+\begin{equation}\label{FI-I-2-eq-tachyon}
+ k^2=\frac4{\alpha'},\qquad M^2=-k^2=-\frac4{\alpha'}.
+\end{equation}
+This reproduces the closed ground-state mass found from the oscillator
+constraints in Chapter~1. The weight condition is one ingredient of a
+physical vertex; it does not by itself establish BRST closure or a
+positive-norm spectrum. Chapter~4 will apply related tests to
+worldsheet fermions, and Chapter~III.1 will apply them to open-string
+vertices with boundary normalization.
+
+\section{States on a circle and the Virasoro extension}
+\label{FI-I-2-cylinder}
+
+Why does the weight in a small plane disk become energy? Quantize on
+concentric circles centered at the insertion. The path integral inside a
+circle prepares a state on that circle; a local operator at the origin
+prepares $|\mathcal O\rangle=\mathcal O(0)|0\rangle$. This
+state--operator correspondence is used here in the standard unitary
+Euclidean CFT setting. For noncompact momenta, fixed-$k$ vertices give
+delta-normalized generalized states rather than normalizable vectors.
+
+The logarithmic map turns radial distance into Euclidean time,
+\begin{equation}\label{FI-I-2-eq-cylinder-map}
+ z=e^u,\qquad u=\tau_E+i\sigma,\qquad
+ \sigma\sim\sigma+2\pi.
+\end{equation}
+An increase of $\tau_E$ moves outward, while increasing $\sigma$ moves
+counterclockwise. Figure~\ref{FI-I-2-fig-cylinder} fixes these directions.
+The Laurent modes of the plane stress tensor are
+\begin{equation}\label{FI-I-2-eq-modes}
+ L_n=\oint_0\frac{dz}{2\pi i}\,z^{n+1}T(z),\qquad
+ \tilde L_n=\oint_0\frac{d\bar z}{2\pi i}\,
+ \bar z^{n+1}\tilde T(\bar z).
+\end{equation}
+Each contour is positively oriented in its own complex coordinate.
+A physical traversal in the $+\sigma$ direction is counterclockwise
+in $z$ but clockwise in $\bar z$; it cannot serve as the positive
+contour for both residues.
+The primary OPE immediately gives
+$L_0|\mathcal O\rangle=h|\mathcal O\rangle$ and
+$L_{n>0}|\mathcal O\rangle=0$ when the insertion at zero is primary.
+The same statement holds in the right sector.
+
+To see why positive modes annihilate the primary state, surround the
+origin by a small contour in Eq.~\eqref{FI-I-2-eq-modes}. The double
+pole in Eq.~\eqref{FI-I-2-eq-primary-def} contributes a derivative
+of $z^{n+1}$ at zero, and the simple pole contributes its value there.
+Both vanish for $n>0$; for $n=0$ the derivative is one and yields $h$.
+Negative modes instead create descendants, such as
+$L_{-1}|\mathcal O\rangle$ corresponding to
+$\partial\mathcal O(0)|0\rangle$. The state language organizes all
+local derivatives of an insertion.
+
+\begin{figure}[H]\centering
+\input{chapter-II.2/figures/plane_cylinder.tex}
+\caption{The map $z=e^{\tau_E+i\sigma}$ sends circles around the
+origin to spatial slices of a cylinder. Positive $\sigma$ is
+counterclockwise on the plane. The plane origin prepares an incoming
+state at $\tau_E\to-\infty$. With the Chapter~1 wave convention,
+its tilded oscillator is the holomorphic oscillator used by $L_n$ here.
+The $-c/24$ label is the Schwarzian shift of one chiral sector.}
+\label{FI-I-2-fig-cylinder}\end{figure}
+
+The fourth pole of the $TT$ OPE makes these modes a central extension.
+Radial ordering places the operator at larger $|z|$ to the left.
+Subtracting the two radial orderings in $[L_m,L_n]$ shrinks the
+difference of the outer $z$ contours to a small positive circle around
+$w$. The singular $TT$ OPE gives
+\[
+ [L_m,L_n]=\oint_0\frac{dw}{2\pi i}\,w^{n+1}
+ \mathop{\mathrm{Res}}_{z=w}z^{m+1}
+ \left[\frac{c/2}{(z-w)^4}+\frac{2T(w)}{(z-w)^2}
+ +\frac{\partial T(w)}{z-w}\right].
+\]
+The second and first poles contribute
+$2(m+1)w^mT(w)+w^{m+1}\partial T(w)$.
+Integrating the derivative term by parts on the closed $w$ contour
+replaces it by $-(m+n+2)w^{m+n+1}T(w)$. Their coefficient is
+$2(m+1)-(m+n+2)=m-n$. The fourth-pole residue is
+$(c/12)(m+1)m(m-1)w^{m-2}$, so the remaining contour gives
+\begin{equation}\label{FI-I-2-eq-virasoro}
+ [L_m,L_n]=(m-n)L_{m+n}
+ +\frac{c}{12}m(m^2-1)\delta_{m+n,0}.
+\end{equation}
+The central integrand is proportional to $w^{m+n-1}$ and has a
+residue only if $m+n=0$. These are integer modes of an untwisted
+stress tensor. The polynomial can be evaluated formally elsewhere, but
+that evaluation is not a mode algebra for an arbitrary twisted sector.
+
+For example, $m=1$, $n=-1$ leaves no central term because
+$m(m^2-1)=0$. The generators $L_{-1},L_0,L_1$ close to the global
+conformal algebra. At $m=2$, $n=-2$ the central contribution is
+$c/2$, so the extension first appears beyond those global
+transformations. Knowing only the global transformation law does not
+determine a twisted sector's cylinder ground energy.
+
+The stress tensor is not a primary under $z=e^u$. We import its finite
+transformation law,
+$T_{uu}=(dz/du)^2T_{zz}+(c/12)\{z,u\}$, where the Schwarzian is
+$\{f,u\}=f'''/f'-(3/2)(f''/f')^2$. For $f=e^u$ all three derivatives
+equal $e^u$, hence $\{e^u,u\}=1-3/2=-1/2$. The same calculation in
+$\bar u$ gives the right-sector shift. Taking the spatial zero mode
+of each cylinder stress tensor yields
+\begin{equation}\label{FI-I-2-eq-cylinder-chiral}
+ H_L=\frac1{2\pi}\int_0^{2\pi}d\sigma\,T_{uu}
+ =L_0-\frac c{24},\qquad
+ H_R=\frac1{2\pi}\int_0^{2\pi}d\sigma\,\tilde T_{\bar u\bar u}
+ =\tilde L_0-\frac{\tilde c}{24}.
+\end{equation}
+Euclidean time translates both sectors, whereas positive $\sigma$
+rotates them oppositely. Adding and subtracting these two charges gives
+\begin{equation}\label{FI-I-2-eq-cylinder-hp}
+ H_{\rm cyl}=L_0+\tilde L_0-\frac{c+\tilde c}{24},\qquad
+ P_{\rm cyl}=L_0-\tilde L_0-\frac{c-\tilde c}{24}.
+\end{equation}
+Both quantities are dimensionless for a circumference $2\pi$.
+For $c=\tilde c=1$ and a state of
+$(h,\tilde h)=(1/4,1/4)$, the energy is
+$1/4+1/4-2/24=5/12$, while the angular momentum is zero.
+The identity has energy $-2/24=-1/12$. A state with unequal weights
+has nonzero angular momentum; even equal weights can give a shift when
+$c\ne\tilde c$. The $-c/24$ term is a coordinate-transformation effect.
+It is distinct from the regulated light-cone intercept $a$ in
+Chapter~1's physical $L_0-a$ constraint.
+
+There is a convention trap in carrying the oscillators from Chapter~1.
+There $\alpha_n$ multiplies a wave in $\tau-\sigma$ and
+$\tilde\alpha_n$ one in $\tau+\sigma$. After $\tau=-i\tau_E$,
+our $u=\tau_E+i\sigma$ is holomorphic in the latter combination.
+Consequently the plane $L_n$ in this chapter is made from the
+Chapter~1 tilded oscillators,
+\begin{equation}\label{FI-I-2-eq-oscillator-map}
+ L_n^{\rm plane}=\frac12\sum_{m\in\mathbb Z}
+ :\tilde\alpha_{n-m}\cdot\tilde\alpha_m:_{\rm II.1},
+ \qquad
+ \tilde L_n^{\rm plane}=\frac12\sum_{m\in\mathbb Z}
+ :\alpha_{n-m}\cdot\alpha_m:_{\rm II.1}.
+\end{equation}
+These plane zero modes are unshifted. In a compact direction their
+zero-mode entries are
+$\tilde\alpha_0=\sqrt{\alpha'/2}\,p_L$ and
+$\alpha_0=\sqrt{\alpha'/2}\,p_R$. The next section obtains $p_L,p_R$
+from momentum and winding. This map is needed whenever a cylinder
+character in Chapter~6 or a channel exchange in Chapter~III.2 is
+translated back to a string oscillator state.
+
+\section{Currents, compact charge lattices and locality}
+\label{FI-I-2-currents}
+
+When does a contour measure a conserved charge? For one compact spacelike
+boson define the normalized holomorphic current
+\begin{equation}\label{FI-I-2-eq-current}
+ J(z)=i\sqrt{\frac2{\alpha'}}\,\partial X_L(z),\qquad
+ J(z)J(w)\sim\frac1{(z-w)^2}.
+\end{equation}
+The factor $i$ converts the negative derivative contraction in
+Eq.~\eqref{FI-I-2-eq-derivative-ope} into a positive double pole.
+We call this $U(1)$ level one in this chosen basis. Rescaling $J$
+changes the number on the right, so a numerical level has meaning only
+with a current normalization.
+
+For a circle $X\equiv X+2\pi R$, momentum is $n/R$ and winding is the
+integer in $X(\sigma+2\pi)-X(\sigma)=2\pi wR$. The left and right
+momenta in our $\alpha'$ normalization are
+\begin{equation}\label{FI-I-2-eq-plpr}
+ p_L=\frac nR+\frac{wR}{\alpha'},\qquad
+ p_R=\frac nR-\frac{wR}{\alpha'},\qquad n,w\in\mathbb Z.
+\end{equation}
+The local vertex is
+$V_{n,w}=:e^{ip_LX_L+ip_RX_R}:C_{n,w}$.
+Here the exponential shifts the zero-mode charge, and $C_{n,w}$ acts
+on the incoming charge sector before that shift. Its action will be
+fixed below by the exchange calculation. Contracting with $T$ and $J$ gives
+\begin{equation}\label{FI-I-2-eq-compact-weights}
+ (h,\tilde h)=\left(\frac{\alpha'p_L^2}{4},
+ \frac{\alpha'p_R^2}{4}\right),\qquad
+ J(z)V_{n,w}(0)\sim
+ \frac{\sqrt{\alpha'/2}\,p_L}{z}V_{n,w}(0).
+\end{equation}
+The contour $J_0=\oint dz\,J(z)/(2\pi i)$ therefore measures
+$\sqrt{\alpha'/2}\,p_L$. It is a left charge, while target momentum
+$n/R$ and winding $w$ combine differently in the two sectors.
+
+The difference of weights is particularly simple. The product
+$(p_L-p_R)(p_L+p_R)$ cancels $R$ and $\alpha'$,
+\begin{equation}\label{FI-I-2-eq-spin}
+ h-\tilde h=\frac{\alpha'}4(p_L^2-p_R^2)=nw.
+\end{equation}
+The sign of the angular momentum is the sign of $nw$ in the
+$+\sigma$ convention of Eq.~\eqref{FI-I-2-eq-cylinder-hp}.
+Positive winding gives positive angular momentum when $n>0$;
+for $n=-1,w=1$ the angular momentum is instead $-1$.
+For two charges $a=(n,w)$ and $b=(n',w')$, taking one full bulk
+vertex around the other changes its phase by $2\pi$ times
+\begin{equation}\label{FI-I-2-eq-monodromy}
+ \mathcal M(a,b)=\frac{\alpha'}2
+ (p_{L,a}p_{L,b}-p_{R,a}p_{R,b})=nw'+wn'\in\mathbb Z.
+\end{equation}
+The full exponential is single-valued around another lattice vertex.
+A holomorphic factor alone can have a fractional power and need not be
+single-valued. Integer full monodromy also does not settle the sign of
+a half-exchange of bosonic fields.
+
+The derivation of Eq.~\eqref{FI-I-2-eq-monodromy} can be seen without
+guessing an integral lattice. Substitute Eq.~\eqref{FI-I-2-eq-plpr}
+into the left-minus-right pairing. The terms proportional to
+$nn'/R^2$ cancel, as do those proportional to
+$ww'R^2/\alpha'^2$. The surviving cross terms are
+\begin{equation}\label{FI-I-2-eq-pairing-cross}
+ p_{L,a}p_{L,b}-p_{R,a}p_{R,b}
+ =\frac2{\alpha'}(nw'+wn').
+\end{equation}
+The radius disappears. Locality of the full bulk exponentials is
+therefore stable as $R$ varies, even though their weights change.
+
+At $R=\sqrt{\alpha'}$, take $A=(1,0)$ and $B=(0,1)$. For $A$,
+Eq.~\eqref{FI-I-2-eq-plpr} gives
+$(p_{L,A},p_{R,A})=(1,1)/\sqrt{\alpha'}$.
+For $B$ it gives $(p_{L,B},p_{R,B})=(1,-1)/\sqrt{\alpha'}$.
+Each square in Eq.~\eqref{FI-I-2-eq-compact-weights} is therefore
+$1/\alpha'$, and its factor $\alpha'/4$ gives $1/4$.
+The signed pairing is
+$\alpha'[1/\alpha'-(-1/\alpha')]/2=1$.
+Thus $\mathcal M(A,B)=1$.
+Adding the charges to obtain $(1,1)$ adds the left momenta and
+cancels the right momenta. Its weight-one holomorphic vertex is a
+local input for the enhanced-current example in Chapter~3, whose
+global spectrum requires more than this one OPE.
+Figure~\ref{FI-I-2-fig-lattice} marks these lattice points and the pairing.
+
+\begin{figure}[H]\centering
+\input{chapter-II.2/figures/charge_lattice.tex}
+\caption{A small part of the $(n,w)$ lattice at
+$R=\sqrt{\alpha'}$. The points $A=(1,0)$ and $B=(0,1)$ have opposite
+right momenta and $\mathcal M(A,B)=1$; their bare half-exchange is odd.
+The diagonal point $(1,1)$ has $(h,\tilde h)=(1,0)$. The axes count
+integers, rather than geometric distances in target space.}
+\label{FI-I-2-fig-lattice}\end{figure}
+
+The chiral contractions make the bare product of charge $a$ and $b$
+proportional to
+$(z-w)^{\alpha'p_{L,a}p_{L,b}/2}
+ (\bar z-\bar w)^{\alpha'p_{R,a}p_{R,b}/2}$.
+On a counterclockwise half-rotation, the second factor rotates in the
+opposite direction. The bare exchange phase is
+$\exp[i\pi\mathcal M(a,b)]$. It equals $-1$ for $A,B$.
+One local way to cancel that odd exchange is the bilinear cocycle
+\begin{equation}\label{FI-I-2-eq-cocycle}
+ \epsilon(a,b)=(-1)^{wn'},\qquad
+ \frac{\epsilon(a,b)}{\epsilon(b,a)}
+ =(-1)^{nw'+wn'}.
+\end{equation}
+To connect this coefficient to the zero modes, let $E_a$ be the charge
+shift inside the exponential, $E_a|b\rangle=|a+b\rangle$, and set
+$C_a|b\rangle=\epsilon(a,b)|b\rangle$. Thus the zero-mode action of
+$V_a=E_aC_a$ is $V_a|b\rangle=\epsilon(a,b)|a+b\rangle$.
+The leading local product, with oscillator contractions restored, is
+\[
+ V_a(z,\bar z)V_b(w,\bar w)\sim
+ \epsilon(a,b)(z-w)^{\alpha'p_{L,a}p_{L,b}/2}
+ (\bar z-\bar w)^{\alpha'p_{R,a}p_{R,b}/2}
+ \bigl[V_{a+b}(w,\bar w)+\cdots\bigr].
+\]
+For $A,B$, $\epsilon(A,B)/\epsilon(B,A)=-1$ cancels the bare
+half-exchange sign, giving $+1$ for the full vertices. Bilinearity gives
+$\epsilon(a,b)\epsilon(a+b,c)
+=\epsilon(b,c)\epsilon(a,b+c)$, the associativity condition for this
+illustration. In particular, applying $E_aC_aE_bC_b$ to $|c\rangle$
+and using this identity gives $\epsilon(a,b)E_{a+b}C_{a+b}|c\rangle$.
+This local construction is not a specification of every sector of a
+compact CFT. Chapter~3 develops the global momentum--winding and
+duality story.
+
+If $c=(n'',w'')$, the exponent on the first product of cocycles is
+$wn'+(w+w')n''$, while the exponent on the second is
+$w'n''+w(n'+n'')$. They are the same integer. This verifies
+associativity for all three lattice charges, rather than only for
+$A,B$. It does not determine the complete vertex spectrum or
+modular invariance.
+
+Nonabelian currents use a separate level symbol $K$ and a declared
+positive invariant form $\kappa^{ab}$. Their OPE is
+\begin{equation}\label{FI-I-2-eq-affine-ope}
+ J^a(z)J^b(w)\sim
+ \frac{K\kappa^{ab}}{(z-w)^2}
+ +\frac{i f^{ab}{}_{c}J^c(w)}{z-w}.
+\end{equation}
+With $J^a_m=\oint dz\,z^mJ^a(z)/(2\pi i)$, the two residues give
+\begin{equation}\label{FI-I-2-eq-affine-modes}
+ [J^a_m,J^b_n]=if^{ab}{}_{c}J^c_{m+n}
+ +Km\kappa^{ab}\delta_{m+n,0}.
+\end{equation}
+The $m$ comes from $\partial_z z^m=mz^{m-1}$ in the double pole.
+This local algebra will help identify heterotic gauge currents in
+Chapter~5. It neither fixes a representation spectrum nor allows us
+to carry a numerical level from a source using another invariant-form
+normalization.
+
+\section{Ghost systems and the BRST boundary}
+\label{FI-I-2-ghosts}
+
+Why does a theory with $D$ embedding fields need fields with negative
+central charge? Conformal gauge removes coordinate redundancy only after
+its Faddeev--Popov determinant is included. The corresponding $b,c$
+pair is anticommuting. A first-order pair of weights
+$(h_b,h_c)=(\lambda,1-\lambda)$ has a local $bc$ OPE
+$b(z)c(w)\sim1/(z-w)$. The commuting $\beta,\gamma$ pair has the
+same weight pattern but different statistics and ordered OPE signs.
+It appears when local worldsheet supersymmetry is gauge fixed in the
+RNS construction of Chapter~4. We keep its vacuum and picture
+structure outside this chapter.
+
+The difference can be displayed before computing a central charge.
+In the ordered products of the source convention,
+\begin{equation}\label{FI-I-2-eq-ordered-ghosts}
+ \begin{aligned}
+ b(z)c(w)&\sim\frac1{z-w},&c(z)b(w)&\sim\frac1{z-w},\\
+ \beta(z)\gamma(w)&\sim-\frac1{z-w},&
+ \gamma(z)\beta(w)&\sim\frac1{z-w}.
+ \end{aligned}
+\end{equation}
+The similar first-order kinetic terms do not justify erasing these
+order and statistics signs. In each system the source stress tensor
+has the compact form
+\begin{equation}\label{FI-I-2-eq-first-order-stress}
+ T_{uv}=:(\partial u)v:-\lambda:\partial(uv):,
+ \qquad (u,v)=(b,c)\ \text{or}\ (\beta,\gamma),
+\end{equation}
+with the normal order and contractions appropriate to that pair.
+Differentiating the two terms and applying
+Eq.~\eqref{FI-I-2-eq-ordered-ghosts} produces the fourth-pole
+coefficient below.
+
+For either first-order kinetic term, the stress tensor is built from
+the weighted derivatives of the pair. In the $TT$ product the two
+ordered double contractions have coefficients $\lambda^2$ and
+$(1-\lambda)^2$, and the cross terms total
+$-4\lambda(1-\lambda)$. Their sum is
+\begin{equation}\label{FI-I-2-eq-first-order-poly}
+ \lambda^2+(1-\lambda)^2-4\lambda(1-\lambda)
+ =6\lambda^2-6\lambda+1.
+\end{equation}
+For commuting fields this is the coefficient of the fourth pole; for
+anticommuting fields the Wick permutation reverses its sign. Since
+the fourth-pole coefficient is $c/2$, the local formulas are
+\begin{equation}\label{FI-I-2-eq-first-order-c}
+ \begin{aligned}
+ c_{bc}(\lambda)&=-2(6\lambda^2-6\lambda+1)
+ =1-3(2\lambda-1)^2,\\
+ c_{\beta\gamma}(\lambda)&=2(6\lambda^2-6\lambda+1)
+ =3(2\lambda-1)^2-1.
+ \end{aligned}
+\end{equation}
+At $\lambda=1/2$ these give $+1$ and $-1$ respectively, a quick
+check that the two statistics must not be interchanged. These are local
+stress-tensor OPE results, not claims about global vacua or superghost
+pictures.
+
+The reparametrization ghosts have $(h_b,h_c)=(2,-1)$, so
+$c_{bc}=-26$. The RNS superghosts have
+$(h_\beta,h_\gamma)=(3/2,-1/2)$, so
+$c_{\beta\gamma}=11$. For $D$ free bosons the matter charge is $D$;
+for the standard flat RNS matter system, $D$ bosons and $D$ real
+worldsheet fermions give $3D/2$. Thus the local central-charge sums are
+\begin{equation}\label{FI-I-2-eq-balance}
+ c_{\rm tot}^{\rm bos}=D-26,\qquad
+ c_{\rm tot}^{\rm RNS}=\frac{3D}{2}-26+11
+ =\frac{3D}{2}-15.
+\end{equation}
+The separate arithmetic makes the physical distinction explicit.
+For the bosonic system, $D-26=0$ gives $D=26$. In the RNS matter
+sector, each boson contributes one unit of chiral charge and each real
+fermion one half, so $D+D/2=3D/2$. Both ghost systems then give
+$3D/2-15=0$, hence $D=10$. These equations concern covariant
+worldsheet field content. They do not arise by subtracting two
+longitudinal coordinates from the matter central charge.
+At $D=26$, the bosonic entries are
+$(c_m,c_{bc},c_{\rm tot})=(26,-26,0)$.
+The number of light-cone transverse coordinates is $D-2=24$.
+At $D=10$, the RNS entries are
+$(c_m,c_{bc},c_{\beta\gamma},c_{\rm tot})=(15,-26,11,0)$,
+while there are eight transverse coordinates. Figure~\ref{FI-I-2-fig-counts}
+keeps the central charges and oscillator counts in separate rows.
+
+\begin{figure}[H]\centering
+\input{chapter-II.2/figures/central_counts.tex}
+\caption{Chiral central-charge sums for the flat critical bosonic and
+RNS systems. The final row counts transverse target coordinates after
+light-cone constraints. In particular, $24$ is not the bosonic total
+central charge and $8$ is not the RNS total central charge.}
+\label{FI-I-2-fig-counts}\end{figure}
+
+The vanishing of the total anomaly is a condition for the standard
+critical conformal-gauge BRST charge $Q_B$ to square to zero. In the
+bosonic construction at the stated critical field content, let
+$b(z)=\sum_n b_nz^{-n-2}$ be the weight-two antighost and $b_0$ its
+zero mode. Write $L_{0,\rm tot}=L_{0,m}+L_{0,gh}$ for the plane
+matter-plus-$bc$ zero mode, including the ghost normal-ordering
+constant. This differs from the unshifted matter $L_0$ used in
+Eq.~\eqref{FI-I-2-eq-oscillator-map}. With ghost number normalized
+so a matter primary multiplied by an unintegrated $c$ has degree one,
+$\mathrm{gh}(c)=1$, $\mathrm{gh}(b)=-1$, and $Q_B$ raises degree by one.
+The critical BRST relations are
+\begin{equation}\label{FI-I-2-eq-brst-local}
+ \begin{aligned}
+ c_{\rm tot}=0\quad\text{in the standard critical construction}
+ &\quad\Longrightarrow\quad Q_B^2=0,\\
+ \{Q_B,b_0\}&=L_{0,\rm tot}.
+ \end{aligned}
+\end{equation}
+The first implication is scoped to that construction. It is not a
+general theorem that an arbitrary system with $c_{\rm tot}=0$ has a
+healthy physical Hilbert space. The second relation explains a subtle
+point about the relative complex. For an arbitrary $\psi\in\ker b_0$,
+before imposing $Q_B\psi=0$, it says
+$b_0Q_B\psi=L_{0,\rm tot}\psi$. Hence $Q_B\psi$ stays in
+$\ker b_0$ when $L_{0,\rm tot}\psi=0$. Nilpotence and the
+anticommutator also give $[Q_B,L_{0,\rm tot}]=0$, so $Q_B$ preserves
+$\ker b_0\cap\ker L_{0,\rm tot}$. For the standard open-string
+ghost-number-one sector,
+the relative physical space is consequently
+\begin{equation}\label{FI-I-2-eq-relative}
+ H^1_{\rm rel}(Q_B)=
+ \frac{\ker Q_B\cap\ker b_0\cap\ker L_{0,\rm tot}
+ \big|_{\mathrm{gh}=1}}
+ {Q_B\bigl(\ker b_0\cap\ker L_{0,\rm tot}
+ \big|_{\mathrm{gh}=0}\bigr)}.
+\end{equation}
+The numerator consists of degree-one closed states in this relative
+complex. The denominator identifies those differing by $Q_B$ of a
+degree-zero state in the same domain. Exact representatives are thus
+taken within the same relative complex.
+Writing only $\ker Q_B$ would retain gauge-exact states; writing only
+$\ker b_0$ would not define a subcomplex.
+
+Positive norm is a further statement. In the cited bosonic setting with
+one free time coordinate and a unitary spatial CFT of $c=25$, with the appropriate
+relative physical sector and nonexceptional nonzero momentum, the
+no-ghost comparison identifies the physical cohomology with the
+positive light-cone spectrum. The exceptional $k=0$ cohomology is not
+covered by that comparison. We use the result as a theorem from the
+source, not as a consequence of Eq.~\eqref{FI-I-2-eq-balance}.
+Chapter~4 supplies the RNS sectors and GSO projection. Chapter~7
+uses the unoriented closed-channel source dictionary, while Chapter~III.2
+introduces the ghost and superghost completion of boundary states,
+including the ordered pictures needed for its cylinder calculation.
+
+\section{Limits of local CFT data}
+\label{FI-I-2-boundary}
+
+The same short-distance contraction supplied several kinds of data.
+The $TV$ double pole determined scale weight, the $TT$ fourth pole
+determined central charge, and the $JV$ simple pole determined charge.
+On the cylinder, weight became energy only after the state--operator
+map and Schwarzian term were supplied. On a circle, allowed charges
+formed an integral lattice, but local monodromy and the illustrative
+cocycle did not specify a complete compact CFT.
+
+This distinction matters downstream. Orbifold sectors in
+Chapter~6 need their own twisted ground states; boundary states in
+Chapter~III.2 need boundary gluing and normalization. A local OPE is a
+necessary input to those constructions, not their replacement.
+Likewise, the local condition $c_{\rm tot}=0$ supports the critical
+BRST construction, while the comparison with a positive physical
+spectrum invokes the cited no-ghost theorem under its hypotheses.
+
+\section{Exercises}
+\label{FI-I-2-exercises}
+
+For the first five exercises, give the requested exact rational fields
+as JSON strings through the chapter's reader companion. Show the
+intermediate Wick contractions or substitutions in written working;
+the bounded grader checks the submitted numbers, not that explanation.
+Use the public IDs and schemas in \path{benchmark/tasks.json}; submit
+through \path{benchmark/PROTOCOL.md}. Submit the listed fields directly, without an
+\texttt{answer} envelope; the last task requires written review.
+
+\begin{enumerate}
+\item Set $\alpha'=2$, $k=(1,2)$ and $q=(-1,1)$ in two orthonormal
+spacelike directions, with zero target-time components. Compute the
+full $|z-w|$ power in $V_kV_q$ and the holomorphic weights of
+$V_k,V_q,V_{k+q}$. Submit \texttt{bulk\_ope\_power},
+\texttt{h\_k}, \texttt{h\_q} and \texttt{h\_sum}.
+\item For a neutral one-scalar correlator with $\alpha'=2$, charges
+$(1,-1,2,-2)$ at $(0,x,1,\infty)$, compute the powers of $|x|$ and
+$|1-x|$ after the standard infinity scaling. Submit
+\texttt{abs\_x\_power} and \texttt{abs\_one\_minus\_x\_power}.
+\item A primary on a $2\pi$ cylinder has
+$(h,\tilde h)=(1/4,1/4)$ and $c=\tilde c=1$. Compute its
+dimensionless energy and momentum and the identity-vacuum energy.
+Submit \texttt{energy}, \texttt{momentum} and
+\texttt{vacuum\_energy}.
+\item Take $\alpha'=R=1$ and charges $A=(1,0)$, $B=(0,1)$.
+Find $(h,\tilde h)$ for both and their full-bulk mutual-monodromy
+exponent. Submit \texttt{h\_a}, \texttt{htilde\_a},
+\texttt{h\_b}, \texttt{htilde\_b} and
+\texttt{mutual\_monodromy}. Explain in writing why this integer
+does not alone settle the bare half-exchange.
+\item For a $bc$ pair at $\lambda=2$ and a commuting
+$\beta\gamma$ pair at $\lambda=3/2$, compute their separate
+central charges. Then compute total charges for flat bosonic $D=26$
+and RNS $D=10$, and the respective transverse-coordinate counts.
+Submit \texttt{c\_bc}, \texttt{c\_beta\_gamma},
+\texttt{c\_bosonic\_total}, \texttt{c\_rns\_total},
+\texttt{bosonic\_transverse} and \texttt{rns\_transverse}.
+\item Explain in writing why $c_{\rm tot}=0$ and $Q_B^2=0$ do not
+alone prove positive norm. State the relative ghost-number-one
+complex and the free-time, unitary-spatial-CFT and nonexceptional
+nonzero-momentum scope of the cited no-ghost comparison. Explain why
+exceptional $k=0$ is outside the statement used here.
+\end{enumerate}
+
+\section{Take-home message}
+\label{FI-I-2-takehome}
+
+\begin{keybox}{Take-home message}
+A regulated free-boson contraction determines the singular products
+that give a vertex its weight. Radial quantization turns that weight
+into cylinder energy, and current contours turn simple poles into
+charges. Compact momentum and winding make locality an integer-lattice
+condition, with a cocycle needed for the illustrated bosonic exchange.
+Ghost central charges test the critical BRST construction; the
+positive physical spectrum rests on a separate theorem with stated
+hypotheses.
+\end{keybox}
+
+\section*{Status and sources}
+\addcontentsline{toc}{section}{Status and sources}
+\markboth{Status and sources}{Status and sources}
+
+\noindent\textbf{Sections 2.2--2.3.} The calculations use the stated Euclidean continuation, mostly-plus target metric, string scale, and bulk normal ordering. The Gaussian OPE uses
+\textcite[physical PDF pp.~74--75, 84--86, Secs.~4.1.3 and 4.3.1]{FI_I_02_Tong2009String}.
+Vertices, stress tensor and primary weights use
+\textcite[physical PDF pp.~87--89, Sec.~4.3.3]{FI_I_02_Tong2009String}.
+The Wick coefficients and four-point example are \ec{MATH} under the
+Gaussian and infrared premises. Target time is analytically continued.
+
+\noindent\textbf{Section 2.4.} The Schwarzian, Virasoro and
+state--operator map follow
+\textcite[physical PDF pp.~91--92, 99--102 and 106--110,
+Secs.~4.4--4.6]{FI_I_02_Tong2009String}. The oscillator and chirality translation is given above. The central residue and
+cylinder example are \ec{MATH}; fixed noncompact momentum is delta normalized.
+
+\noindent\textbf{Section 2.5.} Physical $p_L,p_R$ use
+\textcite[physical PDF pp.~206--208, Sec.~8.2]{FI_I_02_Tong2009String}.
+The lattice locality and affine OPE use
+\textcite[physical PDF pp.~54--57 and 69--70,
+Secs.~8.1 and 9.1]{FI_I_02_Ginsparg1988Applied}, translated to this
+$\alpha'$ and current basis. Spin, monodromy and the cocycle identity
+are \ec{MATH} locally. No full compact CFT or affine representation
+classification is claimed.
+
+\noindent\textbf{Section 2.6.} The distinct first-order systems and
+ordered OPEs use
+\textcite[PDF pp.~25--29, Sec.~1.6]{FI_I_02_Polchinski1994What};
+the $bc$ and RNS charge fixtures also use
+\textcite[physical PDF pp.~121--125, Secs.~5.2--5.3]{FI_I_02_Tong2009String}
+and \textcite[PDF p.~66, Sec.~2.6]{FI_I_02_Polchinski1994What}.
+The polynomial and arithmetic are \ec{MATH} for those fields.
+BRST nilpotence, the relative complex and
+the nonexceptional no-ghost comparison are cited from
+\textcite[PDF pp.~60--65, Secs.~2.5--2.6]{FI_I_02_Polchinski1994What}.
+They are not proved by the central-charge calculation; exceptional
+zero-momentum cohomology and global superghost pictures are excluded.
+
+\printbibliography[heading=subbibliography]

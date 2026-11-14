@@ -1,0 +1,44 @@
+\begin{tikzpicture}[>=Latex,x=.9cm,y=.9cm,font=\footnotesize,
+ d/.style={blue,very thick},n/.style={red,very thick},
+ e/.style={OliveGreen,thick},cut/.style={dashed,gray}]
+\begin{scope}
+ \draw[d] (-1,.65)--(1,.65) (-1,-.65)--(1,-.65);
+ \draw[n] (-1,-.65)--(-1,.65) (1,-.65)--(1,.65);
+ \draw[e] (-1,.65)--(-1.75,1.4) (1,.65)--(1.75,1.4)
+          (-1,-.65)--(-1.75,-1.4) (1,-.65)--(1.75,-1.4);
+ \draw[->,blue] (-.35,.65)--(.1,.65);
+ \draw[->,red] (-1,-.25)--(-1,.2);
+ \draw[->,OliveGreen] (1.15,.8)--(1.52,1.17);
+ \draw[->,OliveGreen] (1.14,-.79)--(1.5,-1.15);
+ \fill (0,0) circle (2pt);
+ \draw[cut] (0,0)--(0,-1.22);
+ \draw[<->,purple] (-.35,.04)--(-.35,.61);
+ \node[purple,left] at (-.38,.34) {F1};
+ \node at (0,-2.04) {(a) D7 inside the $E_1$ face};
+\end{scope}
+\draw[->,purple,thick] (2.15,0)--(3.3,0)
+ node[midway,above] {move D7};
+\begin{scope}[xshift=6.25cm]
+ \draw[d] (-1,.65)--(1,.65) (-1,-.65)--(.35,-.65)
+          (1,0)--(2.0,0);
+ \draw[n] (-1,-.65)--(-1,.65) (1,0)--(1,.65)
+          (.35,-1.35)--(.35,-.65);
+ \draw[e] (-1,.65)--(-1.75,1.4) (1,.65)--(1.75,1.4)
+          (-1,-.65)--(-1.75,-1.4) (.35,-.65)--(1,0);
+ \draw[->,blue] (1.24,0)--(1.7,0);
+ \draw[->,red] (1,.08)--(1,.5);
+ \draw[->,OliveGreen] (.48,-.52)--(.82,-.18);
+ \fill (2.0,0) circle (2pt);
+ \draw[cut] (2.0,0)--(2.0,-1.25);
+ \node[blue,anchor=west] at (2.3,.42) {created D5};
+ \draw[->,blue,thin] (2.31,.3)--(1.55,.05);
+ \node[align=center,purple] at (1.55,-1.64)
+  {F1 endpoints: face D5\\and created D5};
+ \node at (.4,-2.42) {(b) D7 past the NS5};
+\end{scope}
+\node[align=left,anchor=west,font=\scriptsize] at (-1.6,-3.0)
+ {Outward house-frame labels: blue D5 $(1,0)$; red NS5 $(0,1)$;\\
+  upper diagonals $(-1,1),(1,1)$; lower diagonals $(-1,-1),(1,-1)$.};
+\node[align=left,anchor=west,font=\scriptsize] at (-1.6,-3.42)
+ {After crossing, the lower-right external leg is NS5: outward $(0,-1)$ in the new chart.};
+\end{tikzpicture}

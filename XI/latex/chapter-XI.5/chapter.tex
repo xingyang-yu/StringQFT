@@ -1,0 +1,1967 @@
+\chapter{Product gauge theories and conformal engineering}
+\label{GE-IX-A-5-chapter}
+
+\section{How two gauge sectors share one local geometry}
+
+A curve that shrinks over an entire compact base can supply a gauge sector.
+A curve that shrinks only at a special fiber can supply matter. How can the
+same local threefold supply matter charged under \emph{two} gauge sectors,
+and still let us choose their gauge couplings independently? We will
+construct the geometry for two $SU(2)$ gauge factors, one full
+bifundamental hypermultiplet, and two fundamental hypers at each end.
+We will also change the ranks to $SU(2)\times SU(3)$ and use
+its six bridge periods to calculate finite photon mixing. Following
+that same bridge to large mass, or holding it finite while a node
+becomes a flavor background, will distinguish the two limits.
+
+The starting point is the ordinary six-dimensional $(1,1)$ gauge theory
+near an ALE surface, as in Chapter~1. We use the genus-zero gauge
+reduction from Chapter~3 and the transverse matter construction from
+Chapter~4. The new step is to fit their inputs into one noncompact
+Calabi--Yau threefold. We will use the toric rays and their intersection
+relations to read off which curves supply the gauge roots, which curve
+couples to both sectors, and which combinations of periods can be
+changed while all the background parameters stay fixed.
+
+\section{Build the geometry from four columns}
+\label{GE-IX-A-5-geometry}
+
+Which part of the geometry lets two gauge bases meet at a point? Start with
+four columns of three points each. Label the points by $(i,j)$ and lift
+them to rays at height one:
+\begin{equation}
+\label{GE-IX-A-5-rays}
+ v_{i,j}=(i,j,1),\qquad 0\leq i\leq 3,\qquad 0\leq j\leq 2 .
+\end{equation}
+Write $D_{i,j}$ for the corresponding divisors. In each strip between
+neighboring columns, denote the projected points on its left and right
+by $L_j$ and $R_j$. Take the cones over these four triangles and all
+their faces:
+\begin{equation}
+\label{GE-IX-A-5-cones}
+ (L_0,L_1,R_0),\quad (L_1,L_2,R_0),\quad
+ (L_2,R_0,R_1),\quad (L_2,R_1,R_2).
+\end{equation}
+Each triangle has a vertical edge of unit length and its third vertex is
+one column away. Its lifted determinant is therefore $\pm1$. This makes
+each affine chart smooth. The height character takes value one on
+every ray, so the canonical divisor, minus the sum of the toric
+divisors, is principal.
+
+For example, the first two cones of the middle strip use the columns
+$x=1,2$. Their determinants can be read without a general toric
+calculation. Subtract the first ray from the other two; the vertical
+edge becomes $(0,1,0)$ and the horizontal displacement has first
+component one. Thus
+\begin{equation}
+ \left|\det\bigl(v_{1,0},v_{1,1},v_{2,0}\bigr)\right|=1,
+ \qquad
+ \left|\det\bigl(v_{1,1},v_{1,2},v_{2,0}\bigr)\right|=1 .
+\end{equation}
+The same subtraction works for the triangles with their vertical edge
+on the right. There are four triangles per strip and three strips,
+with total normalized area twelve. Smoothness concerns these small
+triangles; the singular geometry used for gauge enhancement will
+appear when we contract their interior walls.
+
+\begin{figure}[htbp]
+\centering
+\input{chapter-XI.5/figures/strip.tex}
+\caption{The complete height-one rectangle and its projected base.
+The filled blue middle points give the compact divisors $E_1,E_2$.
+The open middle points give noncompact divisors. Projection forgets $j$;
+the four columns map to four base curves, and each line between base
+symbols denotes a single intersection.}
+\label{GE-IX-A-5-fig-strip}
+\end{figure}
+
+The triangles cover the whole rectangle. One can also see that they
+come from a strict lower hull: assign height
+\begin{equation}
+ h(x,y)=1000x^2+y^2+10xy
+\end{equation}
+to the projected lattice points. Within the strip at $x=i,i+1$, the
+slopes along successive vertical segments at $x=i$ are $10i+1,10i+3$;
+at $x=i+1$ they are $10i+11,10i+13$. The two triangles with an edge
+on the left therefore come first. For example, the plane through
+$L_j,L_{j+1},R_0$ has $y$ slope $q=10i+2j+1$.
+The height minus the plane is
+\begin{equation}
+ \begin{cases}
+ (y-j)(y-j-1), & x=i,\\
+ y(y+9-2j), & x=i+1 .
+ \end{cases}
+\end{equation}
+Both are positive at the other points on those two columns. For the
+plane through $L_2,R_j,R_{j+1}$ the right-column gap is
+$(y-j)(y-j-1)$ and the left-column gap is
+$(y-2)(y-9-2j)$, again positive off the triangle. At a nonadjacent
+column the quadratic in $x$ contributes a gap
+$1000(x-i)(x-i-1)\geq2000$. The remaining terms in the gap
+have absolute value less than $1000$ on the rectangle: their
+point heights are at most $64$, the $y$ slopes are at most $33$,
+and interpolating the plane from the two columns uses coefficients
+whose absolute values sum to at most $5$. Thus these triangles
+indeed give a regular subdivision of one affine cone.
+
+The two strictly interior rays are $(1,1,1)$ and $(2,1,1)$.
+The star of each in the quotient by the ray is complete: the
+triangles go all the way around its point. These are the only
+compact toric divisors:
+\begin{equation}
+ E_1=D_{1,1},\qquad E_2=D_{2,1}.
+\end{equation}
+No triangle contains both points. The divisors $E_1$ and $E_2$
+are disjoint in this resolution. We will find a compact curve
+that intersects each of them.
+
+It is useful to see compactness directly in this drawing. A toric
+divisor inherits its fan by taking all cones containing its ray and
+quotienting by that ray. Around an interior point the neighboring
+triangles fill every angular direction. Around a boundary point
+there is an uncovered direction, extending to infinity. In the
+present rectangle this gives
+\begin{equation}
+ \#\{\text{rays}\}=12,\qquad
+ \#\{\text{compact divisor rays}\}=2,\qquad
+ \operatorname{rank}\ker(\mathbb Z^{12}\longrightarrow\mathbb Z^3)=9 .
+\end{equation}
+These three numbers count different objects. The last number counts
+relations and hence independent curve periods. It does not say that
+nine scalar fields fluctuate in the local four-dimensional theory.
+The two compact divisor variations will select its two Coulomb
+directions.
+
+To identify the base of the fibration, we now project the threefold fan.
+Project the lattice by $(i,j,1)\mapsto w_i=(i,1)$. Every strip
+maps to the cone on $w_i,w_{i+1}$. These adjacent rays have determinant
+$-1$, so they give a smooth toric surface. Write $C_i$ for the
+base curve of $w_i$. For $i=1,2$, both adjacent cones are present
+and project to the two opposite rays in the quotient by $w_i$.
+For $i=0,3$, only one cone is present. Thus
+\begin{equation}
+\label{GE-IX-A-5-base}
+ C_1,C_2\simeq\mathbb P^1,\qquad C_0,C_3\simeq\mathbb A^1,
+ \qquad C_i\cap C_{i+1}=\{p_i\}.
+\end{equation}
+The three points $p_i$ are distinct, and the non-neighboring curves
+do not intersect. Figure~\ref{GE-IX-A-5-fig-strip} shows the projection.
+The curve $C_i$ lives in this base surface. A curve in the threefold
+that maps onto $C_i$ will be called a section lift and will get a
+different symbol.
+
+The projection also lets us find the singularity over each intersection of base curves.
+Forget the subdivision inside each strip while keeping its four
+corners. The smooth fan refines this coarser fan with the same support,
+so there is a toric contraction. To read its local equation, work
+over one base cone and translate the left column to $x=0$.
+Allow the left and right column heights to be $h$ and $k$ for
+this step. A dual lattice vector $(p,q,r)$ belongs to the dual cone
+if its pairings with the four corners are nonnegative:
+\begin{equation}
+ r\geq0,\quad p+r\geq0,\quad r+hq\geq0,\quad p+r+kq\geq0.
+\end{equation}
+The characters for the two base coordinates are
+$S=(-1,0,1)$ and $T=(1,0,0)$. Introduce
+$U=(0,1,0)$ and $V=(k-h,-1,h)$. Every dual lattice vector has a
+nonnegative integral expression, using $U$ or $V$ according to the
+sign of $q$:
+\begin{equation}
+ (p,q,r)=
+ \begin{cases}
+ rS+(p+r)T+qU,&q\geq0,\\
+ (r+hq)S+(p+r+kq)T-qV,&q\leq0.
+ \end{cases}
+\end{equation}
+The equality $U+V=hS+kT$ reduces any product containing both
+fiber characters to one of the two expressions. The two expressions
+agree at $q=0$. Hence, calling the functions $s,t,u,v$, respectively,
+we obtain the full affine chart
+\begin{equation}
+\label{GE-IX-A-5-binomial}
+ uv=s^h t^k .
+\end{equation}
+The two cases above also explain why this single equation is enough.
+Every monomial can be reduced by replacing a pair $uv$ with $s^h t^k$.
+The reduced monomial contains either $u$ or $v$, and its exponent vector
+determines which of the two cases applies. For instance, when $h=k=2$,
+the dual vector $(p,q,r)=(1,-2,4)$ has
+\begin{equation}
+ (r+2q,\,p+r+2q,\,-q)=(0,1,2),\qquad
+ (1,-2,4)=T+2V .
+\end{equation}
+Its function is $tv^2$. No extra generator or further polynomial
+relation is hidden in this negative-$q$ part of the dual cone.
+
+We can make the gluing equally explicit for the height-two rectangle.
+Return to the global lattice and add a strip index. The base
+characters and the common height character are
+\begin{equation}
+ S_i=(-1,0,i+1),\qquad T_i=(1,0,-i),\qquad
+ W=S_i+T_i=(0,0,1).
+\end{equation}
+The fiber characters are the same in each strip:
+$U=(0,1,0)$ and $V=(0,-1,2)$. On the overlap with strip $i+1$,
+the character $s_i$ is invertible, since it pairs to zero with
+the common column and to one with the column omitted on that
+overlap. The change of coordinates follows by adding characters:
+\begin{equation}
+ \label{GE-IX-A-5-overlap}
+ S_{i+1}=2S_i+T_i,\quad T_{i+1}=-S_i,
+ \qquad s_{i+1}=s_i^2t_i,\quad t_{i+1}=s_i^{-1} .
+\end{equation}
+In particular $s_{i+1}t_{i+1}=s_it_i$. Therefore the two equations
+$uv=s_i^2t_i^2$ and $uv=s_{i+1}^2t_{i+1}^2$ agree on the
+overlap. This is one threefold with three affine base patches,
+rather than three unrelated collision equations. The inverse
+transformation uses $t_{i+1}^{-1}=s_i$ on the same overlap.
+
+In the rectangle, $h=k=2$. Away from $t=0$, the factor $t^2$ is a
+unit and a transverse surface to the $s=0$ curve has type $A_1$.
+The same holds along $t=0$ away from $s=0$. To see the change
+at their intersection, take surface slices $s=z$, $t=z+\delta$:
+\begin{equation}
+\label{GE-IX-A-5-slice}
+ uv=z^2(z+\delta)^2 .
+\end{equation}
+For $\delta\ne0$, the two double roots give two $A_1$ singularities;
+for $\delta=0$, the fourth-order root gives $A_3$. The threefold
+maps to a surface with a one-dimensional conic fiber. The ALE
+surfaces just used are \emph{transverse slices} in the threefold,
+rather than two-dimensional fibers of that map.
+
+The distinction can be checked in coordinates. On the open set
+$t\ne0$, replace $v$ by $\widetilde v=v/t^2$ and hold $t$
+fixed. Then
+\begin{equation}
+ uv=s^2t^2\quad\Longrightarrow\quad u\widetilde v=s^2,
+ \qquad t\in\mathbb C^* .
+\end{equation}
+The last equation is the transverse $A_1$ surface. At a generic
+point of the two-dimensional base, $s,t$ are fixed and $uv$ is a
+nonzero constant, leaving a one-dimensional fiber. At the junction
+one must keep both vanishing factors; setting one of them to a
+unit would discard the extra roots in \eqref{GE-IX-A-5-slice}.
+
+The same collision occurs at all three $p_i$, but their roles depend
+on which base curves carry dynamical fields. With the ordinary
+genus-zero twist on the compact split $A_1$ sectors, $C_1$ and
+$C_2$ supply the two four-dimensional vectors. At the ends we take
+fixed flavor backgrounds on the noncompact curves. It remains to
+determine the representation and its masses at each junction.
+The walls of the resolved fan give a direct calculation.
+
+\section{Read electric charges from the resolved curves}
+\label{GE-IX-A-5-charge-section}
+
+Which curve couples to both gauge groups if their divisors do not
+intersect? A wall shared by two smooth three-cones gives a compact
+torus-invariant curve. The two rays outside the wall give divisors
+that meet the curve transversely, once each. The two wall
+coefficients then follow from the relation among the four lifted
+rays. We write the curve's intersection vector using $e_{i,j}$ for
+the unit vector at $D_{i,j}$; its coefficient at $D_{i,j}$ is
+$D_{i,j}\cdot\Gamma$ for a curve $\Gamma$.
+
+The wall $(L_1,R_0)$ in \eqref{GE-IX-A-5-cones} has outside rays
+$L_0,L_2$. Since $v_{i,0}+v_{i,2}=2v_{i,1}$, its row is
+\begin{equation}
+\label{GE-IX-A-5-F}
+ F_i=e_{i,0}-2e_{i,1}+e_{i,2}.
+\end{equation}
+The wall $(L_2,R_1)$ gives $F_{i+1}$ by the same computation in the
+right column. The generic root over $C_i$ has the same class $F_i$:
+away from its junction, the transverse subdivision in the column
+is the standard $A_1$ resolution with the vertical relation
+\eqref{GE-IX-A-5-F}. In the middle strip, each root curve is
+contained in one compact divisor.
+
+Now use the wall $(L_2,R_0)$, whose outside rays are $L_1,R_1$.
+The sums of lifted rays agree,
+$v_{i,1}+v_{i+1,1}=v_{i,2}+v_{i+1,0}$, so the middle curve is
+\begin{equation}
+\label{GE-IX-A-5-G}
+ G_i=e_{i,1}+e_{i+1,1}-e_{i,2}-e_{i+1,0}.
+\end{equation}
+For the central strip this reads
+\begin{equation}
+ v_{1,1}+v_{2,1}-v_{1,2}-v_{2,0}
+   =(1,1,1)+(2,1,1)-(1,2,1)-(2,0,1)=0 .
+\end{equation}
+The positive coefficients are at the two outside rays. The negative
+coefficients are at the two divisors containing the wall curve.
+This fixes the sign before we apply the electric-charge convention.
+In particular, $G_1$ meets $E_1$ and $E_2$ once each. It is
+contained in neither. Its two normal degrees are $-1,-1$,
+from the two wall divisors that contain it. The adjacent
+triangles form a primitive parallelogram, so contracting just
+that wall locally gives the ordinary conifold chart, while
+the two root curves remain distinguished. The three compact
+components over $p_1$ occur in the order $F_1,G_1,F_2$;
+Figure~\ref{GE-IX-A-5-fig-bridge} also shows the two noncompact
+tails.
+
+\begin{figure}[htbp]
+\centering
+\input{chapter-XI.5/figures/bridge.tex}
+\caption{The central bridge and its compact charges. The highlighted
+wall on the left gives $G_1$; the two blue points are its outside
+rays, so both divisor intersections are $+1$. On the right, the
+solid segments are the three compact curve components; the dashed
+tails are noncompact. The charge pairs use $q_i=-E_i\cdot\Gamma$.
+This chain of curves joins the two sectors even though $E_1$
+and $E_2$ themselves are disjoint.}
+\label{GE-IX-A-5-fig-bridge}
+\end{figure}
+
+The remaining compact walls are vertical, in columns $1,2$.
+Take $(v_{i,0},v_{i,1})$ in one of these columns. Its outside
+rays are $v_{i-1,2},v_{i+1,0}$, so the relation gives
+\begin{equation}
+\label{GE-IX-A-5-B}
+ B_i=e_{i-1,2}+e_{i+1,0}-2e_{i,1},\qquad i=1,2 .
+\end{equation}
+The upper wall $(v_{i,1},v_{i,2})$ has the same row. These walls
+give sections over $C_i$: the two rays of the wall project to $w_i$
+and the neighboring rays project to primitive generators on either
+side of it. The two base lattices at the ends of $C_i$ are
+unimodular, so the map has degree one along the section. We use
+$B_i$ for this class upstairs, distinct from $C_i$ downstairs.
+
+We can now count the independent curve periods without choosing a gauge-theory interpretation.
+The four $F_i$, three $G_i$, and two $B_i$ generate the integral
+relation lattice of the fan. To see why they give an integral basis,
+consider any row $c=(c_{i,j})$ with
+$\sum_{i,j}c_{i,j}v_{i,j}=0$. Set
+$S_i=\sum_j c_{i,j}$ and $J_i=\sum_j j c_{i,j}$. Then
+\begin{equation}
+ \sum_i S_i=\sum_i iS_i=\sum_i J_i=0 .
+\end{equation}
+In the column sums the two section rows are
+$(1,-2,1,0)$ and $(0,1,-2,1)$. Subtracting $S_0 B_1+S_3 B_2$
+sets $S_0,S_3$ to zero. The first two constraints then give
+$S_1=S_2=0$. With these sums removed, the bridge rows shift
+the $J$ values by consecutive differences:
+\begin{equation}
+ (J_i,J_{i+1})_{G_i}=(-1,1),\qquad
+ \bigl(S_i,J_i\bigr)_{F_i}=(0,0).
+\end{equation}
+The consecutive differences span the integer vectors of zero total
+sum. After subtracting the bridges, the row in each column has
+both its sum and its $j$ moment zero, so it is an integer
+multiple of $(1,-2,1)$. This proves generation; reversing the steps
+proves uniqueness. It explains why there are nine curve periods to
+organize, before we ask which are Coulomb variables.
+
+The column reduction is also a practical way to decompose a new
+curve relation. For a row with zero column sum, the two conditions
+inside a single height-two column are
+\begin{equation}
+ c_0+c_1+c_2=0,\qquad c_1+2c_2=0
+ \quad\Longrightarrow\quad (c_0,c_1,c_2)=c_2(1,-2,1).
+\end{equation}
+For example, after the section rows remove the column sums, a residual
+moment vector $(J_0,J_1,J_2,J_3)=(2,-1,-1,0)$ is removed by
+$-2G_0-G_1$. Its moments are
+\begin{equation}
+ -2(-1,1,0,0)-(0,-1,1,0)=(2,-1,-1,0).
+\end{equation}
+Only the four vertical fiber rows then remain. The reduction uses
+integer subtraction throughout. Thus it establishes an integral
+relation basis, stronger than a count of nine linearly independent
+real periods. The later half-fiber combinations used for masses
+will be a different, rational change of coordinates.
+
+The wall relations determine the gauge charges of the bridge and its root shifts.
+Use the coroot charges $q_i(\Gamma)=-E_i\cdot\Gamma$. The
+central wall relations give
+\begin{equation}
+\label{GE-IX-A-5-charges}
+ q(F_1)=(2,0),\qquad q(G_1)=(-1,-1),\qquad q(F_2)=(0,2).
+\end{equation}
+Adding either simple root raises its corresponding charge by two.
+The four resulting weights are those of a doublet under each
+$SU(2)$:
+\begin{equation}
+\label{GE-IX-A-5-weights}
+ q(G_1+\ell F_1+rF_2)=(-1+2\ell,-1+2r),
+ \qquad \ell,r\in\{0,1\}.
+\end{equation}
+Here is the charge calculation with all four rows displayed:
+\begin{equation}
+\begin{array}{c|rr|rr}
+ \Gamma&E_1\cdot\Gamma&E_2\cdot\Gamma&q_1&q_2\\ \hline
+ G_1&1&1&-1&-1\\
+ G_1+F_1&-1&1&1&-1\\
+ G_1+F_2&1&-1&-1&1\\
+ G_1+F_1+F_2&-1&-1&1&1
+\end{array}
+\end{equation}
+The root has coroot charge two, while a doublet weight has charge
+one. This is why a unit root shift connects the two doublet weights.
+The bridge is charged under both compact divisors even though those
+divisors do not meet: intersecting a connecting curve is a different
+incidence condition from intersecting one another.
+We can check the representation directly in the enhanced algebra.
+Separate the four eigenvalues into two pairs and use the coroot
+matrices $H_1=\operatorname{diag}(1,-1,0,0)$ and
+$H_2=\operatorname{diag}(0,0,1,-1)$. The weight of an off-block
+matrix unit $E_{ab}$, $a\in\{1,2\}$ and $b\in\{3,4\}$, is
+\begin{equation}
+ \bigl((H_1)_{aa}-(H_1)_{bb},(H_2)_{aa}-(H_2)_{bb}\bigr).
+\end{equation}
+This gives all four weights in \eqref{GE-IX-A-5-weights}.
+The reverse block is the conjugate orientation.
+
+The enhanced algebra makes the division between gauge roots and
+matter weights transparent. The two diagonal $2\times2$ blocks
+contain the two $\mathfrak{su}(2)$ adjoints and the relative abelian
+generator. The two off-diagonal blocks each contain four matrix
+units. At the level of dimensions,
+\begin{equation}
+ 15=(3+3+1)+4+4 .
+\end{equation}
+The two groups of four are conjugate, not two independent copies of
+the local collision. The geometric intersection table establishes
+their weights; the localization rule determines how they enter a
+four-dimensional multiplet.
+
+The weights fix the representation. The ordinary IIA localization
+rule for the simple transverse collision supplies the multiplicity:
+one \emph{full} hypermultiplet in $(\mathbf2,\mathbf2)$.
+A full hyper has the two conjugate chiral components. Reversing the
+orientation above accounts for the conjugate component, so it does
+not double the hyper count. The product of the two doublets is real;
+this is not a half hyper. The argument uses the local matter
+dictionary and does not require each effective sum of curves to
+remain an isolated stable brane at arbitrary moduli.
+
+At an outer strip, the same off-block representation has one
+doublet index for a fixed end sector. For the neighboring gauge
+group it is a pair of full fundamental hypers, one for each end
+eigenvalue. Thus the middle junction gives a single
+bifundamental and each outside junction gives two fundamentals.
+Their charge shifts are already visible in the curve sums. We now
+evaluate the periods of those same sums.
+
+\section{Separate Coulomb motion, masses, and couplings}
+\label{GE-IX-A-5-period-section}
+
+Which periods must stay fixed when we change a gauge eigenvalue?
+The bridge period itself is not a bare mass. Its curve carries
+gauge charge, so part of its central charge comes from the
+Coulomb expectation values. We first separate that contribution,
+then apply the same test to each gauge base.
+
+We begin by fixing the normalization and sign of these periods.
+Use the complexified Kähler period $t_\Gamma$ and action
+$T_\Gamma$ of Chapter~2:
+\begin{equation}
+\label{GE-IX-A-5-kahler}
+ t_\Gamma=\frac{\int_\Gamma(B+iJ)}{4\pi^2\alpha'},
+ \qquad T_\Gamma=-2\pi i\,t_\Gamma,
+ \qquad Q_\Gamma=e^{-T_\Gamma}.
+\end{equation}
+Here $B$ is the two-form potential, distinct from a section
+class $B_i$, and $J$ is the Kähler form. On the aligned
+real slice with zero $B$ and zero flux, a calibrated D2
+on a curve of physical area $A_\Gamma$ has mass
+$A_\Gamma/[(2\pi)^2g_s(\alpha')^{3/2}]$.
+Since $A_\Gamma=2\pi\alpha' T_\Gamma$ on this slice, define
+the signed, mass-normalized periods by
+\begin{equation}
+\label{GE-IX-A-5-Z}
+ \epsilon=\frac{2\pi g_s}{M_s},\qquad
+ Z(\Gamma)=\frac{T_\Gamma}{\epsilon},\qquad
+ 2a_i=Z(F_i),\qquad M_s=(\alpha')^{-1/2}.
+\end{equation}
+In a common local complex lift we keep the same linear relation.
+The continuation of the selected charged masses to shrinking
+curves is the protected input used in Chapter~2.
+For $i=1,2$, the eigenvalues are $+a_i,-a_i$ and the root
+has central charge $2a_i$. For $i=0,3$, the same notation
+records fixed end splittings.
+
+Write $m_i$ for the midpoint of the four signed periods in
+the $i$th strip. Additivity and \eqref{GE-IX-A-5-weights} give
+\begin{equation}
+ m_i:=Z(G_i)+a_i+a_{i+1},\qquad (m_0,m_1,m_2)=(m_L,m,m_R).
+\end{equation}
+The period of each charged class is then
+\begin{equation}
+\label{GE-IX-A-5-bridge-mass}
+ Z(G_i+\ell F_i+rF_{i+1})=m_i+(2\ell-1)a_i+(2r-1)a_{i+1}.
+\end{equation}
+The midpoint can be recovered from the four charged periods without
+knowing which one was called the bridge. Averaging over the two
+root shifts cancels both electric charges:
+\begin{equation}
+ \frac14\sum_{\ell,r=0}^1
+ Z(G_i+\ell F_i+rF_{i+1})=m_i,
+ \qquad
+ \frac14\sum_{\ell,r=0}^1(-1+2\ell,-1+2r)=(0,0).
+\end{equation}
+This explains the use of a signed midpoint. A physical BPS mass is
+the magnitude of the relevant central charge. Taking absolute
+values before averaging would lose its linear dependence on the
+bare mass and Coulomb variables. We use one common additive lift
+for this calculation, and take magnitudes only when discussing
+threshold sizes.
+At the middle strip the last two terms both depend on the
+vacuum. At the left strip, the term $(2\ell-1)a_0$ instead
+distinguishes two masses for doublets at node~1. The right
+strip works the same way. Thus the five signed bare masses,
+in a local frame that orders the end eigenvalues, are
+\begin{equation}
+\label{GE-IX-A-5-masses}
+ m_L+a_0,\quad m_L-a_0,\quad m,\quad m_R+a_3,\quad m_R-a_3.
+\end{equation}
+For example the four left-junction periods are
+\begin{equation}
+ (m_L-a_0)-a_1,\quad(m_L-a_0)+a_1,\quad
+ (m_L+a_0)-a_1,\quad(m_L+a_0)+a_1 .
+\end{equation}
+Regrouping them into the two pairs with the same parenthesis gives
+two doublets of node~1. Each pair changes with $a_1$ in precisely
+the manner required by its electric weights, while its
+parenthesis stays fixed. At the center there is no external
+doublet splitting to hold fixed: both $a_1$ and $a_2$ are vacuum
+coordinates and only the common midpoint $m$ is a bare mass.
+The holomorphic root separation $\delta$ in
+\eqref{GE-IX-A-5-slice} locates the collision. These Kähler
+combinations are the parameters that move the charged masses.
+
+For a real chamber, take $a_0,a_1,a_2,a_3=(1,2,3,4)$ and
+$m_L,m,m_R=(11,13,17)$ in a common mass unit. In particular
+\begin{equation}
+ (Z(G_0),Z(G_1),Z(G_2))=(8,8,10),\qquad
+ (m_L\pm a_0,\ m,\ m_R\pm a_3)=(12,10,13,21,13).
+\end{equation}
+Every root and bridge period is positive. With positive section
+actions this is inside the real Kähler chamber of the chosen
+fan. Although one left mass and the right masses enter
+different sectors, the test for all of them is the same:
+their midpoint and fixed splitting, not a raw bridge period.
+
+The section periods need the same separation between gauge motion and fixed boundary data.
+The charges of $F_j$ and $B_j$ under the two compact divisors
+are both $2\delta_{ij}$, by \eqref{GE-IX-A-5-F} and
+\eqref{GE-IX-A-5-B}. Thus the section alone has a compact
+variation. Choose instead the action of the class
+\begin{equation}
+\label{GE-IX-A-5-K}
+ K_i=B_i-F_i,\qquad E_j\cdot K_i=0\quad (i,j=1,2).
+\end{equation}
+This difference is a period coordinate; we do not need
+an effective representative of $K_i$. The masses in
+\eqref{GE-IX-A-5-masses} have the same property. For example
+the two charges of the middle mass combination cancel:
+\begin{equation}
+ q\!\left(G_1+\tfrac12(F_1+F_2)\right)
+  =(-1,-1)+\tfrac12\bigl((2,0)+(0,2)\bigr)=(0,0).
+\end{equation}
+The outside combinations cancel the one compact charge at
+that junction. The extra half-fiber terms involving $F_0$
+or $F_3$ change only the fixed end splitting.
+
+The compact variations change the root periods with diagonal
+pairing $E_i\cdot F_j=-2\delta_{ij}$. The five masses and
+the two $T_{K_i}$ are independent complementary coordinates:
+the change from $(m_L,a_0)$ to $(m_L+a_0,m_L-a_0)$ has
+determinant $-2$, and the right pair contributes another
+factor of $-2$. The remaining transformations only reorder
+or shift variables. In particular, vary $a_1$ by $\Delta$
+at fixed $a_2$ and fixed backgrounds. The raw periods move as
+\begin{equation}
+\label{GE-IX-A-5-variation}
+ \Delta Z(F_1)=2\Delta,\qquad
+ \Delta Z(G_0)=\Delta Z(G_1)=-\Delta,\qquad
+ \Delta T_{B_1}=2\epsilon\Delta .
+\end{equation}
+The mass and $T_{K_1}$ shifts cancel. One can also invert the entire
+map, which shows explicitly that the two coupling coordinates do
+not impose a relation among the five masses. Write
+$\mu_{L\pm}=m_L\pm a_0$ and $\mu_{R\pm}=m_R\pm a_3$. Then
+\begin{align}
+ a_0&=\frac{\mu_{L+}-\mu_{L-}}2,&
+ m_L&=\frac{\mu_{L+}+\mu_{L-}}2,\\
+ a_3&=\frac{\mu_{R+}-\mu_{R-}}2,&
+ m_R&=\frac{\mu_{R+}+\mu_{R-}}2,\\
+ Z(F_i)&=2a_i,&
+ Z(G_i)&=m_i-a_i-a_{i+1},\\
+ T_{B_i}&=T_{K_i}+2\epsilon a_i,&&i=1,2 .
+ \label{GE-IX-A-5-inverse-map}
+\end{align}
+The end eigenvalue ordering chooses a local cover of the mass
+space. Exchanging the two eigenvalues exchanges $\mu_{L+}$ and
+$\mu_{L-}$, or their right counterparts. The factors of one half
+in this inverse map are appropriate for continuous parameter
+coordinates; they do not identify a primitive integral charge basis.
+
+For a simultaneous Coulomb motion, keep all backgrounds fixed and
+take $(\delta a_1,\delta a_2)=(1/2,-1/3)$ in a common mass unit.
+The raw periods respond as follows:
+\begin{align}
+ (\delta Z(F_0),\delta Z(F_1),\delta Z(F_2),\delta Z(F_3))
+   &=(0,1,-2/3,0),\\
+ (\delta Z(G_0),\delta Z(G_1),\delta Z(G_2))
+   &=(-1/2,-1/6,1/3),\\
+ (\delta T_{B_1},\delta T_{B_2})
+   &=\epsilon(1,-2/3).
+ \label{GE-IX-A-5-two-variation}
+\end{align}
+For the central mass the cancellation is
+$-1/6+(1-2/3)/2=0$; at each end the analogous cancellation
+uses the adjacent half-fiber. The section and root changes also
+cancel in $T_K$. These are tangent directions to the linear
+parameter chart; when used for an actual motion in the chosen real
+resolution, their amplitude must keep its effective wall areas positive.
+
+A change of a single bare mass looks different. At fixed Coulomb
+variables, choose $\delta m_L=\delta a_0=\eta$ and keep the
+other backgrounds unchanged. Then
+\begin{equation}
+ \delta\mu_{L+}=2\eta,\qquad\delta\mu_{L-}=0,
+ \qquad\delta Z(F_0)=2\eta,\qquad\delta Z(G_0)=0 .
+\end{equation}
+The lower left bridge period happens to stay fixed while one
+physical bare mass changes. Together with
+\eqref{GE-IX-A-5-variation}, this gives two reasons not to
+identify a raw bridge area with a bare mass: it can move under
+a pure Coulomb variation and can stay fixed under a mass variation.
+A compact curve period
+can therefore enter a background parameter: the distinction
+is which combinations pair with compact divisor variations.
+We use the ordinary local gauge sector in which the two compact
+directions give retained normalizable Coulomb modes and the
+other seven coordinates are prescribed boundary data.
+The intersection calculation identifies the variations, without
+an analytic classification of normalizable modes on the threefold.
+
+\begin{figure}[htbp]
+\centering
+\input{chapter-XI.5/figures/parameters.tex}
+\caption{The same four-column geometry written as an engineered
+gauge quiver. Circles denote the two gauge sectors; squares denote
+the end doublets held as flavor backgrounds. The three edges come
+from the three junctions. The masses above the edges stay fixed
+under the two compact variations. Each circle has its own Coulomb
+variable and its own independently chosen bare coordinate.}
+\label{GE-IX-A-5-fig-parameters}
+\end{figure}
+
+We can now compare these neutral coordinates with the weak gauge couplings.
+In the leading reduction of Chapter~3, the inverse squared
+coupling is the physical area of the base divided by $g_6^2$.
+Using a section $B_i$ to measure the base in the collapse
+metric and the fundamental trace convention gives
+\begin{equation}
+\begin{aligned}
+ A_i&=2\pi\alpha'\operatorname{Re}T_{B_i},\qquad
+ g_6^2=2(2\pi)^3\alpha',\\
+ \frac{8\pi^2}{g_i^2}
+   &=\frac{8\pi^2 A_i}{g_6^2}
+     =\frac{A_i}{2\pi\alpha'}=\operatorname{Re}T_{B_i} .
+\end{aligned}
+\label{GE-IX-A-5-action}
+\end{equation}
+The theta angle in this lift is $\theta_i=-\operatorname{Im}T_{B_i}$.
+Thus the leading bare coordinate has the action and phase
+\begin{equation}
+\label{GE-IX-A-5-fugacity}
+ Q_{B_i}=e^{i\theta_i-8\pi^2/g_i^2},\qquad
+ \tau_i=\frac{\theta_i}{2\pi}+\frac{4\pi i}{g_i^2}.
+\end{equation}
+At this order $Q_{B_i}=e^{2\pi i\tau_i}$; finite weak matching
+can change the coordinates. It is not a formula for the
+effective photon period matrix.
+
+Keep the seven finite fiber quantities in mass units and take
+$\epsilon\to0$. The two independently adjustable base actions
+can stay large and fixed, so both gauge couplings stay weak
+and finite. The shift from the effective section to the
+fixed boundary coordinate vanishes in this limit:
+\begin{equation}
+\label{GE-IX-A-5-base-shift}
+ T_{B_i}=T_{K_i}+T_{F_i},\qquad
+ Q_{K_i}=Q_{B_i}e^{T_{F_i}},\qquad T_{F_i}=2\epsilon a_i\to0 .
+\end{equation}
+At nonzero $\epsilon$ the distinction is already measurable in
+the coordinates. A Coulomb variation with fixed $T_{K_i}$ gives
+\begin{equation}
+ \delta\log Q_{K_i}=0,\qquad
+ \delta\log Q_{B_i}=-2\epsilon\,\delta a_i,
+ \qquad
+ \frac{Q_{K_i}}{Q_{B_i}}
+      =1+2\epsilon a_i+O(\epsilon^2a_i^2).
+\end{equation}
+The correction is small at fixed mass-normalized $a_i$ because
+$\epsilon$ has units of inverse mass. In contrast, the base
+action can remain a fixed positive dimensionless number. For
+two arbitrary weak choices $L_1,L_2\gg1$ in the real slice,
+\begin{equation}
+ \operatorname{Re}T_{K_1}=L_1,\quad
+ \operatorname{Re}T_{K_2}=L_2
+ \quad\Longrightarrow\quad
+ \operatorname{Re}T_{B_i}=L_i+2\epsilon a_i,
+ \qquad |Q_{B_i}|\longrightarrow e^{-L_i}.
+\end{equation}
+Neither equation constrains the other base action or the five
+masses. This is the local independence required to turn off one
+gauge interaction while preserving the other.
+Figure~\ref{GE-IX-A-5-fig-parameters} summarizes the
+two Coulomb variables, five masses, and two couplings.
+The physical area $A_i$ tends to zero for a fixed action,
+even if that action is numerically large in string units.
+For an isolated four-dimensional theory, we still require
+the controlled base metric and heavy or decoupled unwanted
+modes of the local limit. These scale conditions are distinct
+from counting the adjustable periods. We can now check which
+couplings may remain finite without introducing a strong scale.
+
+\section{Balance the running at both nodes}
+\label{GE-IX-A-5-balance}
+
+Why does a single bifundamental supply two flavors to each
+node? The gauge field at one end acts on one index of the
+hypermultiplet, while the other index gives a multiplicity.
+The one-loop calculation measures this multiplicity with a
+trace, so the same weight table that fixed the masses also
+fixes the screening.
+
+Take the one-loop convention
+\begin{equation}
+\label{GE-IX-A-5-beta-def}
+ \mu\frac{dg_i}{d\mu}=-\frac{b_i g_i^3}{16\pi^2},\qquad
+ b_i=2T(\mathrm{adj})-\sum_{\text{full hypers }R}2T(R),
+ \qquad T(\mathrm{fund})=\tfrac12 .
+\end{equation}
+In $SU(2)$, the fundamental coroot is $H=\operatorname{diag}(1,-1)$,
+so $T(R)=\operatorname{tr}_R H^2/4$. For the vector multiplet,
+the roots $\pm2$ and the zero Cartan weight give
+$\operatorname{tr}_{\mathrm{adj}} H^2=8$. The four bridge
+weights in \eqref{GE-IX-A-5-weights} have charge of
+magnitude one at either node, so they give
+$\operatorname{tr}_{(\mathbf2,\mathbf2)}H_i^2=4$.
+A fundamental contributes $\operatorname{tr}_{\mathbf2}H^2=2$.
+Therefore
+\begin{equation}
+\label{GE-IX-A-5-balanced}
+ b_i=\frac{8}{2}-\frac{4}{2}-2\frac{2}{2}=4-2-2=0,
+ \qquad i=1,2 .
+\end{equation}
+There is one central edge in Figure~\ref{GE-IX-A-5-fig-parameters},
+but its trace contribution
+equals that of two fundamental hypers for each node.
+The two chiral components of each full hyper are already
+accounted for in \eqref{GE-IX-A-5-beta-def}.
+
+For $SU(N_1)\times SU(N_2)$ with one full bifundamental,
+$H_1$ acts as $H_1\otimes 1$ on the representation.
+Its trace square factors:
+\begin{equation}
+ \operatorname{tr}_{\mathbf N_1\otimes\overline{\mathbf N}_2}
+             (H_1\otimes 1)^2
+       = N_2\operatorname{tr}_{\mathbf N_1}H_1^2 .
+\end{equation}
+With $f_1,f_2$ full end fundamentals and
+$T(\mathrm{adj}_{SU(N_i)})=N_i$, the general two-node calculation is
+\begin{equation}
+\label{GE-IX-A-5-beta-general}
+ b_1=2N_1-N_2-f_1,\qquad b_2=2N_2-N_1-f_2 .
+\end{equation}
+
+Two changes illustrate what balance requires. First give one
+left fundamental a mass above the observation scale while the
+other hypers remain light there. The central edge still supplies
+two flavors on each side. The left count falls to three and
+the right count remains four, so $(b_1,b_2)=(1,0)$ in this
+energy window. A related fan comparison lowers the outer
+left column height from two to one, giving $(1,2,2,2)$.
+The first junction now has $uv=st^2$ and only one end
+weight on the height-one side. This is a separate geometry
+with the smaller matter content. In the one-loop weak
+description, a positive $b$ means that increasing the
+observation scale decreases the bare fugacity:
+\begin{equation}
+ \mu\frac{d}{d\mu}\frac{8\pi^2}{g^2}=b,\qquad
+ |Q(\mu)|\ \propto\ (\Lambda/\mu)^b\qquad (b>0).
+\end{equation}
+This fixes the sign of the suppression without identifying
+the threshold matching between the two string geometries.
+
+The energy window matters in this comparison. Let $M_H$ be the
+heavy left mass, and suppose the observation scale is above all
+the other charged thresholds and well below $M_H$, inside a weak
+four-dimensional regime. Above $M_H$ the original four-flavor
+count applies. Below it the left node has lost one unit of
+screening:
+\begin{equation}
+\begin{array}{c|cc}
+ \text{weak energy window}&b_1&b_2\\ \hline
+ \mu\gg M_H&0&0\\
+ \text{other thresholds}\ll\mu\ll M_H&1&0
+\end{array}
+\end{equation}
+The inequalities refer to threshold magnitudes, not signed central
+charges. Choose two scales $\mu_1<\mu_2$ inside the second window.
+Integrating the stated one-loop equation gives
+\begin{equation}
+ \frac{8\pi^2}{g_1^2(\mu_2)}-\frac{8\pi^2}{g_1^2(\mu_1)}
+    =\log\frac{\mu_2}{\mu_1},\qquad
+ \frac{|Q_1(\mu_2)|}{|Q_1(\mu_1)|}=\frac{\mu_1}{\mu_2}.
+\end{equation}
+The second node has zero logarithmic running in this window.
+These equations compare two scales of the same weak effective
+theory. A finite-mass threshold trajectory has more information
+than lowering a column height, which specifies a second local
+geometry. The common index is the quantity established by this
+comparison.
+
+Changing the neighbor rank changes this same trace multiplicity.
+We next reconstruct such a geometry and follow its additional root.
+
+\section{Change the ranks and rebuild the weights}
+\label{GE-IX-A-5-rank-section}
+
+Next take $N_1=2$, $N_2=3$. Keeping two end fundamentals on
+each side would give $(b_1,b_2)=(-1,2)$. To keep both nodes
+balanced, \eqref{GE-IX-A-5-beta-general} instead requires
+\begin{equation}
+\label{GE-IX-A-5-rank-comparison}
+ f_1=4-3=1,\qquad f_2=6-2=4 .
+\end{equation}
+The heights $(1,2,3,4)$ give these numbers in the same
+grouped strip construction. This is a useful transfer of the
+method: both the root system at the second node and the end
+multiplicities change. We can follow the geometry before
+using the quiver index.
+
+Use the rays $(i,j,1)$ with $0\leq j\leq i+1$. For a strip
+with left height $h$ and right height $k$, the triangles are
+$(L_j,L_{j+1},R_0)$ for $0\leq j<h$ and
+$(L_h,R_j,R_{j+1})$ for $0\leq j<k$. Hence this finite
+example has
+\begin{equation}
+ \#\{\text{rays}\}=2+3+4+5=14,\qquad
+ \#\{\text{triangles}\}=3+5+7=15 .
+\end{equation}
+The triangles are again unimodular and are lower faces of the
+same lifting function used above, evaluated on these points.
+Only the vertical points strictly inside the polygon give
+compact divisors:
+\begin{equation}
+ D_{1,1},\quad D_{2,1},\quad D_{2,2},\qquad
+ \dim\mathcal C=(2-1)+(3-1)=3 .
+\end{equation}
+Here $\mathcal C$ denotes the Coulomb parameter space in the
+ordinary gauge-sector boundary choice. The two interior base
+curves remain compact. The root ranks have changed, rather than
+the number of gauge factors.
+
+The semigroup derivation of \eqref{GE-IX-A-5-binomial} works
+strip by strip. Its three equations now read
+\begin{equation}
+ uv=st^2,\qquad uv=s^2t^3,\qquad uv=s^3t^4,
+ \label{GE-IX-A-5-neighbor-charts}
+\end{equation}
+where $s,t$ are local coordinates in each respective base patch.
+For example the middle transverse slice is
+$uv=z^2(z+\delta)^3$. Away from the collision its two root
+clusters have types $A_1$ and $A_2$; at the collision the
+combined type is $A_4$. The off-block roots carry a doublet
+index of the first factor and a three-valued index of the second.
+
+It is instructive to recover those six weights from the resolved
+curves. Call the left simple-root row $F$, the two right rows
+$R_1,R_2$, and the bridge row $G$. Against the three compact
+divisors, with the same sign convention as before,
+\begin{equation}
+ q(F)=(2,0,0),\quad q(R_1)=(0,2,-1),\quad
+ q(R_2)=(0,-1,2),\quad q(G)=(-1,-1,0).
+\end{equation}
+The six off-block classes and weights are therefore
+\begin{equation}
+ \begin{array}{c|ccc}
+  &G&G+R_1&G+R_1+R_2\\ \hline
+  q&(-1,-1,0)&(-1,1,-1)&(-1,0,1)\\
+  q(\,\cdot+F)&(1,-1,0)&(1,1,-1)&(1,0,1)
+ \end{array}
+ \label{GE-IX-A-5-neighbor-weights}
+\end{equation}
+The three right pairs $(-1,0),(1,-1),(0,1)$ sum to zero
+and are connected by the $A_2$ simple roots. The first charge
+is $\pm1$ independently. This recovers the off-block
+$(\mathbf2,\overline{\mathbf3})$ weight set, up to a choice
+of which conjugate orientation is named first.
+
+The mass calculation has the same midpoint interpretation.
+Let $c=Z(R_1)$ and $d=Z(R_2)$, and choose the ordered right
+eigenvalues
+\begin{equation}
+ \lambda_0=-\frac{2c+d}{3},\qquad
+ \lambda_1=\frac{c-d}{3},\qquad
+ \lambda_2=\frac{c+2d}{3} .
+\end{equation}
+Their sum is zero and their successive differences are $c,d$.
+With $2a=Z(F)$, define the middle mass by
+$Z(G)=m-a+\lambda_0$. The six periods become
+\begin{equation}
+ Z(G+\ell F+\text{right root shifts})
+     =m+(2\ell-1)a+\lambda_r,
+ \qquad \ell=0,1,\quad r=0,1,2 .
+\end{equation}
+Their average is $m$. The extra right root therefore adds a
+Coulomb coordinate and a third weight, without adding a second
+bifundamental bare mass.
+
+Finally evaluate the index in this changed representation.
+For the $SU(2)$ coroot, the six squared charges sum to six;
+for either simple $SU(3)$ coroot they sum to four. Since
+the corresponding fundamental trace is two in each case,
+the full bifundamental contributes three units of screening
+at node~1 and two at node~2. The end heights supply one
+and four full fundamentals, respectively, so
+\begin{equation}
+ b_1=4-3-1=0,\qquad b_2=6-2-4=0,\qquad
+ n_{\mathrm{mass}}=1+1+4=6 .
+\end{equation}
+The last sum counts the left end mass, one middle mass,
+and four right end masses. This worked comparison shows
+which geometric inputs must change to rebalance the ranks.
+It establishes the finite construction and its conditional
+index arithmetic, without classifying other rank assignments.
+We can now follow these six bridge periods into the weak
+Coulomb response of the same theory.
+
+\section{Follow the six weights into the photon response}
+\label{GE-IX-A-5-response}
+
+The changed-rank example gives more than a new flavor count.
+A bridge particle couples to photons from both gauge factors.
+How does its mass change the response of those photons when
+we move either Coulomb expectation value? We can answer this
+in the same $SU(2)\times SU(3)$ theory, using the six periods
+we have just constructed. The calculation retains one left
+end hypermultiplet and four right end hypermultiplets.
+
+Work in a weak electric Coulomb patch where all charged
+particles to be removed from the photon action have nonzero
+masses. The external photon momentum must be below those
+masses. We calculate the perturbative two-derivative response;
+instanton corrections remain small in the chosen patch and
+are not included here. The geometry has already supplied the
+linear charges and mass parameters. The further physical input
+is the one-loop determinant of a charged full hypermultiplet.
+Its dependence on a central charge $z$ is proportional to
+$z^2\log z^2$. Differentiating twice measures how the charged
+particle changes the photon kinetic term.
+
+Use the dimension-one electric coordinates
+\begin{equation}
+ X=(a,c,d),\qquad
+ \lambda_0=-\frac{2c+d}{3},\quad
+ \lambda_1=\frac{c-d}{3},\quad
+ \lambda_2=\frac{c+2d}{3},\qquad
+ z_{sr}=m+sa+\lambda_r,
+ \label{GE-IX-A-5-response-periods}
+\end{equation}
+where $s=\pm1$ and $r=0,1,2$. The parameters $c,d$ are
+simple-root periods of the right node. They are not its
+components along the two fundamental coroots. If these
+components are $b_1,b_2$, then
+\begin{equation}
+ \begin{pmatrix}c\\d\end{pmatrix}
+ =\begin{pmatrix}2&-1\\-1&2\end{pmatrix}
+   \begin{pmatrix}b_1\\b_2\end{pmatrix},\qquad
+ (\lambda_0,\lambda_1,\lambda_2)=(-b_1,b_1-b_2,b_2).
+ \label{GE-IX-A-5-response-chart}
+\end{equation}
+Thus the integral charges displayed in
+\eqref{GE-IX-A-5-neighbor-weights} become rational gradients
+when the independent variables are $c,d$. Define
+\begin{equation}
+ v_0=\frac13(-2,-1),\qquad
+ v_1=\frac13(1,-1),\qquad
+ v_2=\frac13(1,2),\qquad
+ w_{sr}=\partial_Xz_{sr}=(s,v_r).
+ \label{GE-IX-A-5-response-gradients}
+\end{equation}
+These gradients specify a coordinate response. The primitive
+charge normalization is still the integral coroot normalization
+used earlier.
+
+To fix the finite quadratic convention, let $\mu$ be a
+positive reference mass and use the local holomorphic function
+\begin{equation}
+ f(z)=z^2\left[\log\frac{z^2}{\mu^2}-3\right],\qquad
+ f'(z)=2z\left[\log\frac{z^2}{\mu^2}-2\right],\qquad
+ f''(z)=2\log\frac{z^2}{\mu^2}.
+ \label{GE-IX-A-5-threshold-function}
+\end{equation}
+Choose logarithm branches on a simply connected patch that
+excludes the charged thresholds. The subtraction differs from
+$z^2\log(z^2/\mu^2)$ by a quadratic term. Its advantage is
+that the second derivative contains only the logarithm.
+We count one full hypermultiplet over the six weights of its
+representation. Adding the conjugate weights a second time
+would double its screening contribution.
+
+We can place this bridge term inside the complete weak theory.
+Call the left end mass $M_L$, and choose orientations of the
+four right end masses $M_A$, $A=1,\ldots,4$, so that their
+periods are $M_A+\lambda_r$. The vector root periods and
+hypermultiplet periods are
+\begin{equation}
+ \begin{split}
+ \mathcal R&=\{\pm2a,\ \pm c,\ \pm d,\ \pm(c+d)\},\\
+ \mathcal H&=\{M_L\pm a\}\ \cup\ \{z_{sr}\}_{s,r}
+                  \ \cup\ \{M_A+\lambda_r\}_{A,r}.
+ \end{split}
+ \label{GE-IX-A-5-complete-thresholds}
+\end{equation}
+With $\tau_i^{\rm UV}$ the weak nonabelian couplings, the
+perturbative prepotential in this convention is
+\begin{equation}
+ \mathcal F_{\rm pert}
+ =\tau_1^{\rm UV}a^2
+    +\frac{\tau_2^{\rm UV}}2\sum_r\lambda_r^2
+    -\frac1{8\pi i}\sum_{\rho\in\mathcal R}f(\rho)
+    +\frac1{8\pi i}\sum_{h\in\mathcal H}f(h).
+ \label{GE-IX-A-5-complete-prepotential}
+\end{equation}
+The root sum includes both signs. The hypermultiplet sum
+includes each representation weight once. The Coulomb photon
+matrix is $\tau_{IJ}^{\rm eff}=\partial_I\partial_J\mathcal F$.
+Already the tree term gives $\tau_{aa}^{\rm tree}=2\tau_1^{\rm UV}$,
+so the three-coordinate Hessian is not the pair of bare
+nonabelian couplings.
+
+Only the bridge can give a mixed derivative between $a$ and
+the right coordinates. Its contribution follows directly:
+\begin{equation}
+ \mathcal F_{\rm br}=\frac1{8\pi i}\sum_{s,r}f(z_{sr}),\qquad
+ \tau_{IJ}^{\rm br}=\frac1{4\pi i}
+        \sum_{s,r}w_{sr,I}w_{sr,J}\log\frac{z_{sr}^2}{\mu^2}.
+ \label{GE-IX-A-5-bridge-hessian}
+\end{equation}
+This is a contribution to the full kinetic matrix, rather
+than a positive metric on its own. In a sufficiently weak
+patch the positive tree inverse couplings dominate the full
+metric.
+
+For an explicit matrix, introduce the sum and difference of
+the two logarithms associated with each right weight:
+\begin{equation}
+ L_r^\pm=\log\frac{(m\pm a+\lambda_r)^2}{\mu^2},\qquad
+ S_r=L_r^++L_r^-,\qquad A_r=L_r^+-L_r^-.
+ \label{GE-IX-A-5-log-pairs}
+\end{equation}
+Writing $D=4\pi i\,\tau^{\rm br}$, the three first-row entries
+are
+\begin{equation}
+ D_{aa}=S_0+S_1+S_2,\qquad
+ D_{ac}=\frac{-2A_0+A_1+A_2}{3},\qquad
+ D_{ad}=\frac{-A_0-A_1+2A_2}{3}.
+ \label{GE-IX-A-5-cross-response}
+\end{equation}
+The remaining symmetric block is
+\begin{equation}
+ \begin{pmatrix}D_{cc}&D_{cd}\\D_{cd}&D_{dd}\end{pmatrix}
+ =\frac19
+ \begin{pmatrix}
+ 4S_0+S_1+S_2&2S_0-S_1+2S_2\\
+ 2S_0-S_1+2S_2&S_0+S_1+4S_2
+ \end{pmatrix}.
+ \label{GE-IX-A-5-right-response}
+\end{equation}
+For example, the coefficient $-2/3$ in $D_{ac}$ is the
+$c$-gradient of the period of the first bridge weight. The
+matrix therefore keeps the specific curve information that
+was lost when we reduced the same representation to a single
+flavor multiplicity. We next ask which part of this matrix
+can run with a common reference scale.
+
+\section{Separate finite mixing from logarithmic running}
+\label{GE-IX-A-5-finite-mixing}
+
+The beta coefficients vanished at both nodes. Does this make
+their Coulomb photons independent? The response above shows
+why it does not. A beta coefficient measures the coefficient
+of a common scale logarithm. The finite logarithms also compare
+six different particle masses.
+
+The useful trace is now a matrix of second moments. Regard
+$v_r$ as a column vector and set
+\begin{equation}
+ V=\sum_{r=0}^2v_rv_r^T
+   =\frac13\begin{pmatrix}2&1\\1&2\end{pmatrix},\qquad
+ \sum_rv_r=0.
+ \label{GE-IX-A-5-right-moment}
+\end{equation}
+For the six bridge gradients, the sum over $s=\pm1$ gives
+\begin{equation}
+ G_{\rm br}=\sum_{s,r}w_{sr}w_{sr}^T
+ =\begin{pmatrix}
+ 6&0&0\\0&4/3&2/3\\0&2/3&4/3
+ \end{pmatrix},\qquad
+ \mu\partial_\mu D=-2G_{\rm br}.
+ \label{GE-IX-A-5-bridge-moment}
+\end{equation}
+In particular the mixed common-scale terms vanish. The factor
+$s$ in $w_a$ cancels between the two left weights at each
+fixed $r$. This cancellation does not require the right
+trace constraint. Tracelessness will instead remove a
+subleading mixed term in the large-mass limit below.
+
+For comparison, taking gradients of the root and end periods
+in \eqref{GE-IX-A-5-complete-thresholds} yields
+\begin{equation}
+ G_{\rm vec}=
+ \begin{pmatrix}8&0&0\\0&4&2\\0&2&4\end{pmatrix},\qquad
+ G_{\rm end}=
+ \begin{pmatrix}2&0&0\\0&8/3&4/3\\0&4/3&8/3\end{pmatrix}.
+ \label{GE-IX-A-5-other-moments}
+\end{equation}
+The upper entry of $G_{\rm end}$ comes from one left
+fundamental. Its right block is $4V$, from four right
+fundamentals. Thus the complete scale-dependent Coulomb
+response cancels:
+\begin{equation}
+ G_{\rm vec}-G_{\rm br}-G_{\rm end}=0,\qquad
+ \mu\partial_\mu\tau^{\rm 1-loop}_{IJ}=0.
+ \label{GE-IX-A-5-full-scale-cancellation}
+\end{equation}
+This is the matrix form of $b_1=4-3-1=0$ and
+$b_2=6-2-4=0$. The prepotential can still have a
+scale-dependent term involving only fixed masses. Such a
+term has zero Coulomb Hessian.
+
+Finite mixing survives because the paired masses are unequal.
+Take a common mass unit and choose
+\begin{equation}
+ a=1,\qquad c=d=3,\qquad m=8,\qquad
+ (\lambda_0,\lambda_1,\lambda_2)=(-3,0,3).
+ \label{GE-IX-A-5-response-example}
+\end{equation}
+The six bridge periods and three logarithmic differences are
+\begin{equation}
+ \begin{split}
+ (z_{-0},z_{-1},z_{-2})&=(4,7,10),\qquad
+ (z_{+0},z_{+1},z_{+2})=(6,9,12),\\
+ (A_0,A_1,A_2)&=\left(\log\frac94,
+                       \log\frac{81}{49},
+                       \log\frac{36}{25}\right).
+ \end{split}
+ \label{GE-IX-A-5-response-numbers}
+\end{equation}
+Inserting these values in \eqref{GE-IX-A-5-cross-response}
+gives
+\begin{equation}
+ \begin{split}
+ D_{ac}&=\frac13\log\left[
+       \left(\frac49\right)^2\frac{81}{49}\frac{36}{25}\right]
+             \simeq-0.25152949,\\
+ D_{ad}&=\frac13\log\left[
+       \frac49\frac{49}{81}\left(\frac{36}{25}\right)^2\right]
+             \simeq-0.19475762.
+ \end{split}
+ \label{GE-IX-A-5-finite-cross-example}
+\end{equation}
+These numbers compare mass ratios and contain no $\mu$.
+The end hypers and vectors cannot cancel them, since their
+periods each depend on only one gauge node. A vanishing beta
+coefficient has removed the common running, while the
+bifundamental still communicates a finite response between
+the two Coulomb sectors.
+
+The same matrix identifies which photon combination responds
+when one bridge particle becomes light. For instance, keep
+$a=1,c=2,d=5$ and set $m=4+h$, with $h>0$. Then
+\begin{equation}
+ (z_{-0},z_{-1},z_{-2},z_{+0},z_{+1},z_{+2})
+       =(h,h+2,h+7,h+2,h+4,h+9).
+ \label{GE-IX-A-5-one-light-path}
+\end{equation}
+Only the first period tends to zero. Its gradient is
+$w_*=(-1,-2/3,-1/3)^T$, so the singular contribution is
+\begin{equation}
+ \tau^{\rm br}_{\rm sing}
+   =\frac{w_*w_*^T}{4\pi i}\log\frac{h^2}{\mu^2},\qquad
+ w_*w_*^T=
+ \begin{pmatrix}1&2/3&1/3\\2/3&4/9&2/9\\1/3&2/9&1/9\end{pmatrix}.
+ \label{GE-IX-A-5-light-bilinear}
+\end{equation}
+This rank-one charge bilinear acts only on the combination
+$w_*^T\delta X$. The two independent tangent directions
+\begin{equation}
+ \delta X_1=(-2/3,1,0)^T,\qquad
+ \delta X_2=(-1/3,0,1)^T,\qquad
+ w_*^T\delta X_1=w_*^T\delta X_2=0
+ \label{GE-IX-A-5-light-kernel}
+\end{equation}
+leave the light central charge unchanged to first order and
+have no logarithmically singular response from this particle.
+The bilinear is not normalized as an idempotent projector;
+its coefficient is fixed by the charged determinant.
+The formula describes the approach to a perturbative hyper
+threshold with the other charged masses separated. For the
+photon-only action along the approach, its external momentum
+must also obey $p_{\rm ext}\ll h$. At $h=0$ the light hyper
+must be retained as an additional field.
+
+\section{Remove a massive bridge at fixed dynamical scales}
+\label{GE-IX-A-5-heavy-bridge}
+
+We can now follow an actual mass-removal trajectory instead
+of comparing two flavor counts. Increase $m$ while keeping
+$a,c,d$ and all end masses finite. Both signs at every right
+weight then become heavy. Which bare couplings must change
+if the two remaining gauge theories are to have fixed
+low-energy scales?
+
+Write $\delta_{sr}=sa+\lambda_r$ and take $m>0$ much larger
+than all fixed splittings. The threshold expansion is
+\begin{equation}
+ \log\frac{(m+\delta_{sr})^2}{\mu^2}
+ =\log\frac{m^2}{\mu^2}
+       +\frac{2\delta_{sr}}m-\frac{\delta_{sr}^2}{m^2}
+       +O(m^{-3}).
+ \label{GE-IX-A-5-heavy-log}
+\end{equation}
+For the mixed row, summing the two signs first gives
+\begin{equation}
+ \sum_s s=0,\qquad
+ \sum_s s\delta_{sr}=2a,\qquad
+ \sum_s s\delta_{sr}^2=4a\lambda_r.
+ \label{GE-IX-A-5-heavy-moments}
+\end{equation}
+The common logarithm cancels by the first identity. The
+$1/m$ term is proportional to $\sum_rv_r=0$. The next term
+therefore gives the leading communication between the nodes:
+\begin{equation}
+ \begin{pmatrix}D_{ac}\\D_{ad}\end{pmatrix}
+ =-\frac{4a}{m^2}\sum_r\lambda_rv_r+O(m^{-3})
+ =-\frac{4a}{3m^2}
+       \begin{pmatrix}2c+d\\c+2d\end{pmatrix}+O(m^{-3}).
+ \label{GE-IX-A-5-heavy-cross}
+\end{equation}
+The finite mixed response thus vanishes as the bridge is
+removed. This limit holds at fixed roots. A correlated
+motion that keeps one $m+sa+\lambda_r$ finite would retain
+that charged field and give a different low-energy theory.
+
+The diagonal logarithms remain as thresholds in the two
+separate gauge couplings. The relevant quadratic moment is
+\begin{equation}
+ \sum_{s,r}\delta_{sr}^2
+       =6a^2+2\sum_r\lambda_r^2,
+ \qquad
+ \sum_r\lambda_r^2=\frac23(c^2+cd+d^2).
+ \label{GE-IX-A-5-heavy-diagonal}
+\end{equation}
+It contains no mixed node term. The coefficients reproduce
+three lost fundamentals for $SU(2)$ and two for $SU(3)$.
+After removing the bridge, the remaining beta coefficients are
+\begin{equation}
+ b_1^{\rm IR}=2\cdot2-1=3,\qquad
+ b_2^{\rm IR}=2\cdot3-4=2.
+ \label{GE-IX-A-5-heavy-beta}
+\end{equation}
+The two end sectors have stayed in place. They become the
+one-flavor $SU(2)$ and four-flavor $SU(3)$ theories, with
+vanishing bridge mixing at the renormalizable level.
+
+To turn these coefficients into a scale trajectory, use
+$S_i=8\pi^2/g_i^2$ and the one-loop equation already fixed
+in \eqref{GE-IX-A-5-beta-def}. Differentiating $S_i$ gives
+\begin{equation}
+ \frac{dS_i}{d\log\mu}
+ =-\frac{16\pi^2}{g_i^3}
+       \frac{dg_i}{d\log\mu}=b_i^{\rm IR},\qquad
+ S_i(\mu)-S_i(m)=b_i^{\rm IR}\log\frac\mu m.
+ \label{GE-IX-A-5-matching-integral}
+\end{equation}
+Define a weak one-loop matching convention at the heavy mass
+and keep its phase fixed. For zero theta, exponentiating the
+last equation yields
+\begin{equation}
+ q_i^{\rm IR}(\mu)=q_i^{\rm UV}
+                    \left(\frac m\mu\right)^{b_i^{\rm IR}},
+ \qquad
+ \Lambda_i^{b_i^{\rm IR}}
+       =\mu^{b_i^{\rm IR}}q_i^{\rm IR}(\mu)
+       =m^{b_i^{\rm IR}}q_i^{\rm UV}.
+ \label{GE-IX-A-5-matching-invariant}
+\end{equation}
+Here $\Lambda_i$ denotes the scale defined by this convention.
+Finite threshold constants can be absorbed in its definition.
+In particular, retaining fixed finite scales requires
+\begin{equation}
+ q_1^{\rm UV}=\frac{\Lambda_1^3}{m^3},\qquad
+ q_2^{\rm UV}=\frac{\Lambda_2^2}{m^2},\qquad m\longrightarrow\infty.
+ \label{GE-IX-A-5-fixed-scale-path}
+\end{equation}
+Keeping the bare $q_i$ fixed instead gives
+$\Lambda_i=m(q_i^{\rm UV})^{1/b_i^{\rm IR}}$ and sends the
+inferred scales to infinity. It would not keep a fixed weak
+Coulomb theory. The powers three and two come from the
+screening change, not from a choice of how to name the scale.
+
+There are two different energy uses in this argument.
+Choose a retained weak Coulomb point with all root and matter
+thresholds finite, nonzero and of order $A$, with
+$A\gg\Lambda_i$. Take $m\gg A$. A running-coupling matching
+scale can then lie above the retained thresholds, for example
+\begin{equation}
+ \mu_{\rm match}=\sqrt{Am},\qquad
+ A\ll\mu_{\rm match}\ll m,\qquad
+ p_{\rm ext}\ll\min\{|\text{retained charged periods}|\}.
+ \label{GE-IX-A-5-matching-window}
+\end{equation}
+The last inequality instead specifies the momentum of the
+photon effective action. We keep the gauge couplings at that
+Coulomb point perturbative independently. Running below a
+further charged threshold changes the beta coefficient; the
+above-threshold $b_i^{\rm IR}$ is not used through every
+lower-energy interval.
+
+The geometry distinguishes the same variables. The bridge
+period grows as $Z(G)=m-a+\lambda_0$, while the root periods
+stay fixed. The independent base actions implement the weak
+coupling path. At leading real weak matching they satisfy
+\begin{equation}
+ \operatorname{Re}T_{B_1}=3\log\frac m{\Lambda_1}+\text{finite},
+ \qquad
+ \operatorname{Re}T_{B_2}=2\log\frac m{\Lambda_2}+\text{finite}.
+ \label{GE-IX-A-5-heavy-bases}
+\end{equation}
+These are local period and leading bare-action statements.
+They do not identify an exact geometric flat coordinate with
+a fully corrected field-theory coupling.
+
+A simultaneous string limit keeps this large four-dimensional
+mass below the discarded string and base scales. For instance,
+with $M_0$ fixed and weak $g_s$ fixed, choose
+\begin{equation}
+ m=\sqrt{M_sM_0},\qquad
+ \epsilon=\frac{2\pi g_s}{M_s},\qquad
+ \epsilon m\longrightarrow0,\qquad
+ \frac m{M_s}\longrightarrow0.
+ \label{GE-IX-A-5-heavy-string-path}
+\end{equation}
+The actions in \eqref{GE-IX-A-5-heavy-bases} grow only
+logarithmically. For the same controlled base shape as before,
+\begin{equation}
+ M_{\rm KK,B_i}\sim\frac{M_s}{\sqrt{\log(M_s/M_0)}},\qquad
+ \frac{m}{M_{\rm KK,B_i}}\longrightarrow0.
+ \label{GE-IX-A-5-heavy-kk}
+\end{equation}
+Thus the bridge mass diverges in fixed four-dimensional units
+while its dimensionless fiber period collapses. The required
+isolation of other bulk sectors remains a premise of the
+local limit. This trajectory does not itself construct a toric
+transition to a smaller matter diagram.
+
+\section{Freeze three finite flavor masses}
+\label{GE-IX-A-5-three-flavors}
+
+A second operation turns off the right gauge interaction
+without making the bridge heavy. Send $q_2^{\rm UV}\to0$ at
+fixed weak $q_1^{\rm UV}$, keeping $a,c,d,m$ and the end
+masses finite. What does the surviving $SU(2)$ gauge field
+see? It still couples to all three right weights, now held
+as flavor parameters. Their masses are
+\begin{equation}
+ M_r=m+\lambda_r,\qquad r=0,1,2,\qquad
+ z_{sr}=M_r+sa.
+ \label{GE-IX-A-5-three-induced}
+\end{equation}
+The middle hyper therefore becomes three full fundamentals
+of the retained node. Together with its one original end
+fundamental, they give $N_f=4$ above their finite thresholds.
+The heavy-bridge limit instead left only that one end
+fundamental.
+
+The complete mass polynomial exhibits how the two root
+splittings survive in the flavor data. With $u=x+m$,
+tracelessness gives
+\begin{equation}
+ \sum_r\lambda_r=0,\qquad
+ \sum_{r<t}\lambda_r\lambda_t=-\frac{c^2+cd+d^2}{3},\qquad
+ \prod_r\lambda_r=-\frac{(2c+d)(c-d)(c+2d)}{27}.
+ \label{GE-IX-A-5-three-symmetric}
+\end{equation}
+Hence the three threshold factors multiply to
+\begin{equation}
+ \begin{split}
+ P(x)&=\prod_r(x+M_r)\\
+     &=(x+m)^3-\frac{c^2+cd+d^2}{3}(x+m)
+          -\frac{(2c+d)(c-d)(c+2d)}{27}.
+ \end{split}
+ \label{GE-IX-A-5-three-polynomial}
+\end{equation}
+For an asymmetric example take $c=2,d=5,m=8$. The frozen
+right eigenvalues and induced masses are
+\begin{equation}
+ \begin{gathered}
+ (\lambda_0,\lambda_1,\lambda_2)=(-3,-1,4),\qquad
+ (M_0,M_1,M_2)=(5,7,12),\\
+ P(x)=x^3+24x^2+179x+420.
+ \end{gathered}
+ \label{GE-IX-A-5-three-example}
+\end{equation}
+Both splittings are visible. Replacing the finite eigenvalues
+by zero would give $(x+8)^3$, which has a different spectrum
+of charged thresholds. A vanishing gauge coupling has not
+required this replacement.
+
+The same conclusion holds directly at the prepotential level.
+At fixed $M_r$ the bridge expression is exactly a sum of
+three fundamental contributions,
+\begin{equation}
+ \left.\mathcal F_{\rm br}\right|_{c,d,m\ \mathrm{fixed}}
+ =\frac1{8\pi i}\sum_{r=0}^2\sum_{s=\pm1}f(M_r+sa),\qquad
+ \tau^{\rm br}_{aa}=\frac1{4\pi i}
+            \sum_{r,s}\log\frac{(M_r+sa)^2}{\mu^2}.
+ \label{GE-IX-A-5-frozen-prepotential}
+\end{equation}
+Taking the $a$-derivative after fixing the background agrees
+with taking it first and then fixing $c,d,m$. No derivative
+of a frozen eigenvalue with respect to $a$ is introduced.
+In the asymmetric example, at $a=1$, erasing those
+splittings changes $D_{aa}$ by
+\begin{equation}
+ D_{aa}\big|_{M=(5,7,12)}
+       -D_{aa}\big|_{M=(8,8,8)}
+       =\log\frac{335036416}{771895089}
+       \simeq-0.83460942.
+ \label{GE-IX-A-5-erased-background}
+\end{equation}
+This difference is finite and independent of $\mu$.
+The former mixed entries $\tau_{ac},\tau_{ad}$ now describe
+responses to background flavor parameters. They are not
+kinetic mixing between three retained interacting photons.
+
+To see how the dynamical spectator fluctuations separate,
+keep its gauge coupling small and nonzero temporarily.
+In real photon variables write the local kinetic form as
+\begin{equation}
+ K=\begin{pmatrix}
+ A&B\\ B^T&C/g_2^2+H
+ \end{pmatrix},\qquad
+ A>0,\qquad C>0,
+ \label{GE-IX-A-5-spectator-kinetic}
+\end{equation}
+where $B$ is a finite $1\times2$ row and $H$ a finite
+symmetric $2\times2$ matrix. The retained finite masses
+ensure that these loop terms do not diverge. The positive
+matrix $C$ is the spectator tree form in its chosen Cartan
+coordinates. Pick a fixed matrix $R$ with $R^TCR=I$.
+Rescaling the spectator fluctuations by $g_2R$ gives
+\begin{equation}
+ \begin{pmatrix}1&0\\0&g_2R\end{pmatrix}^{\!T}
+ K
+ \begin{pmatrix}1&0\\0&g_2R\end{pmatrix}
+ =\begin{pmatrix}
+ A&g_2BR\\g_2R^TB^T&I+g_2^2R^THR
+ \end{pmatrix}.
+ \label{GE-IX-A-5-canonical-spectator}
+\end{equation}
+The mixed kinetic term tends to zero in these normalized
+variables. Completing the kinetic square gives the same
+limit, since the finite correction to the retained block is
+\begin{equation}
+ B(C/g_2^2+H)^{-1}B^T
+   =g_2^2BC^{-1}B^T+O(g_2^4)\longrightarrow0.
+ \label{GE-IX-A-5-spectator-schur}
+\end{equation}
+This is a normalization of a kinetic form. It has not treated
+the spectator photons as massive particles to be removed
+from a Wilson action. When we choose a fixed background,
+the complementary free fields and fields neutral under the
+retained node are simply outside the interacting sector we
+are describing.
+
+The geometry also retains the flavor splitting. Restrict the
+height sequence $(1,2,3,4)$ to the first two strips, with
+heights $(1,2,3)$. The resulting open subfan has nine rays
+and eight smooth three-cones. Its divisor stars are
+\begin{equation}
+ \begin{array}{c|c|c}
+ \text{column point}&\text{full fan}&\text{retained subfan}\\\hline
+ (1,1)&\text{complete star}&\text{complete star}\\
+ (2,1),\ (2,2)&\text{complete stars}&\text{incomplete stars}
+ \end{array}
+ \label{GE-IX-A-5-spectator-stars}
+\end{equation}
+A complete quotient star makes the corresponding invariant
+surface compact. Thus only the $SU(2)$ divisor remains
+compact. Both cones next to the bridge wall
+$((1,2),(2,0))$ are retained, so the bridge periods and
+three flavor weights remain. The open fan realizes the
+chosen sector locally; it does not establish metric
+convergence of the full geometry along the weak-coupling
+trajectory.
+
+The same rank-changing geometry has now supplied two
+controlled operations. Sending the bridge mass to infinity
+requires both bare couplings to change if both dynamical
+scales are held fixed. Turning off the right interaction at
+finite root periods instead keeps three flavor masses.
+We return next to the original $SU(2)\times SU(2)$ example,
+whose five-puncture description gives an independent
+comparison of its mass and Coulomb counts.
+
+\section{Compare the mass and Coulomb counts at fixed poles}
+\label{GE-IX-A-5-pole-section}
+
+The balanced matter content also has a useful comparison at the massless point.
+At the massless origin the specific $SU(2)\times SU(2)$
+Lagrangian in \eqref{GE-IX-A-5-balanced} has two exactly
+marginal gauge couplings. This is a property of the
+four-dimensional conformal theory, in addition to the
+one-loop check. We can compare its parameter counts in a
+separate description without computing an effective period.
+
+In that description the two gauge parameters are positions
+on a sphere with five distinct punctures. A fractional linear
+transformation places three of the punctures at $0,1,\infty$,
+leaving the two positions $s,t$. In this paragraph $s,t$
+denote puncture positions. The mass and Coulomb data are
+encoded in a quadratic differential
+\begin{equation}
+\label{GE-IX-A-5-differential}
+ \phi_2(z)\,dz^2=\frac{P_6(z)}{D(z)^2}\,dz^2,\qquad
+ D(z)=z(z-1)(z-s)(z-t),\qquad \deg P_6\leq6 .
+\end{equation}
+For a finite puncture $z_i$ the double-pole coefficient is
+$P_6(z_i)/D'(z_i)^2$. At infinity, set $w=1/z$. If $p_6$
+is the leading degree-six coefficient, the leading terms
+are $P_6/D^2\sim p_6z^{-2}$ and $dz^2=w^{-4}dw^2$, so
+the double-pole coefficient there is $p_6$. These five
+coefficients encode squared masses in that presentation.
+
+The infinity calculation is essential. A polynomial of degree six
+has seven coefficients, and four finite evaluations constrain only
+four linear combinations. The fifth parameter comes from the change
+of coordinate of the \emph{quadratic differential}, including the
+$dz^2$ factor:
+\begin{equation}
+ z=w^{-1},\qquad dz^2=w^{-4}dw^2,\qquad
+ \frac{P_6(z)}{D(z)^2}dz^2
+       =\left(\frac{p_6}{w^2}+O(w^{-1})\right)dw^2 .
+\end{equation}
+Fixing just the rational function's behavior without transforming
+$dz^2$ would miscount the pole at infinity.
+
+Hold all five coefficients fixed. Fixing the one at infinity
+requires $\deg(\Delta P_6)\leq5$; fixing those at the four
+finite punctures forces a zero at each $z_i$. Hence
+\begin{equation}
+\label{GE-IX-A-5-fixed-poles}
+ \Delta P_6=D(z)(u+vz).
+\end{equation}
+Here $u,v$ denote polynomial deformation coefficients, unrelated
+to the fiber coordinates in \eqref{GE-IX-A-5-binomial}. Divisibility
+by $D$ fixes the four finite pole coefficients, and the degree
+bound removes the possible $z^2D$ term. Each of the two surviving
+directions changes the simple-pole and regular terms while leaving
+all double poles fixed. For example, near a finite puncture $t_\alpha$,
+\begin{equation}
+ \frac{\Delta P_6}{D^2}dz^2
+     =\frac{u+vz}{D(z)}dz^2
+     =\left[\frac{u+vt_\alpha}{D'(t_\alpha)(z-t_\alpha)}
+           +O(1)\right]dz^2 .
+\end{equation}
+This local expansion shows how the differential can change without
+changing any of its mass data.
+
+Take a changed set of finite punctures
+$(t_0,t_1,t_2,t_3)=(0,1,7/4,-2)$. All are distinct, and
+\begin{align}
+ D(z)&=z^4-\frac34z^3-\frac{15}{4}z^2+\frac72z,\\
+ (D'(t_0),D'(t_1),D'(t_2),D'(t_3))
+     &=\left(\frac72,-\frac94,\frac{315}{64},-\frac{45}{2}\right).
+\end{align}
+The nonzero derivatives make the finite pole evaluations well
+defined. An explicit fixed-pole motion is
+\begin{equation}
+ \Delta P_6=D(z)(2-3z)
+   =-3z^5+\frac{17}{4}z^4+\frac{39}{4}z^3-18z^2+7z .
+ \label{GE-IX-A-5-pole-example}
+\end{equation}
+It vanishes at all four finite punctures and has no degree-six
+coefficient. The pole masses therefore stay fixed while the
+differential changes.
+
+One can also show directly that the five mass coefficients may
+be chosen independently. Let their finite values be $c_\alpha$
+and their infinity value be $c_\infty$. Introduce the four
+interpolation polynomials
+\begin{equation}
+ L_\alpha(z)=\prod_{\beta\ne\alpha}
+       \frac{z-t_\beta}{t_\alpha-t_\beta},\qquad
+ L_\alpha(t_\beta)=\delta_{\alpha\beta} .
+\end{equation}
+Then one representative with precisely these pole data is
+\begin{equation}
+ P_6^{(0)}(z)=c_\infty z^6+
+  \sum_{\alpha=0}^3
+  \left[c_\alpha D'(t_\alpha)^2-c_\infty t_\alpha^6\right]
+       L_\alpha(z).
+\end{equation}
+The added interpolation term has degree at most three and hence
+does not change $c_\infty$. Its evaluation corrects the leading
+term at every finite puncture. All polynomials with these same
+five values are $P_6^{(0)}+D(u+vz)$.
+The space of $P_6$ has dimension seven and the kernel
+has dimension two. Thus the pole data are five independent
+parameters and the two fixed-pole variations supply the
+Coulomb data. This checks the same $2+5+2$ accounting as
+Figure~\ref{GE-IX-A-5-fig-parameters}. It does not equate
+the squared pole masses to our signed linear coordinates
+or the puncture positions to our base exponentials.
+To compare the two constructions at a weak boundary, we
+can instead follow the matter left by turning off one
+gauge coupling.
+
+\section{Turn a gauge node into a flavor background}
+\label{GE-IX-A-5-weak}
+
+What remains of the bridge when the second gauge field
+stops interacting? We can send $Q_{B_2}$ to zero at fixed
+weak $Q_{B_1}$. The two base periods are independent, and
+the limit puts no condition on the fixed fiber splitting
+of node~2. Keep $a_2$ and all five masses finite.
+
+An explicit scale trajectory shows how weak coupling can coexist with a small physical base.
+For example, let $M_s\to\infty$ at fixed weak $g_s$ and take
+\begin{equation}
+\label{GE-IX-A-5-log}
+ \operatorname{Re}T_{B_2}=c\log(M_s/M_0),\qquad c>0 ,
+ \qquad
+ |Q_{B_2}|=(M_0/M_s)^c .
+\end{equation}
+Here $M_0$ is a fixed reference mass. The leading action in \eqref{GE-IX-A-5-action} gives
+\begin{equation}
+ g_2^2(M_s)\simeq\frac{8\pi^2}{c\log(M_s/M_0)}\longrightarrow0 .
+\end{equation}
+The dimensionless action grows, but the physical area shrinks:
+the same trajectory gives
+\begin{equation}
+\label{GE-IX-A-5-kk}
+ A_2=\frac{2\pi c\log(M_s/M_0)}{M_s^2}\longrightarrow0,\qquad
+ M_{\rm KK,2}\ \sim\ \frac{M_s}{\sqrt{\log(M_s/M_0)}}\longrightarrow\infty
+\end{equation}
+up to fixed shape factors. The KK estimate uses a controlled
+base shape with a single area length scale. It does not give
+the spectrum of the noncompact threefold. As in the local
+limit of Chapter~2, other unwanted excitations must become
+heavy or have vanishing couplings to the retained sector.
+
+We next follow the charged matter through this limit.
+The four signed central periods were $m\pm a_1\pm a_2$.
+Once the gauge coupling of node~2 vanishes, its two eigenvalues
+become fixed flavor data for node~1. If $x$ denotes a node-1
+electric eigenvalue, the two masses that enter its threshold
+factors are read from
+\begin{equation}
+\label{GE-IX-A-5-split}
+ (x+m+a_2)(x+m-a_2)=(x+m)^2-a_2^2 .
+\end{equation}
+For example, take $m=13$ and $a_2=3$ in the real chamber
+used above. The two pairs of node-1 masses are then
+\begin{equation}
+ (m_L+a_0,m_L-a_0)=(12,10),\qquad (m+a_2,m-a_2)=(16,10).
+\end{equation}
+At $a_2=0$ the two induced masses coincide and the
+former $SU(2)_2$ acts on their flavor indices. A generic
+nonzero $a_2$ leaves only its Cartan unbroken by the
+background. In either case the two induced hypers count
+as two fundamentals:
+\begin{equation}
+ N_{f,1}=2+2=4,\qquad b_1=4-4=0 ,
+\end{equation}
+where $b_1$ is evaluated above the four finite thresholds.
+Setting a coupling to zero did not erase the corresponding
+scalar background, nor did it remove the fields charged
+under the surviving gauge group.
+
+For a different input, take $m=9/2$ and $a_2=5/4$.
+The two new bare masses and their threshold polynomial are
+\begin{equation}
+ (m+a_2,m-a_2)=\left(\frac{23}{4},\frac{13}{4}\right),\qquad
+ (x+m)^2-a_2^2=x^2+9x+\frac{299}{16} .
+ \label{GE-IX-A-5-threshold-example}
+\end{equation}
+This is a change of flavor data at the same zero-coupling cusp,
+not a change in the number of induced doublets. It also distinguishes
+their two screening thresholds. More generally let
+$M_-=|m-a_2|\ll M_+=|m+a_2|$, and choose the original
+left threshold magnitudes and retained Coulomb splitting much
+smaller than $M_-$. In weak energy windows separated from
+these thresholds, the light fundamental counts give
+\begin{equation}
+\begin{array}{c|c|c}
+ \text{window above the left thresholds}&N_{f,1}&b_1\\ \hline
+ \mu\ll M_-&2&2\\
+ M_-\ll\mu\ll M_+&3&1\\
+ M_+\ll\mu&4&0
+\end{array}
+\end{equation}
+The numerical example above separates two thresholds but does
+not provide a long logarithmic interval between them. The
+hierarchy just stated supplies such an interval when needed.
+The zero-coupling operation retains both
+finite masses, while an observation at sufficiently low energy
+can exclude one or both from its effective flavor count.
+
+The same linear formula separates freezing from increasing an
+eigenvalue without bound. At fixed finite $m$, sending $|a_2|$
+to infinity sends both induced threshold magnitudes to infinity.
+If instead one correlates the mass with the splitting, the
+algebra changes:
+\begin{equation}
+ m=a_2+\mu_*\quad\Longrightarrow\quad
+ m-a_2=\mu_*,\qquad m+a_2=2a_2+\mu_* .
+\end{equation}
+This would retain only one finite induced threshold. Neither
+mass trajectory is forced by $Q_{B_2}\to0$. A weak gauge
+coupling and a large scalar background control different
+terms in the Lagrangian, just as the base action and the
+fiber periods are independent in the geometry.
+
+Returning to the limit with all masses fixed and finite,
+the interacting sector is $SU(2)$ with four flavors.
+A strict zero-coupling description can also retain the
+free gauge fields of node~2 and its matter neutral under
+node~1. We omit those complementary fields when we fix
+the background and describe only the first interacting
+sector; they were not sent to infinite mass.
+
+\begin{figure}[htbp]
+\centering
+\input{chapter-XI.5/figures/weak.tex}
+\caption{An open subfan for the retained gauge sector. The solid
+part keeps the first two strips, with $E_1$ still compact.
+The formerly interior point $D_{2,1}$ is now on the boundary,
+and its column supplies the right flavor background. The old
+bridge $G_1$ still lies in a retained strip and gives the two
+masses $m\pm a_2$. The dashed strip is excluded from this
+local comparison.}
+\label{GE-IX-A-5-fig-weak}
+\end{figure}
+
+The retained gauge and flavor sectors can also be described by an open part of the original fan.
+Keep the first two strips of Figure~\ref{GE-IX-A-5-fig-strip}
+and omit the third. This is an open subfan, with heights
+$(2,2,2)$. The base curve $C_2$ has lost one of its two
+adjacent cones, so its retained part is noncompact.
+Likewise $D_{2,1}$ is now on the boundary of the rectangle
+and is noncompact; $E_1$ is the only compact gauge divisor.
+The intersection between $C_1$ and $C_2$ and its bridge
+curve are still present. Thus Figure~\ref{GE-IX-A-5-fig-weak}
+realizes the same right flavor data directly. The open fan
+is a local model for this sector. Its construction does not
+assert metric convergence of the original threefold along
+\eqref{GE-IX-A-5-log}.
+
+In the two-node model, the two base actions control the
+bare interactions and the fiber periods control charged
+masses. At a weak cusp one can vary the former while
+holding the latter fixed. The next chapter takes a different
+step: for a one-node model, it follows the periods that
+determine the \emph{effective} coupling at a specified
+Coulomb vacuum.
+
+\begin{keybox}{Take-home message of this chapter}
+A split compact column supplies a gauge root and a base
+action. An adjacent bridge supplies matter charged under
+both columns. The signed midpoint of its periods is a
+bare mass. A column whose gauge dynamics is held fixed
+can still supply flavor weights to its neighbor. At each
+dynamical node the whole neighbor dimension contributes
+to the matter trace.
+\end{keybox}
+
+\section{Exercises}
+
+\begin{enumerate}
+\item \textbf{Remove an end flavor.}
+One left end fundamental is heavy relative to the observation
+scale. The central bifundamental and the other end hypers
+are light at that scale. Compute the effective fundamental
+count and $b$ at each node, in left-to-right order.
+\item \textbf{Keep the scalar while switching off the coupling.}
+At the weak cusp of node~2 keep $a_2=3/2$ and the central
+bifundamental mass $m=4$, in a common mass unit.
+Find the two induced masses at node~1 and its $b$ above
+all four finite thresholds, including the two original
+left fundamentals.
+\item \textbf{Recognize a pure Coulomb variation.}
+For this calculation measure all finite fiber and mass
+coordinates after multiplication by the same fixed $\epsilon$.
+Thus every variation is dimensionless. Take the following
+coefficients of a common infinitesimal change:
+\begin{align*}
+ (\delta T_{F_0},\delta T_{F_1},\delta T_{F_2},\delta T_{F_3})
+   &=(0,3,-2,0),\\
+ (\delta T_{G_0},\delta T_{G_1},\delta T_{G_2})
+   &=(-3/2,-1/2,1),\\
+ (\delta T_{B_1},\delta T_{B_2})&=(3,-2).
+\end{align*}
+Find the two scaled Coulomb changes, the five scaled mass
+changes in the order \eqref{GE-IX-A-5-masses}, and the two
+changes in $T_K$.
+\begingroup\interlinepenalty=10000\relax
+\item \textbf{Rebalance neighboring ranks.}
+Take $N_1=2,N_2=3$ with one bifundamental.
+Find the left and right fundamental multiplicities
+for zero running at both nodes. Give the Coulomb dimension
+and the total number of bare full-hyper masses, and
+explain how the heights $(1,2,3,4)$ encode your counts.\par
+\endgroup
+\item \textbf{Separate the two area scales.}
+Explain how $T_{B_2}$ can grow while the physical base
+area shrinks. Derive the base KK estimate for
+\eqref{GE-IX-A-5-log}, and state which additional assumptions
+are needed to isolate the four-dimensional theory.
+\end{enumerate}
+Use \path{benchmark/tasks.json} to find the question IDs and \path{benchmark/PROTOCOL.md} for submission.
+
+The last two exercises and the additional transfer exercises below are written work.
+\begin{enumerate}
+\setcounter{enumi}{5}
+\item Starting with the characters $S_i,T_i$, derive both directions
+of \eqref{GE-IX-A-5-overlap}. Show which coordinate is invertible
+on the common-column chart, and verify that its transverse $A_1$
+equation agrees when read from either adjoining strip.
+\item Change only $\mu_{L-}$ by a small amount $\eta$, keeping
+all other masses, both Coulomb coordinates and both $T_K$
+fixed. Find the changes of $m_L,a_0,Z(F_0),Z(G_0)$.
+Explain why the bridge moves differently from the one-mass
+variation in the text.
+\item For the heights $(1,2,3,4)$, reproduce the six middle
+weights using the off-block roots of $\mathfrak{su}(5)$.
+Use those weights to compute both neighbor contributions
+to $b$, and recover the period midpoint from the six
+eigenvalue expressions.
+\item For the punctures $(0,1,7/4,-2,\infty)$, choose
+finite double-pole coefficients $(1,4,9,16)$ and infinity
+coefficient $25$. Construct $P_6^{(0)}$ by interpolation.
+Explain why adding \eqref{GE-IX-A-5-pole-example} changes
+the differential without changing any of these coefficients.
+\item Compare three trajectories at $Q_{B_2}\to0$:
+fixed $(m,a_2)$, fixed $m$ with $a_2\to\infty$, and
+$m-a_2=\mu_*$ fixed with $a_2\to\infty$.
+Identify which induced thresholds remain finite. State the
+energy window when assigning a light-flavor count.
+\item In the $SU(2)\times SU(3)$ response, replace the third
+right eigenvalue $b_2$ temporarily by $2b_2$, leaving
+$(-b_1,b_1-b_2)$ unchanged. Recompute the three right gradients.
+Show that the mixed common-scale logarithm still cancels,
+but that the coefficient of $1/m$ in the mixed response
+need not vanish. Explain where the $SU(3)$ trace constraint
+entered the unmodified calculation.
+\item Freeze the right node at $c=3,d=6,m=11$ and take $a=1$.
+Find the three induced masses and their cubic $P(x)$.
+Use those finite masses in the retained $a$-Hessian and
+compare it with the result from replacing every induced
+mass by $m$. State separate conditions on a matching scale
+and on external photon momentum for interpreting these two
+expressions in the weak theory.
+\end{enumerate}
+
+
+\section*{Status and sources}
+
+\paragraph{Geometry and charges.}
+The fan and integral wall calculations
+\eqref{GE-IX-A-5-rays}--\eqref{GE-IX-A-5-weights} are \ec{MATH}.
+The linear-column construction and product chart are adapted from
+\textcite[\S\S2.1, 5.2, Fig.~7]{Katz:1997eq}; the chosen phase
+has disjoint compact divisors. The ordinary transverse ALE dictionary
+uses ordinary unfrozen ALE enhancement \ec{GEO-X}. The split genus-zero twist, fixed flavor ends
+and simple-collision full hyper use \textcite[\S\S2.1, 6.1]{Katz:1997eq}
+and \textcite[\S4.1, Eq.~(4.1)]{KatzVafaMatter} \ec{GEO-E}.
+
+\paragraph{Periods and couplings.}
+The mass and boundary period combinations
+\eqref{GE-IX-A-5-bridge-mass}--\eqref{GE-IX-A-5-variation} are
+\ec{MATH}, as are the inverse map
+\eqref{GE-IX-A-5-inverse-map} and simultaneous variation
+\eqref{GE-IX-A-5-two-variation}. Their retained gauge-sector interpretation uses the
+protected D2 frame and local boundary choice \ec{GEO-E}.
+The leading action \eqref{GE-IX-A-5-action} uses Chapter~3 and
+\textcite[Eq.~(2.2)]{Katz:1997eq} \ec{SUGRA}.
+The two weak bare coordinates use the same source's
+\S5.2, Eqs.~(5.5)--(5.6) \ec{GEO-E}.
+Sufficient isolation of the protected sector is \ec{DEC}.
+
+\paragraph{Changed ranks.}
+The finite height comparison $(1,2,3,4)$ uses the same
+lower-hull and semigroup construction. Its charts
+\eqref{GE-IX-A-5-neighbor-charts}, weights
+\eqref{GE-IX-A-5-neighbor-weights}, centered periods and index
+arithmetic are \ec{MATH}. The full-hyper and ordinary
+gauge-sector interpretations reuse the split-collision and
+genus-zero dictionaries above \ec{GEO-E}. This comparison
+does not assert an arbitrary-rank classification.
+
+\paragraph{The coupled Coulomb response.}
+The weak one-loop charged determinant in
+\eqref{GE-IX-A-5-threshold-function}--\eqref{GE-IX-A-5-bridge-hessian}
+uses \textcite[Eq.~(23), PDF pp.~6--7]{EnnesProductGroups} for the
+product-group massless bridge and
+\textcite[Eq.~(2.1), PDF pp.~4--5]{DKPPrepotential} for the massive
+full-hyper determinant and Wilson action. This is an imported
+perturbative protected prepotential in the stated electric patch
+\ec{BPS:1/2|holo}, with the finite quadratic scheme fixed in
+\eqref{GE-IX-A-5-threshold-function}. Its power here is the complete
+zero-instanton function of the three Coulomb coordinates and six
+bare masses; no instanton term is calculated.
+The nonzero bridge mass is inserted through the six displayed
+central charges. Neither source's asymptotically free spectral
+curve or instanton expansion is used for the balanced theory.
+The inverse-Cartan coordinate change, six response entries,
+complete second-moment cancellation, finite mixed example and
+isolated charge bilinear
+\eqref{GE-IX-A-5-response-chart}--\eqref{GE-IX-A-5-light-kernel}
+are \ec{MATH} conditional on that determinant.
+
+\paragraph{Mass removal and a finite spectator background.}
+The large-mass coefficient, screening change and integrated
+one-loop matching
+\eqref{GE-IX-A-5-heavy-log}--\eqref{GE-IX-A-5-fixed-scale-path}
+are \ec{MATH} under the stated weak matching definition and
+fixed-root hypotheses. They are not an exact geometric
+coupling-coordinate map. The controlled hierarchy and retention
+of the isolated four-dimensional sector remain \ec{DEC}.
+The cubic, fixed-background Hessian, kinetic-form limit and
+retained divisor stars
+\eqref{GE-IX-A-5-three-induced}--\eqref{GE-IX-A-5-spectator-stars}
+are \ec{MATH}. The interpretation as a flavor background reuses
+\textcite[\S\S2.1, 6.1]{Katz:1997eq} \ec{GEO-E}; complementary
+free fields are omitted by the stated sector choice.
+The calculation establishes no
+new exact spectral curve, global lattice or metric convergence.
+
+\paragraph{Balance and the weak cusp.}
+The index \eqref{GE-IX-A-5-balanced}, fixed-pole kernel
+\eqref{GE-IX-A-5-fixed-poles}, and threshold product
+\eqref{GE-IX-A-5-split} are \ec{MATH} under their stated inputs.
+The changed-puncture interpolation
+\eqref{GE-IX-A-5-pole-example} and changed-mass product
+\eqref{GE-IX-A-5-threshold-example} are algebraic consequences
+in those same frames \ec{MATH}. The massless exact marginality,
+four-flavor weak cusp, and pole comparison are from
+\textcite[\S\S2.1--2.2, Eqs.~(2.13), (2.18)]{GaiottoN2Dualities}.
+Identification of the local IIA sector with the Lagrangian and
+its weak limit is \ec{GEO-E}; the base scale trajectory is subject
+to \ec{DEC}. Its Eq.~(2.1) uses $\theta/\pi+8\pi i/g^2$, twice our
+$\tau$ in \eqref{GE-IX-A-5-fugacity} for matched $\theta,g$.
+No identification of the two exponents or of bare and effective
+couplings is made.
+
+\printbibliography[heading=subbibliography,title={References}]

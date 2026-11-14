@@ -1,0 +1,597 @@
+\chapter{From three-punctured spheres to four-dimensional theories}
+\label{ch:XIA3}
+
+The three-punctured sphere of the previous chapter gives a four-dimensional matter sector with three distinguished $SU(2)$ flavor symmetries. We now join two such spheres and ask what connects their matter fields. The answer is a gauge multiplet. A long neck makes its coupling weak, so a geometric decomposition produces a Lagrangian description that we can examine field by field.
+
+Our first construction is $SU(2)$ gauge theory with four fundamental hypermultiplets. It will remain the example while we change the description from matter representations to a punctured sphere and then to its elliptic double cover. These descriptions emphasize different quantities. A puncture carries flavor data, a neck carries a gauge coupling, and periods of the double cover describe the abelian low-energy system. Keeping those roles separate is essential even in this rank-one example.
+
+We use the circle reduction of Chapter~1, the twist and half-hypermultiplet convention of Chapter~2, and the $\mathcal N=2$ multiplets reviewed in Volume~0. The new work is the sewing operation itself: its gauge and matter content, its superpotential, and its geometric limits. A second example, obtained by sewing two legs of the same trinion, will show why a neutral hypermultiplet can survive a construction whose interacting sector is familiar.
+
+\section{What a gauge tube does}
+\label{sec:XIA3-tube}
+
+A pair of pants is a sphere with three small disks removed. Its boundary circles can be extended to semi-infinite cylindrical ends. In the class-S description these ends represent the three full regular punctures of the $A_1$ theory. Sewing two ends replaces them by a finite cylinder. The flavor symmetry at each end then participates in a common gauge interaction.
+
+To see the weak-coupling limit, give the middle of the cylinder a product metric. Let $t$ measure its length, let $\vartheta$ be an angle, and let $R$ be its circle radius:
+\begin{equation}
+ ds_C^2=dt^2+R^2d\vartheta^2,
+ \qquad 0\leq t\leq L,\qquad \vartheta\sim\vartheta+2\pi.
+ \label{eq:XIA3-cylinder}
+\end{equation}
+First reduce the six-dimensional theory on the small circle. Chapter~1 identifies the resulting low-energy gauge algebra as $\mathfrak{su}(2)$. In the trace convention used throughout this book, the five-dimensional kinetic term and coupling are
+\begin{equation}
+ S_5=-\frac{1}{2g_5^2}\int d^4x\int_0^Ldt\,
+ \operatorname{tr}_{\mathbf2}F_{MN}F^{MN},
+ \qquad g_5^2=8\pi^2R,
+ \qquad \operatorname{tr}_{\mathbf2}T_iT_j=\frac12\delta_{ij}.
+ \label{eq:XIA3-five-action}
+\end{equation}
+The gauge field that is constant along the segment has the same value at both ends. Inserting that zero mode into the action performs the reduction directly:
+\begin{equation}
+ S_4=-\frac{L}{2g_5^2}\int d^4x\,
+ \operatorname{tr}_{\mathbf2}F_{\mu\nu}F^{\mu\nu},
+ \qquad \frac{1}{g_4^2}=\frac{L}{g_5^2}.
+ \label{eq:XIA3-four-action}
+\end{equation}
+Thus a long segment suppresses the four-dimensional interaction. The zero-mode approximation concerns energies below the segment and circle excitation scales. It gives a weak description near a degeneration; it is not an exact metric formula for the conformal theory throughout its parameter space.
+
+We normalize the dimensionless coupling as
+\begin{equation}
+ \tau_{\mathrm h}=\frac{\theta}{2\pi}+\frac{4\pi i}{g_4^2},
+ \qquad \operatorname{Im}\tau_{\mathrm h}=\frac{L}{2\pi R}.
+ \label{eq:XIA3-house-tau}
+\end{equation}
+Both sides are dimensionless. A common rescaling of $L$ and $R$ leaves this leading coupling unchanged, while reducing their absolute sizes separates the four-dimensional theory from its compactification modes. The six-dimensional construction uses the physical assumption that the appropriate four-dimensional limit depends on the complex structure of the punctured surface. The product-cylinder calculation explains the weak limit of that dictionary.
+
+A complex coordinate on an annulus makes the same limit visible without a metric. Choose
+\begin{equation}
+ z=\exp(-t/R+i\vartheta),
+ \qquad e^{-L/R}<|z|<1.
+ \label{eq:XIA3-annulus}
+\end{equation}
+The ratio of its boundary radii is exponentially small when the cylinder is long. More generally, two local coordinates $z_L,z_R$ near the ends are sewn by a complex parameter $p$:
+\begin{equation}
+ z_Lz_R=p,\qquad |p|=e^{-L/R}.
+ \label{eq:XIA3-plumbing}
+\end{equation}
+This relation is called plumbing. Changing the phase of $p$ rotates the two ends relative to one another. At $p=0$ the neck is pinched to a node. For the two-trinion sphere, its normalization separates into two components. Pinching a self-glued handle instead lowers the genus and creates two punctures on one connected normalization, as in Section~\ref{sec:XIA3-topology}. The relation to the weak microscopic coupling has the leading magnitude
+\begin{equation}
+ \left|e^{2\pi i\tau_{\mathrm h}}\right|
+ =e^{-8\pi^2/g_4^2}=e^{-L/R}=|p|.
+ \label{eq:XIA3-plumbing-coupling}
+\end{equation}
+A choice of local coordinates can multiply $p$ by a nonzero constant and alter higher-order terms. Consequently this calculation fixes a logarithmic weak-coupling behavior, not a universal exact identification between a global cross-ratio and a microscopic coupling.
+
+\begin{figure}[tb]
+ \centering\input{chapter-XVI.3/figures/tube.tex}
+ \caption{The middle of a sewn neck, with circle radius $R$ and segment length $L$. Reducing around the circle gives a five-dimensional gauge field. Its segment zero mode couples the two end sectors and has $1/g_4^2=L/g_5^2$. The drawing specifies the product-metric region used in the weak-limit calculation.}
+ \label{fig:XIA3-tube}
+\end{figure}
+
+The boundary flavor symmetries specify how the gauge zero mode acts. If the two sectors have flavor transformations $g_L$ and $g_R$, gauging the diagonal subgroup means
+\begin{equation}
+ g_L=g_R=g,\qquad
+ D_\mu Q_L=\partial_\mu Q_L-iA_\mu^iT_iQ_L,
+ \qquad
+ D_\mu Q_R=\partial_\mu Q_R-iA_\mu^iT_iQ_R.
+ \label{eq:XIA3-diagonal}
+\end{equation}
+The new field is a vector multiplet; the matter already belongs to the two end sectors. Supersymmetry also couples its adjoint chiral multiplet to their moment maps. We will construct that coupling explicitly rather than infer the matter content from the picture alone.
+
+For orientation, take $L/R=20$. The leading reduction gives
+\begin{equation}
+ g_4^2=\frac{2\pi^2}{5},\qquad
+ \operatorname{Im}\tau_{\mathrm h}=\frac{10}{\pi},\qquad
+ |p|=e^{-20}.
+ \label{eq:XIA3-length-example}
+\end{equation}
+Increasing the length to $40R$ halves $g_4^2$ and squares $|p|$. This is why a small plumbing coordinate is more useful than a large real cylinder length near a weak-coupling cusp. Away from that cusp, the complex geometry remains useful while this simple metric reduction loses its quantitative control.
+
+\section{Two trinions give four flavors}
+\label{sec:XIA3-matter}
+
+Let $Q_{abi}$ be the chiral coordinates of the left $T_2$ block and $P_{icd}$ those of the right block. Every index takes two values. The index $i$ will be gauged, while $a,b,c,d$ label four remaining puncture symmetries. In representation notation the matter is
+\begin{equation}
+ \frac12(\mathbf2_a,\mathbf2_b,\mathbf2_g)
+ \ \oplus\
+ \frac12(\mathbf2_g,\mathbf2_c,\mathbf2_d).
+ \label{eq:XIA3-two-half}
+\end{equation}
+The factor $1/2$ denotes a half-hypermultiplet in the pseudoreal trifundamental. It does not divide the dimension of each $\mathcal N=1$ chiral coordinate space. There are eight chiral components in each summand.
+
+Under $SU(2)_g$, the pairs $(a,b)$ label four chiral doublets. The right sector supplies four more. Two such doublets make one full fundamental hyper, giving
+\begin{equation}
+ \begin{aligned}
+ 4+4&=8\ \hbox{chiral doublets},& N_f&=\frac{8}{2}=4,\\
+ n_h&=\frac{8+8}{2}=8,& n_v&=\dim\mathfrak{su}(2)=3.
+ \end{aligned}
+ \label{eq:XIA3-counts}
+\end{equation}
+Here $n_h$ is a quaternionic component count. Four full hypers in a two-dimensional gauge representation give $n_h=8$. Confusing $n_h$ with the number of fundamental flavors would double the matter content.
+
+The one-loop screening can be calculated without relying on that verbal count. Set $t_i=\sigma_i/2$ on a fundamental and choose the gauged leg to be the last factor in each ordered tensor product. Its Cartan generator is
+\begin{equation}
+ T_3=I_4\otimes\frac12
+ \begin{pmatrix}1&0\\0&-1\end{pmatrix},
+ \qquad \operatorname{tr}_{\mathbf8}T_3^2
+ =4\left(\frac14+\frac14\right)=2.
+ \label{eq:XIA3-index}
+\end{equation}
+The adjoint Cartan weights are $1,0,-1$, so its index is $2$. The $\mathcal N=2$ vector contributes $2h^\vee=4$ to the beta coefficient. The sum subtracted from it runs over \emph{hypermultiplet matter chirals}; the adjoint chiral inside the vector has already been included. Hence
+\begin{equation}
+ b_0=2h^\vee-\sum_{\text{hypermatter chirals}}T(R)
+ =4-2-2=0.
+ \label{eq:XIA3-beta}
+\end{equation}
+For comparison, replacing both half-trifundamentals by full trifundamentals gives $4-4-4=-4$. Removing one full fundamental from the correct theory gives $4-3=1$. Vanishing screening therefore depends on the actual half-hyper assignment.
+
+The massless $SU(2)$ theory with four fundamentals is a conformal $\mathcal N=2$ theory with an exactly marginal complex coupling. The calculation above isolates the vanishing logarithmic coefficient. The identification of the full conformal theory also uses the protected $\mathcal N=2$ dynamics. In particular, absence of logarithmic running does not forbid finite holomorphic changes of the coordinate used for the coupling. That distinction will reappear in the elliptic curve.
+
+\begin{figure}[tb]
+ \centering\input{chapter-XVI.3/figures/two_trinions.tex}
+ \caption{The two-trinion construction. Blue vertices represent half-trifundamentals, the middle circle represents the gauged $SU(2)$, and the four squares label puncture flavor factors. Each vertex supplies two full fundamental hypermultiplets to the middle gauge group. Edges record representation factors; they are not additional matter multiplets.}
+ \label{fig:XIA3-two-trinions}
+\end{figure}
+
+We next determine the interaction with the adjoint chiral field. On each internal fundamental space introduce the antisymmetric form
+\begin{equation}
+ E=\begin{pmatrix}0&1\\-1&0\end{pmatrix},\qquad
+ \Omega=E\otimes E\otimes E,
+ \qquad \Omega^T=-\Omega,
+ \qquad T_i^T\Omega+\Omega T_i=0.
+ \label{eq:XIA3-omega}
+\end{equation}
+These are internal representation indices, not Lorentz spinor indices. The last identity says that the gauged generators preserve the holomorphic symplectic form. It also implies that $\Omega T_i$ is symmetric, so it defines a nonzero quadratic expression in commuting chiral fields.
+
+Write each trinion as a column, with its gauged index ordered last. Its holomorphic moment map is normalized by the action it generates:
+\begin{equation}
+ \mu_i(Q)=\frac12 Q^T\Omega T_iQ,
+ \qquad \frac{\partial\mu_i}{\partial Q}=\Omega T_iQ,
+ \qquad \Omega^{-1}\frac{\partial\mu_i}{\partial Q}=T_iQ.
+ \label{eq:XIA3-moment-map}
+\end{equation}
+The factor $1/2$ is fixed by differentiating a symmetric quadratic form. Halving it again would generate half the specified flavor transformation. For example, for lexicographically ordered components $Q_0,\ldots,Q_7$,
+\begin{equation}
+ \mu_3(Q)=\frac12
+ (-Q_0Q_7-Q_1Q_6+Q_2Q_5+Q_3Q_4).
+ \label{eq:XIA3-cart-map}
+\end{equation}
+This explicit expression shows both the gauge weights and the contractions between the two spectator indices.
+
+Let $\Phi=\Phi_it_i$ denote the adjoint scalar matrix, in the standard $\mathcal N=2$ holomorphic normalization. With the same gauge orientation on both sectors, the superpotential is
+\begin{equation}
+ W=\sqrt2\sum_{i=1}^3\Phi_i
+ \bigl(\mu_i(Q)+\mu_i(P)\bigr),
+ \qquad \frac{\partial W}{\partial\Phi_i}
+ =\sqrt2\bigl(\mu_i(Q)+\mu_i(P)\bigr).
+ \label{eq:XIA3-W}
+\end{equation}
+The adjoint F equation sets the sum of the two moment maps to zero. This is an interaction between already existing matter sectors. A different consistent choice of field orientation can rewrite signs, but a sign change must be accompanied by the corresponding field convention.
+
+There are two useful ways to verify the coupling. In the eight-dimensional trinion representation, the fundamental matrix acts as $\widehat\Phi=I_4\otimes\Phi=\sum_i\Phi_iT_i$. Let $T$ act in that same representation. An infinitesimal gauge transformation then gives $\delta Q=TQ$ and $\delta\widehat\Phi=[T,\widehat\Phi]$. The coefficient of its variation vanishes:
+\begin{equation}
+ T^T\Omega\widehat\Phi+\Omega[T,\widehat\Phi]+\Omega\widehat\Phi T
+ =-\Omega T\widehat\Phi+\Omega(T\widehat\Phi-\widehat\Phi T)+\Omega\widehat\Phi T=0.
+ \label{eq:XIA3-W-invariance}
+\end{equation}
+This checks covariance but does not determine an overall Yukawa coefficient. To fix that coefficient relative to ordinary hypers, group the eight chiral components into four gauge doublets $Q_{00},Q_{01},Q_{10},Q_{11}$. Directly expanding the first two epsilon tensors gives
+\begin{equation}
+ \frac12 Q^T\Omega(I_4\otimes\Phi)Q
+ =Q_{00}^TE\Phi Q_{11}-Q_{01}^TE\Phi Q_{10}.
+ \label{eq:XIA3-canonical-hyper}
+\end{equation}
+The rows $Q_{00}^TE$ and $-Q_{01}^TE$ transform as antifundamentals. Calling them $\widetilde q_1,\widetilde q_2$, and calling $Q_{11},Q_{10}$ the corresponding fundamentals, turns this expression into two terms $\widetilde q\Phi q$. With the prefactor $\sqrt2$ in \eqref{eq:XIA3-W}, these are precisely the standard $\mathcal N=2$ Yukawas. Repeating the argument for $P$ gives the four-flavor Lagrangian, including its interaction and not just its field count.
+
+The three puncture factors of an isolated free $T_2$ are a distinguished $SU(2)^3$ subgroup of its larger free-field flavor symmetry $USp(8)$. Its three geometric puncture masses do not exhaust the free theory's mass deformations. After sewing, the four visible puncture factors sit inside the $\mathfrak{so}(8)$ flavor algebra of the four-flavor gauge theory. We will use that embedding when comparing different degeneration channels, while leaving global flavor quotients to Chapter~11.
+
+\section{Pants counts and a handle}
+\label{sec:XIA3-topology}
+
+The first construction extends to a connected surface of genus $g$ with $n$ full regular punctures. We restrict to the stable domain
+\begin{equation}
+ g,n\in\mathbb Z_{\geq0},\qquad 2g-2+n>0.
+ \label{eq:XIA3-stability}
+\end{equation}
+This is the domain in which the surface can be decomposed into three-holed spheres. It includes a three-punctured sphere and a once-punctured torus, but excludes the unpunctured torus discussed in Chapter~1. All the following counts are for untwisted $A_1$ constructions with maximal regular punctures.
+
+Let $P$ be the number of pairs of pants and $I$ the number of sewn tubes. Each pair of pants has Euler characteristic $-1$. Sewing boundary circles changes neither the total Euler characteristic nor the number of external punctures. Therefore
+\begin{equation}
+ -P=\chi(C)=2-2g-n,
+ \qquad P=2g-2+n.
+ \label{eq:XIA3-pants}
+\end{equation}
+The $3P$ boundaries are exhausted by two ends for every internal tube and one end for every external puncture:
+\begin{equation}
+ 3P=2I+n,
+ \qquad I=3g-3+n.
+ \label{eq:XIA3-tubes}
+\end{equation}
+Equivalently, the connected trivalent graph has $P$ vertices, $I$ internal edges and $g$ independent loops. This gives a separate way to read the genus:
+\begin{equation}
+ g=I-P+1.
+ \label{eq:XIA3-graph-genus}
+\end{equation}
+A self-loop counts as one internal edge with two ends at the same vertex. Forgetting that double incidence would spoil both formulas.
+
+Each trinion contributes four quaternionic matter components and each gauge tube contributes a three-dimensional vector algebra. The weak-frame component counts are consequently
+\begin{equation}
+ n_h=4P=4(2g-2+n),\qquad
+ n_v=3I=3(3g-3+n).
+ \label{eq:XIA3-general-counts}
+\end{equation}
+They are useful inputs for later anomaly calculations. They are not a general formula for a Higgs-branch dimension: subtracting $n_v$ from $n_h$ would additionally require a suitable freely acting, fully broken gauge group. We have made no such assertion for arbitrary graphs.
+
+For a five-punctured sphere the calculation gives
+\begin{equation}
+ (g,n)=(0,5):\qquad P=3,\qquad I=2,
+ \qquad(n_h,n_v)=(12,6).
+ \label{eq:XIA3-sphere-five}
+\end{equation}
+In its chain frame, each end trinion supplies two fundamentals to the neighboring gauge group. The middle trinion is a full bifundamental of the two gauge groups: the remaining spectator doublet pairs its half-hyper components. Thus each gauge node sees two fundamentals from the end plus two effective fundamentals from the bifundamental. The same local count that gave $b_0=0$ in the four-punctured example applies at both nodes.
+
+The smallest handle gives a revealing second example. Sewing two legs of a single trinion leaves
+\begin{equation}
+ (g,n)=(1,1):\qquad P=1,\qquad I=1,
+ \qquad(n_h,n_v)=(4,3).
+ \label{eq:XIA3-once-torus}
+\end{equation}
+The gauged group now acts diagonally on two factors of the \emph{same} tensor. It cannot be counted as two unrelated fundamental sectors. On their tensor product its generators are
+\begin{equation}
+ J_i=t_i\otimes I_2+I_2\otimes t_i.
+ \label{eq:XIA3-diagonal-generators}
+\end{equation}
+The symmetric basis vectors $|00\rangle$, $(|01\rangle+|10\rangle)/\sqrt2$, $|11\rangle$ form a triplet. The antisymmetric vector $(|01\rangle-|10\rangle)/\sqrt2$ is annihilated by every $J_i$. If $S$ exchanges the two tensor factors, the projectors and Casimir are
+\begin{equation}
+ \begin{aligned}
+ P_3&=\frac{I+S}{2},\qquad P_1=\frac{I-S}{2},\qquad\sum_iJ_i^2=2P_3,\\
+ \operatorname{rank}P_3&=3,\qquad\operatorname{rank}P_1=1.
+ \end{aligned}
+ \label{eq:XIA3-projectors}
+\end{equation}
+The spectator doublet has not been gauged. Including it and the original half-hyper condition gives
+\begin{equation}
+ \begin{aligned}
+ \frac12(\mathbf2,\mathbf2,\mathbf2)&
+ \longrightarrow
+ \frac12(\mathbf3,\mathbf2)\oplus\frac12(\mathbf1,\mathbf2)
+ \\
+ &=\text{one adjoint full hyper}+\text{one neutral full hyper}.
+ \end{aligned}
+ \label{eq:XIA3-self-content}
+\end{equation}
+The triplet contributes six chiral components and the singlet two. The two spectator weights pair each real gauge representation into a full hyper. Erasing the neutral sector would leave six of the original eight components, even though it would leave the gauge beta coefficient unchanged.
+
+\begin{figure}[tb]
+ \centering\input{chapter-XVI.3/figures/self_gluing.tex}
+ \caption{Self-gluing a trinion produces one handle and one remaining puncture. The gauge group acts on two tensor factors diagonally. The spectator doublet converts both the triplet and singlet summands into full hypermultiplets. The neutral hyper is present alongside the interacting adjoint sector.}
+ \label{fig:XIA3-self-gluing}
+\end{figure}
+
+The interaction also separates. Every $J_i$ annihilates the singlet, so its contribution to the gauge moment map is zero. The adjoint has trace index $2$; a full adjoint hyper gives screening $4$ and hence
+\begin{equation}
+ b_0=2h^\vee-2T(\mathrm{adj})=4-4=0,
+ \qquad W_{\mathrm{gauge}}\big|_{\mathrm{singlet}}=0.
+ \label{eq:XIA3-self-beta}
+\end{equation}
+Together with the canonical $\mathcal N=2$ coupling, the vector and adjoint hyper form the interacting $\mathcal N=4$ theory when their mass vanishes. The neutral hyper remains a separate free sector. This statement concerns the self-glued punctured torus; it does not add a free hyper to the unpunctured-torus construction of Chapter~1.
+
+The remaining puncture provides a mass deformation. In the residue-eigenvalue convention of Chapter~2, its Cartan background is $m\operatorname{diag}(1,-1)$ on the spectator. For the trinion column $V$ write the mass quadratic as
+\begin{equation}
+ W_m=\frac{m}{2}V^T\Omega T_sV,
+ \qquad T_s=I_4\otimes\operatorname{diag}(1,-1).
+ \label{eq:XIA3-self-mass}
+\end{equation}
+The first-two-factor basis used above block-diagonalizes it. On the singlet doublet $(s_+,s_-)$, the restricted antisymmetric form and mass matrix are
+\begin{equation}
+ \begin{aligned}
+ \Omega_1&=\begin{pmatrix}0&1\\-1&0\end{pmatrix},\qquad W_{m,1}=-m s_+s_-,\\
+ K_1&=\Omega_1\begin{pmatrix}1&0\\0&-1\end{pmatrix}
+ =\begin{pmatrix}0&-1\\-1&0\end{pmatrix},
+ \end{aligned}
+ \label{eq:XIA3-singlet-mass}
+\end{equation}
+The singlet is gauge neutral but is not neutral under this flavor Cartan. On the ordered triplet basis above, restricting $E\otimes E$ gives the symmetric matrix $B$. The six-dimensional adjoint block therefore has
+\begin{equation}
+ B=\begin{pmatrix}0&0&1\\0&-1&0\\1&0&0\end{pmatrix},
+ \qquad\Omega_3=B\otimes E,
+ \qquad K_3=B\otimes\begin{pmatrix}0&-1\\-1&0\end{pmatrix}.
+ \label{eq:XIA3-adjoint-block}
+\end{equation}
+Both factors of $K_3$ are invertible. Multiplying by the inverse symplectic form recovers the spectator action on each of the three gauge components:
+\begin{equation}
+ \Omega_3^{-1}K_3=\operatorname{diag}(1,-1,1,-1,1,-1),
+ \qquad \operatorname{rank}K_3=6,\qquad\operatorname{rank}K_1=2.
+ \label{eq:XIA3-adjoint-mass}
+\end{equation}
+There is no mixed adjoint-singlet block. At nonzero $m$ both hypers acquire a mass; at $m=0$ both mass terms vanish. The interacting sector at nonzero mass is therefore $\mathcal N=2^*$, accompanied by a free massive neutral hyper. This explicit decomposition will matter whenever protected quantities count all degrees of freedom of the sewn construction.
+
+\section{The sphere and its elliptic cover}
+\label{sec:XIA3-curve}
+
+Return to the two-trinion sphere. A Möbius transformation fixes three marked punctures at $0,1,\infty$. The fourth position is a complex parameter $q$:
+\begin{equation}
+ C=\mathbb P^1\setminus\{0,1,q,\infty\},
+ \qquad q\notin\{0,1,\infty\}.
+ \label{eq:XIA3-marked-sphere}
+\end{equation}
+It is a cross-ratio coordinate on the space of marked surfaces. The three values excluded here are degeneration limits. They are three ends of one complex parameter space, not three independent gauge couplings.
+
+At zero puncture masses the quadratic differential may have simple poles at the four punctures. Its line bundle has degree
+\begin{equation}
+ \deg K_C^{\otimes2}(D)=-4+4=0,
+ \qquad D=0+1+q+\infty.
+ \label{eq:XIA3-diff-degree}
+\end{equation}
+Here $K_C$ denotes the canonical bundle of the compact sphere before punctures are removed. A degree-zero line bundle on the sphere has a one-dimensional section space. In the chosen coordinate a basis is $dz^2/[z(z-1)(z-q)]$. To check the pole at infinity, put $r=1/z$:
+\begin{equation}
+ \frac{dz^2}{z(z-1)(z-q)}
+ =\frac{dr^2}{r(1-r)(1-qr)}.
+ \label{eq:XIA3-infinity}
+\end{equation}
+It has a simple pole at $r=0$, as required. The remaining coefficient $u$ is the single Coulomb parameter in this spectral chart.
+
+The class-S spectral dictionary assigns the double cover and differential
+\begin{equation}
+ \Sigma:\quad x^2=\frac{u}{z(z-1)(z-q)},
+ \qquad\lambda_{\mathrm{geom}}=x\,dz.
+ \label{eq:XIA3-spectral}
+\end{equation}
+We keep the subscript because no absolute calibration to the physical BPS central charge or primitive charge lattice is performed in this chapter. The coefficient $u$ has mass dimension two, while $q,z$ are dimensionless. Its normalization need not equal a separately normalized microscopic $\operatorname{tr}\phi^2$ without a further matching calculation.
+
+For $u\neq0$, choose a local square root and set $y=\sqrt u/x$. Then
+\begin{equation}
+ y^2=z(z-1)(z-q),\qquad
+ \lambda_{\mathrm{geom}}=\sqrt u\,\frac{dz}{y}.
+ \label{eq:XIA3-legendre}
+\end{equation}
+The cover is branched at $0,1,q,\infty$. Riemann--Hurwitz determines its genus:
+\begin{equation}
+ 2g_\Sigma-2=2(2g_C-2)+4=-4+4=0,
+ \qquad g_\Sigma=1.
+ \label{eq:XIA3-cover-genus}
+\end{equation}
+The ultraviolet surface is a sphere; the Seiberg--Witten surface is an elliptic double cover of it. The genus counts the one low-energy abelian gauge field. Its modulus is independent of nonzero $u$ in this massless conformal family because $\sqrt u$ multiplies both periods equally. At $u=0$ the change of variables to $y$ fails, so this observation does not make the Coulomb origin a smooth elliptic fiber.
+
+\begin{figure}[tb]
+ \centering\input{chapter-XVI.3/figures/cover.tex}
+ \caption{A cut description of the elliptic cover of the four-punctured sphere. Each rectangle represents a copy of the $z$ sphere opened along cuts joining $0$ to $q$ and $1$ to $\infty$. Crossing a cut changes sheets. The branch points are points of the base; the two sheets together form $\Sigma$. Positions in the drawing are schematic.}
+ \label{fig:XIA3-cover}
+\end{figure}
+
+We can calculate the complex structure directly from the cubic. Its root differences give the polynomial discriminant
+\begin{equation}
+ \operatorname{disc}_z\bigl[z(z-1)(z-q)\bigr]
+ =(0-1)^2(0-q)^2(1-q)^2=q^2(1-q)^2.
+ \label{eq:XIA3-polydisc}
+\end{equation}
+To pass to Weierstrass form, translate $z=X+(1+q)/3$ and set $Y=2y$. Expanding the cubic removes its quadratic term and gives
+\begin{equation}
+ Y^2=4X^3-g_2X-g_3,
+ \qquad g_2=\frac43(1-q+q^2),
+ \qquad g_3=\frac4{27}(q-2)(q+1)(2q-1).
+ \label{eq:XIA3-weierstrass}
+\end{equation}
+The Weierstrass discriminant in this normalization is $g_2^3-27g_3^2=16q^2(1-q)^2$. It differs from the polynomial discriminant by the displayed factor sixteen. Their zeros agree, while their normalizations serve different formulas. The invariant that forgets the marking is
+\begin{equation}
+ j(q)=1728\frac{g_2^3}{g_2^3-27g_3^2}
+ =256\frac{(1-q+q^2)^3}{q^2(1-q)^2}.
+ \label{eq:XIA3-j}
+\end{equation}
+For example, $q=1/2$ gives $j=1728$, and $q=(1+i\sqrt3)/2$ makes the numerator vanish and gives $j=0$. These are the square and equianharmonic elliptic curves. They provide recognizable smooth examples as well as the singular limits detected by the discriminant.
+
+Permuting four marked points produces the six rational cross-ratio transformations
+\begin{equation}
+ q,\quad1-q,\quad\frac1q,\quad\frac1{1-q},\quad
+ \frac{q-1}{q},\quad\frac{q}{q-1}.
+ \label{eq:XIA3-six-ratios}
+\end{equation}
+Substitution in \eqref{eq:XIA3-j} leaves $j$ unchanged. At special values some transformed numbers coincide because the elliptic curve has extra automorphisms. These six functions describe relabelings of the marked branch data; equality of $j$ alone remembers only the unmarked elliptic curve.
+
+The differential requires more information. For reflection, write $w=1-z$ and $q'=1-q$. Substitution in the quadratic differential gives
+\begin{equation}
+ \frac{u\,dz^2}{z(z-1)(z-q)}
+ =\frac{-u\,dw^2}{w(w-1)(w-q')},
+ \qquad u'=-u,\qquad x_w=-x_z.
+ \label{eq:XIA3-reflection}
+\end{equation}
+The last sign is needed for the \emph{one-form} identity $x_wdw=x_zdz$; it cannot be recovered by checking squares alone. Likewise, using $w=z/q$ moves the old puncture at $q$ to $1$ and gives
+\begin{equation}
+ q'=\frac1q,\qquad u'=\frac uq,\qquad x_w=q x_z,
+ \qquad \frac{u\,dz^2}{z(z-1)(z-q)}
+ =\frac{(u/q)\,dw^2}{w(w-1)(w-1/q)}.
+ \label{eq:XIA3-scaling}
+\end{equation}
+Thus a transformation of the coupling coordinate also changes the convenient Coulomb coordinate. At $q=1/3$, this chart has $q'=3$ and $u'=3u$. Keeping $u$ fixed would preserve the numerical $j$ but would fail the displayed differential relation. The physical duality interpretation must therefore retain more than an elliptic invariant.
+
+\section{Degeneration channels and coupling coordinates}
+\label{sec:XIA3-channels}
+
+A degeneration should recover the weak gauge tube and its two matter sectors. Consider $q\to0$ at fixed nonzero $u$. The punctures at $z=0$ and $z=q$ collide in the original coordinate. Keeping $z$ fixed away from their collision gives the right component
+\begin{equation}
+ \phi_R(z)\,dz^2=\lim_{q\to0}
+ \frac{u\,dz^2}{z(z-1)(z-q)}
+ =\frac{u\,dz^2}{z^2(z-1)}.
+ \label{eq:XIA3-right-component}
+\end{equation}
+This component retains the external punctures $1,\infty$ and develops a node at $z=0$. The pole at the node is now double, with coefficient $-u$.
+
+To retain the two colliding external punctures, zoom in with $z=qw$ before taking the limit. The Jacobian matters:
+\begin{equation}
+ \phi_2(z)\,dz^2
+ =\frac{u\,dw^2}{w(w-1)(qw-1)}
+ \longrightarrow-\frac{u\,dw^2}{w(w-1)}
+ =\phi_L(w)\,dw^2.
+ \label{eq:XIA3-left-component}
+\end{equation}
+The left component has external punctures at $w=0,1$ and its node at $w=\infty$. Set $\xi=1/w$ near that node. Both branches have the same leading quadratic coefficient:
+\begin{equation}
+ \lim_{z\to0}z^2\phi_R(z)=-u,
+ \qquad \phi_L(w)dw^2=\frac{u\,d\xi^2}{\xi^2(\xi-1)},
+ \qquad \lim_{\xi\to0}\xi^2\phi_L(\xi)=-u.
+ \label{eq:XIA3-node-squares}
+\end{equation}
+This equality allows the two puncture mass-squared data created by cutting the tube to be identified with the gauge Coulomb parameter. It does not fix the overall physical period normalization, which remains separate.
+
+The signs of the unsquared residues follow from sewing. Before the limit, $z=qw$ implies
+\begin{equation}
+ z\xi=q,\qquad d\log\xi=-d\log z.
+ \label{eq:XIA3-node-sewing}
+\end{equation}
+Choose $a_{\mathrm{geom}}^2=-u$ on a local branch. A differential $a_{\mathrm{geom}}d\log z$ on the right is then $-a_{\mathrm{geom}}d\log\xi$ on the left. Its residues are opposite, as required for the local smoothing. Equality of their squares would not by itself select those signs.
+
+\begin{figure}[tb]
+ \centering\input{chapter-XVI.3/figures/degeneration.tex}
+ \caption{The two normalization components in the fixed-$u$, $q\to0$ limit. On the left, $w=z/q$ resolves the colliding punctures. On the right, $z$ remains fixed. Their node coordinates obey $z\xi=q$, so logarithmic one-forms have opposite signs. Each component has two external punctures and one node.}
+ \label{fig:XIA3-degeneration}
+\end{figure}
+
+In the overlap $|q|\ll|z|\ll1$, the differential exhibits the tube explicitly:
+\begin{equation}
+ \lambda_{\mathrm{geom}}^2\simeq-u\frac{dz^2}{z^2},
+ \qquad\lambda_{\mathrm{geom}}\simeq a_{\mathrm{geom}}\frac{dz}{z}.
+ \label{eq:XIA3-neck-differential}
+\end{equation}
+An $A$ cycle circles the narrow neck. A complementary $B$ cycle traverses it and returns on the other sheet. With compatible orientations, their leading periods are
+\begin{equation}
+ \oint_A\lambda_{\mathrm{geom}}\simeq2\pi i a_{\mathrm{geom}},
+ \qquad\oint_B\lambda_{\mathrm{geom}}\simeq2a_{\mathrm{geom}}\log q
+ +\text{finite multiple of }a_{\mathrm{geom}}.
+ \label{eq:XIA3-neck-periods}
+\end{equation}
+The factor two in the second period comes from the two-sheeted return path. The ratio thus contains $(\log q)/(\pi i)$. The finite contribution requires the whole curve, not only the middle of the tube.
+
+We can calculate that ratio on a definite smooth slice. For $0<q<1$, choose the cycle marking for which its imaginary part is positive. The complete elliptic integral and period ratio are
+\begin{equation}
+ K(m)=\int_0^{\pi/2}\frac{d\theta}{\sqrt{1-m\sin^2\theta}},
+ \qquad \tau_{\mathrm{geom}}=i\frac{K(1-q)}{K(q)}.
+ \label{eq:XIA3-period-ratio}
+\end{equation}
+To obtain the first integral from the cubic, set $z=q\sin^2\theta$ on the cut from $0$ to $q$:
+\begin{equation}
+ \frac{dz}{\sqrt{z(1-z)(q-z)}}
+ =\frac{2\,d\theta}{\sqrt{1-q\sin^2\theta}}.
+ \label{eq:XIA3-period-substitution}
+\end{equation}
+Closing the cut doubles this integral and gives $4K(q)$. The substitution $z=q/[1-(1-q)\sin^2\theta]$ on the complementary cut gives $4iK(1-q)$ with the chosen orientation. Their common factor $\sqrt u$ cancels. Away from the real slice, the formula requires analytic continuation and transport of the cycles; it is not a globally single-valued function of the unmarked curve.
+
+The elliptic nome is a third coordinate worth distinguishing:
+\begin{equation}
+ Q=e^{\pi i\tau_{\mathrm{geom}}},\qquad
+ \theta_2(Q)=\sum_{n\in\mathbb Z}Q^{(n+1/2)^2},\qquad
+ \theta_3(Q)=\sum_{n\in\mathbb Z}Q^{n^2}.
+ \label{eq:XIA3-theta-definitions}
+\end{equation}
+In this convention the branch cross-ratio is the modular lambda function:
+\begin{equation}
+ q=\frac{\theta_2(Q)^4}{\theta_3(Q)^4}.
+ \label{eq:XIA3-modular-lambda}
+\end{equation}
+The first terms follow from the sums themselves:
+\begin{equation}
+ \theta_2(Q)=2Q^{1/4}(1+Q^2+Q^6+\cdots),\qquad
+ \theta_3(Q)=1+2Q+2Q^4+\cdots.
+ \label{eq:XIA3-theta-sums}
+\end{equation}
+Taking their ratio to fourth power gives
+\begin{equation}
+ \begin{aligned}
+ q&=16Q-128Q^2+704Q^3-3072Q^4+11488Q^5+O(Q^6),\\
+ \tau_{\mathrm{geom}}&=\frac{\log(q/16)}{\pi i}+O(q).
+ \end{aligned}
+ \label{eq:XIA3-nome-expansion}
+\end{equation}
+The leading factor sixteen is already enough to distinguish $q$ from $Q$. Higher terms show that the difference is not merely a constant convention for the scale of a coordinate.
+
+A familiar point checks the distinction without a weak-limit approximation. At $q=1/2$, the two elliptic integrals are equal, so
+\begin{equation}
+ \tau_{\mathrm{geom}}=i,\qquad Q=e^{-\pi}\simeq0.0432139,
+ \qquad16Q\simeq0.691423,\qquad q=0.5.
+ \label{eq:XIA3-square-nome}
+\end{equation}
+Keeping only $16Q$ is a cusp approximation, not the exact square-curve value. The convergent theta sums reconstruct $q=1/2$; the successive series terms improve the estimate. Direct period integrals also reconstruct the cross-ratio at $q=1/16$ and $q=1/4$, providing checks with a changed complex structure.
+
+There are now three distinct notions: the cross-ratio $q$ of the punctured ultraviolet sphere, the microscopic coupling $\tau_{\mathrm h}$ in a chosen renormalization scheme, and the modulus $\tau_{\mathrm{geom}}$ of its spectral torus. The long-cylinder result fixes the leading logarithm of the microscopic coupling, while the double cover fixes the spectral period ratio. If a local plumbing coordinate is chosen proportional to $q$ near zero, the coefficients obey
+\begin{equation}
+ \operatorname{Im}\tau_{\mathrm h}\sim-\frac{\log|q|}{2\pi},
+ \qquad\operatorname{Im}\tau_{\mathrm{geom}}\sim-\frac{\log|q|}{\pi}.
+ \label{eq:XIA3-two-logarithms}
+\end{equation}
+The factor two reflects the specified normalization and cycle description. Finite shifts and holomorphic corrections still distinguish coupling schemes. The elliptic torus here is also different from the actual compactification torus that gave $\mathcal N=4$ in Chapter~1. Identifying symbols called $\tau$ across those constructions would lose both the physical distinction and the normalization.
+
+Finally consider the other two channels. Their singular behavior follows directly from the invariant:
+\begin{equation}
+ \begin{aligned}
+ q^2j(q)&\longrightarrow256&& (q\to0),\\
+ (1-q)^2j(q)&\longrightarrow256&& (q\to1),\\
+ \frac{j(q)}{q^2}&\longrightarrow256&& (q\to\infty).
+ \end{aligned}
+ \label{eq:XIA3-three-cusps}
+\end{equation}
+Each limit has a long tube in an appropriate coordinate. Four labeled punctures have exactly three unordered pairings into two pairs,
+\begin{equation}
+ ab\,|\,cd,\qquad ac\,|\,bd,\qquad ad\,|\,bc.
+ \label{eq:XIA3-three-partitions}
+\end{equation}
+The two halves of each pairing give the two $T_2$ sectors of its weak frame. The labels of the visible flavor factors change between frames, so we should compare their representations as well as the curves.
+
+\begin{figure}[tb]
+ \centering\input{chapter-XVI.3/figures/channels.tex}
+ \caption{The three pairings of four marked punctures into two trinions. Each middle edge is one gauge tube. The three graphs describe distinct weak channels of the same one-dimensional conformal parameter space, with different assignments of the puncture flavor factors to the two matter sectors.}
+ \label{fig:XIA3-channels}
+\end{figure}
+
+For a direct representation calculation, let $e_1,\ldots,e_4$ be the orthonormal weight coordinates of $\mathfrak{so}(8)$. Restrict a weight $w=(w_1,w_2,w_3,w_4)$ to four doubled $SU(2)$ Cartan coordinates by
+\begin{equation}
+ w\longmapsto(w_1+w_2,\ w_1-w_2,\ w_3+w_4,\ w_3-w_4).
+ \label{eq:XIA3-flavor-embedding}
+\end{equation}
+A fundamental of an $SU(2)$ factor has weights $\pm1$ in this doubled notation. The vector weights $\pm e_i$ consequently occupy the $(a,b)$ or $(c,d)$ pair of coordinates. Half-spin weights have the form $(\pm1,\pm1,\pm1,\pm1)/2$. Even parity of minus signs puts their supports in $(a,c)$ or $(b,d)$, while odd parity puts them in $(a,d)$ or $(b,c)$. Thus
+\begin{align}
+ \mathbf8_v&=(\mathbf2_a,\mathbf2_b)\oplus(\mathbf2_c,\mathbf2_d),
+ \label{eq:XIA3-vector-branch}\\
+ \mathbf8_s&=(\mathbf2_a,\mathbf2_c)\oplus(\mathbf2_b,\mathbf2_d),
+ \label{eq:XIA3-spinor-branch}\\
+ \mathbf8_c&=(\mathbf2_a,\mathbf2_d)\oplus(\mathbf2_b,\mathbf2_c).
+ \label{eq:XIA3-cospinor-branch}
+\end{align}
+Each summand has four weights, so all three branchings retain dimension eight. These are exactly the three pairings of puncture factors. They explain how the familiar triality action can permute the flavor interpretation of the weak matter without changing its local counting.
+
+The physical statement is that these are S-dual weak descriptions of the four-flavor theory. The representation calculation, transformed spectral differentials and degeneration limits display compatible consequences of that statement. They do not constitute a proof of equality of all observables of the full quantum theories. The six-dimensional construction supplies a common origin together with its physical assumptions; the known four-dimensional duality supplies the full interpretation. Global choices of genuine line operators and flavor quotients require additional data and will be addressed in Chapter~11.
+
+\section*{Take-home message}
+
+A sewn tube gauges two puncture symmetries and introduces an $\mathcal N=2$ vector multiplet. Two $T_2$ half-trifundamentals then give the complete weak Lagrangian of $SU(2)$ with four full fundamental hypers. Self-gluing changes the representation problem and retains a neutral hyper alongside the adjoint sector. The punctured surface controls how these weak descriptions are organized; its spectral double cover supplies the low-energy period geometry. The next chapter develops that spectral description as a Hitchin system and extends it beyond this first rank-one example.
+
+\section*{Exercises}
+\label{sec:XIA3-exercises}
+
+\begin{enumerate}
+ \item For a connected genus-two surface with two maximal regular punctures, derive the numbers of trinions, tubes, hypermultiplet quaternionic components and vector components. Check both the incidence equation and the graph loop count. Explain why the same formula is not a decomposition of an unpunctured torus.
+ \item Redo the gauge trace calculation if the two $T_2$ blocks are each incorrectly treated as a full trifundamental hyper. Find the resulting beta coefficient. Explain separately why subtracting the $\mathcal N=1$ adjoint inside the vector from \eqref{eq:XIA3-beta} would also be an error.
+ \item Construct the symmetric and antisymmetric projectors on $\mathbf2\otimes\mathbf2$. Find their ranks and the number of neutral full hypers after self-gluing. For nonzero puncture mass, determine the ranks of the adjoint and singlet mass matrices. Explain why a vanishing gauge beta coefficient cannot detect omission of the singlet.
+ \item Set $q=1/3$. Translate the Legendre cubic to the normalization \eqref{eq:XIA3-weierstrass} and compute $g_2$, $g_3$ and $j$. In the chart $w=z/q$, find the new cross-ratio and the coefficient $u'/u$. Compare the differential before and after the coordinate change.
+ \item At fixed nonzero $u$, derive both components of the $q\to0$ limit and compute the two squared node residues divided by $u$. Determine the cotangent-coordinate multipliers for $w=1-z$ and for $w=z/q$ at $q=1/3$. Explain which sign information would be lost if only quadratic differentials were compared.
+ \item For the square elliptic curve, compute $Q$ and $16Q$, keeping at least eight decimal places. Compare them with the exact cross-ratio. Explain why defining a UV coupling through the cross-ratio is a choice of scheme and why the elliptic nome need not be that scheme's instanton parameter.
+\end{enumerate}
+
+For benchmark submissions, see \texttt{benchmark/PROTOCOL.md}. Include the requested written derivations and explanations.
+
+\section*{Sources and scope}
+\label{sec:XIA3-sources}
+
+\noindent\textcolor{RoyalBlue}{\textbf{Section 3.1.}}
+The zero-mode integral and cylinder modulus are explicit calculations. Their interpretation as gauging full-puncture flavor factors is a geometric construction input, \ec{GEO-E}, using the circle normalization of Chapter~1. \textcite[arXiv v1, \S2.3, printed pp.~22--23]{Gaiotto:2009we} states the required assumptions about the four-dimensional limit and cylinder/defect replacement. The calculation gives the leading weak-cylinder coupling; it supplies no finite UV matching scheme.
+
+\medskip\noindent\textcolor{RoyalBlue}{\textbf{Section 3.2.}}
+The restriction of the two half-trifundamentals, their trace indices, the symplectic moment maps and the normalized Yukawa identity are finite representation and polynomial calculations, \ec{MATH}. The $T_2$ and sewing interpretation is inherited from Chapter~2 and \textcite[arXiv v1, \S2.1, pp.~4, 8--10]{Gaiotto:2009we}. The standard microscopic $\sqrt2\,\widetilde q\Phi q$ interaction is in \textcite[arXiv v1, eq.~(3.1), p.~10]{Seiberg:1994aj}. Exact marginality is sourced protected physics, \ec{BPS:1/2|holo}; the computed $b_0=0$ alone does not prove it. Seiberg--Witten \S4.1 gives the perturbative result and \S10, pp.~33--34, explicitly assumes exact scale invariance in developing its solution; Gaiotto p.~4 treats the exactly marginal conformal theory. Finite changes of coupling coordinates remain allowed.
+
+\medskip\noindent\textcolor{RoyalBlue}{\textbf{Section 3.3.}}
+The stable-surface counts, Casimir/projector decomposition and mass-block calculations are \ec{MATH}. They apply to connected untwisted $A_1$ surfaces with maximal regular punctures and $2g-2+n>0$. The geometric self-gluing interpretation is \ec{GEO-E}, with the generalized sewing and genus-one construction in \textcite[arXiv v1, pp.~10--11 and \S2.2, pp.~18--19]{Gaiotto:2009we}. The massless vector-plus-adjoint identification is recalled in \textcite[arXiv v1, p.~3]{Seiberg:1994aj}. The neutral hyper and its mass have been retained. No global gauge form, absolute mass calibration or general Higgs-branch dimension is inferred.
+
+\medskip\noindent\textcolor{RoyalBlue}{\textbf{Section 3.4.}}
+The massless spectral family is a sourced geometric dictionary, \ec{GEO-E}, from \textcite[arXiv v1, eqs.~(2.7)--(2.12), pp.~14--15]{Gaiotto:2009we}. The degree count, double-cover genus, cubic invariants and full cotangent pullbacks are \ec{MATH} with the stated smooth-fiber hypotheses. Their one-form normalization is geometric and has not been calibrated to the book's physical charge lattice. Equality of $j$ is not a full-QFT equivalence criterion.
+
+\medskip\noindent\textcolor{RoyalBlue}{\textbf{Section 3.5.}}
+The two-chart limit, node coefficients, period reduction, nome coefficients through fifth order, and the three flavor branchings are \ec{MATH}. The numerical period/theta comparisons are finite samples, not a global analytic continuation prescription. The elliptic theta uniformization is anchored to \textcite[arXiv v1, eqs.~(16.11)--(16.13), p.~58]{Seiberg:1994aj}, with the nome and theta notation defined explicitly here. The three-channel and triality interpretation is a sourced nonperturbative statement with compatible protected and representation checks, \ec{CONJ+}, from \textcite[arXiv v1, \S2.1, pp.~4--5]{Gaiotto:2009we} and \textcite[arXiv v1, eq.~(10.4), printed p.~36]{Seiberg:1994aj}. No proof of full duality, massive-family extension or global line-lattice equivalence follows. Gaiotto p.~15 explicitly distinguishes the spectral modulus from a conventional UV coupling.
+
+\printbibliography[heading=subbibliography]

@@ -1,0 +1,24 @@
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+ \foreach \x/\lab in {0/0,5/1,10/2} {
+  \draw[NavyBlue,very thick] (\x,2.15)--(\x,3.5);
+  \node[NavyBlue,above] at (\x,3.5) {$\mathrm{NS}_{\lab}$};
+ }
+ \foreach \x/\lab in {2.5/0,7.5/1} {
+  \draw[BrickRed,very thick] (\x-.2,2.15)--(\x+.2,3.5);
+  \node[BrickRed,above] at (\x+.2,3.5) {$F_{\lab}$};
+ }
+ \draw[thick] (0,2.8)--(5,2.8);
+ \draw[thick] (5,2.55)--(10,2.55);
+ \draw[thick] (5,3.05)--(10,3.05);
+ \foreach \x/\y in {0/2.8,5/2.8,5/2.55,10/2.55,5/3.05,10/3.05} {\fill (\x,\y) circle (1.8pt);}
+ \draw[-{Stealth}] (-.2,1.9)--(10.65,1.9) node[right] {$x^6$};
+ \node[gaugenode,label=below:{$U(1)$}] (g1) at (3,0) {$1$};
+ \node[gaugenode,label=below:{$U(2)$}] (g2) at (7,0) {$2$};
+ \node[flavnode,label=above:{$U(1)_{F_0}$}] (f1) at (.6,0) {$f_0$};
+ \node[flavnode,label=above:{$U(1)_{F_1}$}] (f2) at (9.4,0) {$f_1$};
+ \foreach \a/\b in {g1/g2,g1/f1,g2/f2} {
+  \draw[bifund] (\a) to[bend left=15] (\b);
+  \draw[bifund] (\b) to[bend left=15] (\a);
+ }
+ \node[font=\footnotesize,above] at (5,.4) {bifundamental hyper};
+\end{tikzpicture}

@@ -1,0 +1,706 @@
+\chapter{Atlas: del Pezzo, \texorpdfstring{$Y^{p,q}$}{Ypq}, \texorpdfstring{$L^{a,b,c}$}{Labc}, and brane-brick catalog}
+\label{ch:VI11-atlas}
+
+\section{What this atlas is, and how to read it}
+\label{sec:VI11-intro}
+
+A toric cone can support several quiver descriptions of the same D3-brane
+probe theory. Comparing them requires more than the polygon: one must specify the
+brane construction, a consistent tiling, its ordered superpotential, and the regime
+in which the gauge theory flows to an interacting fixed point. Chapters~1--10 have
+worked through these ingredients. The outward normals give the $(p,q)$-web; the
+tilings describe matter and interactions; the mesonic quotient returns the cone.
+The central charge, fractional ranks, and duality moves then distinguish questions
+about a conformal theory from questions about its deformations.
+
+This atlas brings those examples together. Its three axes compare the toric del
+Pezzo cones, the Sasaki--Einstein families, and the D1-brane theories on fourfolds.
+A short orientifold table adds the folded examples. The conifold, $dP_0$, and $F_0$
+will carry the calculation from geometry to charges and ranks before the larger
+tables appear. Central-charge entries mean the coefficient of $N^2$ at large $N$;
+finite-$N$ corrections will be displayed where they affect a comparison.
+
+Different columns answer different questions. Areas, prescribed anomaly
+coefficients, and selected volumes can be calculated directly. Identifying a quiver
+as the theory of a physical brane requires the construction in the earlier chapter.
+Phase counts are literature catalog entries, even when a square move exhibits two
+of those phases. Collecting them in a table does not change their basis. In
+particular, a successful polynomial calculation does not establish a string
+worldsheet derivation or the existence of an infrared fixed point.
+
+\paragraph*{The three axes.} The catalog is organized along the volume's natural
+divisions.
+\begin{itemize}
+\item \textbf{Axis 1}, the toric del Pezzo core (Table~\ref{tab:VI11-dp}): the
+  finite geometric list. The smooth toric del Pezzo surfaces, whose complex
+  cones are the toric Calabi--Yau threefold brane-probe theories, plus the conifold
+  as the iconic non-del-Pezzo lead. The finite list is the standard classification of smooth toric del Pezzo
+  surfaces; it is not a classification of their gauge phases.
+\item \textbf{Axis 2}, the Sasaki--Einstein families (Table~\ref{tab:VI11-se}): the
+  infinite, sampled tail. The $Y^{p,q}$ and $L^{a,b,c}$ cones, where the volume can give rational or irrational central charges. We tabulate a
+  representative sample with the general closed-form volume as the rule.
+\item \textbf{Axis 3}, the brane-brick CY4 sample (Table~\ref{tab:VI11-brick}): the
+  fourfold construction. A representative sample of two-dimensional $(0,2)$ theories
+  from D1-branes at toric fourfolds, with the chiral / Fermi quiver and the $J/E$
+  pair, but no central charge ($c$-extremization is routed).
+\end{itemize}
+Axes 2 and 3 are sampled, not classified; axis 1 is the one complete list. To these the
+chapter adds a fourth, short subtable of \textbf{orientifold fixtures}
+(Table~\ref{tab:VI11-orient}): the same toric cones folded by the dimer involution of
+Chapter~9, recording the surviving real gauge groups and rank relations. It is a small
+fixture set, the orientifold catalogue Chapter~9 routes here, not a classification of
+inequivalent involutions.
+
+\paragraph*{What ``complete'' means here.} The catalog is complete relative to a
+stated rule, not in any absolute sense. On axis 1 the rule is the toric condition,
+and it gives the standard geometric list: the smooth toric del Pezzo surfaces are exactly
+$\{\mathbb{P}^2,F_0,dP_1,dP_2,dP_3\}$, because $dP_n$ for $n\ge4$ is non-toric (its
+automorphism group does not contain a two-torus), and these together with the
+conifold are the axis-1 entries. On axes 2 and 3 the families are
+infinite and the landscape is vast; we tabulate a sample and record the general
+formula, naming the full classification as out of scope. One reading is worth
+separating at the outset: a complete classification of toric Sasaki--Einstein
+manifolds, or of brane-brick models, is not what this atlas is, and the rows present
+are representatives, not a closure.
+
+\paragraph*{The recipe in one box.} The following procedure organizes the toric-threefold rows. Its physical
+inputs are the brane and SCFT identifications of the preceding chapters.
+
+\begin{center}
+\fbox{\begin{minipage}{0.92\textwidth}
+\textbf{From a toric diagram to its catalog row.}
+\begin{enumerate}
+\item Draw the toric diagram (the lattice polygon $\Delta$); read its outward
+  normals, the legs of the $(p,q)$-web. The number of gauge nodes is $G=2\,\mathrm{Area}(\Delta)$.
+\item Choose a toric phase: one dimer (a bipartite tiling of $T^2$) with valid face signs and the required physical interpretation, whose Kasteleyn
+  determinant has $\Delta$ as its Newton polygon. Matching support alone is insufficient. The inverse is not unique; the displayed choices represent phases in a demonstrated reachable component
+  (Chapter~7).
+\item Read off the periodic quiver: the gauge group $\prod_i U(N_i)$, the
+  bifundamentals $X_{ij}$, the superpotential $W$ (white vertices clockwise positive,
+  black counterclockwise negative).
+\item Compute the classical mesonic quotient. For a specified interacting SCFT,
+  maximize over all admissible non-anomalous trial currents. The leading holographic
+  comparison is $a=\pi^3 N^2/(4\,\mathrm{Vol}(Y))+O(1)$, with the
+  Sasaki--Einstein metric and holographic regime assumed.
+\item Explore Seiberg-dual toric phases (a square move at an $N_f=2N_c$ face); find
+  the anomaly-free fractional ranks $\ker(a-a^{\mathsf T})$ minus the regular
+  direction, and the cascade rank step where one runs.
+\end{enumerate}
+\end{minipage}}
+\end{center}
+
+The next section walks this procedure on the conifold, with $dP_0$ and $F_0$
+as the second and third examples. The rational core volumes and rank kernels are
+recomputed from fixed polygons and adjacencies. The $dP_2$ central charge is checked
+by substituting into a sourced trial polynomial. The phase catalogs, the physical
+interpretation of the rank directions, and the general $L^{a,b,c}$ family retain
+their source dependence. This division lets one use the tables without mistaking a
+list of known examples for an exhaustive dynamical construction.
+
+\section{The recipe, walked: the conifold, \texorpdfstring{$dP_0$}{dP0}, and \texorpdfstring{$F_0$}{F0}}
+\label{sec:VI11-recipe}
+
+We run three examples through the recipe. The conifold is the iconic lead, the one
+that appears in the most chapters; $dP_0$ is the smallest chiral case; $F_0$ is the
+simplest worked cone with two distinct toric phases. Together they exhibit every column the catalog
+carries. Table~\ref{tab:VI11-walk} collects the three rows first, so the data shape is
+visible before the prose; the paragraphs below explain their different origins.
+
+\begin{table}[ht]
+\centering
+\caption{The three worked comparisons. $G$ counts gauge nodes; $R$ is the
+symmetric scalar R-charge; $a/N^2$ denotes the leading coefficient. Phase counts are
+catalogued. The fractional count is the rank of the anomaly-free kernel modulo
+the regular direction, without a conclusion about its dynamics.}
+
+\label{tab:VI11-walk}
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{lccccccc}
+\hline
+cone & $\Delta$ & $G$ & $W$ type & $R$ & $a/N^2$ & phases & frac. \\
+\hline
+conifold & unit square & $2$ & quartic & $1/2$ & $27/64$ & $1$ & $1$ \\
+$dP_0$   & $\mathbb{P}^2$ triangle & $3$ & cubic & $2/3$ & $3/4$ & $1$ & $0$ \\
+$F_0$    & square ($+$1 int.) & $4$ & quartic & $1/2$ & $27/32$ & $2$ & $1$ \\
+\hline
+\end{tabular}
+\end{table}
+
+\paragraph*{The conifold.} The toric diagram is the unit square
+$\Delta=\{(0,0),(1,0),(1,1),(0,1)\}$, with $G=2\,\mathrm{Area}=2$ gauge nodes and
+four outward $(p,q)$-legs. The dimer is the square tiling of $T^2$; its quiver is the
+Klebanov--Witten theory, $U(N_1)\times U(N_2)$ with four bifundamentals $A_1,A_2$
+(node $1\to2$) and $B_1,B_2$ (node $2\to1$) and the quartic superpotential
+\begin{equation}
+W=\epsilon^{ij}\epsilon^{kl}\,\mathrm{Tr}\!\left(A_i B_k A_j B_l\right),
+\label{eq:VI11-coniW}
+\end{equation}
+with the overall coupling suppressed. In its two cyclic terms each field appears
+once with positive and once with negative sign. This is the toric superpotential
+condition, not a uniqueness theorem for theories with two nodes. At equal ranks,
+the gauge-face condition is $\sum_{e\in f}(1-R_e)=2$, while each superpotential
+vertex obeys $\sum_{e\ni v}R_e=2$. For the conifold both give $R=1/2$ on the
+symmetric ansatz. For $dP_0$ the cubic vertices and six-edge faces instead give
+$3R=2$ and $6(1-R)=2$. Polygon corner charges used in volume minimization are yet
+another set of variables; their sum two should not be imposed on every gauge face.
+
+The trial central charge
+$a(R)/N^2=\tfrac{3}{32}\big[2G+\sum_a(3(R_a-1)^3-(R_a-1))\big]$ evaluated at
+$R=\tfrac12$ gives, equivalently by the Martelli--Sparks--Yau volume minimization
+over the unit square,
+\begin{equation}
+\frac{a_{\text{conifold}}}{N^2}=\frac{3}{4\,Z_{\min}}=\frac{27}{64},
+\qquad Z_{\min}=\frac{16}{9},\quad
+\mathrm{Vol}(T^{1,1})=\frac{\pi^3}{3}Z_{\min}=\frac{16\pi^3}{27}.
+\label{eq:VI11-conia}
+\end{equation}
+The conifold is single-phase (one toric phase: it is self-dual under the square
+move). The antisymmetrized adjacency $a-a^{\mathsf T}$ of the two-node quiver has a
+two-dimensional kernel, so there is one anomaly-free fractional direction beyond the
+regular brane: the deformation-type fractional brane that drives the
+Klebanov--Strassler cascade. Written on the interacting (nonabelian) sector, the
+diagonal $U(1)$'s decoupled, the cascade is one Seiberg step
+\begin{equation}
+SU(N{+}M)\times SU(N)\ \longrightarrow\ SU(N)\times SU(N{-}M),
+\label{eq:VI11-cascade}
+\end{equation}
+The larger-rank coordinate decreases by $M$ after relabelling; the dualized
+factor itself changes from $N+M$ to $N-M$. This is an integer rank relation under
+the Seiberg prescription, in a regime where the dual frame exists. It is neither
+the continuous asymptotic Maxwell charge nor a derivation of the quantized Page
+charge. At $N=M$ the confining $SU(2M)$ factor has $N_f=N_c$ and one uses its
+quantum constraint instead of interpreting a zero magnetic rank as another step.
+The usual confining endpoint requires $N=kM$, $k\ge1$, $M\ge2$, and a choice of
+branch (Chapter~8). These are the conifold's six
+catalog fields: toric diagram, dimer-quiver $+W$, $a=27/64$, one phase, one
+fractional direction, the cascade step.
+
+\paragraph*{$dP_0=\mathbb{C}^3/\mathbb{Z}_3$.} The toric diagram is the triangle
+$\{(1,0),(0,1),(-1,-1)\}$ (the local $\mathbb{P}^2$ diagram, one interior lattice
+point), with $G=2\,\mathrm{Area}=3$ nodes and three legs. The quiver is the chiral
+$U(N)^3$ theory with a directed triangle of three bifundamentals each and the cubic
+$W=\epsilon_{abc}\,\mathrm{Tr}(X^a_{01}X^b_{12}X^c_{20})$. Each cubic term carries
+one of each field type, so the symmetric R-charge is $R=\tfrac23$, and
+\begin{equation}
+\frac{a_{dP_0}}{N^2}=\frac{3}{4\,Z_{\min}}=\frac{3}{4},
+\qquad Z_{\min}=1,\quad \mathrm{Vol}(S^5/\mathbb{Z}_3)=\frac{\pi^3}{3}.
+\label{eq:VI11-dP0a}
+\end{equation}
+Unlike the conifold, $dP_0$ has $N_f=3N_c$ at each node, no $N_f=2N_c$ face, hence no
+rank-preserving square move: the displayed regular phase has no such outgoing move. Its catalog count is one. Its $3\times3$ antisymmetric
+adjacency has rank two, so $\ker(a-a^{\mathsf T})$ is one-dimensional, the all-ones
+regular direction only: $dP_0$ has \emph{zero} anomaly-free fractional directions.
+This excludes unequal anomaly-free ranks in this unflavoured quiver. The
+conifold has deformation-type fractional branes; $dP_1$ supplies a different, DSB-type
+example whose possible runaway depends on dynamical moduli.
+
+\paragraph*{$F_0=\mathbb{P}^1\times\mathbb{P}^1$.} The toric diagram is the square
+$\{(1,0),(0,1),(-1,0),(0,-1)\}$ (one interior point), with $G=2\,\mathrm{Area}=4$
+nodes. $F_0$ is the worked cone with a non-self-equivalent move at an $N_f=2N_c$ face: applying the dimer
+square move (urban renewal) at that face takes phase~I (eight bifundamentals) to a
+distinct phase~II (twelve fields), the two sharing the toric diagram, the Hilbert
+series, and the central charge but differing in field content. $F_0$ therefore has at least these two phases; its catalogued count is two.
+Its leading central coefficient is the doubled conifold value,
+\begin{equation}
+\frac{a_{F_0}}{N^2}=\frac{27}{32}=2\cdot\frac{27}{64}
+=2\,\frac{a_{\text{conifold}}}{N^2},
+\label{eq:VI11-F0a}
+\end{equation}
+where both values use the leading large-$N$ normalization. For the interacting
+$SU(N)^G$ theories in these symmetric examples, subtracting the missing abelian
+vector contributions gives
+\begin{equation}
+ a_{\rm conifold}=\frac{27}{64}N^2-\frac38,\qquad
+ a_{F_0}=\frac{27}{32}N^2-\frac34,
+ \label{eq:VI11-finiteN}
+\end{equation}
+so these particular $SU$ polynomials also double. This statement uses the same
+prescribed matter and exact symmetric charges; it is not a generic finite-$N$
+holographic relation or a statement about arbitrary choices of abelian sectors.
+The $F_0$ doubled four-cycle has adjacency $a_{i,i+1}=2$ with indices modulo four.
+The equation $(a-a^{\mathsf T})n=0$ says $n_0=n_2$, $n_1=n_3$. Thus its kernel has
+rank two and the quotient by $(1,1,1,1)$ has one fractional direction.
+
+Two further comparisons prevent geometrically similar expressions from being
+confused. In the fixed conifold signing of Chapters~3 and~5 the polynomial is
+$1-z-w-zw$. The all-positive expression has the same four lattice exponents, but
+$1+z+w+zw=(1+z)(1+w)$ is reducible. For
+$P=a+bz+cw+dzw$ the four-punctured rational curve in $(\mathbb C^*)^2$ requires
+$abcd(ad-bc)\ne0$; Newton support alone does not guarantee smoothness or a faithful
+physical coamoeba. The generic weighted expression in Chapter~1 only compares
+support. Similarly the inherited signed $F_0$ polynomial in Chapter~7 was only a
+support calculation, not a valid Kasteleyn signing.
+
+The $F_0$ mesonic series uses the dual cone. At degree $k$ its integral points obey
+$-k\le u,v\le k$, giving $(2k+1)^2$ monomials. Hence
+\begin{equation}
+ H_{F_0}(t)=\sum_{k\ge0}(2k+1)^2t^k
+          =\frac{1+6t+t^2}{(1-t)^3}.
+ \label{eq:VI11-F0HS}
+\end{equation}
+Counting lattice points in dilations of the primal diamond would instead give
+$(1+2t+t^2)/(1-t)^3$. That is a different counting problem. The physical
+identification of the dual semigroup with the mesonic ring remains the one imported
+from Chapters~5 and~7.
+
+\section{Axis 1: the toric del Pezzo core}
+\label{sec:VI11-dp}
+
+For a toric Calabi--Yau threefold cone, the number of gauge nodes is
+$G=2\,\mathrm{Area}(\Delta)$ in lattice units, the central charge is the
+$a$-maximization value equal to the Martelli--Sparks--Yau volume minimization,
+$a/N^2=3/(4Z_{\min})$ with $\mathrm{Vol}(Y)=(\pi^3/3)Z_{\min}$, and the number of
+anomaly-free fractional directions is $\dim\ker(a-a^{\mathsf T})-1$. Not every entry is
+rational: the symmetric cones (conifold, $dP_0$, $F_0$, $dP_3$) carry rational leading central
+coefficients recomputed here, while the less symmetric $dP_1$ and
+$dP_2$ have irrational $a$, the $a$-maximization landing on a surd exactly as on axis~2.
+The leading doubling of $F_0$ and the conifold is one useful comparison, not
+a criterion for identifying a physical quiver.
+
+\begin{table}[ht]
+\centering
+\caption{Axis 1: the smooth toric del Pezzo list, with the conifold added.
+$a/N^2$ denotes the leading coefficient. $A_2$ is the exact $dP_2$ value in
+\eqref{eq:VI11-dP2a}. Phase counts are sourced catalogs, not exhaustive results of
+the local move calculation. ``Frac.'' counts the nonabelian anomaly kernel modulo
+the regular direction. ``Cited'' leaves the corresponding rank and dynamical data
+with the literature rather than a local calculation.}
+
+\label{tab:VI11-dp}
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{lcccccl}
+\hline
+cone & $G$ & $a/N^2$ & phases & frac. & cascade & derived in \\
+\hline
+conifold ($T^{1,1}$)      & $2$ & $27/64$ & $1$ & $1$ & yes & VII.1, VII.8 \\
+\hline
+$dP_0=\mathbb{C}^3/\mathbb{Z}_3$ & $3$ & $3/4$ & $1$ & $0$ & no  & VII.2, VII.5 \\
+\hline
+$dP_1$                    & $4$ & $13\sqrt{13}-46$ & $1$ & $1$ & DSB type & VII.8 \\
+\hline
+$dP_2$                    & $5$ & $A_2$  & $2$ & cited & cited & VII.7 \\
+\hline
+$dP_3$                    & $6$ & $9/8$   & $4$ & cited & cited & VII.7 \\
+\hline
+$F_0=\mathbb{P}^1\!\times\!\mathbb{P}^1$ & $4$ & $27/32$ & $2$ & $1$ & cited & VII.7 \\
+\hline
+\end{tabular}
+\end{table}
+
+The phase column compares known presentations. A quadrilateral face with
+$N_f=2N_c$ permits a rank-preserving square move, but the conifold shows that the
+result can be self-equivalent. The $F_0$ calculation exhibits different field counts,
+eight and twelve. The numbers two and four for $dP_2$ and $dP_3$ belong to the
+published phase catalogs. Local moves explore a reachable component; they do not
+prove that every possible presentation of the cone has been found.
+
+The fractional column asks a different question. For an unflavoured chiral quiver,
+regular ranks must first lie in $K=\ker_{\mathbb Z}(a-a^{\mathsf T})$. Since the
+all-ones vector is primitive, $K/\mathbb Z(1,\ldots,1)$ is free of rank
+$\dim_{\mathbb Q}\ker(a-a^{\mathsf T})-1$. The conifold, $dP_1$, and $F_0$ each have
+one such direction, while $dP_0$ has none. A nonzero count is necessary for these
+rank deformations, not sufficient for a cascade, a stable brane, or a supersymmetric
+endpoint. In particular the $dP_1$ fractional brane is of DSB type, unlike the
+conifold deformation brane. Chapter~8 explains the additional superpotential and
+strong-coupling premises and when a dynamical FI modulus permits runaway.
+
+The central-charge column supplies an exact contrast. The symmetric hexagon for
+$dP_3$ gives $a/N^2=9/8$; $dP_1=Y^{2,1}$ gives $13\sqrt{13}-46$. For $dP_2$, the
+sourced four-current trial space gives a quadratic surd, not a cubic root. Write
+$A=a/N^2$ and take
+\begin{align}
+ A(x,y,z,w)=\frac9{32}\big[&5+(x-1)^3+(y-1)^3+(z-1)^3+(w-1)^3\notag\\
+ &+(w-x-1)^3+(x+z-1)^3+2(x+y-w-1)^3\notag\\
+ &+(1-x-y)^3+2(1-x-y-z)^3\big].
+ \label{eq:VI11-dP2trial}
+\end{align}
+The multiplicities and the admissible trial-current space are physical inputs.
+Within that space the point
+\begin{equation}
+ (x,y,z,w)=\left(\frac{\sqrt{33}-5}{2},\frac{9-\sqrt{33}}4,
+ \frac{3(19-3\sqrt{33})}{16},\frac{17-\sqrt{33}}{16}\right)
+ \label{eq:VI11-dP2point}
+\end{equation}
+has zero gradient and negative-definite Hessian. Substitution yields
+\begin{equation}
+ A_2=\frac{243}{1024}(-59+11\sqrt{33}),\qquad
+ \frac{\mathrm{Vol}(Y_{dP_2})}{\pi^3}=\frac{59+11\sqrt{33}}{486}.
+ \label{eq:VI11-dP2a}
+\end{equation}
+The second formula uses the leading holographic relation. The nonzero coefficient
+of $\sqrt{33}$ establishes irrationality exactly. A decimal extremum, by itself,
+would not establish this. Negative curvature in this trial space proves a strict
+local maximum, conditional on that space; identifying it as the exact physical
+R-current also assumes an interacting SCFT and no omitted accidental currents.
+
+\section{Axis 2: the Sasaki--Einstein families}
+\label{sec:VI11-se}
+
+The $Y^{p,q}$ spaces, for coprime positive integers $p>q$, give an infinite
+family of Sasaki--Einstein five-manifolds with topology $S^2\times S^3$.
+The three-integer family $L^{a,b,c}$ includes them as
+$Y^{p,q}=L^{p-q,p+q,p}$. Their leading central charges need not be rational,
+but they need not be irrational either. The distinction is controlled by the
+square root in the Gauntlett--Martelli--Sparks--Waldram volume,
+
+\begin{equation}
+\mathrm{Vol}(Y^{p,q})=\frac{\pi^3\,q^2\,\big(2p+\sqrt{4p^2-3q^2}\big)}
+{3\,p^2\,\big(3q^2-2p^2+p\sqrt{4p^2-3q^2}\big)},
+\label{eq:VI11-volYpq}
+\end{equation}
+with the metric normalized as in Chapter~6. Rationalizing the expression gives
+\begin{equation}
+ \frac{\mathrm{Vol}(Y^{p,q})}{\pi^3}
+ =\frac{8p^3-9pq^2+(4p^2-3q^2)^{3/2}}{27p^2(p^2-q^2)}.
+ \label{eq:VI11-Yrationalized}
+\end{equation}
+For $0<q<p$ the coefficient of the square root is nonzero, so the volume and
+its nonzero reciprocal are irrational precisely when $4p^2-3q^2$ is not an
+integer square. For example, $(p,q)=(7,3)$ gives $169=13^2$ and
+\begin{equation}
+ \frac{\mathrm{Vol}(Y^{7,3})}{\pi^3}=\frac{81}{980},\qquad
+ \frac{a_{Y^{7,3}}}{N^2}=\frac{245}{81}.
+ \label{eq:VI11-Y73}
+\end{equation}
+This is a rational member with $q\ne0$. The continuous formula has limit
+$16/(27p)$ as $q\to0$; $p=1$ recovers $T^{1,1}$. This limit of the formula
+is distinct from the positive coprime domain used to label the smooth family.
+
+\begin{table}[ht]
+\centering
+\caption{Axis 2: selected Sasaki--Einstein volumes from
+\eqref{eq:VI11-volYpq} and the leading relation $a/N^2=\pi^3/(4\mathrm{Vol})$.
+The rational member $Y^{7,3}$ prevents the irrational examples from being read as
+a universal rule. $L^{a,b,c}$ is a family pointer; no general member is computed here.}
+
+\label{tab:VI11-se}
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{llcl}
+\hline
+member & $\mathrm{Vol}(Y)/\pi^3$ & rational? & $a/N^2$ \\
+\hline
+$T^{1,1}=Y^{1,0}$ & $16/27$ & yes & $27/64$ \\
+\hline
+$Y^{2,1}$ & $\dfrac{23}{162}+\dfrac{13\sqrt{13}}{324}$ & no & $13\sqrt{13}-46$ \\
+\hline
+$Y^{3,2}$ & $\dfrac{4}{45}+\dfrac{16\sqrt{6}}{405}$ & no & $\dfrac{27\sqrt{6}}{4}-\dfrac{243}{16}$ \\
+\hline
+$Y^{3,1}$ & $\dfrac{7}{72}+\dfrac{11\sqrt{33}}{648}$ & no & $\dfrac{297\sqrt{33}}{4}-\dfrac{1701}{4}$ \\
+\hline
+$Y^{7,3}$ & $81/980$ & yes & $245/81$ \\
+\hline
+$L^{a,b,c}$ & general $(a,b,c)$ family & varies & $Y^{p,q}=L^{p-q,p+q,p}$ \\
+\hline
+\end{tabular}
+\end{table}
+
+The table is the historic AdS/CFT test made into a catalog row. The $Y^{p,q}$
+quivers were constructed from the toric diagrams, their $a$-maximization performed in
+the gauge theory, and the result matched against the Sasaki--Einstein volume computed
+from the metric: agreement for the specified physical SCFT and metric. The atlas
+computes the geometric value and imports the gauge-side identification from Chapter~6, and notes the closed form \eqref{eq:VI11-volYpq} as the rule that
+generates every member. The $L^{a,b,c}$ row carries the family and its $Y^{p,q}$
+subfamily, the general closed-form volume being the entry the catalog points to
+rather than tabulating member by member. What the atlas does \emph{not} carry is the
+full landscape: the classification of toric Sasaki--Einstein manifolds, and the
+existence theory behind $Z$-minimization, are named and routed, not catalogued.
+
+\section{Axis 3: the brane-brick CY4 sample}
+\label{sec:VI11-brick}
+
+For the fourfold construction, a D1-brane at a toric Calabi--Yau fourfold gives a
+two-dimensional $(0,2)$ gauge theory, encoded by a brane-brick model: a tessellation
+of a three-torus whose bricks are gauge nodes, whose oriented faces are chiral
+multiplets, and whose unoriented faces are Fermi multiplets (Chapter~10). Each Fermi
+$\Lambda_a$ carries a pair of holomorphic data, an $E_a$-term and a $J_a$-term, and
+the $(0,2)$ consistency condition is
+\begin{equation}
+\sum_a \mathrm{Tr}\!\left(E_a J_a\right)=0,
+\label{eq:VI11-EJ}
+\end{equation}
+the two-dimensional analog of the dimer's term-cancellation. The atlas tabulates a
+representative \emph{sample}, not a catalog: a complete brane-brick atlas is out of
+scope, the toric fourfold landscape being vast.
+
+\begin{table}[ht]
+\centering
+\caption{Axis 3: two sourced D1-brane constructions. The multiplet counts refer
+to $(0,2)$ notation; flat $\mathbb C^4$ has enhanced $(8,8)$ supersymmetry.
+The displayed $E/J$ assignments satisfy a global cyclic trace identity for matrices
+of any size. This algebraic fact is distinct from the physical brane dictionary
+and the nonabelian gauge-anomaly condition. Neither row supplies an infrared
+central charge or a newly constructed triality-dual brick.}
+
+\label{tab:VI11-brick}
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{lcccl}
+\hline
+CY4 & $G$ & chirals & Fermis & $(0,2)$ data \\
+\hline
+$\mathbb{C}^4$ & $1$ & $4$ & $3$ & $E_a=[X_4,X_a]$, $J_a=[X_{a{+}1},X_{a{+}2}]$ \\
+$\mathbb{C}^4/\mathbb{Z}_4$ & $4$ & $16$ & $12$ & $E_a,J_a$ projected; $\sum_a\mathrm{Tr}(E_aJ_a)=0$ \\
+\hline
+\end{tabular}
+\end{table}
+
+The $\mathbb{C}^4$ brick is the $(0,2)$ analog of the $\mathbb{C}^3$ honeycomb: a
+single gauge node, four chirals $X_1,\dots,X_4$ for the four complex directions, and
+three Fermis $\Lambda_1,\Lambda_2,\Lambda_3$ with
+\begin{equation}
+E_a=[X_4,X_a],\qquad J_a=[X_{a+1},X_{a+2}]\quad(\text{cyclic in }1,2,3),
+\label{eq:VI11-C4EJ}
+\end{equation}
+for which $\sum_a\mathrm{Tr}(E_aJ_a)=\mathrm{Tr}\big(X_4\sum_{\text{cyclic}}[X_1,[X_2,X_3]]\big)=0$
+is the Jacobi identity. The proof uses cyclicity and the Jacobi identity in an associative algebra.
+Noncommuting matrix examples test the formulas but are not the proof. The toric diagram is
+the $\mathbb{C}^4$ tetrahedron (the unit three-simplex in the height-one slice). The
+row carries no central charge: in two dimensions the relevant extremization is
+$c$-extremization, and the elliptic genus and infrared data of these theories are the
+Chapter~10 deferral, routed to Part~III.
+
+The second row is the nontrivial fourfold Chapter~10 works, the orbifold
+$\mathbb{C}^4/\mathbb{Z}_4$ with the weights $(1,1,1,1)$. It is the $(0,2)$ analog of the
+Douglas--Moore orbifold quiver: the single $\mathbb{C}^4$ node unfolds into four nodes
+$\prod_{j=0}^3 U(N_j)$, the four chirals $X_1,\dots,X_4$ project to sixteen arrows
+($X_k:\,j\to j{+}1$, one per node), and the three Fermis project to twelve, for the
+$(16,12)$ content of the table. The $E_a=[X_4,X_a]$ and $J_a=[X_{a+1},X_{a+2}]$ split
+across the nodes by their orbifold charges, but the cancellation is the same parent
+Jacobi identity carried through the projection, so $\sum_a\mathrm{Tr}(E_aJ_a)=0$ still
+holds after summing the trace over all nodes. It need not vanish at each node.
+To see the distinction, let each $X_k$ be a $4\times4$ matrix whose only nonzero
+entries are $(X_k)_{j,j+1}=x_{k,j}$, with indices modulo four, and take
+\begin{equation}
+ (x_{k,j})=\begin{pmatrix}1&2&3&4\\2&0&1&3\\0&1&4&2\\1&3&2&1\end{pmatrix}.
+ \label{eq:VI11-EJwitness}
+\end{equation}
+Direct multiplication with \eqref{eq:VI11-C4EJ} gives diagonal entries
+$(-45,36,5,4)$ for $\sum_aE_aJ_a$. Their sum is zero, although every entry is
+nonzero. Tensoring these arrows with the identity gives the same distinction at
+higher equal ranks. These off-shell matrices test an algebraic identity, not a
+vacuum or the existence of a physical gauge theory.
+
+The nonabelian gauge anomaly is a separate sum over fermion representations.
+With $T(\square)=1/2$ and equal $N\ge2$, each orbifold node has eight incident
+chirals, six incident Fermis, and one adjoint vector, giving
+\begin{equation}
+ \mathcal A_j=\frac N2(8-6)-N=0.
+ \label{eq:VI11-brickanomaly}
+\end{equation}
+The four equal-node evaluations test one independent coefficient expression.
+Chirality, representations, and the D1 projection are physical inputs to this
+calculation; abelian and global anomalies are separate. Chapter~10 discusses the
+general order-three triality prescription. No explicit triality-dual brick of this
+particular quotient is supplied here. The two rows compare the flat model with its
+nontrivial projection, with infrared dynamics left to Part~III.
+
+\section{Orientifold fixtures}
+\label{sec:VI11-orient}
+
+Chapter~9 folds a brane tiling by an involution of the dimer, fixed loci carrying
+$O$-plane signs, and reads off the surviving real gauge group and the projected matter.
+That chapter routes its catalogue of inequivalent involutions to the atlas; we record it
+here as a short fixture set, three specified toric-cone projections, not
+a classification. Each row is the involution of Chapter~9 applied to the cone's dimer,
+its gauge group the fixed-face projection $U(N)\to SO(N)$ or $USp(N)$ on a self-mapped
+node and $U(N)$ on a paired orbit, its rank relation (when one is forced) the closure of
+the projected cubic anomaly.
+
+\begin{table}[ht]
+\centering
+\caption{Scoped orientifold representatives from Chapter~9. The flat O3
+example has three adjoint chirals; the conifold uses the colour-preserving fixed-line
+projection with two independent bifundamentals. The uniform unflavoured $dP_0$
+cubic has the two branches shown. Ranks refer to fundamental dimensions, with
+$USp$ dimension even. These local data do not assert RR tadpole or global consistency.}
+
+\label{tab:VI11-orient}
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{lllc}
+\hline
+cone & gauge & matter & rank \\
+\hline
+$\mathbb{C}^3$ & $SO(N_0)$ & $3$ adjoints & n/a \\
+conifold & $SO(N_0)\times USp(N_1)$ & $2$ bifund. & none \\
+$dP_0$ & $SO(N_0)\times U(N)$ & $3Q+3\Lambda^2$ & $N_0=N-4$ \\
+$dP_0$ & $USp(N_0)\times U(N)$ & $3Q+3\mathrm{Sym}^2$ & $N_0=N+4$ \\
+\hline
+\end{tabular}
+\end{table}
+
+The flat $\mathbb C^3$ O3 example preserves the three adjoint chirals of
+$\mathcal N=4$ Yang--Mills. An arbitrary choice of three tensors would not specify
+that theory. The conifold fixed-line projection leaves $SO\times USp$ and two
+independent bifundamentals. It has no surviving unitary node on which an
+$SU$ cubic anomaly could impose a rank equation. This does not eliminate global
+or RR constraints on a complete string background.
+
+The $dP_0$ example retains one unitary factor. Let its rank be $N\ge3$, with
+three $Q$ fields antifundamental under $U(N)$ and three tensors of symmetry
+$t=\pm1$. In fundamental cubic-index units,
+\begin{equation}
+ \mathcal A_{SU(N)^3}=-3N_0+3(N+4t),\qquad N_0=N+4t.
+ \label{eq:VI11-orientanomaly}
+\end{equation}
+The uniform epsilon-contracted cubic requires $st=-1$, where $s=+1$ for the
+orthogonal fixed-node form and $s=-1$ for the symplectic form. Thus the orthogonal
+branch has antisymmetric tensors and $N_0=N-4$; the symplectic branch has symmetric
+tensors and $N_0=N+4$. Require a positive fixed-node dimension, an even symplectic
+dimension, and no additional flavours. Low-rank degeneracies and abelian anomalies
+need their own treatment. The $\pm4$ follows from tensor cubic indices; it is not
+a measurement of O-plane RR charge. Chapter~9 and the Volume~VI orientifold
+construction supply the physical projection.
+
+\section{Cross-catalog patterns}
+\label{sec:VI11-patterns}
+
+The tables compare several structures without identifying them with one another.
+\begin{itemize}
+\item A suitable quadrilateral face permits a rank-preserving square move.
+  The conifold move is self-equivalent, whereas the worked $F_0$ move changes eight
+  fields to twelve. Published phase counts contain information beyond this local test.
+\item The leading central coefficients are rational for the symmetric core and
+  irrational for $dP_1$ and $dP_2$. In the positive coprime $Y^{p,q}$ family the
+  discriminant $4p^2-3q^2$ decides rationality: $Y^{7,3}$ is rational even though
+  $q\ne0$. No universal irrationality statement applies to $L^{a,b,c}$.
+\item The fractional-direction count is $\dim\ker(a-a^{\mathsf T})-1$ for the
+  specified unflavoured quiver with a regular null vector. Conifold and $F_0$ give
+  one, $dP_0$ and $\mathbb C^3$ zero. Dynamics requires more information than this
+  count; the $dP_1$ DSB-type direction is not a conifold deformation brane.
+\item The leading equality $a(F_0)/N^2=2a(\text{conifold})/N^2$ follows from the
+  displayed spectra and volumes. Finite-rank comparisons require a choice of gauge
+  sector and its vector contribution, as in \eqref{eq:VI11-finiteN}.
+\item For a physically appropriate consistent tiling, external web legs are
+  identified with zigzag windings. Finite winding closure alone neither proves
+  the general correspondence nor constructs the physical coamoeba.
+\end{itemize}
+These comparisons explain why a row needs several columns. A polygon fixes an area
+and a dual cone, but it does not by itself specify the interaction, the full set of
+toric presentations, or the infrared trajectory. The brane construction supplies
+the physical dictionary; the finite calculations then test consequences of that
+dictionary.
+
+\section{How to extend the atlas, and what is not in it}
+\label{sec:VI11-extend}
+
+Each axis has a different boundary. Axis 1 is complete: the smooth toric del Pezzo surfaces are
+exactly $\{\mathbb{P}^2,F_0,dP_1,dP_2,dP_3\}$, and the conifold completes the
+worked comparisons. The first cone outside it, the non-toric $dP_4$, is named as the
+boundary: $dP_n$ for $n\ge4$ has too small an automorphism group to be toric, so the
+construction does not reach it as a toric probe, and it is a pointer only. Axis 2 is
+sampled: to add a member one runs the same $Z$-minimization on its toric diagram, and
+the closed form \eqref{eq:VI11-volYpq} (and its $L^{a,b,c}$ generalization) gives the
+volume in closed form; the full classification of toric Sasaki--Einstein manifolds,
+and the existence theory behind $Z$-minimization, are cited, not catalogued. Axis 3
+is a sample: a complete brane-brick atlas of toric fourfolds is out of scope, and the
+sample is flat $\mathbb{C}^4$ and its first nontrivial projection
+$\mathbb{C}^4/\mathbb{Z}_4$, the fixtures the brane-brick chapter constructs. The
+orientifold fixtures are likewise a short fixture set, three folded cones, not a
+classification of inequivalent involutions; that classification is named and routed.
+
+Three boundaries sit firmly outside this volume. The toric and dimer foundations
+(toric geometry, the gauged linear sigma model, the Kasteleyn combinatorics) are used
+here and developed in Part~I. The classification theorems for toric Sasaki--Einstein
+manifolds, and the existence of the $Z$-minimizing Reeb vector, are cited to Volume
+III. And the strong-coupling dynamics beyond the construction-intrinsic, including the
+Klebanov--Strassler supergravity spectrum, the holographic $c$-function, the
+two-dimensional elliptic genus, the duality-wall accumulation, $c$-extremization,
+belong to Part~III. This chapter gathers the specified toric catalog and
+brane-brick sample entries into a reference. Their available quiver, central-charge
+or volume, phase and fractional data are presented with calculated and
+source-dependent columns distinguished.
+
+\section*{Status and sources}
+\addcontentsline{toc}{section}{Status and sources}
+\markboth{Status and sources}{Status and sources}
+{\footnotesize
+
+It indexes the earlier constructions without reclassifying them. \ec{WS} means a
+physical-worldsheet derivation in the untwisted string, not worldvolume algebra.
+No new WS payload is supplied here. Physical primary classifications remain
+unassigned where the source does not supply a derivation. \ec{MATH} below refers to
+specified exact algebra under explicit hypotheses; it is distinct from a cited
+physical premise. \ec{ANOM} records a specified anomaly coefficient with its
+representation and chirality inputs, not full consistency. \ec{DEC} means a stated decoupling-limit assumption.
+
+
+The conventions used are spinor and supersymmetry counting, fundamental-at-tail arrows, superpotential normalization, toric lattice orientation, McKay multiplicities,
+quiver gauge groups and ranks, bipartite tiling conventions, resolution and discrete data, and $a$-maximization and volume minimization. The individual constructions are developed in Chapters~1--10.
+The exercises use finite central-charge, mesonic-ring, rank-kernel and local anomaly calculations under the same source premises.
+
+\medskip\noindent\textbf{\S\ref{sec:VI11-intro}--\ref{sec:VI11-recipe}.}
+The brane, consistent-tiling, mesonic-ring and SCFT identifications are imported
+from current Chapters~1--7. The physical conifold source is
+\textcite{Klebanov:1998hh}; tiling constructions are
+\textcite{Franco:2005rj,Hanany:2005ve}. The corrected signed conifold support,
+the smooth-curve condition, and the distinction between dual-cone Hilbert counting
+and primal Ehrhart counting follow the current Chapters~3--5 and~7, with their
+stated limits. Conifold and $dP_0$ charges, the $F_0$ kernel and the leading
+coefficients are exact finite calculations. A consistent brane interpretation,
+complete trial-current space without accidental symmetries, and a normalized
+Sasaki--Einstein metric are separate premises for the physical conclusions.
+Volume minimization is \textcite{Martelli:2005tp,Martelli:2006yb}; neither a local
+Hessian test nor a table establishes those physical premises.
+
+\medskip\noindent\textbf{\S\ref{sec:VI11-dp}.}
+The five smooth toric del Pezzo surfaces are the imported classification in
+\textcite{VI11Kasprzyk2006}, Section~5.1, Corollary~5.1.3,
+Proposition~5.1.4 and Figure~5-1 (printed pages~55--57). The proposition
+classifies terminal Fano polygons, the corollary identifies their smooth
+toric surfaces, and the figure names the five surfaces. The companion does
+not reproduce or check the classification proof. The phase catalogs are
+\textcite{Feng:2001bn,Feng:2001xr}, respectively hep-th/0109063
+(Sections~4.1 and~6.1--6.3 for $F_0$ and $dP_0$--$dP_3$) and
+hep-th/0104259 (Section~5). These chapter-local keys identify works
+by eprint; their spellings differ from the Chapter~7 bibliography. Their catalog
+scope is inherited; the four $dP_3$ phases are presented as evidence, not an
+exhaustive classification theorem. The $dP_2$
+trial polynomial, stationary point and value are
+\textcite{VI11Bertolini2004}, equations (3.26)--(3.29). Exact substitution and the
+Hessian establish a strict local maximum in the stated four-current trial space; the SCFT and current space
+are imported. Fractional-brane interpretation and the DSB/runaway qualifications
+follow Chapter~8 and \textcite{VI11Franco2005}, Sections~2, 3.1--3.2.3 and~4.
+Non-toric $dP_{4+}$ is outside the toric list. Geometry and GLSM foundations remain
+conifold geometry and toric geometry.
+
+\medskip\noindent\textbf{\S\ref{sec:VI11-se}.}
+The volume and rational subclass are \textcite{Gauntlett:2004yd}, equations
+(3.7)--(3.8) and the rational-roots discussion (PDF pages 11--12).
+\textcite{Gauntlett:2004hh} supplies the related metric construction.
+The gauge theories are \textcite{Benvenuti:2004dy,Franco:2005sm}, with the gauge-side
+SCFT identification imported as in Chapter~6. The $L^{a,b,c}$ family pointer is
+\textcite{Cvetic:2005ft}; no general-$L^{a,b,c}$ volume calculation is supplied.
+The nonsquare criterion and $Y^{7,3}$ substitution are exact mathematics within
+the displayed domain. Metric existence and the holographic interpretation remain
+separate; Sasaki--Einstein metric existence retains the broader geometric questions.
+
+\medskip\noindent\textbf{\S\ref{sec:VI11-brick}.}
+The D1/brick and orbifold dictionary is imported from current Chapter~10 and
+\textcite{Franco:2015tya,Franco:2016qxh}; the first entry is arXiv:1510.01744.
+The physical primary status is unassigned. Chapter~10's current conditional
+\ec{MATH} cyclic-trace results remain distinct from its \ec{ANOM} coefficient
+results. For the quotient there is one independent nonabelian anomaly expression
+at equal ranks, not four independent tests. The universal trace proof is cyclicity
+plus Jacobi; \eqref{eq:VI11-EJwitness} disproves the stronger nodewise assertion.
+The atlas gives the fourfold projection drawing. The specific triality-dual construction remains open. General
+triality, abelian anomalies and infrared quantities retain the Chapter~10 source
+and deferral scope, two-dimensional supersymmetric dynamics and toric fourfold and brane brick geometry.
+
+\medskip\noindent\textbf{\S\ref{sec:VI11-orient}.}
+Current Chapter~9 supplies the scoped projection, uniform cubic and rank conditions.
+The primary orientifold source is \textcite{VI11Orient2007}, Section~3.5.1 for
+$dP_0$ and Sections~4.1, 4.3.2 near (4.13) for the fixed-line conifold rules.
+The latter identification combines general rules and the conifold discussion;
+that location does not print a standalone two-factor spectrum table. The tensor
+indices and $-3N_0+3(N+4t)$ calculation are conditional algebra. No RR charge,
+K-theory or global completion follows. Volume~VI, Chapter~8 develops the corresponding folded quiver.
+
+\medskip\noindent\textbf{\S\ref{sec:VI11-patterns}--\ref{sec:VI11-extend}.}
+Repeated summaries use the same scopes: leading central coefficients, a nonzero
+fractional kernel without guaranteed dynamics, catalogued phases, and conditional
+physical dictionaries. \textcite{Yamazaki:2008bt} is the survey reference, not a
+replacement proof for the individual constructions. The existing boundaries
+
+}
+
+\section*{References}
+\printbibliography[heading=none]

@@ -1,0 +1,30 @@
+\begin{tikzpicture}[x=1.80cm,y=.92cm,line join=round,
+  every node/.style={font=\small}, outer/.style={black!80,thick},
+  inner/.style={black!65}, pivot/.style={violet!85!black,very thick}]
+\foreach \pos/\name/\which in {0/{Gauge fan}/1,3.6/{Flopped fan}/2}{
+  \begin{scope}[shift={(\pos,0)}]
+    \coordinate (a) at (0,0);
+    \coordinate (b) at (1,0);
+    \coordinate (c) at (0,3);
+    \coordinate (d) at (-1,3);
+    \coordinate (e) at (0,1);
+    \coordinate (f) at (0,2);
+    \fill[blue!7] (a)--(b)--(c)--(d)--cycle;
+    \draw[outer] (a)--(b)--(c)--(d)--cycle;
+    \draw[inner] (a)--(e)--(b)--(f)--(c) (e)--(d)--(f);
+    \ifnum\which=1
+      \draw[pivot] (e)--(f);
+    \else
+      \draw[pivot] (b)--(d);
+    \fi
+    \foreach \point/\place/\tag in {a/below/$D_3$,b/below right/$D_2$,
+      c/above right/$D_1$,d/above left/$D_4$}{
+      \fill[black] (\point) circle (1.35pt) node[\place,inner sep=2pt] {\tag};
+    }
+    \fill (e) circle (1.35pt) (f) circle (1.35pt);
+    \node[inner sep=0pt] at (-.145,.94) {$E_1$};
+    \node[inner sep=0pt] at (.145,2.06) {$E_2$};
+    \node[above] at (0,3.6) {\name};
+  \end{scope}
+}
+\end{tikzpicture}

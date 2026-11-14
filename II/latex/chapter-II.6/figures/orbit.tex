@@ -1,0 +1,15 @@
+\begin{tikzpicture}[scale=.88,>=Stealth]
+ \foreach \a/\b/\x/\y in {
+ 0/1/0/2,2/0/2/2,0/2/4/2,1/0/6/2,
+ 2/2/0/0,2/1/2/0,1/2/4/0,1/1/6/0}
+ {\node[draw,circle,fill=blue!5,minimum size=9mm] (n\a\b) at (\x,\y) {$(\a,\b)$};}
+ \draw[very thick,blue,-{Stealth}] (n01)-- node[above,scale=.8] {$S$} (n20);
+ \draw[very thick,blue,-{Stealth}] (n20)-- node[above,scale=.8] {$S$} (n02);
+ \draw[very thick,blue,-{Stealth}] (n02)-- node[above,scale=.8] {$S$} (n10);
+ \draw[very thick,red,-{Stealth}] (n20)-- node[left=2pt,scale=.8] {$T$} (n22);
+ \draw[very thick,red,-{Stealth}] (n22)-- node[below=2pt,scale=.8] {$T$} (n21);
+ \draw[very thick,red,-{Stealth}] (n10)-- node[right=2pt,scale=.8] {$T$} (n11);
+ \draw[very thick,red,-{Stealth}] (n11)-- node[below=2pt,scale=.8] {$T$} (n12);
+ \node[draw,circle,fill=gray!12,minimum size=9mm] at (8.2,1) {$(0,0)$};
+ \node[scale=.85] at (8.2,.15) {singleton};
+\end{tikzpicture}

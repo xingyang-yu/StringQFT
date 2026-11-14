@@ -1,0 +1,46 @@
+\begin{tikzpicture}[x=.94cm,y=.94cm,font=\footnotesize,>=Latex]
+\foreach \s/\title in {0/{(a) five--five F1},4.45/{(b) cross the $B$ cut},8.9/{(c) five--seven junction}}{
+ \begin{scope}[xshift=\s cm]
+  \draw[OliveGreen,very thick] (1.7,0) ellipse (1.68 and .91);
+  \draw[dashed,gray] (.56,.44)--(-.12,1.14);
+  \draw[dashed,gray] (2.84,.44)--(3.52,1.14);
+  \draw[dashed,gray] (.56,-.44)--(-.12,-1.14);
+  \draw[dashed,gray] (2.84,-.44)--(3.52,-1.14);
+  \draw[fill=white] (.56,.44) circle (.075);
+  \draw[fill=white] (2.84,-.44) circle (.075);
+  \draw[fill=white] (.49,-.51) rectangle (.63,-.37);
+  \draw[fill=white] (2.77,.37) rectangle (2.91,.51);
+  \node at (1.7,1.53) {\title};
+ \end{scope}
+}
+\draw[very thick,->] (1.7,-.91)--(1.7,.91);
+\draw[->,blue] (2.35,-1.02) arc[start angle=-67,end angle=-23,x radius=1.68,y radius=.91];
+\node[blue] at (3.22,-1.0) {move};
+\begin{scope}[xshift=4.45cm]
+ \draw[very thick,->] (1.7,.14)--(1.7,.91);
+ \draw[very thick,<-] (1.7,.14) .. controls (2.22,-.02) and (2.55,-.49) .. (2.84,-.44);
+ \draw[very thick,<-] (1.7,.14) .. controls (2.3,.13) and (2.9,.05) .. (3.38,0);
+ \fill (1.7,.14) circle (1.5pt);
+ \draw[->,blue] (2.92,-.68) arc[start angle=-47,end angle=20,x radius=1.68,y radius=.91];
+ \node[blue] at (3.32,-.98) {move};
+\end{scope}
+\begin{scope}[xshift=8.9cm]
+ \pgfmathsetmacro{\topright}{.91*sqrt(1-((1.91-1.7)/1.68)^2)}
+ \draw[very thick] (1.7,.20)--(1.7,.91);
+ \draw[very thick] (2.05,.46) .. controls (1.98,.62) and (1.92,.77) .. (1.91,\topright);
+ \draw[very thick] (1.7,.20) .. controls (2.05,-.10) and (2.56,-.52) .. (2.84,-.44);
+ \draw[very thick] (1.7,.20) .. controls (1.82,.30) and (1.94,.40) .. (2.05,.46);
+ \draw[very thick] (2.05,.46) .. controls (2.27,.31) and (2.59,.41) .. (2.84,.44);
+ \draw[->,thick] (1.7,.48)--(1.7,.70);
+ \draw[->,thick] (1.97,.65)--(1.92,.79);
+ \draw[->,thick] (2.48,-.40)--(2.29,-.28);
+ \draw[->,thick] (1.98,.40)--(1.84,.29);
+ \draw[->,thick] (2.57,.40)--(2.38,.38);
+ \fill (1.7,.20) circle (1.5pt);
+ \fill (2.05,.46) circle (1.5pt);
+ \node[font=\scriptsize,fill=white,inner sep=.4pt] at (2.05,.12) {$D$};
+ \node[align=center] at (1.7,-1.82)
+  {$Q_W=(1,1,0,0)$ in the chosen ordered chart\\
+   $B+D=F,\quad C=D+F,\quad B+C=2F$};
+\end{scope}
+\end{tikzpicture}

@@ -1,0 +1,448 @@
+\chapter{\texorpdfstring{$N=2$}{N=2} strings and self-dual fields}
+\label{chap:xii-n2}
+
+A gauge connection and a metric have several components. How can a string whose physical spectrum contains a single scalar state describe either of them? The answer is that the scalar supplies a potential for a constrained field. Differentiating the potential reconstructs the connection or metric; a nonlinear equation then selects its self-dual sector. The absence of a massive tower makes this dictionary unusually direct, but does not remove the interaction.
+
+We develop this construction in a flat critical worldsheet theory with two complex matter coordinates, in split signature or its complexification. We use the conventional zero worldsheet $U(1)$-instanton frame and the same complex structure in the two closed chiral sectors. No instanton sum or alternative closed-sector choice is asserted. The open and closed theories will be treated as separate pure sectors. The central examples are a nonzero three-point amplitude, a connection with nonzero curvature and a curved metric with constant determinant. Together they explain how a small spectrum can encode nonlinear target-space physics. Basic BRST terminology, complex coordinates, differential forms and matrix Lie algebras are assumed. Chapter XVIII.10 will use the component definition of self-duality developed here when it introduces twistor descriptions.
+
+\section{What the worldsheet constraints remove}
+\label{sec:n2-spectrum}
+
+The familiar string spectrum arises by imposing the worldsheet constraints on matter oscillators. Increasing the local worldsheet symmetry changes both the constraints and the ghosts required to impose them. In the $N=2$ NSR string, the gauged currents are a stress tensor $T$, two supercurrents $G^\pm$ and a $U(1)$ current $J$. The supersymmetry here acts on the worldsheet and is a gauge symmetry. Its name does not assign a spacetime supersymmetry multiplet to the surviving state.
+
+The central-charge balance gives a first quantitative consequence. A first-order anticommuting pair of conformal weights $(\lambda,1-\lambda)$ contributes
+\begin{equation}
+ c_{\rm F}(\lambda)=-2(6\lambda^2-6\lambda+1),\qquad
+ c_{\rm B}(\lambda)=+2(6\lambda^2-6\lambda+1)
+\end{equation}
+for the opposite, commuting statistics. The stress tensor requires the fermionic $(b,c)$ pair with $\lambda=2$. Each supercurrent requires a commuting $(\beta,\gamma)$ pair with $\lambda=3/2$. The $U(1)$ current requires a fermionic $(\widetilde b,\widetilde c)$ pair with $\lambda=1$. Substitution gives
+\begin{equation}
+ c_{bc}=-26,\qquad c_{\beta\gamma}=11,\qquad
+ c_{\widetilde b\widetilde c}=-2,\qquad c_{\rm gh}=-26+2(11)-2=-6.
+\end{equation}
+Each complex matter coordinate contributes two real bosons and their complex fermion, hence $c=2+1=3$. For $d$ complex matter multiplets the balance is
+\begin{equation}
+ c_{\rm matter}+c_{\rm gh}=3d-6=0,
+ \qquad d=2,\qquad \dim_{\mathbb R}X=4.
+ \label{eq:n2-critical}
+\end{equation}
+This arithmetic fixes the critical matter content. It does not solve the BRST cohomology. In particular, cancellation of central charge is not a count of individual physical oscillator states.
+
+For the spectrum we use the relative chiral BRST result at nonzero momentum. In the canonical $(-1,-1)$ picture the massless representative can be written
+\begin{equation}
+ V_{-1,-1}=c\,e^{-\varphi_+-\varphi_-}e^{ik\cdot Z},
+ \qquad k^2=0,\qquad k\ne0.
+ \label{eq:n2-vertex}
+\end{equation}
+Here $\varphi_\pm$ bosonize the superghosts and $Z$ denotes the matter coordinates. The relative space imposes the appropriate zero-mode conditions,
+\begin{equation}
+ L_0=J_0=b_0=\widetilde b_0=0.
+\end{equation}
+For the conventional flat critical complex, the nonzero-momentum relative cohomology has one scalar state and no massive tower in this picture. Its picture comparison also has a nonzero-momentum hypothesis. Zero momentum, absolute ghost copies and the closed matching prescription require separate analysis. In the closed theory we impose the usual matching and semi-relative conditions rather than interpreting two chiral copies as two unrelated particles.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=Stealth,node distance=9mm, every node/.style={align=center,font=\small}]
+\node[draw,rounded corners] (a) {$T,\ G^+,\ G^-,\ J$\\worldsheet gauge constraints};
+\node[draw,below=of a] (b) {$bc,\ (\beta\gamma)_\pm,\ \widetilde b\widetilde c$\\$c_{\rm gh}=-6$};
+\node[draw,below=of b] (c) {relative BRST problem\\one scalar at nonzero null momentum};
+\node[draw,below left=10mm and 7mm of c] (d) {open sector\\connection potential};
+\node[draw,below right=10mm and 7mm of c] (e) {closed sector\\metric potential};
+\draw[->] (a)--(b);\draw[->] (b)--node[right]{plus matter and BRST input}(c);
+\draw[->](c)--(d);\draw[->](c)--(e);
+\end{tikzpicture}
+\caption{The constraint and potential dictionary. The arrow to the relative state includes a sourced cohomology calculation; the ghost central-charge sum alone does not establish that arrow. The two lower arrows refer to separate pure sectors.}
+\label{fig:n2-constraints}
+\end{figure}
+
+A useful distinction concerns the vertex itself. The exponential used in matter superspace amplitudes is not the full ghost-dressed representative in \eqref{eq:n2-vertex}. Integrating its fermionic coordinates produces a descendant containing derivatives and matter fermions. On a disk the boundary identifies the left and right fields. Two bottom insertions and a descendant then produce the cubic momentum factor. The ghost fixing, picture prescription and integration measure are physical ingredients of this calculation. They cannot be recovered from the central-charge polynomial.
+
+The scalar label therefore says how many independent states propagate at generic nonzero momentum. It does not say that the field is an ordinary free scalar. To determine its role we must examine how three such states interact. This is the next step from spectrum to target-space dynamics.
+
+\section{One state with a nonzero cubic interaction}
+\label{sec:n2-cubic}
+
+The momentum geometry matters before any amplitude is evaluated. Adopt coordinates and metric
+\begin{equation}
+ x=(y,z,\bar y,\bar z),\qquad
+ ds^2=2(dy\,d\bar y-dz\,d\bar z),\qquad
+ \eta_{a\bar b}=\operatorname{diag}(1,-1).
+ \label{eq:n2-metric}
+\end{equation}
+Bars initially label independent coordinates. One real slice takes all four coordinates real. Another takes barred coordinates to be complex conjugates, giving $\mathbb C^{1,1}$. Both describe real split signature $(2,2)$. We can also complexify the four momentum components while retaining this algebra. Two complex matter coordinates must not be confused with four complex matter coordinates.
+
+The amplitude formulas use a particular source momentum label $k=(k_y,k_z,k_{\bar y},k_{\bar z})$. Define
+\begin{equation}
+ k_{ij}=k_{iy}k_{j\bar y}-k_{iz}k_{j\bar z},\qquad
+ s_{ij}=k_{ij}+k_{ji},\qquad c_{ij}=k_{ij}-k_{ji},\qquad k_i^2=2k_{ii}.
+ \label{eq:n2-pairings}
+\end{equation}
+The plane-wave phase and the actual coordinate covector $p$ are
+\begin{equation}
+ \Theta=k_y\bar y-k_z\bar z+k_{\bar y}y-k_{\bar z}z,
+ \qquad p=(k_{\bar y},-k_{\bar z},k_y,-k_z).
+ \label{eq:n2-covector}
+\end{equation}
+Thus $c_{ij}(p)=-c_{ij}(k)$ if the same component formula is applied to $p$, while the norm is unchanged. We use $k$ in every amplitude below. This prevents an unnoticed sign change when moving between plane-wave derivatives and source labels.
+
+The antisymmetric factor $c_{12}$ comes from the derivative contractions in the descendant vertex. A closed insertion has two chiral sectors and hence two such factors. The open scalar is Lie-algebra-valued, with one oscillator species per color; matrix components do not add spacetime polarizations. In source-normalized vertices the three-point formulas are
+\begin{equation}
+ A_3^{\rm ord}=g_o c_{12},\qquad
+ A_3^{abc}=-i g_o c_{12}f_{\rm src}^{abc},\qquad
+ A_3^{\rm cl}=\kappa_c c_{12}^{\,2}.
+ \label{eq:n2-cubics}
+\end{equation}
+The color tensor $f_{\rm src}^{abc}$ is the one in the source amplitude. Identifying it with a separately normalized Hermitian-generator convention would require an explicit conversion. Likewise $g_o$ and $\kappa_c$ are independent source-local couplings. The statement that survives after dividing them out is a kinematic square,
+\begin{equation}
+ \frac{A_3^{\rm cl}}{\kappa_c}
+ =\left(\frac{A_3^{\rm ord}}{g_o}\right)^2.
+ \label{eq:n2-square}
+\end{equation}
+
+A concrete null triad shows that these interactions are nonzero. Set
+\begin{equation}
+ k_1=(1,1,1,1),\qquad k_2=(i,-i,-i,i),\qquad
+ k_3=(-1-i,-1+i,-1+i,-1-i).
+\end{equation}
+The last vector enforces conservation. The first two ordered cross products are $k_{12}=-2i$ and $k_{21}=2i$. Their symmetric sum vanishes while their difference does not. Direct substitution for all legs gives
+\begin{equation}
+ k_i^2=0,\qquad s_{12}=s_{23}=s_{31}=0,\qquad
+ c_{12}=c_{23}=c_{31}=-4i.
+\end{equation}
+Consequently the reduced amplitudes are
+\begin{equation}
+ A_3^{\rm ord}=-4ig_o,\qquad A_3^{\rm cl}=-16\kappa_c.
+\end{equation}
+Interchanging two external labels reverses $c_{12}$, so the ordered open factor changes sign and the closed factor does not. These are amplitudes in the specified split/complex source convention, not positive probabilities.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=Stealth,every node/.style={font=\small,align=center}]
+\node[draw] (p) at (0,0) {$P_i=\lambda_i\widetilde\lambda_i^T$\\$\det P_i=0$};
+\node[draw] (l) at (-3,-1.7) {common $\lambda$ branch\\$s_{ij}=0$};
+\node[draw] (r) at (3,-1.7) {common $\widetilde\lambda$ branch\\$s_{ij}=0$};
+\draw[->](p)--(l);\draw[->](p)--(r);
+\node at (-3,-2.65) {fixed-complex-structure pairing\\can retain $c_{ij}\ne0$};
+\node at (3,-2.65) {this common factor gives\\$k_{ij}=c_{ij}=0$};
+\end{tikzpicture}
+\caption{Momentum geometry of null rank-one matrices. Orthogonal conserved triads lie on null-plane branches. The amplitude uses the antisymmetric pairing in a fixed complex structure, so the equation $s_{ij}=0$ must be distinguished from $c_{ij}=0$. The explicit triad in the text resolves the distinction without a reality extrapolation. The matrix $P$ and its spinors are defined in \eqref{eq:n2-nullmatrix}.}
+\label{fig:n2-null}
+\end{figure}
+
+For real Lorentzian momenta in signature $(3,1)$, the familiar three-null collinearity argument removes generic real three-point kinematics. Its reality assumptions are absent here. The complex-conjugate pairs in this example belong to $\mathbb C^{1,1}$ and retain split signature. Applying Lorentzian collinearity would erase a valid interaction by changing the problem. The fixed complex structure makes $U(1,1)$ manifest; it does not make an arbitrary change of all split momentum components a symmetry of $c_{ij}$.
+
+\section{Why generic four-point scattering vanishes}
+\label{sec:n2-four}
+
+The cubic interaction survives, yet the conventional pure four-point tree amplitudes vanish on generic on-shell kinematics. The mechanism is an algebraic cancellation special to the null momenta in this target dimension. It can be derived without dividing by a momentum channel, which also exposes the limits of the amplitude statement.
+
+Represent a momentum label by
+\begin{equation}
+ P_i=\begin{pmatrix}k_{iy}&k_{iz}\\ k_{i\bar z}&k_{i\bar y}\end{pmatrix},
+ \qquad \det P_i=k_{ii}=0.
+ \label{eq:n2-nullmatrix}
+\end{equation}
+A nonzero null $P_i$ is rank one, so it has a spinor factorization $P_i=\lambda_i\widetilde\lambda_i^T$. Independently of choosing such a chart, the ordered-pairing matrix of three momenta factorizes through two components,
+\begin{equation}
+ M_{ij}=k_{ij}
+ =\begin{pmatrix}k_{iy}&k_{iz}\end{pmatrix}
+ \begin{pmatrix}k_{j\bar y}\\-k_{j\bar z}\end{pmatrix},
+ \qquad \operatorname{rank}M\le2.
+\end{equation}
+For three null legs the diagonal of $M$ is zero. Expanding its determinant therefore gives
+\begin{equation}
+ \det M=k_{12}k_{23}k_{31}+k_{21}k_{32}k_{13}=0.
+ \label{eq:n2-rank}
+\end{equation}
+This step uses rank and nullness; no generic spinor-basis invariance of the antisymmetric $c$ was assumed.
+
+Let $k_4=-k_1-k_2-k_3$ also be null and define
+\begin{equation}
+ S=s_{12},\qquad T=s_{23},\qquad U=s_{13},\qquad S+T+U=0.
+\end{equation}
+These variables are symmetric pairings. A particle convention with $-(k_i+k_j)^2$ instead gives $-2s_{ij}$ and must be converted before use. Introduce the six ordered products
+\begin{equation}
+ a=k_{12},\ b=k_{21},\ c=k_{13},\ d=k_{31},\ e=k_{23},\ f=k_{32},
+ \qquad L=a+b+c+d+e+f=0.
+\end{equation}
+Conservation gives $c_{34}=c+e-d-f$ and $c_{41}=a+c-b-d$. Expanding the numerator relevant for four-point scattering yields
+\begin{align}
+ N&=STU-Tc_{12}c_{34}-Sc_{23}c_{41},\\
+ &=4(aed+cbf)+(a-b)(f-e)L=0.
+ \label{eq:n2-numerator}
+\end{align}
+The first term vanishes by \eqref{eq:n2-rank}; the second vanishes by the fourth null condition. Thus the polynomial identity holds even when a channel degenerates.
+
+In the source disk and sphere calculations the rational factors are respectively $F$ and $F^2$, with
+\begin{equation}
+ F=1-\frac{c_{12}c_{34}}{SU}-\frac{c_{23}c_{41}}{TU}
+ =\frac{N}{STU}=0,\qquad STU\ne0.
+ \label{eq:n2-F}
+\end{equation}
+The remaining beta or Gamma-function factors come from the insertion-position integral. Inferring a zero amplitude also requires being away from their poles. Equation \eqref{eq:n2-numerator} is division-free; equation \eqref{eq:n2-F} is a rational presentation with a smaller domain. Neither equation prescribes a distribution supported at a singular channel. In particular one must not multiply an undefined pole by zero and declare the result established.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=Stealth,every node/.style={font=\small,align=center}]
+\draw (-3,0) circle (1);
+\foreach \a in {20,75,160,250}{\fill ({-3+cos(\a)},{sin(\a)}) circle (2pt);}
+\node[text width=2.8cm,anchor=north] at (-3,-1.2) {disk boundary insertions\\one position integrated};
+\draw (0,0) circle (1);\draw[dashed] (-1,0) arc (180:360:1 and .32);
+\fill(-.6,.4)circle(2pt);\fill(.5,.55)circle(2pt);\fill(-.2,-.4)circle(2pt);\fill(.6,-.3)circle(2pt);
+\node[text width=2.8cm,anchor=north] at (0,-1.2) {sphere insertions\\two chiral factors};
+\node[draw] at (3.1,.25) {$N=0$\\$F=0$ if $STU\ne0$};
+\node[text width=2.8cm,anchor=north] at (3.1,-1.2) {amplitude conclusion\\also excludes Gamma poles};
+
+\end{tikzpicture}
+\caption{The position integrals supply the source beta/Gamma factors, while null kinematics supplies the common rational cancellation. The diagram concerns pure tree disk and sphere amplitudes. It makes no statement about higher genus.}
+\label{fig:n2-four}
+\end{figure}
+
+For a numerical example with no vanishing channel take
+\begin{align}
+ k_1&=(-10,-13,0,0),& k_2&=(0,0,-18,-14),\\
+ k_3&=(2,3,3,2),& k_4&=(8,10,15,12).
+\end{align}
+All four are null and conserved. Evaluation gives
+\begin{equation}
+ (S,T,U)=(-2,6,-4),\qquad
+ (c_{12},c_{34},c_{23},c_{41})=(-2,-10,-6,-6),
+\end{equation}
+so $F=1-20/8-36/(-24)=0$. A common rescaling preserves the rational cancellation and can move the dimensionless source-scaled momenta away from the discrete accompanying Gamma poles. No universal $\alpha'$ normalization is being assigned by this operation.
+
+This four-point zero coexists with the nonzero cubic amplitude of the previous section. It is therefore a cancellation of scattering contributions, not a diagnosis of a free theory. To understand what interacts, we now reconstruct the target connection.
+
+\section{Reconstructing a self-dual connection}
+\label{sec:n2-yang}
+
+A scalar prepotential can encode a connection because the curvature constraints first remove redundant components. We work locally with a complex matrix gauge group and impose
+\begin{equation}
+ F_{yz}=F_{\bar y\bar z}=0,\qquad
+ F_{y\bar y}-F_{z\bar z}=0,\qquad F=dA+A\wedge A.
+ \label{eq:n2-components}
+\end{equation}
+Flatness in the barred directions allows a local frame with $A_{\bar y}=A_{\bar z}=0$. Flatness in the unbarred directions then permits
+\begin{equation}
+ A_a=J^{-1}\partial_aJ,\qquad A_{\bar a}=0,\qquad a=y,z.
+ \label{eq:n2-J}
+\end{equation}
+This is a local reconstruction. Patching and residual semi-local frame freedom remain; no compact reality condition on $J$ follows from the notation.
+
+To verify the first flatness equation differentiate the inverse,
+\begin{equation}
+ \partial_aJ^{-1}=-J^{-1}(\partial_aJ)J^{-1},\qquad
+ \partial_aA_b-\partial_bA_a=-[A_a,A_b].
+\end{equation}
+The commutator in $F_{ab}$ cancels the last expression. The mixed curvature is instead
+\begin{equation}
+ F_{a\bar b}=-\bar\partial_b(J^{-1}\partial_aJ).
+\end{equation}
+The remaining component condition becomes the Yang equation,
+\begin{equation}
+ E_Y=\bar\partial_y(J^{-1}\partial_yJ)
+       -\bar\partial_z(J^{-1}\partial_zJ)=0.
+ \label{eq:n2-yang}
+\end{equation}
+Here $\bar\partial_y$ means $\partial/\partial\bar y$. An arbitrary $J$ guarantees the two flatness equations but need not obey \eqref{eq:n2-yang}. The nonlinear dynamics is precisely this remaining restriction.
+
+Why call the sector self-dual? On the all-real split slice choose orientation $dy\wedge dz\wedge d\bar y\wedge d\bar z$. With indices $0,1,2,3$ in this order, the metric has $G_{02}=1$, $G_{13}=-1$ and their symmetric partners. A two-form obeying \eqref{eq:n2-components} has independent entries
+\begin{equation}
+ F_{02}=F_{13}=A,\qquad F_{03}=B,\qquad F_{12}=C,\qquad F_{01}=F_{23}=0.
+\end{equation}
+Inserting these entries into the Hodge formula gives
+\begin{equation}
+ (*F)_{ij}=\frac12\epsilon_{ijkl}G^{km}G^{ln}F_{mn},\qquad
+ *F=F,\qquad \epsilon_{0123}=1.
+ \label{eq:n2-star}
+\end{equation}
+Reversing orientation changes $*$ to $-*$ and swaps the self-dual/anti-self-dual label. The component equations \eqref{eq:n2-components} remain the definition used here and in the next chapter. On a conjugate complex slice the corresponding real orientation must be stated before importing a Hodge name.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=Stealth,every node/.style={font=\small,align=center},node distance=12mm]
+\node[draw](j){$J=e^\Psi$\\complex local prepotential};
+\node[draw,right=of j](a){$A_a=J^{-1}\partial_aJ$\\$A_{\bar a}=0$};
+\node[draw,below=of a](f){$F_{yz}=F_{\bar y\bar z}=0$\\$F_{y\bar y}=F_{z\bar z}$ if $E_Y=0$};
+\node[draw,left=of f](s){$*F=+F$\\orientation $dy\,dz\,d\bar y\,d\bar z$};
+\draw[->](j)--(a);\draw[->](a)--(f);\draw[->](f)--(s);
+\end{tikzpicture}
+\caption{Local reconstruction of the constrained connection. The first two curvature constraints follow from the chosen frame and Maurer form. The primitive mixed constraint requires the Yang equation. The Hodge sign belongs to the displayed real split orientation.}
+\label{fig:n2-Yang}
+\end{figure}
+
+To see the scalar interactions set $J=e^\Psi$. Differentiating the exponential through an integral gives
+\begin{equation}
+ J^{-1}dJ=\int_0^1e^{-t\operatorname{ad}_\Psi}(d\Psi)\,dt
+ =d\Psi-\frac12[\Psi,d\Psi]
+   +\frac16[\Psi,[\Psi,d\Psi]]+O(\Psi^4).
+\end{equation}
+The sign of the quadratic term follows from conjugation by $e^{-t\Psi}$, and integrating $t^2/2$ gives $1/6$. Define $D=\partial_y\bar\partial_y-\partial_z\bar\partial_z$. Substitution in the Yang equation gives
+\begin{align}
+ E_Y={}&D\Psi-\frac12\{\bar\partial_y[\Psi,\partial_y\Psi]
+                    -\bar\partial_z[\Psi,\partial_z\Psi]\}\\
+ &+\frac16\{\bar\partial_y[\Psi,[\Psi,\partial_y\Psi]]
+          -\bar\partial_z[\Psi,[\Psi,\partial_z\Psi]]\}+O(\Psi^4).
+\end{align}
+The one-state field has nonlinear matrix interactions. An action expressed in another prepotential can have different polynomial vertices, so a cubic action in a different gauge cannot be substituted into this infinite Yang-coordinate expansion without a field map. In the source exponential $\Psi=i\varphi_{\rm rescaled}$, with $\varphi_{\rm rescaled}=2g_o\varphi_{\rm canonical}$.
+
+An exact example makes both the curvature and the nonlinear constraint visible. Let $E_{12},E_{21}$ be elementary $2\times2$ matrices and set
+\begin{equation}
+ J=(I+uE_{12})(I+vE_{21})
+   =\begin{pmatrix}1+uv&u\\v&1\end{pmatrix},\qquad
+ u=y+z,\quad v=\bar y+\bar z,\quad \det J=1.
+\end{equation}
+The two nilpotent factors do not commute. Multiplying $J^{-1}\partial J$ gives
+\begin{equation}
+ A_y=A_z=\begin{pmatrix}v&1\\-v^2&-v\end{pmatrix},\qquad
+ F_{y\bar y}=\begin{pmatrix}-1&0\\2v&1\end{pmatrix}\ne0.
+\end{equation}
+Because $\bar\partial_yv=\bar\partial_zv=1$, the two terms in $E_Y$ cancel. This is a curved connection in the required sector. Replacing $u$ by $y$ and $v$ by $\bar y$ keeps the local reconstruction but gives $A_z=0$ and
+\begin{equation}
+ E_Y=\begin{pmatrix}1&0\\-2\bar y&-1\end{pmatrix}\ne0.
+\end{equation}
+The nearby failure explains why the scalar field still obeys a dynamical equation. The source identification of the open string scalar with this prepotential uses the low-point amplitudes and the classical target dictionary; our local reconstruction then exhibits what that dictionary means.
+
+\section{Reconstructing self-dual geometry}
+\label{sec:n2-heavenly}
+
+In the closed sector the scalar perturbs a K\"ahler potential. The metric is obtained after two derivatives, so calling the physical state a scalar does not imply a scalar matter field coupled to a separate graviton. In the local complex or pseudo-K\"ahler chart use
+\begin{equation}
+ K=y\bar y-z\bar z+\Phi,\qquad
+ g_{a\bar b}=\partial_a\bar\partial_bK
+ =\eta_{a\bar b}+H_{a\bar b},\qquad H=\partial\bar\partial\Phi.
+ \label{eq:n2-K}
+\end{equation}
+The sourced vacuum closed-string equation is the constant-determinant condition $\det g=-1$. Its nonlinear sign follows by expanding the actual matrix rather than guessing it from a Euclidean metric.
+
+Write $H=\left(\begin{smallmatrix}A&B\\C&D_0\end{smallmatrix}\right)$. Then
+\begin{equation}
+ \det(\eta+H)=(1+A)(-1+D_0)-BC
+ =-1+D_0-A+AD_0-BC.
+\end{equation}
+Thus the Pleba\'nski equation in this convention is
+\begin{equation}
+ D\Phi-\det(\partial\bar\partial\Phi)=0,
+ \qquad D\Phi=\Phi_{y\bar y}-\Phi_{z\bar z}.
+ \label{eq:n2-heavenly}
+\end{equation}
+The linearized equation is $D\Phi=0$. The quadratic Hessian determinant supplies the nonlinear correction. In the source normalization the geometric field and canonical closed scalar are related by
+\begin{equation}
+ \Phi=4\kappa_c\phi_{\rm canonical}.
+\end{equation}
+This rescaling is essential when comparing the metric potential with the normalized cubic amplitude. It does not identify $\kappa_c$ with an absolute ten-dimensional gravity coupling.
+
+A constant nonzero determinant implies Ricci flatness in this local K\"ahler setting because
+\begin{equation}
+ R_{a\bar b}=-\partial_a\bar\partial_b\log|\det g|=0.
+ \label{eq:n2-ricci}
+\end{equation}
+In a complex chart one uses a local branch of $\log\det g$; its derivatives are the same. The identification with the self-dual vacuum curvature sector is the accompanying four-dimensional K\"ahler geometry input. Ricci flatness alone in an arbitrary dimension or arbitrary metric class would not establish that identification.
+
+Consider the quartic family
+\begin{equation}
+ u=y+z,\qquad v=\bar y+\bar z,\qquad
+ \Phi=\epsilon u^2v^2,\qquad h=4\epsilon uv.
+\end{equation}
+Every mixed Hessian entry equals $h$, so
+\begin{equation}
+ H=h\begin{pmatrix}1&1\\1&1\end{pmatrix},\qquad
+ g=\begin{pmatrix}1+h&h\\h&-1+h\end{pmatrix},\qquad
+ \det g=(1+h)(-1+h)-h^2=-1.
+ \label{eq:n2-wave}
+\end{equation}
+The equality is exact for all $\epsilon$ in this local chart. The inverse exists everywhere in the algebraic family. On the conjugate slice with real $\epsilon$ the Hermitian matrix has one positive and one negative eigenvalue, since its determinant is negative. On the all-real chart the corresponding symmetric metric likewise retains split signature.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=Stealth,every node/.style={align=center,font=\small},node distance=11mm]
+\node[draw](p){$\Phi=\epsilon u^2v^2$\\scalar potential};
+\node[draw,right=of p](h){$H=h\left(\begin{smallmatrix}1&1\\1&1\end{smallmatrix}\right)$\\rank-one Hessian};
+\node[draw,below=of h](g){$g=\eta+H$\\$\det g=-1$};
+\node[draw,left=of g](r){$R_{y\bar y y\bar y}(0)=-4\epsilon$\\curved if $\epsilon\ne0$};
+\draw[->](p)--node[above]{$\partial\bar\partial$}(h);\draw[->](h)--(g);\draw[->](g)--(r);
+\end{tikzpicture}
+\caption{From the scalar to a curved metric. The rank-one Hessian has zero determinant, while its addition to the split background preserves the nonzero metric determinant. Constant volume density and nonzero Riemann curvature coexist.}
+\label{fig:n2-heavenly}
+\end{figure}
+
+Constant determinant does not mean that every component is constant. To compute a local curvature component take the explicit convention
+\begin{equation}
+ R_{a\bar b c\bar d}=-\partial_a\bar\partial_b g_{c\bar d}
+ +g^{e\bar f}(\partial_ag_{c\bar f})(\bar\partial_bg_{e\bar d}).
+\end{equation}
+At the origin $h$ and its first derivatives vanish, but $\partial_y\bar\partial_yh=4\epsilon$. Consequently
+\begin{equation}
+ R_{y\bar y y\bar y}(0)=-4\epsilon.
+\end{equation}
+The metric is curved whenever $\epsilon\ne0$, even though its Ricci tensor vanishes. In the limit $\epsilon\to0$ it returns to the flat background. This gives a concrete geometric meaning to the closed scalar interaction.
+
+The choice of null combinations $u,v$ was doing work. For comparison take $\Phi=\epsilon y^2\bar y^2$. Then $H_{y\bar y}=4\epsilon y\bar y$ is the only nonzero Hessian component, and
+\begin{equation}
+ D\Phi-\det H=4\epsilon y\bar y,\qquad
+ \det g=-1-4\epsilon y\bar y.
+\end{equation}
+A generic quartic potential therefore fails the heavenly equation. Nor can the successful rank-one family determine the sign of a general nonlinear term by itself, since $\det H=0$ there. The matrix expansion preceding \eqref{eq:n2-heavenly} fixes that sign for arbitrary mixed Hessian.
+
+\section{What the dictionary establishes}
+\label{sec:n2-dictionary}
+
+We can now answer the opening question. In the pure open theory a single relative state supplies a matrix prepotential whose derivatives reconstruct a constrained connection. In the pure closed theory it supplies a K\"ahler-potential perturbation whose Hessian reconstructs a vacuum metric. The spectrum, vertices and target equations perform different jobs in this reasoning. Their correspondence is a classical, source-controlled dictionary in the specified split/complex sector.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=Stealth,every node/.style={font=\small,align=center}]
+\node[draw] at (-2.6,1.7) {open relative scalar\\$g_oc_{12}$};
+\node[draw] at (2.6,1.7) {closed relative scalar\\$\kappa_cc_{12}^2$};
+\node[draw] at (-2.6,0) {$\Psi\ \to\ J=e^\Psi\ \to\ A$\\Yang equation};
+\node[draw] at (2.6,0) {$\Phi\ \to\ K\ \to\ g$\\heavenly equation};
+\draw[->](-2.6,1.2)--(-2.6,.5);\draw[->](2.6,1.2)--(2.6,.5);
+\draw[dashed] (0,-.6)--(0,2.2);
+\node[draw] at (0,-1.65) {separate classical pure sectors\\higher genus, mixed backreaction and full target theory require further input};
+\end{tikzpicture}
+\caption{The bounded state-to-field dictionary. The dashed separation means that the pure open and pure closed reconstructions were performed separately. The bottom boundary lists extensions for which the low-point calculation supplies no completion.}
+\label{fig:n2-dictionary}
+\end{figure}
+
+The cubic square gives the relation \eqref{eq:n2-square} between momentum factors. Multiplying one vertex normalization by a constant changes its coupling but leaves that relation after division intact. Thus the square cannot fix an absolute gravitational or gauge coupling. The field maps contain further information,
+\begin{equation}
+ \Psi=i\varphi_{\rm rescaled},\qquad
+ \varphi_{\rm rescaled}=2g_o\varphi_{\rm canonical},\qquad
+ \Phi=4\kappa_c\phi_{\rm canonical}.
+\end{equation}
+They specify which variable is being differentiated; they do not promote a source convention into a universal coupling identity.
+
+Similarly, the four-point cancellation constrains on-shell scattering but does not uniquely determine an arbitrary off-shell action. A local invertible change of field coordinates can alter the displayed vertices while preserving the on-shell amplitudes. One must specify the prepotential, gauge and admissible boundary conditions before comparing off-shell formulations. The geometric reconstructions in the previous sections supply exactly such local variables. The nonzero examples,
+\begin{equation}
+ F_{y\bar y}=\begin{pmatrix}-1&0\\2v&1\end{pmatrix},\qquad
+ R_{y\bar y y\bar y}(0)=-4\epsilon,
+\end{equation}
+show directly why vanishing generic four-point scattering is compatible with nonlinear curvature.
+
+There are two further boundaries a reader must keep separate. First, the target equations describe the self-dual sector, not all polarization sectors of Yang--Mills or Einstein theory. To reconstruct a larger target theory one would need its additional states and their interactions. The component equations \eqref{eq:n2-components} are the useful input for twistor methods in the next chapter. They are not an assertion that a full target QFT has already been constructed.
+
+Second, tree disk and sphere data do not compute higher-point amplitudes or loop measures. A claim about five or more external legs needs the corresponding correlator or a general factorization argument with its contact terms. An all-genus claim needs the genus-dependent ghost, picture and $U(1)$-instanton measure and its degenerations. The nonzero-momentum cohomology theorem also leaves its zero-momentum extension separate. Each stronger assertion asks for information absent from the low-point null identity.
+
+Finally, adding open fields to the closed geometry changes the vacuum equation through gauge-field sources. The determinant condition \eqref{eq:n2-heavenly} was derived here for the pure closed sector. A mixed calculation must determine the backreaction and its coefficients before using that equation in a coupled theory. This distinction is physical: the local Ricci-flat metric family solved a vacuum equation, while the local Yang example was built on a fixed flat background.
+
+\input{reading_guide.tex}
+
+\section*{Exercises}
+\label{nav:unified:015}
+\addcontentsline{toc}{section}{Exercises}
+\input{exercises/questions.tex}
+
+\section*{Sources and scope}
+\label{nav:unified:016}
+\addcontentsline{toc}{section}{Sources and scope}
+
+\noindent\textcolor{blue}{\S1.} The first-order central charge is computed here [MATH]. The nonzero-momentum relative BRST result is a separate worldsheet input [WS]. The ghost/current setup is in \cite{Lechtenfeld:1995BRST}, physical PDF p.~1; relative conditions, representative and massive-state result are in \cite{JunemannLechtenfeld:1997}, physical PDF pp.~4,6,9, eqs.~(1)--(3), (11)--(13), (25), with picture scope in section~3. Closed matching, zero momentum and absolute copies remain separate.
+
+\noindent\textcolor{blue}{\S2.} The matter vertices, descendants and source-normalized cubics [WS] are in the conventional zero $U(1)$-instanton frame from \cite{Marcus:1992OpenN2}, physical PDF pp.~3--5, eqs.~(1)--(12). The null triad is an explicit calculation [MATH]. The formulas follow Marcus's normalization, including his stated relative $\pi$ difference. The chapter uses no absolute $\alpha'$ or ten-dimensional coupling conversion.
+
+\noindent\textcolor{blue}{\S3.} The rank/determinant identity [MATH] is for the complexification of four real target components, not four complex matter coordinates. The pure disk/sphere amplitude factors [WS] come from \cite{Marcus:1992OpenN2}, physical PDF pp.~4,6, eqs.~(6)--(7),(13). Its zero conclusion requires $STU\ne0$ and absence of accompanying Gamma poles. The kinematic comparison and singular-channel caution are in \cite{Parkes:1991N2}, physical PDF pp.~4,8--9, eqs.~(2.4)--(2.7). No distributional or higher-genus assertion follows.
+
+\noindent\textcolor{blue}{\S4.} The local reconstruction, orientation-specific Hodge sign, Maurer expansion and exact nonabelian example are explicit calculations [MATH]. The classical open-string/prepotential identification [WS] follows \cite{Marcus:1992OpenN2}, physical PDF p.~15, eqs.~(48)--(49), and \cite{Parkes:1991N2}, physical PDF pp.~9--10, eqs.~(3.1)--(3.4). The component equations fix the sector independently of naming conventions. No global compact reality or unrestricted Lorentzian completion is supplied.
+
+\noindent\textcolor{blue}{\S5.} The determinant equivalence, curved family and K\"ahler Ricci calculation are explicit [MATH]. The pure closed dictionary [WS] uses the same left/right complex structure, in the zero $U(1)$-instanton frame of \cite{Marcus:1992OpenN2}, physical PDF pp.~14--15, eqs.~(44)--(46) and the following geometric interpretation. The source rescaling is retained. The self-dual curvature interpretation uses four-dimensional K\"ahler geometry, separately from the scalar determinant expansion.
+
+\noindent\textcolor{blue}{\S6.} The preceding statements use the stated source conventions and the pure open or pure closed sector. Mixed equations in \cite{Marcus:1992OpenN2}, physical PDF p.~15, eqs.~(51)--(52), establish the need for a separate backreaction treatment; their coefficients are outside this chapter.

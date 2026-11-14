@@ -1,0 +1,762 @@
+\chapter{Minimal strings, Kontsevich and JT gravity}
+\label{ch:XII:minimal}
+
+\section{What the boundary remembers}
+A matrix integral can organize a sum over surfaces. Its size counts topology,
+while its eigenvalues can encode a boundary observable. These two roles raise a
+physical question: how much of a gravitational theory is determined by its disk
+amplitude? A disk gives a spectral density, but a connected surface with two
+boundaries also tells us what kind of spectral quantity is being averaged.
+This chapter follows that question through minimal strings, intersection theory
+and Jackiw--Teitelboim (JT) gravity.
+
+The matrix size in this chapter is an auxiliary parameter, denoted by $\Nh$.
+In Chapter XVIII.7 an auxiliary matrix model organized particular gauge-theory
+F-terms. Here the quantities of interest are random-surface and thermal-boundary
+observables. We will derive a critical planar density, a coefficient of the
+Kontsevich free energy and three JT amplitudes. These calculations share useful
+mathematics without identifying their entire physical theories.
+
+For a minimal-string boundary, the source is a boundary cosmological constant
+$\mu_B$. For a Hermitian matrix it is the loop variable $z$. For a thermal
+boundary it is the inverse temperature $\beta$. Their elementary observables are
+\begin{equation}
+ \partial_{\mu_B} Z_{\mathrm{disk}},\qquad
+ W_Q(z)=\frac1{\Nh}\left\langle\Tr\frac1{z-M}\right\rangle,
+ \qquad Z_H(\beta)=\Tr e^{-\beta H}.
+ \label{eq:XII8:objects}
+\end{equation}
+The first varies a worldsheet boundary condition; the second probes the matrix
+spectrum; the third weights energy levels. A dictionary must specify both an
+observable and the operation relating it to the others. In particular, a
+continuum disk curve already involves rescalings and subtractions. It is not a
+literal finite-size resolvent.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[>=Stealth,
+ box/.style={draw,rounded corners,text width=3.7cm,align=center,minimum height=12mm}]
+\node[box] (a) at (0,0) {Minimal worldsheet\\FZZT source};
+\node[box] (b) at (8,0) {Disk curve\\$y_{\mathrm{ms}}\,dx_{\mathrm{ms}}$};
+\node[box] (c) at (0,-1.7) {Kontsevich integral\\cubic insertion};
+\node[box] (d) at (8,-1.7) {Stable moduli\\descendants};
+\node[box] (e) at (0,-3.4) {JT geometry\\thermal boundaries};
+\node[box] (f) at (8,-3.4) {Matrix ensemble\\trace cumulants};
+\draw[->] (a)--node[above,font=\footnotesize]{disk dictionary}(b);
+\draw[->] (c)--node[above,font=\footnotesize]{asymptotic theorem}(d);
+\draw[->] (e)--node[above,font=\footnotesize]{measures and recursion}(f);
+\end{tikzpicture}
+\caption{Three typed relations used in the chapter. Each arrow names the
+operation or supplied ingredients needed for that comparison. The separate
+rows do not assert a full minimal-string/Kontsevich/JT equivalence. The formal
+quartic example diagnoses critical matrix surfaces within this broader use of
+matrix expansions.}
+\label{fig:XII8:dictionary}
+\end{figure}
+
+The route has four steps. We first construct a minimal worldsheet and its
+boundary curve. We then tune a formal matrix model until its endpoint changes
+order. Intersection theory gives a precise all-orders statement in a different
+matrix integral. Finally, cutting JT surfaces turns geometric integration into
+connected spectral amplitudes. The disk, cylinder and handle will let us
+separate spectral edge control from control of the topology expansion.
+
+\section{Building a minimal worldsheet}
+The fluctuating conformal factor of a two-dimensional metric becomes a
+Liouville field. Coupling it to a minimal matter model gives a concrete
+worldsheet system with matter, Liouville and reparametrization ghosts. For
+coprime integers $2\leq p<q$, define
+\begin{equation}
+ b_L^2=\frac pq,\qquad Q_L=b_L+b_L^{-1}=\frac{p+q}{\sqrt{pq}},
+ \qquad c_m=1-\frac{6(p-q)^2}{pq}.
+\end{equation}
+The Liouville background charge contributes $c_L=1+6Q_L^2$, and the ghosts
+contribute $c_{bc}=-26$. Their sum cancels because
+\begin{equation}
+ c_m+c_L+c_{bc}
+ =-24+\frac{6\bigl[(p+q)^2-(p-q)^2\bigr]}{pq}=0.
+ \label{eq:XII8:central}
+\end{equation}
+This is the local central-charge consistency condition. It does not establish
+a no-ghost theorem or unitarity. The matter central charge is zero for $(2,3)$,
+$1/2$ for the Ising model $(3,4)$ and $-22/5$ for $(2,5)$. Thus the family includes
+nonunitary matter models even though the cancellation works throughout it.
+
+A matter primary must also acquire a Liouville dressing so that it can be
+inserted on a fluctuating surface. The Kac labels satisfy
+$1\leq r\leq p-1$, $1\leq s\leq q-1$, with
+$(r,s)\sim(p-r,q-s)$. Write $d=|qr-ps|$. The matter weight and the source lower
+Liouville root are
+\begin{equation}
+ h_{r,s}=\frac{d^2-(p-q)^2}{4pq},\qquad
+ \alpha_{r,s}=\frac{p+q-d}{2\sqrt{pq}}.
+ \label{eq:XII8:dressing}
+\end{equation}
+The Liouville exponential $e^{2\alpha\phi}$ has weight
+$\alpha(Q_L-\alpha)$. Substitution gives
+\begin{align}
+ \alpha_{r,s}(Q_L-\alpha_{r,s})
+ &=\frac{(p+q)^2-d^2}{4pq},\\
+ h_{r,s}+\alpha_{r,s}(Q_L-\alpha_{r,s})
+ &=\frac{(p+q)^2-(p-q)^2}{4pq}=1.
+ \label{eq:XII8:weight}
+\end{align}
+The ghost $c$ has weight $-1$, so the unintegrated dressed vertex
+$c\bar c\,\mathcal O_{r,s}e^{2\alpha_{r,s}\phi}$ has weights $(0,0)$. This verifies
+the dressing condition given the worldsheet field content and conformal
+weights. Reflection $\alpha\mapsto Q_L-\alpha$ preserves the weight, but the
+chosen source convention uses the lower root.
+
+For the $(2,3)$ identity, $d=1$, $h=0$ and
+$\alpha=\sqrt{2/3}$. In the Ising example, the spin field $(r,s)=(1,2)$ has
+$d=2$, hence $h=1/16$ and $\alpha=5/(4\sqrt3)$. The Liouville part supplies
+$15/16$, rather than one. For $(2,5)$ the same labels give $h=-1/5$ and a
+Liouville weight $6/5$. The calculation shows what dressing does: it compensates
+the particular matter scaling dimension, including a negative one.
+
+A boundary supplies a more geometric probe. With positive real bulk
+cosmological constant $\mu$, the FZZT boundary parameter $\sigma$ determines
+rescaled variables
+\begin{equation}
+ x_{\mathrm{ms}}=\frac{\mu_B}{\sqrt\mu}
+   =\cosh(\pi b_L\sigma),\qquad
+ y_{\mathrm{ms}}=\frac{\partial_{\mu_B}Z_{\mathrm{disk}}}{\sqrt{\widetilde\mu}}
+   =\cosh(\pi\sigma/b_L),\qquad
+ \widetilde\mu=\mu^{q/p}.
+ \label{eq:XII8:fzzt}
+\end{equation}
+The normalization and the positive real-$\sigma$ branch are supplied by the
+worldsheet disk calculation. Setting $\mu=1$ for the example and introducing
+$u=\cosh(\pi\sigma/\sqrt{pq})$ gives a polynomial uniformization in terms of
+Chebyshev polynomials:
+\begin{equation}
+ x_{\mathrm{ms}}=T_p(u),\qquad y_{\mathrm{ms}}=T_q(u),\qquad
+ T_q(x_{\mathrm{ms}})-T_p(y_{\mathrm{ms}})=0.
+\end{equation}
+The last equation follows by composing $T_p$ and $T_q$. The disk amplitude is
+recovered by integrating its derivative, with a basepoint-dependent additive
+constant. The derivative is the local observable that the curve records.
+
+For $(p,q)=(2,3)$, suppress the subscript on $x,y$ temporarily. Then
+\begin{equation}
+ x=2u^2-1,\qquad y=4u^3-3u=u(2x-1),\qquad
+ y^2=\frac{(x+1)(2x-1)^2}{2}.
+ \label{eq:XII8:nodecurve}
+\end{equation}
+This squared relation has a node at $(x,y)=(1/2,0)$, with two preimages
+$u=\pm\sqrt3/2$. The map to $x$ ramifies at $u=0$, where $(x,y)=(-1,0)$.
+These are different local phenomena. Near the node, the two tangent slopes
+are $dy/dx=\pm\sqrt3$; near $u=0$, $x+1=2u^2$ and $y=-3u+O(u^3)$.
+The node identifies two distinct points on the uniformizing line, whereas the
+ramification point is one point where the projection has zero derivative.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1.5cm,y=0.5cm,>=Stealth]
+\draw[->] (-1.4,0)--(2.6,0) node[right] {$x$};
+\draw[->] (0,-3.2)--(0,3.5) node[above] {$y$};
+\draw[RoyalBlue,thick,domain=-1.05:1.05,samples=160,variable=\t]
+ plot ({2*\t*\t-1},{4*\t*\t*\t-3*\t});
+\draw[BrickRed,very thick,domain=1:1.23,samples=60,variable=\t]
+ plot ({2*\t*\t-1},{4*\t*\t*\t-3*\t});
+\fill (-1,0) circle(1.5pt) node[below left] {ramification};
+\fill (.5,0) circle(1.5pt) node[below right] {node};
+\node[align=left,anchor=west] at (2.0,2.0) {red: source branch\\$u\geq1$, $y\geq1$};
+\node[anchor=west,font=\small] at (-1.25,-4.5) {Blue: real slice of the analytic continuation.};
+\end{tikzpicture}
+\caption{The parameterized $(2,3)$ curve. The node and the ramification point
+belong to the analytic continuation, outside the real-$\sigma$ source locus.
+The red segment is part of the physical source branch and fixes the sign of
+$y$. The blue slice depicts its algebraic continuation, not another
+real-$\sigma$ boundary condition.}
+\label{fig:XII8:node}
+\end{figure}
+
+For real $\sigma$, $u\geq1$; neither distinguished point is on that locus.
+Moreover $y\geq1$ there. Replacing $y$ by $-y$ preserves
+\eqref{eq:XII8:nodecurve}, but changes the disk derivative in
+\eqref{eq:XII8:fzzt}. This is why the source branch must be chosen before a
+curve is compared with a matrix resolvent. The polynomial alone loses physical
+boundary data. Question 1 practices dressing; Question 2 practices precisely
+this distinction between a curve and its projection.
+
+\section{Why matrix size must scale with criticality}
+A matrix Feynman graph has two lines on each propagator. Closing an index loop
+produces a factor $\Nh$. With an action $\Nh\Tr V(M)$, a vertex contributes
+$\Nh$ and a propagator contributes $\Nh^{-1}$. A connected vacuum ribbon graph
+with $V$ vertices, $E$ edges and $F$ faces therefore carries
+\begin{equation}
+ \Nh^{V-E+F}=\Nh^{\chi}=\Nh^{2-2g}.
+ \label{eq:XII8:ribbon}
+\end{equation}
+Thickening the graph produces an orientable surface. Thus matrix size controls
+the topology expansion, while the coupling weights the number of vertices.
+At a critical coupling, large graphs proliferate. A continuum scaling must
+balance this growth with the suppression of handles.
+
+A useful explicit witness is the quartic potential
+\begin{equation}
+ V(x)=\frac{x^2}{2}-\frac{g_Qx^4}{4},\qquad
+ Z_Q=\int dM\,e^{-\Nh\Tr V(M)},\qquad F_Q=\log Z_Q.
+\end{equation}
+For $g_Q>0$, this real-Hermitian integral diverges: along an eigenvalue going to
+infinity the exponent grows as $+\Nh g_Qx^4/4$. Here $Z_Q$ denotes its formal
+ribbon expansion around the Gaussian point. A formal series and its planar
+one-cut solution can diagnose a critical scaling without supplying a positive
+finite-size measure or a nonperturbative completion.
+
+In the planar limit, introduce a normalized density on $[-a,a]$ and write
+\begin{equation}
+ W_Q(z)=\int_{-a}^{a}\frac{\rho(x)\,dx}{z-x},\qquad
+ \int_{-a}^{a}\rho(x)\,dx=1,\qquad W_Q(z)\sim\frac1z.
+ \label{eq:XII8:cauchy}
+\end{equation}
+The saddle equation fixes the sum of the two boundary values of $W_Q$ to
+$V'(x)$. For an even one-cut solution this suggests
+\begin{equation}
+ W_Q(z)=\frac12\left[z-g_Qz^3-(-g_Qz^2+c)\sqrt{z^2-a^2}\right].
+ \label{eq:XII8:resolvent}
+\end{equation}
+The square root is the exterior sheet, with
+$\sqrt{z^2-a^2}=z\sqrt{1-a^2/z^2}$ and $\sqrt{z^2-a^2}\sim z$ at infinity.
+In particular it is negative on the negative real exterior axis. Taking the
+principal root of the composed expression $z^2-a^2$ there would select the
+wrong sheet and violate \eqref{eq:XII8:cauchy}.
+
+Expand at large exterior $z$:
+\begin{equation}
+ \sqrt{z^2-a^2}=z-\frac{a^2}{2z}-\frac{a^4}{8z^3}+O(z^{-5}).
+\end{equation}
+The coefficient of $z$ must cancel and the coefficient of $1/z$ must be one.
+These two requirements give
+\begin{equation}
+ c=1-\frac{g_Qa^2}{2},\qquad
+ \frac{a^2}{4}-\frac{3g_Qa^4}{16}=1,\qquad
+ a^2=\frac{2(1-\sqrt{1-12g_Q})}{3g_Q}.
+ \label{eq:XII8:cut}
+\end{equation}
+The last expression chooses the branch tending to $a^2=4$ at $g_Q=0$.
+Across the cut, the jump of the root yields
+\begin{equation}
+ \rho(x)=\frac{1-g_Qa^2/2-g_Qx^2}{2\pi}\sqrt{a^2-x^2},\qquad |x|\leq a.
+ \label{eq:XII8:density}
+\end{equation}
+For example, integrating with
+$\int_{-a}^a\sqrt{a^2-x^2}\,dx=\pi a^2/2$ and
+$\int_{-a}^ax^2\sqrt{a^2-x^2}\,dx=\pi a^4/8$ recovers the normalization
+condition in \eqref{eq:XII8:cut}. This ties the asymptotic resolvent condition
+to eigenvalue counting.
+
+For $0\leq g_Q\leq1/12$, the density is nonnegative on the selected interval.
+At the critical point the prefactor vanishes at the endpoint:
+\begin{equation}
+ g_c=\frac1{12},\qquad a_c^2=8,\qquad
+ \rho_c(x)=\frac{(8-x^2)^{3/2}}{24\pi}.
+ \label{eq:XII8:critical}
+\end{equation}
+The edge now vanishes as a power $3/2$, instead of the Gaussian power $1/2$.
+The difference changes the scale at which individual eigenvalues become
+visible. If $s=a_c-x$, then
+\begin{equation}
+ \Nh\int_{a_c-\epsilon}^{a_c}\rho_c(x)\,dx
+ \ \propto\ \Nh\int_0^{\epsilon}s^{3/2}ds
+ \ \propto\ \Nh\epsilon^{5/2}.
+\end{equation}
+Resolving order-one eigenvalues consequently requires
+\begin{equation}
+ \delta x\sim\Nh^{-2/5},\qquad
+ a_c^2-a^2\sim\sqrt{g_c-g_Q},\qquad
+ g_c-g_Q\sim\Nh^{-4/5}.
+ \label{eq:XII8:scaling}
+\end{equation}
+Equivalently, the local balance keeps $\Nh(g_c-g_Q)^{5/4}$ fixed. This is the
+critical-scaling diagnosis. It motivates double scaling, rather than deriving
+a complete all-genus continuum measure from endpoint counting alone.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1.35cm,y=7cm,>=Stealth]
+\draw[->] (-3.1,0)--(3.4,0) node[right] {$x$};
+\draw[->] (0,0)--(0,.43) node[above] {$\rho(x)$};
+\draw[RoyalBlue,thick,domain=-2:2,samples=100] plot (\x,{sqrt(max(0,4-\x*\x))/(2*pi)});
+\draw[ForestGreen,thick,domain=-2.214:2.214,samples=130] plot (\x,{(1-.05*4.9006/2-.05*\x*\x)*sqrt(max(0,4.9006-\x*\x))/(2*pi)});
+\draw[BrickRed,thick,domain=-2.828427:2.828427,samples=150] plot (\x,{max(0,8-\x*\x)^1.5/(24*pi)});
+\node[anchor=west,font=\small,fill=white] at (3.6,.33) {blue: $g_Q=0$};
+\node[anchor=west,font=\small,fill=white] at (3.6,.25) {green: $g_Q=0.05$};
+\node[anchor=west,font=\small,fill=white] at (3.6,.17) {red: $g_Q=1/12$};
+\end{tikzpicture}
+\caption{Normalized planar densities on their actual supports for the formal
+quartic solution. The critical red density has a wider support and a flatter
+vanishing endpoint. The plots describe the planar solution of the formal
+model; the real positive-$g_Q$ quartic integral is divergent.}
+\label{fig:XII8:density}
+\end{figure}
+
+The Gaussian edge gives a discriminating comparison. Its integrated edge
+population is proportional to $\Nh\epsilon^{3/2}$ and its microscopic scale is
+$\Nh^{-2/3}$. The exponent $2/5$ therefore diagnoses the tuned critical endpoint;
+it is not a universal consequence of matrix size. Question 3 asks the reader
+to reconstruct both exponents directly from eigenvalue counting.
+
+\section{What the Kontsevich integral proves}
+The relation between matrix graphs and surfaces can be made into a precise
+statement about moduli spaces. Let $\overline{\mathcal M}_{g,n}$ be the compactified
+moduli orbifold of stable marked curves, with $2g-2+n>0$. A marked point has a
+cotangent line bundle, whose first Chern class is $\psi_i$. Its powers define
+\begin{equation}
+ \left\langle\prod_{i=1}^n\tau_{d_i}\right\rangle_g
+ =\int_{\overline{\mathcal M}_{g,n}}\prod_{i=1}^n\psi_i^{d_i},\qquad
+ \sum_i d_i=3g-3+n.
+ \label{eq:XII8:intersection}
+\end{equation}
+The dimension constraint makes the integrand top degree. These are geometric
+intersection numbers, rather than arbitrary graph weights. The descendant
+free energy packages them into
+\begin{equation}
+ F_{\mathrm{desc}}(t)=\sum_{\substack{g,n\geq0\\2g-2+n>0}}
+ \frac1{n!}\sum_{d_1,\ldots,d_n\geq0}
+ \left\langle\prod_i\tau_{d_i}\right\rangle_g\prod_i t_{d_i}.
+ \label{eq:XII8:descendant}
+\end{equation}
+The $n!$ accounts for indistinguishable insertions in the generating function.
+The logarithm of a matrix partition function likewise organizes connected
+graphs. This is the natural place to compare the two constructions.
+
+Take a positive Hermitian matrix $\Lambda$ and a Hermitian integration variable
+$X$. The normalized Gaussian measure and the cubic insertion define
+\begin{equation}
+ d\mu_\Lambda(X)=
+ \frac{e^{-\Tr(\Lambda X^2)/2}\,dX}{\int e^{-\Tr(\Lambda X^2)/2}\,dX},\qquad
+ Z_K(\Lambda)=\left\langle e^{i\Tr X^3/6}\right\rangle_\Lambda,
+ \qquad F_K=\log Z_K.
+ \label{eq:XII8:kontsevich}
+\end{equation}
+The source-native Miwa times have a minus sign:
+\begin{equation}
+ t_d=-(2d-1)!!\Tr\Lambda^{-2d-1},\qquad (-1)!!=1.
+ \label{eq:XII8:miwa}
+\end{equation}
+Before stating the all-orders result, we can test a coefficient which sees two
+topologies. At matrix size one, $\Lambda=\lambda>0$, and a Gaussian variable
+has $\langle X^2\rangle=1/\lambda$. Its sixth moment is the sum over fifteen
+pairings. The odd cubic term vanishes, so
+\begin{align}
+ \langle X^6\rangle_G&=15\lambda^{-3},\\
+ Z_K(\lambda)&=1+\frac1{2!}\left(\frac i6\right)^2
+                    15\lambda^{-3}+O(\lambda^{-6})
+             =1-\frac5{24\lambda^3}+O(\lambda^{-6}),\\
+ F_K(\lambda)&=-\frac5{24\lambda^3}+O(\lambda^{-6}).
+ \label{eq:XII8:wick}
+\end{align}
+Taking the logarithm does not change this first correction because the product
+of two corrections starts at $\lambda^{-6}$.
+
+The intersection values
+$\langle\tau_0^3\rangle_0=1$ and $\langle\tau_1\rangle_1=1/24$ contribute
+\begin{equation}
+ \frac{t_0^3}{6}+\frac{t_1}{24}
+ =-\frac1{6\lambda^3}-\frac1{24\lambda^3}
+ =-\frac5{24\lambda^3}.
+ \label{eq:XII8:twointersections}
+\end{equation}
+The first term comes from a sphere with three markings; the second comes from
+a torus with one marking. They collapse to the same power of $\lambda$ in this
+one-variable specialization. Thus the test checks their sum and cannot
+separately determine every independent Miwa coefficient. Changing $i$ to $1$
+in \eqref{eq:XII8:kontsevich} flips the Wick coefficient while keeping
+\eqref{eq:XII8:miwa} fixed, and fails this comparison.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[>=Stealth]
+\node[draw,rounded corners,align=center,minimum width=4.0cm,minimum height=14mm] (s) at (0,0)
+ {$g=0$, $n=3$\\$t_0^3/6=-1/(6\lambda^3)$};
+\node[draw,rounded corners,align=center,minimum width=4.0cm,minimum height=14mm] (t) at (6,0)
+ {$g=1$, $n=1$\\$t_1/24=-1/(24\lambda^3)$};
+\node[draw,align=center,minimum width=4.6cm,minimum height=12mm] (w) at (3,-1.8)
+ {one-variable coefficient\\$-5/(24\lambda^3)$};
+\draw[->] (s)--(w);\draw[->] (t)--(w);
+\end{tikzpicture}
+\caption{The coefficient decomposition in the matrix-size-one Kontsevich test.
+Two intersection contributions specialize to the same inverse-$\lambda$ power.
+This is a decomposition by moduli-space topology, not a picture of one graph
+exhausting all graph symmetry factors.}
+\label{fig:XII8:kontsevich}
+\end{figure}
+
+Kontsevich's theorem identifies the formal asymptotic expansion of $F_K$ with
+$F_{\mathrm{desc}}$ under \eqref{eq:XII8:miwa}, for the stable compactified-moduli
+intersection numbers. The accompanying theorem gives the KdV structure of the
+descendant generating function. These are cited all-orders mathematical
+results. The calculation above fixes conventions and illustrates their content;
+it is not a new proof from one coefficient.
+
+It is useful to separate convergence of an integral from convergence of an
+expansion. For positive $\Lambda$, $\Tr(\Lambda X^2)$ is a positive quadratic
+form on Hermitian matrices. Also $\Tr X^3$ is real, so
+\begin{equation}
+ \left|e^{-\Tr(\Lambda X^2)/2}e^{i\Tr X^3/6}\right|
+ =e^{-\Tr(\Lambda X^2)/2}.
+\end{equation}
+The finite-dimensional integral is absolutely integrable. Its cubic factor is
+oscillatory, so it is not a positive cubic probability weight. Expanding that
+factor generates increasingly high Gaussian moments; integrability does not
+make the resulting inverse-$\Lambda$ series convergent. The theorem concerns
+its formal asymptotic expansion. This differs both from the divergent real
+quartic integral and from an undamped Airy Fourier integral. Question 4 asks
+which of these distinctions is visible in the first coefficient.
+
+\section{From JT geometry to a density}
+JT gravity gives a particularly sharp use of boundary observables. Work with
+orientable Euclidean surfaces and AdS radius one. The action is
+\begin{equation}
+ I=-S_0\chi-\frac12\int_\Sigma\!\sqrt g\,\phi(R+2)
+       -\int_{\partial\Sigma}\!\sqrt h\,\phi(K-1),\qquad
+ \chi=2-2g-n.
+ \label{eq:XII8:action}
+\end{equation}
+The asymptotic boundary has proper length $\beta/\epsilon$ and dilaton
+$\phi=\gamma/\epsilon$, with $\gamma=1/2$ in our energy units. The dilaton
+contour is chosen along an imaginary direction to impose $R=-2$. Reduction to
+the boundary Schwarzian theory and its functional measure are physical inputs.
+They supply the disk density
+\begin{equation}
+ \rho_0(E)=\frac{\sinh(2\pi\sqrt E)}{4\pi^2},\qquad E\geq0.
+ \label{eq:XII8:rhojt}
+\end{equation}
+Neither $\rho_0$ nor the amplitudes $Z_{g,n}$ below include their topological
+factor $e^{(2-2g-n)S_0}$. The density is an input from the path integral; its
+Laplace transform can now be derived independently.
+
+To evaluate a disk thermal boundary, set $E=u^2$ and introduce a Gaussian
+parameter integral for real $a$ and $\beta>0$:
+\begin{equation}
+ G(a)=\int_0^\infty e^{-\beta u^2}\cosh(au)\,du
+ =\frac{\sqrt\pi}{2\sqrt\beta}\exp\left(\frac{a^2}{4\beta}\right).
+ \label{eq:XII8:gaussian}
+\end{equation}
+The formula follows by completing the square on the full line and using the
+evenness of the integrand. Differentiating with respect to $a$ gives
+\begin{equation}
+ G'(a)=\int_0^\infty u e^{-\beta u^2}\sinh(au)\,du
+ =\frac{a\sqrt\pi}{4\beta^{3/2}}e^{a^2/(4\beta)}.
+\end{equation}
+Gaussian domination justifies this derivative on every finite interval in $a$.
+The Jacobian $dE=2u\,du$ therefore yields
+\begin{align}
+ Z_{0,1}(\beta)
+ &=\int_0^\infty \rho_0(E)e^{-\beta E}\,dE
+ =\frac1{2\pi^2}G'(2\pi)\\
+ &=\frac{e^{\pi^2/\beta}}{4\sqrt\pi\,\beta^{3/2}}.
+ \label{eq:XII8:disk}
+\end{align}
+The physical disk contribution is $e^{S_0}Z_{0,1}$. The transform establishes the
+normalization relation between the supplied density and the disk partition
+function. It does not derive the Schwarzian measure that supplied the density.
+
+Near the threshold, expanding the hyperbolic sine gives
+\begin{equation}
+ \rho_0(E)=\frac{\sqrt E}{2\pi}
+ \left[1+\frac{2\pi^2}{3}E+O(E^2)\right].
+ \label{eq:XII8:edge}
+\end{equation}
+Thus $\rho_{\mathrm{edge}}(E)=\sqrt E/(2\pi)$ is the leading low-energy disk
+approximation. It is normalized here to match \eqref{eq:XII8:rhojt}; the often
+used Airy density $\sqrt E/\pi$ differs by a factor of two. Its transform is
+\begin{equation}
+ Z_{\mathrm{edge}}(\beta)
+ =\frac{\Gamma(3/2)}{2\pi\beta^{3/2}}
+ =\frac1{4\sqrt\pi\,\beta^{3/2}},\qquad
+ \frac{Z_{0,1}}{Z_{\mathrm{edge}}}=e^{\pi^2/\beta}
+ =1+\frac{\pi^2}{\beta}+O(\beta^{-2}).
+ \label{eq:XII8:edgeratio}
+\end{equation}
+Large $\beta$ suppresses high energies in the Laplace integral and makes the
+relative correction small. At $\beta=\pi^2$ the ratio is already $e$, so a local
+threshold expansion cannot give an all-temperature disk answer.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=16cm,y=0.8cm,>=Stealth]
+\draw[->] (0,0)--(.48,0) node[right] {$E$};
+\draw[->] (0,0)--(0,8) node[above] {$\rho_0/\rho_{\mathrm{edge}}$};
+\draw[RoyalBlue,thick,domain=.0001:.4,samples=100]
+ plot (\x,{(exp(2*pi*sqrt(\x))-exp(-2*pi*sqrt(\x)))/(4*pi*sqrt(\x))});
+\draw[BrickRed,dashed,domain=0:.4] plot (\x,{1+2*pi*pi*\x/3});
+\draw[dotted] (0,1)--(.42,1);
+\foreach \x in {.1,.2,.3,.4} \draw (\x,0)--(\x,-.08) node[below] {\small\x};
+\foreach \y in {2,4,6,8} \draw (0,\y)--(-.004,\y) node[left] {\small\y};
+\node[font=\small,align=left,anchor=west] at (.04,7.2)
+ {blue: exact disk ratio\\red: $1+2\pi^2E/3$};
+\end{tikzpicture}
+\caption{The dimensionless JT disk-density ratio, continuously extended to one
+at $E=0$, and its first correction. The local approximation improves toward the
+threshold. In a thermal transform this is the large-$\beta$ regime; the plot
+contains no assertion about higher topology.}
+\label{fig:XII8:edge}
+\end{figure}
+
+A spectral curve is a useful way to organize the sourced JT recursion. In its
+own coordinates it is
+\begin{equation}
+ x_{\mathrm{JT}}=z_{\mathrm{JT}}^2=-E,\qquad
+ y_{\mathrm{JT}}=\frac{\sin(2\pi z_{\mathrm{JT}})}{4\pi}.
+\end{equation}
+These coordinates and their analytic continuation are distinct from
+$x_{\mathrm{ms}},y_{\mathrm{ms}}$. Their local leading edge is Airy-like, but a
+local edge does not determine the full sine curve or a unique exact spectral
+completion. To learn what the boundary observable means beyond a disk, we
+must keep track of connected surfaces.
+
+\section{Cutting surfaces and knowing what is averaged}
+A hyperbolic surface can be cut along a geodesic. An asymptotic boundary of
+renormalized length $\beta$ connected to a geodesic of length $\bgeo$ gives a
+trumpet. In the conventions above the supplied trumpet amplitude is
+\begin{equation}
+ T(\beta,\bgeo)=\frac{e^{-\bgeo^2/(4\beta)}}{2\sqrt{\pi\beta}}.
+ \label{eq:XII8:trumpet}
+\end{equation}
+The variable $\bgeo$ is a geometric length and is unrelated to $b_L$. Gluing
+requires integration over length and twist. A twist has period $\bgeo$, so the
+length/twist measure reduces to $\bgeo\,d\bgeo$. This factor changes the
+thermal dependence and cannot be replaced by $d\bgeo$.
+
+Gluing two trumpets gives a connected cylinder, called the double trumpet.
+With $A=(\beta_1+\beta_2)/(4\beta_1\beta_2)>0$, its amplitude is
+\begin{align}
+ Z_{0,2}(\beta_1,\beta_2)
+ &=\int_0^\infty \bgeo\,d\bgeo\,
+       T(\beta_1,\bgeo)T(\beta_2,\bgeo)\\
+ &=\frac1{4\pi\sqrt{\beta_1\beta_2}}
+       \int_0^\infty \bgeo e^{-A\bgeo^2}\,d\bgeo
+ =\frac{\sqrt{\beta_1\beta_2}}{2\pi(\beta_1+\beta_2)}.
+ \label{eq:XII8:cylinder}
+\end{align}
+The elementary integral is $1/(2A)$. At equal positive temperatures the answer
+is $1/(4\pi)>0$. Its Euler characteristic is zero, so it has no factor of
+$e^{S_0}$. In particular the connected cylinder is a distinct topology, rather
+than the product of two disconnected disks.
+
+For one asymptotic boundary and one handle, glue a trumpet to a compact
+one-holed torus. With Weil--Petersson normalization $\alpha_{\mathrm{WP}}=1$,
+the supplied orbifold volume is
+\begin{equation}
+ V_{1,1}(\bgeo)=\frac{\bgeo^2+4\pi^2}{48}.
+ \label{eq:XII8:wp}
+\end{equation}
+The denominator includes the $\mathbb Z_2$ automorphism factor of this moduli
+orbifold. It is already part of the volume, not a further divisor to apply at
+the end. The two moments needed for gluing follow from
+$t=\bgeo^2/(4\beta)$:
+\begin{equation}
+ \int_0^\infty \bgeo e^{-\bgeo^2/(4\beta)}d\bgeo=2\beta,
+ \qquad
+ \int_0^\infty \bgeo^3 e^{-\bgeo^2/(4\beta)}d\bgeo=8\beta^2.
+\end{equation}
+Substitution gives a nontrivial topology correction,
+\begin{align}
+ Z_{1,1}(\beta)
+ &=\int_0^\infty \bgeo\,d\bgeo\,T(\beta,\bgeo)V_{1,1}(\bgeo)\\
+ &=\frac{8\beta^2+8\pi^2\beta}{96\sqrt{\pi\beta}}
+ =\frac{\sqrt\beta(\beta+\pi^2)}{12\sqrt\pi}.
+ \label{eq:XII8:handle}
+\end{align}
+Omitting the automorphism divisor doubles this answer. Its Euler
+characteristic is $-1$, so the contribution is $e^{-S_0}Z_{1,1}$. The disk and
+handle thus enter the connected one-boundary expansion as
+\begin{equation}
+ \mathcal Z_1(\beta)\sim e^{S_0}Z_{0,1}(\beta)
+                        +e^{-S_0}Z_{1,1}(\beta)+\cdots.
+ \label{eq:XII8:topology}
+\end{equation}
+The expansion is formal and asymptotic in topology. The sourced correspondence
+between Weil--Petersson recursion and matrix loop/topological recursion extends
+this matching to all genus under the stated geometric and path-integral
+premises. Deriving the two Gaussian integrals above does not establish that
+recursion correspondence by itself.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[>=Stealth,scale=.9]
+\draw[thick] (0,0) ellipse(.3 and .8);\draw[thick] (4,0) ellipse(.3 and .8);
+\draw[thick] (0,.8) to[out=-10,in=170] (2,.35) to[out=10,in=190] (4,.8);
+\draw[thick] (0,-.8) to[out=10,in=190] (2,-.35) to[out=-10,in=170] (4,-.8);
+\draw[dashed] (2,0) ellipse(.18 and .35);
+\node at (0,-1.2) {$\beta_1$};\node at (4,-1.2) {$\beta_2$};
+\node at (2,1.1) {$\bgeo\,d\bgeo$, $\chi=0$};
+\draw[thick] (7,0) ellipse(.3 and .8);
+\draw[thick] (7,.8) to[out=0,in=170] (9,.4);
+\draw[thick] (7,-.8) to[out=0,in=190] (9,-.4);
+\draw[thick] (9,.4) to[out=65,in=160] (11,0) to[out=200,in=-65] (9,-.4);
+\draw[thick] (9.4,0) ellipse(.4 and .15);
+\draw[dashed] (8.9,0) ellipse(.18 and .4);
+\node at (7,-1.2) {$\beta$};
+\node[align=center] at (9.5,1.25) {$T\times V_{1,1}$\\$\bgeo\,d\bgeo$, $\chi=-1$};
+\end{tikzpicture}
+\caption{Schematic cuts of the double trumpet (left) and a trumpet glued to a
+one-holed torus (right). Dashed seams label the integrated geodesic length;
+its twist produces the measure $\bgeo\,d\bgeo$. The corresponding weights are
+one and $e^{-S_0}$. Boundary labels $\beta_i$ denote renormalized asymptotic
+lengths, not geodesic lengths.}
+\label{fig:XII8:gluing}
+\end{figure}
+
+The first handle also distinguishes two approximations that can pull in
+opposite directions. Using \eqref{eq:XII8:disk} and \eqref{eq:XII8:handle},
+\begin{equation}
+ \frac{e^{-S_0}Z_{1,1}}{e^{S_0}Z_{0,1}}
+ =e^{-2S_0}\frac{\beta^2(\beta+\pi^2)}3 e^{-\pi^2/\beta}.
+ \label{eq:XII8:genusratio}
+\end{equation}
+At large $\beta$ this grows as $e^{-2S_0}\beta^3/3$, even while the disk edge
+approximation improves. For large $S_0$ a parametric window satisfying both
+requirements, at the level of this first correction, is
+\begin{equation}
+ \pi^2\ll\beta\ll e^{2S_0/3}.
+\end{equation}
+One handle provides a first-correction diagnostic; it does not bound every
+higher-genus term. Question 5 asks the reader to compare the two controls, and
+Question 6 checks the geometric normalization of the handle.
+
+What spectral observable does the connected cylinder compute? For one fixed
+deterministic Hamiltonian, the thermal traces are numbers. Their connected
+product without an averaging operation vanishes:
+\begin{equation}
+ Z_H(\beta_1)Z_H(\beta_2)-Z_H(\beta_1)Z_H(\beta_2)=0.
+\end{equation}
+An ensemble of Hamiltonians has an additional operation, denoted by brackets,
+and its covariance can instead be nonzero:
+\begin{equation}
+ \left\langle Z_H(\beta_1)Z_H(\beta_2)\right\rangle_c
+ =\left\langle Z_H(\beta_1)Z_H(\beta_2)\right\rangle
+  -\left\langle Z_H(\beta_1)\right\rangle
+   \left\langle Z_H(\beta_2)\right\rangle.
+ \label{eq:XII8:ensemble}
+\end{equation}
+In the JT/matrix interpretation, the formal sum of connected two-boundary
+geometries computes this connected ensemble observable; the double trumpet
+is its genus-zero contribution. The comparison at equal temperature diagnoses
+why it cannot be equated to the connected product of deterministic traces in a
+single fixed system. It does not rule out every individual-theory
+interpretation supplied with further data. Nor does a formal topology series
+choose a unique nonperturbative matrix completion. Question 7 asks the reader
+to state the averaging operation explicitly rather than infer it from the
+word ``partition function.''
+
+\section{Exit dictionary}
+A boundary curve encodes a derivative of a disk amplitude, a matrix resolvent
+encodes a spectral density, and a thermal trace is its Laplace-weighted
+observable. Following each operation is more informative than identifying
+curves by appearance. In the minimal string, the disk source chooses a positive
+branch before one eliminates the uniformizing parameter. In the formal quartic
+model, the changed endpoint order determines a critical local scale. In the
+Kontsevich model, the intersection theorem fixes the all-orders asymptotic
+series in specified Miwa times. In JT gravity, geodesic gluing exposes connected
+ensemble amplitudes and their topology weights.
+
+These are different levels of information. The elementary worldsheet charge
+and dressing identities do not prove unitarity. An edge exponent does not
+select a continuum completion. An intersection theorem is not a proof of the
+JT functional measure. The three computed JT topologies test the physical
+ensemble interpretation under that measure and the sourced recursion
+correspondence. The stronger targets, a fixed Hamiltonian, nonperturbative
+uniqueness and full minimal-string/JT equivalence, require additional input.
+The following chapters return to worldsheets with spacetime field-theory
+observables; Chapter XVIII.12 studies the reverse direction in which a gauge
+expansion generates string surfaces.
+
+\input{reading_guide.tex}
+
+\section{Written exercises}
+\begin{enumerate}
+\item For the Ising spin primary $(p,q;r,s)=(3,4;1,2)$, use
+\eqref{eq:XII8:dressing} to compute $h$ and the lower $\alpha$, and verify
+\eqref{eq:XII8:weight}. Test the replacement $\alpha=b_L$. Explain why
+central-charge cancellation does not prove general minimal-model unitarity.
+\item Eliminate $u$ from $x=2u^2-1$, $y=4u^3-3u$. Locate the node and its two
+preimages, and distinguish it from ramification of $u\mapsto x$. Which lie on
+$u=\cosh(\pi\sigma/\sqrt6)$ for real $\sigma$? Explain the sign information
+lost on squaring $y$.
+\item For $\rho_G=\sqrt{4-x^2}/(2\pi)$ and
+$\rho_c=(8-x^2)^{3/2}/(24\pi)$ on their respective supports, count eigenvalues
+within $\epsilon$ of a right endpoint and derive the scales resolving order-one
+eigenvalues. Explain the divergence of the real positive-$g_Q$ quartic integral
+and the usefulness of its formal planar solution.
+\item At matrix size one, derive the first nonzero term of
+$\log\langle e^{iX^3/6}\rangle_G$ for variance $1/\lambda$. Compare with
+$t_0^3/6+t_1/24$ using the two supplied intersections and
+\eqref{eq:XII8:miwa}. Test replacing $i$ by $1$. Distinguish absolute
+integrability, asymptotic expansion and identification of independent Miwa
+coefficients.
+\item Derive \eqref{eq:XII8:disk} from \eqref{eq:XII8:rhojt} and the Gaussian
+integral. Compute the exact disk-to-edge ratio and its leading large-$\beta$
+correction. Then compare the weighted handle and disk terms. Does large
+$\beta$ alone establish disk dominance at fixed $S_0$?
+\item Integrate the trumpet against $V_{1,1}$ with measure $\bgeo\,d\bgeo$.
+Display both Gaussian moments, explain the twist measure and the included
+$\mathbb Z_2$ divisor, and identify the Euler weight. What happens if the
+automorphism divisor is omitted?
+\item Integrate two trumpets for positive $\beta_1,\beta_2$ and specialize to
+equal temperature. Compare with deterministic thermal traces of one fixed
+Hamiltonian. State precisely the connected ensemble observable represented by
+the topology expansion, and explain why this does not select a unique
+nonperturbative completion or full minimal-string/JT identification.
+\end{enumerate}
+
+\section*{Sources and scope}
+\noindent\textcolor{RoyalBlue}{\textbf{\S2: minimal worldsheet and boundary.}}
+The supplied bosonic matter/Liouville/ghost construction and BRST dressing
+are \ec{WS}; cancellation is necessary local consistency, with general
+coprime $2\leq p<q$ and the lower root, not a no-ghost theorem. Conditional
+charge/weight algebra and the $(2,3),(3,4),(2,5)$ examples are \ec{MATH}.
+\textcite{Seiberg:2003nm}, \S2.1, printed pp.~7--9,
+Eqs.~(2.1), (2.5), (2.6), (2.12), (2.13).
+The supplied conformal-background FZZT disk dictionary and positive
+real-$\sigma$ branch are \ec{WS}, with positive real $\mu$ and the stated
+rescalings. It is not a finite-matrix literal resolvent identity.
+Same source, printed pp.~21--23, Eqs.~(4.4), (4.8)--(4.10), (4.13).
+The $(2,3)$ polynomial, node and ramification calculation is \ec{MATH},
+on the algebraic analytic continuation; these points are outside real $\sigma$.
+
+\medskip\noindent\textcolor{RoyalBlue}{\textbf{\S3: formal critical matrix surfaces.}}
+Ribbon counting, the conditional quartic one-cut solution on its
+Gaussian-connected branch, critical density and local scaling diagnosis are
+\ec{MATH}. The density illustration has $0\leq g_Q\leq1/12$ and the resolvent
+uses the exterior sheet. The positive-$g_Q$ real quartic integral diverges;
+no completion or all-genus construction follows from the local balance.
+The derivation is given here; matrix-surface context is in
+\textcite{Seiberg:2003nm}, \S9, printed pp.~54--56.
+
+\medskip\noindent\textcolor{RoyalBlue}{\textbf{\S4: intersection theorem.}}
+Equality of the formal inverse-$\Lambda$ asymptotic free energy with
+stable compactified-moduli descendants under negative Miwa times, and the
+KdV theorem, are cited \ec{MATH}, not proved here.
+\textcite{Kontsevich:1992ti}, printed pp.~2--3, Theorems~1.1--1.2,
+and \S3.2, \S4.1--4.2. The size-one Gaussian sixth-moment coefficient and
+its combined sphere/torus comparison are \ec{MATH}; one Miwa specialization
+does not identify all independent times. The finite Gaussian-damped integral
+is absolutely integrable, whereas the expansion is asymptotic.
+
+\medskip\noindent\textcolor{RoyalBlue}{\textbf{\S5--6: JT boundary amplitudes.}}
+The positive-$\beta$ Laplace transform of the supplied disk density is
+\ec{MATH}; the Schwarzian measure is an input.
+\textcite{Saad:2019lba}, printed pp.~4--5, Eqs.~(4), (7), with $\gamma=1/2$.
+Supplied trumpet and $\bgeo\,d\bgeo$ gluing give the cylinder
+\ec{MATH}; its observable is an ensemble connected amplitude.
+Same source, \S3.4, Eqs.~(127), (130), (134)--(135).
+The orbifold $V_{1,1}$ gives the handle \ec{MATH}, with
+$\alpha_{\mathrm{WP}}=1$ and its included $\mathbb Z_2$;
+printed p.~17, Eq.~(59), footnote~18, and \S3.4. This divisor is not a universal
+instruction to divide every topology by two.
+The disk edge series, exact transform ratio and separate first-handle
+control diagnostic are \ec{MATH}, with low energy/large $\beta$ for the edge,
+not an exact Airy completion; Eqs.~(48), (53) fix the source comparison.
+The physical JT/matrix-ensemble interpretation is \ec{CONJ+}, conditional
+on the imaginary dilaton contour, boundary conditions, Schwarzian and
+Weil--Petersson measures and the sourced all-genus recursion correspondence.
+The checks developed here span disk, cylinder and one handle, with separate
+edge and topology diagnostics. The recursion identity is a sourced mathematical
+ingredient; it is not the entirety of this physical interpretation.
+Same source, \S3.4--3.5, Eqs.~(127)--(145), and printed pp.~5--6 for
+nonunique completions. No fixed Hamiltonian, nonperturbative uniqueness or
+full minimal-string/JT/QFT equivalence is inferred.

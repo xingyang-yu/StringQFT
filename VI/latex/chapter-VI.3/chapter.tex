@@ -1,0 +1,1350 @@
+
+\chapter{\texorpdfstring{$\mathbb{C}^2/\Gamma$}{C2/Gamma}: \texorpdfstring{$\mathcal{N}=2$}{N=2} ADE quivers and the McKay correspondence as gauge theory}
+\label{ch:V3-ade-quivers}
+
+\section{From the abelian warm-up to the McKay correspondence}
+\label{sec:V3-intro}
+
+A brane at an orbifold singularity can carry several gauge factors even though
+it probes one transverse space. The orbifold projection explains how this happens: place $N$ D-branes at the fixed point of a finite group
+$\Gamma$ acting on the transverse space, let each group element act at once on
+the transverse coordinates and on the Chan--Paton labels, and keep the
+configurations invariant under the combined action. What survives is a product
+of gauge groups with matter strung between them, a quiver, and which factors and
+which matter survive is fixed by the representation theory of $\Gamma$. The two
+examples in the previous chapter were abelian: $\mathbb{C}^2/\mathbb{Z}_n$ with $\Gamma\subset SU(2)$,
+eight supercharges, the affine $\hat{A}_{n-1}$ necklace; and
+$\mathbb{C}^3/\mathbb{Z}_3$ with $\Gamma\subset SU(3)$, four supercharges, the
+$dP_0$ quiver. For an abelian $\Gamma$ every irreducible representation is one
+dimensional, the character theory is a sum of phases, and each step is explicit.
+
+Two axes organize the family these examples sample (Table~\ref{tab:V3-axes}). One
+axis is the embedding of the orbifold group: $\Gamma\subset SU(2)$ acting on two
+complex transverse directions, with the third an inert spectator, preserves eight
+supercharges and gives a four-dimensional $\mathcal{N}=2$ theory; $\Gamma\subset
+SU(3)$ acting on all three, with no further supersymmetry enhancement, preserves
+four and gives an $\mathcal{N}=1$ theory. The other
+axis is whether $\Gamma$ is abelian or not. The last chapter filled the abelian
+column of this square, both rows, and introduced the general projection that applies to
+any $\mathbb{C}^m/\Gamma$. This chapter develops the upper-right cell, the
+non-abelian $\mathbb{C}^2/\Gamma$ with $\Gamma$ a finite non-abelian subgroup of
+$SU(2)$. The bottom row, the $\mathbb{C}^3/\Gamma$ orbifolds with their
+$\mathcal{N}=1$ quivers and superpotentials, abelian and non-abelian alike, is
+the subject of Chapter~6; the abelian ones, being toric, also open the
+brane-tiling technology of Volume~VI.
+
+\begin{table}[t]
+\centering\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+ & abelian $\Gamma$ & non-abelian $\Gamma$ \\
+\midrule
+$\mathbb{C}^2/\Gamma$, $\Gamma\subset SU(2)$ ($\mathcal{N}=2$)
+ & $\mathbb{Z}_n\to\hat{A}_{n-1}$ (Ch.~2)
+ & $2D_n,2T,2O,2I\to\hat{D},\hat{E}$ \textbf{(this ch.)} \\[2pt]
+$\mathbb{C}^3/\Gamma$, $\Gamma\subset SU(3)$ ($\mathcal{N}=1$)
+ & $\mathbb{Z}_m\times\mathbb{Z}_n$ (Ch.~6)
+ & $SU(3)$ McKay (Ch.~6) \\
+\bottomrule
+\end{tabular}
+\caption{The two axes of the orbifold family: the dimension of the orbifold
+action ($\mathbb{C}^2$ or $\mathbb{C}^3$, fixing $\mathcal{N}=2$ or
+$\mathcal{N}=1$) against whether $\Gamma$ is abelian. The $\mathbb{C}^2/\Gamma$
+orbifolds split by the McKay correspondence into the abelian $A$ series
+(Chapter~2) and the non-abelian $D,E$ series (this chapter); the
+$\mathbb{C}^3/\Gamma$ orbifolds have no such ADE classification, so Chapter~6
+takes the whole list, abelian and non-abelian alike. The diagonal abelian
+subgroups are cyclic $\mathbb{Z}_n$ in $SU(2)$ but products
+$\mathbb{Z}_m\times\mathbb{Z}_n$ in $SU(3)$, the rank-one against the rank-two
+maximal torus; $dP_0=\mathbb{C}^3/\mathbb{Z}_3$ is the cyclic warm-up of
+Chapter~2, and the abelian $\mathbb{C}^3$ orbifolds, being toric, recur as the
+simplest brane tilings of Volume~VI.}
+\label{tab:V3-axes}
+\end{table}
+
+The new question is which non-abelian gauge factors and matter representations
+survive this projection. That $\Gamma\subset SU(2)$ gives $\mathcal{N}=2$ is a
+consequence, the same eight-supercharge count as the abelian necklace. The new
+structure is a theorem of representation theory special to two complex
+dimensions: the finite subgroups of $SU(2)$ are classified, and the quiver each
+one produces, read off its character table, is precisely an affine Dynkin
+diagram of type $A$, $D$, or $E$. This is the McKay correspondence. Stated as
+gauge theory it says that the diagram controlling a simply-laced Lie algebra, the
+same $A$--$D$--$E$ list that classifies so much else, is the matter content of a
+brane probe of $\mathbb{C}^2/\Gamma$. The abelian necklaces of the last chapter
+were the $A$ series of this list, the warm-up; the genuinely non-abelian
+content, the $D$ and $E$ series, is what we develop now.
+
+We answer this question by decomposing the Chan--Paton space into irreducible
+representations. For non-abelian $\Gamma$ these need not be one dimensional,
+so the representation dimensions now affect the gauge ranks. The quiver follows: the
+nodes are the irreducible representations, the arrows are counted by how the
+two-dimensional defining representation $Q$ tensors them. Because $Q$ is
+self-conjugate the quiver is undirected, the matter non-chiral; because
+$\Gamma\subset SU(2)$ preserves eight supercharges the theory is
+$\mathcal{N}=2$, and the two together make each undirected edge a hypermultiplet.
+The McKay correspondence identifies this quiver with the affine ADE diagram. We
+then organize the finite groups, work the smallest $D$ and $E$ examples in full, and
+close where the last chapter closed: the Higgs branch of the single regular brane
+reconstructs the active transverse surface, the orbifold $\mathbb{C}^2/\Gamma$ at
+the singular point and its ALE resolution once the Fayet--Iliopoulos parameters
+are turned on. Whenever we call the FI deformation a resolution, we hold the complex FI
+levels at zero in a chosen complex structure and vary the real levels away
+from their root walls. General FI triplets give the larger ALE family. We
+keep the inherited spectrum and the D3 field-theory limit of the previous two
+chapters: $\alpha'\to0$ at fixed $g_{\mathrm{YM}}$ and fixed field-theory
+energies, with bulk gravity decoupled as assumed there.
+
+\begin{keybox}{Recipe: from a finite subgroup of $SU(2)$ to its ADE quiver.}
+\emph{Input:} a finite subgroup $\Gamma\subset SU(2)$, with its character table.
+\emph{Nodes:} one gauge node $U(N_i)$ for each irreducible representation $R_i$
+of $\Gamma$; the regular brane has ranks $N_i=N\dim R_i$.
+\emph{Arrows:} between $R_i$ and $R_j$ put $a_{ij}=$ the multiplicity of $R_j$ in
+$Q\otimes R_i$, where $Q$ is the defining two-dimensional representation; since
+$Q$ is self-conjugate $a_{ij}=a_{ji}$, an undirected edge, which the eight
+supercharges of $\Gamma\subset SU(2)$ make one $\mathcal{N}=2$ hypermultiplet.
+Each node also carries an adjoint chiral $\Phi_i$ from the spectator direction.
+\emph{Output:} the resulting graph is the affine ADE Dynkin diagram matched to
+$\Gamma$; for one regular brane the active Higgs branch is $\mathbb{C}^2/\Gamma$,
+resolved to the ALE space at generic real Fayet--Iliopoulos parameter with
+vanishing complex level (the spectator
+direction and the $N$-brane symmetric product are \S\ref{sec:V3-higgs}).
+\end{keybox}
+
+\section{The setup, inherited: $\Gamma\subset SU(2)$ and its branes}
+\label{sec:V3-setup}
+
+The geometry is the one from the last chapter with the group enlarged. A
+D3-brane has six transverse real dimensions, three complex,
+$z_1,z_2,z_3$. A finite group $\Gamma\subset SU(2)$ acts on the first two,
+\begin{equation}
+  g:\quad (z_1,z_2)\;\longmapsto\; Q(g)\,(z_1,z_2)^{\mathsf T},
+  \qquad z_3\;\longmapsto\; z_3,
+  \qquad g\in\Gamma,
+  \label{eq:V3-action}
+\end{equation}
+through its defining two-dimensional representation $Q$, the inclusion
+$\Gamma\subset SU(2)$ itself, while $z_3$ is the inert spectator. The quotient
+$\mathbb{C}^2/\Gamma$ is a surface singularity at the origin, and the
+$z_3$-axis is a complex line of such singularities sitting inside the transverse
+$\mathbb{C}^3$. Because every $Q(g)\in SU(2)$ has unit determinant, the holomorphic
+two-form $dz_1\wedge dz_2$ is preserved, the Calabi--Yau condition in two complex
+dimensions, and the probe keeps eight of its sixteen supercharges: a
+four-dimensional $\mathcal{N}=2$ theory.
+
+The novelty is entirely in $\Gamma$. The finite subgroups of $SU(2)$ fall into
+two families under the double cover
+\begin{equation}
+  1 \;\to\; \mathbb{Z}_2 \;\to\; SU(2) \;\to\; SO(3) \;\to\; 1.
+  \label{eq:V3-cover}
+\end{equation}
+The cyclic groups $\mathbb{Z}_n$ are listed separately: for odd $n$ they miss
+$-\mathds{1}$, while for even $n$ they contain it and are the full preimage of a
+cyclic rotation group of half the order; either way they are abelian, the last
+chapter's $A$ series. The genuinely new family is the \emph{binary polyhedral
+groups}, the full preimages of the non-cyclic rotation subgroups
+$\bar\Gamma\subset SO(3)$, each containing $-\mathds{1}$ and twice as large,
+\begin{equation}
+  |\Gamma| = 2\,|\bar\Gamma|,
+  \qquad -\mathds{1}\in\Gamma,
+  \qquad
+  2D_n\ (4n),\quad 2T\ (24),\quad 2O\ (48),\quad 2I\ (120),
+  \label{eq:V3-binarylist}
+\end{equation}
+the binary dihedral or dicyclic groups $2D_n$ and the three exceptional binary
+groups, tetrahedral, octahedral, and icosahedral. The probe sees the binary group,
+not merely its $SO(3)$ quotient, and this is already true geometrically: the local
+coordinates $(z_1,z_2)$ are the defining $SU(2)$ doublet $Q$, so the central
+element $-\mathds{1}$ acts as
+\begin{equation}
+  (z_1,z_2)\;\longmapsto\;-(z_1,z_2),
+  \label{eq:V3-minusone}
+\end{equation}
+not trivially as it would in $SO(3)$. The spin lift also acts on fermions and supercharges; only the invariant
+supercharge components survive the quotient. So the group relevant for the
+open-string Hilbert space and the Chan--Paton action is the finite subgroup
+$\Gamma\subset SU(2)$ itself, not its image $\bar\Gamma\subset SO(3)$, and the open
+strings carry the chosen representation $\gamma$ of $\Gamma$ on their Chan--Paton
+labels.
+\emph{(Notation.)} We take $2D_n$ to be the binary dihedral, or dicyclic, group of
+order $4n$, nonabelian for $n\geq2$ (the smallest being $Q_8=2D_2$); with this
+convention McKay sends $2D_n\to\hat{D}_{n+2}$. Some references shift the index and
+name the same group by its Dynkin label instead; the order-$4n$ convention is used
+throughout. The classification of these subgroups and their character tables is
+representation theory we use here and cite to its home; what we need is computed in
+each example.
+
+The branes are projected as in the last chapter, but the non-abelian case parts
+from the abelian necklace exactly at the Chan--Paton structure, so it is worth
+doing carefully. To each $g\in\Gamma$ assign a Chan--Paton matrix
+$\gamma(g)\in U(K)$, a representation, $\gamma(g)\gamma(h)=\gamma(gh)$; the orbifold
+keeps the open-string fields invariant under the combined geometric and
+Chan--Paton action. For the gauge field, with no transverse index,
+\begin{equation}
+  A_\mu \;=\; \gamma(g)\,A_\mu\,\gamma(g)^{-1}\qquad\text{for all }g\in\Gamma,
+  \label{eq:V3-projA}
+\end{equation}
+so $A_\mu$ commutes with the whole image of $\gamma$. For an abelian $\Gamma$ the
+irreducibles are one dimensional and $\gamma$ is a list of phases, so commuting
+with it just selects diagonal blocks; for a non-abelian $\Gamma$ the irreducibles
+$R_i$ can be matrix blocks of dimension $d_i=\dim R_i>1$, and the Chan--Paton
+space splits as multiplicity space tensored with irreducible,
+\begin{equation}
+  \mathbb{C}^K \;\cong\; \bigoplus_i \mathbb{C}^{N_i}\otimes R_i,
+  \qquad K=\sum_i N_i\,d_i,
+  \label{eq:V3-isotypic}
+\end{equation}
+with $N_i$ the multiplicity of $R_i$. By Schur's lemma an endomorphism commuting
+with every $\gamma(g)$ acts as the identity on each irreducible block and is free
+on the multiplicity factors,
+\begin{equation}
+  \operatorname{End}_\Gamma\!\big(\mathbb{C}^K\big)
+  \;=\; \bigoplus_i \operatorname{Mat}_{N_i}(\mathbb{C})\otimes\mathds{1}_{R_i},
+  \qquad
+  \text{gauge group}\quad \prod_i U(N_i),
+  \label{eq:V3-gauge}
+\end{equation}
+one unitary factor per irreducible appearing in $\gamma$, each acting on its
+multiplicity space $\mathbb{C}^{N_i}$ while the orbifold fixes its action on
+the factor $R_i$. Thus a representation of dimension $d_i$ contributes a gauge
+factor of rank $N_i$, not $N_i d_i$: the gauge field acts only on the copies
+of that representation. The nodes of the quiver are these
+representations. The matter, the surviving
+transverse scalars, is the content of the next section; the spectator $z_3$,
+carrying no $\Gamma$ phase, survives in the same blocks as the gauge field and
+supplies an adjoint chiral $\Phi_i$ at each node, the brane's position along the
+singular line.
+
+\section{The McKay quiver and its smallest case}
+\label{sec:V3-mckay}
+
+The matter comes from the transverse scalars that do carry a $\Gamma$ phase. The
+two active coordinates $(z_1,z_2)$ transform in the defining representation $Q$,
+so a transverse scalar $Z$ survives only if its geometric $Q$-rotation is undone
+by the Chan--Paton conjugation,
+\begin{equation}
+  Z \;=\; Q(g)\,\gamma(g)\,Z\,\gamma(g)^{-1}
+  \qquad\text{for all }g\in\Gamma.
+  \label{eq:V3-projZ}
+\end{equation}
+The surviving scalars joining node $i$ to node $j$ are the intertwiners realizing
+$R_j$ inside $Q\otimes R_i$; their number is the multiplicity of $R_j$ in that
+tensor product,
+\begin{equation}
+  a_{ij} \;=\; \dim \operatorname{Hom}_\Gamma\!\big(R_j,\, Q\otimes R_i\big)
+          \;=\; \big[\,Q\otimes R_i : R_j\,\big],
+  \qquad
+  Q\otimes R_i \;=\; \bigoplus_j a_{ij}\,R_j,
+  \label{eq:V3-aij}
+\end{equation}
+the number of times $R_j$ appears when $Q\otimes R_i$ is decomposed into
+irreducibles. This is the only computation the quiver needs, and by character
+orthogonality it is an integral over the group,
+\begin{equation}
+  a_{ij} \;=\; \frac{1}{|\Gamma|}\sum_{g\in\Gamma}
+               \chi_Q(g)\,\chi_i(g)\,\chi_j(g)^{*},
+  \label{eq:V3-McKay}
+\end{equation}
+with $\chi_Q,\chi_i,\chi_j$ the characters of $Q$ and of the two
+representations. For an abelian $\Gamma$ this reduces to the phase-counting of
+the last chapter; for a non-abelian $\Gamma$ it is a genuine representation-
+theoretic multiplicity, and the resulting graph, with $a_{ij}$ edges between
+nodes $i$ and $j$, is the \emph{McKay quiver} of $\Gamma$.
+
+The smallest non-abelian example makes the character average concrete. Take the
+quaternion subgroup of $SU(2)$, $Q_8$ of order eight.
+
+\begin{keybox}{How to read an edge from a character table.}
+The character inner product determines every edge of the quiver.
+To count the arrows from node $i$ to node $j$, multiply the three rows $\chi_Q$,
+$\chi_i$, and $\chi_j^{*}$ entry by entry, average over the group with each
+conjugacy class weighted by its size, and read off the resulting integer,
+\[
+  a_{ij} = [\,Q\otimes R_i:R_j\,]
+        = \frac{1}{|\Gamma|}\sum_{[g]} |[g]|\,\chi_Q([g])\,\chi_i([g])\,\chi_j([g])^{*}.
+\]
+The worked examples are this one recipe carried out; an inner product is shown
+explicitly in each.
+\end{keybox}
+
+The group $Q_8$ is generated by $a=\mathrm{diag}(i,-i)$ and
+$b=\begin{psmallmatrix}0&1\\-1&0\end{psmallmatrix}$, the eight unit quaternions
+$\pm\mathds{1}$, $\pm i\sigma_a$. It has five conjugacy classes, $\{\mathds{1}\}$,
+$\{-\mathds{1}\}$, and $\{\pm i\sigma_a\}$ for $a=1,2,3$, hence five irreducibles,
+four one-dimensional and one two-dimensional (the defining $Q$). The character
+table is
+\begin{equation}
+  \begin{array}{c|ccccc}
+     & \{\mathds{1}\} & \{-\mathds{1}\} & \{\pm i\sigma_1\}
+       & \{\pm i\sigma_2\} & \{\pm i\sigma_3\} \\\hline
+   \mathbf{1}    & 1 & 1 & 1 & 1 & 1 \\
+   \mathbf{1}'   & 1 & 1 & 1 & -1& -1\\
+   \mathbf{1}''  & 1 & 1 & -1& 1 & -1\\
+   \mathbf{1}''' & 1 & 1 & -1& -1& 1 \\
+   \mathbf{2}=Q  & 2 & -2& 0 & 0 & 0
+  \end{array}
+  \label{eq:V3-Q8-chartable}
+\end{equation}
+with $\chi_Q(\pm i\sigma_a)=0$ and $\chi_Q(-\mathds{1})=-2$. To see the table do
+real work, compute one multiplicity explicitly, the number of $\mathbf{1}'$ inside
+$Q\otimes Q$, weighting each class by its size,
+\begin{equation}
+  [\,Q\otimes Q:\mathbf{1}'\,]
+  = \frac{1}{|Q_8|}\sum_{[g]} |[g]|\,\chi_Q\chi_Q\,\chi_{\mathbf{1}'}^{*}
+  = \frac{1}{8}\big(1\!\cdot\!2\!\cdot\!2\!\cdot\!1 + 1\!\cdot\!(-2)(-2)\!\cdot\!1\big)
+  = 1,
+  \label{eq:V3-Q8-innerprod}
+\end{equation}
+the three classes $\{\pm i\sigma_a\}$ dropping out because $\chi_Q$ vanishes on
+them. The same computation gives multiplicity one for $\mathbf{1}$, $\mathbf{1}''$,
+and $\mathbf{1}'''$, so
+\begin{equation}
+  Q\otimes Q \;=\; \mathbf{1}\oplus\mathbf{1}'\oplus\mathbf{1}''\oplus\mathbf{1}''',
+  \label{eq:V3-Q8-QtensorQ}
+\end{equation}
+the two-dimensional node connecting to all four one-dimensional nodes, while
+conversely $Q\otimes\mathbf{1}^{(s)}=\mathbf{2}$ attaches each one-dimensional node
+to it by a single edge. The McKay quiver is the four-pointed star
+(Figure~\ref{fig:V3-Q8}), which is the affine $\hat{D}_4$ Dynkin diagram, the
+two-dimensional representation at the centre. Its node labels are the dimensions
+$(1,1,1,1;2)$, the Dynkin marks of \S\ref{sec:V3-classification}; with $N$ regular
+branes, of rank $N$ times the dimension at each node, the gauge theory is
+\begin{equation}
+  U(N)^4 \times U(2N),\qquad
+  \text{ranks } (N,N,N,N;2N),
+  \label{eq:V3-Q8-gauge}
+\end{equation}
+a central $U(2N)$ joined by one $\mathcal{N}=2$ hypermultiplet to each of four
+$U(N)$ horns, every node carrying an adjoint $\Phi_i$.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[scale=1.6]
+  \node[gaugenode,label={[font=\scriptsize]45:$U(2N)$}] (c)  at (0,0)      {$\mathbf{2}$};
+  \node[gaugenode,label={[font=\scriptsize]above:$U(N)$}] (h0) at (90:1.5)   {$\mathbf{1}$};
+  \node[gaugenode,label={[font=\scriptsize]right:$U(N)$}] (h1) at (0:1.5)    {$\mathbf{1}$};
+  \node[gaugenode,label={[font=\scriptsize]below:$U(N)$}] (h2) at (-90:1.5)  {$\mathbf{1}$};
+  \node[gaugenode,label={[font=\scriptsize]left:$U(N)$}] (h3) at (180:1.5)  {$\mathbf{1}$};
+  \foreach \h in {h0,h1,h2,h3} \draw[thick] (c) -- (\h);
+\end{tikzpicture}
+\caption{The affine $\hat{D}_4$ quiver of $Q_8=2D_2$, the four-pointed star. The
+central node $U(2N)$ is the two-dimensional representation; the four horns $U(N)$
+are the one-dimensional representations. Each edge is one $\mathcal{N}=2$
+hypermultiplet (adjoint self-loops suppressed). This is the smallest non-abelian
+ADE quiver.}
+\label{fig:V3-Q8}
+\end{figure}
+
+The McKay quiver of $Q_8$ came out an affine ADE diagram, undirected, with
+$\mathcal{N}=2$ matter and an adjoint at every node. None of this was special to
+$Q_8$: that the McKay quiver is always an affine ADE diagram, why the matter is
+non-chiral and $\mathcal{N}=2$, and how the gauge theory and its superpotential
+follow, are the general facts we now establish.
+
+\section{The McKay correspondence in general}
+\label{sec:V3-general}
+
+The $Q_8$ quiver came out undirected, its matter $\mathcal{N}=2$; both are general,
+and two features of $Q$ control them. First, $Q$ is the defining two-dimensional
+representation of $SU(2)$, and every representation of $SU(2)$ is
+self-conjugate, $Q\cong Q^{*}$; more sharply, $Q$ is \emph{pseudoreal}, carrying
+an antisymmetric $\Gamma$-invariant form, the $SU(2)$ epsilon tensor
+$\varepsilon_{\alpha\beta}$,
+\begin{equation}
+  \varepsilon\,Q\,\varepsilon^{-1} = Q^{*},
+  \qquad
+  \chi_Q(g) = \chi_Q(g)^{*}\in\mathbb{R}.
+  \label{eq:V3-pseudoreal}
+\end{equation}
+Its character is therefore real, so~\eqref{eq:V3-McKay} is symmetric,
+\begin{equation}
+  a_{ij} \;=\; a_{ji},
+  \label{eq:V3-symmetric}
+\end{equation}
+so the McKay quiver is \emph{undirected}: the scalar from $i$ to $j$ comes
+paired with one from $j$ to $i$. The antisymmetric $\varepsilon$ is the data of
+that pairing, the $\Gamma$-invariant form on $Q$ that ties the two opposite
+bifundamentals together. Second, the supersymmetry is $\mathcal{N}=2$, because
+$\Gamma\subset SU(2)$ preserves eight of the sixteen supercharges, and with eight
+supercharges the paired chirals are forced into single multiplets. The two
+opposite bifundamentals,
+$X_{ij}\in(\mathbf{N}_i,\overline{\mathbf{N}}_j)$ and its partner
+$X_{ji}\in(\mathbf{N}_j,\overline{\mathbf{N}}_i)$, the two chiral halves joined by
+$\varepsilon$, fill out one $\mathcal{N}=2$ hypermultiplet; the gauge field, the
+gaugino, and the spectator adjoint $\Phi_i$ (from the phaseless $z_3$, in the
+diagonal blocks) fill out one $\mathcal{N}=2$ vector. The two properties play
+distinct roles: pseudoreality makes the matter non-chiral (the undirected edge),
+while the eight supercharges make it $\mathcal{N}=2$ (each edge a hyper, each node
+a vector with its adjoint). The worldsheet derivation of this assembly, where
+both come from the Ramond sector, is \S\ref{sec:V3-worldsheet}.
+
+A word on how we draw these quivers. We use the undirected affine Dynkin form:
+each edge a single line for one hypermultiplet, the opposite-arrow pair
+$X_{ij},X_{ji}$ left implicit, and the adjoint $\Phi_i$ at each node left off the
+diagram. The previous chapter drew the same affine $\hat{A}$ necklace in
+$\mathcal{N}=1$ language, each hypermultiplet a pair of opposite chiral arrows and
+each adjoint an explicit self-loop; the two pictures are the same $\mathcal{N}=2$
+theory, and we use the undirected form here because it is the McKay diagram
+itself, the object the correspondence is about.
+
+The character calculation also identifies the Lie-algebra diagram. For a
+nontrivial finite $\Gamma\subset SU(2)$, McKay's theorem states that the undirected
+graph~\eqref{eq:V3-aij} is always an affine (extended) Dynkin diagram of type
+$A$, $D$, or $E$,
+\begin{equation}
+  a_{ij} \;=\; 2\,\delta_{ij}-\hat{C}_{ij},
+  \qquad a_{ii}=0,
+  \qquad a_{ij}\in\{0,1\}\ \ (i\neq j,\ \Gamma\neq\mathbb{Z}_2),
+  \label{eq:V3-cartan}
+\end{equation}
+where $\hat{C}$ is the affine Cartan matrix of the matched diagram. The McKay
+quiver and the affine Dynkin diagram are the same graph. The vanishing diagonal
+$a_{ii}=0$ (the diagram has no node joined to itself) and the simply-laced
+off-diagonal $a_{ij}\in\{0,1\}$ are read off the matched ADE diagram, not
+self-evident from $Q$ alone; they are part of the McKay statement, and for each
+worked group they fall out of the character-table computation of the next
+sections. The one exception, a double edge $a_{ij}=2$, is the affine
+$\hat{A}_1$ of $\mathbb{Z}_2$, an abelian $A$-series case of the last chapter; all
+the non-abelian $D$ and $E$ quivers here are simply-laced. The matched type is
+dictated by which binary group $\Gamma$ is, the correspondence we run in the next
+section.
+
+\begin{keybox}{Two ADE graphs, not to confuse.}
+Two ADE graphs appear in the story, and they are not the same object. The
+\emph{McKay quiver} of this chapter is \emph{affine}: one node for every
+irreducible representation of $\Gamma$, the trivial representation included. The
+\emph{exceptional-curve intersection graph} of the minimal resolution of
+$\mathbb{C}^2/\Gamma$ (Chapter~4) is \emph{finite}: one node for each compact
+exceptional $\mathbb{P}^1$, the affine node absent. They share the ADE type, but
+the affine node is the representation-theoretic extra, present in the quiver and
+absent in the geometry. The full statement is in \S\ref{sec:V3-honest}.
+\end{keybox}
+
+The gauge theory is then read off the diagram. Its nodes carry the factors
+$U(N_i)$; its edges carry $\mathcal{N}=2$ hypermultiplets in the bifundamentals;
+each node carries the adjoint $\Phi_i$. The $\mathcal{N}=2$ superpotential is the
+daughter of the parent $\mathcal{N}=4$ cubic, the spectator playing the outer leg
+of the commutator,
+\begin{equation}
+  W \;=\; \sum_i \operatorname{Tr}\,\Phi_i\,\mu_i,
+  \qquad
+  \mu_i \;=\; \sum_{a:\,h(a)=i} X_a X_{\bar a}
+           \;-\; \sum_{a:\,t(a)=i} X_{\bar a} X_a,
+  \label{eq:V3-W}
+\end{equation}
+Here we choose one orientation $a$ per undirected edge, with $\bar a$ its
+opposite. In this formula $X_a:\mathbb{C}^{N_{t(a)}}\to
+\mathbb{C}^{N_{h(a)}}$ is a linear map, an $N_{h(a)}\times N_{t(a)}$ matrix.
+Thus $a$ follows the mathematical map direction, opposite to the drawn chiral
+arrow convention $X_{ij}\in(\mathbf N_i,\overline{\mathbf N}_j)$.
+This translation makes both products in $\mu_i$ square matrices at node $i$.
+The quantity $\mu_i$ is the complex moment map at node $i$, the oriented sum of the
+hypermultiplet bilinears entering and leaving the node, valued in the adjoint of
+$U(N_i)$, an endomorphism of the multiplicity space $\mathbb{C}^{N_i}$. Matrix derivatives below use the trace pairing,
+$\delta W=\operatorname{Tr}((\partial W/\partial\Phi_i)\delta\Phi_i)$,
+so the entrywise gradient is transposed when written as a matrix. The
+$F$-term of the adjoint sets the moment map to zero,
+\begin{equation}
+  \frac{\partial W}{\partial\Phi_i} \;=\; \mu_i \;=\; 0,
+  \label{eq:V3-Fterm}
+\end{equation}
+the complex moment-map equations whose solution, divided by the gauge group, is
+the Higgs branch of \S\ref{sec:V3-higgs}. Varying the hypermultiplet fields
+instead gives the companion $F$-terms; for an oriented arrow $a:t(a)\to h(a)$,
+varying the conjugate arrow $X_{\bar a}$ gives the relation for $X_a$,
+\begin{equation}
+  \frac{\partial W}{\partial X_{\bar a}} \;=\; \Phi_{h(a)}\,X_a - X_a\,\Phi_{t(a)} \;=\; 0,
+  \label{eq:V3-hyperF}
+\end{equation}
+the adjoints at the two ends of $a$ acting on it, with the conjugate equation from
+$\partial W/\partial X_a$. On the pure Higgs branch the $\Phi_i$ are set to zero
+and these are trivially solved; on the regular-brane geometric branch, where the
+bifundamentals take values, the nonzero maps identify a common value of the
+$\Phi_i$ along each connected stable component, the position along the spectator
+$z_3$ line (for $N$ branes, $N$ such common values). These equations connect the matter spectrum to the brane positions. We next
+determine the ranks and edges for each ADE family, before using the moment maps
+to count the Higgs-branch directions.
+
+\section{The classification and the regular brane}
+\label{sec:V3-classification}
+
+McKay's correspondence is a dictionary between two lists that, a priori, have
+nothing to do with each other: the finite subgroups of $SU(2)$ and the affine
+ADE Dynkin diagrams. The dictionary is
+\begin{equation}
+  \mathbb{Z}_n \,\to\, \hat{A}_{n-1},\qquad
+  2D_n \,\to\, \hat{D}_{n+2},\qquad
+  2T \,\to\, \hat{E}_6,\quad
+  2O \,\to\, \hat{E}_7,\quad
+  2I \,\to\, \hat{E}_8,
+  \label{eq:V3-dict}
+\end{equation}
+the cyclic groups to the $A$ series, the binary dihedral to the $D$ series, the
+three exceptional binary groups to $\hat{E}_6,\hat{E}_7,\hat{E}_8$. The
+number of nodes is the number of irreducible representations of $\Gamma$, which
+for an affine diagram of finite type $X_r$ is $r+1$, the rank plus the extra
+affine node. The cyclic case was the warm-up; the rest of the chapter works the
+first non-abelian entries of the $D$ and $E$ columns. It is worth keeping the
+whole list in view (Table~\ref{tab:V3-ade}).
+
+\begin{table}[t]
+\centering\small
+\begin{tabular}{@{}llll@{}}
+\toprule
+$\Gamma$ & $|\Gamma|$ & irreducible dimensions $=$ marks & affine type \\
+\midrule
+$\mathbb{Z}_n$ & $n$   & $(1,1,\dots,1)$            & $\hat{A}_{n-1}$ \\
+$2D_n$         & $4n$  & $(1,1,1,1,2,\dots,2)$      & $\hat{D}_{n+2}$ \\
+$2T$           & $24$  & $(1,1,1,2,2,2,3)$          & $\hat{E}_6$ \\
+$2O$           & $48$  & $(1,1,2,2,2,3,3,4)$        & $\hat{E}_7$ \\
+$2I$           & $120$ & $(1,2,2,3,3,4,4,5,6)$      & $\hat{E}_8$ \\
+\bottomrule
+\end{tabular}
+\caption{The McKay correspondence as a classification. For each finite
+$\Gamma\subset SU(2)$: its order, the multiset of irreducible-representation
+dimensions, and the affine Dynkin type. The entries of the third column are at
+once the representation dimensions, the regular-brane rank units $\delta_i$, and
+the affine Dynkin marks. Only $\hat{A}$ (Chapter~2), $\hat{D}_{n+2}$, and
+$\hat{E}_6$ are worked here; the $\hat{E}_7$ and $\hat{E}_8$ character tables are
+deferred to Chapter~11, but their marks and affine diagrams are
+already fixed by McKay.}
+\label{tab:V3-ade}
+\end{table}
+
+The ranks are fixed by the regular representation. A single regular D-brane, obtained by bringing a mobile bulk brane to the
+orbifold point, carries not one Chan--Paton label but a copy of the
+\emph{regular representation} of $\Gamma$, the representation on the
+$|\Gamma|$-dimensional group algebra, in which every irreducible $R_i$ appears
+with multiplicity equal to its own dimension,
+\begin{equation}
+  \gamma_{\mathrm{reg}} \;=\; \bigoplus_i (\dim R_i)\,R_i,
+  \qquad
+  N_i \;=\; N\dim R_i,
+  \qquad
+  K \;=\; N\sum_i (\dim R_i)^2 \;=\; N|\Gamma|,
+  \label{eq:V3-regular}
+\end{equation}
+for $N$ such regular branes, using $\sum_i(\dim R_i)^2=|\Gamma|$. These ranks are
+not an extra input: $\dim R_i$ is exactly the $i$-th \emph{mark} (or Dynkin
+label) of the affine diagram, the component of its primitive positive integer null vector, normalized to
+$\delta_0=1$ at the trivial representation. Writing
+$\delta$ for the vector of marks,
+\begin{equation}
+  \hat{C}\,\delta \;=\; 0,
+  \qquad
+  \delta_i \;=\; \dim R_i,
+  \qquad
+  \sum_i \delta_i^2 \;=\; |\Gamma|,
+  \label{eq:V3-null}
+\end{equation}
+the statement that the affine Cartan matrix is degenerate with null vector the
+representation dimensions. This is not a coincidence to be checked diagram by
+diagram but a direct consequence of~\eqref{eq:V3-cartan}: contracting
+$a_{ij}=2\delta_{ij}-\hat{C}_{ij}$ with the dimensions and using
+$Q\otimes R_i=\bigoplus_j a_{ij}R_j$,
+\begin{equation}
+  \sum_j a_{ij}\dim R_j \;=\; \dim\!\big(Q\otimes R_i\big) \;=\; 2\dim R_i,
+  \qquad\Longleftrightarrow\qquad
+  \hat{C}\,\delta = 0,
+  \label{eq:V3-markident}
+\end{equation}
+because $Q$ is two dimensional, so tensoring any representation with $Q$ doubles
+its dimension. The marks being the dimensions is the statement that each node's
+neighbours carry, with multiplicity, twice its own rank. The regular-brane ranks
+are this null vector, and $\delta$ is the primitive positive imaginary root of the
+affine algebra, the marker that the diagram is affine and not finite: a finite
+Dynkin diagram has a positive-definite Cartan matrix and no null vector at all,
+while the affine extension adds exactly one node, in McKay labelling the trivial
+representation, and with it the imaginary root $\delta$. The next two sections
+compute $\dim R_i$, the marks, for the binary dihedral and binary tetrahedral
+groups, and watch the McKay quiver assemble into $\hat{D}_{n+2}$ and $\hat{E}_6$.
+
+\section[The $D$ series: binary dihedral groups]{The $D$ series: $2D_n\to\hat{D}_{n+2}$}
+\label{sec:V3-Dseries}
+
+The binary dihedral group $2D_n$, of order $4n$, is the double cover of the
+dihedral group of order $2n$. It is generated by two elements, a rotation $a$ of
+order $2n$ and a flip $b$, with
+\begin{equation}
+  a^{2n}=\mathds{1},\qquad b^2=a^{n},\qquad bab^{-1}=a^{-1},
+  \label{eq:V3-dihedral-pres}
+\end{equation}
+realized inside $SU(2)$ by
+\begin{equation}
+  a \;=\; \begin{pmatrix}\zeta & 0\\ 0 & \zeta^{-1}\end{pmatrix},
+  \qquad
+  b \;=\; \begin{pmatrix}0 & 1\\ -1 & 0\end{pmatrix},
+  \qquad
+  \zeta=e^{i\pi/n}.
+  \label{eq:V3-dihedral-gens}
+\end{equation}
+Here $b^2=-\mathds{1}=a^n$ is the nontrivial element of the kernel of
+$SU(2)\to SO(3)$, the signature of the double cover. Its irreducible
+representations are four one-dimensional and $n-1$ two-dimensional, and the
+Burnside sum checks the count,
+\begin{equation}
+  4\cdot 1^2 + (n-1)\cdot 2^2 \;=\; 4n \;=\; |2D_n|.
+  \label{eq:V3-dihedral-burnside}
+\end{equation}
+The four one-dimensional representations factor through the abelianization: $a$
+maps to $\pm1$ (forced by $bab^{-1}=a^{-1}$, so $a$ and $a^{-1}$ have the same
+image) and $b$ to a square root of $a^n$'s image. The $n-1$ two-dimensional
+representations $\rho_h$, $h=1,\dots,n-1$, are
+\begin{equation}
+\begin{aligned}
+  \rho_h(a) &= \begin{psmallmatrix}\zeta^{h} & 0\\ 0 & \zeta^{-h}\end{psmallmatrix},
+  \qquad
+  \rho_h(b) = \begin{psmallmatrix}0 & 1\\ (-1)^h & 0\end{psmallmatrix},\\[2pt]
+  \chi_{\rho_h}(a^k) &= 2\cos\frac{\pi h k}{n},\qquad
+  \chi_{\rho_h}(b\,a^k)=0,
+\end{aligned}
+  \label{eq:V3-dihedral-2dim}
+\end{equation}
+and the defining representation is $Q=\rho_1$, with $\chi_Q(a^k)=2\cos(\pi k/n)$,
+real as promised.
+
+The McKay quiver follows by tensoring with $Q=\rho_1$. The chain arises
+from the elementary product
+\[
+  2\cos\theta\,2\cos(h\theta)
+  =2\cos((h-1)\theta)+2\cos((h+1)\theta),
+  \qquad \theta=\pi k/n.
+\]
+This is the character identity on $a^k$; both sides vanish on $ba^k$
+for the interior representations. Thus the neighboring labels $h-1$ and
+$h+1$ are fixed by tensoring, rather than inferred from a drawing. On a one-dimensional
+representation $\epsilon$, $Q\otimes\epsilon$ is again two dimensional and equals
+one of the $\rho_h$, so each of the four one-dimensional nodes attaches by a
+single edge to a two-dimensional node. On the two-dimensional representations the
+interior is a chain,
+\begin{equation}
+  Q\otimes\rho_h \;=\; \rho_{h-1}\oplus\rho_{h+1} ,\qquad 2\leq h\leq n-2,
+  \label{eq:V3-Dchain}
+\end{equation}
+while at the two ends the formal symbols $\rho_0$ and $\rho_n$ are replaced by
+pairs of one-dimensional representations. For $n\geq3$ this gives
+\begin{equation}
+  Q\otimes\rho_1 = \rho_2\oplus\chi_+\oplus\chi_-,
+  \qquad
+  Q\otimes\rho_{n-1} = \rho_{n-2}\oplus\chi'_+\oplus\chi'_-,
+  \label{eq:V3-Dends}
+\end{equation}
+the four $\chi$'s being the four one-dimensional representations, so the chain
+grows a two-pronged fork at each end. The result is the affine $\hat{D}_{n+2}$
+diagram: a chain of $n-1$ two-dimensional nodes, each of mark $2$, capped at both
+ends by a fork of two one-dimensional nodes, each of mark $1$, four such
+mark-one ``horns'' in all. The marks are the dimensions $(1,1,\dots,2,2,\dots,1,1)$,
+their null-vector property $\hat{C}\,\delta=0$ the statement that every node,
+the forks included, sees twice its own mark among its neighbours.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[scale=1.5]
+  \node[gaugenode,label={[font=\scriptsize]left:$U(N)$}] (l0) at (-2.4, 0.6) {$\mathbf{1}$};
+  \node[gaugenode,label={[font=\scriptsize]left:$U(N)$}] (l1) at (-2.4,-0.6) {$\mathbf{1}$};
+  \node[gaugenode,label={[font=\scriptsize]below:$U(2N)$}] (c1) at (-1.2, 0)   {$\mathbf{2}$};
+  \node[gaugenode,label={[font=\scriptsize]below:$U(2N)$}] (c2) at ( 0.0, 0)   {$\mathbf{2}$};
+  \node           (dots) at ( 1.0, 0)  {$\cdots$};
+  \node[gaugenode,label={[font=\scriptsize]below:$U(2N)$}] (c3) at ( 2.0, 0)   {$\mathbf{2}$};
+  \node[gaugenode,label={[font=\scriptsize]right:$U(N)$}] (r0) at ( 3.2, 0.6) {$\mathbf{1}$};
+  \node[gaugenode,label={[font=\scriptsize]right:$U(N)$}] (r1) at ( 3.2,-0.6) {$\mathbf{1}$};
+  \foreach \a/\b in {l0/c1,l1/c1,c1/c2,c3/r0,c3/r1} \draw[thick] (\a) -- (\b);
+  \draw[thick] (c2) -- (dots);
+  \draw[thick] (dots) -- (c3);
+\end{tikzpicture}
+\caption{The affine $\hat{D}_{n+2}$ quiver of $2D_n$, drawn for the generic
+$n\geq3$ case. A chain of $n-1$ mark-two nodes $U(2N)$, the two-dimensional
+representations, is capped at each end by a fork of two mark-one nodes $U(N)$, the
+four one-dimensional representations. Each edge is one $\mathcal{N}=2$
+hypermultiplet; each node also carries an adjoint $\Phi_i$ (suppressed). Ranks
+shown are those of $N$ regular branes, $N_i=N\dim R_i$. For $n=2$ the chain has
+only one mark-two node and the two forks meet: this degenerate smallest case is
+the $\hat{D}_4$ star of Figure~\ref{fig:V3-Q8}.}
+\label{fig:V3-Dhat}
+\end{figure}
+
+The smallest case, $n=2$, is the quaternion group $Q_8=2D_2$, worked in
+\S\ref{sec:V3-mckay} as the chapter's first example: its McKay quiver came out the
+four-pointed star $\hat{D}_4$ (Figure~\ref{fig:V3-Q8}), the degenerate end of this
+family with the chain shrunk to a single mark-two node and the two forks meeting.
+The next case, $2D_3$ of order $12$, has the two two-dimensional representations
+$\rho_1,\rho_2$ forming a two-node chain with a fork at each end, the affine
+$\hat{D}_5$ diagram.
+
+\section[The $E$ series: the binary tetrahedral group]{The $E$ series: $2T\to\hat{E}_6$}
+\label{sec:V3-Eseries}
+
+The exceptional series is reached by the binary tetrahedral group $2T$, of order
+$24$, the double cover of the tetrahedral rotation group $A_4$. It is generated
+by the quaternion subgroup $Q_8$ together with an order-three element, the
+quaternion $\omega=\tfrac12(-1+i\sigma_1+i\sigma_2+i\sigma_3)$ that cyclically
+permutes $i\sigma_1\to i\sigma_2\to i\sigma_3$ (we reserve $\omega$ for this
+quaternion and write $\eta=e^{2\pi i/3}$ for the cube root of unity below);
+equivalently $2T\cong SL(2,3)$.
+The element $-\mathds{1}$ again generates the kernel of the double cover, with
+quotient $2T/\{\pm\mathds{1}\}\cong A_4$. The group has seven conjugacy classes
+and so seven irreducible representations, of dimensions
+\begin{equation}
+  \{1,1,1,2,2,2,3\},\qquad
+  1^2+1^2+1^2+2^2+2^2+2^2+3^2 \;=\; 24 \;=\; |2T|,
+  \label{eq:V3-2T-burnside}
+\end{equation}
+the Burnside sum again checking the list. The three one-dimensional representations
+factor through the abelianization $2T\to 2T/Q_8\cong\mathbb{Z}_3$, taking values
+$1,\eta,\eta^2$ on the three cosets of $Q_8$, with $\eta=e^{2\pi i/3}$. The
+defining representation $Q$ is the two-dimensional
+$\mathbf{2}$, with $\chi_Q(g)=\operatorname{tr}g$ taking the values $2,-2,0,-1,1$
+on the elements of order $1,2,4,3,6$.
+
+The remaining representations are built from $Q$ and the one-dimensional
+representations, and this is the cleanest way to see the McKay quiver assemble.
+The two other two-dimensional representations are $Q$ twisted by the nontrivial
+one-dimensional characters,
+\begin{equation}
+  \mathbf{2}'=Q\otimes\mathbf{1}',\qquad
+  \mathbf{2}''=Q\otimes\mathbf{1}'',
+  \label{eq:V3-2T-twodims}
+\end{equation}
+and the three-dimensional representation is the symmetric square of $Q$, the spin-one
+representation $\mathbf{3}=\operatorname{Sym}^2 Q$, the pullback of the standard
+three-dimensional representation of $A_4$, with character
+\begin{equation}
+  \chi_{\mathbf 3}(g) \;=\; \tfrac12\big(\chi_Q(g)^2+\chi_Q(g^2)\big)
+  \;=\; (3,3,-1,0,0)
+  \label{eq:V3-2T-three}
+\end{equation}
+on the orders $1,2,4,3,6$. Collecting the one-, two-, and three-dimensional
+characters over the seven conjugacy classes gives the character table, with
+$\eta=e^{2\pi i/3}$,
+\begingroup\small
+\begin{equation}
+\begin{array}{c|ccccccc}
+ & \{\mathds{1}\} & \{-\mathds{1}\} & 6C_4 & 4C_3 & 4C_3' & 4C_6 & 4C_6' \\\hline
+\mathbf{1}    & 1 & 1 & 1 & 1 & 1 & 1 & 1 \\
+\mathbf{1}'   & 1 & 1 & 1 & \eta & \eta^2 & \eta & \eta^2 \\
+\mathbf{1}''  & 1 & 1 & 1 & \eta^2 & \eta & \eta^2 & \eta \\
+\mathbf{2}=Q  & 2 & -2 & 0 & -1 & -1 & 1 & 1 \\
+\mathbf{2}'   & 2 & -2 & 0 & -\eta & -\eta^2 & \eta & \eta^2 \\
+\mathbf{2}''  & 2 & -2 & 0 & -\eta^2 & -\eta & \eta^2 & \eta \\
+\mathbf{3}    & 3 & 3 & -1 & 0 & 0 & 0 & 0
+\end{array}
+\label{eq:V3-2T-chartable}
+\end{equation}
+\endgroup
+the three two-dimensional rows being $Q$ and its two one-dimensional twists, the
+three-dimensional row the symmetric square. Tensoring with $Q$ now reads off the
+edges directly, again by character inner products. As a sample, the multiplicity
+of $\mathbf{3}$ inside $Q\otimes\mathbf{2}$ is
+\begin{equation}
+  [\,Q\otimes\mathbf{2}:\mathbf{3}\,]
+  = \frac{1}{24}\sum_{[g]} |[g]|\,\chi_Q\,\chi_{\mathbf 2}\,\chi_{\mathbf 3}^{*}
+  = \frac{1}{24}\big(1\!\cdot\!2\!\cdot\!2\!\cdot\!3 + 1\!\cdot\!(-2)(-2)\!\cdot\!3\big)
+  = 1,
+  \label{eq:V3-2T-innerprod}
+\end{equation}
+the order-$4$ class dropping out because $\chi_Q=0$, and the order-$3$ and
+order-$6$ classes because $\chi_{\mathbf 3}=0$; likewise $[\,Q\otimes\mathbf{2}:\mathbf{1}\,]=1$ and the rest
+vanish. Carried out on every row, the decompositions are
+each one-dimensional representation tensoring $Q$ into one two-dimensional
+representation; each two-dimensional representation into its one-dimensional
+partner plus the three-dimensional representation; and the three-dimensional
+representation into all three two-dimensional representations,
+\begin{equation}
+  Q\otimes\mathbf{1}^{(s)}=\mathbf{2}^{(s)},
+  \qquad
+  Q\otimes\mathbf{2}^{(s)}=\mathbf{1}^{(s)}\oplus\mathbf{3},
+  \qquad
+  Q\otimes\mathbf{3}=\mathbf{2}\oplus\mathbf{2}'\oplus\mathbf{2}'',
+  \label{eq:V3-2T-tensor}
+\end{equation}
+with $s=0,1,2$ labelling the trivial and the two nontrivial one-dimensional
+representations. These decompositions are the McKay quiver: a central
+three-dimensional node joined to the three two-dimensional nodes, each of which
+is joined on to its one-dimensional node, three arms of length two emanating from
+a trivalent centre. This is the affine $\hat{E}_6$ diagram. Its marks, the
+dimensions, are
+\begin{equation}
+  (1,1,1,2,2,2,3),
+  \qquad
+  \text{centre mark }3,\ \text{three arms } 2,1,
+  \label{eq:V3-E6-marks}
+\end{equation}
+and the regular-brane gauge theory is
+\begin{equation}
+  U(3N) \times U(2N)^3 \times U(N)^3,\qquad
+  \text{ranks } (3N;\,2N,2N,2N;\,N,N,N),
+  \label{eq:V3-E6-gauge}
+\end{equation}
+a central $U(3N)$ joined by one $\mathcal{N}=2$ hypermultiplet to each of three
+$U(2N)$ arm nodes, each of those joined on to a $U(N)$ tip, every node carrying
+its adjoint $\Phi_i$. The central $U(3N)$'s neighbours are the three $U(2N)$'s,
+$\sum 2N=6N=2\cdot 3N$, twice its rank, the marginal balance again.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[scale=1.4]
+  \node[gaugenode,label={[font=\scriptsize]-90:$U(3N)$}] (c)  at (0,0)        {$\mathbf{3}$};
+  \node[gaugenode,label={[font=\scriptsize]right:$U(2N)$}] (a1) at (90:1.3)     {$\mathbf{2}$};
+  \node[gaugenode,label={[font=\scriptsize]right:$U(N)$}] (a2) at (90:2.6)     {$\mathbf{1}$};
+  \node[gaugenode,label={[font=\scriptsize]left:$U(2N)$}] (b1) at (210:1.3)    {$\mathbf{2}$};
+  \node[gaugenode,label={[font=\scriptsize]left:$U(N)$}] (b2) at (210:2.6)    {$\mathbf{1}$};
+  \node[gaugenode,label={[font=\scriptsize]right:$U(2N)$}] (d1) at (330:1.3)    {$\mathbf{2}$};
+  \node[gaugenode,label={[font=\scriptsize]right:$U(N)$}] (d2) at (330:2.6)    {$\mathbf{1}$};
+  \foreach \x/\y in {c/a1,a1/a2,c/b1,b1/b2,c/d1,d1/d2} \draw[thick] (\x) -- (\y);
+\end{tikzpicture}
+\caption{The affine $\hat{E}_6$ quiver of $2T$. The trivalent centre $U(3N)$ is
+the three-dimensional representation; three arms of length two run out through
+the two-dimensional nodes $U(2N)$ to the one-dimensional nodes $U(N)$. Each edge
+is one $\mathcal{N}=2$ hypermultiplet (adjoint self-loops suppressed). The marks
+$(1,1,1,2,2,2,3)$ are the representation dimensions.}
+\label{fig:V3-E6}
+\end{figure}
+
+The remaining two exceptional groups complete the $E$ column the same way and we
+only name them. The binary octahedral group $2O$ of order $48$, with irreducible
+dimensions $\{1,1,2,2,2,3,3,4\}$ summing in squares to $48$, gives the affine
+$\hat{E}_7$ diagram; the binary icosahedral group $2I$ of order $120$, with
+dimensions $\{1,2,2,3,3,4,4,5,6\}$, gives $\hat{E}_8$. Their character tables and
+quivers are collected in Chapter~11; with $\hat{E}_6$ in hand
+the pattern, a trivalent ADE diagram with marks the representation dimensions, is
+already clear.
+
+\optionalsection[The worldsheet origin]{The worldsheet origin: open-string sectors and boundary states}
+\label{sec:V3-worldsheet}
+
+\emph{(Optional.)} This section may be skipped on a first reading. It re-derives the matter content
+from the open string, where two facts the rep-theory account took as given become
+visible: why the count is the McKay multiplicity~\eqref{eq:V3-aij}, and why the
+undirected edge is a hypermultiplet. The open-string-sector and boundary-state
+machinery itself is the one set up for the abelian case in the previous chapter;
+what is new here is the non-abelian refinement, where the multiplicity is a true
+representation-theoretic number and the twisted sectors are labelled by
+conjugacy classes.
+
+The open strings on the projected brane carry two Chan--Paton labels, in $K$ and
+$\bar K$, and a transverse oscillator. The massless states before projection sit
+in $K\otimes\bar K$ for the gauge field, with no geometric phase, and in
+$K\otimes\bar K\otimes Q$ for the transverse scalars, which carry the
+$Q$-phase of $(z_1,z_2)$. The orbifold keeps the states fixed by the group
+averaging that acts geometrically and on both Chan--Paton labels at once,
+\begin{equation}
+  P \;=\; \frac{1}{|\Gamma|}\sum_{g\in\Gamma}
+          \mathcal{R}(g)\otimes\gamma(g)\,(\,\cdot\,)\,\gamma(g)^{-1},
+  \qquad
+  \mathcal{R}(g)=\begin{cases}\mathds{1}, & \text{gauge field},\\ Q(g), & \text{active scalars},\end{cases}
+  \label{eq:V3-ws-projector}
+\end{equation}
+with $\mathcal{R}(g)$ the geometric action on the transverse index. The surviving
+states are the image of $P$; with $K=\bigoplus_i N_i R_i$ they are
+\begin{equation}
+  \big(K\otimes\bar K\big)^{\Gamma}
+  = \bigoplus_i \operatorname{End}(\mathbb{C}^{N_i}),
+  \qquad
+  \big(K\otimes\bar K\otimes Q\big)^{\Gamma}
+  = \bigoplus_{i,j} a_{ij}\,
+    \operatorname{Hom}(\mathbb{C}^{N_i},\mathbb{C}^{N_j}),
+  \label{eq:V3-ws-project}
+\end{equation}
+The $\operatorname{Hom}(\mathbb C^{N_i},\mathbb C^{N_j})$ factors here use
+mathematical map directions $i\to j$: their matrices have size $N_j\times N_i$
+and correspond to the drawn chiral arrows $j\to i$. Since $a_{ij}=a_{ji}$,
+transposing both labels gives the same ADE spectrum. The first invariant space
+gives the gauge group $\prod_i U(N_i)$, the second the bifundamentals with
+multiplicity $a_{ij}=[\,Q\otimes R_i:R_j\,]$, exactly~\eqref{eq:V3-aij}. For the
+abelian groups of the last chapter this counting was a shift of phases; for a
+non-abelian $\Gamma$ it is the genuine intertwiner count, and~\eqref{eq:V3-ws-project}
+is its worldsheet statement. The spectator $z_3$ carries no phase, so its
+invariants are the $i=j$ blocks, the adjoints $\Phi_i$.
+
+The multiplet structure comes from the same projection acting on the worldsheet
+fermions, while the global supercharge count is set by the geometric action
+alone, not by $\gamma$: the supercharges carry no Chan--Paton labels, and the
+orbifold keeps the spinor components invariant under $\Gamma$ acting
+geometrically. The transverse $SO(6)$ rotation group splits into the four active and the two
+spectator directions, and $\Gamma\subset SU(2)$ sits in just one factor of the
+active $SO(4)$,
+\begin{equation}
+  \mathfrak{so}(6) \supset \mathfrak{so}(4)\oplus\mathfrak{so}(2)
+  \cong \mathfrak{su}(2)_L\oplus\mathfrak{su}(2)_R\oplus\mathfrak{u}(1)_r,
+  \quad \Gamma\subset SU(2)_L,
+  \quad 16 \to 8,
+  \label{eq:V3-so4}
+\end{equation}
+where the equality is at the level of Lie algebras; the spinor action uses the
+spin cover. The chiral spinor of $\operatorname{Spin}(6)$ splits as
+$(\mathbf 2,\mathbf 1)\oplus(\mathbf 1,\mathbf 2)$ under the two $SU(2)$
+factors, with opposite spectator charges. A nontrivial finite subgroup acting
+in the first factor leaves the second doublet invariant. Thus eight of the
+sixteen D3 supercharges survive, the $\mathcal{N}=2$ count, and the
+surviving R-symmetry is
+\begin{equation}
+  SU(2)_R\times U(1)_r,
+  \label{eq:V3-Rsym}
+\end{equation}
+the untouched $SU(2)_R$ of the active $SO(4)$ together with the $U(1)_r$ that
+rotates the spectator complex line $\mathbb{C}_{z_3}$; $SU(2)_R$ organizes the
+hypermultiplet scalars, $U(1)_r$ the spectator scalar in the vector multiplet. The
+antisymmetric invariant of
+the pseudoreal $Q$ is the singlet in $Q\otimes Q$,
+\begin{equation}
+  \varepsilon_{\alpha\beta}\in\big(Q\otimes Q\big)^{\Gamma},
+  \qquad
+  \big(X_{ij},\,X_{ji}^{\dagger}\big) \ \longmapsto\ \text{$SU(2)_R$ doublet},
+  \label{eq:V3-epspair}
+\end{equation}
+and it is what pairs the two opposite bifundamentals; the two $\mathcal{N}=1$
+chiral halves $X_{ij}$ and $X_{ji}$ furnish one hypermultiplet, their scalars
+arranged (with one conjugated, $X_{ji}^{\dagger}$, so both sit in the same
+bifundamental) into an $SU(2)_R$ doublet, while the gauge field, the gaugino, and
+the spectator adjoint $\Phi_i$ make the $\mathcal{N}=2$ vector. So the two inputs are
+the eight surviving supercharges, which set $\mathcal{N}=2$, and the pseudoreal
+pairing $\varepsilon$, which makes the matter non-chiral, both read on the
+Ramond sector. In the chiral $\mathbb{C}^3/\Gamma$ orbifolds of Chapter~6 the
+active representation is instead the three-dimensional defining representation of
+$SU(3)$, generically complex, the edges then directed and the count
+$\mathcal{N}=1$.
+
+The branes themselves are boundary states, and here the non-abelian structure is
+sharpest. A fractional brane stuck at the fixed point is the boundary state
+associated with a single irreducible representation $R_i$. Schematically it
+decomposes over the closed-string conjugacy-class sectors as
+\begin{equation}
+  |B_i\rangle \;=\; \sum_{[g]} c_{[g]}\,\chi_i([g])^{*}\;|B;[g]\rangle\!\rangle,
+  \label{eq:V3-bstate}
+\end{equation}
+a sum over conjugacy classes $[g]$ of $\Gamma$ rather than over group elements,
+with $c_{[g]}$ a sector-dependent normalization. The exact normalization is
+convention-dependent (closed-sector conventions, the incoming-versus-outgoing
+boundary-state choice that fixes the conjugation); nothing below uses it. What
+matters is the character dependence: the twisted charges are read from the
+character table. For an abelian group every element is its own class and this is
+the last chapter's phase sum. The regular brane is the combination
+$\sum_i (\dim R_i)\,|B_i\rangle$, and by the column orthogonality of the character
+table its weighted charge vanishes in every twisted ($[g]\neq[\mathds{1}]$)
+sector,
+\begin{equation}
+  \sum_i (\dim R_i)\,\chi_i([g]) \;=\; |\Gamma|\,\delta_{[g],[\mathds{1}]},
+  \label{eq:V3-regchar}
+\end{equation}
+so the regular brane carries only untwisted (bulk) charge and is free to move off
+the fixed point. A fractional brane $|B_i\rangle$, by contrast, has a nonzero
+twisted-charge \emph{vector} and is pinned; individual components may still vanish
+on some conjugacy classes, since a non-abelian character can, and what
+distinguishes the regular brane is that the weighted sum~\eqref{eq:V3-regchar}
+vanishes on every nontrivial class at once. This is the boundary-state reading of which brane has a
+geometric branch. Finally, the cylinder stretched between two fractional branes is
+computed two ways, as a closed string propagating between the boundary states and
+as an open-string trace, the two related by the modular transform
+$\ell\to1/\ell$ of the cylinder modulus,
+\begin{equation}
+  Z^{ij}_{\mathrm{cyl}}
+  \;=\; \langle B_i|\,e^{-\ell H_{\mathrm{cl}}}\,|B_j\rangle
+  \;=\; \operatorname{Tr}_{\mathcal{H}_{ij}}\, e^{-(1/\ell)H_{\mathrm{op}}},
+  \label{eq:V3-cardy}
+\end{equation}
+the Cardy consistency condition. Reading off the massless open-string content on
+the right, graded by the transverse $Q$-rotation, reproduces the matter count:
+the McKay multiplicity is the closed-string overlap of the two boundary states,
+graded by $Q$,
+\begin{equation}
+  a_{ij} \;=\; \frac{1}{|\Gamma|}\sum_{g} \chi_Q(g)\,\chi_i(g)\,\chi_j(g)^{*}
+          \;\sim\; \langle B_i|\,\big(\textstyle\sum_g \chi_Q(g)\,g\big)\,|B_j\rangle,
+  \label{eq:V3-openclosed}
+\end{equation}
+the right-hand side schematic for the class-graded boundary-state insertion. This
+is the open-closed channel duality: the bifundamental between $i$ and $j$, an
+open-string state, is counted by the boundary-state overlap graded by the closed
+twisted sectors, the precise sense in which the matter is organized by, rather
+than literally sourced from, the twisted sectors.
+
+\section{The Higgs branch is the ALE space}
+\label{sec:V3-higgs}
+
+The hypermultiplets describe motion away from the singular line, while the
+adjoint scalars describe motion along it. Their vacuum equations must therefore
+recover two different factors of the transverse geometry. The D3
+transverse space is a product, the active orbifold surface times the spectator
+line,
+\begin{equation}
+  \big(\mathbb{C}^2/\Gamma\big)\times\mathbb{C}_{z_3},
+  \label{eq:V3-transverse}
+\end{equation}
+and the two factors are reconstructed by different fields. The active
+$\mathbb{C}^2/\Gamma$ is reconstructed by the \emph{hypermultiplets}, the Higgs
+branch; the spectator $\mathbb{C}_{z_3}$ is carried by the vector-multiplet
+adjoints $\Phi_i$, whose common value on the regular brane is the position along
+$z_3$, forced equal by the hypermultiplet
+$F$-terms~\eqref{eq:V3-hyperF} once the bifundamentals switch on. The full
+geometric branch is therefore \emph{mixed},
+\begin{equation}
+  \mathcal{M}_{\mathrm{geom}}
+  \;=\; \mathcal{M}_{\mathrm{Higgs}}\big(\mathbb{C}^2/\Gamma\big)\times\mathbb{C}_{z_3},
+  \label{eq:V3-mixed}
+\end{equation}
+and ``the Higgs branch'' below means the active $\mathbb{C}^2/\Gamma$ factor; the
+adjoints $\Phi_i$, being vector-multiplet scalars and not hypermultiplets, do not
+enter the hyperkähler quotient that reconstructs it.
+
+\begin{keybox}{Which branch reconstructs which part of $(\mathbb{C}^2/\Gamma)\times\mathbb{C}_{z_3}$.}
+\emph{Hypermultiplets} on the ADE edges reconstruct the active surface
+$\mathbb{C}^2/\Gamma$ as the hyperkähler Higgs branch (the ALE space at generic
+FI). \emph{Vector-multiplet adjoints} $\Phi_i$ supply the spectator
+$\mathbb{C}_{z_3}$ direction through their common value, and do not enter the
+Higgs quotient. The \emph{full geometric branch} of one regular brane is the mixed
+product $\mathrm{Higgs}(\text{ALE})\times\mathbb{C}_{z_3}$; of $N$ regular branes,
+its symmetric-product version.
+\end{keybox}
+
+With eight supercharges the Higgs branch is a hyperkähler quotient, possibly
+singular. At zero FI level it is cut out by the vanishing of the moment maps $\mu_i$ of~\eqref{eq:V3-W} and divided by the gauge
+group with its trivially-acting overall diagonal $U(1)$ removed,
+\begin{equation}
+  \mathcal{M}_{\mathrm{Higgs}}(\zeta)
+  \;=\; \big\{\,\vec\mu_i=\vec\zeta_i\,\mathds{1}_{N_i}\,\big\}\,\big/\,G,
+  \qquad
+  G=\Big(\textstyle\prod_i U(N_i)\Big)\big/U(1)_{\mathrm{diag}},
+  \label{eq:V3-hk}
+\end{equation}
+the adjoint-valued moment maps set equal to the central, $\mathcal{N}=2$-triplet
+Fayet--Iliopoulos levels $\vec\zeta_i$ times the identity (a complex and a real
+moment map once a complex structure is chosen,
+$\mu_i^{\mathbb{C}}=\zeta_i^{\mathbb{C}}\mathds{1}$,
+$\mu_i^{\mathbb{R}}=\zeta_i^{\mathbb{R}}\mathds{1}$).
+The diagonal $U(1)$ acts trivially, so its moment map vanishes identically; taking
+the trace of the level equations, $\sum_i\operatorname{Tr}\mu_i=0$ forces the
+constraint
+\begin{equation}
+  \sum_i N_i\,\vec\zeta_i \;=\; 0,
+  \label{eq:V3-FIconstraint}
+\end{equation}
+leaving $r$ independent FI triplets, one for each compact exceptional curve of the
+finite ADE resolution.
+
+The dimension count is the cleanest check, and we do it for \emph{one} regular
+brane, $N_i=\delta_i=\dim R_i$. At a generic point of this branch the only
+unbroken gauge symmetry is the trivially-acting diagonal $U(1)$, so the
+hyperkähler quotient subtracts $\sum_i\delta_i^2-1$, while the hypermultiplets on
+the edges contribute $\sum_{\text{edges}}\delta_i\delta_j$ quaternionic dimensions,
+\begin{equation}
+  \dim_{\mathbb{H}}\mathcal{M}_{\mathrm{Higgs}}
+  \;=\; \sum_{\text{edges}}\delta_i\delta_j \;-\;\Big(\sum_i \delta_i^2 - 1\Big).
+  \label{eq:V3-dimcount}
+\end{equation}
+The edge sum is fixed by the null-vector identity $\sum_j a_{ij}\delta_j=2\delta_i$
+from~\eqref{eq:V3-null},
+\begin{equation}
+  \sum_{\text{edges}}\delta_i\delta_j
+  \;=\; \tfrac12\sum_{i,j} a_{ij}\,\delta_i\delta_j
+  \;=\; \tfrac12\sum_i \delta_i(2\delta_i)
+  \;=\; \sum_i \delta_i^2,
+  \label{eq:V3-edgesum}
+\end{equation}
+so the two large sums in~\eqref{eq:V3-dimcount} cancel and
+\begin{equation}
+  \dim_{\mathbb{H}}\mathcal{M}_{\mathrm{Higgs}}
+  \;=\; \sum_i\delta_i^2 - \Big(\sum_i\delta_i^2 - 1\Big) \;=\; 1,
+  \label{eq:V3-dimone}
+\end{equation}
+quaternionic dimension one, real dimension four, for every ADE type. One regular
+brane sees a single copy of the active surface $\mathbb{C}^2/\Gamma$: the probe
+has reconstructed it. The same null-vector identity that makes the diagram affine
+makes the Higgs branch four dimensional.
+
+The count is for one brane, and the restriction matters. For $N$ regular branes,
+$N_i=N\delta_i$, the geometric branch is the symmetric product,
+$\operatorname{Sym}^N(\mathbb{C}^2/\Gamma)$ at $\zeta=0$ and
+$\operatorname{Sym}^N(X_\zeta)$ at generic FI, of quaternionic dimension $N$; the
+naive $-1$ above would wrongly give $1$, because at a generic separated
+configuration the unbroken symmetry is the larger $U(1)^N$, one per brane, not the
+single diagonal $U(1)$. The single-brane count is the probe's reading of the local
+transverse geometry; the $N$-brane symmetric-product structure, with the
+$\alpha'$ and $g_s$ caveats on the moduli-space metric, is the reconstruction
+refinement inherited from Chapter~1.
+
+To distinguish resolution from complex deformation, fix a complex structure
+and restrict here to $\zeta^{\mathbb C}=0$, writing $\zeta$ for the real FI
+levels obeying~\eqref{eq:V3-FIconstraint}. A generic level avoids the root walls.
+Writing $X_\zeta$ for the resolved space,
+\begin{equation}
+\begin{aligned}
+  \zeta=0&:\quad \mathcal{M}_{\mathrm{Higgs}}=\mathbb{C}^2/\Gamma\ \ (\text{singular}),\\[2pt]
+  \zeta\ \text{generic}&:\quad \mathcal{M}_{\mathrm{Higgs}}=X_\zeta\ \ (\text{the ALE resolution}).
+\end{aligned}
+  \label{eq:V3-FIresolve}
+\end{equation}
+At vanishing Fayet--Iliopoulos parameter the moment-map equations cut out the
+singular orbifold $\mathbb{C}^2/\Gamma$ itself; turning on generic $\zeta$ resolves
+the singularity into the smooth ALE space $X_\zeta$, while non-generic values on
+the walls of the parameter space leave partial resolutions. Kronheimer's theorem
+makes the generic statement exact: the hyperkähler quotient of the affine ADE
+quiver, as the FI triplet varies, gives the ALE hyperkähler four-manifolds with
+asymptotic group $\Gamma$, including the minimal resolution of $\mathbb{C}^2/\Gamma$
+at generic real stability parameter and zero complex level. Nonzero complex FI
+levels instead change the complex surface within the ALE family. We have
+identified the Higgs branch using this theorem and
+checked its dimension; the hyperkähler-quotient construction, the resolution
+geometry, the chamber structure, and Kronheimer's theorem are the dedicated content
+of Chapter~4.
+
+It bears emphasis that this is the \emph{Higgs} branch, not a Coulomb branch. In
+the flat-space $\mathcal{N}=4$ chapter the transverse geometry was the Coulomb
+branch, the maximal-supersymmetry case where the position scalars sit in the
+vector multiplet. Here the position along the active $\mathbb{C}^2/\Gamma$ is set
+by the hypermultiplet bifundamentals, so the surface is the hyperkähler Higgs
+branch; the flat-space ``Coulomb'' name does not carry over, and the one
+vector-multiplet direction that does survive is the spectator $\mathbb{C}_{z_3}$ of
+the mixed branch above. The same regular-rank quivers
+are, at their conformal point, four-dimensional $\mathcal{N}=2$ superconformal
+theories, the orbifold daughters of $\mathcal{N}=4$: the one-loop beta function at
+node $i$, an $\mathcal{N}=2$ vector against its bifundamental hypers, is
+\begin{equation}
+  b_i \;\propto\; 2N_i - \sum_j a_{ij}N_j \;=\; 0
+  \qquad\text{at}\qquad N_i=N\delta_i,
+  \label{eq:V3-beta}
+\end{equation}
+vanishing at the regular ranks by the same null-vector identity
+$\sum_j a_{ij}\delta_j=2\delta_i$ that gave the dimension. The marginality of
+every non-abelian node is the McKay relation once more. This coefficient applies
+to the nontrivial $SU(N_i)$ factors, in the
+normalization $T(\mathbf{N_i})=1/2$. A full bifundamental hyper contributes
+$N_j$ fundamental flavors at node $i$. The diagonal $U(1)$ acts trivially on
+all hypers, but removing it still leaves relative $U(1)$ factors. Those
+abelian couplings are not certified conformal by~\eqref{eq:V3-beta}; the
+conformal statement concerns the non-abelian quiver theory with the same matter. Their superconformal dynamics, the
+conformal manifold and the exactly-marginal couplings, belong to Part~III.
+
+\section{What the construction does and does not give}
+\label{sec:V3-honest}
+
+The construction delivers the $\mathcal{N}=2$ quiver gauge theory at the
+$\mathbb{C}^2/\Gamma$ orbifold point, with its gauge group, its ADE matter
+content, its superpotential, and the identification of the regular-brane Higgs
+branch as the ALE space. The character calculation fixes the spectrum; identifying its vacuum geometry
+uses additional results about hyperkähler quotients.
+
+The Higgs branch was \emph{named}, not constructed. That it is the resolved
+$\mathbb{C}^2/\Gamma$ rests here on the dimension count, a consistency check, and
+on Kronheimer's theorem cited, not derived; the hyperkähler quotient, the
+exceptional cycles, the Fayet--Iliopoulos resolution, and the explicit metric are
+the next chapter. Two metric statements should be kept apart. The hyperkähler
+metric of the field-theory Higgs branch is itself a protected $\mathcal{N}=2$
+quantity, fixed by the quiver data and computed exactly by the quotient of
+Chapter~4; this is not where the corrections live. The caveat is the probe
+identification of that branch with the geometry the closed strings see:
+as at every orbifold point the probe extracts the holomorphic data, the
+complex structure and chiral ring, while the match of the full metric to the
+target geometry is the leading classical statement, corrected at finite $\alpha'$
+and $g_s$.
+
+The McKay correspondence we used is its representation-theory half. The McKay
+quiver was computed from the character table of $\Gamma$, pure representation
+theory, and the matched affine Dynkin diagram read off. The correspondence has a
+geometric half as well, the statement that the same ADE diagram is the dual graph
+of the exceptional curves in the resolution of $\mathbb{C}^2/\Gamma$, and this we
+cite rather than prove; it belongs to the mathematics of ADE singularities in
+Part~I. The two graphs coincide as the ADE type but are computed on opposite
+sides and are not literally the same object: the McKay quiver, with a node for
+every irreducible representation including the trivial one, is the
+\emph{affine} diagram, with one more node than the rank; the exceptional-curve
+intersection graph of the minimal resolution, with a node for every compact
+curve, is the \emph{finite} diagram, the trivial representation corresponding to
+the affine node that has no exceptional curve. The McKay quiver is the
+intersection graph plus that affine node. Conflating the representation-theory
+input with the resolution-geometry output inverts the logic of the whole
+construction, in which the characters of $\Gamma$ build the quiver and the
+geometry is the output.
+
+Two further limits are named here and worked elsewhere. The exceptional groups
+$2O$ and $2I$, giving $\hat{E}_7$ and $\hat{E}_8$, were stated and not worked;
+their tables are collected in Chapter~11. And the whole family treated
+here is the non-abelian $\mathbb{C}^2/\Gamma$, eight supercharges; the
+$\mathbb{C}^3/\Gamma$ orbifolds with $\Gamma\subset SU(3)$, four supercharges,
+their directed quivers and cubic superpotentials, abelian
+$\mathbb{Z}_m\times\mathbb{Z}_n$ and non-abelian alike, are Chapter~6.
+
+\section*{Status and sources}
+\addcontentsline{toc}{section}{Status and sources}
+\markboth{Status and sources}{Status and sources}
+{\footnotesize
+\noindent The
+evidence-code tags (\ec{WS} worldsheet), the convention pointers, and
+the source anchors are collected here, keyed by section. The
+construction is the perturbative orbifold projection of \textcite{Douglas:1996sw}
+with the correspondence of \textcite{McKay:1980}; it reuses the projection
+machine, the inherited spectrum, and the decoupling limit of Chapters~1--2 and
+applies them to a non-abelian $\Gamma\subset SU(2)$. The finite group calculations apply under the stated physical projection. Conventions used: the
+orbifold action and the $\mathbb{C}^2$-in-$\mathbb{C}^3$ spectator; the
+McKay multiplicity and the affine-node labelling (McKay multiplicities, here at its
+load-bearing non-abelian first use, the affine ADE diagrams); the gauge/rank data
+$\prod_i U(N_i)$, $N_i=N\dim R_i$; the superpotential inheritance
+(superpotential normalization, with the mathematical-map translation stated before the moment maps);
+the FI resolution slice; the supercharge count $\Gamma\subset SU(2)\to 8$; the
+quiver-arrow and math-convention bridge. The McKay adjacencies, the
+character tables of $Q_8$ and $2T$, the affine-Cartan match, and the
+null-vector and Higgs-dimension identities follow from the finite character and representation calculations.
+
+\medskip\noindent\textsf{\textcolor{RoyalBlue}{\textbf{\S\ref{sec:V3-intro}\enspace From the abelian warm-up to the McKay correspondence.}}}\enspace
+Framing, the two-axis map (abelian/non-abelian $\times$ $\mathbb{C}^2/\mathbb{C}^3$),
+and the recipe box. The abelian column and the general projection are VI.2; the
+$\mathbb{C}^3/\Gamma$ row (abelian $\mathbb{Z}_m\times\mathbb{Z}_n$ and
+non-abelian alike) is VI.6, the toric abelian cases recurring as brane tilings in
+Vol.~VI.
+
+\medskip\noindent\textsf{\textcolor{RoyalBlue}{\textbf{\S\ref{sec:V3-setup}\enspace The setup, inherited.}}}\enspace
+The action~\eqref{eq:V3-action}, spectator and supercharge count use
+orbifold action and spinor and supersymmetry counting, inherited from VI.2. the finite calculation pins the
+supercharge label; it does not derive the invariant spinors. The finite-subgroup
+classification and double cover are mathematical inputs \ec{MATH}, cited via
+the finite-group and geometric McKay correspondence, not proved by the spectrum calculation. The isotypic decomposition
+and commutant~\eqref{eq:V3-isotypic}--\eqref{eq:V3-gauge} follow from Schur's
+lemma for ordinary finite-group representations over $\mathbb C$ \ec{MATH}.
+Their identification with open-string gauge fields is the projection claim
+\ec{WS}. Douglas--Moore develops the cyclic case (\cite[\S4.2]{Douglas:1996sw});
+the non-abelian character projection is supported directly by
+\cite[\S4.3, Eqs.~(4.25)--(4.26)]{Billo:2000yb}. That source conjugates
+the first endpoint character; transposing its endpoint labels gives our
+second-slot conjugation convention. Self-duality of $Q$ makes the ADE
+adjacency symmetric, so this translation leaves the spectrum unchanged.
+
+\medskip\noindent\textsf{\textcolor{RoyalBlue}{\textbf{\S\ref{sec:V3-mckay}\enspace The McKay quiver and its smallest case.}}}\enspace
+The character inner product~\eqref{eq:V3-McKay}, the $Q_8$ table and tensor
+products~\eqref{eq:V3-Q8-chartable}--\eqref{eq:V3-Q8-QtensorQ}, and the
+$\hat D_4$ graph are finite-group calculations \ec{MATH}, derived here from
+the explicit representations. McKay's general identification is a cited theorem
+(\parencite{McKay:1980}); a finite example is not its proof. The use of these
+multiplicities as the open-string matter spectrum, and of the multiplicity
+spaces as gauge ranks in~\eqref{eq:V3-Q8-gauge}, is Q1/The physical atom
+\ec{WS} (\cite[\S4.3.1, Eqs.~(4.59)--(4.62)]{Billo:2000yb}).
+For $Q_8$ the adjacency and regular character are finite representation calculations. The brane interpretation is the physical premise cited above.
+
+\medskip\noindent\textsf{\textcolor{RoyalBlue}{\textbf{\S\ref{sec:V3-general}\enspace The McKay correspondence in general.}}}\enspace
+The invariant epsilon form and symmetric adjacency are representation theory
+\ec{MATH}, with finite examples in the finite calculation. The assembly into
+$\mathcal N=2$ vectors and full hypers is The physical spectrum statement
+\ec{WS}, explained in \S\ref{sec:V3-worldsheet}. McKay's
+relation~\eqref{eq:V3-cartan} is \ec{MATH} for nontrivial finite subgroups
+of $SU(2)$, cited rather than proved (\parencite{McKay:1980}). The cyclic
+construction in \cite[\S4.2]{Douglas:1996sw} is extended here using the
+non-abelian character projection, not a non-abelian worked example in that
+section. The two affine/finite graphs are distinguished by the stated distinction.
+Inheritance of~\eqref{eq:V3-W} from the parent cubic is an inherited physical
+premise under superpotential normalization, with exact primary support unresolved here; its trace differentiation in~\eqref{eq:V3-Fterm} and
+\eqref{eq:V3-hyperF} is a displayed polynomial calculation \ec{MATH},
+conditional on that cubic and the stated matrix-map convention.
+Trace differentiation in this map direction transposes the entrywise adjoint gradient. The common-adjoint
+value on a simple regular component uses Schur's lemma; interpreting it as the
+spectator position uses the inherited D3 scalar/position dictionary. An exact
+primary passage for that interpretation has not been verified here; the
+projection sources above provide context, not its derivation.
+
+\medskip\noindent\textsf{\textcolor{RoyalBlue}{\textbf{\S\ref{sec:V3-classification}\enspace The classification and the regular brane.}}}\enspace
+The finite-group/ADE classification, regular-character identity,
+$\sum_i d_i^2=|\Gamma|$, and the dimension-vector relation
+$\hat C\delta=0$ in~\eqref{eq:V3-dict}--\eqref{eq:V3-markident} are
+mathematical atoms of \ec{MATH}. The general classification is cited
+(\parencite{McKay:1980}); the null relation is derived here by taking
+dimensions of $Q\otimes R_i$. the finite calculation and
+the symbolic calculation test the worked groups only. Choosing the regular
+representation as the Chan--Paton representation of a mobile bulk brane and
+reading its multiplicities as gauge ranks is The separate physical atom
+\ec{WS} (quiver gauge groups and ranks; \cite[\S4.3, pp.~19--20]{Billo:2000yb}). The primitive
+positive null vector is normalized at the trivial representation; the
+finite-versus-affine distinction is the stated distinction.
+
+\medskip\noindent\textsf{\textcolor{RoyalBlue}{\textbf{\S\ref{sec:V3-Dseries}\enspace The $D$ series.}}}\enspace
+The presentation and matrices~\eqref{eq:V3-dihedral-pres}--\eqref{eq:V3-dihedral-gens},
+irreducible characters~\eqref{eq:V3-dihedral-2dim}, Burnside sum and
+chain/fork products~\eqref{eq:V3-Dchain}--\eqref{eq:V3-Dends} are The
+mathematical atoms \ec{MATH}, calculated here for $n\geq2$ with the endpoint
+formula restricted to $n\geq3$. The explicit character products give
+Figure~\ref{fig:V3-Dhat}; the $n=2,3$ instances are checked by
+the finite calculation and the symbolic calculation. The general McKay
+classification remains cited (\cite{McKay:1980}), rather than proved by those
+two instances. The identification of this graph with the D-brane spectrum is
+the physical atom \ec{WS} supported by the non-abelian projection
+(\cite[\S4.3.1]{Billo:2000yb}), not a binary-dihedral calculation in
+Douglas--Moore's cyclic section.
+
+\medskip\noindent\textsf{\textcolor{RoyalBlue}{\textbf{\S\ref{sec:V3-Eseries}\enspace The $E$ series.}}}\enspace
+The explicit binary-tetrahedral group, character construction,
+\eqref{eq:V3-2T-burnside}--\eqref{eq:V3-2T-tensor}, and the $\hat E_6$
+marks and graph are The mathematical atoms \ec{MATH}, derived here from
+$Q_8$, its order-three extension and character orthogonality.
+the finite calculation and the symbolic calculation reconstruct the seven
+characters and adjacency. The regular-rank gauge theory
+\eqref{eq:V3-E6-gauge} uses the physical Chan--Paton dictionary \ec{WS}
+(\cite[\S4.3.1]{Billo:2000yb}; McKay multiplicities, quiver gauge groups and ranks). The classification
+of $2O,2I$ as $\hat E_7,\hat E_8$ is cited \ec{MATH}, not worked here;
+its character tables are deferred to VI.11. These mathematical calculations are
+not attributed to Douglas--Moore's $\mathbb Z_n$ examples.
+
+\medskip\noindent\textsf{\textcolor{RoyalBlue}{\textbf{\S\ref{sec:V3-worldsheet}\enspace The worldsheet origin.}}}\enspace
+Optional capstone. The open-string projection~\eqref{eq:V3-ws-project} of
+$K\otimes\bar K\otimes Q$ giving the bifundamentals with the McKay multiplicity,
+the Ramond-sector pseudoreal-$Q$ pairing into the $\mathcal{N}=2$ hyper with the
+full $\mathcal{N}=2$ R-symmetry $SU(2)_R\times U(1)_r$~\eqref{eq:V3-Rsym} (the
+$U(1)_r$ rotating the spectator line), the \emph{schematic} boundary
+state~\eqref{eq:V3-bstate} expanded over conjugacy classes (sector-dependent
+normalization, character-weighted), the regular brane's vanishing twisted
+charge~\eqref{eq:V3-regchar} (mobile) against the fractional brane's nonzero
+twisted-charge \emph{vector} (pinned; individual components may vanish for
+non-abelian $\chi_i$), and the open-closed duality~\eqref{eq:V3-openclosed} are the
+non-abelian refinement of the worldsheet-origin of VI.2 \ec{WS}
+(\cite[\S2]{Douglas:1996sw}; fractional branes as twisted boundary states,
+\cite{Diaconescu:1999dt}; open-closed/Cardy duality, \cite[\S4.3, Eqs.~(4.40)--(4.44)]{Billo:2000yb};
+the distinction between open-string projection and closed twisted sectors
+is essential; the character multiplicities are checked by the symbolic calculation;
+this file does not check boundary-state normalization, the cylinder amplitude,
+or the regular-character identity). The underlying GSO, boundary-state,
+and orbifold-CFT machinery is not re-derived (orbifold CFT and boundary states, home Vol.~II ch.~6 /
+Vol.~III).
+
+\medskip\noindent\textsf{\textcolor{RoyalBlue}{\textbf{\S\ref{sec:V3-higgs}\enspace The Higgs branch is the ALE space.}}}\enspace
+The active-versus-full-branch clarification (the Higgs branch reconstructs the
+active $\mathbb{C}^2/\Gamma$~\eqref{eq:V3-transverse}, the spectator
+$\mathbb{C}_{z_3}$ riding the vector-multiplet adjoint $\Phi_i$, the full branch
+mixed~\eqref{eq:V3-mixed}, the $\Phi_i$ not entering the hypermultiplet quotient,
+forced to a common value by the hyper $F$-terms~\eqref{eq:V3-hyperF}), the
+hyperkähler quotient~\eqref{eq:V3-hk} by $G=(\prod U(N_i))/U(1)_{\mathrm{diag}}$
+with the $\mathcal{N}=2$ FI triplets obeying $\sum_i N_i\vec\zeta_i=0$
+\eqref{eq:V3-FIconstraint}, the single-regular-brane dimension
+count~\eqref{eq:V3-dimcount}--\eqref{eq:V3-dimone} have separate roles.
+The trace constraint and conditional dimension arithmetic are local derivations
+\ec{MATH}; the D-brane interpretation of the quotient is \ec{WS}. The mathematical identification with the
+ALE space is the cited Kronheimer theorem \ec{MATH}, under the regular
+dimension vector, FI trace constraint, and genericity conditions stated above (\cite[\S8, Eqs.~(8.7)--(8.9)]{Douglas:1996sw};
+\parencite{Kronheimer:1989} for the ALE/hyperkähler-quotient theorem, cited here
+and constructed in VI.4; the Higgs-dimension identity, the hyper $F$-terms, the
+diagonal-$U(1)$/FI constraint, the $N$-brane $\operatorname{Sym}^N$ dimension, and
+the per-node $\mathcal{N}=2$ marginality $2N_i-\sum_j a_{ij}N_j=0$ evaluated,
+the symbolic calculation). The single-brane restriction and the
+$N$-brane symmetric product $\operatorname{Sym}^N(\mathbb{C}^2/\Gamma)$ with its
+larger generic stabilizer are inherited physical premises from VI.1
+. Their exact primary support remains unresolved here; the
+quotient citations do not establish the full symmetric-product identification.
+Only dimension arithmetic conditional on that stabilizer is checked. The
+Higgs-not-Coulomb naming is the SCFT identification of the
+regular-rank quivers as orbifold daughters of $\mathcal{N}=4$ is the engine-chapter
+statement of what the theory is, the conformal-manifold dynamics routing to
+Part~III (Vol~XIV).
+
+\medskip\noindent\textsf{\textcolor{RoyalBlue}{\textbf{\S\ref{sec:V3-honest}\enspace What the construction does and does not give.}}}\enspace
+The Higgs branch named not constructed (the hyperkähler quotient, FI resolution,
+exceptional cycles, and metric are VI.4); the holomorphic, probe-visible
+reconstruction and its $\alpha'/g_s$ caveats (the stated distinction, inherited from
+VI.1); the geometric McKay correspondence cited not proved, and the
+affine-McKay-versus-finite-intersection-graph distinction (the stated distinction;
+the finite-group and geometric McKay correspondence, home Vol.~IV); $2O/2I$ and $\hat{E}_7/\hat{E}_8$ stated not worked
+(atlas, VI.11); the $\mathbb{C}^3/\Gamma$ thread, abelian
+$\mathbb{Z}_m\times\mathbb{Z}_n$ and non-abelian alike
+(VI.6; the toric cases also Vol.~VII). The generic $SU(3)$ four-supercharge
+count and potentially directed spectrum are inherited physical premises here,
+without a local invariant-spinor derivation or verified exact primary locator.
+The cited $SU(2)$ McKay formulas do not establish that count.
+\par}
+
+\clearpage
+\section*{References}
+\addcontentsline{toc}{section}{References}
+\markboth{References}{References}
+\printbibliography[heading=none]

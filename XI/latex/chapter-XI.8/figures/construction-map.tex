@@ -1,0 +1,26 @@
+\begin{tikzpicture}[
+  geometrybox/.style={draw=blue!60!black,fill=blue!4,rounded corners=2pt,minimum width=37mm,minimum height=22mm},
+  targetbox/.style={draw=black!70,fill=black!3,rounded corners=2pt,align=center,minimum width=57mm,minimum height=11mm},
+  mirrorline/.style={-{Latex[length=2mm]},blue!65!black,densely dashed,thick},
+  limitline/.style={-{Latex[length=2mm]},black!75,thick},
+  every node/.style={font=\small}]
+  \node[geometrybox] (f0) at (-2.8,2) {};
+  \node[geometrybox] (f2) at ( 2.8,2) {};
+  \node at (-2.8,2.75) {\(X_0=K_{F_0}\)};
+  \node at ( 2.8,2.75) {\(X_2=K_{F_2}\)};
+  \foreach \x in {-2.8,2.8} {
+    \draw[blue!65!black,line width=.8pt] (\x-1.15,1.74) -- (\x+1.15,1.74);
+    \draw[black!65,line width=.8pt] (\x,1.27) -- (\x,2.31);
+    \node[above,font=\scriptsize] at (\x+.65,1.77) {\(S\)};
+    \node[right,font=\scriptsize] at (\x+.04,2.16) {\(F\)};
+  }
+  \node[draw=blue!60!black,fill=blue!4,rounded corners=2pt,align=center,inner sep=5pt]
+    (mirror) at (0,4.05) {\(\widehat X_0\) and its relative periods};
+  \node[targetbox] (gauge) at (0,-.3) {Local pure \(\mathfrak{su}(2)\) sector};
+  \draw[mirrorline] (f0.north) to[out=90,in=180]
+    node[left,font=\scriptsize,pos=.48] {mirror} (mirror.west);
+  \draw[limitline] (f0.south) to[out=-90,in=165]
+    node[below left,font=\scriptsize,pos=.41] {local limit} (gauge.west);
+  \draw[limitline] (f2.south) to[out=-90,in=15]
+    node[below right,font=\scriptsize,pos=.41] {matched local limit} (gauge.east);
+\end{tikzpicture}

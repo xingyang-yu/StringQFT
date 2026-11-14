@@ -1,0 +1,24 @@
+\begin{tikzpicture}[font=\small,>=Stealth,x=1cm,y=1cm]
+ \node[RoyalBlue] at (-3.8,.35) {A};
+ \node[RoyalBlue] at (3.8,.35) {B};
+ \draw[<->,thick,RoyalBlue] (-2.57,0)--(2.57,0);
+ \node[left] at (-2.57,0) {KK};
+ \node[right] at (2.57,0) {winding};
+ \node[fill=white,inner sep=3pt] at (0,0) {$F_E$, mass $m_E$};
+ \draw[<->,thick,orange!80!black] (-2.57,-.58)--(2.57,-.58);
+ \node[left] at (-2.57,-.58) {winding};
+ \node[right] at (2.57,-.58) {KK};
+ \node[fill=white,inner sep=3pt] at (0,-.58) {$F_S$, mass $m_S$};
+ \foreach \x/\v/\h/\title in {-3.0/S/E/{A decompactifies},2.2/E/S/{B decompactifies}}{
+  \begin{scope}[shift={(\x,-4.2)}]
+   \draw[->] (0,0)--(2.30,0) node[right] {$m_\h$};
+   \draw[->] (0,0)--(0,2.75) node[above] {$m_\v$};
+   \draw[thick,gray] plot[smooth] coordinates {(.31,2.28) (.43,1.64) (.63,1.12) (.86,.82) (1.19,.59) (1.56,.45) (1.88,.38)};
+   \draw[->,very thick,RoyalBlue] (.48,1.48) to[out=105,in=-86] (.33,2.17);
+   \fill[RoyalBlue] (.48,1.48) circle (1.45pt);
+   \node at (1.34,1.82) {$m_E m_S$};
+   \node at (1.34,1.49) {fixed};
+   \node at (1,-.47) {\title};
+  \end{scope}
+ }
+\end{tikzpicture}

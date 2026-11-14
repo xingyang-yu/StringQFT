@@ -1,0 +1,495 @@
+\chapter{The Schur index and curve gluing}
+\label{ch:XIB5}
+
+A class-S surface can be cut into pairs of pants in more than one way. The cuts expose different gauge groups and different elementary matter descriptions. A protected trace gives a concrete quantity to compare across those descriptions. We will construct that trace for the four-punctured $A_1$ sphere, keep all four puncture fugacities distinct, and carry out the singlet projection in two channels. The first nontrivial answer already knows about the enhanced flavor algebra.
+
+The required ingredients from Volume XVI are modest. A regular maximal $A_1$ puncture carries an $SU(2)$ flavor group. The trinion $T_2$ is one half-hypermultiplet in the pseudoreal representation $(\mathbf2,\mathbf2,\mathbf2)$. Gauging a common puncture of two trinions gives $SU(2)$ with four full fundamental hypermultiplets. Here we learn how those operations act on a local-operator trace. We assume the protected-trace and weak-coupling localization prescriptions, and derive their finite algebraic consequences.
+
+The variable $q_S$ grades Schur operators. It is independent of the instanton parameter and the ultraviolet cross-ratio used in the preceding chapters. We set $t^2=q_S$ to make the half-integral grades of elementary scalars integral. Our central comparison keeps four independent flavor variables through $t^6=q_S^3$. A diagonal character basis will then explain why sewing is simple, with the full trinion identity supplied by its analytic source. The finite comparison is a calculation within that framework, rather than a proof of full crossing or physical S-duality.
+
+\section{The Schur trace and its letters}
+\label{sec:XIB5-trace}
+
+The index counts a protected part of the radial Hilbert space on $S^3$, with a fermion sign. The first task is to specify which shortening conditions survive the specialization. Let $E$ be radial energy, $j_1,j_2$ the Lorentz Cartan eigenvalues, $R$ the $SU(2)_R$ Cartan, and $r$ the abelian R-charge. We use a Cartan frame in which the two positive supercharge anticommutators are proportional to
+\begin{equation}
+ \delta_R=E-2j_2-2R+r,\qquad
+ \delta_L=E+2j_1-2R-r.
+ \label{eq:XIB5-delta}
+\end{equation}
+The chosen source labels are $\widetilde Q_{1\dot-}$ and $Q_{1+}$. The subscripts label supercharges; the $j_i$ in \eqref{eq:XIB5-delta} are actual eigenvalues. Solving the two kernel conditions gives
+\begin{equation}
+ E=2R-j_1+j_2,\qquad r=j_1+j_2.
+ \label{eq:XIB5-kernel}
+\end{equation}
+The resulting trace is
+\begin{equation}
+ \mathcal I_S(q_S;\boldsymbol a)=
+ \operatorname{Tr}_{\delta_L=\delta_R=0}
+ (-1)^F q_S^{E-R}\prod_i a_i^{f_i},\qquad \mathcal I_S(0)=1.
+ \label{eq:XIB5-trace}
+\end{equation}
+Here $F$ is fermion number and $f_i$ are flavor Cartan charges. No supersymmetric Casimir-energy factor is included. In a unitary radial Hilbert space, states outside a supercharge kernel pair with opposite fermion signs and equal commuting grades. Protection under suitable supersymmetric deformations is the physical input that permits evaluation in a weakly coupled frame. A discrete graded trace and deformations preserving its definition are required. The trace is signed, so its coefficients need not be dimensions of spaces of bosonic operators.
+
+We can now read the surviving letters directly. The four relevant charge assignments are
+\begin{equation}
+\begin{array}{c|rrrrr|r}
+ &E&j_1&j_2&R&r&E-R\\ \hline
+ h&1&0&0&\tfrac12&0&\tfrac12\\
+ \lambda_{1-}&\tfrac32&-\tfrac12&0&\tfrac12&-\tfrac12&1\\
+ \bar\lambda_{1\dot+}&\tfrac32&0&\tfrac12&\tfrac12&\tfrac12&1\\
+ \partial_{-\dot+}&1&-\tfrac12&\tfrac12&0&0&1
+\end{array}
+\label{eq:XIB5-charges}
+\end{equation}
+Substitution in \eqref{eq:XIB5-delta} gives zero for every row. Each application of the retained derivative increases $E-R$ by one. Thus the scalar and the two fermions generate geometric towers,
+\begin{equation}
+ f_{\frac12 H}(t)=\sum_{k\geq0}t^{1+2k}=\frac{t}{1-t^2},\qquad
+ f_V(t)=-2\sum_{k\geq0}t^{2+2k}=\frac{-2t^2}{1-t^2}.
+ \label{eq:XIB5-letters}
+\end{equation}
+A half-hyper contributes this expression once for each weight of its pseudoreal representation. There is no additional doubling for its complex conjugate. The minus sign and factor two in $f_V$ come from the two retained gaugini.
+
+\begin{figure}[htbp]
+\centering\input{chapter-XVII.5/figures/letters.tex}
+\caption{The retained derivative moves along the joint kernel and raises the Schur grade by one. The scalar tower begins at $t$; each of the two fermionic towers begins at $t^2$. Their opposite signs are part of the trace. The arrows indicate applications of $\partial_{-\dot+}$, rather than changes of gauge or flavor weight.}
+\label{fig:XIB5-letters}
+\end{figure}
+
+A useful changed-input test is to keep the other angular fugacity generic before taking the Schur limit. Call the general-index R-fugacity $u$, so that it cannot be confused with our $t$. The source single-letter functions are
+\begin{equation}
+ f_{\frac12 H}(p,q,u)=\frac{\sqrt u-pq/\sqrt u}{(1-p)(1-q)},\qquad
+ f_V(p,q,u)=-\frac p{1-p}-\frac q{1-q}
+ +\frac{pq/u-u}{(1-p)(1-q)}.
+\end{equation}
+Setting $u=q=q_S$, while leaving $p$ arbitrary, gives
+\begin{equation}
+ f_{\frac12 H}\big|_{u=q}=\frac{\sqrt q(1-p)}{(1-p)(1-q)}
+ =\frac{\sqrt q}{1-q},\qquad
+ f_V\big|_{u=q}=-\frac{2q}{1-q}.
+ \label{eq:XIB5-specialize}
+\end{equation}
+For the vector, the last fraction becomes $(p-q)/((1-p)(1-q))$ and cancels the unwanted $p$ dependence. Setting $p=q$ at the start would conceal this cancellation. As a second diagnostic, the vector scalar with $(E,j_1,j_2,R,r)=(1,0,0,0,-1)$ has $\delta_R=0$ but $\delta_L=2$. It is absent from the joint kernel, even though it satisfies one shortening condition.
+
+The passage from letters to multiparticle operators uses the plethystic exponential. For a signed letter character $f$, define
+\begin{equation}
+ \operatorname{PE}[f]=\exp\!\left[\sum_{k\geq1}\frac1k
+ f(t^k,x_1^k,\ldots,x_s^k)\right].
+ \label{eq:XIB5-pe}
+\end{equation}
+Every variable is raised to the same power. For a monomial weight $x^w$ of grade $d$, the elementary identities are
+\begin{equation}
+ \operatorname{PE}[t^dx^w]=(1-t^dx^w)^{-1},\qquad
+ \operatorname{PE}[-t^dx^w]=1-t^dx^w.
+ \label{eq:XIB5-products}
+\end{equation}
+They give symmetric bosonic occupation and signed fermionic occupation, respectively. Replacing a negative coefficient by a positive one changes the observable.
+
+There are two practical finite expansions. Multiplying the factors in \eqref{eq:XIB5-products} is one. For the other, write $f=\sum_{d\geq1}t^df_d(\boldsymbol x)$ and $\operatorname{PE}[f]=\sum_{n\geq0}t^nA_n$. Logarithmic differentiation yields
+\begin{equation}
+ nA_n=\sum_{k=1}^n B_kA_{n-k},\qquad
+ B_k=\sum_{d\mid k}d\,f_d(\boldsymbol x^{k/d}),\qquad A_0=1.
+ \label{eq:XIB5-recursion}
+\end{equation}
+This triangular recursion uses only previously determined coefficients. To work through degree $L$, it suffices to retain letters of degree at most $L$. It supplies an independent route to the product expansion and will let us assemble the two gluing channels differently. The trace counts local operators in the conformal theory; the particle chambers of Chapter~1 play no role in this operation.
+
+\section{Gauging as a singlet projection}
+\label{sec:XIB5-haar}
+
+The letters of a weak gauge theory carry gauge weights. Physical local operators must be gauge invariant. Haar integration performs this projection representation by representation, while the vector multiplet supplies its own signed letters. Keeping these two ingredients separate prevents a common error in index sewing.
+
+For $SU(2)$, use a torus coordinate $z$ with fundamental weights $z,z^{-1}$. A representation of highest weight $n$ has character
+\begin{equation}
+ \chi_n(z)=z^n+z^{n-2}+\cdots+z^{-n},\qquad
+ \chi_0=1,\quad\chi_1=z+z^{-1},\quad\chi_2=z^2+1+z^{-2}.
+ \label{eq:XIB5-character}
+\end{equation}
+Its dimension is $n+1$. The normalized Weyl integration formula is
+\begin{equation}
+ \int d\mu(z)\,f(z)=\frac12\oint_{|z|=1}\frac{dz}{2\pi iz}
+ (1-z^2)(1-z^{-2})f(z).
+ \label{eq:XIB5-haar}
+\end{equation}
+For a finite Laurent polynomial, the contour integral means extraction of the constant term, denoted $\operatorname{CT}_z$. Expanding the Weyl factor gives
+\begin{equation}
+ \int d\mu\,f=\operatorname{CT}_z f
+ -\tfrac12\operatorname{CT}_z(z^2f+z^{-2}f),\qquad \int d\mu\,1=1.
+ \label{eq:XIB5-ct}
+\end{equation}
+If $f(z)=f(z^{-1})$, the last two constant terms coincide. Only under this hypothesis may we simplify to
+\begin{equation}
+ \int d\mu\,f=\operatorname{CT}_z[(1-z^2)f].
+ \label{eq:XIB5-reduced}
+\end{equation}
+For instance $f=z^2$ has full integral $-1/2$ and reduced expression zero. This nonsymmetric example explains why the reduced rule must not be applied before checking Weyl invariance.
+
+The projection can be derived without a contour. Every nontrivial even character has one zero weight and one weight $-2$, whereas an odd character has neither. Consequently
+\begin{equation}
+ \int d\mu\,\chi_n=\delta_{n0},\qquad
+ \chi_n\chi_m=\sum_{j=0}^{\min(n,m)}\chi_{n+m-2j}.
+ \label{eq:XIB5-cg}
+\end{equation}
+Only $n=m$ allows the last sum to contain $\chi_0$, and it occurs once. Therefore
+\begin{equation}
+ \int d\mu\,\chi_n\chi_m=\delta_{nm}.
+ \label{eq:XIB5-orthogonal}
+\end{equation}
+In contrast, a $U(1)$ constant term would retain the zero weight of every even $SU(2)$ representation. In particular it would give one for the adjoint, which has no $SU(2)$ singlet.
+
+\begin{figure}[htbp]
+\centering\input{chapter-XVII.5/figures/projector.tex}
+\caption{The Weyl projector acts on a complete character. In the adjoint, the constant term of the weight-zero state is canceled by the root subtraction, leaving no singlet. For $\chi_0$, the subtraction has no matching weight and the result is one. Merely retaining the central weight would instead project onto $U(1)$ neutrality.}
+\label{fig:XIB5-projector}
+\end{figure}
+
+Two small examples distinguish different operator constructions. Four distinguishable fundamental factors give
+\begin{equation}
+ \chi_1^2=\chi_2+\chi_0,\qquad
+ \chi_1^4=\chi_4+3\chi_2+2\chi_0,\qquad
+ \int d\mu\,\chi_1^4=2.
+ \label{eq:XIB5-fourdoublets}
+\end{equation}
+The two singlets are independent pairwise epsilon contractions after imposing the linear relation among the three possible pairings. Now change the question to quadratic bosonic operators made from four copies of the doublet. Their single-particle character is $W(z)=4\chi_1(z)$. The symmetric-square character is
+\begin{equation}
+ \operatorname{ch}\operatorname{Sym}^2 W
+ =\tfrac12\big[W(z)^2+W(z^2)\big].
+ \label{eq:XIB5-symmetric}
+\end{equation}
+The second term is the two-cycle contribution, not the square of $W(z)$. Using $\chi_1(z^2)=\chi_2(z)-1$ gives
+\begin{equation}
+ \operatorname{Sym}^2(4\mathbf2)=10\mathbf3\oplus6\mathbf1,
+ \qquad \int d\mu\,\operatorname{ch}\operatorname{Sym}^2 W=6.
+ \label{eq:XIB5-six}
+\end{equation}
+Equivalently, the antisymmetric gauge contraction forces the two flavor-copy indices to be antisymmetric, giving $\binom42=6$. This answer differs from two because the occupation problem differs. Checking only an unlabeled collection of doublets would lose this distinction.
+
+For index gauging, insert the vector multiplet in the adjoint,
+\begin{equation}
+ \mathcal I_V(t;z)=\operatorname{PE}\!\left[
+ \frac{-2t^2}{1-t^2}\chi_2(z)\right],\qquad
+ \mathcal I_V=1-2t^2\chi_2(z)+O(t^4).
+ \label{eq:XIB5-vector}
+\end{equation}
+If $\mathcal I_L$ and $\mathcal I_R$ carry a common puncture group, the sewing prescription is
+\begin{equation}
+ \mathcal I_{L\#R}=\int d\mu(z)\,
+ \mathcal I_V(t;z)\mathcal I_L(t;z)\mathcal I_R(t;z^{-1}).
+ \label{eq:XIB5-gauging}
+\end{equation}
+The inverse coordinate pairs a representation with its dual. Every $SU(2)$ character here is self-dual, so this inversion does not alter our polynomial. It is still useful to display it because complex higher-rank representations need a dual pairing. The Haar measure alone is not the vector index, and the vector index alone does not project gauge invariants.
+
+The weak frame uses compact $SU(2)$ gauging with liftable backgrounds. No statement about an independent $SO(3)$ quotient follows from this character integral. Nor does the integral itself derive the path-integral localization prescription. With that prescription supplied, however, every fixed-order coefficient is reduced to finite Laurent multiplication and the normalized projection above. We now have precisely the operation needed to sew the $T_2$ blocks of XVI.3.
+
+\section{The T2 trinion and its wavefunctions}
+\label{sec:XIB5-trinion}
+
+The trinion is especially useful because its matter content is free. The three punctures have independent torus coordinates $a,b,c$. Define the eight-weight character
+\begin{equation}
+ H(a,b,c)=\chi_1(a)\chi_1(b)\chi_1(c)
+ =\sum_{\epsilon_1,\epsilon_2,\epsilon_3=\pm1}
+ a^{\epsilon_1}b^{\epsilon_2}c^{\epsilon_3}.
+ \label{eq:XIB5-H}
+\end{equation}
+The half-hyper assignment means one copy of each of these eight weights. The index is consequently
+\begin{equation}
+ T_2(t;a,b,c)=\operatorname{PE}\!\left[\frac{tH(a,b,c)}{1-t^2}\right]
+ =\prod_{k\geq0}\prod_{\boldsymbol\epsilon}
+ \frac1{1-t^{2k+1}a^{\epsilon_1}b^{\epsilon_2}c^{\epsilon_3}}.
+ \label{eq:XIB5-T2}
+\end{equation}
+This formula immediately distinguishes a single half-hyper from a doubled full hyper in the same representation. The latter would square the product and change the coefficient of $t$ from $H$ to $2H$.
+
+Let $H_k=H(a^k,b^k,c^k)$. Expanding the logarithm through cubic degree gives
+\begin{equation}
+ \log T_2=tH+\tfrac12t^2H_2+t^3(H+\tfrac13H_3)+O(t^4).
+\end{equation}
+Exponentiation separates symmetric occupation from descendants,
+\begin{equation}
+ T_2=1+tH+\frac{t^2}{2}(H^2+H_2)
+ +t^3\left[\frac{H^3+3HH_2+2H_3}{6}+H\right]+O(t^4).
+ \label{eq:XIB5-T2low}
+\end{equation}
+The last $H$ is one derivative acting on a scalar. It would be absent if the letter were truncated to its primary term $tH$. Thus the cubic coefficient is an early test of whether the derivative tower was included.
+
+The representation decomposition makes the flavor content visible. First use
+\begin{equation}
+ \chi_1(x)^2=\chi_2(x)+1,\qquad
+ \chi_1(x^2)=\chi_2(x)-1.
+\end{equation}
+Writing $A=\chi_2(a)$, $B=\chi_2(b)$, $C=\chi_2(c)$, the quadratic coefficient becomes
+\begin{equation}
+ \tfrac12\big[(A+1)(B+1)(C+1)+(A-1)(B-1)(C-1)\big]
+ =ABC+A+B+C.
+ \label{eq:XIB5-T2quad}
+\end{equation}
+The even number of minus choices selects the completely symmetric triple and the three single adjoints. At cubic degree, substitution of $\chi_1(x^3)=\chi_3(x)-\chi_1(x)$ into \eqref{eq:XIB5-T2low} gives
+\begin{equation}
+ [t^3]T_2=\chi_3(a)\chi_3(b)\chi_3(c)
+ +H\big[\chi_2(a)+\chi_2(b)+\chi_2(c)-1\big].
+ \label{eq:XIB5-T2cubic}
+\end{equation}
+At unit fugacities the quadratic answer is $27+9=36$. The cubic answer is $64+8(9-1)=128$. Independently, eight bosons have $\binom{10}{3}=120$ symmetric cubic occupations, and the first derivative gives eight more. These counts explain both terms rather than just their total.
+
+\begin{figure}[htbp]
+\centering\input{chapter-XVII.5/figures/trinion.tex}
+\caption{A trinion has three separately labeled $SU(2)$ punctures. Its elementary scalar weights are the eight sign triples. The boundary circles label flavor groups rather than gauge integrations.}
+\label{fig:XIB5-trinion}
+\end{figure}
+
+To diagonalize sewing, introduce a universal puncture factor and a scalar infinite product,
+\begin{equation}
+ K(t;a)=\operatorname{PE}\!\left[\frac{t^2}{1-t^2}\chi_2(a)\right],\qquad
+ \psi_n(t;a)=K(t;a)\chi_n(a),\qquad
+ P(q_S)=\prod_{j\geq1}(1-q_S^j).
+ \label{eq:XIB5-K}
+\end{equation}
+Both $K$ and $P$ have constant term one, while $\psi_n$ has constant term $\chi_n(a)$. The quantum dimension in our highest-weight labeling is
+\begin{equation}
+ [n+1]_{q_S}=t^{-n}\frac{1-q_S^{n+1}}{1-q_S},\qquad
+ \mathcal N_{222}=\frac{P(q_S)}{1-q_S}.
+ \label{eq:XIB5-qdim}
+\end{equation}
+The sourced all-order $A_1$ trinion identity is
+\begin{equation}
+ T_2(t;a,b,c)=\sum_{n\geq0}C_n(t)\psi_n(t;a)\psi_n(t;b)\psi_n(t;c),
+ \qquad C_n=\frac{P(q_S)t^n}{1-q_S^{n+1}}.
+ \label{eq:XIB5-diagonalT}
+\end{equation}
+We will test its coefficients and derive its sewing consequences. Its analytic proof is not supplied by a finite expansion. A pole and residue comparison underlies the source argument.
+
+The scalar normalization in this formula matters. For example,
+\begin{equation}
+ \mathcal N_{222}=\prod_{j\geq2}(1-q_S^j)
+ =1-q_S^2-q_S^3+O(q_S^4),\qquad
+ C_0=\mathcal N_{222}.
+ \label{eq:XIB5-N}
+\end{equation}
+Dropping it preserves the vacuum and even the first $q_S$ coefficient, but changes higher orders. Another common convention uses a puncture factor $K/P$, obtained by adding one singlet weight inside the plethystic exponential. Its scalar prefactor is $P^4/(1-q_S)$ before the three legs are multiplied. Thus
+\begin{equation}
+ \frac{P^4}{1-q_S}\left(\frac KP\right)^{\!3}
+ =\frac{P}{1-q_S}K^3.
+ \label{eq:XIB5-normalization}
+\end{equation}
+The apparent extra zero weight and its scalar compensation must be translated together.
+
+Changing all three flavor variables to one yields the reproducible finite result
+\begin{equation}
+ T_2(t;1,1,1)=1+8t+36t^2+128t^3+394t^4+1088t^5+2776t^6+O(t^7).
+\end{equation}
+Retaining $a,b,c$ separately is stronger. Direct product expansion and the character sum agree as Laurent polynomials through $t^6$. At this order the trinion requires modes through $n=6$, since $C_n$ starts at $t^n$. Truncating the representation sum at a convenient small label without checking this valuation would discard allowed contributions. The orthogonality of the same puncture basis will turn the next four-point integral into a single mode sum.
+
+\section{Two ways to glue four punctures}
+\label{sec:XIB5-channels}
+
+Keep the puncture labels $a,b,c,d$ fixed while changing the pairing. The $s$ channel joins $(a,b,z)$ to $(z,c,d)$; the $t$ channel joins $(a,c,z)$ to $(z,b,d)$. The class-S construction identifies these as weak descriptions of the same SCFT. We can now compare an explicit protected quantity without relabeling an answer after it has been computed.
+\begin{equation}
+ \begin{aligned}
+ \mathcal I_s&=\int d\mu(z)\,\mathcal I_V(t;z)T_2(t;a,b,z)T_2(t;z,c,d),\\
+ \mathcal I_t&=\int d\mu(z)\,\mathcal I_V(t;z)T_2(t;a,c,z)T_2(t;z,b,d).
+ \end{aligned}
+ \label{eq:XIB5-channels}
+\end{equation}
+The gauge matter characters, with the gauge doublet stripped off, are
+\begin{equation}
+ V_s=\chi_1(a)\chi_1(b)+\chi_1(c)\chi_1(d),\qquad
+ V_t=\chi_1(a)\chi_1(c)+\chi_1(b)\chi_1(d).
+ \label{eq:XIB5-V}
+\end{equation}
+Each is an eight-weight flavor representation. Multiplication by the two gauge weights gives sixteen scalar weights, which is precisely eight half-doublets or four full $SU(2)$ hypers. The total letter character for either integral is
+\begin{equation}
+ f_{\rm gauge}(t;z)=\frac{t\chi_1(z)V-2t^2\chi_2(z)}{1-t^2}.
+ \label{eq:XIB5-gaugeletters}
+\end{equation}
+The vector term is shared; the flavor pairings inside $V$ change.
+
+\begin{figure}[htbp]
+\centering\input{chapter-XVII.5/figures/channels.tex}
+\caption{The two sewing channels retain the external labels. On the left, $a,b$ meet one trinion and $c,d$ meet the other. On the right the pairs are $a,c$ and $b,d$. Each internal edge is an $SU(2)$ gauging with the vector index and normalized Haar measure. Equality is tested with the flavor variables held fixed.}
+\label{fig:XIB5-channels}
+\end{figure}
+
+The first nontrivial coefficient can be calculated by hand. The linear term integrates to zero because a single doublet is not a singlet. Let $V_2$ denote $V$ with all flavor fugacities squared. At quadratic degree the integrand is
+\begin{equation}
+ [t^2]\operatorname{PE}[f_{\rm gauge}]
+ =\tfrac12\big[\chi_1(z)^2V^2+\chi_1(z^2)V_2\big]-2\chi_2(z).
+ \label{eq:XIB5-integrand2}
+\end{equation}
+The three integrals needed are
+\begin{equation}
+ \int d\mu\,\chi_1^2=1,\qquad
+ \int d\mu\,\chi_1(z^2)=-1,\qquad
+ \int d\mu\,\chi_2=0.
+\end{equation}
+The second value follows from $\chi_1(z^2)=\chi_2-1$. Hence
+\begin{equation}
+ [q_S]\mathcal I=\tfrac12(V^2-V_2).
+ \label{eq:XIB5-wedge}
+\end{equation}
+The antisymmetric flavor square is forced by the gauge epsilon tensor. For the $s$ channel, put $A=\chi_1(a)\chi_1(b)$ and $B=\chi_1(c)\chi_1(d)$. Then
+\begin{equation}
+ \tfrac12(V_s^2-(V_s)_2)=\tfrac12(A^2-A_2)+\tfrac12(B^2-B_2)+AB.
+\end{equation}
+The first term is $\chi_2(a)+\chi_2(b)$, as follows by expanding $(\chi_2(a)+1)(\chi_2(b)+1)-(\chi_2(a)-1)(\chi_2(b)-1)$. The final answer is symmetric in all four labels,
+\begin{equation}
+ [q_S]\mathcal I=\chi_2(a)+\chi_2(b)+\chi_2(c)+\chi_2(d)
+ +\chi_1(a)\chi_1(b)\chi_1(c)\chi_1(d).
+ \label{eq:XIB5-28}
+\end{equation}
+Repeating the same decomposition with $V_t$ gives the same polynomial. At unit fugacities its dimension is $4\cdot3+2^4=28$. This is the adjoint branching compatible with the enhanced $\mathfrak{so}(8)$ flavor algebra. A Lie-algebra character by itself does not determine the global flavor group.
+
+To extend the calculation, each coefficient can be treated as a finite Laurent polynomial. For a chosen cutoff $L$, multiply the Euler factors only through degree $L$ and apply \eqref{eq:XIB5-reduced}. Independently use \eqref{eq:XIB5-recursion} for the other channel. At $L=6$ the two projected answers agree in all 820 nonzero monomials. The two assemblies use distinct puncture pairings and different expansion methods, while sharing the weight-generation rule and normalized group projector. Their agreement therefore checks the finite algebra but does not supply complete independence of physical premises or letter assignment.
+
+There is a useful explanation of why only integer powers of $q_S$ survive. The center $z\mapsto-z$ acts by minus one on each matter letter and trivially on vector letters. A singlet has an even number of gauge fundamentals. Derivatives change the $t$ degree by two. Therefore
+\begin{equation}
+ [t^{2k+1}]\mathcal I_s=[t^{2k+1}]\mathcal I_t=0.
+\end{equation}
+This condition is insensitive to many flavor errors, so it complements rather than replaces the labeled comparison.
+
+A changed flavor input probes more structure than the number 28. Setting $(a,b,c,d)=(2,3,5,7)$ in \eqref{eq:XIB5-28} gives
+\begin{equation}
+ [q_S]\mathcal I(2,3,5,7)=\frac{17681689}{44100}.
+ \label{eq:XIB5-rational}
+\end{equation}
+The same exact substitution can be made in each higher Laurent coefficient. The second independent choice $(3/2,4/3,5/4,6/5)$ gives another unequal series with equal $s$ and $t$ answers. These are substitutions in finite polynomials. No assertion about a finite-$q_S$ contour integral at these numerical fugacities is needed.
+
+At unit fugacities the direct gauge calculation extends further,
+\begin{equation}
+ \begin{split}
+ \mathcal I(t;1,1,1,1)={}&1+28q_S+329q_S^2+2632q_S^3\\
+ &+16380q_S^4+85764q_S^5+O(q_S^6).
+ \end{split}
+ \label{eq:XIB5-unflavored}
+\end{equation}
+The next section will recover these coefficients from a separate scalar sum. The two finite matches support the protected observable in these frames. They do not establish equality to all orders, the whole physical theory, or its line-operator and global-form choices. Those stronger physical identifications require the class-S construction and its source arguments.
+
+\section{The diagonal sewing algebra}
+\label{sec:XIB5-sewing}
+
+The vector factor complicates a direct gauge integral but becomes simple in the puncture basis. Its logarithm is minus twice the logarithm of $K$. Thus, as formal series,
+\begin{equation}
+ \mathcal I_V(t;z)K(t;z)^2=1.
+ \label{eq:XIB5-cancel}
+\end{equation}
+Since $K$ has constant term one, its inverse is defined order by order. Combining this cancellation with ordinary character orthogonality gives the metric
+\begin{equation}
+ \langle\psi_n,\psi_m\rangle_V
+ =\int d\mu(z)\,\mathcal I_V(t;z)\psi_n(t;z)\psi_m(t;z)
+ =\delta_{nm}.
+ \label{eq:XIB5-metric}
+\end{equation}
+Here the scalar product is bilinear in the formal characters. In our self-dual $SU(2)$ setting the inversion on the second puncture is harmless. This is the concrete reason to dress characters by $K$, rather than an arbitrary change of basis.
+
+\begin{figure}[htbp]
+\centering\input{chapter-XVII.5/figures/sewing.tex}
+\caption{Two puncture factors cancel the vector factor on an internal tube. Haar orthogonality then forces the incoming and outgoing labels to agree. Each trinion contributes $C_n$, so a four-punctured sphere carries $C_n^2$. The mode label propagates through the tube; it is a representation label rather than a spacetime excitation number.}
+\label{fig:XIB5-sewing}
+\end{figure}
+
+It is possible to test diagonalization directly on the trinion before using the sourced sum. Strip the puncture factors and expand
+\begin{equation}
+ F(t;a,b,c)=\frac{T_2(t;a,b,c)}{K(t;a)K(t;b)K(t;c)}.
+ \label{eq:XIB5-strip}
+\end{equation}
+For a Weyl-invariant Laurent polynomial in one variable, write $f(a)=\sum_{n\geq0}m_n\chi_n(a)$. Every weight $a^n$ with $n\geq0$ occurs in $\chi_n,\chi_{n+2},\ldots$, so subtracting adjacent weights isolates a highest weight,
+\begin{equation}
+ m_n=[a^n]f-[a^{n+2}]f.
+ \label{eq:XIB5-finite-diff}
+\end{equation}
+Apply this operation separately in the three variables. At a fixed $t$ degree, the coefficient of $\chi_n(a)\chi_m(b)\chi_\ell(c)$ is
+\begin{equation}
+ m_{nm\ell}=\sum_{\epsilon_1,\epsilon_2,\epsilon_3=0}^1
+ (-1)^{\epsilon_1+\epsilon_2+\epsilon_3}
+ [a^{n+2\epsilon_1}b^{m+2\epsilon_2}c^{\ell+2\epsilon_3}]F.
+ \label{eq:XIB5-extract}
+\end{equation}
+This extraction acts on the actual product \eqref{eq:XIB5-T2}, not on an already diagonal array. For all 64 label triples $0\leq n,m,\ell\leq3$, its expansion through $t^6$ is zero unless all three labels agree. The surviving series include
+\begin{equation}
+ \begin{aligned}
+ C_0&=1-t^4-t^6+O(t^8),&C_1&=t-t^3+O(t^7),\\
+ C_2&=t^2-t^4-t^6+O(t^8),&C_3&=t^3-t^5+O(t^7).
+ \end{aligned}
+ \label{eq:XIB5-Cexamples}
+\end{equation}
+The displayed remainders state only the retained finite orders. Separately, expanding independently assembled $\mathcal I_V$ and $K$ gives the metric \eqref{eq:XIB5-metric} through $t^6$ for labels zero through three. These calculations test both the dressing and the diagonal coefficient, rather than merely substituting the identity one seeks to check.
+
+Insert \eqref{eq:XIB5-diagonalT} twice into the four-point sewing. The metric contracts the two internal labels,
+\begin{equation}
+ \mathcal I_{0,4}(t;a,b,c,d)=K(a)K(b)K(c)K(d)
+ \sum_{n\geq0}C_n(t)^2\chi_n(a)\chi_n(b)\chi_n(c)\chi_n(d).
+ \label{eq:XIB5-fourdiag}
+\end{equation}
+This expression treats all four external labels symmetrically. At unit fugacities, $K(t;1)=P^{-3}$, and $\chi_n(1)=n+1$. Therefore
+\begin{equation}
+ \mathcal I_{0,4}(t;1,1,1,1)
+ =P^{-10}\sum_{n\geq0}\frac{(n+1)^4q_S^n}{(1-q_S^{n+1})^2}.
+ \label{eq:XIB5-scalar}
+\end{equation}
+The power $-10$ follows from four $K$ factors and two numerator factors $P$, so it also tests normalization. Expansion gives \eqref{eq:XIB5-unflavored} without gauge-weight multiplication.
+
+The same algebra organizes a stable untwisted $A_1$ surface with genus $g$ and $s$ regular maximal punctures. Let the number of pants be $p=2g-2+s>0$. Each internal metric identifies labels, yielding the sourced expression
+\begin{equation}
+ \mathcal I_{g,s}=\sum_{n\geq0}C_n(t)^p\prod_{i=1}^s\psi_n(t;a_i),\qquad p>0.
+ \label{eq:XIB5-general}
+\end{equation}
+This is the zero-area $q$-deformed Yang--Mills organization of the Schur index, with the scalar normalization retained. Its puncture space has infinitely many labels. We are using an infinite-dimensional sewing algebra, rather than asserting the literal finite-dimensional Atiyah TQFT axioms. It is also a different two-dimensional structure from the Liouville theory in AGT and from the chiral algebra of the next chapter.
+
+The formal cutoff is exact. Since $C_n=t^n$ times a series of constant term one and all $K$ factors have nonnegative valuation,
+\begin{equation}
+ \operatorname{val}_t(C_n^p)=pn,\qquad
+ [\mathcal I_{g,s}]_{\leq t^L}\text{ needs only }n\leq\lfloor L/p\rfloor.
+ \label{eq:XIB5-cutoff}
+\end{equation}
+For a trinion at $L=6$, the largest mode is six. For a four-punctured sphere it is three. The latter boundary contributes $t^6\prod_i\chi_3(a_i)$ with nonzero leading coefficient; omitting it changes the result. Adding mode four cannot change any coefficient through $t^6$. If we instead raise the four-point cutoff to $L=8$, mode four must be retained. This is a changed-input rule derived from valuation, not from numerical smallness. The unpunctured torus has $p=0$, so this argument supplies no finite cutoff for it. Unstable caps and cylinders also require their own definitions.
+
+Formal power series require no analytic convergence, because each retained coefficient involves finitely many modes and letter factors. To interpret the contour analytically, choose a branch $t^2=q_S$ with $|t|<1$, the unit gauge contour, and initially unit-modulus external fugacities. More generally put $R_i=\max(|a_i|,|a_i|^{-1})$. A sufficient common neighborhood for both four-point channels obeys
+\begin{equation}
+ \begin{gathered}
+ |t|R_iR_j<1\quad\text{for pairs used in either channel},\\
+ |q_S|R_i^2<1,\qquad |q_S|R_aR_bR_cR_d<1.
+ \end{gathered}
+ \label{eq:XIB5-domain}
+\end{equation}
+The character and coefficient obey the estimates
+\begin{equation}
+ |\chi_n(a)|\leq(n+1)R_a^n,\qquad
+ |C_n(t)|\leq\frac{|P(q_S)|\,|t|^n}{1-|q_S|}.
+\end{equation}
+The first follows by bounding each of the $n+1$ weights separately; the second uses $|1-q_S^{n+1}|\geq1-|q_S|$. The remaining puncture factors are bounded on the compact gauge contour under the strict leg bounds. Thus the trinion and four-point sums have geometric majorants, up to finite constants,
+\begin{equation}
+ \sum_{n\geq0}(n+1)^3(|t|R_iR_j)^n,\qquad
+ \sum_{n\geq0}(n+1)^4(|q_S|R_aR_bR_cR_d)^n.
+\end{equation}
+Each converges when its ratio is strictly less than one. The matter products have convergent geometric majorants under the same pair bounds.
+
+The pair bounds control matter products and uniform trinion sums on the contour. The leg bounds control $K$; the last bound controls the four-point representation sum. In that neighborhood one may integrate term by term by dominated convergence. At external unit modulus every bound follows from $|t|<1$. Beyond it, pole crossings and contour changes require separate analysis. Roots of unity and $q_S\to1$ are excluded here. The rational flavor substitutions in the previous section remain legitimate finite polynomial evaluations even when these analytic bounds fail.
+
+We have thus obtained both a direct finite gauge calculation and a diagonal organization of sewing. The protected trace, localization, class-S frame identification and full trinion identity provide the physical and analytic premises. The finite coefficient calculation tests their concrete consequences with labeled punctures. The next chapter changes the question again, identifying the Schur operators with states of a chiral algebra and supplying a new dictionary for the same series.
+
+\section*{Exercises}
+\label{sec:XIB5-exercises}
+
+The public problems below distinguish calculable algebra from written physical arguments. For benchmark submissions, see \texttt{benchmark/PROTOCOL.md}. Use exact rational expressions and coefficient arrays for the finite answers. Include the requested written arguments.
+
+\begin{enumerate}
+\item \textbf{Selecting letters.} For the four rows of \eqref{eq:XIB5-charges} and the vector scalar $(1,0,0,0,-1)$, calculate $(\delta_L,\delta_R,E-R)$ in that order. Expand the half-hyper and vector letters through $t^5$. Derive their rational forms by summing the derivative towers. Explain why adding the two kernel equations fixes $E$ and why a signed index is not a degeneracy count. Submit the five charge triples and the two arrays in increasing degree starting at degree zero.
+\item \textbf{Which singlets?} Compute the $6\times6$ matrix $\int d\mu\,\chi_n\chi_m$ for $0\leq n,m\leq5$ from full Haar constant terms. Separately compute the singlet multiplicities of $\mathbf2^{\otimes4}$ and $\operatorname{Sym}^2(4\mathbf2)$. Repeat the full and reduced projection on $z^2$ and explain their difference. Explain why a $U(1)$ projection fails on the adjoint. Submit the pairing matrix, the two counts, and the two values for $z^2$.
+\item \textbf{A free trinion.} Derive \eqref{eq:XIB5-T2low} by exponentiating the logarithm. Recover the quadratic and cubic character decompositions with three independent flavor variables. Submit the dimensions through $t^3$, then the same coefficients at $(a,b,c)=(2,3,5)$ as exact rationals. Explain the derivative contribution at $t^3$ and translate the $K/P$ leg convention to our normalization. Merely substituting one for every fugacity does not establish the character decomposition.
+\item \textbf{Two labeled channels.} Construct both pairings in \eqref{eq:XIB5-channels} through $q_S^2$ using letter weights and normalized Haar projection. Submit the coefficient of $q_S$ as a Laurent expression in $a,b,c,d$, and the arrays of coefficients through $q_S^2$ at $(2,3,5,7)$ and $(3/2,4/3,5/4,6/5)$, separately for each channel. Keep the labels fixed. Explain why equal unflavored dimensions cannot detect a miswired flavor leg and what a finite match says about the sourced same-theory identification.
+\item \textbf{Extracting the algebra.} Divide the direct $T_2$ expansion by three separately expanded $K$ factors through $t^4$. Use \eqref{eq:XIB5-extract} to determine all 27 triples with labels $0,1,2$. Submit their coefficient arrays and the metric matrix for labels $0,1,2,3$ through $t^4$. Prove the valuation cutoff and give the maximum mode for $(p,L)=(1,6),(2,6),(2,8)$. Identify a specific contribution lost by cutting the four-point sum one mode too early. Explain why $p=0$ evades the argument.
+\item \textbf{Where sewing converges.} Give sufficient bounds for uniform convergence of the matter factors, puncture factors and four-point representation sum on the unit gauge contour. Apply them first to unit-modulus flavor fugacities, then to $(2,3,5,7)$ and a sufficiently small positive $|t|$. Explain why a formal substitution needs no such choice. Distinguish the protected-trace premise, the analytic trinion identity, the finite coefficient equality and the physical class-S interpretation. State what further work is needed to continue through a pole crossing. This exercise is wholly written.
+\end{enumerate}
+
+\section*{Sources and scope}
+
+\noindent\textcolor{blue}{\S1.} The protected trace and deformation invariance are physical inputs \texttt{BPS:1/4|idx} under the unitary discrete radial-trace assumptions stated in the text. The fraction labels the protected sector, not the exact preserved fraction of every contributing state. The letter calculation \texttt{MATH} is conditional on the retained field content. The Cartan frame and charge tables are those of \cite{GRRYMacdonald2011}, printed pp.~5--8, Tables~1--2, (2.2)--(2.11), and the Schur specialization on p.~14, (4.12)--(4.14). The variable called $t$ there is $u$ in our generic-letter formulas. The present $t^2=q_S$ is independent of earlier instanton and plumbing parameters.
+
+\medskip\noindent\textcolor{blue}{\S2.} The finite character and Haar calculation \texttt{MATH} includes labels zero through five. The gauging prescription is a physical localization premise \texttt{BPS:1/4|idx}. Its metric is given in \cite{GRRYIndex2011}, printed pp.~1--2, (4)--(8), and \cite{GRRYMacdonald2011}, pp.~9--11, (3.1)--(3.12). The compact $SU(2)$ group, liftable backgrounds and separately inserted vector factor are retained assumptions.
+
+\medskip\noindent\textcolor{blue}{\S3.} The displayed series are finite expansions \texttt{MATH}. We use the cited derivation of the all-order $A_1$ identity \texttt{MATH}. The $T_2$ and $q$-dimension normalizations are in \cite{GRRYIndex2011}, (9)--(12). The alternative leg convention and analytic pole/residue argument occur in \cite{GRRYMacdonald2011}, (6.11) and Appendix~E, printed pp.~50--51, (E.1)--(E.12). That appendix supplies an outlined analytic argument; no independent analytic uniqueness proof is added. The finite fully flavored trinion comparison stops at $t^6$.
+
+\medskip\noindent\textcolor{blue}{\S4.} The finite coefficient calculations \texttt{MATH} assume the stated letters and gauging prescription. The two-channel comparison covers 820 nonzero Laurent monomials through $q_S^3$, and the unflavored series separately reaches $q_S^5$. Euler products and logarithmic recurrence differ, but share the weight generator and normalized projector. Their finite agreement is not an all-order crossing or S-duality proof. The physical two-frame premise is inherited from the $A_1$ class-S construction of XVI.3. The first coefficient supplies a Lie-algebra branching, without selecting a global flavor form.
+
+\medskip\noindent\textcolor{blue}{\S5.} The metric, extracted-character and cutoff calculations \texttt{MATH} include the stated conditional convergence estimates. The finite comparison treats sixteen metric pairs and 64 extracted trinion triples through $t^6$. The zero-area $q$-Yang--Mills sewing prescription \texttt{BPS:1/4|idx} is given in \cite{GRRYIndex2011}, (13); its four-dimensional interpretation retains the trace and class-S premises. Stable regular untwisted $A_1$ surfaces with $2g-2+s>0$ are the scope of the valuation argument. No cap, unstable surface, unpunctured-torus cutoff, root-of-unity or $q_S\to1$ extension is supplied. The index is distinct from both the AGT conformal block and a Higgs-branch Hilbert series. The auxiliary discussion of trace scope in \cite{PanPeelaers2021}, introduction p.~2, imports no closed-form calculation.
+
+\medskip The local conventions fix the Schur trace, charge frame, highest-weight labels, normalized Haar measure, half-hyper multiplicity and puncture normalization.
+
+\printbibliography[heading=subbibliography]

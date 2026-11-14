@@ -1,0 +1,561 @@
+\chapter{The Omega background and instanton sums}
+\label{ch:XIB2}
+
+Instantons contribute holomorphic terms to the low-energy action of a four-dimensional $\mathcal N=2$ gauge theory. Their position, size and gauge orientation make a direct integral over instantons difficult. The Omega background replaces this integral by an equivariant integral. Rotations of the two complex planes resolve the calculation into isolated configurations. The answer is a sum of rational functions, one for each pair of Young diagrams.
+
+Our aim is to compute that sum through two instantons for the four-flavor $SU(2)$ frame introduced in XVI.3. The first task is to determine the weights of the fluctuations around an instanton. The second is to attach the matter weights with the correct mass convention. Only then can we extract the connected logarithm and compare it with an undeformed holomorphic quantity. A complete calculation involves just two one-instanton configurations and five two-instanton configurations, but already distinguishes several physically different normalizations.
+
+We assume familiarity with complex quotients, supersymmetric localization and the Coulomb branch. The localization prescription, its resolved framed instanton space and its low-energy interpretation are physical inputs. We will derive the finite equivariant weights and coefficients that follow from them. Throughout, $(a_1,a_2)=(a,-a)$ with $a\ne0$. These are parameters in the localization convention. Their relation to the geometric periods of XVI.4 requires a further normalization choice. The auxiliary $U(2)$ presentation used here also requires an abelian normalization before it supplies the series needed in XVII.3.
+
+\section{Rotations, fixed points and the ADHM complex}
+\label{sec:XIB2-adhm}
+
+How can a continuous space of instantons reduce to a finite calculation at fixed instanton number? Write Euclidean space as $\mathbb C^2$ with coordinates $z_1,z_2$. The two rotation parameters $\epsilon_1,\epsilon_2$ enter the equivariant action through
+\begin{equation}
+ (z_1,z_2)\longmapsto(e^{t\epsilon_1}z_1,e^{t\epsilon_2}z_2),
+ \qquad \epsilon_+=\epsilon_1+\epsilon_2,\qquad p=\epsilon_1\epsilon_2.
+ \label{eq:XIB2-rotation}
+\end{equation}
+Here $t$ is a formal group parameter. The $\epsilon_i$, $a$ and all masses have mass dimension one. The supersymmetry used for localization squares to a combination of the rotation generators $J_i$ and a gauge transformation,
+\begin{equation}
+ Q_\Omega^2=\epsilon_1J_1+\epsilon_2J_2+\delta_{\rm gauge}(a).
+ \label{eq:XIB2-supercharge}
+\end{equation}
+This equivariant algebra is sufficient for the calculation below. It does not specify a complete curved-space metric. The instanton sector is a protected sector of the underlying theory; a generic deformation need not preserve four untwisted supercharges.
+
+The ADHM description uses a complex vector space $V_0$ of dimension $k$ and a framing space $W_0$ of dimension $N$. Two maps $B_1,B_2$ lie in $\operatorname{End}V_0$, while $I\colon W_0\to V_0$ and $J\colon V_0\to W_0$. The complex equation and complexified gauge quotient are
+\begin{equation}
+ [B_1,B_2]+IJ=0,\qquad
+ (B_1,B_2,I,J)\big/GL(V_0).
+ \label{eq:XIB2-ADHM-equation}
+\end{equation}
+A stability condition and a resolved, or noncommutative, regulator give the smooth framed space to which localization is applied. At a stable point, the deformation complex removes one gauge variation and one complex relation for each element of $\operatorname{End}V_0$. Thus
+\begin{equation}
+ \dim_{\mathbb C}T=2k^2+2kN-k^2-k^2=2kN=4k\quad(N=2).
+ \label{eq:XIB2-dimension}
+\end{equation}
+The subtraction of the moment-map relation matters. Dropping it would leave $k^2$ extra directions. At $k=2,N=2$ the resulting count would be $12$ instead of $8$. A quotient of singular, unstable data need not admit this tangent-space interpretation.
+
+To determine each fluctuation weight, let $t_i=e^{\epsilon_i}$ and introduce dual characters $V,W$. The actual ADHM spaces carry characters $V_0=V^*$ and $W_0=W^*$. At a fixed point labeled by two diagrams $Y_1,Y_2$, define
+\begin{equation}
+ W=e^a+e^{-a},\qquad
+ V=\sum_{\alpha=1}^2\ \sum_{(i,j)\in Y_\alpha}
+       e^{a_\alpha+(i-1)\epsilon_1+(j-1)\epsilon_2}.
+ \label{eq:XIB2-VW}
+\end{equation}
+The dual convention fixes the orientation of the framing maps. In particular $I$ has character $V^*W$, and $J$ has character $t_1t_2W^*V$. The two $B$ maps, gauge quotient and complex relation then give
+\begin{align}
+ T&=V^*W+t_1t_2W^*V+(t_1+t_2-1-t_1t_2)V^*V,
+ \label{eq:XIB2-character}\\
+  &=V^*W+t_1t_2W^*V-(1-t_1)(1-t_2)V^*V.
+ \notag
+\end{align}
+A character is a signed sum before cancellation. After cancellation at the resolved fixed points considered here it becomes a sum of $4k$ positive multiplicities. An exponential $e^w$ denotes a tangent direction of additive weight $w$.
+
+For one box in the first color, $V=e^a$ and $V^*V=1$. We can see every cancellation explicitly,
+\begin{align}
+ V^*W&=1+e^{-2a},&t_1t_2W^*V&=t_1t_2(1+e^{2a}),
+ \label{eq:XIB2-one-framing}\\
+ T_{(\Box,\varnothing)}
+ &=1+e^{-2a}+t_1t_2(1+e^{2a})-1+t_1+t_2-t_1t_2
+ \notag\\
+ &=t_1+t_2+e^{-2a}+e^{2a+\epsilon_+}.
+ \label{eq:XIB2-one-character}
+\end{align}
+The four weights are $\epsilon_1,\epsilon_2,-2a,2a+\epsilon_+$. Their product is the equivariant Euler class,
+\begin{equation}
+ D_{(\Box,\varnothing)}=-p(2a)(2a+\epsilon_+).
+ \label{eq:XIB2-one-denominator}
+\end{equation}
+There is no absolute value in this expression. Localization uses a complex oriented Euler class, so its signs affect the answer. Replacing $a$ by $-a$ gives the second one-box configuration. The weights occur in pairs $w,\epsilon_+-w$, reflecting the equivariant symplectic form.
+
+\begin{figure}[htbp]
+\centering\input{chapter-XVII.2/figures/rotations.tex}
+\caption{The rotation torus acts on the two coordinate planes. Below it, the ADHM deformation complex subtracts gauge directions and the complex moment-map relation from the variations of $B_1,B_2,I,J$. Its middle cohomology supplies the tangent weights.}
+\label{fig:XIB2-rotations}
+\end{figure}
+
+The framing character remembers the Coulomb parameters even after all positions have been localized to the origin. Figure~\ref{fig:XIB2-rotations} separates the spacetime action from this internal deformation complex. In the next section the same tangent character will become a product over boxes. This is the step that lets us compute the instanton expansion needed for the protected structures of XVII.3.
+
+\section{From monomial ideals to Young diagrams}
+\label{sec:XIB2-partitions}
+
+The character calculation is finite, but repeated expansion becomes cumbersome. We want a product formula that retains its individual weights. A torus-fixed monomial ideal leaves a downward-closed set of monomials in the quotient. If $z_1^{i-1}z_2^{j-1}$ remains, every divisor remains. Such a set is a Young diagram. Write a partition as $Y=(Y_1\geq Y_2\geq\cdots)$, with box coordinates satisfying $1\leq j\leq Y_i$. For a box $s=(i,j)$ define
+\begin{equation}
+ A_Y(s)=Y_i-j,\qquad L_W(s)=W_j^T-i,
+ \qquad \phi_\alpha(s)=a_\alpha+(i-1)\epsilon_1+(j-1)\epsilon_2.
+ \label{eq:XIB2-armleg}
+\end{equation}
+Here $W_j^T=\#\{i\mid W_i\geq j\}$ is the height of column $j$ of $W$, equivalently the length of row $j$ of $W^T$. The leg is measured in the other diagram and may be negative. For example, a box in row $i=1$ compared with the empty diagram has $L_\varnothing=-1$. Setting that leg to zero changes the off-diagonal weights.
+
+The product form of the tangent character assigns two weights for every ordered pair of colors and every occupied box,
+\begin{align}
+ E_{\alpha\beta}(s)&=a_\alpha-a_\beta
+   -\epsilon_1L_{Y_\beta}(s)+\epsilon_2\bigl(A_{Y_\alpha}(s)+1\bigr),
+ \label{eq:XIB2-E}\\
+ D_{Y_1,Y_2}&=\prod_{\alpha,\beta=1}^2\prod_{s\in Y_\alpha}
+ E_{\alpha\beta}(s)\bigl(\epsilon_+-E_{\alpha\beta}(s)\bigr),
+ \qquad z_{\rm vec}=D_{Y_1,Y_2}^{-1}.
+ \label{eq:XIB2-vector}
+\end{align}
+For one occupied box in the first color the same-color pair is $\epsilon_2,\epsilon_1$. Against the empty second diagram it is $2a+\epsilon_+,-2a$. Thus this formula reproduces \eqref{eq:XIB2-one-denominator}, including its sign.
+
+At total size two the two boxes can occupy one color as a row or a column, or occupy both colors separately. The complete list is
+\begin{equation}
+ ((2),\varnothing),\quad ((1,1),\varnothing),\quad
+ ((1),(1)),\quad (\varnothing,(2)),\quad(\varnothing,(1,1)).
+ \label{eq:XIB2-five}
+\end{equation}
+Figure~\ref{fig:XIB2-five} depicts these five configurations. Our horizontal displacement is $\epsilon_2$, and our vertical displacement is $\epsilon_1$. This assignment follows the algebraic box coordinates in \eqref{eq:XIB2-armleg}.
+
+\begin{figure}[htbp]
+\centering\input{chapter-XVII.2/figures/partitions.tex}
+\caption{The five colored fixed points at instanton number two. Blue boxes carry Coulomb parameter $+a$, red boxes carry $-a$. The empty small frames mark the unoccupied color. A row advances in the $\epsilon_2$ direction and a column advances in the $\epsilon_1$ direction.}
+\label{fig:XIB2-five}
+\end{figure}
+
+For the first row diagram the boxes are $(1,1)$ and $(1,2)$. Their arms are $1,0$, their same-color legs vanish, and both legs against the empty diagram equal $-1$. The resulting weights are
+\begin{align}
+ \mathcal W_{((2),\varnothing)}
+ =\{&2\epsilon_2,\epsilon_1-\epsilon_2,\epsilon_2,\epsilon_1,
+ \notag\\[-2pt]
+ &2a+\epsilon_1+2\epsilon_2,-2a-\epsilon_2,
+ 2a+\epsilon_+,-2a\}.
+ \label{eq:XIB2-row-weights}
+\end{align}
+They can also be obtained directly from the ADHM complex. Substituting $V=e^a(1+t_2)$ gives $V^*V=2+t_2+t_2^{-1}$ and
+\begin{align}
+ T_r={}&(1+t_2^{-1})(1+e^{-2a})
+       +t_1t_2(1+t_2)(1+e^{2a})
+ \notag\\
+ &-(1-t_1)(1-t_2)(2+t_2+t_2^{-1})
+ \label{eq:XIB2-row-character-before}\\
+ ={}&t_2^2+t_1t_2^{-1}+t_2+t_1
+       +e^{2a}t_1t_2^2+e^{-2a}t_2^{-1}
+       +e^{2a}t_1t_2+e^{-2a}.
+ \label{eq:XIB2-row-character-after}
+\end{align}
+The same-color $t_2^{-1}$ terms cancel, whereas the off-diagonal term $e^{-2a}t_2^{-1}$ remains. Reading the additive exponents gives precisely \eqref{eq:XIB2-row-weights}. All multiplicities are now positive, even though some additive weights can be negative. This calculation relates the monomial description directly to the eight tangent directions.
+
+For later use, set $b=2a$ and denote the row, column and mixed denominators by $D_r,D_c,D_m$. Multiplying the displayed weights gives all five denominators in a compact form,
+\begin{align}
+ D_r(a)&=2bp\epsilon_2(b+\epsilon_2)(\epsilon_1-\epsilon_2)
+             (b+\epsilon_+)(b+\epsilon_1+2\epsilon_2),
+ \label{eq:XIB2-Dr}\\
+ D_c(a)&=-2bp\epsilon_1(b+\epsilon_1)(\epsilon_1-\epsilon_2)
+             (b+\epsilon_+)(b+2\epsilon_1+\epsilon_2),
+ \label{eq:XIB2-Dc}\\
+ D_m(a)&=p^2(b^2-\epsilon_1^2)(b^2-\epsilon_2^2),
+ \label{eq:XIB2-Dm}\\
+ D_{\varnothing,(2)}&=D_r(-a),\qquad
+ D_{\varnothing,(1,1)}=D_c(-a).
+ \label{eq:XIB2-opposite}
+\end{align}
+The mixed denominator deserves a separate calculation. Both boxes now have arm and leg zero against either occupied diagram. Its eight weights are
+\begin{equation}
+ \mathcal W_{(\Box,\Box)}=
+ \{\epsilon_2,\epsilon_1,b+\epsilon_2,-b+\epsilon_1,
+ \epsilon_2,\epsilon_1,-b+\epsilon_2,b+\epsilon_1\}.
+ \label{eq:XIB2-mixed-weights}
+\end{equation}
+Their product gives \eqref{eq:XIB2-Dm}. In particular the mixed configuration cannot be recovered by doubling a same-color term. It includes interactions between the two occupied colors.
+
+Transposing a diagram exchanges rows and columns. Exchanging the two rotation planes at the same time gives
+\begin{equation}
+ D_r(a;\epsilon_1,\epsilon_2)
+ =D_c(a;\epsilon_2,\epsilon_1),\qquad
+ D_m(a;\epsilon_1,\epsilon_2)=D_m(a;\epsilon_2,\epsilon_1).
+ \label{eq:XIB2-transpose}
+\end{equation}
+Individual row and column expressions have poles at $\epsilon_1=\epsilon_2$. When a combined coefficient has a removable singularity, it must be combined before taking that limit. Throughout our examples parameters avoid the denominator hyperplanes. The box product now supplies the vector contribution. Matter will turn these denominators into the rational functions that enter the instanton sum.
+
+\section{Matter factors and the mass lift}
+\label{sec:XIB2-matter}
+
+A hypermultiplet changes the numerator of each fixed-point contribution. Its equivariant mass depends on how flavor rotations combine with the supersymmetry used in localization. We must therefore distinguish that parameter from a physical mass before asking for a massless theory.
+
+Use two anti-fundamentals of equivariant masses $\mu_1,\mu_2$ and two fundamentals of masses $\mu_3,\mu_4$. For a box of weight $\phi$, their combined matter polynomial is
+\begin{equation}
+ P(\phi)=(\phi+\mu_1)(\phi+\mu_2)
+             (\phi-\mu_3+\epsilon_+)(\phi-\mu_4+\epsilon_+).
+ \label{eq:XIB2-P}
+\end{equation}
+The first two factors have the opposite representation orientation from the last two. The centered supersymmetric mass convention is
+\begin{equation}
+ \mu_f=m_f+\frac{\epsilon_+}{2},\qquad
+ P(\phi)=\prod_{f=1}^2\left(\phi+m_f+\frac{\epsilon_+}{2}\right)
+ \prod_{f=3}^4\left(\phi-m_f+\frac{\epsilon_+}{2}\right).
+ \label{eq:XIB2-masslift}
+\end{equation}
+This half-epsilon lift is a sourced physical convention, rather than a conclusion from the finite combinatorial sum. It also occurs in the one-loop hypermultiplet determinants. In this convention representation conjugation acts as
+\begin{equation}
+ \mu\longmapsto\epsilon_+-\mu,
+ \qquad m\longmapsto-m,
+ \qquad \phi-(\epsilon_+-\mu)+\epsilon_+=\phi+\mu.
+ \label{eq:XIB2-conjugation}
+\end{equation}
+Figure~\ref{fig:XIB2-mass} shows the center of this reflection. At nonzero $\epsilon_+$, physical massless matter has $\mu=\epsilon_+/2$. Taking $\mu=0$ instead gives physical mass $-\epsilon_+/2$.
+
+\begin{figure}[htbp]
+\centering\input{chapter-XVII.2/figures/masses.tex}
+\caption{The affine equivariant mass line and its centered physical coordinate. The arbitrary displacement $u$ from the physical mass origin labels the pair $m=\pm u$. Conjugation reflects around $\mu=\epsilon_+/2$. The drawing represents the algebraic translation and reflection of complex parameters, rather than an ordering of real energies.}
+\label{fig:XIB2-mass}
+\end{figure}
+
+Let $Z_k$ denote the sum at instanton number $k$ and set $Z_0=1$. Each occupied box contributes one $P$ factor, so
+\begin{equation}
+ Z_k=\sum_{|Y_1|+|Y_2|=k}
+       \frac{\prod_{\alpha,s\in Y_\alpha}P(\phi_\alpha(s))}{D_{Y_1,Y_2}},
+ \qquad Z_{\rm inst}^{U(2)}=1+qZ_1+q^2Z_2+O(q^3).
+ \label{eq:XIB2-sum}
+\end{equation}
+The two one-box terms give a useful closed expression valid for generic masses,
+\begin{equation}
+ Z_1=-\frac{P(a)}{p(2a)(2a+\epsilon_+)}
+      -\frac{P(-a)}{p(-2a)(-2a+\epsilon_+)}.
+ \label{eq:XIB2-Z1}
+\end{equation}
+The five terms at the next order are equally explicit once the denominators are known,
+\begin{align}
+ Z_2={}&\frac{P(a)P(a+\epsilon_2)}{D_r(a)}
+       +\frac{P(a)P(a+\epsilon_1)}{D_c(a)}
+       +\frac{P(a)P(-a)}{D_m(a)}
+ \notag\\
+ &+\frac{P(-a)P(-a+\epsilon_2)}{D_r(-a)}
+       +\frac{P(-a)P(-a+\epsilon_1)}{D_c(-a)}.
+ \label{eq:XIB2-Z2}
+\end{align}
+Each numerator has dimension $4k$, canceling the dimension of the tangent denominator. Thus $Z_k$ and the four-flavor counting coordinate $q$ are dimensionless.
+
+We can now perform an asymmetric exact example, which tests more than a symmetric mass assignment. Choose
+\begin{align}
+ a&=\frac73,\qquad(\epsilon_1,\epsilon_2)=(2,3),\qquad
+ (m_1,m_2,m_3,m_4)=\left(\frac13,\frac25,-\frac47,\frac32\right),
+ \label{eq:XIB2-fixture}\\
+ (\mu_1,\mu_2,\mu_3,\mu_4)&=
+ \left(\frac{17}{6},\frac{29}{10},\frac{27}{14},4\right),
+ \label{eq:XIB2-fixturemu}\\
+ P(x)&=\left(x+\frac{17}{6}\right)\left(x+\frac{29}{10}\right)
+       \left(x+\frac{43}{14}\right)(x+1).
+ \label{eq:XIB2-fixtureP}
+\end{align}
+For the one-box configurations the elementary products are
+\begin{align}
+ P(a)&=\frac{1104809}{2268},& D_{\Box,\varnothing}&=-\frac{812}{3},
+ \label{eq:XIB2-fixtureoneplus}\\
+ P(-a)&=-\frac{527}{1890},&D_{\varnothing,\Box}&=\frac{28}{3}.
+ \label{eq:XIB2-fixtureoneminus}
+\end{align}
+Their quotient sum yields $Z_1=-114607/62640$. At the next order it is useful to keep the five contributions visible,
+\begin{equation}
+\begin{array}{c|r}
+ (Y_1,Y_2)&\text{contribution to }Z_2\\ \hline
+ (\varnothing,(2))&8853073/127008000\\
+ (\varnothing,(1,1))&-133331/9483264\\
+ ((1),(1))&-582234343/35054208000\\
+ ((2),\varnothing)&-96329401519/8713474560\\
+ ((1,1),\varnothing)&458012933467/38673936000
+\end{array}
+ \label{eq:XIB2-five-values}
+\end{equation}
+For example, the first entry follows from
+\begin{equation}
+ D_r(-a)=-\frac{2800}{9},\qquad
+ P(-a)P(-a+3)=-\frac{8853073}{408240}.
+ \label{eq:XIB2-firstrowproducts}
+\end{equation}
+Dividing gives the stated positive contribution. Summing all five gives
+\begin{equation}
+ Z_1=-\frac{114607}{62640},\qquad
+ Z_2=\frac{95920869631}{116021808000}.
+ \label{eq:XIB2-fixtureZ}
+\end{equation}
+Omitting the mixed-color term would change $Z_2$ by $582234343/35054208000$. This is a finite way to detect an incomplete enumeration.
+
+A second example changes both masses and the rotation ray,
+\begin{align}
+ a&=\frac{11}{4},\quad(\epsilon_1,\epsilon_2)=\left(\frac32,-\frac23\right),\quad
+ m=\left(2,-3,\frac45,\frac17\right),
+ \label{eq:XIB2-fixturetwo}\\
+ \mu&=\left(\frac{29}{12},-\frac{31}{12},\frac{73}{60},\frac{47}{84}\right),\quad
+ (Z_1,Z_2)=\left(\frac{26601}{37240},\frac{526266553}{980156800}\right).
+ \label{eq:XIB2-secondZ}
+\end{align}
+We can also hold the rotations at $(2,3)$ and compare two meanings of massless. Setting all physical masses to zero gives $\mu_f=5/2$, while setting all equivariant masses to zero omits the centered shift. The changed numerators and one-instanton coefficients are
+\begin{align}
+ P_{m=0}(a)&=\left(\frac{29}{6}\right)^4=\frac{707281}{1296},
+ &Z_1\big|_{m=0}&=-\frac{871}{432},
+ \label{eq:XIB2-centered-example}\\
+ P_{\mu=0}(a)&=a^2(a+5)^2=\frac{23716}{81},
+ &Z_1\big|_{\mu=0}&=\frac{2401}{783}.
+ \label{eq:XIB2-unshifted-example}
+\end{align}
+These are different finite-background assignments, even though their mass difference vanishes in the undeformed limit. Negative equivariant parameters cause no difficulty away from poles. Replacing $a$ by $-a$ permutes the colors, while exchanging $\epsilon_1,\epsilon_2$ transposes the diagrams. Both changes preserve the two summed coefficients in these examples. These finite sums prepare the normalization problem, but do not by themselves identify a conformal block.
+
+\section{Which partition function is being expanded?}
+\label{sec:XIB2-normalization}
+
+The instanton sum is only one part of a fixed-Coulomb-parameter partition function. Before comparing it with another protected object we must state which factors are included. In the source convention used here,
+\begin{equation}
+ Z_{\rm full}=Z_{\rm classical}Z_{\rm 1loop}Z_{\rm inst}^{U(2)},
+ \qquad Z_{\rm classical}=q^{-a^2/p},\qquad
+ q=e^{2\pi i\tau_{\rm UV}}.
+ \label{eq:XIB2-full}
+\end{equation}
+This specifies the instanton coordinate in a gauge-theory scheme. Its relation to a marked-curve coordinate in XVI.3 is an additional dictionary. We also keep fixed $a$ throughout; no Coulomb integral or sphere partition function is being evaluated.
+
+For clarity, we record the determinant convention needed for the mass lift. Write the regularized Barnes function as
+\begin{equation}
+ \gamma_\epsilon(x)=\log\Gamma_2(x+\epsilon_+\mid\epsilon_1,\epsilon_2).
+ \label{eq:XIB2-gamma}
+\end{equation}
+The sourced one-loop factors in this convention are
+\begin{align}
+ Z_{\rm 1loop}^{\rm vec}
+ &=\exp[-\gamma_\epsilon(2a-\epsilon_1)-\gamma_\epsilon(2a-\epsilon_2)],
+ \label{eq:XIB2-loopvec}\\
+ Z_{\rm 1loop}^{\rm anti}(\mu)
+ &=\prod_{\sigma=\pm1}\exp\gamma_\epsilon(-\sigma a+\mu-\epsilon_+),
+ \label{eq:XIB2-loopanti}\\
+ Z_{\rm 1loop}^{\rm fund}(\mu)
+ &=\prod_{\sigma=\pm1}\exp\gamma_\epsilon(\sigma a-\mu).
+ \label{eq:XIB2-loopfund}
+\end{align}
+Substituting $\mu=m+\epsilon_+/2$ centers both hypermultiplet arguments at a half-epsilon shift. The regularization and the allowed local counterterms are part of these formulas. A finite rational sum does not derive the infinite determinant.
+
+One elementary part of the undeformed determinant can be checked directly. On a chosen logarithm branch take
+\begin{align}
+ g(x)&=\frac{x^2}{2}\log x-\frac{3x^2}{4},\qquad
+ g'(x)=x\log x-x,
+ \label{eq:XIB2-primitive}\\
+ g''(x)&=\log x.
+ \label{eq:XIB2-primitivederivative}
+\end{align}
+The quadratic subtraction removes the extra $3/2$ that would appear on twice differentiating $x^2\log x/2$ alone. This local primitive is consistent with a logarithmic coupling; it fixes neither the full determinant nor its polynomial ambiguities.
+
+There is a separate abelian normalization in the four-flavor instanton series. Define paired mass coordinates and its exponent by
+\begin{align}
+ m_0&=\frac{\mu_1+\mu_2}{2},\quad\widetilde m_0=\frac{\mu_1-\mu_2}{2},\quad
+ m_1=\frac{\mu_3+\mu_4}{2},\quad\widetilde m_1=\frac{\mu_3-\mu_4}{2},
+ \label{eq:XIB2-pairedmasses}\\
+ \eta&=\frac{2m_0(\epsilon_+-m_1)}p,\qquad
+ Z_{U(1)}=(1-q)^\eta,\qquad Z_{\rm red}=(1-q)^{-\eta}Z_{\rm inst}^{U(2)}.
+ \label{eq:XIB2-strip}
+\end{align}
+The symbols $m_0,m_1$ here are paired equivariant coordinates, distinct from the four signed physical masses $m_f$ of the previous section. The factor has no $a$ dependence. Its removal is a choice of normalization in the AGT presentation, rather than a proof of a freely propagating decoupled $U(1)$ sector. In particular it is not the six-dimensional center discussed in XVI.1 or the neutral hypermultiplet of XVI.3.
+
+\begin{figure}[htbp]
+\centering\input{chapter-XVII.2/figures/normalization.tex}
+\caption{The fixed-Coulomb partition function and the two different separations used here. Removing classical and one-loop factors isolates the instanton series. Dividing its particular abelian factor gives $Z_{\rm red}$, the series whose comparison with a conformal block requires an independent calculation in XVII.3.}
+\label{fig:XIB2-normalization}
+\end{figure}
+
+The binomial expansion makes the first two normalization changes completely explicit,
+\begin{align}
+ (1-q)^{-\eta}&=1+\eta q+\frac{\eta(\eta+1)}2q^2+O(q^3),
+ \label{eq:XIB2-binomial}\\
+ Z_{\rm red}&=1+qR_1+q^2R_2+O(q^3),\qquad R_1=Z_1+\eta,
+ \label{eq:XIB2-R1}\\
+ R_2&=Z_2+\eta Z_1+\frac{\eta(\eta+1)}2.
+ \label{eq:XIB2-R2}
+\end{align}
+For \eqref{eq:XIB2-fixture}, $\eta=817/420$. Substituting \eqref{eq:XIB2-fixtureZ} yields
+\begin{equation}
+ R_1=\frac{50699}{438480},\qquad
+ R_2=\frac{15350739781}{116021808000}.
+ \label{eq:XIB2-firstreduced}
+\end{equation}
+This is a convolution, so subtracting a constant from $Z_2$ alone cannot remove the factor. For the second example $\eta=-23/2520$ and the same operation gives
+\begin{equation}
+ R_1=\frac{23635}{33516},\qquad
+ R_2=\frac{20875493677}{39696350400}.
+ \label{eq:XIB2-secondreduced}
+\end{equation}
+The sign of the exponent is visible already at order $q$.
+
+A useful flavor test reflects $m_0\mapsto\epsilon_+-m_0$ while holding $\widetilde m_0,m_1,\widetilde m_1$ fixed. In the first example the original pair and the reflected pair are
+\begin{equation}
+ (\mu_1,\mu_2)=\left(\frac{17}{6},\frac{29}{10}\right)
+ \longmapsto\left(\frac{21}{10},\frac{13}{6}\right).
+ \label{eq:XIB2-puncturereflection}
+\end{equation}
+The raw coefficient changes from $-114607/62640$ to $-584053/438480$. Applying the corresponding exponent to each series gives instead
+\begin{equation}
+ (R_1',R_2')=(R_1,R_2)
+ =\left(\frac{50699}{438480},\frac{15350739781}{116021808000}\right).
+ \label{eq:XIB2-reflection-result}
+\end{equation} The same comparison holds at the second example. Thus traceless Coulomb parameters alone have not supplied the desired flavor symmetry. Figure~\ref{fig:XIB2-normalization} displays the required extra step. The proposed identification of the resulting series with a Virasoro block is a source correspondence. The independent block calculation belongs to XVII.3.
+
+\section{The connected logarithm and the undeformed limit}
+\label{sec:XIB2-limit}
+
+Why does the low-energy holomorphic quantity involve $\log Z$, rather than $Z$? Disconnected instanton contributions exponentiate. At two instantons their product contains the square of the one-instanton pole. Expanding the logarithm removes precisely this contribution,
+\begin{align}
+ \log(1+x)&=x-\frac{x^2}{2}+O(x^3),\qquad x=qZ_1+q^2Z_2,
+ \label{eq:XIB2-logexpand}\\
+ \log Z_{\rm inst}&=qZ_1+q^2C_2+O(q^3),\qquad
+ C_2=Z_2-\frac{Z_1^2}{2}.
+ \label{eq:XIB2-connected}
+\end{align}
+We choose the local convention
+\begin{equation}
+ \mathcal F_{\rm loc,inst}=-\lim_{\epsilon_1,\epsilon_2\to0}
+ p\log Z_{\rm inst},
+ \label{eq:XIB2-Floc}
+\end{equation}
+with limits taken coefficientwise in $q$. The sourced low-energy interpretation attaches to this undeformed protected quantity. We will compute two coefficients along two nonsingular rays, at fixed $a\ne0$ and fixed physical masses. This does not assert a uniform all-order limit.
+
+First take physical massless four-flavor matter on the ray $(\epsilon_1,\epsilon_2)=(h,-h)$. Here $\epsilon_+=0$, so $\mu_f=0$ and $P(x)=x^4$. The one-instanton expression reduces to
+\begin{equation}
+ Z_1=\frac{a^2}{2h^2},\qquad
+ C_2=\frac{a^2(26a^4-13a^2h^2+2h^4)}
+                 {8h^2(4a^2-h^2)^2}.
+ \label{eq:XIB2-antiray}
+\end{equation}
+Multiplying by $-p=h^2$ now gives finite coefficients,
+\begin{equation}
+ h^2Z_1=\frac{a^2}{2},\qquad
+ \lim_{h\to0}h^2C_2=\frac{26a^6}{8\cdot16a^4}
+                   =\frac{13a^2}{64}.
+ \label{eq:XIB2-antiraylimit}
+\end{equation}
+The cancellation can also be read as a Laurent expansion,
+\begin{equation}
+ Z_2=\frac{a^4}{8h^4}+\frac{13a^2}{64h^2}+O(1),\qquad
+ \frac{Z_1^2}{2}=\frac{a^4}{8h^4}.
+ \label{eq:XIB2-disconnected}
+\end{equation}
+Taking $h^2Z_2$ would retain a divergent $a^4/(8h^2)$. Subtracting $Z_1^2$ instead of $Z_1^2/2$ would also leave a pole, with the opposite leading sign.
+
+We next change the ray to $(h,2h)$. Keeping physical masses zero now requires $\mu_f=3h/2$, not $\mu_f=0$. The one-instanton coefficient and the leading connected terms become
+\begin{align}
+ Z_1&=-\frac{a^2}{4h^2}-\frac{27}{16},\qquad
+ \frac{Z_1^2}{2}=\frac{a^4}{32h^4}+\frac{27a^2}{64h^2}+O(1),
+ \label{eq:XIB2-positiverayone}\\
+ Z_2&=\frac{a^4}{32h^4}+\frac{41a^2}{128h^2}+O(1),\qquad
+ C_2=-\frac{13a^2}{128h^2}+O(1).
+ \label{eq:XIB2-positiveraytwo}
+\end{align}
+Multiplication by $-p=-2h^2$ reproduces the same answer,
+\begin{equation}
+ \mathcal F_{\rm loc,inst}^{N_f=4,m=0}
+ =a^2\left(\frac q2+\frac{13q^2}{64}\right)+O(q^3).
+ \label{eq:XIB2-masslessF}
+\end{equation}
+The two rays illustrate why the mass lift must precede the limit. They also distinguish the connected finite part from a cancellation special to $\epsilon_+=0$.
+
+There is an independent elliptic-series comparison in the source coupling chart. The source uses the nome $Q=e^{2\pi i\tau_{\rm IR}}$ and the modular relation $q=\lambda(2\tau_{\rm IR})$. Write $\lambda_{\rm nome}(Q)$ for this function expressed in the nome. The theta ratio supplies the relation
+\begin{align}
+ q=\lambda_{\rm nome}(Q)&=16Q\frac{(1+Q^2+O(Q^6))^4}{(1+2Q+O(Q^4))^4}
+ \notag\\
+ &=16Q-128Q^2+704Q^3+O(Q^4).
+ \label{eq:XIB2-lambda}
+\end{align}
+To invert it, write $Q=c_1q+c_2q^2+c_3q^3+O(q^4)$. Comparing successive coefficients gives
+\begin{align}
+ 16c_1&=1,\qquad16c_2-128c_1^2=0,
+ \label{eq:XIB2-invertone}\\
+ 16c_3-256c_1c_2+704c_1^3&=0,\qquad
+ Q=\frac q{16}+\frac{q^2}{32}+\frac{21q^3}{1024}+O(q^4).
+ \label{eq:XIB2-inverttwo}
+\end{align}
+The logarithm then gives
+\begin{equation}
+ \log\frac{16Q}{q}
+ =\log\left(1+\frac q2+\frac{21q^2}{64}+O(q^3)\right)
+ =\frac q2+\frac{13q^2}{64}+O(q^3).
+ \label{eq:XIB2-thetalog}
+\end{equation}
+The coefficient $13/64$ follows from $21/64-(1/2)^2/2$. This reproduces the two numbers in \eqref{eq:XIB2-masslessF} by series reversion. Interpreting this elliptic chart as the massless infrared coupling uses the source relation $q=\lambda(2\tau_{\rm IR})$. It does not identify our $a$ with an absolutely normalized period of XVI.4.
+
+\begin{figure}[htbp]
+\centering\input{chapter-XVII.2/figures/limits.tex}
+\caption{Two finite calculations yield the massless coefficients $1/2,13/64$. The instanton route combines all diagrams and removes disconnected contributions before taking the rotation limit. The elliptic route reverses the specified theta-series chart. The heavy-flavor limit is a separate coefficientwise operation at fixed equivariant parameters.}
+\label{fig:XIB2-limits}
+\end{figure}
+
+Changing the matter content provides another useful comparison. For the pure sum every box has numerator one, and the counting parameter $q_{\rm pure}$ has mass dimension four. On $(h,-h)$ the first connected coefficients are
+\begin{equation}
+ Z_1^{\rm pure}=\frac{1}{2a^2h^2},\qquad
+ C_2^{\rm pure}=\frac{10a^2-h^2}{8a^4h^2(4a^2-h^2)^2}.
+ \label{eq:XIB2-pureconnected}
+\end{equation}
+The same logarithmic limit, also reproduced on $(h,2h)$, gives
+\begin{equation}
+ \mathcal F_{\rm loc,inst}^{\rm pure}
+ =\frac{q_{\rm pure}}{2a^2}+\frac{5q_{\rm pure}^2}{64a^6}+O(q_{\rm pure}^3).
+ \label{eq:XIB2-pureF}
+\end{equation}
+Both terms have mass dimension two. A separate rational-residue formula lets us recover the two coefficients without the Young-diagram sum. Define $S_\pm(x)=(x\pm2a)^{-2}$. Then
+\begin{align}
+ S_\pm(0)&=\frac1{4a^2},\qquad S_\pm''(0)=\frac{3}{8a^4},\qquad
+ \mathcal F_1^{\rm pure}=S_+(0)+S_-(0)=\frac1{2a^2},
+ \label{eq:XIB2-residueone}\\
+ \mathcal F_2^{\rm pure}
+ &=\frac14\sum_{\sigma=\pm}S_\sigma(0)S_\sigma''(0)
+       +\frac{2S_+(0)S_-(0)}{(2a)^2}
+ \notag\\
+ &=\frac{3}{64a^6}+\frac{1}{32a^6}=\frac{5}{64a^6}.
+ \label{eq:XIB2-residuetwo}
+\end{align}
+The residue formula is a sourced independent route to these finite coefficients. It does not determine the absolute physical prepotential or the normalization of $a_D$.
+
+Finally remove a heavy flavor at fixed nonzero rotation parameters. Set the second anti-fundamental mass to $\mu_2=H$. Every occupied box contributes $\phi+H$, and hence a $k$-box configuration has leading growth $H^k$. To retain a finite three-flavor coefficient choose
+\begin{align}
+ P_H(x)&=(x+\mu_1)(x+H)(x-\mu_3+\epsilon_+)(x-\mu_4+\epsilon_+),
+ \label{eq:XIB2-heavyP}\\
+ q_4&=\frac{q_3}{H},\qquad
+ \lim_{H\to\infty}q_4^kZ_k^{(4)}
+ =q_3^k\lim_{H\to\infty}H^{-k}Z_k^{(4)}=q_3^kZ_k^{(3)}.
+ \label{eq:XIB2-threshold}
+\end{align}
+This limit leaves one anti-fundamental and two fundamental factors. For the light parameters of \eqref{eq:XIB2-fixtureP}, we can derive the first coefficient using the cubic polynomial
+\begin{equation}
+ P_3(x)=\left(x+\frac{17}{6}\right)\left(x+\frac{43}{14}\right)(x+1),
+ \qquad
+ Z_1^{(3)}=\frac{P_3(a)}{-812/3}+\frac{P_3(-a)}{28/3}
+          =-\frac{5797}{14616}.
+ \label{eq:XIB2-heavyone}
+\end{equation}
+At order two the same five denominators in \eqref{eq:XIB2-Z2}, now with $P_3$ in each numerator, give
+\begin{equation}
+ Z_2^{(3)}=\frac{136263011}{1804783680}
+          =\lim_{H\to\infty}H^{-2}Z_2^{(4)}.
+ \label{eq:XIB2-heavytwo}
+\end{equation}
+The coefficients $Z_k^{(3)}$ have dimension $-k$, so $q_3$ has dimension one. Using $q_4=q_3/H^2$ instead would send both nonzero-instanton coefficients to zero. Figure~\ref{fig:XIB2-limits} keeps this threshold operation separate from the undeformed limit. It establishes coefficientwise decoupling through order two in the protected sum. A full finite-scale decoupling statement, or a relation to the geometric scale in XVI.9, needs further physical information.
+
+\section*{Take-home message}
+
+The instanton sum is determined by tangent Euler classes and matter weights. The dual ADHM character fixes their signs, while the five two-box configurations make the second coefficient complete. Physical massless matter requires the centered equivariant lift. An abelian convolution and a connected logarithm perform different operations on the resulting series. Keeping them distinct yields a usable normalization for XVII.3 and finite undeformed coefficients that can be compared with elliptic and rational-residue calculations.
+
+Before continuing, the reader should be able to reconstruct the four one-box weights, evaluate the row and mixed two-box terms, translate $m_f$ to $\mu_f$, and derive both convolution coefficients. The coefficient $13/64$ should be recoverable from the connected instanton limit and from the inverse theta series. The finite Omega background will also provide the starting point for the different, one-parameter limit studied in XVII.4.
+
+\section*{Exercises}
+
+Each exercise has finite algebraic outputs and a separately assessed written argument. Use complex equivariant parameters away from denominator hyperplanes. For benchmark submissions, see \texttt{benchmark/PROTOCOL.md}. Use the variable names \texttt{a,e1,e2,u,v,n,q,Q} specified by the exercise fields. The heavy mass $H$ occurs in the limiting argument, while the required finite answers contain no $H$. Algebraically equivalent rational expressions are accepted.
+
+\begin{enumerate}
+\item Starting with $V=e^a$ and $W=e^a+e^{-a}$, expand the tangent character and list its four additive weights. Give its complex dimension and the dimension obtained by dropping the complex moment-map relation at $k=2,N=2$. Expand the row character with $V=e^a(1+t_2)$ and explain the cancellation of negative multiplicities. In writing, state why stability and resolution are needed before calling this a tangent space.
+\item Enumerate all five colored pairs at total size two. Derive the mixed-color denominator and the row denominator in the first color. Give the two box weights entering the row matter numerator and express it in terms of $P(a)$ and $P(a+\epsilon_2)$. Explain in writing why a single two-box diagram cannot stand for the full two-instanton coefficient, and how transposition exchanges the two rotation parameters.
+\item At $a=7/3$, $(\epsilon_1,\epsilon_2)=(2,3)$ and physical masses $(1/3,2/5,-4/7,3/2)$, give the four equivariant masses, $P(a)$ and $P(-a)$, and the physical mass conjugate to $m_1=1/3$. At the changed assignment of physical massless matter with the same rotations, give $P(a)$ both for the correct lift and for the choice $\mu_f=0$. Explain in writing why these differ.
+\item For the first massive example compute $\eta,R_1,R_2$ and the reflected pair $(\mu_1',\mu_2')$. Repeat the convolution at symbolic $Z_1=u,Z_2=v$ and exponent $\eta=n$. In writing, distinguish an abelian normalization from a dynamical factorization statement, and explain why $a_1+a_2=0$ does not perform the convolution.
+\item Given a series $1+qu+q^2v$, compute its connected coefficient at order two. Reverse $q=16Q-128Q^2+704Q^3+O(Q^4)$ through order $q^3$ and give the two coefficients of $\log(16Q/q)$. Give the two massless and two pure coefficients of $\mathcal F_{\rm loc}$. In writing, diagnose the divergence caused by omitting the logarithm and explain what remains unspecified about physical period normalization.
+\item Remove $\mu_2=H$ at fixed light parameters of the first massive example. Give the required power $s$ in $q_4=q_3/H^s$, the first two three-flavor coefficients, and the mass dimension of $q_3$. State the limits of $H^{-1}Z_1^{(4)}$ and $H^{-2}Z_1^{(4)}$. In writing, explain why the per-box leading factor establishes a coefficientwise statement and does not alone prove a full QFT decoupling theorem.
+\end{enumerate}
+
+\section*{Sources and scope}
+
+\noindent\textcolor{blue}{\S1.}
+The protected instanton contribution has status $\mathrm{BPS}{:}1/2\vert\mathrm{holo}$, referring to the underlying instanton/F-term sector. Localization, framed boundary conditions, stability and the resolved regulator are sourced premises. The finite character and dimension calculations have status MATH at every $k\leq2$ fixed point used here. Sources are \cite{Nekrasov:2002qd}, arXiv:hep-th/0206161v1, pp.~2--5, (1.3)--(1.15), pp.~8--18, (2.2), (2.10)--(2.13), (3.1)--(3.19), with the explicit dual-character translation stated in the text. No general singular-quotient theorem is derived.
+
+\medskip\noindent\textcolor{blue}{\S2--3.}
+The enumeration, Euler products and per-box polynomial are MATH. The generic one-instanton expression and weight identities are exact; the two massive rational examples verify finite coefficients, rather than an all-mass or all-order physical identity. The physical mass lift is a source premise. \cite{Alday:2009aq}, arXiv:0906.3219v2, pp.~24--25, (B.3)--(B.11), supplies the vector and oriented matter convention; pp.~26--27, (B.22), (B.23), (B.27), (B.28), supplies the centered physical translation. These masses are not identified with geometric residues of XVI.4.
+
+\medskip\noindent\textcolor{blue}{\S4.}
+The abelian convolution and the stated finite reflection comparisons are MATH. The proposed correspondence with a Virasoro block has status CONJ$+$ as imported from \cite{Alday:2009aq}, pp.~8--9, (3.8)--(3.13), and p.~28, (C.1). No block coefficient is independently computed here. Classical and Barnes determinants, including regularization and counterterms, are source inputs from pp.~25--27, (B.14)--(B.28). Only the elementary primitive is differentiated here. No Coulomb measure or full correlator has been evaluated.
+
+\medskip\noindent\textcolor{blue}{\S5.}
+The connected limits along two rays, theta reversion, pure residue comparison and heavy threshold through order two have status MATH. Their low-energy F-term interpretation is sourced and has status $\mathrm{BPS}{:}1/2\vert\mathrm{holo}$. Sources are \cite{Alday:2009aq}, p.~7, (3.2), pp.~27--28, (B.29)--(B.31), for the massless source scheme, and \cite{Nekrasov:2002qd}, pp.~19--20, (3.22)--(3.24), for the pure residue formula. The coefficientwise heavy-flavor argument uses the per-box matter factor, with the scale interpretation motivated by pp.~3--4, (1.7)--(1.8), of the latter source. We choose $\mathcal F_{\rm loc}=-p\log Z$ before the limit\footnote{For the same $Z$, (3.2) of arXiv:0906.3219v2 gives $+h^2\log Z$ on $(h,-h)$, while (B.15) prints $+\epsilon_1\epsilon_2\log Z=-h^2\log Z$. These are opposite signs. We use the former, compatible with (B.16) and the positive instanton coefficients in (B.29). A quantity defined with $+p\log Z$ for this same series is $-\mathcal F_{\rm loc}$. Translating another source also requires its coupling and period conventions.}. No absolute house prepotential, $a_D$ or $c_{\rm SW}$ normalization is fixed. No full AGT correspondence, all-order limit or finite-scale decoupling theorem follows from these finite calculations.
+
+\printbibliography[heading=subbibliography]

@@ -1,0 +1,1082 @@
+\chapter{Several compact surfaces and the canonical-singularity program}
+\label{GE-IX-C-6-chapter}
+
+\section{Two surfaces and a shared curve}
+\label{GE-IX-C-6-opening}
+
+In the one-surface construction, an M2-brane wrapped on a curve
+gives a particle and an M5-brane wrapped on the compact surface gives
+a magnetic string. Their masses and tensions measure two different
+things: the area of a curve and the volume of a surface. What changes
+when there are two compact surfaces? Each supplies a Coulomb direction,
+but a curve shared by them can carry charge under both. Its area can
+vanish while the two surface volumes stay positive. Following this
+curve through zero area will show how two different resolutions
+describe adjacent regions of the same local geometry.
+
+We work in the local five-dimensional M-theory construction, with
+gravity decoupled as a premise and the background periods held fixed
+when differentiating the prepotential. We use units in which an
+M2-brane mass is its Kähler period. Our example is the toric geometry $Y^{3,0}$. It has a pure gauge
+chamber of algebra $\mathfrak{su}(3)$ and Chern--Simons level zero;
+$SU(3)_0$ will denote that gauge description. The global group and
+line operators would require a choice of boundary data. We will
+derive the chamber from an explicit fan, and then use a separate
+hypersurface example to see what compact surfaces can miss.
+
+The prerequisites are the wrapped M2/M5 interpretation and the signed
+intersection convention of the preceding chapters, together with elementary
+toric fans. The new operation is restriction to an intersecting pair of
+surfaces. It turns a threefold intersection into a calculation on a ruled
+surface. We will use it to compute the mixed couplings, reconstruct their
+gauge interpretation and decide which degeneration is actually reached.
+The same polygon will stay with us throughout the calculation, so each
+change of the cubic can be traced to a change of an effective curve.
+
+\section{The fan and its compact curves}
+\label{GE-IX-C-6-fan}
+
+How can we tell which curves have to stay positive? Start with a
+convex lattice polygon in a height-one plane. For a point
+$P=(u,v)$ in the polygon, write $v_P=(u,v,1)$ for the corresponding
+three-dimensional ray. Our points are
+\begin{equation}
+\begin{array}{c|rrrrrr}
+ P&D_1&D_2&D_3&D_4&E_1&E_2\\ \hline
+ u&0&1&0&-1&0&0\\
+ v&3&0&0&3&1&2
+\end{array}
+\label{GE-IX-C-6-rays}
+\end{equation}
+and the boundary cycle is $D_3,D_2,D_1,D_4$. We use the same
+symbols for the rays and their toric divisors, with $v_P$ marking
+a lattice vector when necessary. The polygon has area $3$ and
+four primitive sides, so Pick's formula gives two interior points.
+A divisor over an interior point is compact: the fan obtained
+by taking the star of that ray and quotienting by it covers the
+whole quotient plane.
+
+The triangulation on the left of Figure~\ref{GE-IX-C-6-fig-fans}
+joins each successive axial segment in $D_3,E_1,E_2,D_1$ to
+each of $D_2,D_4$. Taking the cone over every triangle specifies the
+fan. Each triangle has normalized area one: its axial side has
+length one and the third vertex is one lattice unit off the axis.
+The associated three-dimensional determinants have magnitude one,
+so the threefold is smooth. The height-one condition gives a
+crepant resolution, that is, the canonical divisor pulls back
+without an exceptional term.
+
+\begin{figure}[H]
+\centering
+\input{chapter-XIII.6/figures/fans.tex}
+\caption{Two triangulations of the same polygon. The left fan has
+  the wall $E_1E_2$; the right fan replaces it by $D_2D_4$. Interior
+  edges represent compact invariant curves. The boundary and all
+  six rays are shared.}
+\label{GE-IX-C-6-fig-fans}
+\end{figure}
+
+Smoothness does not yet show that the triangulation is the one
+defined by a Kähler chamber. To check projectivity over the affine
+cone, lift the four boundary points to height zero and both interior
+points to height $-1$. A triangle is a lower face if its affine
+plane agrees with its three heights and is strictly below the other
+three heights. For the bottom, middle and top triangles, the planes
+are
+\begin{equation}
+\begin{array}{c|ccc}
+ &\text{bottom}&\text{middle}&\text{top}\\ \hline
+ D_2\text{ side}&-v&u-1&3u+v-3\\
+ D_4\text{ side}&-3u-v&-u-1&v-3 .
+\end{array}
+\label{GE-IX-C-6-lowerhull}
+\end{equation}
+For example, the middle plane on the $D_2$ side gives $-1$ at
+both $E_i$ and $0$ at $D_2$. It gives $-2$ at $D_4$ and
+$-1$ at each end of the axis, all below their heights of zero.
+The other five planes pass the same test by substitution in
+\eqref{GE-IX-C-6-rays}. This strict lower hull gives a projective
+toric subdivision. The subdivision leaves the boundary faces of
+the cone unchanged, so the resolution is an isomorphism away from
+the cone vertex.
+
+An interior edge $UV$ belongs to two triangles, with opposite
+vertices $R,S$. Its invariant curve has divisor degrees given by
+the coefficients of the wall relation
+\begin{equation}
+ v_R+v_S+A v_U+B v_V=0.
+\label{GE-IX-C-6-wall-rule}
+\end{equation}
+The coefficient of an opposite vertex is one because the two
+smooth coordinate charts meet the curve transversely at its two
+fixed points. The edge coefficients follow by pairing the curve
+with the principal divisors of the three lattice characters.
+In the order $(D_1,D_2,D_3,D_4,E_1,E_2)$, three independent
+relations are
+\begin{equation}
+\begin{aligned}
+ f_1&=(1,0,0,0,1,-2),&
+ f_2&=(0,0,1,0,-2,1),&
+ C&=(0,1,0,1,-1,-1).
+\end{aligned}
+\label{GE-IX-C-6-mori}
+\end{equation}
+For instance, the opposite vertices of $E_1E_2$ are $D_2,D_4$;
+their ray sum is $v_{E_1}+v_{E_2}$. This gives the last row
+of \eqref{GE-IX-C-6-mori}. Using the same wall rule for all
+seven edges gives
+\begin{equation}
+\begin{array}{c|c}
+ \text{edge}&\text{curve class}\\ \hline
+ D_1E_2&f_1+C\\
+ D_2E_2,\ D_4E_2&f_1\\
+ E_1E_2&C\\
+ D_2E_1,\ D_4E_1&f_2\\
+ D_3E_1&f_2+C
+\end{array}
+\label{GE-IX-C-6-old-walls}
+\end{equation}
+It is useful to repeat the calculation for a wall on just one of the
+surfaces. The edge $D_2E_2$ has opposite vertices $E_1,D_1$.
+The height components of the rays require the sum of coefficients to
+vanish, while their $u$ components force the coefficient of $D_2$ to
+be zero. The remaining $v$ equation gives
+\begin{equation}
+ v_{E_1}+v_{D_1}-2v_{E_2}=0.
+\end{equation}
+The corresponding curve degrees are
+\begin{equation}
+ D_1\cdot f_1=1,\qquad E_1\cdot f_1=1,\qquad
+ E_2\cdot f_1=-2,\qquad D_2\cdot f_1=0.
+\end{equation}
+The vanishing $D_2$ degree is compatible with the curve lying in $D_2$.
+It is the degree of $\mathcal O_X(D_2)|_{f_1}=N_{D_2/X}|_{f_1}$,
+the normal line of the divisor restricted to the curve. The other
+normal direction, $N_{f_1/D_2}$, has degree $E_2\cdot f_1=-2$
+because $f_1=D_2\cap E_2$. Neither number counts points of a
+transverse intersection with a divisor containing the curve.
+For the edge $D_1E_2$ the relation
+instead reads
+\begin{equation}
+ v_{D_2}+v_{D_4}+v_{D_1}-3v_{E_2}=0.
+\end{equation}
+Subtract the $f_1$ row from this row and the result is the $C$ row.
+This establishes the class $f_1+C$ in the table without deciding from
+its position in the drawing whether it should be called a section.
+
+The minor in columns $D_1,D_3,D_4$ is a unit, so the three
+relations give a primitive integral basis of the relation lattice.
+For this projective toric map the relative cone of effective curves
+is generated by the compact invariant curves. Thus the three
+inequalities on $f_1,f_2,C$ are both necessary and sufficient for
+strict positivity in this chamber. Testing only the fiber classes
+would miss the common curve.
+
+The characters in the $u$, $v$ and height directions also give the
+linear equivalences
+\begin{equation}
+ D_4\sim D_2,\qquad
+ E_1\sim D_1-D_2-2D_3,\qquad
+ E_2\sim -2D_1-D_2+D_3.
+\label{GE-IX-C-6-linear}
+\end{equation}
+For example, the $v$ character gives
+$3D_1+3D_4+E_1+2E_2\sim 0$; the height character gives the
+sum of all six divisors. Solving these together with $D_2-D_4\sim0$
+yields \eqref{GE-IX-C-6-linear}. The wall calculation identifies
+the compact curves by charge. The stars of $E_1$ and $E_2$ now
+tell us what the same curves look like inside the compact surfaces.
+
+\section{The common section and the intersection tensor}
+\label{GE-IX-C-6-gluing}
+
+What fixes the mixed intersections of the two compact divisors?
+Let $S_1=E_2$, $S_2=E_1$, and choose $D=D_4$ for the
+noncompact divisor. The quotient by the ray $v_P$ sends
+$(u,v,w)$ to $(u,v)-wP$. At $P=E_2$ the neighboring rays
+in cyclic order are $D_2,D_1,D_4,E_1$; at $P=E_1$ use
+$D_4,D_3,D_2,E_2$. Their images are
+\begin{equation}
+\begin{array}{c|rrrr}
+ &\text{first flank}&\text{outer axial}&\text{second flank}&
+ \text{inner axial}\\ \hline
+ E_2&(1,-2)&(0,1)&(-1,1)&(0,-1)\\
+ E_1&(-1,2)&(0,-1)&(1,-1)&(0,1).
+\end{array}
+\label{GE-IX-C-6-stars}
+\end{equation}
+In a smooth surface fan, a curve with ray $r$ has square $-b$
+if its neighboring rays sum to $br$. Both rows therefore give
+squares $(0,1,0,-1)$. The axial curves are sections and the
+flanks are fibers of the ruling. In particular, both surfaces are
+$\mathbb F_1$, with a common negative section $C$; a square
+$-2$ section would give a different surface and different mixed
+intersections.
+
+\begin{figure}[H]
+\centering
+\input{chapter-XIII.6/figures/gluing.tex}
+\caption{The two rulings meet along their negative sections.
+  Each surface contributes one normal direction of degree $-1$
+  along $C$. The noncompact divisor $D$ restricts to a fiber on
+  each surface.}
+\label{GE-IX-C-6-fig-gluing}
+\end{figure}
+
+On $S_i$ write $C$ and $f_i$ for the negative section and fiber.
+Adjacent toric boundary curves meet once and opposite ones do not
+meet. The positive section is $C+f_i$, as is also seen in
+\eqref{GE-IX-C-6-old-walls}. The canonical class is minus the
+sum of the four boundary curves. Thus
+\begin{equation}
+ C^2=-1,\qquad C f_i=1,\qquad f_i^2=0,\qquad
+ K_i=-2C-3f_i.
+\label{GE-IX-C-6-surface}
+\end{equation}
+Adjunction in the Calabi--Yau threefold gives $S_i|_{S_i}=K_i$.
+The other compact divisor restricts to the common section and $D$
+restricts to the flank fiber. Along the transverse intersection,
+the two normal directions split:
+\begin{equation}
+ N_{C/X}=N_{C/S_1}\oplus N_{C/S_2}
+        =\mathcal O_{\mathbb P^1}(-1)\oplus
+         \mathcal O_{\mathbb P^1}(-1).
+\label{GE-IX-C-6-normal}
+\end{equation}
+Their degree sum is $-2$, as required by $\det N_{C/X}=K_C$.
+In this example the fan constructs the embedding; checking the
+degree sum alone would not construct an embedding from abstract
+surface data.
+
+For a triple product with a compact factor, restrict the other two
+divisors to that surface and take their intersection there. For
+example, $S_1^2S_2=K_1 C=2-3=-1$ and
+$S_1 S_2 D=C f_1=1$. The full table for the compact-dependent
+cubic in $S_1,S_2,D$ is
+\begin{equation}
+\begin{array}{c|rrrrr}
+ & S_i^3 & S_i^2 S_j\ (i\ne j)& S_i^2D & S_1S_2D & S_iD^2\\ \hline
+ \text{degree} &8&-1&-2&1&0
+\end{array}
+\label{GE-IX-C-6-tensor}
+\end{equation}
+since $K_i^2=4(-1)+12=8$ and $K_i f_i=-2$.
+There is no ordinary compact intersection degree for $D^3$ in
+this local model. Any background-only cubic may be separated
+off when computing Coulomb derivatives. The mixed entries in
+\eqref{GE-IX-C-6-tensor} already show why two independent copies
+of a rank-one calculation would give the wrong answer.
+
+For clarity, the mixed degree can also be obtained using the other
+surface. Restriction to $S_1$ uses its canonical class; restriction to
+$S_2$ uses two copies of its common section. The two operations agree,
+\begin{equation}
+ S_1^2S_2=(S_1|_{S_1})(S_2|_{S_1})=K_1C=-1,
+ \qquad
+ S_1^2S_2=(S_1|_{S_2})^2=C^2=-1.
+\end{equation}
+This is where the embedding of the shared curve enters the cubic. The
+condition on its normal degree relates two surface calculations that
+would otherwise have been independent. Similarly,
+\begin{equation}
+ S_i^2D=K_if_i=-2,\qquad S_iD^2=f_i^2=0,
+ \qquad S_1S_2D=Cf_i=1.
+\end{equation}
+The final entry is nonzero even though the fiber square is zero.
+The mixed threefold product involves the section and a fiber on the
+same surface. Replacing it by a fiber square would erase a coupling
+between the two Coulomb directions.
+
+The divisor degrees also display the charge coupling of the common
+curve. In the divisor basis $(S_1,S_2)$ its two degrees are $(-1,-1)$,
+whereas the degrees of $f_1$ are $(-2,1)$. The minus signs in
+$\omega=hD-pS_1-qS_2$, with background coefficient $h$ and Coulomb
+coordinates $p,q$, turn these into the coefficients of the periods
+in the next section. Thus a curve can couple to both Coulomb variables
+even when it lies entirely in one surface. Its charge information is
+an intersection calculation, not a count of how many surfaces it meets
+in the toric drawing.
+
+\section{The signed cubic and the gauge chamber}
+\label{GE-IX-C-6-gauge}
+
+Which gauge theory reproduces those mixed terms? In the convention
+used here, the Kähler class and the formal divisor for the cubic
+are
+\begin{equation}
+ \omega=hD-pS_1-qS_2,\qquad A=-\omega .
+\label{GE-IX-C-6-omega}
+\end{equation}
+The variable $h$ is a background mass parameter, identified with
+the bare inverse gauge coupling in the perturbative regime. The
+variables $p,q$ are simple-coroot coefficients of the Coulomb
+scalar. To relate the periods to the lower hull, use the
+coefficients of $\omega$ as the lifting heights $H_P$. In the
+ray order of \eqref{GE-IX-C-6-rays} they are
+\begin{equation}
+ (H_{D_1},H_{D_2},H_{D_3},H_{D_4},H_{E_1},H_{E_2})
+    =(0,0,0,h,-q,-p).
+ \label{GE-IX-C-6-heights}
+\end{equation}
+Adding an affine function to all heights leaves the lower
+subdivision unchanged. For the wall relation
+\eqref{GE-IX-C-6-wall-rule}, write the two edge coefficients
+as $a_U,a_V$ and let $\ell$ be the plane through the lifted
+points at $U,V,R$. The difference
+$H_S-\ell(S)=H_R+H_S+a_U H_U+a_V H_V$ is the dot product
+of the wall row with the height vector. It is also the period of that
+wall curve, since the row records its divisor degrees. In
+particular the rows in \eqref{GE-IX-C-6-mori} give
+\begin{equation}
+\begin{aligned}
+ x&=\omega f_1=2p-q,\qquad y=\omega f_2=2q-p,\\
+ z&=\omega C=H_{D_2}+H_{D_4}-H_{E_1}-H_{E_2}
+             =h+p+q=h+x+y .
+\end{aligned}
+\label{GE-IX-C-6-periods}
+\end{equation}
+In the toric source these are $\xi_3,\xi_2,\xi_7$, and its
+divisor coefficients $(\mu_4,\nu_1,\nu_2)$ are $(h,-q,-p)$.
+This sign and order matter: the Kähler coefficients are not
+the Coulomb coordinates on which we differentiate.
+
+The inverse change of variables is particularly useful for choosing a
+point in the geometric chamber. Solving the first two equations gives
+\begin{equation}
+ \begin{pmatrix}x\\y\end{pmatrix}
+ =\begin{pmatrix}2&-1\\-1&2\end{pmatrix}
+  \begin{pmatrix}p\\q\end{pmatrix},\qquad
+ \begin{pmatrix}p\\q\end{pmatrix}
+ =\frac13\begin{pmatrix}2&1\\1&2\end{pmatrix}
+  \begin{pmatrix}x\\y\end{pmatrix},\qquad h=z-x-y.
+\label{GE-IX-C-6-inverse-map}
+\end{equation}
+Positive root masses do not require arbitrary positive $p,q$.
+They require $q<2p$ and $p<2q$. The further condition $z>0$
+comes from the common curve and is independent of these root
+inequalities when $h$ is allowed to vary.
+
+For example, choose the periods rather than the divisor coefficients,
+\begin{equation}
+ (x,y,z)=(2,3,4),\qquad (p,q,h)=(7/3,8/3,-1).
+\label{GE-IX-C-6-transfer-point}
+\end{equation}
+Every row of \eqref{GE-IX-C-6-old-walls} then has positive period.
+For the middle face on the $D_2$ side the plane is $3u+v/3-3$.
+It lies below the lifts at $D_1,D_3,D_4$ by $2,3,4$ respectively.
+These are precisely the relevant convexity gaps. This is a valid
+point of the original geometric chamber despite the negative value
+of $h$. A weakly coupled gauge interpretation uses the additional
+hierarchy on $h$ stated below; geometric positivity itself does not
+impose that hierarchy.
+
+In this convention the physical compact-dependent prepotential
+is $A^3/6$. Expanding the cube with the tensor
+\eqref{GE-IX-C-6-tensor} gives
+\begin{equation}
+\begin{aligned}
+ 6\mathcal F_a
+ &=8(p^3+q^3)-3(p^2q+pq^2)+6h(p^2+q^2)-6hpq,\\
+ \mathcal F_a
+ &=h(p^2+q^2-pq)+\frac43(p^3+q^3)
+           -\frac12(p^2q+pq^2).
+\end{aligned}
+\label{GE-IX-C-6-cubic-a}
+\end{equation}
+The terms with two identical factors have multiplicity three;
+the term with three distinct factors has multiplicity six. For
+example, the latter is $6(pS_1)(qS_2)(-hD)$, of degree $-6hpq$.
+Using $+\omega^3/6$ in this convention would change the sign of
+all the terms that carry Coulomb derivatives.
+
+For a separate gauge calculation, put
+\begin{equation}
+ \Phi=\operatorname{diag}(p,q-p,-q).
+\label{GE-IX-C-6-phi}
+\end{equation}
+The three positive roots evaluate to $x,y,x+y$. The pure
+five-dimensional gauge formula, in fundamental trace normalization,
+is the quadratic classical term, the classical Chern--Simons term
+at level $k$, and the contribution of the massive roots. On
+$x,y>0$ it reads
+\begin{equation}
+\begin{aligned}
+ \mathcal F_{\rm g}
+ &=\frac h2\operatorname{Tr}\Phi^2
+   +\frac k6\operatorname{Tr}\Phi^3
+   +\frac{x^3+y^3+(x+y)^3}{6},\\
+ \operatorname{Tr}\Phi^2&=2(p^2+q^2-pq),&
+ \operatorname{Tr}\Phi^3&=3pq(p-q).
+\end{aligned}
+\label{GE-IX-C-6-ims}
+\end{equation}
+The factor $1/6$ in the root term comes from pairing each root
+with its negative in the absolute-value sum. Substituting
+\eqref{GE-IX-C-6-periods} gives \eqref{GE-IX-C-6-cubic-a} at
+$k=0$. The signed change at level $k$ is $kpq(p-q)/2$. For
+$(p,q,h)=(3,2,4)$, the three periods are $(4,1,9)$, the
+zero-level prepotential is $179/3$, and level $+1$ adds $3$.
+The symmetric point $p=q$ could not distinguish the two level
+signs.
+
+The equality of the root and intersection cubics can be followed without
+expanding all six absolute values. First combine the two simple roots,
+\begin{equation}
+ x^3+y^3+(x+y)^3=2(x^3+y^3)+3xy(x+y).
+\end{equation}
+Substituting $x=2p-q$ and $y=2q-p$ then gives
+\begin{equation}
+ x^3+y^3+(x+y)^3
+ =8(p^3+q^3)-3(p^2q+pq^2).
+\end{equation}
+Division by six reproduces the compact cubic entries $8$ and $-1$.
+The trace-square term supplies the entries with one background factor.
+This comparison separates the two jobs in the matching. The root
+spectrum fixes the Coulomb cubic in the chosen Weyl chamber, while
+$h$ sets the classical kinetic term. No choice of a background-only
+constant can repair an incorrect mixed term, since such a term survives
+Coulomb differentiation.
+
+The gauge identification has a geometric diagnostic as well.
+In the circle reduction of this phase the source's piecewise
+linear fiber area, as a function of the real base coordinate $r$,
+can be written
+\begin{equation}
+ \chi(r)=
+ \begin{cases}
+ -3r-2x+z,&r<-x,\\
+ -r+z,&-x<r<0,\\
+ r+z,&0<r<y,\\
+ 3r-2y+z,&y<r .
+ \end{cases}
+\label{GE-IX-C-6-profile}
+\end{equation}
+The three slope jumps of $+2$ are the three gauge D6-branes
+of the reduction, with no additional flavor kink. In this
+reduction the effective level is $k_{\rm eff}=-(s_L+s_R)/2$,
+where $s_L,s_R$ are the left and right asymptotic slopes.
+Here $s_L=-3$ and $s_R=3$, giving level zero.
+The separations of the kinks give the two simple-root masses,
+and their sum is the third positive-root mass. The three heights are
+\begin{equation}
+ \bigl(\chi(-x),\chi(0),\chi(y)\bigr)=(x+z,z,y+z).
+\label{GE-IX-C-6-kink-heights}
+\end{equation}
+In this reduction they are the instanton masses, in order along
+the base. Geometrically they are the periods of $f_1+C,C,f_2+C$.
+A weak-coupling
+corner is $h>0$ with $x,y$ small compared with $h$. To find the
+rest of the chamber, we need to check the periods themselves
+and the derivatives of the cubic at fixed $h$.
+
+\section{Curve positivity and the point contraction}
+\label{GE-IX-C-6-chamber}
+
+Can the gauge kinetic matrix tell us whether we are still in
+the same resolution? First compute the magnetic tensions
+geometrically. If a surface has fiber period $u$ and section
+period $z$, the class with these periods is
+\begin{equation}
+ \omega|_{S_i}=uC+(z+u)f_i,
+ \qquad \frac12\int_{S_i}\omega^2=u\left(z+\frac u2\right).
+\label{GE-IX-C-6-tensions}
+\end{equation}
+Indeed, intersecting the class with $C$ gives $-u+z+u=z$.
+Squaring with \eqref{GE-IX-C-6-surface} gives
+$-u^2+2u(z+u)$ before division by two. Taking $u=x,y$
+for the two surfaces yields the relative M5 tensions. The
+same result comes from varying $A^3/6$ with respect to $p,q$
+at fixed $h$, since variation inserts $S_1,S_2$ and
+$A^2=\omega^2$. In particular,
+\begin{equation}
+ \partial_q\mathcal F_a
+   =4q^2+h(2q-p)-pq-\frac{p^2}{2}
+   =y\left(z+\frac y2\right).
+\label{GE-IX-C-6-tension2}
+\end{equation}
+For $(p,q,h)=(3,2,4)$ this gives $19/2$; the last term
+in the middle expression contributes $-9/2$.
+
+Differentiating once more in the same Coulomb coordinates gives
+\begin{equation}
+ H=\frac{\partial^2\mathcal F_a}{\partial(p,q)^2}
+   =\begin{pmatrix}3x&0\\0&3y\end{pmatrix}
+     +z\begin{pmatrix}2&-1\\-1&2\end{pmatrix}.
+\label{GE-IX-C-6-hessian}
+\end{equation}
+The second matrix has eigenvalues one and three. Hence the
+kinetic matrix is positive definite throughout $x,y,z>0$.
+
+One can see the two independent positivity conditions directly from
+its principal minors,
+\begin{equation}
+ H_{pp}=3x+2z,\qquad
+ \det H=(3x+2z)(3y+2z)-z^2
+       =9xy+6z(x+y)+3z^2.
+\label{GE-IX-C-6-determinant}
+\end{equation}
+Both are positive in the original cone. At the changed-input point
+\eqref{GE-IX-C-6-transfer-point}, the tension and metric calculations give
+\begin{equation}
+ (T_1,T_2)=(10,33/2),\qquad
+ H=\begin{pmatrix}14&-4\\-4&17\end{pmatrix},\qquad
+ \det H=222.
+\end{equation}
+The off-diagonal element is the response of one string tension to the
+other Coulomb variable. Its value is $-z$, so the coupling is measured
+by the area of the shared section.
+
+Root periods are often easier to visualize than coroot coefficients,
+but changing coordinates changes the entries of the metric. At fixed
+$h$ let $J=\partial(p,q)/\partial(x,y)$ be the inverse Cartan matrix
+in \eqref{GE-IX-C-6-inverse-map}. Since this change is linear, the metric
+in the root coordinates is
+\begin{equation}
+ G=J^{\mathsf T}HJ
+  =\frac13\begin{pmatrix}
+       4x+y+2z&2x+2y+z\\
+       2x+2y+z&x+4y+2z
+     \end{pmatrix},\qquad z=h+x+y.
+\label{GE-IX-C-6-root-metric}
+\end{equation}
+The two matrices give the same line element. Their numerical eigenvalues
+need not agree because $J$ is not orthogonal. Positive definiteness
+is preserved by the invertible coordinate change. Holding $z$ fixed
+while differentiating the prepotential written in $x,y$ would instead
+vary $h$ and would no longer compute this fixed-background metric.
+The matrix $H$ in \eqref{GE-IX-C-6-hessian} uses the coroot
+coordinates $(p,q)$. If we first
+let the three eigenvalues $\lambda_i$ of $\Phi$ vary independently
+in the gauge expression, their unmixed second derivatives, evaluated
+on the traceless slice, are instead
+\begin{equation}
+ \left(\partial^2_{\lambda_i}\mathcal F_{\rm g}\right)_{i=1}^3
+ =\bigl(h+2x+y,\ h+x+y,\ h+x+2y\bigr)
+ =\bigl(h+3p,\ z,\ h+3q\bigr)\qquad(k=0).
+\label{GE-IX-C-6-aux}
+\end{equation}
+For example, each root term $(\lambda_i-\lambda_j)^3/6$
+contributes the positive separation once to each of its two
+diagonal derivatives. These three numbers are useful in the
+circle reduction, but do not replace the two-dimensional
+Hessian in \eqref{GE-IX-C-6-hessian}.
+
+Try continuing $\mathcal F_a$ to the point
+\begin{equation}
+ (x,y,z)=(1,1,-1/4),\qquad
+ \operatorname{spec}H=(9/4,11/4),\qquad T_1=T_2=1/4.
+\label{GE-IX-C-6-witness}
+\end{equation}
+The continued kinetic eigenvalues and tension polynomials are
+positive. At this point the original fan has no Kähler class
+with these periods because its effective curve $C$ would have
+negative area. The two quarter values are formal half-squares.
+Figure~\ref{GE-IX-C-6-fig-chambers} marks the same example after
+rescaling to the slice $h=-1$.
+At a generic fiber wall, say $x=0$ with $y,z>0$, the ruling
+of $S_1$ collapses and $T_1$ vanishes. At $z=0$ with
+$x,y>0$, the shared curve collapses and the two tensions are
+$x^2/2,y^2/2$. These are distinct degenerations.
+
+The failure of the converse positivity test is a whole open region,
+rather than an isolated coincidence. Continue the old polynomial on
+the symmetric locus
+\begin{equation}
+ x=y=r>0,\qquad z=-cr,\qquad 0<c<\frac12.
+\end{equation}
+The eigenvectors $(1,1)$ and $(1,-1)$ diagonalize the continued matrix,
+and give
+\begin{equation}
+ H(1,1)^{\mathsf T}=r(3-c)(1,1)^{\mathsf T},\qquad
+ H(1,-1)^{\mathsf T}=r(3-3c)(1,-1)^{\mathsf T},\qquad
+ T_1=T_2=r^2(1/2-c).
+\end{equation}
+Every displayed value is positive in this interval, while $C$ has
+negative period everywhere in it. Meanwhile the three new generator
+periods are $r(1-c),r(1-c),cr$, all positive. The example therefore
+lies in an open region: these strict inequalities persist under small
+perturbations, including nonsymmetric choices of $x,y$. It
+teaches how to continue the geometry, rather than how to enlarge the
+old Kähler cone by using a weaker test. At the same numerical point
+the string tensions must subsequently be computed from the new surfaces
+and the new cubic.
+
+\begin{figure}[H]
+\centering
+\input{chapter-XIII.6/figures/chambers.tex}
+\caption{A slice at $h=-1$, where $z=x+y-1$. The original chamber
+  lies above the segment $z=0$ in the positive quadrant. The small
+  triangle below it is the chamber after the flop, bounded by
+  $x+z=0$ and $y+z=0$. The marked point $P$ has
+  $(x,y)=(4/9,4/9)$, the rescaled example of
+  \eqref{GE-IX-C-6-witness}. Boundary lines are excluded from the
+  open chambers.}
+\label{GE-IX-C-6-fig-chambers}
+\end{figure}
+
+How can we make both surfaces disappear into a point? Set $h=0$
+and follow the ray
+\begin{equation}
+ (x,y,z)=(t,2t,3t),\qquad (p,q)=(4t/3,5t/3),\qquad t>0 .
+\label{GE-IX-C-6-ray}
+\end{equation}
+All curve areas scale with $t$. The tensions are $7t^2/2$ and
+$8t^2$. Substituting the ray into \eqref{GE-IX-C-6-hessian} gives
+\begin{equation}
+ H=t\begin{pmatrix}9&-3\\-3&12\end{pmatrix},\qquad
+ ds^2=(dp,dq)H(dp,dq)^{\mathsf T}=36t\,dt^2 .
+\label{GE-IX-C-6-distance}
+\end{equation}
+The length along the ray to $t=0$ is $4t^{3/2}$ in these
+relative units. Along the ray the only nonzero heights in
+\eqref{GE-IX-C-6-heights} are $H_{E_1}=-5t/3$ and
+$H_{E_2}=-4t/3$. At the endpoint both vanish and the lower
+hull becomes one cell, the original polygon. This coarsening
+gives the projective contraction to the affine cone vertex.
+Vanishing volumes alone would not establish it.
+
+The finite distance is not special to the ratio $1:2$. At $h=0$ take
+any fixed positive numbers $a,b$ and set
+\begin{equation}
+ x=at,\quad y=bt,\quad z=(a+b)t,\quad
+ (p,q)=\frac t3(2a+b,a+2b),\qquad t>0.
+\label{GE-IX-C-6-general-ray}
+\end{equation}
+The common section and both fibers now vanish with the same scale.
+The two surface volumes and the radial metric are
+\begin{equation}
+ T_1=a(3a/2+b)t^2,\qquad T_2=b(a+3b/2)t^2,
+ \qquad ds^2=K(a,b)t\,dt^2,
+\end{equation}
+where direct substitution in \eqref{GE-IX-C-6-hessian} gives
+\begin{equation}
+ K(a,b)=(a+b)(2a^2+ab+2b^2)>0,\qquad
+ L(0,t)=\frac23\sqrt{K(a,b)}\,t^{3/2}.
+\end{equation}
+For $a=1,b=2$ these expressions give $K=36$ and the preceding
+length. Equivalently, homogeneity gives
+$\mathcal F_a=K(a,b)t^3/6$ on the ray, so its second radial derivative
+is $Kt$. Every such ray has the same limiting height subdivision,
+the single original polygon. The algebra permits different rates of
+approach inside the cone while the toric morphism identifies the
+endpoint.
+
+For comparison, take $(x,y)$ to zero at fixed $h>0$. Then
+$p,q$ vanish and $H_{D_4}=h$ is the only nonzero height. The
+lower hull has planes $0$ and $-hu$ on the right and left of
+the whole axial diagonal $D_3D_1$, respectively. The ruling
+fibers collapse and both tensions vanish, but $C$ still has
+period $h$. This limit keeps a curve of finite area rather than
+contracting the entire locus to a point. Neither the finite
+distance nor the point contraction alone identifies a UV
+field theory.
+
+\section{Crossing the flop wall}
+\label{GE-IX-C-6-flop}
+
+What geometry takes over when the area of $C$ changes sign?
+The relation $v_{D_2}+v_{D_4}=v_{E_1}+v_{E_2}$ gives a
+quadrilateral with two possible diagonals. Its diagonals
+share a midpoint in the polygon. By \eqref{GE-IX-C-6-periods},
+$z/2$ is the difference of the heights of the lifted diagonals
+over that midpoint. At $z=0$ the four lifted points are
+coplanar, and the two triangles meeting along $E_1E_2$ form one
+cell. At $z<0$ the diagonal $D_2D_4$ is lower, and we exchange the two middle
+triangles for $D_2D_4E_1$ and $D_2D_4E_2$. These triangles
+are also unimodular. The four outer triangles stay unchanged.
+For instance, at $(p,q,h)=(1,1,-9/4)$ the planes of the
+two new middle triangles are
+\begin{equation}
+ \ell_1=\frac34u-\frac14v-\frac34,\qquad
+ \ell_2=\frac32u+\frac14v-\frac32 .
+\label{GE-IX-C-6-flop-hull}
+\end{equation}
+The first lies $1/4$ below the height of $E_2$, the second
+$1/4$ below the height of $E_1$. Both planes lie strictly below the heights at $D_3,D_1$.
+For example, the second gives $-3/4$ at $D_1$, whose
+height is zero. The outer triangles remain lower faces,
+with support planes
+\begin{equation}
+ -v,\qquad -\frac34u-v,\qquad
+ 3u+v-3,\qquad \frac94u+v-3
+\label{GE-IX-C-6-outer-planes}
+\end{equation}
+for the bottom right, bottom left, top right and top left.
+Together these planes give a strict lower-hull witness.
+
+The wall rule \eqref{GE-IX-C-6-wall-rule} makes that chamber
+test precise. The new edge $D_2D_4$ has class $-C$; its
+opposite vertices are now $E_1,E_2$. For $D_2E_2$, for
+example, the new opposite vertices are $D_1,D_4$, and the
+relation is $v_{D_1}+v_{D_4}+v_{D_2}-3v_{E_2}=0$.
+For all edges the result is
+\begin{equation}
+\begin{array}{c|c}
+ \text{edge}&\text{curve class after the flop}\\ \hline
+ D_1E_2,\ D_2E_2,\ D_4E_2& f_1+C\\
+ D_3E_1,\ D_2E_1,\ D_4E_1& f_2+C\\
+ D_2D_4&-C .
+\end{array}
+\label{GE-IX-C-6-new-walls}
+\end{equation}
+The three strict inequalities are now
+\begin{equation}
+ x+z>0,\qquad y+z>0,\qquad -z>0 .
+\label{GE-IX-C-6-new-periods}
+\end{equation}
+For the example \eqref{GE-IX-C-6-witness}, the new periods
+are $(3/4,3/4,1/4)$, all positive. The first two are actual
+line areas on the flopped surfaces. In the $h=-1$ slice the
+three inequalities give the triangle $2x+y>1$, $x+2y>1$, $x+y<1$ shown in
+Figure~\ref{GE-IX-C-6-fig-chambers}. The two newly drawn
+segments from $(1/3,1/3)$ to $(1,0)$ and $(0,1)$ come
+from the first two inequalities. These constraints, together
+with $x+y<1$, describe a smaller region than $z<0$ alone.
+
+The new surface stars give another way to read the changed
+curve classes. Each star has only three neighbors. For $E_2$
+they are $D_2,D_1,D_4$, whose quotient rays in
+\eqref{GE-IX-C-6-stars} sum to zero. For $E_1$ they are
+$D_4,D_3,D_2$, with the same zero sum. In each case two
+neighbors form an integral basis and the third is their negative
+sum. This is the fan of $\mathbb P^2$. There is no cone
+containing both interior rays, so the two compact divisors
+are disjoint. The curve of class $-C$ joins them, meeting
+each once. On either surface the restriction of $D$ is a line
+$L_i$, with $L_i^2=1$ and $K_i'=-3L_i$. Thus
+\begin{equation}
+ (S_i')^3=9,\qquad (S_i')^2D=-3,\qquad S_i'D^2=1,
+ \qquad S_1'S_2'=0 .
+\label{GE-IX-C-6-new-tensor}
+\end{equation}
+Expand the signed cube and omit the term in $h^3$ to obtain
+\begin{equation}
+ \mathcal F_b=\frac32(p^3+q^3)
+        +\frac{3h}{2}(p^2+q^2)+\frac{h^2}{2}(p+q).
+\label{GE-IX-C-6-cubic-b}
+\end{equation}
+For instance the $h^2p/2$ term comes from $(S_1')D^2=1$;
+it varies with the Coulomb modulus and must be retained.
+At fixed $h$, the two derivatives are
+\begin{equation}
+ \partial_p\mathcal F_b=\frac12(x+z)^2,\qquad
+ \partial_q\mathcal F_b=\frac12(y+z)^2 .
+\label{GE-IX-C-6-new-tensions}
+\end{equation}
+They are just the two $\mathbb P^2$ half-squares, since the
+line areas are $x+z$ and $y+z$.
+
+The new kinetic matrix is correspondingly simple,
+\begin{equation}
+ H_b=\begin{pmatrix}9p+3h&0\\0&9q+3h\end{pmatrix}
+     =\begin{pmatrix}3(x+z)&0\\0&3(y+z)\end{pmatrix}.
+\label{GE-IX-C-6-new-metric}
+\end{equation}
+The vanishing mixed entry reflects the disjoint compact divisors in
+this resolution. For the point \eqref{GE-IX-C-6-witness}, its two
+entries are $9/4$, and the new tensions are both $9/32$.
+These differ from the formal old values $1/4$. The distinction is
+physical within the relative wrapped-brane dictionary: the compact
+surface has changed, so its volume is now the square of a line class
+on $\mathbb P^2$. The connecting curve has positive area $1/4$,
+but it is not a curve lying inside either projective plane. The same curve period that
+locates the wall measures the change in the cubic:
+\begin{equation}
+ \mathcal F_b-\mathcal F_a=\frac{(h+p+q)^3-h^3}{6}
+                         =\frac{z^3-h^3}{6}.
+\label{GE-IX-C-6-jump}
+\end{equation}
+At fixed $h$, shift the representative $\mathcal F_b$ by
+$h^3/6$. The difference then vanishes to third order at the
+wall: the value, gradient and Hessian agree there, while the
+third derivative transverse to the wall jumps.
+
+In fact the derivative matching can be displayed before choosing a
+path. Define the aligned representative
+$\widehat{\mathcal F}_b=\mathcal F_b+h^3/6$. With
+$\nabla=(\partial_p,\partial_q)$ at fixed $h$, the jump is
+\begin{equation}
+ \widehat{\mathcal F}_b-\mathcal F_a=\frac{z^3}{6},\qquad
+ \nabla(\widehat{\mathcal F}_b-\mathcal F_a)
+      =\frac{z^2}{2}\begin{pmatrix}1\\1\end{pmatrix},\qquad
+ H_b-H=z\begin{pmatrix}1&1\\1&1\end{pmatrix}.
+\label{GE-IX-C-6-jump-derivatives}
+\end{equation}
+The rank-one matrix records the single period whose sign changes.
+There is no discontinuity in the metric on the common wall; its
+first derivative normal to that wall changes. The term $h^3/6$
+does not alter any of these Coulomb derivatives. In contrast, removing
+$h^2(p+q)/2$ would change both string tensions by $-h^2/2$, so it
+cannot be absorbed in the background ambiguity.
+
+For an asymmetric crossing hold $h=-3$ and choose
+\begin{equation}
+ p=4/3+\varepsilon,\qquad q=5/3+\varepsilon,
+ \qquad (x,y,z)=(1+\varepsilon,2+\varepsilon,2\varepsilon).
+\label{GE-IX-C-6-crossing-path}
+\end{equation}
+For small positive $\varepsilon$ the old fan is Kähler. For
+$-1/3<\varepsilon<0$ the new periods are
+$1+3\varepsilon,2+3\varepsilon,-2\varepsilon$, all positive,
+so the flopped fan takes over. At the wall both cubics give
+\begin{equation}
+ (T_1,T_2)=(1/2,2),\qquad H_a=H_b=\operatorname{diag}(3,6),
+ \qquad
+ (\widehat{\mathcal F}_b-\mathcal F_a)|_{\rm path}
+ =\frac43\varepsilon^3.
+\end{equation}
+The derivative of order three of the last difference is $8$.
+This example keeps both surfaces of finite volume at the wall while
+only the connecting section disappears. It explains why the local
+change is a flop and why the simultaneous point contraction discussed
+earlier is a different limit. The flopped
+resolution is a chamber of the same affine geometry and has
+no perturbative gauge description in this construction.
+The fan provides both chambers without asking the original
+gauge polynomial to describe the new one.
+
+\optionalsection{What a canonical singularity can add}
+\label{GE-IX-C-6-frontier}
+
+\emph{(Optional.)} Does counting compact divisors determine all the sectors of a
+singular geometry? A family of hypersurfaces gives a test in
+which the divisor count stays fixed while the resolved space
+changes. Recall that for a normal $\mathbb Q$-Gorenstein
+variety the discrepancy of an exceptional prime divisor is
+its coefficient in the difference between the canonical divisor
+of a resolution and the pullback of the original canonical
+divisor:
+\begin{equation}
+ K_{\widetilde X}-\pi^*K_X=\sum_E a_E E .
+\label{GE-IX-C-6-discrepancy}
+\end{equation}
+Canonical means all exceptional discrepancies are nonnegative;
+terminal means they are positive. A crepant map has zero
+canonical difference. The absence of exceptional divisors for
+one map does not settle terminality or rule out a small
+crepant resolution: the conifold admits such a resolution,
+with an exceptional curve and no exceptional divisor. The
+definitions test exceptional divisors over the space, not
+just the divisors visible in a chosen model.
+
+Consider the isolated hypersurface singularity at the origin
+\begin{equation}
+ X_m:\quad u_1^3+u_2^3+u_3^3+u_4^m=0,
+ \qquad m=3,4,5 .
+\label{GE-IX-C-6-hypersurface}
+\end{equation}
+Blow up the origin in the ambient $\mathbb C^4$. Its canonical
+divisor changes by $3E$ and the total transform of $X_m$ contains
+$3E$ because the lowest degree in its equation is three.
+Adjunction on the strict transform therefore cancels the two
+contributions:
+\begin{equation}
+ \left.(K_{\widetilde{\mathbb C^4}}+\widetilde X_m)
+        \right|_{\widetilde X_m}
+ =\left.\pi^*(K_{\mathbb C^4}+X_m)
+        \right|_{\widetilde X_m}.
+\label{GE-IX-C-6-crepant}
+\end{equation}
+The map is crepant, but the equation of the exceptional divisor
+only sees the degree-three part. For $m=3$ that part cuts out
+a smooth cubic in $\mathbb P^3$. For $m=4,5$ it cuts out
+the same irreducible projective cone over a smooth plane cubic.
+
+To distinguish $m=4$ from $m=5$, use the blowup chart
+$u_4=s$, $u_i=sv_i$ for $i=1,2,3$. Cancel $s^3$ to find
+the strict-transform equation
+\begin{equation}
+ g_m=v_1^3+v_2^3+v_3^3+s^{m-3}=0 .
+\label{GE-IX-C-6-chart}
+\end{equation}
+For $m=3$ the derivatives in the $v_i$ can all vanish
+only at $v_i=0$, where the equation is $1=0$.
+
+The exceptional divisor and the strict transform answer different
+smoothness questions. In the $m=4,5$ cases, setting $s=0$ gives the
+same equation $v_1^3+v_2^3+v_3^3=0$. Its derivatives all vanish
+at the cone vertex. The total-space equation also depends on the
+ambient coordinate $s$, whose derivative enters its Jacobian:
+\begin{equation}
+ \partial_sg_m=(m-3)s^{m-4},\qquad
+ \partial_{v_i}g_m=3v_i^2\qquad (m=4,5).
+\end{equation}
+For $m=4$, $s$ can even be eliminated explicitly,
+\begin{equation}
+ s=-(v_1^3+v_2^3+v_3^3).
+\end{equation}
+The three $v_i$ are therefore smooth local coordinates on the
+threefold. Its exceptional surface is a singular level set inside
+that smooth coordinate neighborhood. For $m=5$, the equation is
+instead $s^2=-(v_1^3+v_2^3+v_3^3)$; its first derivatives all
+vanish at the origin. Knowing the same exceptional surface has
+therefore not determined the local geometry transverse to it. For $m=5$ the
+singular ideal on this chart is
+\begin{equation}
+ (g_5,\partial_{v_1}g_5,\partial_{v_2}g_5,
+             \partial_{v_3}g_5,\partial_sg_5)
+    =(v_1^2,v_2^2,v_3^2,s).
+\label{GE-IX-C-6-singular-ideal}
+\end{equation}
+It is supported at one point. On a chart based on any of the
+first three coordinates the equation has a unit cubic term.
+At $s=0$, vanishing of the chart derivatives would force
+the remaining cubic coordinates to zero and leave that term
+uncanceled. Off the exceptional divisor the blowup is an
+isomorphism and \eqref{GE-IX-C-6-hypersurface} is smooth.
+Hence this one chart detects every residual singular point.
+
+\begin{center}
+\small
+\begin{tabular}{c|l|l}
+ $m$ & Exceptional cubic & Strict transform \\ \hline
+ $3$ & Smooth cubic surface & Smooth \\
+ $4$ & Cone over a smooth plane cubic & Smooth \\
+ $5$ & Same cone as for $m=4$ & One residual point
+\end{tabular}
+\end{center}
+
+Closset and collaborators identify the residual $m=5$ point
+as the terminal example $E_6^{(-1)}$. In their magnetic quiver
+analysis of this example they associate four free twisted
+hypermultiplets with the point. They distinguish these from a
+separate contribution from three-cycles and examine discrete
+gauging in the electric description. The chart calculation
+locates the residual point. The sector assignment comes from
+their quiver analysis. Coulomb rank counts vector multiplets,
+so neutral free hypermultiplets leave it unchanged.
+
+The rank-two example established a contraction by an
+explicit morphism and followed its gauge chamber through
+a flop. In the broader canonical-singularity program,
+positivity of effective curve areas, compatibility of surface
+gluings, existence of a contraction and identification of
+the singularity's physical sectors are separate questions.
+The hypersurface calculation shows why the last of them
+can require information beyond the compact divisor list.
+
+\begin{keybox}{Take-home message of this chapter}
+In the pure $SU(3)_0$ chamber the two $\mathbb F_1$ surfaces
+share a negative section. Its intersection degrees fix the
+mixed cubic terms, and its area supplies a chamber inequality
+that the kinetic matrix cannot replace. Flopping this curve
+replaces the surfaces by two disjoint projective planes and
+changes the cubic at third order. A crepant contraction
+organizes the Coulomb geometry; residual singularities and
+boundary data can carry information outside that calculation.
+\end{keybox}
+
+\section{Exercises}
+\label{GE-IX-C-6-exercises}
+
+\begin{enumerate}
+\item For the $E_1E_2$ edge, use the four lifted rays to compute
+  the two normal degrees in the order $(S_1,S_2)$, and then
+  use restriction on $S_1$ to compute $S_1^2S_2$ and $S_1S_2D$.
+  Submit the four integers as \texttt{n1}, \texttt{n2},
+  \texttt{mixed}, \texttt{withD} to E1. Explain why the sign
+  of the shared curve square matters.
+\item At $(p,q,h)=(5/4,1,-11/4)$, compute the three periods of
+  the new generators, in order $f_1+C$, $f_2+C$, $-C$.
+  Decide which chamber contains the point. Also compute the
+  difference of the two cubic representatives at this point,
+  with both background-only terms removed as in the chapter.
+  Submit \texttt{line1}, \texttt{line2}, \texttt{bridge},
+  \texttt{delta} to E2.
+\item Continue the old polynomial to $p=q=2$, $h=-9/2$.
+  Compute the smaller kinetic eigenvalue, the tension on
+  $S_1$, and the period of $C$. Then set $p=q=0$ at a
+  separate fixed value $h=2$ and compute the period of the
+  same class there. Submit \texttt{eigen}, \texttt{tension},
+  \texttt{oldCurve}, \texttt{limitCurve} to E3. Explain why
+  neither the first pair of positive values nor the vanishing
+  tensions in the limit imply a contraction to a point.
+\item Derive the fixed-$h$ mixed derivative of $\mathcal F_a$
+  and the change of the gauge polynomial when $k$ increases
+  from zero to one. Compute the latter also at $p=3,q=2$.
+  Submit \texttt{mixed}, \texttt{levelShift}, \texttt{sample}
+  to E4. Keep the signs in the specified trace and coroot
+  conventions.
+\item Written exercise. For $m=4,5$ compare the exceptional
+  cubic with the residual singular ideal. Why can two
+  crepant blowups each add one compact divisor and still
+  give different smoothness results? Which step, beyond
+  the chart calculation, is needed to attach a free sector?
+\item Written transfer exercise. At fixed $h$, derive
+  \eqref{GE-IX-C-6-root-metric} by changing coordinates in the line
+  element. Explain why differentiating at fixed $z$ changes the
+  background. Evaluate the metric and both tensions at
+  $(x,y,z)=(2,3,4)$ and check positivity without numerical eigenvalues.
+\item Written transfer exercise. Follow
+  \eqref{GE-IX-C-6-crossing-path} to $\varepsilon=1/10$ and
+  $\varepsilon=-1/10$. List the effective generator periods in the
+  appropriate resolution, compute both string tensions and compare
+  the two Hessians. Derive their agreement at the wall and their
+  change to first order in $\varepsilon$.
+\item Written transfer exercise. On the $h=0$ ray with $(a,b)=(2,3)$,
+  compute the two surface volumes, radial line element and distance to
+  the origin. Explain which toric coarsening supplies the point
+  contraction and what remains finite if the fibers instead shrink
+  at a fixed positive $h$.
+
+\end{enumerate}
+
+For E1 through E4 submit the indicated keys in a JSON object.
+Use strings for integers, fractions such as \texttt{"3/2"}, and
+polynomials in $p,q,h$ for E4. Discuss the written explanations
+and E5--E8 with a reader.
+
+\section*{Status and sources}
+
+\begingroup\small
+\noindent\textcolor{NavyBlue}{\textbf{\S6.1: Local premise.}}
+Gravity is decoupled and $h$ is a background (\ec{DEC});
+wrapped-brane masses and tensions use relative units (\ec{GEO-X}). See \textcite[\S2.2, Eqs.~(2.9)--(2.12)]{GERankTwoJKKV}.
+
+\smallskip
+\noindent\textcolor{NavyBlue}{\textbf{\S6.2--6.3: Fan and restrictions.}}
+The fan, Mori rows, gluing and tensor (\ec{MATH})
+use $(P,Q)=(3,0)$ in \textcite[Eqs.~(6.1)--(6.2)]{GERankTwoCDZ}
+and \textcite[\S3.3, Eqs.~(3.35)--(3.39), Fig.~9 caption]{GERankTwoSaxena}.
+The expanded wall-relation examples and two-surface restrictions are
+algebraic consequences of these same fans. The figures reconstruct the
+fans from these data. For gluing, see
+\textcite[\S3.4, Eqs.~(3.2)--(3.3)]{GERankTwoJKKV}.
+
+\smallskip
+\noindent\textcolor{NavyBlue}{\textbf{\S6.4: Cubic and gauge phase.}}
+The signed cubic match (\ec{MATH}) uses
+\textcite[arXiv v2, Eq.~(2.22)]{GERankTwoIMS} and
+\textcite[Eqs.~(3.40)--(3.42)]{GERankTwoSaxena}.
+The gauge and particle dictionary (\ec{GEO-X}) uses
+\textcite[Eqs.~(3.41)--(3.45), App.~A]{GERankTwoSaxena}.
+
+\smallskip
+\noindent\textcolor{NavyBlue}{\textbf{\S6.5: Tensions and contraction.}}
+The fixed-background calculation (\ec{MATH}) gives
+\eqref{GE-IX-C-6-tension2} by differentiating Saxena's Eq.~(3.42),
+in agreement with Eq.~(3.48) via Eq.~(3.45). The second tension in
+\textcite[Eq.~(3.47)]{GERankTwoSaxena} omits $-p^2/2$.
+The inverse-coordinate metric, determinant, continued symmetric family
+and positive-ray extension are algebraic consequences of the same fixed-$h$
+cubic; they add no UV identification. For the broader program, see
+\textcite[\S3.2]{GERankTwoJKKV}.
+
+\smallskip
+\noindent\textcolor{NavyBlue}{\textbf{\S6.6: Flop.}}
+The flopped fan gives the Mori rows and cubic (\ec{MATH}).
+The new metric, rank-one derivative jump and asymmetric crossing path
+are calculated from those same two cubics. For the phase interpretation see
+\textcite[\S3.3 and \S5]{GERankTwoSaxena}.
+
+\smallskip
+\noindent\textcolor{NavyBlue}{\textbf{\S6.7: Residual geometry and sectors.}}
+The blowup and chart (\ec{MATH}) use
+\textcite[arXiv v4, Eqs.~(4.3)--(4.4), Tables~2--3]{GERankTwoCanonical}.
+The smooth $m=4$ control (\ec{MATH}) follows by differentiating
+\eqref{GE-IX-C-6-chart}. The $m=5$ sector assignment (\ec{GEO-E})
+is that source's case-specific quiver analysis, \S1.1 and
+Eqs.~(4.10)--(4.11).
+
+\printbibliography[heading=subbibliography,title={References}]
+\endgroup

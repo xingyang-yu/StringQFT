@@ -1,0 +1,139 @@
+[
+  {
+    "id": "FI-IV-5-E1",
+    "exercise_id": "V.5.E1",
+    "native_task": "FI-IV-5-E1",
+    "question": "Treat t and b as independent local variables, with b representing the antiholomorphic coordinate. Solve ∂_b F=(7/3)t/(1-b)^2 and F(t,0)=2+3t using F=r t/(1-b)+c0+c1 t. Submit [r,c0,c1] as rational strings. Differentiate back in your written work and explain what the axis datum removes.",
+    "mode": "graded",
+    "submission_schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "coefficients"
+      ],
+      "properties": {
+        "coefficients": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "items": {
+            "type": "string",
+            "maxLength": 128,
+            "pattern": "^-?(0|[1-9][0-9]*)(/[1-9][0-9]*)?$(?![\\s\\S])"
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "FI-IV-5-E2",
+    "exercise_id": "V.5.E2",
+    "native_task": "FI-IV-5-E2",
+    "question": "On a simply connected chart with 1-t-b nonzero and a fixed log branch, solve ∂_t∂_b F1=(5/2)/(1-t-b)^2. The axis data are F1(t,0)=-(5/2)log(1-t)+t^2 and F1(0,b)=-(5/2)log(1-b)+3b. Use F1=q log(1-t-b)+p t^2+r b. Submit q,p,r as rational strings in the named fields. Explain in written work why the mixed equation alone allows separate functions of t and b.",
+    "mode": "graded",
+    "submission_schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "log_coefficient",
+        "t2_coefficient",
+        "b_coefficient"
+      ],
+      "properties": {
+        "log_coefficient": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^-?(0|[1-9][0-9]*)(/[1-9][0-9]*)?$(?![\\s\\S])"
+        },
+        "t2_coefficient": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^-?(0|[1-9][0-9]*)(/[1-9][0-9]*)?$(?![\\s\\S])"
+        },
+        "b_coefficient": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^-?(0|[1-9][0-9]*)(/[1-9][0-9]*)?$(?![\\s\\S])"
+        }
+      }
+    }
+  },
+  {
+    "id": "FI-IV-5-E3",
+    "exercise_id": "V.5.E3",
+    "native_task": "FI-IV-5-E3",
+    "question": "Use the supplied one-modulus BCOV source ∂_b F_g=(Cbar/2)[D²F_(g-1)+Σ_(r=1)^(g-1)(DF_r)(DF_(g-r))], with full raised Cbar=6. At g=2 take D²F1=5 and DF1=2; at g=3 take D²F2=11, DF1=2 and DF2=7. These are supplied covariant local data, not ordinary derivatives to infer. Submit arrays for the nonseparating contribution, separating contribution, and total, each ordered [g=2,g=3]. Include both ordered g=3 splits in written work.",
+    "mode": "graded",
+    "submission_schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "nonseparating",
+        "separating",
+        "total"
+      ],
+      "properties": {
+        "nonseparating": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": {
+            "type": "integer"
+          }
+        },
+        "separating": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": {
+            "type": "integer"
+          }
+        },
+        "total": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": {
+            "type": "integer"
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "FI-IV-5-E4",
+    "exercise_id": "V.5.E4",
+    "native_task": "FI-IV-5-E4",
+    "question": "For the expressly assumed local meromorphic ansatz f(z)=a0+a1/s+a2/s² with s=1-z, impose leading double-pole coefficient a2=5, absent simple pole a1=0 (a toy conifold-style gap), and large-radius value f(0)=9. Submit [a0,a1,a2] and the dimension of the solution space after the gap condition is withheld while the other two data remain. This s is not asserted to equal a physical vanishing-period coordinate.",
+    "mode": "graded",
+    "submission_schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "coefficients",
+        "remaining_dimension_without_gap"
+      ],
+      "properties": {
+        "coefficients": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "items": {
+            "type": "integer"
+          }
+        },
+        "remaining_dimension_without_gap": {
+          "type": "integer"
+        }
+      }
+    }
+  },
+  {
+    "id": "FI-IV-5-E5",
+    "exercise_id": "V.5.E5",
+    "native_task": "FI-IV-5-E5",
+    "question": "Explain why a finite recursion check cannot establish the BCOV worldsheet equation. Separate its BRST/measure and degeneration premises from the algebraic source calculation. State what period normalization, line-bundle gauge, global singularity restrictions and independent boundary physics would be needed to interpret the toy gap as a physical conifold condition. Distinguish the full nonholomorphic F_g from a chosen holomorphic limit and explain why an anomaly equation alone leaves an unresolved holomorphic section.",
+    "mode": "written_reasoning",
+    "submission_schema": null
+  }
+]

@@ -1,0 +1,1309 @@
+\chapter{Boundary conditions and Nahm poles}
+\label{ch:VIIA4-boundaries}
+
+\section{What an endpoint must remember}
+\label{sec:VIIA4-intro}
+
+A single D3-brane ending on a fivebrane has a simple geometric description.
+It can move along the fivebrane and cannot move away from it. Chapter~1
+used this observation to select the fields that survive on a finite D3
+interval. Several coincident D3-branes bring in a new ingredient. Their
+transverse coordinates are matrices, and an endpoint can require those
+matrices to become noncommuting and singular. A list of allowed constant
+modes no longer describes the boundary.
+
+We will keep the fourth D3 direction noncompact and study the resulting
+boundary problem. The bulk theory is four-dimensional $\mathcal N=4$
+Yang--Mills theory, with sixteen real Poincar\'e supercharges. A boundary
+preserving eight is called half-BPS. It has three-dimensional
+$\mathcal N=4$ supersymmetry, but the bulk has not been reduced to three
+dimensions. Nor is this the four-dimensional $\mathcal N=2$ theory on
+D4-branes that we will construct in Chapter~5.
+
+The first task is to turn the endpoint into a variational problem. The
+normal derivative and the outward normal have signs, and the nonabelian
+scalar boundary condition requires a cubic surface interaction. Once
+these are fixed, a simple pole becomes an equation for three finite
+matrices. Those matrices tell us how many D3s end together and which
+boundary symmetry can survive. Finally, IIB S-duality changes the type
+of fivebrane at the endpoint. For one boundary it produces ordinary
+Neumann data; for another it produces Neumann data coupled to a new
+three-dimensional theory. We will follow the difference explicitly at
+ranks two and three.
+
+\begin{keybox}{Take-home message of this chapter}
+A nonabelian D5 endpoint can carry a Nahm pole whose residue is an
+$\mathfrak{su}(2)$ representation. The full triple of residues determines
+a compact commutant, with more information than its dimension alone.
+Ordinary Dirichlet data and an irreducible pole are different boundaries:
+the former acquire a $T[SU(N)]$ boundary theory under S-duality. Its quiver
+specifies actual representations and moment maps. The global symmetry
+acting on its local operators still leaves a separate question about
+which background bundles can be coupled consistently.
+\end{keybox}
+
+We use the brane orientations and gauge normalization of Chapter~1,
+the hypermultiplet quotient language of Chapter~3, and elementary unitary
+representation theory. We derive the needed matrix statements below.
+The two physical identifications that connect them to branes are the
+D3--D5 pole prescription and IIB S-duality. Neither follows merely from
+solving a matrix equation.\label{endsec:VIIA4-intro}
+
+\section{From the brane frame to the surface variation}
+\label{sec:VIIA4-variation}
+
+The normal direction must be identified before assigning Neumann or
+Dirichlet data. Let $u^M$ denote the coordinates commonly used for the
+D3 boundary problem. Its source frame has
+\begin{equation}
+\label{eq:VIIA4-source-frame}
+ \mathrm{D3}:0123,\qquad \mathrm{D5}:012456,\qquad
+ \mathrm{NS5}:012789,\qquad y=u^3\geq0.
+\end{equation}
+The coordinates $x^M$ of Chapter~1 are obtained by the passive change
+\begin{equation}
+\label{eq:VIIA4-permutation}
+ (x^0,\ldots,x^9)=(u^0,u^1,u^2,u^7,u^8,u^9,u^3,u^4,u^5,u^6).
+\end{equation}
+Every coordinate sign in this map is positive. Moving the block $789$
+past $3456$ gives twelve transpositions, so the ten-dimensional orientation
+is preserved. The induced map on the branes and the normal is
+\begin{equation}
+\label{eq:VIIA4-book-frame}
+ \begin{gathered}
+ \mathrm{D3}:0126,\quad \mathrm{D5}:012789,\quad
+ \mathrm{NS5}:012345,\quad \det P=(-1)^{12}=+1,\\
+ s=x^6=u^3\geq0,\qquad n=-ds=-du^3.
+ \end{gathered}
+\end{equation}
+This operation changes names of axes. It does not exchange D5 and NS5
+charges, transform the IIB coupling, or act on a charge doublet. The
+S-duality operation later in the chapter is a separate physical step.
+
+Write $X_i$ for the scalar triplet in $789$ and $Y_i$ for that in $345$,
+with $i=1,2,3$ in each ordered triplet. In the source frame these are the
+$456$ and $789$ triplets, respectively. Our conventions are
+\begin{equation}
+\label{eq:VIIA4-hermiticity}
+ X_i^\dagger=X_i,\quad Y_i^\dagger=Y_i,\quad A_M^\dagger=A_M,
+ \qquad D_M=\partial_M-i[A_M,\,\cdot\,],\quad \epsilon_{123}=+1.
+\end{equation}
+The ordered $X$ triplet and the choice $s\geq0$ fix the sign of the pole
+below. The anti-Hermitian source fields are $X_i^{\rm GW}=-iX_i$.
+
+\begin{figure}[H]
+\centering\input{chapter-IX.4/figures/halfspace.tex}
+\caption{A D3 half-space and a finite D3 interval are different field-theory
+problems. Common $012$ directions are suppressed. In the left panel the
+bulk retains four dimensions, and the outward normal at $s=0$ points to
+decreasing $s$. In the right panel, energies below $1/L$ select a
+three-dimensional theory. A vertical fivebrane stroke is a projection,
+not its complete tangent space.}
+\label{fig:VIIA4-halfspace}
+\end{figure}
+
+To obtain the boundary terms, continue the worldvolume action to Euclidean
+signature, keeping the same real normal coordinate. Set $\theta=0$, and
+write the six scalars as $\Phi_A=(X_i,Y_i)$. With fundamental matrix trace,
+\begin{equation}
+\label{eq:VIIA4-action}
+ \begin{gathered}
+ S_{\rm bulk}=\kappa\int_{s\geq0}d^4x\,\operatorname{Tr}
+ \left\{\frac14F_{MN}F_{MN}+\frac12D_M\Phi_A D_M\Phi_A
+ -\frac14[\Phi_A,\Phi_B][\Phi_A,\Phi_B]\right\},\\
+ \kappa=\frac{2}{g_{4,\rm YM}^2}.
+ \end{gathered}
+\end{equation}
+Repeated $A,B$ are summed over all ordered pairs. A commutator of
+Hermitian matrices is anti-Hermitian, so the minus sign makes the
+potential nonnegative. For generators normalized by
+$\operatorname{Tr}T^aT^b=\delta^{ab}/2$, the gauge term has the usual
+component coefficient $1/(4g_{4,\rm YM}^2)$.
+
+Varying the gauge kinetic term first exposes the normal momentum. The
+antisymmetry of $F$ removes a factor of two:
+\begin{equation}
+\label{eq:VIIA4-gauge-variation}
+ \delta S_F=\kappa\int\operatorname{Tr}(F_{MN}D_M\delta A_N)
+ =-\kappa\int\operatorname{Tr}(D_MF_{MN}\delta A_N)
+ +\kappa\int_{\partial}\operatorname{Tr}(n_MF_{MN}\delta A_N).
+\end{equation}
+Covariant integration by parts uses cyclicity of the trace. Applying it
+to the scalar kinetic terms gives
+\begin{equation}
+\label{eq:VIIA4-scalar-variation}
+ \delta S_{\rm kin,\Phi}
+ =-\kappa\int\operatorname{Tr}(D_MD_M\Phi_A\,\delta\Phi_A)
+ +\kappa\int_{\partial}\operatorname{Tr}(n_MD_M\Phi_A\,\delta\Phi_A).
+\end{equation}
+The potential has no normal derivatives and contributes no surface
+term. Scalar dependence on $A_M$ changes the bulk gauge equation but
+also creates no derivative of $\delta A_M$. Thus, for tangential indices
+$\mu=0,1,2$, the entire bosonic boundary variation is
+\begin{equation}
+\label{eq:VIIA4-boundary-variation}
+ \delta S_{\rm bulk}\big|_{\partial}
+ =-\kappa\int_{s=0}d^3x\,\operatorname{Tr}
+ \left(F_{s\mu}\delta A_\mu+D_sX_i\delta X_i+D_sY_i\delta Y_i\right).
+\end{equation}
+There is no normal gauge momentum multiplying $\delta A_s$, because
+$F_{ss}=0$. Setting $A_s=0$ is a useful local gauge choice, not an
+additional gauge-invariant boundary equation.
+
+For regular fields with no boundary matter, an NS5 endpoint allows motion
+in $345$ and fixes motion in $789$. Its bosonic data are
+\begin{equation}
+\label{eq:VIIA4-neumann}
+ F_{s\mu}\big|_0=0,\qquad D_sY_i\big|_0=0,\qquad X_i\big|_0=0.
+\end{equation}
+The free variations of $A_\mu,Y_i$ force their normal momenta to vanish;
+the fixed $X_i$ have $\delta X_i=0$. For a D5 endpoint the gauge field and
+$Y$ have Dirichlet data. The elementary abelian choice is
+\begin{equation}
+\label{eq:VIIA4-abelian-dirichlet}
+ A_\mu\big|_0=a_\mu^{(0)},\quad \delta A_\mu\big|_0=0,
+ \qquad Y_i\big|_0=0,\qquad \partial_sX_i\big|_0=0.
+\end{equation}
+Usually we choose $a^{(0)}=0$. A fixed flat connection implies
+$F_{\mu\nu}=0$ locally, but that field-strength equation alone does not
+specify the fixed connection and its possible holonomies. The nonabelian
+replacement for the last equation will require a surface action.
+
+These conditions reproduce the motion of one D3. A constant abelian
+$Y_i=y_i$ obeys the NS5 conditions and translates the endpoint along the
+NS5; a constant $X_i=x_i$ obeys the D5 conditions and translates it along
+the D5. On a finite interval the same choices select zero modes. On the
+half-space they constrain fields that can still vary in the bulk.
+
+Boundary degrees of freedom modify the surface equations. Define their
+gauge current by variation, including its normalization:
+\begin{equation}
+\label{eq:VIIA4-current}
+ \delta S_{\mathcal B}=\int_{\partial}d^3x\,
+ \operatorname{Tr}(j^\mu\delta A_\mu)+\cdots,
+ \qquad -\kappa F_{s\mu}+j_\mu=0.
+\end{equation}
+The sign follows directly from the lower boundary normal. In an
+$\mathcal N=4$ coupling, a boundary moment map also shifts the triplet
+that was fixed in \eqref{eq:VIIA4-neumann}. In the bulk normalization we
+will denote that sourced condition by
+\begin{equation}
+\label{eq:VIIA4-bulk-mu}
+ \boldsymbol X(0)+\boldsymbol\mu_Z=0.
+\end{equation}
+Here $\boldsymbol\mu_Z$ is defined in the normalization of this bulk
+boundary equation. A canonical three-dimensional hypermultiplet has a
+quadratic moment map, but identifying it numerically with
+$\boldsymbol\mu_Z$ requires a coupling coefficient. We will not need that
+coefficient: our quiver calculations use zero moment-map levels and
+holomorphic representations, and never substitute $q\widetilde q$ into
+\eqref{eq:VIIA4-bulk-mu}. The fermionic boundary conditions completing
+these bosonic equations are part of the half-BPS boundary construction.
+\label{endsec:VIIA4-variation}
+
+\section{The cubic boundary action and Nahm's equation}
+\label{sec:VIIA4-nahm}
+
+A D5 endpoint allows the $X$ triplet to fluctuate. In a nonabelian theory
+its interactions can balance a normal gradient. This balance is the
+origin of Nahm's equation. We first identify its sign from supersymmetry,
+then derive the same equation by completing the energy square and varying
+the boundary action.
+
+Take fields independent of the boundary coordinates, set $Y=0$, and work
+locally in $A_s=0$. Define the Hermitian quadratic expression
+\begin{equation}
+\label{eq:VIIA4-C}
+ C_i=-\frac{i}{2}\epsilon_{ijk}[X_j,X_k],\qquad
+ (C_1,C_2,C_3)=-i([X_2,X_3],[X_3,X_1],[X_1,X_2]).
+\end{equation}
+The reduced gaugino variation inherited from the bulk theory has the form
+\begin{equation}
+\label{eq:VIIA4-gaugino}
+ \delta\Psi\ \propto\
+ \left(\sum_i\Gamma^{si}X'_i-i\sum_{i<j}\Gamma^{ij}[X_i,X_j]\right)\varepsilon.
+\end{equation}
+The index $i$ here denotes the ordered $789$ directions, not a boundary
+spacetime index. To see which first-order equation annihilates the chosen
+spinors, use the Clifford algebra in the four Euclidean directions
+$(s,7,8,9)$. Its oriented product obeys
+\begin{equation}
+\label{eq:VIIA4-projector}
+ K=\Gamma^{s789},\qquad K^2=1,\qquad K\varepsilon=-\varepsilon,
+ \qquad \Gamma^{89}=-\Gamma^{s7}K,
+\end{equation}
+with cyclic versions of the last identity. For example,
+$\Gamma^{s7}\Gamma^{s789}=-\Gamma^{89}$. Acting on the chosen spinors,
+\eqref{eq:VIIA4-gaugino} therefore becomes
+\begin{equation}
+\label{eq:VIIA4-reduced-susy}
+ \delta\Psi\ \propto\ \sum_i\Gamma^{si}(X'_i+C_i)\varepsilon.
+\end{equation}
+A sufficient static half-BPS equation, restored to a covariant gauge, is
+\begin{equation}
+\label{eq:VIIA4-nahm}
+ B_i:=D_sX_i-\frac{i}{2}\epsilon_{ijk}[X_j,X_k]=0.
+\end{equation}
+This reduced Clifford computation fixes the nonlinear sign in the chosen
+frame. The statement that the full boundary preserves eight of the
+sixteen bulk supercharges also uses the bulk reality conditions and the
+complete supersymmetric boundary construction. In anti-Hermitian source
+variables the same equation reads
+\begin{equation}
+\label{eq:VIIA4-antihermitian}
+ D_sX_i^{\rm GW}+\frac12\epsilon_{ijk}
+ [X_j^{\rm GW},X_k^{\rm GW}]=0,\qquad X_i^{\rm GW}=-iX_i.
+\end{equation}
+A sign copied from this form without converting the matrices would give
+the wrong Hermitian pole.
+
+The cubic whose gradient is $C_i$ is real for Hermitian fields:
+\begin{equation}
+\label{eq:VIIA4-W}
+ W(X)=-i\operatorname{Tr}X_1[X_2,X_3]
+ =-\frac{i}{3}\epsilon_{ijk}\operatorname{Tr}X_iX_jX_k.
+\end{equation}
+This is a scalar functional per unit boundary volume. To differentiate
+it with respect to all three matrices, move the varied matrix to the
+left inside the trace. For instance,
+$\operatorname{Tr}X_1[\delta X_2,X_3]
+=\operatorname{Tr}[X_3,X_1]\delta X_2$. The result is
+\begin{equation}
+\label{eq:VIIA4-dW}
+ \delta W=\sum_i\operatorname{Tr}(C_i\delta X_i),\qquad
+ \frac{dW}{ds}=\sum_i\operatorname{Tr}(C_iD_sX_i).
+\end{equation}
+The second identity is gauge covariant because $W$ is gauge invariant.
+It supplies precisely the cross term in the square.
+
+Regulate the lower boundary by $s=\epsilon$ and hold the upper endpoint
+at $L$. The energy in this static sector is
+\begin{equation}
+\label{eq:VIIA4-energy}
+ \frac{E_{\rm bulk}}{\kappa}
+ =\int_\epsilon^L ds\,\operatorname{Tr}
+ \left\{\frac12\sum_i(D_sX_i)^2
+ -\frac12\sum_{i<j}[X_i,X_j]^2\right\}.
+\end{equation}
+Each unordered commutator occurs once here, whereas the potential in
+\eqref{eq:VIIA4-action} sums ordered pairs. Since
+$\sum_i C_i^2=-\sum_{i<j}[X_i,X_j]^2$, expanding the positive square gives
+\begin{equation}
+\label{eq:VIIA4-square}
+ \frac{E_{\rm bulk}}{\kappa}
+ =\frac12\int_\epsilon^L ds\,\operatorname{Tr}\sum_i B_i^2
+ -W(X(L))+W(X(\epsilon)).
+\end{equation}
+At the lower boundary, the surface interaction is consequently
+\begin{equation}
+\label{eq:VIIA4-surface}
+ S_{\partial,X}=-\kappa\int_{s=\epsilon}d^3x\,W(X).
+\end{equation}
+Its variation combines with the lower normal momentum to give
+\begin{equation}
+\label{eq:VIIA4-surface-variation}
+ (\delta S_{\rm bulk}+\delta S_{\partial,X})\big|_\epsilon
+ =-\kappa\int d^3x\,\operatorname{Tr}
+ \sum_i(D_sX_i+C_i)\delta X_i.
+\end{equation}
+Free $X$ variations thus impose exactly \eqref{eq:VIIA4-nahm}.
+For commuting fields, $W=C_i=0$ and the condition reduces to the ordinary
+normal derivative in \eqref{eq:VIIA4-abelian-dirichlet}. For noncommuting
+fields, omitting the cubic would impose a different condition.
+
+There is a useful elementary sign check. Set $X_i=f(s)J_i$, where
+$[J_i,J_j]=i\epsilon_{ijk}J_k$. Then $C_i=f^2J_i$, and the entire
+matrix equation reduces to
+\begin{equation}
+\label{eq:VIIA4-scalar-ode}
+ f'+f^2=0,\qquad f(s)=\frac1{s+c}\quad\hbox{or}\quad f=0.
+\end{equation}
+The positive residue solution decreases into the bulk. Reversing either
+the outward normal without changing the surface action, or the
+nonlinear term without changing Hermiticity, would destroy this
+agreement. Singular data require a regulated variational problem; the
+square establishes its leading boundary structure, not all possible
+subleading counterterms.\label{endsec:VIIA4-nahm}
+
+\section{Noncommuting poles at small rank}
+\label{sec:VIIA4-poles}
+
+A scale-invariant endpoint has no preferred length along the half-line.
+Since a scalar has mass dimension one, the candidate singularity is a
+simple pole. Assume a regular asymptotic expansion after this leading term,
+so that differentiating the remainder introduces no term of order $s^{-2}$.
+Insert it into the already oriented equation:
+\begin{equation}
+\label{eq:VIIA4-residue}
+ X_i(s)=\frac{J_i}{s}+O(s^0),\qquad
+ -J_i-\frac{i}{2}\epsilon_{ijk}[J_j,J_k]=0.
+\end{equation}
+Contracting the second equation with $\epsilon_{\ell mi}$ recovers the
+individual commutators,
+\begin{equation}
+\label{eq:VIIA4-su2}
+ [J_\ell,J_m]=i\epsilon_{\ell mi}J_i,\qquad J_i^\dagger=J_i.
+\end{equation}
+Thus the residue is a unitary finite-dimensional representation of
+$\mathfrak{su}(2)$. This conclusion concerns the leading pole; choosing
+all subleading boundary data is an additional problem.
+
+For two D3s the smallest noncommuting choice is spin one-half. All three
+matrices are needed:
+\begin{equation}
+\label{eq:VIIA4-spinhalf}
+ J_1=\frac12\begin{pmatrix}0&1\\1&0\end{pmatrix},\quad
+ J_2=\frac12\begin{pmatrix}0&-i\\i&0\end{pmatrix},\quad
+ J_3=\frac12\begin{pmatrix}1&0\\0&-1\end{pmatrix}.
+\end{equation}
+For example, direct multiplication gives
+$[J_1,J_2]=\frac{i}{2}\operatorname{diag}(1,-1)=iJ_3$.
+The other two cyclic commutators follow by the same multiplication, and
+\begin{equation}
+\label{eq:VIIA4-half-casimir}
+ \sum_iJ_i^2=\frac34\mathbf1_2,\qquad
+ \operatorname{Tr}\sum_iJ_i^2=\frac32.
+\end{equation}
+Neither the matrices nor their pole can be simultaneously diagonalized.
+Treating the diagonal entries of three unrelated matrices as three
+ordinary D3 positions would lose the commutator that supports the
+solution.
+
+At rank three, spin one gives a different irreducible endpoint:
+\begin{equation}
+\label{eq:VIIA4-spinone}
+ \begin{gathered}
+ J_1=\frac1{\sqrt2}\begin{pmatrix}0&1&0\\1&0&1\\0&1&0\end{pmatrix},\qquad
+ J_2=\frac1{\sqrt2}\begin{pmatrix}0&-i&0\\i&0&-i\\0&i&0\end{pmatrix},\\
+ J_3=\begin{pmatrix}1&0&0\\0&0&0\\0&0&-1\end{pmatrix},\qquad
+ \sum_iJ_i^2=2\mathbf1_3.
+ \end{gathered}
+\end{equation}
+One can construct these matrices without guessing their entries. In an
+orthonormal basis $|j,m\rangle$, diagonalize $J_3$ and use
+$J_\pm=J_1\pm iJ_2$. The algebra and Hermiticity require
+\begin{equation}
+\label{eq:VIIA4-ladder}
+ \begin{aligned}
+ J_3|j,m\rangle&=m|j,m\rangle,\\
+ J_+|j,m\rangle&=\sqrt{(j-m)(j+m+1)}\,|j,m+1\rangle,
+ \qquad J_-=J_+^\dagger.
+ \end{aligned}
+\end{equation}
+Setting $j=1/2$ or $1$ reproduces the two displayed triples. The highest and
+lowest weights force $2j$ to be a nonnegative integer, and
+the irreducible dimension is $d=2j+1$.
+
+The normalization of a nonzero pole is fixed, not a free amplitude. If
+we multiply a valid residue by a real number $a$, its Nahm residual is
+\begin{equation}
+\label{eq:VIIA4-scale-fail}
+ B_i\left[\frac{aJ}{s}\right]=\frac{a(a-1)J_i}{s^2}.
+\end{equation}
+Only $a=1$ gives the nonzero pole; $a=0$ removes it. A deformation that
+changes just one component fails even more visibly:
+\begin{equation}
+\label{eq:VIIA4-anisotropic-fail}
+ (X_1,X_2,X_3)=\frac1s(J_1,J_2,2J_3)
+ \quad\Longrightarrow\quad
+ (B_1,B_2,B_3)=\frac1{s^2}(J_1,J_2,-J_3).
+\end{equation}
+Both examples distinguish an actual solution from three matrices with
+the right size and mass dimension. A commuting nonzero residue also
+fails: without the quadratic commutator, its $-J_i/s^2$ derivative has
+nothing to cancel it.
+
+A shifted profile illustrates a different distinction. For $c>0$,
+\begin{equation}
+\label{eq:VIIA4-shift}
+ X_i(s)=\frac{J_i}{s+c},\qquad B_i=0,\qquad
+ \lim_{s\to0}sX_i(s)=0.
+\end{equation}
+It is a regular solution with zero pole residue at the chosen boundary.
+Taking $c\to0^+$ creates the pole. The gauge-invariant size that we may
+plot is
+\begin{equation}
+\label{eq:VIIA4-radius}
+ R_X(s):=\sqrt{\frac1d\operatorname{Tr}\sum_iX_i^2}
+ =\frac{\sqrt{j(j+1)}}{s+c}.
+\end{equation}
+This norm is not a set of simultaneous eigenvalue positions or an exact
+spacetime funnel radius.
+
+\begin{figure}[H]
+\centering\input{chapter-IX.4/figures/pole_profile.tex}
+\caption{An invariant norm for the rank-two and rank-three irreducible
+solutions. The solid curves have a boundary pole; the dashed rank-two
+curve has $c=1$ and remains finite. The vertical dotted line is a
+regulator at $s=\epsilon$. All axes use the scalar and length units of
+\eqref{eq:VIIA4-radius}; the drawing represents the matrix norm, not a
+classical brane embedding.}
+\label{fig:VIIA4-profile}
+\end{figure}
+
+The regulated energy provides another quantitative check. Put
+$\mathcal C=\operatorname{Tr}\sum_iJ_i^2$. On the pole the derivative and
+potential terms in \eqref{eq:VIIA4-energy} are equal. Consequently,
+\begin{equation}
+\label{eq:VIIA4-pole-energy}
+ \frac{E_{\rm bulk}}{\kappa}
+ =\mathcal C\int_\epsilon^L\frac{ds}{s^4}
+ =\frac{\mathcal C}{3}(\epsilon^{-3}-L^{-3}),\qquad
+ W(X(s))=\frac{\mathcal C}{3s^3}.
+\end{equation}
+The lower surface term $-\kappa W(X(\epsilon))$ cancels the leading
+$\epsilon^{-3}$ divergence. For the rank-two and rank-three poles the
+coefficients $\mathcal C/3$ are $1/2$ and $2$. This calculation explains
+why the same cubic appears in the singular problem; it does not specify
+a complete renormalization prescription for arbitrary fluctuations.
+
+What turns this solution into a D3 endpoint is a brane-to-field
+identification. Consider a D5 defect with D3s on both sides, then send
+the transverse eigenvalues of the D3s on one side to infinity. In the
+complex Nahm description the remaining matrix is regular nilpotent:
+the defect changes it by rank one, and the surviving rank is $N-1$.
+The decaying real solution is an irreducible shifted pole. Removing the
+other D3s sends the shift to zero. In our notation this is
+\begin{equation}
+\label{eq:VIIA4-brane-limit}
+ \frac{J_i^{(N)}}{s+c}\ \xrightarrow{\ c\to0^+\ }\
+ \frac{J_i^{(N)}}s,
+ \qquad N\ \hbox{D3s ending on one D5}.
+\end{equation}
+The rank-one defect relation and the physical removal limit supply the
+brane interpretation. Matrix agreement by itself establishes only that
+the resulting pole solves the boundary equation.
+\label{endsec:VIIA4-poles}
+
+\section{Partitions and the symmetry of the full residue}
+\label{sec:VIIA4-centralizers}
+
+A pole can be reducible: different groups of D3s can carry different
+irreducible blocks. To find the symmetry left at the boundary, we must
+commute with all three residues. We first explain why partitions enter,
+then solve the commutant in examples where dimensions alone would hide
+the answer.
+
+Hermiticity supplies a short complete-reducibility argument. If a
+subspace $V$ is invariant under every $J_i$, its orthogonal complement
+is invariant as well. For $v\in V$ and $w\in V^\perp$,
+\begin{equation}
+\label{eq:VIIA4-orthogonal}
+ \langle v,J_iw\rangle=\langle J_iv,w\rangle=0.
+\end{equation}
+We can therefore split off irreducible subspaces until the finite vector
+space is exhausted. Within each subspace the raising and lowering operators in
+\eqref{eq:VIIA4-ladder} fix one representation of dimension $d$.
+Collecting equivalent copies gives
+\begin{equation}
+\label{eq:VIIA4-decomposition}
+ \mathbb C^N=\bigoplus_{d\geq1}V_d\otimes\mathbb C^{m_d},\qquad
+ J_i=\bigoplus_d J_i^{(d)}\otimes\mathbf1_{m_d},\qquad
+ N=\sum_d d\,m_d.
+\end{equation}
+The nonzero multiplicities $m_d$ specify a partition of $N$. This is a
+classification of finite Hermitian residue representations up to unitary
+equivalence. It is not a classification of all half-BPS boundaries,
+which can include additional gauge choices and boundary matter.
+
+The symmetry equation is $UJ_i=J_iU$ for every $i$. A block mapping two
+inequivalent irreducible representations must vanish; a block mapping
+two equivalent ones is a scalar on $V_d$. Thus the unitary transformation
+can act freely only on the multiplicity spaces:
+\begin{equation}
+\label{eq:VIIA4-u-centralizer}
+ Z_{U(N)}(\rho)=\prod_d U(m_d),\qquad
+ \dim_{\mathbb R}Z_{U(N)}(\rho)=\sum_d m_d^2.
+\end{equation}
+For $SU(N)$ there is one further condition. The transformation
+$\mathbf1_d\otimes u_d$ repeats every eigenvalue of $u_d$ exactly $d$
+times, so its determinant is $(\det u_d)^d$. Hence
+\begin{equation}
+\label{eq:VIIA4-su-centralizer}
+ Z_{SU(N)}(\rho)=
+ \left\{(u_d)\in\prod_dU(m_d):\prod_d(\det u_d)^d=1\right\},
+ \quad \dim_{\mathbb R}Z_{SU(N)}(\rho)=\sum_d m_d^2-1.
+\end{equation}
+The dimension follows by differentiating the determinant constraint at
+the identity. The group itself can have disconnected or finite parts
+that this differentiation cannot detect.
+
+It is instructive to solve the rank-two system without using the general
+formula. If $T$ commutes with the $J_3$ in
+\eqref{eq:VIIA4-spinhalf}, its off-diagonal entries vanish. Commuting with
+$J_1$ then equates the diagonal entries:
+\begin{equation}
+\label{eq:VIIA4-ranktwo-commutant}
+ [T,J_3]=0\ \Longrightarrow\ T=\begin{pmatrix}a&0\\0&d\end{pmatrix},
+ \qquad [T,J_1]=0\ \Longrightarrow\ a=d.
+\end{equation}
+The complex commutant is scalar, and its unitary part is $U(1)$.
+For $SU(2)$ the determinant condition leaves only $\{\mathbf1,-\mathbf1\}$.
+More generally, the principal, meaning irreducible, embedding has
+\begin{equation}
+\label{eq:VIIA4-principal}
+ Z_{U(N)}(\rho_{\rm prin})=U(1),\qquad
+ Z_{SU(N)}(\rho_{\rm prin})=\mathbb Z_N,
+ \qquad \dim Z_{SU(N)}(\rho_{\rm prin})=0.
+\end{equation}
+Zero Lie-algebra dimension therefore does not mean a trivial group.
+At the opposite extreme, the trivial representation has $J_i=0$ on all
+of $\mathbb C^N$; every unitary matrix commutes with it, giving $U(N)$,
+or $SU(N)$ after imposing unit determinant.
+
+A first reducible example is the partition $[2,1]$. It gives an actual
+three-by-three triple by adjoining a zero block to each spin-half matrix:
+\begin{equation}
+\label{eq:VIIA4-two-one}
+ J_i^{[2,1]}=\begin{pmatrix}J_i^{(2)}&0\\0&0\end{pmatrix},\qquad
+ T=\begin{pmatrix}A&v\\w&b\end{pmatrix}.
+\end{equation}
+The equations $[T,J_i]=0$ require $[A,J_i^{(2)}]=0$ and
+$J_i^{(2)}v=wJ_i^{(2)}=0$. Since $J_3^{(2)}$ is invertible, $v=w=0$;
+the preceding rank-two calculation gives $A=a\mathbf1_2$. Therefore
+\begin{equation}
+\label{eq:VIIA4-two-one-group}
+ Z_{U(3)}([2,1])=
+ \{\operatorname{diag}(e^{i\alpha}\mathbf1_2,e^{i\beta})\},\qquad
+ Z_{SU(3)}([2,1]):\ e^{2i\alpha+i\beta}=1.
+\end{equation}
+The dimensions are two and one. The singlet block is a D3 with zero
+residue; it is not a smaller copy of the nonzero pole.
+
+Repeated blocks behave differently. For $[2,2]$, order the basis by the
+two repeated copies of the spin-half representation. View every
+four-by-four commuting matrix as a two-by-two array of two-by-two blocks. Each block
+must be a scalar multiple of $\mathbf1_2$, including the off-diagonal
+ones. The multiplicity space can therefore rotate:
+\begin{equation}
+\label{eq:VIIA4-two-two}
+ \begin{gathered}
+ J_i^{[2,2]}=\mathbf1_2\otimes J_i^{(2)},\qquad
+ Z_{U(4)}([2,2])=U(2),\\
+ Z_{SU(4)}([2,2])=\{u\in U(2):(\det u)^2=1\}.
+ \end{gathered}
+\end{equation}
+The latter group has two components, labeled by $\det u=\pm1$, and its
+identity component is $SU(2)$. In contrast, $[3,1]$ has two inequivalent
+irreducible blocks and a $U(1)\times U(1)$ commutant in $U(4)$. The
+finite calculations agree with the general rule:
+\begin{equation}
+\label{eq:VIIA4-centralizer-table}
+ \begin{array}{c|ccccc}
+ \rho &[2]&[3]&[2,1]&[2,2]&[3,1]\\\hline
+ \dim Z_{U(N)}&1&1&2&4&2\\
+ \dim Z_{SU(N)}&0&0&1&3&1\\
+ \operatorname{Tr}\sum_iJ_i^2&3/2&6&3/2&3&6
+ \end{array}.
+\end{equation}
+
+\begin{figure}[H]
+\centering\input{chapter-IX.4/figures/partitions.tex}
+\caption{Endpoint groupings for $[2,1]$ and $[2,2]$, with common $012$
+suppressed. The drawings distinguish D5s before their allowed
+coincidence limit; offsets of D3 strands only separate labels. One group
+of two ending D3s contributes a spin-half block. Two equivalent blocks
+have a multiplicity space admitting $U(2)$ rotations, while an inequivalent
+singlet gives a separate $U(1)$. The group formulas refer to the coincident
+residue data.}
+\label{fig:VIIA4-partitions}
+\end{figure}
+
+There is a common confusion when switching to complex coordinates. The
+raising operator $J_+$ alone has a larger complex centralizer. Already
+for spin one-half,
+\begin{equation}
+\label{eq:VIIA4-raising-centralizer}
+ J_+=\begin{pmatrix}0&1\\0&0\end{pmatrix},\qquad
+ [T,J_+]=0\ \Longleftrightarrow\
+ T=\begin{pmatrix}a&b\\0&a\end{pmatrix}.
+\end{equation}
+In $\mathfrak{sl}_2(\mathbb C)$ this leaves the one-dimensional space
+spanned by $J_+$, whereas commuting with the full triple in
+$\mathfrak{su}(2)$ leaves no continuous generator. The former is relevant
+to a complex nilpotent orbit; the latter is the compact symmetry of the
+pole. For a principal $N\times N$ nilpotent matrix, its complex
+$\mathfrak{sl}_N$ centralizer similarly has dimension $N-1$, not zero.
+
+The distinction extends to reducible residues. Let $\lambda$ be the
+partition of $N$ and let $\lambda'_k$ count its blocks of size at least $k$.
+For the nilpotent matrix $e=J_+$, a block of size $a$ is the module
+$\mathbb C[t]/(t^a)$, with $t$ acting as $e$. An intertwiner from a block
+of size $a$ to one of size $b$ is determined by the image of $1$, which
+must be killed by $t^a$. There are $\min(a,b)$ independent choices. Thus
+\begin{equation}
+\label{eq:VIIA4-partition-orbit}
+ \dim_{\mathbb C}Z_{\mathfrak{gl}_N}(e)
+ =\sum_{r,s}\min(\lambda_r,\lambda_s)
+ =\sum_k(\lambda'_k)^2,\qquad
+ \dim_{\mathbb C}\mathcal O_\lambda=N^2-\sum_k(\lambda'_k)^2.
+\end{equation}
+The second equality counts each pair of blocks once for every shared
+height $k$. Passing to $\mathfrak{sl}_N$ subtracts one from both the
+ambient algebra and the centralizer, leaving the orbit dimension
+unchanged. For $[2,2]$, the nilpotent centralizer has complex dimension
+eight and the orbit has dimension eight, whereas the compact full-triple
+commutant is $U(2)$ of real dimension four. These count different
+transformations. Neither number determines which S-dual boundary theory
+must appear.
+
+Finally, a commutant describes transformations preserving the residue.
+Whether those transformations are boundary global symmetries or are
+partly gauged depends on the rest of the boundary condition. A choice of
+bulk global group can also change finite quotients. The formulas above
+specify the actual $U(N)$ and $SU(N)$ matrix groups and do not infer a
+line-operator spectrum from their Lie-algebra dimensions.
+\label{endsec:VIIA4-centralizers}
+
+\section{Boundary S-duality and the rank-two theory}
+\label{sec:VIIA4-tsu2}
+
+The pole distinguishes two ways to end two D3s. If both end on one D5,
+the residue is the irreducible spin-half triple. If one ends on each of
+two D5s, the residue is $[1,1]$, hence zero. Bringing the D5s together
+in the second arrangement gives ordinary Dirichlet data with the full
+boundary group, not the principal pole.
+
+IIB S-duality exchanges the fivebrane charges and sends
+$\tau\mapsto-1/\tau$. Its boundary dictionary for the interacting
+$\mathfrak{su}(2)$ sector is
+\begin{equation}
+\label{eq:VIIA4-S-pairs}
+ \begin{aligned}
+ \hbox{principal D5 pole}&\ \xleftrightarrow{\ S\ }\
+                  \hbox{unadorned Neumann},\\
+ \hbox{ordinary Dirichlet}&\ \xleftrightarrow{\ S\ }\
+                  \hbox{Neumann coupled to }T[SU(2)].
+ \end{aligned}
+\end{equation}
+These are physical duality statements. The dual description exchanges
+the roles of the two transverse triplets. If both brane systems are to
+be written in the fixed axes of Chapter~1, the proper restoring rotation
+of Chapter~2 must also be included. It is separate from the passive
+source-to-book permutation \eqref{eq:VIIA4-permutation}. Our endpoint
+drawings show only $s$ and suppress these transverse directions.
+The center of the D3 $U(2)$
+theory requires its own abelian boundary data, so the interacting-sector
+notation does not remove that center by declaration.
+
+To understand why the second line needs a boundary theory, separate the
+two D5 endpoints along the half-line. The number of D3s increases by one
+at each endpoint. After converting D5s to NS5s, a finite rank-one interval
+precedes the rank-two half-space. At energies below its inverse length,
+that finite interval contributes a three-dimensional $U(1)$ vector
+multiplet. The common-NS5 coupling to the rank-two side contributes a
+bifundamental, which becomes two fundamentals when that side is regarded
+as a background flavor group. Thus
+\begin{equation}
+\label{eq:VIIA4-tsu2-matter}
+ T[SU(2)]:\quad U(1)\text{ with }(q_a,\widetilde q^{a}),\quad
+ a=1,2,\qquad Q_g(q_a)=+1,\quad Q_g(\widetilde q^{a})=-1.
+\end{equation}
+The theory is the infrared limit of this ultraviolet description.
+The direct endpoint construction changes the fivebrane species without
+reordering them. Additional motions used to display a standalone
+self-mirror brane configuration are a different argument, requiring
+brane creation and infrared continuity. They are not steps in the direct
+boundary transformation used here.
+
+
+
+Specifying just the dimension of the hypermultiplets would miss their
+charges. Let $e$ be the $U(1)$ gauge Cartan weight and $f_1,f_2$ the
+weights of the flavor cover. Regard $q$ as a $1\times2$ matrix and
+$\widetilde q$ as a $2\times1$ matrix, transforming by
+\begin{equation}
+\label{eq:VIIA4-tsu2-action}
+ q\mapsto gq h^{-1},\qquad \widetilde q\mapsto h\widetilde qg^{-1},
+ \qquad g\in U(1),\quad h\in U(2).
+\end{equation}
+The full complex weight multiset of this single hypermultiplet
+representation is
+\begin{equation}
+\label{eq:VIIA4-tsu2-weights}
+ \{e-f_1,\ e-f_2,\ -e+f_1,\ -e+f_2\}.
+\end{equation}
+Every entry has multiplicity one. The two positive gauge charges label
+two different flavor components; replacing one with a duplicate of the
+other changes the representation even though its dimension stays four.
+The cover weights describe elementary charged fields, not yet the
+faithful symmetry on gauge-invariant operators.
+
+We can see the Higgs geometry with no boundary-coupling coefficient.
+In one complex structure take the adjoint chiral scalar $\varphi$ of the
+$U(1)$ vector multiplet and the holomorphic superpotential
+\begin{equation}
+\label{eq:VIIA4-tsu2-W}
+ W_{3d}=\varphi(q_1\widetilde q^{1}+q_2\widetilde q^{2}),
+ \qquad \mu_{\mathbb C}=q_1\widetilde q^{1}+q_2\widetilde q^{2}=0.
+\end{equation}
+The nonzero overall superpotential coefficient has been absorbed in this
+holomorphic presentation; this is not a normalization of
+$\boldsymbol\mu_Z$ in \eqref{eq:VIIA4-bulk-mu}. On the Higgs branch
+$\varphi=0$ away from the origin, and the gauge-invariant generators can
+be chosen as
+\begin{equation}
+\label{eq:VIIA4-A1-generators}
+ x=q_1\widetilde q^{2},\qquad
+ y=-q_2\widetilde q^{1},\qquad
+ z=q_1\widetilde q^{1}=-q_2\widetilde q^{2}.
+\end{equation}
+Their product has the required sign:
+\begin{equation}
+\label{eq:VIIA4-A1}
+ xy=-(q_1\widetilde q^{1})(q_2\widetilde q^{2})=z^2,
+ \qquad \mathbb C[\mathcal M_H]=\mathbb C[x,y,z]/(xy-z^2).
+\end{equation}
+To see that these generate the invariant ring, every charge-neutral
+monomial pairs a $q$ with a $\widetilde q$. The four pairings form a
+rank-at-most-one two-by-two matrix; its trace vanishes by
+\eqref{eq:VIIA4-tsu2-W}. Eliminating that trace leaves precisely the
+three entries and their determinant relation in \eqref{eq:VIIA4-A1}.
+This is the $A_1$ surface. The origin is singular, so a smooth quotient
+count should be performed away from it.
+
+For example, choose $q=(v,0)$ and
+$\widetilde q=(0,v)^t$ with $v\ne0$. Both complex and real zero-level
+moment maps vanish, and the charge-one action has no continuous
+stabilizer. The dimension count there is
+\begin{equation}
+\label{eq:VIIA4-tsu2-dim}
+ \dim_{\mathbb R}\mathcal M_H=8-3-1=4,
+ \qquad \dim_{\mathbb H}\mathcal M_H=2-1=1.
+\end{equation}
+The three subtractions impose the real moment-map triplet, and the last
+one divides by $U(1)$. This calculation is local on the regular stratum;
+it does not make the apex smooth.
+
+Chapter~3 supplies a distinct protected quantum statement for the
+Coulomb branch of charge-one $U(1)$ theory with two massless hypers,
+with FI parameters zero:
+\begin{equation}
+\label{eq:VIIA4-coulomb-ring}
+ v_+v_-=\varphi^2,\qquad
+ \mathbb C[\mathcal M_C]=\mathbb C[v_+,v_-,\varphi]/(v_+v_--\varphi^2).
+\end{equation}
+The monopole product is not obtained by the elementary-field Higgs
+elimination above. Once that quantum relation is supplied, the two
+complex surfaces agree. This comparison exhibits a protected part of
+the self-mirror theory; equality of the polynomial alone would not
+establish its full infrared duality or its global background couplings.
+
+The two flavor Lie algebras are conventionally called
+$\mathfrak{su}(2)_H^{\rm fl}$ and $\mathfrak{su}(2)_C^{\rm fl}$.
+The first acts on the hypers; the second is the infrared enhancement
+of the topological symmetry. They must be distinguished from the
+$SU(2)_H^R\times SU(2)_C^R$ R-symmetry that rotates supercharges and
+complex structures. The global form of the flavor symmetries will be
+our last rank-two calculation.\label{endsec:VIIA4-tsu2}
+
+\section{Quiver matter and nilpotent moment maps}
+\label{sec:VIIA4-quiver}
+
+The direct endpoint construction extends without changing its mechanism.
+End one D3 at a time on $N$ D5s, then apply S. The finite cumulative
+ranks are $1,2,\ldots,N-1$; the last rank-$N$ segment is a half-space.
+Figure~\ref{fig:VIIA4-boundary-S} shows the direct construction for $N=3$.
+
+\begin{figure}[H]
+\centering\input{chapter-IX.4/figures/boundary_s.tex}
+\caption{The direct boundary S operation for ordinary Dirichlet data.
+Top: one D3 ends on each D5, so the cumulative ranks are $1,2$, then $3$
+in the half-space. Bottom: S converts the D5s to NS5s in the same order;
+finite ranks $1,2$ become boundary gauge factors, and rank $3$ remains a
+four-dimensional bulk field. In the standalone quiver the terminal node
+is a flavor square; coupling it to the bulk gauges that flavor symmetry
+with the boundary value of the bulk connection. No fivebrane crossing
+is drawn or used.}
+\label{fig:VIIA4-boundary-S}
+\end{figure}
+
+Treating the last boundary connection as an external flavor field gives
+\begin{equation}
+\label{eq:VIIA4-quiver-group}
+ G=\prod_{i=1}^{N-1}U(i),\qquad
+ (1)\;\! -\!\;(2)\;\! -\!\;\cdots\;\! -\!\;(N-1)
+ \;\! -\!\;[N].
+\end{equation}
+In this display circles, written as parentheses, are gauge nodes and
+brackets denote a flavor node. Each link carries one hypermultiplet in
+the indicated bifundamental representation. The terminal flavor
+symmetry is coupled to the bulk in the boundary problem; it remains
+external in the standalone three-dimensional theory $T[SU(N)]$.
+
+Choose vector spaces $V_i=\mathbb C^i$ and $F=V_N=\mathbb C^N$.
+In a complex structure, the two chiral fields on link $i$ are
+\begin{equation}
+\label{eq:VIIA4-rectangular}
+ A_i\in\operatorname{Hom}(V_{i+1},V_i),\quad
+ B_i\in\operatorname{Hom}(V_i,V_{i+1}),\quad
+ A_i\mapsto g_iA_i g_{i+1}^{-1},\quad
+ B_i\mapsto g_{i+1}B_i g_i^{-1}.
+\end{equation}
+At $i=N-1$, $g_N$ is a flavor transformation. These are actual
+$i\times(i+1)$ and $(i+1)\times i$ matrices. A hypermultiplet in a
+complex representation of dimension $d$ has quaternionic dimension $d$
+and contains $2d$ complex scalar components in this description.
+
+\begin{figure}[H]
+\centering\input{chapter-IX.4/figures/quivers.tex}
+\caption{The standalone $T[SU(2)]$ and $T[SU(3)]$ quivers. Circular nodes
+are $U(1)$ and $U(2)$ gauge factors, while the squares are flavor spaces.
+Each drawn link denotes one hypermultiplet, containing the two opposite
+chiral representations. For $T[SU(3)]$ the $1\times2$ and $2\times3$
+matrices contribute quaternionic dimensions two and six. The terminal
+square is coupled to a four-dimensional connection only when the quiver
+is used as a boundary theory.}
+\label{fig:VIIA4-quivers}
+\end{figure}
+
+For $T[SU(3)]$, let $e$ be the $U(1)$ weight, $u_1,u_2$ the $U(2)$
+weights, and $f_1,f_2,f_3$ the flavor-cover weights. The complete matter
+content, with the attachment of each weight retained, is
+\begin{equation}
+\label{eq:VIIA4-tsu3-weights}
+ \begin{array}{c|c|c}
+ \text{link}&\text{weights, each with multiplicity one}&
+             \text{complex components}\\\hline
+ H_1:(1)\text{--}(2)&\pm(e-u_1),\ \pm(e-u_2)&4\\
+ H_2:(2)\text{--}[3]&\pm(u_b-f_a),\quad b=1,2,\ a=1,2,3&12
+ \end{array}.
+\end{equation}
+One independent way to recover each entry is to apply the diagonal
+Cartan generators to a matrix unit. If $E_{ba}$ is an elementary
+rectangular matrix, then
+\begin{equation}
+\label{eq:VIIA4-Cartan-action}
+ H_L E_{ba}-E_{ba}H_R=(h_{L,b}-h_{R,a})E_{ba}.
+\end{equation}
+The reverse matrix has the negative weight. This also explains why
+moving a weight from the first link to the second changes the theory:
+the left and right Cartan generators are attached to different spaces.
+Reordering the matrix-unit basis or consistently conjugating an entire
+hyper changes only its presentation.
+
+No common gauge center is ineffective in this framed quiver. A central
+transformation $g_i=e^{i\alpha_i}\mathbf1_i$ acts on an interior $A_i$
+by $e^{i(\alpha_i-\alpha_{i+1})}$. At the terminal link, with the flavor
+transformation held fixed to the identity, it acts by
+$e^{i\alpha_{N-1}}$. Acting trivially on every field requires
+\begin{equation}
+\label{eq:VIIA4-faithful-gauge}
+ e^{i\alpha_{N-1}}=1,\qquad
+ e^{i(\alpha_i-\alpha_{i+1})}=1\quad(1\leq i<N-1),
+ \qquad g_i=\mathbf1_i\ \text{for every }i.
+\end{equation}
+Removing another diagonal $U(1)$ would change both this representation
+and the quotient dimension. The diagonal flavor center, by contrast,
+can be compensated by gauge transformations when studying local
+invariants. The cover notation in the weight table does not settle
+all global background questions for general $N$.
+
+The representation dimensions now give a quantitative check of the
+quiver. Sum the quaternionic dimensions of all links, including the
+terminal fundamentals:
+\begin{equation}
+\label{eq:VIIA4-hyper-count}
+ n_H=\sum_{i=1}^{N-2}i(i+1)+N(N-1)
+ =\sum_{i=1}^{N-1}i(i+1)=\frac{N(N^2-1)}3.
+\end{equation}
+The real dimension and rank of the gauge group are
+\begin{equation}
+\label{eq:VIIA4-gauge-count}
+ \dim_{\mathbb R}G=\sum_{i=1}^{N-1}i^2
+ =\frac{N(N-1)(2N-1)}6,\qquad
+ \operatorname{rank}G=\sum_{i=1}^{N-1}i=\frac{N(N-1)}2.
+\end{equation}
+At a regular Higgs point where the gauge action is free and the moment
+map has full rank, imposing three real equations and dividing by one
+gauge orbit per generator removes four real dimensions. The generic
+Coulomb dimension is the gauge rank. Thus
+\begin{equation}
+\label{eq:VIIA4-branch-count}
+ \dim_{\mathbb H}\mathcal M_H=n_H-\dim G
+ =\frac{N(N-1)}2=\dim_{\mathbb H}\mathcal M_C.
+\end{equation}
+The neighboring ranks also give each $U(i)$ node $2i$ effective
+fundamentals: $(i-1)+(i+1)$ in the interior, and $(N-2)+N$ at the
+last node. The balance condition is consistent with this infrared
+construction, but neither balance nor dimension equality proves a
+duality. At small rank the arithmetic is
+\begin{equation}
+\label{eq:VIIA4-count-table}
+ \input{chapter-IX.4/figures/quiver_counts.tex}
+\end{equation}
+The $N=4$ row is a count in the same quiver family; we will work through
+the matrices only for $N=2,3$.
+
+At zero FI level the complex gauge moment maps are
+\begin{equation}
+\label{eq:VIIA4-quiver-mu}
+ A_1B_1=0,\qquad A_iB_i-B_{i-1}A_{i-1}=0
+ \quad(2\leq i\leq N-1).
+\end{equation}
+Each equation is an endomorphism of $V_i$, so its two terms have exactly
+the same size. The flavor endomorphism is
+\begin{equation}
+\label{eq:VIIA4-M}
+ M=B_{N-1}A_{N-1}\in\operatorname{End}(F),\qquad
+ \operatorname{Tr}M=\operatorname{Tr}(A_1B_1)=0.
+\end{equation}
+Trace cyclicity and the intervening moment maps give the equality.
+Multiplying $M$ by itself and moving one moment-map equation through
+at a time gives
+\begin{equation}
+\label{eq:VIIA4-M-powers}
+ \begin{aligned}
+ M^2&=B_{N-1}B_{N-2}A_{N-2}A_{N-1}\quad(N\geq3),\\
+ M^a&=B_{N-1}\cdots B_{N-a}\,A_{N-a}\cdots A_{N-1}
+                 \quad(1\leq a\leq N-1),\\
+ \operatorname{rank}M^a&\leq N-a,\qquad M^N=0.
+ \end{aligned}
+\end{equation}
+At $N=2$ the first line is replaced by
+$M^2=B_1(A_1B_1)A_1=0$; there is no link with index zero.
+The final vanishing uses $A_1B_1=0$. Hence the flavor moment map is
+nilpotent, and the progressively smaller intermediate vector spaces
+bound the ranks of its powers.
+
+For $N=3$ every multiplication can be displayed. Choose
+\begin{equation}
+\label{eq:VIIA4-tsu3-example}
+ A_1=\begin{pmatrix}0&1\end{pmatrix},\quad
+ B_1=\begin{pmatrix}1\\0\end{pmatrix},\quad
+ A_2=\begin{pmatrix}0&1&0\\0&0&1\end{pmatrix},\quad
+ B_2=\begin{pmatrix}1&0\\0&1\\0&0\end{pmatrix}.
+\end{equation}
+These are a representative of the complex equations, not a claim that
+this particular representative also solves the real moment-map equations.
+Their products are
+\begin{equation}
+\label{eq:VIIA4-tsu3-products}
+ A_1B_1=0,\qquad
+ A_2B_2=B_1A_1=\begin{pmatrix}0&1\\0&0\end{pmatrix},\qquad
+ M=B_2A_2=\begin{pmatrix}0&1&0\\0&0&1\\0&0&0\end{pmatrix}.
+\end{equation}
+The last matrix has ranks $2,1,0$ for $M,M^2,M^3$ and is regular
+nilpotent. Its orbit supplies another dimension calculation. A matrix
+commuting with one regular Jordan block is a polynomial in that block:
+its action on a cyclic vector determines its action on the entire Jordan
+chain. In $\mathfrak{sl}_N$ the constant polynomial is removed, leaving
+\begin{equation}
+\label{eq:VIIA4-nilpotent-orbit}
+ \dim_{\mathbb C}Z_{\mathfrak{sl}_N}(M)=N-1,\qquad
+ \dim_{\mathbb C}\mathcal O_{\rm reg}
+ =(N^2-1)-(N-1)=N(N-1).
+\end{equation}
+For $N=3$ this is six complex dimensions, or three quaternionic
+dimensions, agreeing with \eqref{eq:VIIA4-branch-count}. The full zero-level affine Higgs branch is identified with the
+nilpotent cone, including its lower-rank strata. This further result
+uses the quotient construction. Our rectangular derivation shows why nilpotence is
+necessary and realizes the regular orbit explicitly; it does not turn
+a generic smooth count into a proof about every singular point.
+
+In using this quiver at a boundary, keep its three-dimensional gauge
+factors distinct from the terminal four-dimensional gauge field. A
+fully global $U(N)$ S operation also needs the abelian background
+couplings: its center is not a spectator that can always be dropped.
+We have specified the interacting $T[SU(N)]$ sector and its matter.
+The rank-two example next gives a concrete reason to treat the global
+background question separately.\label{endsec:VIIA4-quiver}
+
+\section{Faithful flavor symmetry and one anomaly probe}
+\label{sec:VIIA4-anomaly}
+
+The $T[SU(2)]$ fields transform as doublets of a flavor cover, but the
+symmetry acting faithfully on gauge-invariant local operators is
+smaller. Apply the central element $-\mathbf1\in SU(2)_H^{\rm fl}$.
+It multiplies both $q$ and $\widetilde q$ by $-1$, and the $U(1)$ gauge
+transformation $g=-1$ cancels it:
+\begin{equation}
+\label{eq:VIIA4-center-compensation}
+ (g,h)=(-1,-\mathbf1_2):\quad
+ gq h^{-1}=q,\qquad h\widetilde qg^{-1}=\widetilde q.
+\end{equation}
+Thus the faithful Higgs flavor group on local operators is
+$SO(3)_H^{\rm fl}$. The Coulomb flavor algebra is an infrared
+enhancement of the topological $\mathfrak u(1)$. In the standalone
+theory the magnetic charge is integral,
+\begin{equation}
+\label{eq:VIIA4-topological-charge}
+ m=\frac1{2\pi}\int_{S^2} f\in\mathbb Z,\qquad
+ Q_C(v_+)=1,\quad Q_C(v_-)=-1,\quad Q_C(\varphi)=0,
+\end{equation}
+where $f=da$ is the $U(1)$ gauge field strength. With the sourced
+enhancement and this normalization of its Cartan, the operators carry
+integer spin. The faithful flavor group for standalone local operators
+is consequently
+\begin{equation}
+\label{eq:VIIA4-faithful-flavor}
+ G_{\rm local}^{\rm fl}=SO(3)_H^{\rm fl}\times SO(3)_C^{\rm fl}.
+\end{equation}
+This is a statement about flavor symmetries, not about the R-symmetry
+of the supersymmetry algebra.
+
+A background $SO(3)_H$ bundle need not lift to $SU(2)_H$. Its obstruction
+is the second Stiefel--Whitney class $w_2^H$. To couple the charged fields,
+the gauge and flavor transition functions combine in
+\begin{equation}
+\label{eq:VIIA4-u2-extension}
+ \frac{U(1)_g\times SU(2)_H^{\rm fl}}{\mathbb Z_2}=U(2).
+\end{equation}
+On a two-sphere consider a $U(2)$ bundle represented by the cocharacter
+$\operatorname{diag}(1,0)$. Its central and traceless parts are
+\begin{equation}
+\label{eq:VIIA4-half-flux}
+ \begin{pmatrix}1&0\\0&0\end{pmatrix}
+ =\frac12\mathbf1_2+
+ \begin{pmatrix}1/2&0\\0&-1/2\end{pmatrix},\qquad
+ \frac1{2\pi}\int_{S^2} f=\frac12,\qquad
+ \int_{S^2}w_2^H=1\pmod2.
+\end{equation}
+The half gauge flux is allowed in this combined bundle even though it
+was absent in \eqref{eq:VIIA4-topological-charge}. It carries a
+half-integral topological charge. If the $SO(3)_H$ background is made
+dynamical, these sectors require half-integer representations of the
+Coulomb flavor algebra, changing the relevant global form there to its
+$SU(2)$ cover. Faithful local symmetry in the absence of backgrounds
+therefore does not imply independent anomaly-free gauging of both
+$SO(3)$ factors.
+
+The same obstruction is visible in a four-dimensional extension of the
+three-dimensional background coupling. If $\mathcal F$ is the combined
+$U(2)$ curvature and $B$ a Cartan background for the Coulomb flavor
+symmetry, then $\operatorname{Tr}\mathcal F=2f$ and
+\begin{equation}
+\label{eq:VIIA4-BF-extension}
+ \frac{i}{2\pi}\int_{X_3}B\wedge f
+ =\frac{i}{4\pi}\int_{X_3}B\wedge\operatorname{Tr}\mathcal F
+ \quad\leadsto\quad
+ \frac{i}{4\pi}\int_{Y_4}dB\wedge\operatorname{Tr}\mathcal F,
+ \qquad \partial Y_4=X_3.
+\end{equation}
+Here $X_3$ is the boundary theory's spacetime; the extension $Y_4$ is
+used to diagnose its background dependence and is not identified with
+the physical D3 half-space. Changing extensions produces a closed
+four-manifold $Z_4$. The flux congruences in the global background
+construction are
+\begin{equation}
+\label{eq:VIIA4-flux-congruences}
+ \frac12dB=\pi w_2^C\pmod{2\pi},\qquad
+ \frac12\operatorname{Tr}\mathcal F=\pi w_2^H\pmod{2\pi}.
+\end{equation}
+Substituting them into the difference of the extension terms gives the
+mixed phase
+\begin{equation}
+\label{eq:VIIA4-anomaly-phase}
+ \mathcal A(Z_4;w_2^H,w_2^C)
+ =\exp\left(i\pi\int_{Z_4}w_2^H\smile w_2^C\right).
+\end{equation}
+The nonabelian background interpretation and its anomaly formula are
+physical source results. We can evaluate a probe completely without
+assuming any classification for arbitrary $N$.
+
+Take $Z_4=S^2\times S^2$ with product orientation. Let $a,b$ be the
+mod-two degree-two classes pulled back from the first and second
+spheres. Their cup products satisfy
+\begin{equation}
+\label{eq:VIIA4-cup-ring}
+ a^2=b^2=0,\qquad \int_{S^2\times S^2}a\smile b=1.
+\end{equation}
+Choose $w_2^H=a$ and $w_2^C=b$. For example, each can be obtained by
+pulling back the nontrivial $SO(3)$ bundle on the corresponding sphere.
+Then
+\begin{equation}
+\label{eq:VIIA4-probe}
+ \mathcal A(S^2\times S^2;a,b)=e^{i\pi}=-1.
+\end{equation}
+If either bundle lifts to $SU(2)$, its $w_2$ vanishes and this mixed
+phase is $+1$. The probe detects the stated rank-two mixed coefficient.
+It does not determine all genuine line operators, all choices of bulk
+global form, or the anomaly data of $T[SU(N)]$ for general $N$. The
+boundary S operation must be supplied with compatible global data when
+those questions are asked.\label{endsec:VIIA4-anomaly}
+
+\section{What the boundary construction establishes}
+\label{sec:VIIA4-outlook}
+
+The surface variation tells us which boundary values can fluctuate.
+For the D5 triplet the cubic interaction changes ordinary Neumann data
+into Nahm's equation. Its simple pole reduces the leading boundary
+problem to a unitary representation of $\mathfrak{su}(2)$, and the
+multiplicity spaces of that representation determine the compact
+commutant. The rank-two example already distinguishes three different
+objects: a zero residue with a full commutant, a principal pole with
+only a finite $SU(2)$ commutant, and a boundary theory with charged
+hypermultiplets. None can replace another merely because the total
+number of D3s agrees.
+
+The direct S operation explains why a boundary can acquire its own
+gauge dynamics. Finite segments contribute three-dimensional gauge
+factors while a semi-infinite segment continues to carry the
+four-dimensional bulk. The ranks alone are insufficient: the
+rectangular fields, their Cartan weights, and their attachments fix the
+moment maps. Their nilpotent flavor composite gives a calculable bridge
+between the quiver and the complex geometry. Chapter~3 supplies the
+protected abelian Coulomb relation used in the rank-two comparison; it
+does not supply a general nonabelian metric from that relation.
+
+Several questions remain beyond this construction. A general singular
+boundary condition needs allowed subleading fields and a complete
+supersymmetric variational prescription. More general partitions can
+be combined with boundary gauge groups and interacting matter, and the
+space of Nahm solutions has geometry beyond the explicit poles studied
+here. Likewise, the rank-two background calculation shows why global
+form matters without determining the full S-duality action on genuine
+lines for every gauge group. These extensions require additional data,
+not more examples of the same finite commutator equation.
+
+The atlas in Chapter~8 will retain the residue, commutant and boundary
+quiver as distinct data. Chapter~5 instead changes the suspended brane
+to a D4. Its four-dimensional $\mathcal N=2$ fields belong to a different
+bulk theory from the $\mathcal N=4$ D3 problem studied here.
+\label{endsec:VIIA4-outlook}
+
+\clearpage
+\section*{Status and sources}
+\label{sec:VIIA4-status}
+\addcontentsline{toc}{section}{Status and sources}
+
+\noindent\textbf{Evidence and assumptions.}
+\EvidenceMeaning\ The protected Coulomb relation uses Chapter~3 at zero mass and FI.
+
+We abbreviate Gaiotto--Witten, arXiv:0804.2902v2,
+\cite{Gaiotto:2008sa} as GW--BC, and arXiv:0807.3720v1,
+\cite{Gaiotto:2008ak} as GW--S. Page numbers below are printed page
+numbers in these exact versions; their PDF viewer pages are one larger.
+The rank-two background source is the published version of
+\cite{Gang:2018wek}, JHEP 07 (2018) 145, Appendix~B.2,
+pp.~49--50, not an unspecified arXiv edition.
+
+\medskip\noindent\textsf{\textcolor{RoyalBlue}{\textbf{Frame and classical boundary variation.}}}\enspace
+\ec{MATH}: \S\ref{sec:VIIA4-variation},
+\eqref{eq:VIIA4-source-frame}--\eqref{eq:VIIA4-hermiticity}, is the
+explicit passive orientation-preserving permutation. Source anchors are
+GW--BC \S2.3, p.~16 for the name change and \S2.5.1,
+Fig.~1, pp.~27--28 for the axes. The triplet names here follow the
+source after its \S2.3 interchange of its earlier $X,Y$ names. The chosen brane axes give the outward conormal $n=-ds$. No IIB charge or spinor
+transformation is inferred from the coordinate permutation.
+
+\ec{MATH}: \eqref{eq:VIIA4-gauge-variation}--\eqref{eq:VIIA4-boundary-variation}
+derive the surface momenta for the specified classical action. The action
+and physical half-BPS endpoint assignments have unassigned physical primary
+status here; they remain source premises rather than consequences of this tag.
+The physical action and regular half-BPS boundary conditions are
+GW--BC \S2, (2.1)--(2.4), p.~5, and \S2.1,
+(2.9), (2.13)--(2.18), pp.~8--10. The trace coefficient uses
+convention entry~3 and Chapter~1. Fermionic boundary conditions,
+quantum boundary terms, oblique boundaries and nonzero theta are not
+derived by the bosonic integration by parts.
+
+\eqref{eq:VIIA4-current} is a classical variational identity with
+$j$ defined there. The half-BPS moment-map shift
+\eqref{eq:VIIA4-bulk-mu} is the sourced boundary-coupling prescription
+of GW--BC \S2.3.2--2.3.4, pp.~19--21, (2.30)--(2.34).
+Only its bulk-normalized $\mu_Z$ is used. The numerical conversion from
+canonically normalized boundary hypers is uncomputed and does not
+enter a worked example.
+
+\medskip\noindent\textsf{\textcolor{RoyalBlue}{\textbf{Nahm equation and the pole.}}}\enspace
+\ec{MATH}: \S\ref{sec:VIIA4-nahm},
+\eqref{eq:VIIA4-C}--\eqref{eq:VIIA4-scalar-ode}, proves the reduced
+Clifford identity, cubic gradient, square and lower-boundary sign
+within the stated Hermitian classical ansatz. The physical
+supersymmetry and Nahm premises are GW--BC \S2.4,
+(2.37)--(2.41), pp.~23--24, with the pole in \S2.4.1,
+(2.42)--(2.43), p.~25. The reduced Clifford calculation is not a
+standalone ten-dimensional reality or supercharge-count proof.
+
+\ec{MATH}: \S\ref{sec:VIIA4-poles},
+\eqref{eq:VIIA4-residue}--\eqref{eq:VIIA4-pole-energy}, and
+\eqref{eq:VIIA4-orthogonal}--\eqref{eq:VIIA4-decomposition},
+derive the residue algebra, explicit spin-half/spin-one solutions,
+failed rescalings and anisotropic deformation, regular shifted solution,
+and finite Hermitian decomposition. Classification is confined to
+residue representations, not all boundaries. The leading energy
+cancellation does not establish an analytic fluctuation prescription.
+
+\ec{GEO-E}: the D3--D5 interpretation in
+\eqref{eq:VIIA4-brane-limit} is a physical dictionary input from
+GW--BC \S3.4.3, Fig.~6 and (3.44)--(3.45), pp.~52--53.
+Its rank-one defect/removal argument is distinct from the finite
+matrix verification. The endpoint drawings retain that evidence level.
+
+\medskip\noindent\textsf{\textcolor{RoyalBlue}{\textbf{Centralizers.}}}\enspace
+\ec{MATH}: \S\ref{sec:VIIA4-centralizers},
+\eqref{eq:VIIA4-u-centralizer}--\eqref{eq:VIIA4-raising-centralizer},
+together with \eqref{eq:VIIA4-partition-orbit}, gives the Schur-lemma,
+Jordan-module and explicit matrix computations. The full-triple
+commutant is distinguished from the nilpotent centralizer.
+GW--BC p.~25 after (2.43) supplies its boundary-symmetry
+interpretation. The weighted $SU(N)$ determinant, finite principal
+centralizer and disconnected $[2,2]$ example prevent a Lie-algebra
+count from being used as a global-group classification. Gauging a
+subgroup of this commutant is extra boundary data.
+
+\medskip\noindent\textsf{\textcolor{RoyalBlue}{\textbf{Boundary duality and quiver matter.}}}\enspace
+\ec{DUAL}: \eqref{eq:VIIA4-S-pairs} and the rank-jump mechanism in
+\S\ref{sec:VIIA4-tsu2}--\S\ref{sec:VIIA4-quiver} use GW--S
+\S3.2.1, Figs.~13--14, pp.~39--41, and \S3.3.1,
+Fig.~22, p.~51. The direct exchange uses nonperturbative IIB S-duality.
+The Fig.~23 rearrangement in the same source is not an unrecorded
+step: it would need the creation and continuity assumptions as separate
+links. The common-NS5 matter dictionary is reused from Chapter~1 at
+its sourced geometric scope. Matching rings or dimensions does not
+prove S-duality. The center/background warning is GW--S \S4.4,
+pp.~96--98, in particular the abelian BF coupling (4.5), p.~96.
+
+\ec{MATH}: the representation calculations in
+\eqref{eq:VIIA4-tsu2-action}--\eqref{eq:VIIA4-tsu2-weights}
+and \eqref{eq:VIIA4-quiver-group}--\eqref{eq:VIIA4-nilpotent-orbit}
+give the conditional algebraic consequences of the sourced quiver and
+moment-map prescription: the attached representations, their complete weight
+multisets, faithful gauge centers, dimensions, moment-map consequences
+and explicit regular nilpotent representative. The quiver premise is
+GW--S \S3.3.1, Figs.~22 and~24, pp.~51--52, with (3.4)--(3.6),
+pp.~52--53. The complete nilpotent-cone identification is sourced
+there; the local free-action count does not prove its singular strata.
+The $N=4$ table row claims dimensions only, not a new worked global theory.
+
+\ec{MATH}: \eqref{eq:VIIA4-A1-generators}--\eqref{eq:VIIA4-tsu2-dim}
+are the zero-level Higgs invariant-ring calculation and regular-stratum
+count. The separate Coulomb relation \eqref{eq:VIIA4-coulomb-ring}
+uses Chapter~3's protected abelian result at zero mass/FI, ultimately
+\cite{Bullimore:2015lsa}, arXiv:1503.04817v2,
+\S3.1, (3.6), pp.~9--10. Quantum protection is a physical premise;
+no elementary-field derivation of the monopole OPE or metric equality
+is claimed. GW--S \S2.4.1, pp.~21--22 supplies the rank-two theory.
+
+\medskip\noindent\textsf{\textcolor{RoyalBlue}{\textbf{Rank-two global backgrounds.}}}\enspace
+\eqref{eq:VIIA4-center-compensation}--\eqref{eq:VIIA4-faithful-flavor}
+combine a center-compensation calculation with the sourced infrared
+flavor enhancement and integer monopole lattice. The exact global-form
+premise is published Gang--Yonekura Appendix~B.2, p.~49 preceding
+(B.5), with the enhancement reviewed in Appendix~B.1. It concerns
+standalone gauge-invariant local operators and distinguishes both
+flavor factors from R-symmetry. The source's global statement, rather
+than its Lie-algebra shorthand, is used here.
+
+\ec{ANOM}: \eqref{eq:VIIA4-u2-extension}--\eqref{eq:VIIA4-probe}
+use the same published Appendix~B.2, (B.5)--(B.12), pp.~49--50.
+The odd $U(2)$ lift, half flux and one $S^2\times S^2$ cup product are
+computed explicitly. The mixed anomaly formula and background-gauging
+interpretation are sourced premises. Neither this single probe nor
+the exact quiver weights classify all-$N$ global anomalies or genuine
+line operators.
+
+\medskip\noindent\textsf{\textcolor{RoyalBlue}{\textbf{Figures and scope.}}}\enspace
+All five figures are original local vector drawings.
+Figure~\ref{fig:VIIA4-halfspace} uses the stated coordinate frame;
+Fig.~\ref{fig:VIIA4-profile} plots \eqref{eq:VIIA4-radius};
+Fig.~\ref{fig:VIIA4-partitions} combines the sourced endpoint dictionary
+with the derived block commutants. Figure~\ref{fig:VIIA4-boundary-S}
+is a rank-three specialization of GW--S Fig.~22, not Fig.~23.
+Figure~\ref{fig:VIIA4-quivers} uses its Fig.~24 representations.
+Equation~\eqref{eq:VIIA4-count-table} gives the finite count for the fixed quiver data. The sourced anomaly phase and its single cohomology calculation have distinct roles. The direct exchange remains conditional on nonperturbative IIB S-duality. General Nahm geometry and boundary theories lie outside the examples here. No magnetic-quiver program, general boundary category, all-$N$
+line-operator classification, or canonical-hyper/bulk moment-map
+coefficient is added.
+
+\printbibliography[heading=subbibliography,title={References}]

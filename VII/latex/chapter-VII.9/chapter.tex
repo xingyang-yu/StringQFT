@@ -1,0 +1,1094 @@
+\chapter{Orientifolds of brane tilings}
+\label{ch:VI9-orientifolds}
+
+\section{The orientifold made combinatorial}
+\label{sec:VI9-intro}
+
+Volume~VI built the orientifold of an orbifold probe. A stack of D3-branes was placed at
+$\mathbb{C}^3/\Gamma$, the worldsheet-parity quotient $\Omega(-1)^{F_L}\sigma$ was gauged with a
+geometric involution $\sigma$ normalizing the finite group $\Gamma$, and the Chan--Paton
+factors were projected by a matrix $\gamma_\Omega$. The result folded the McKay quiver: fixed
+nodes became $SO$ or $USp$ factors, paired nodes were identified, and the chiral matter on the
+self-identified nodes turned into symmetric or antisymmetric tensors. The worked example was the
+$dP_0=\mathbb{C}^3/\mathbb{Z}_3$ orientifold, whose cubic gauge anomaly closed on a rank relation
+between the $SO$ rank and the surviving unitary rank.
+
+That construction leaned, at every step, on the representation theory of $\Gamma$. The involution
+$\sigma$ acted on the McKay irreducibles; the node folding was a permutation of those
+irreducibles; the projection $\gamma_\Omega$ lived in the Chan--Paton space the irreducibles
+organize. As in the rest of Volume~VI, the finite group did the work.
+
+This volume has spent eight chapters learning to do without $\Gamma$. The brane tiling, or
+dimer, replaced the McKay quiver as the object that holds the gauge theory of a general toric
+Calabi--Yau threefold. It is a bipartite graph on a two-torus: faces are gauge nodes, edges are
+bifundamental fields, and nodes are superpotential terms. It encodes the same quiver and
+superpotential that the orbifold projection produced in the special case, but it is defined for any
+toric singularity, orbifold or not. The natural question, and the content of this chapter, is
+what the orientifold becomes in this language. Where Volume~VI's $\sigma$
+was a geometric involution acting through the representation theory of $\Gamma$, here it is an
+\emph{involution of the tiling}, a symmetry of the bipartite graph on the torus. The face and edge identifications become combinatorial. Their physical interpretation still
+requires the Chan--Paton action, the field parities, and a consistent string lift; the map alone
+does not determine a normalized Ramond--Ramond charge.
+
+\begin{keybox}{Take-home message of this chapter}
+For an orbifold the orientifold acts through the representation theory of $\Gamma$.
+For a toric singularity described by a brane tiling, it acts on the faces, edges, and
+superpotential vertices of the dimer. Point reflections exchange the two vertex colours;
+line reflections preserve them. The fixed loci and projection signs determine which
+factors and fields can survive, once the physical orientifold dictionary is supplied.
+For the uniform $dP_0$ cubic the nonzero interaction correlates the choices:
+$SO$ accompanies antisymmetric tensors and $N_0=N_{12}-4$, while $USp$ accompanies
+symmetric tensors and $N_0=N_{12}+4$. These are local cubic-anomaly conditions for the
+stated unflavoured spectrum. They do not settle Ramond--Ramond tadpoles or global consistency.
+\end{keybox}
+
+The chapter uses the scoped projection machinery of Volume~VI and makes its sign conditions explicit. Four
+results carry over from the orbifold case, recalled in a box and applied: the assignment of $SO$
+to a fixed node with one O-plane sign and $USp$ with the other; the iff-chain that ties the sign
+to the matrix $\gamma_\Omega$; the symmetric and antisymmetric tensor indices that feed the
+anomaly; and the requirement that the orientifold preserve the superpotential. What is new is
+how they read on the dimer. For $dP_0$ we import the embedded fixed-point tiling action
+of Franco et al., Section 3.5.1, Figure 7 (cited in Status and sources). We check its
+labelled face and edge fold and cubic interaction, without reconstructing the complete
+periodic vertex map. Fixed loci are enumerated as points or lines and read as O-planes carrying
+signs. Projection signs are attached to the fixed loci; a charge vector in a physical RR basis needs further input. And the anomaly-closing rank relation
+drops out of the folded spectrum of the supplied labelled involution, recovering the field-theory
+parent as a local check of the imported tiling action.
+
+The plan is the five steps of the construction, each worked on the three parent dimers. First,
+the orientifold as a tiling involution, and the node, arrow, and superpotential folding it induces
+(\S\ref{sec:VI9-involution}). Second, the fixed loci as O-planes and the sign that fixes $SO$
+versus $USp$ (\S\ref{sec:VI9-fixed}). Third, the two-index matter on the self-identified nodes and
+the crosscap data (\S\ref{sec:VI9-matter}). Fourth, the cubic gauge anomaly and the rank relation
+it closes on, with the $dP_0$ orientifold as the anchor (\S\ref{sec:VI9-anomaly}). Fifth, the three
+worked examples: the $\mathbb{C}^3$ honeycomb, the conifold square, and the $dP_0$ tiling
+(\S\ref{sec:VI9-examples}). The chapter closes with an honest map of what is constructed and what
+is deferred (\S\ref{sec:VI9-gap}). The boundary of the chapter is the boundary of Volume~VI. The
+local, perturbative projection is worked out for the stated imported tilings. The O-plane's backreacted
+geometry, its F-theory lift, and the cancellation of its charge over a compact Calabi--Yau are
+routed to the later volumes.
+
+\section{The orientifold as an involution of the tiling}
+\label{sec:VI9-involution}
+
+A brane tiling is a bipartite graph on a two-torus $T^2$. Its faces are the gauge nodes, its
+edges are the bifundamental chiral fields, and its vertices, two-coloured black and white, are
+the superpotential terms: a white vertex contributes the clockwise product of the fields on its
+incident edges with a plus sign, a black vertex the counter-clockwise product with a minus sign.
+The orientation of the torus and this two-colouring are the data the superpotential reads.
+
+An orientifold is the worldsheet-parity quotient $\Omega(-1)^{F_L}\sigma$, with $\sigma$ a
+geometric involution of the Calabi--Yau. On the dimer the combined operation is an
+\emph{involution of the tiling}: an isometry $\sigma$ of $T^2$ of order two,
+\begin{equation}
+\label{eq:VI9-order2}
+\sigma^2=\mathrm{id},
+\end{equation}
+that is a symmetry of the bipartite graph. Being a symmetry means $\sigma$ maps the graph to
+itself preserving incidence: faces go to faces, edges to edges, vertices to vertices, and an edge
+keeps its endpoints. Worldsheet parity $\Omega$ reverses the open-string orientation. In the tiling dictionary,
+this is compatible with two distinct geometric actions. A point reflection
+$x\mapsto-x$ preserves the orientation of $T^2$ and exchanges black and white vertices.
+A line reflection reverses the orientation of $T^2$ and preserves their colours.
+Both induce reversal of the quiver arrows. The fixed points or lines depict orientifold
+loci in the tiling frame; they are not a literal drawing of an O3- or O7-plane in the
+original Calabi--Yau. Figure~\ref{fig:VI9-involution} distinguishes these two operations.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=0.9]
+\foreach \shift in {0,6} {
+ \begin{scope}[xshift=\shift cm]
+ \foreach \i in {-1,0,1,2} {\draw[gray] (\i,-1)--(\i,2);\draw[gray] (-1,\i)--(2,\i);}
+ \foreach \i in {-1,0,1,2} \foreach \j in {-1,0,1,2} {
+  \pgfmathparse{mod(\i+\j+4,2)==0 ? "white" : "black"}\edef\col{\pgfmathresult}
+  \node[circle,draw,fill=\col,inner sep=1.8pt] at (\i,\j) {};}
+ \draw[dashed,RoyalBlue] (0,0)--(1,1)--(2,0)--(1,-1)--cycle;
+ \end{scope}}
+\foreach \x/\y in {0.5/0,1/0.5,1/-0.5,1.5/0} {
+ \fill[RoyalBlue] (\x-0.05,\y-0.05) rectangle (\x+0.05,\y+0.05);}
+\node[font=\small,align=center] at (0.5,-1.7) {point reflection about $(\tfrac12,0)$\\black $\leftrightarrow$ white};
+\begin{scope}[xshift=6cm]
+ \draw[RoyalBlue,very thick] (-1,-1)--(2,2);
+ \draw[RoyalBlue,very thick] (0,-1)--(2,1);
+ \node[font=\small,align=center] at (0.5,-1.7) {line reflection $(x,y)\mapsto(y,x)$\\colours preserved};
+\end{scope}
+\end{tikzpicture}
+\caption{Two involutions of the square tiling. The dashed cell has periods $(1,1)$ and
+$(1,-1)$; black and white vertices alternate at integer lattice points. Left: rotation
+by $\pi$ about $(\tfrac12,0)$ exchanges the colours. The four blue markers are inequivalent
+fixed points modulo these periods, not four copies of one corner. Right: reflection
+in $x=y$ preserves colours and fixes the two circles represented by $x-y=0,1$.
+These actions have different face and edge orbits; the fixed-line action supplies the
+$SO\times USp$ example below.}
+\label{fig:VI9-involution}
+\end{figure}
+
+The content of \eqref{eq:VI9-order2} and the graph-automorphism condition is that the orientifold
+folding is not a free choice but a constrained one. Three permutations are induced, and they must
+be mutually consistent:
+\begin{equation}
+\label{eq:VI9-perms}
+\sigma_F:\ \{\text{faces}\}\to\{\text{faces}\},\quad
+\sigma_E:\ \{\text{edges}\}\to\{\text{edges}\},\quad
+\sigma_V:\ \{\text{vertices}\}\to\{\text{vertices}\},
+\end{equation}
+each an involution, with $\sigma_E$ compatible with $\sigma_F$ (the image of an edge between
+faces $i$ and $j$ is an edge between $\sigma_F(i)$ and $\sigma_F(j)$) and $\sigma_V$ exchanging colours for point reflections or preserving them for line reflections. The face permutation $\sigma_F$ is the node folding of Volume~VI; the edge
+permutation $\sigma_E$ is the arrow folding; the vertex permutation $\sigma_V$ is the
+superpotential folding. The single combinatorial map carries what was, in the orbifold case,
+three separate statements about the quiver, the matter, and the superpotential.
+
+\medskip\noindent\textbf{The quiver-level test.}\enspace
+A necessary test of the graph action is visible already in the quiver adjacency. Let $a_{ij}$ be the number of arrows from node $i$ to node $j$, read from the
+oriented edges of the tiling. The orientifold acts on an arrow by the face permutation together
+with the orientation reversal $\Omega$ induces, sending the arrow $i\to j$ to the arrow
+$\sigma_F(j)\to\sigma_F(i)$ (the reversal swaps head and tail). For the involution to be a
+symmetry of the dimer, the adjacency must be invariant under this action,
+\begin{equation}
+\label{eq:VI9-adjinv}
+a_{ij}=a_{\,\sigma_F(j)\,\sigma_F(i)}\qquad\text{for all }i,j.
+\end{equation}
+A face permutation that fails \eqref{eq:VI9-adjinv} maps an arrow to a non-arrow, or two arrows
+to a single one: it is not a symmetry of the tiling, hence not an orientifold. This is the sharp
+form of the warning that folding the graph in half is a cartoon. To see that it has teeth,
+consider a three-node quiver with $a_{01}=1$, $a_{12}=1$, $a_{20}=2$ and the candidate
+involution swapping nodes $1$ and $2$ while fixing node $0$. Equation~\eqref{eq:VI9-adjinv} then
+demands $a_{20}=a_{\sigma(0)\sigma(2)}=a_{01}$, that is $2=1$, which fails; the swap is rejected.
+The condition is not automatic, and it is checked on every fixture before any
+orientifold data is read.
+
+The three fixtures of this volume each pass. For the $\mathbb{C}^3$ honeycomb the single face is
+necessarily fixed and \eqref{eq:VI9-adjinv} is trivial; for the conifold square the involution
+that fixes both faces and reverses the four arrows is adjacency-invariant; and for the $dP_0$
+tiling the involution
+\begin{equation}
+\label{eq:VI9-dP0sigma}
+\sigma_F:\quad 0\mapsto 0,\qquad 1\leftrightarrow 2,
+\end{equation}
+which fixes node $0$ and swaps nodes $1$ and $2$, is the one we use throughout. It is worth
+running \eqref{eq:VI9-adjinv} once as an explicit matrix calculation rather than only asserting the
+test passes. The $dP_0$ quiver has three arrows on each of the directed edges $0\to1$, $1\to2$,
+$2\to0$, so its adjacency and the candidate involution are
+\begin{equation}
+\label{eq:VI9-dP0adjmat}
+A_{dP_0}=\begin{pmatrix} 0 & 3 & 0\\ 0 & 0 & 3\\ 3 & 0 & 0\end{pmatrix},\qquad
+\sigma=(0)(12),
+\end{equation}
+the rows and columns indexed by nodes $0,1,2$ and the permutation fixing $0$ and swapping $1$ and
+$2$. The orientifold action $a_{ij}\mapsto a_{\sigma(j)\,\sigma(i)}$ reflects the matrix across its
+anti-diagonal in the swapped block and transposes head with tail; carrying it out entry by entry,
+\begin{equation}
+\label{eq:VI9-dP0adjcheck}
+A^{\Omega\sigma}_{ij}=A_{\sigma(j)\,\sigma(i)}
+=\begin{pmatrix} 0 & 3 & 0\\ 0 & 0 & 3\\ 3 & 0 & 0\end{pmatrix}=A_{dP_0},
+\end{equation}
+the same matrix. For instance the arrow $1\to2$ ($a_{12}=3$) maps to
+$\sigma(2)\to\sigma(1)=1\to2$, returning $a_{12}=3$; the arrow $0\to1$ ($a_{01}=3$) maps to
+$\sigma(1)\to\sigma(0)=2\to0$, returning $a_{20}=3$; and the chain $0\to1\to2\to0$ goes to
+$0\to2\to1\to0$ traversed backwards, every multiplicity matching. The adjacency is invariant. This verifies the quiver-level condition, but a dimer symmetry
+also requires an edge map, vertex incidence, cyclic order, and compatibility with $W$.
+For this example the complete embedded fixed-point dimer action is imported from
+Franco et al., Section 3.5.1, Figure 7. Below we check the labelled face and edge map
+and the flavour-preserving cubic transformation; the periodic vertex incidence and
+cyclic order are not independently reconstructed. (That it is the tiling realization of
+Volume~VI's $dP_0$ orientifold, which fixed McKay node $0$ and paired $1$ with $2$, is the bridge
+this chapter builds.)
+
+\medskip\noindent\textbf{Fixed and paired faces.}\enspace
+The face permutation $\sigma_F$ partitions the gauge nodes into two kinds. A face with
+$\sigma_F(i)=i$ is \emph{fixed}: it is invariant as a Chan--Paton sector, and its gauge factor is
+projected using the O-plane sign of the fixed locus passing through or associated with that sector,
+so its unitary factor will project to an orthogonal or symplectic one. (The face is invariant as a
+set, which is weaker than every point of it lying on the fixed locus.) A face with
+$\sigma_F(i)=j\neq i$ is \emph{paired} with its image,
+and the two unitary factors $U(N_i)$ and $U(N_j)$ are identified into a single surviving $U(N_i)$
+with $N_i=N_j$. Every face is either fixed or in exactly one paired pair, so the face count
+balances,
+\begin{equation}
+\label{eq:VI9-facecount}
+\#\{\text{fixed faces}\}+2\,\#\{\text{paired pairs}\}=G,
+\end{equation}
+with $G$ the total number of gauge nodes. For the three fixtures this reads $1=1$ for
+$\mathbb{C}^3$ (one fixed face), $2+0=2$ for the conifold (both faces fixed), and $1+2\cdot1=3$
+for $dP_0$ (node $0$ fixed, the pair $\{1,2\}$). The surviving gauge group has one factor per
+fixed face and one per paired pair; the involution does not create gauge factors, it removes
+them.
+
+The superpotential tests information that the adjacency has forgotten. Edges with the
+same tail and head may belong to different cyclic words. One must give their individual
+images and transform those words, including field parities and transposition. A permutation
+that preserves arrow counts can still fail this test. We will perform it explicitly for
+the $dP_0$ cubic. The existence of the parent dimer and its physical interpretation are
+separate inputs to that calculation.
+
+\section{Fixed loci as O-planes: \texorpdfstring{$SO$ versus $USp$}{SO versus USp}}
+\label{sec:VI9-fixed}
+
+The fixed loci of the involution are the orientifold planes. A point-reflection involution leaves
+isolated points of $T^2$ fixed; a line-reflection involution leaves lines fixed. Each fixed locus
+carries an O-plane sign, the tiling counterpart of the orbifold-case $\gamma_\Omega$ data, and on a
+self-identified face that sign fixes the gauge group.
+
+The fixed set of each involution class is a one-line topology computation on the torus
+$T^2=\mathbb{R}^2/\mathbb{Z}^2$, worth doing once. For the point reflection $(x,y)\mapsto(-x,-y)$ a
+fixed point satisfies $(x,y)\equiv(-x,-y)\ \mathrm{mod}\ \mathbb{Z}^2$, that is
+\begin{equation}
+\label{eq:VI9-pointfixed}
+(x,y)=(-x,-y)\ \mathrm{mod}\ \mathbb{Z}^2\ \Longrightarrow\ 2x,\,2y\in\mathbb{Z},
+\end{equation}
+so $x$ and $y$ each lie in $\{0,\tfrac12\}$ and the fixed set is the four \emph{half-period} points
+$(0,0)$, $(\tfrac12,0)$, $(0,\tfrac12)$, $(\tfrac12,\tfrac12)$: four isolated O-plane points. For
+the line reflection $(x,y)\mapsto(-x,y)$ only the first coordinate is constrained,
+\begin{equation}
+\label{eq:VI9-linefixed}
+(x,y)=(-x,y)\ \mathrm{mod}\ \mathbb{Z}^2\ \Longrightarrow\ 2x\in\mathbb{Z}\ \ (x=0\text{ or }\tfrac12),
+\end{equation}
+with $y$ free, so for this rectangular torus the fixed set is the two circles $x=0$ and $x=\tfrac12$: two O-plane lines on the
+torus. The half-period points of \eqref{eq:VI9-pointfixed} and the two lines of
+\eqref{eq:VI9-linefixed} give the same fixed-set counts illustrated in Figure~\ref{fig:VI9-involution}. On a rhombic torus a reflection
+can instead have one fixed circle, so the two-circle answer uses the specified lattice.
+
+The rule is the iff-chain of Volume~VI, recalled here and applied, not re-ruled. The orientifold
+projects the gauge field on a fixed node by
+\begin{equation}
+\label{eq:VI9-cpproj}
+A_\mu\ \longmapsto\ -\,\gamma_\Omega\,A_\mu^{\mathsf T}\,\gamma_\Omega^{-1},
+\end{equation}
+and the projection keeps the subalgebra of generators that survive. Whether $\gamma_\Omega$ is
+symmetric or antisymmetric is fixed by the O-plane sign at the fixed locus, and the surviving
+algebra follows:
+\begin{equation}
+\label{eq:VI9-iffchain}
+\begin{aligned}
+\gamma_\Omega^{\mathsf T}\gamma_\Omega^{-1}=+1\ &\Longleftrightarrow\ \gamma_\Omega\sim\mathds{1}
+\ \Longleftrightarrow\ SO(N_i),\\
+\gamma_\Omega^{\mathsf T}\gamma_\Omega^{-1}=-1\ &\Longleftrightarrow\ \gamma_\Omega\sim J
+\ \Longleftrightarrow\ USp(N_i),
+\end{aligned}
+\end{equation}
+where $\sim$ means a Chan--Paton basis choice and $J$ is the standard nondegenerate
+antisymmetric form. The compact gauge groups require the usual Hermitian reality condition.
+Here $N_i$ denotes defining-representation dimension, so $USp(N_i)=USp(2k)$ requires even $N_i$;
+its Lie rank is $k$.
+We label the two cases by the \emph{Chan--Paton projection sign}
+\begin{equation}
+\label{eq:VI9-sproj}
+\gamma_\Omega^{\mathsf T}\gamma_\Omega^{-1}=s_{\mathrm{proj}},\qquad
+s_{\mathrm{proj}}=+1\ \ (SO),\quad s_{\mathrm{proj}}=-1\ \ (USp),
+\end{equation}
+the sign of the symmetry of $\gamma_\Omega$ that the iff-chain reads. This is \emph{not} the same
+symbol as the Ramond--Ramond crosscap charge $q_O$ that the O-plane carries in the covering-space
+tadpole below: $s_{\mathrm{proj}}$ is the projection sign that decides $SO$ versus $USp$, while
+$q_O$ is the physical O-plane charge, and the standard names $O^-$ and $O^+$ refer to the latter
+(RR-charge) convention. Keeping the two apart is the same discipline, at the level of signs, that
+keeps the gauge anomaly and the crosscap tadpole apart later. The whole content of
+\eqref{eq:VI9-iffchain} is taken from Volume~VI; the only new statement here is that
+$s_{\mathrm{proj}}$ is a sign the dimer attaches to each fixed locus.
+
+That the chain is genuine is a fact about generators, and it is worth seeing the count once. The
+projection \eqref{eq:VI9-cpproj} keeps the matrices $M$ with $M^{\mathsf T}\gamma_\Omega^{-1}+\gamma_\Omega^{-1}M=0$.
+For $\gamma_\Omega=\mathds{1}$ these are the antisymmetric matrices, the algebra $so(N)$ of
+dimension $N(N-1)/2$; for $\gamma_\Omega=J$ they are the symplectic matrices, the algebra
+$usp(N)$ of dimension $N(N+1)/2$. At $N=4$ the symmetric choice keeps $\tfrac{4\cdot3}{2}=6$
+generators ($so(4)$) and the antisymmetric choice $\tfrac{4\cdot5}{2}=10$ generators ($usp(4)$),
+the two dimensions an explicit generator count confirms. The dimensions differ, the symmetry of
+$\gamma_\Omega$ decides which, and the O-plane sign decides the symmetry of $\gamma_\Omega$: the
+sign on the dimer is load-bearing.
+
+\medskip\noindent\textbf{Reading the gauge group off the involution.}\enspace
+Putting \eqref{eq:VI9-facecount} together with \eqref{eq:VI9-iffchain}, the surviving gauge group
+is assembled from the face permutation and the per-fixed-locus signs:
+\begin{equation}
+\label{eq:VI9-group}
+G_{\mathrm{orient}}=\Bigl[\prod_{i\ \mathrm{fixed}}\!\!\big(SO\text{ or }USp\big)(N_i)\Bigr]
+\times\Bigl[\prod_{\{i,j\}\ \mathrm{paired}}\!\!U(N_i)\Bigr],
+\end{equation}
+each fixed face contributing $SO(N_i)$ when its projection sign is $s_{\mathrm{proj}}=+1$ and
+$USp(N_i)$ when $s_{\mathrm{proj}}=-1$, and each paired pair contributing one diagonal $U(N_i)$. On
+the conifold square, the involution fixes both faces; assigning $s_{\mathrm{proj}}=+1$ to the first
+and $s_{\mathrm{proj}}=-1$ to the second gives
+\begin{equation}
+\label{eq:VI9-conigroup}
+G_{\mathrm{orient}}^{\,\mathrm{conifold}}=SO(N_0)\times USp(N_1),
+\end{equation}
+a worked instance of \eqref{eq:VI9-group} with one fixed node of each projection sign and no
+surviving unitary factor. On the $dP_0$ tiling, node $0$ is fixed and the pair $\{1,2\}$ is
+identified; with $s_{\mathrm{proj}}=+1$ on node $0$,
+\begin{equation}
+\label{eq:VI9-dP0group}
+G_{\mathrm{orient}}^{\,dP_0}=SO(N_0)\times U(N_{12}),
+\end{equation}
+one orthogonal factor and one surviving unitary factor $U(N_{12})$ for the diagonal of the two
+paired nodes. These two readings, $SO\times USp$ for the conifold and $SO\times U$ for $dP_0$,
+are the structural difference that the next two sections turn into a difference in the matter and
+the anomaly: the conifold orientifold keeps no unitary node and so has no cubic anomaly to close,
+while the $dP_0$ orientifold keeps one and does.
+
+The fixed-point signs obey a useful necessary consistency condition. Write
+$\epsilon_p=\pm1$ for the four signs in the dimer convention, where a positive sign
+on a face gives $SO$ and a positive sign on an invariant edge gives a symmetric tensor.
+For the fixed-point class the sign rule is
+\begin{equation}
+ \prod_{p=1}^4\epsilon_p=(-1)^{N_W/2},
+ \label{eq:VI9-signproduct}
+\end{equation}
+where $N_W$ is the even number of superpotential vertices in a fundamental cell.
+The honeycomb has $N_W=2$ and $dP_0$ has $N_W=6$, so both require product $-1$.
+This rule compares a mesonic path transported around the torus with the signs from
+crossing fixed points and using F-term relations. It is a restriction on an already
+specified dimer action, not a construction of a full string quotient from four numbers.
+It is not the rule for fixed-line signs, and $\epsilon_p$ is not a normalized RR charge.
+
+For the uniform $dP_0$ coupling considered here, let the fixed-node form have symmetry
+$s=\pm1$ and each tensor have symmetry $t=\pm1$. The nonzero cubic will require
+$st=-1$. In dimer language its four signs are $(s,t,t,t)$, whose product $st^3=-1$
+also obeys \eqref{eq:VI9-signproduct}. More general flavour actions can give mixed tensor
+symmetries and different couplings; the uniform epsilon contraction below does not classify them.
+The atlas lists representatives rather than a complete catalogue.
+
+A surviving $U(N_{12})$ includes an abelian factor, but this factor is not automatically
+a free centre-of-mass photon. The $Q$ and $T$ fields carry charges $-1$ and $+2$ in the
+convention below. Abelian anomalies, RR couplings, and possible Stueckelberg masses
+need their own analysis. We compute the $SU(N_{12})^3$ coefficient while retaining
+$U(N_{12})$ in the group notation; this does not discard its abelian consistency conditions.
+
+\section{Two-index matter and the crosscap}
+\label{sec:VI9-matter}
+
+The matter folds with the gauge group. An edge of the tiling is a bifundamental field, and the
+edge permutation $\sigma_E$ sorts the edges into orbits under the orientifold $\mathbb{Z}_2$.
+Three kinds of orbit occur, and each gives a definite kind of surviving field.
+
+\medskip\noindent\textbf{Self-identified edges: two-index tensors.}\enspace
+A self-image arrow from a face to its image has two indices of the surviving
+unitary factor and projects to a symmetric or antisymmetric tensor. An adjoint loop
+on a fixed face instead becomes a two-index representation of the orthogonal or
+symplectic factor. In either case the holomorphic projection has the form
+\begin{equation}
+\label{eq:VI9-tensorproj}
+ X=\eta_X\gamma_\Omega X^{\mathsf T}\gamma_\Omega^{-1},\qquad\eta_X=\pm1.
+\end{equation}
+For a fixed face, lower the second index with $\gamma_\Omega$ and set
+$B=X\gamma_\Omega$. If $\gamma_\Omega^{\mathsf T}=s\gamma_\Omega$, then
+$B^{\mathsf T}=s\eta_X B$. Thus the tensor symmetry depends on both the CP form
+and the field parity. In particular, the adjoint projection has $\eta_X=-1$:
+it is antisymmetric for $SO$ and symmetric after index lowering for $USp$.
+The $SU(N)$ indices $N\pm4$ below apply to tensors on the surviving unitary node,
+not to arbitrary tensors at an $SO$ or $USp$ node.
+For the $\mathbb{C}^3$ honeycomb, whose single face carries three adjoint chirals
+$X,Y,Z$ (the edges of the trivalent tiling, all with tail equal to head), the involution fixes
+the face and self-identifies each adjoint into a two-index tensor of $SO(N_0)$ or $USp(N_0)$:
+\begin{equation}
+\label{eq:VI9-c3matter}
+\{X,Y,Z\}\ \longrightarrow\ \text{3 two-index tensors of }SO(N_0)\ (\text{or }USp(N_0)),
+\end{equation}
+For the O3 choice preserving $\mathcal{N}=4$, all three have $\eta_X=-1$ and
+are adjoints of the projected group. Other parity choices describe different orientifolds. The involuted
+honeycomb gives three tensors and no bifundamental, a simple possible instance:
+the parent theory has no chiral bifundamentals to fold, so the entire spectrum is two-index
+tensors.
+
+\medskip\noindent\textbf{Paired edges: folded bifundamentals.}\enspace
+An edge and its distinct image under $\sigma_E$ are not two independent fields; the orientifold
+identifies them into one surviving field. This is the lesson the orbifold case taught and the
+dimer makes visible: a paired orbit $\{(i\to j),(\sigma j\to\sigma i)\}$ of two arrows folds to a
+\emph{single} folded bifundamental. Counting the two arrows as independent fields is the
+double-count the orientifold removes. An edge running between a fixed face and a paired face folds
+to a bifundamental of the $SO$ or $USp$ factor times the surviving $U$ factor.
+
+The $dP_0$ tiling exhibits both. Under the involution \eqref{eq:VI9-dP0sigma} the nine arrows of
+the $dP_0$ quiver, three on each directed edge $0\to1$, $1\to2$, $2\to0$, sort into two kinds of
+orbit. The three arrows $1\to2$ run between the two paired faces; each is self-identified by the
+fold (the image of $1\to2$ is $\sigma(2)\to\sigma(1)=1\to2$), so they project to three two-index
+tensors of the surviving $U(N_{12})$. The three arrows $0\to1$ pair with the three arrows
+$2\to0$ (the image of $0\to1$ is $\sigma(1)\to\sigma(0)=2\to0$), folding to three bifundamentals
+running between the fixed node $0$ and the surviving node $\{1,2\}$. The folded spectrum is
+therefore
+\begin{equation}
+\label{eq:VI9-dP0matter}
+\text{3 two-index tensors of }U(N_{12})\ +\ 3\ \text{bifundamentals } SO(N_0)\text{--}U(N_{12}),
+\end{equation}
+six surviving fields out of the nine the parent quiver had: folding identifies fields, it does
+not create them. The involuted $dP_0$ dimer gives exactly this, three tensors and three folded
+bifundamentals. Table~\ref{tab:VI9-dP0orbits} records the edge-orbit map that
+produces them.
+
+\begin{table}[ht]
+\centering
+\small
+\setlength{\tabcolsep}{6pt}
+\begin{tabular}{ll p{0.40\linewidth}}
+\toprule
+parent $dP_0$ edge orbit & orientifold image & surviving field\\
+\midrule
+$1\to2$ arrows & self-identified & three two-index tensors $T^a$ of $U(N_{12})$\\
+\midrule
+$0\to1$ arrows & paired with $2\to0$ arrows & three bifundamentals $Q^a$ between $SO(N_0)$ and $U(N_{12})$\\
+\bottomrule
+\end{tabular}
+\caption{The $dP_0$ edge-orbit map under the involution \eqref{eq:VI9-dP0sigma}. The three
+self-identified $1\to2$ arrows (image $\sigma(2)\to\sigma(1)=1\to2$) project to three two-index
+tensors $T^a$ of the surviving $U(N_{12})$; the three $0\to1$ arrows pair with the three $2\to0$
+arrows (image $\sigma(1)\to\sigma(0)=2\to0$) and fold to three bifundamentals $Q^a$ between
+$SO(N_0)$ and $U(N_{12})$, the flavour index $a=1,2,3$ running over the three arrows on each edge.
+Nine parent arrows fold to six surviving fields: folding identifies, it does not create.}
+\label{tab:VI9-dP0orbits}
+\end{table}
+
+It is worth writing the folded superpotential as an explicit stepwise derivation rather than only
+naming it, in three steps. \emph{Step one}, the parent. The $dP_0$ cubic is the determinant-like
+contraction of the three flavoured bifundamentals,
+\begin{equation}
+\label{eq:VI9-dP0Wparent}
+W_{dP_0}=\epsilon_{abc}\,\operatorname{Tr}\!\big(X^a_{01}\,X^b_{12}\,X^c_{20}\big),
+\end{equation}
+with $a,b,c$ the three flavours on each edge and $\epsilon_{abc}$ the $SU(3)$ invariant.
+\emph{Step two}, the field identifications dictated by the edge-orbit map of
+Table~\ref{tab:VI9-dP0orbits}: the self-identified $1\to2$ edges become the two-index tensors $T^a$
+on the surviving $U(N_{12})$, and the fixed-paired $\{0\to1,\,2\to0\}$ orbits fold to the single
+bifundamental $Q$ between $SO(N_0)$ and $U(N_{12})$, its two legs appearing as $Q^a$ and its
+transpose,
+\begin{equation}
+\label{eq:VI9-dP0Wident}
+X^a_{12}\ \longmapsto\ T^a,\qquad
+X^a_{01}\ \sim\ Q^a,\qquad
+X^a_{20}\ \sim\ s(Q^a)^{\mathsf T}G^{-1},\quad G^{\mathsf T}=sG,
+\end{equation}
+the second leg of the paired orbit appearing as the transpose because the orientifold image of the
+$0\to1$ leg is the $2\to0$ leg. \emph{Step three}, substitute \eqref{eq:VI9-dP0Wident} into
+\eqref{eq:VI9-dP0Wparent}; the projected superpotential is
+\begin{equation}
+\label{eq:VI9-dP0Wproj}
+W_{\mathrm{proj}}\ \sim\ \epsilon_{abc}\,
+ Q^a_{Iu}(T^b)^{uv}Q^c_{Jv}\,H^{IJ},\qquad H^{IJ}=s(G^{-1})^{JI}.
+\end{equation}
+Here $I,J$ are fixed-node indices, $u,v$ are unitary indices, $Q$ is an
+antifundamental of $U(N_{12})$, and $T$ has two fundamental indices.
+The inverse form contracts the fixed-node indices; it cannot be suppressed when
+comparing the orthogonal and symplectic cases. There are three independent $Q$ fields,
+not three $Q$ fields plus three new images.
+
+To check the sign, set $H^{\mathsf T}=sH$ and $(T^b)^{\mathsf T}=tT^b$.
+Exchange the two $Q$ slots. The flavour epsilon contributes $-1$, the fixed-node form
+contributes $s$, and the tensor contributes $t$. Since chiral superfield components
+commute, the polynomial equals $-st$ times itself. A nonzero coupling therefore requires
+\begin{equation}
+ st=-1:\qquad SO\Rightarrow t=-1,\qquad USp\Rightarrow t=+1.
+ \label{eq:VI9-Wcorrelation}
+\end{equation}
+For $st=+1$ the displayed cubic vanishes identically. The parent matrix action can
+also be checked before projection: for $A=X_{01}$, $B=X_{12}$, $C=X_{20}$ choose
+\begin{equation}
+ A\mapsto GC^{\mathsf T},\quad B\mapsto tB^{\mathsf T},\quad
+ C\mapsto sA^{\mathsf T}G^{-1},\qquad W\mapsto-stW.
+ \label{eq:VI9-Waction}
+\end{equation}
+This action squares to the identity because $G^{\mathsf T}=sG$. Transpose reverses the
+matrix order and the exchange of the first and third flavours reverses epsilon.
+Thus $st=-1$ preserves this parent polynomial. The geometric flavour action,
+superspace measure, and full string lift remain physical inputs; polynomial invariance
+alone does not establish them.
+
+\medskip\noindent\textbf{The crosscap data.}\enspace
+A crosscap is an orientation-reversing identification on a worldsheet, not a boundary.
+O-planes couple to closed strings through crosscap states; open-string boundaries describe D-branes.
+On the dimer the crosscap data is the per-fixed-locus O-plane sign together with the
+covering-space Ramond--Ramond charge the O-plane carries. The amplitude that computes that charge,
+the Klein-bottle and M\"obius-strip diagrams of the unoriented string, is foundations and is
+cited, not re-derived; what the dimer supplies is which fixed loci there are and what sign each
+carries. That charge enters a tadpole condition of its own, kept carefully separate from the
+gauge anomaly of the next section. The covering-space Ramond--Ramond tadpole is a charge-balance
+condition between the D-brane charge $Q_D$ and the O-plane charge $Q_O$, which we denote
+schematically by
+\begin{equation}
+\label{eq:VI9-tadpole}
+Q_D+Q_O=0.
+\end{equation}
+The O-plane charge $Q_O$ is in general nonzero. The fixed-locus projection signs do not
+alone determine its magnitude or its components in twisted RR sectors. The precise
+normalization of $Q_D$ and $Q_O$ on a common node/charge basis, and the compact completion that
+cancels the total Ramond--Ramond charge over a closed Calabi--Yau, are \emph{not} derived here;
+they are foundations and global model-building, routed to the Status apparatus (orientifold backreaction and compact completion). What
+\emph{is} computed explicitly in this chapter is the downstairs gauge-anomaly sum of the next
+section, and \eqref{eq:VI9-tadpole} must not be conflated with it. The tadpole is an upstairs
+covering-space charge balance involving the O-plane source. The gauge anomaly is a downstairs
+field-theory condition on the folded matter. The two are read from different data on the dimer.
+Keeping them apart is the discipline of the next section.
+
+\section{The anomaly-closing rank relation}
+\label{sec:VI9-anomaly}
+
+The folded theory must be consistent, and the sharpest consistency condition is that its cubic
+non-abelian gauge anomalies vanish. This is where the chapter recovers its field-theory parent: the
+anomaly of a surviving unitary node, fed by the folded two-index and bifundamental matter, closes
+on a relation between ranks, and for $dP_0$ that relation is the one Volume~VI derived from the
+McKay quiver.
+
+The ingredients are the cubic anomaly indices of the surviving representations, all taken from
+Volume~V. A fundamental contributes $A(\Box)=+1$ and an antifundamental $-1$; the two-index tensors
+carry
+\begin{equation}
+\label{eq:VI9-indices}
+A(\text{symmetric})=N+4,\qquad A(\text{antisymmetric})=N-4,\qquad A(\text{fundamental})=1,
+\end{equation}
+for $SU(N)$ with $N\geq3$, normalized to the fundamental. Conjugate representations
+reverse the sign. The real or pseudoreal representations occurring at the fixed nodes
+have zero local cubic trace. This representation statement avoids an exception to the
+blanket claim that every orthogonal algebra has no cubic invariant: $so(6)\simeq su(4)$
+has complex spinor representations with a cubic anomaly, which are absent here.
+
+The index formulas can be derived without assuming them. For a traceless diagonal
+$SU(N)$ generator with charges $q_i$, put $S_3=\sum_iq_i^3$. The ordered tensor square has
+\begin{equation}
+ \sum_{i,j}(q_i+q_j)^3=2N S_3,\qquad \sum_i(2q_i)^3=8S_3.
+ \label{eq:VI9-weightproof}
+\end{equation}
+The first equality uses $\sum_iq_i=0$. Half the sum and difference of these two
+expressions gives the symmetric and antisymmetric traces, $(N+4)S_3$ and $(N-4)S_3$.
+Their sum $2N$ is the cubic index of $\Box\otimes\Box$, not of the adjoint.
+The adjoint weights $q_i-q_j$ occur in opposite pairs, so
+\begin{equation}
+ A(\mathrm{adj})=0 .\label{eq:VI9-adjointzero}
+\end{equation}
+For example, at $N=3$ the antisymmetric is the antifundamental and its index is $-1$;
+at $N=4$ it is real and its index is zero. At $N=2$ there is no local $SU(2)^3$
+invariant, so one must not infer a rank equation by extrapolating the normalization.
+
+\medskip\noindent\textbf{The $dP_0$ sum.}\enspace
+Assemble the cubic $SU(N_{12})^3$ anomaly of the one surviving unitary node of the $dP_0$
+orientifold from the folded matter \eqref{eq:VI9-dP0matter}, reading each contribution off
+Table~\ref{tab:VI9-dP0ledger}. The three two-index tensors on $U(N_{12})$ each contribute their
+index $N_{12}\pm4$ (the upper sign for the symmetric projection, the lower for the antisymmetric),
+and the three folded bifundamentals to the fixed $SO/USp(N_0)$ node each contribute the rank $N_0$ of the
+other node weighted by the orientifold chirality $s_Q=\pm1$ (the sign of whether the surviving leg
+is a fundamental or an antifundamental). The fixed-node representations have zero cubic trace of their own.
+
+\begin{table}[ht]
+\centering
+\small
+\setlength{\tabcolsep}{8pt}
+\begin{tabular}{lcc}
+\toprule
+matter at $U(N_{12})$ & multiplicity & cubic index contribution\\
+\midrule
+two-index tensor $T$ & $3$ & $3\,(N_{12}\pm4)$\\
+bifundamental $Q$ to $SO/USp(N_0)$ & $3$ & $3\,s_Q\,N_0$\\
+\bottomrule
+\end{tabular}
+\caption{The local cubic $SU(N_{12})^3$ anomaly sum of the $dP_0$ orientifold. The three
+two-index tensors contribute their index $N_{12}\pm4$ each (the $+4$ for the symmetric projection,
+the $-4$ for the antisymmetric); the three folded bifundamentals to the fixed $SO/USp(N_0)$ node
+contribute the other rank $N_0$ weighted by the chirality $s_Q=\pm1$ each; the fixed-node representations have zero local cubic trace. The sum, set to zero, closes on the rank
+relation $N_0=N_{12}\pm4$. For the uniform nonzero cubic the minus branch is
+$SO$ with antisymmetric tensors and the plus branch is $USp$ with symmetric tensors.}
+\label{tab:VI9-dP0ledger}
+\end{table}
+
+Summing the two rows of Table~\ref{tab:VI9-dP0ledger}, the anomaly is
+\begin{equation}
+\label{eq:VI9-dP0anomalyraw}
+\mathcal{A}\bigl(SU(N_{12})^3\bigr)=3\,s_Q\,N_0+3\,(N_{12}\pm4),\qquad s_Q=\pm1,
+\end{equation}
+the factor of three counting the three tensors and the three bifundamentals. Setting it to zero is
+a single linear condition on the two ranks. Taking the standard chirality $s_Q=-1$,
+\begin{equation}
+\label{eq:VI9-dP0anomaly}
+\mathcal{A}\bigl(SU(N_{12})^3\bigr)=-3\,N_0+3\,(N_{12}\pm4)=0,
+\end{equation}
+which solves to the rank relation
+\begin{equation}
+\label{eq:VI9-dP0rank}
+N_0=N_{12}\pm4,
+\end{equation}
+the $+4$ for the symmetric tensor and the $-4$ for the antisymmetric, with no added flavour matter.
+For the nonzero uniform coupling, \eqref{eq:VI9-Wcorrelation} assigns the $+4$ branch to
+$USp(N_0)$ and the $-4$ branch to $SO(N_0)$. Here $N_{12}\geq3$, $N_0\geq0$,
+and symplectic $N_0$ must be even. A zero fixed-node dimension is a degenerate limit,
+not an interacting fixed gauge factor. This is the conditional relation
+Volume~VI derived for the $dP_0$ orientifold from the folded McKay quiver, recovered here from the
+labelled face and edge orbits of the imported point-reflection dimer. Assembling the sum
+\eqref{eq:VI9-dP0anomalyraw} from those field orbits and solving it gives
+\eqref{eq:VI9-dP0rank} for both signs, the symmetric branch returning $N_0=N_{12}+4$ from the
+anomaly $-3N_0+3N_{12}+12$ and the antisymmetric branch $N_0=N_{12}-4$ from $-3N_0+3N_{12}-12$.
+Figure~\ref{fig:VI9-dP0fold} draws the whole fold, the parent $dP_0$ quiver on the left and the
+folded orientifold theory on the right.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=1.0]
+  \begin{scope}
+    \node[gaugenode] (n0) at (90:1.6) {$0$};
+    \node[gaugenode] (n1) at (210:1.6) {$1$};
+    \node[gaugenode] (n2) at (330:1.6) {$2$};
+    \draw[bifund] (n0) to[bend left=14] node[midway,left,font=\scriptsize]{$\times3$} (n1);
+    \draw[bifund] (n1) to[bend left=14] node[midway,below,font=\scriptsize]{$\times3$} (n2);
+    \draw[bifund] (n2) to[bend left=14] node[midway,right,font=\scriptsize]{$\times3$} (n0);
+    \draw[dashed,RoyalBlue,thick] (0,2.1)--(0,-2.0);
+    \node[font=\scriptsize,RoyalBlue] at (0,2.4) {quiver fold};
+    \draw[{Stealth[length=1.6mm]}-{Stealth[length=1.6mm]},RoyalBlue,thick]
+      (210:1.6)+(0.55,-0.35) to[bend right=22] ($(330:1.6)+(-0.55,-0.35)$);
+    \node[font=\scriptsize,RoyalBlue] at (0,-2.35) {$1\!\leftrightarrow\!2$, \ $0$ fixed};
+  \end{scope}
+  \begin{scope}[xshift=6.6cm]
+    \node[gaugenode] (s0) at (90:1.5) {\scriptsize $SO$};
+    \node[font=\scriptsize] at ($(90:1.5)+(0,0.72)$) {$SO(N_0)$};
+    \node[gaugenode] (u12) at (270:1.5) {\scriptsize $U$};
+    \node[font=\scriptsize] at ($(270:1.5)+(0,-0.72)$) {$U(N_{12})$};
+    \draw[bifund] (s0) to[bend left=20] node[midway,left,font=\scriptsize]{$3\ Q$} (u12);
+    \draw[bifund] (u12) to[out=-40,in=-140,looseness=10]
+      node[midway,below,font=\scriptsize]{$3\ T$ (tensors)} (u12);
+    \node[font=\scriptsize,RoyalBlue,anchor=west] at (0.95,0.0) {$N_0=N_{12}-4$};
+  \end{scope}
+\end{tikzpicture}
+\caption{The $dP_0$ orientifold fold, the chapter's anchor. \emph{Left}: the parent $dP_0$ quiver,
+three gauge nodes $0,1,2$ (the node interiors carry the gauge factors) with three chiral
+bifundamentals on each directed edge $0\to1$, $1\to2$, $2\to0$ (each labelled $\times3$). The dashed
+line marks the quiver face map \eqref{eq:VI9-dP0sigma}: it fixes node $0$ and swaps nodes $1$ and $2$;
+it is not an axis of the embedded dimer action.
+\emph{Right}: the folded orientifold theory. The fixed node $0$ projects to $SO(N_0)$; the paired
+nodes $1,2$ merge into one surviving $U(N_{12})$; the three self-identified $1\to2$ arrows become
+three two-index tensors $T$ of $U(N_{12})$ (the self-loop box), and the $\{0\to1,\,2\to0\}$ arrow
+orbits fold into three independent bifundamentals $Q$ between $SO(N_0)$ and $U(N_{12})$;
+the image leg is the same field's transposed representative, not another set of three. The cubic $SU(N_{12})^3$
+anomaly closes on $N_0=N_{12}-4$ for the $SO$ branch with three antisymmetric tensors.
+The alternative uniform branch is $USp$ with symmetric tensors and $N_0=N_{12}+4$. This is
+a schematic quiver cartoon; the data is the surviving gauge group, the folded matter, and the closing
+relation.}
+\label{fig:VI9-dP0fold}
+\end{figure}
+
+\medskip\noindent\textbf{The branch is fixed by the tensor symmetry.}\enspace
+The sign in \eqref{eq:VI9-dP0rank} tracks the tensor symmetry and the chosen field
+parities. For our uniform cubic it is correlated with the fixed gauge group by
+\eqref{eq:VI9-Wcorrelation}. A symmetric-tensor orientifold closes on $N_0=N_{12}+4$, an
+antisymmetric-tensor orientifold on $N_0=N_{12}-4$, and assigning the wrong branch to a given
+projection is an inconsistency the sum detects. The other consistency the sum enforces is
+that the anomaly \eqref{eq:VI9-dP0anomalyraw} is genuinely non-zero: the $dP_0$ orientifold is
+chiral, its cubic anomaly does not vanish identically, and the rank relation is forced. This is
+the property that distinguishes it from the next case.
+
+\medskip\noindent\textbf{The conifold case without a cubic rank constraint.}\enspace
+Not every tiling orientifold forces a rank relation, and it is important to say so plainly. The
+conifold orientifold of \eqref{eq:VI9-conigroup} fixes both faces, giving $SO(N_0)\times USp(N_1)$
+with no surviving unitary node. There is no $SU(N)^3$ cubic anomaly to close, because its defining fixed-node representations have zero cubic trace. The folded matter is two bifundamentals running between the two fixed
+nodes, and the quiver is non-chiral, with antisymmetric adjacency part $a-a^{\mathsf T}=0$. There
+is therefore \emph{no} forced local anomaly rank relation analogous to the $dP_0$ relation
+\eqref{eq:VI9-dP0rank}: there is no surviving unitary node and no rank relation from this cubic test for the
+conifold and the $\mathbb{C}^3$ orientifolds, the case without a cubic rank constraint. A unitary-node variant of a
+conifold-type orientifold with self-identified two-index matter must be examined case by case; it
+is not a universal $dP_0$-like rank shift, and the chapter does not assert one. The rank constraint follows when the specified matter gives a nonzero rank-dependent
+$SU(N)^3$ coefficient. A unitary node with tensors need not do so in every spectrum.
+
+\medskip\noindent\textbf{Two equations, not one.}\enspace
+The rank relation \eqref{eq:VI9-dP0rank} and the crosscap tadpole \eqref{eq:VI9-tadpole} answer
+different questions and must not be conflated, a point Volume~VI was careful about and this chapter
+keeps. The rank relation is the field-theory gauge anomaly of the surviving unitary node, computed
+downstairs from the folded matter; the crosscap tadpole $Q_D+Q_O=0$ is the covering-space
+Ramond--Ramond charge balance, a statement upstairs about the O-plane source. They involve
+different data (the cubic indices \eqref{eq:VI9-indices} versus the D-brane and O-plane charges)
+and bind different quantities. For the $dP_0$ orientifold the anomaly closes on $N_0=N_{12}\pm4$,
+while the covering tadpole is the separate charge-balance statement \eqref{eq:VI9-tadpole} with its
+own normalization and compact completion not derived here. Treating them as one equation is the
+standard error, and the dimer keeps them apart because they are read from different data on it.
+
+For several surviving unitary nodes one writes a system of cubic anomaly equations.
+Some equations can vanish identically or be dependent; their rank is a result of the
+chosen spectrum. Additional flavours change the equations. The chapter works one
+representative involution per example and names the catalogue of inequivalent involutions, which
+belongs to the atlas chapter; the calculation here reproduces the anomaly-closing rank relation
+from the supplied labelled fold and its physical projection data.
+
+The absence of a local cubic anomaly leaves further consistency conditions. At a
+$USp$ factor, an odd number of fundamental Weyl fermions can produce a mod-two global
+anomaly. The conifold has $2N_0$ such fundamentals, which is even. The uniform $dP_0$
+$USp$ branch has $3N_{12}$; its even $N_0=N_{12}+4$ also makes $N_{12}$ even.
+These elementary counts do not compute the full K-theory charge or a compact RR tadpole.
+For instance, adding flavour branes can repair a local anomaly while changing both the
+superpotential and the global charge problem.
+
+\section{Worked examples}
+\label{sec:VI9-examples}
+
+The three parent dimer examples of this volume each carry an orientifold, and worked end to end
+they illustrate three outcomes of the construction: a pure two-index spectrum with no unitary node,
+an $SO\times USp$ pairing with no local cubic rank constraint, and the chiral $dP_0$ orientifold that
+recovers the field-theory parent. Table~\ref{tab:VI9-examples} collects them; the prose works
+each.
+
+\begin{table}[ht]
+\centering
+\small
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{lcccc}
+\toprule
+tiling & involution & gauge group & folded matter & rank relation\\
+\midrule
+$\mathbb{C}^3$ (honeycomb) & node $0$ fixed & $SO(N_0)$ & $3$ tensors & none (no $U$ node)\\
+conifold (square) & both fixed & $SO(N_0)\times USp(N_1)$ & $2$ bifund. & none (non-chiral)\\
+$dP_0$ (triangle) & $0$ fix., $1\!\leftrightarrow\!2$ & $SO(N_0)\times U(N_{12})$ & $3$ anti.$+3$ bif. & $N_0=N_{12}-4$\\
+\bottomrule
+\end{tabular}
+\caption{The three worked tiling orientifolds. The $\mathbb{C}^3$ honeycomb folds to a pure
+two-index spectrum on a single $SO$ (or $USp$) node; the conifold square folds to a non-chiral
+$SO\times USp$ pair with no surviving unitary node and so no rank relation (the case without a cubic rank constraint);
+the $dP_0$ tiling folds to $SO\times U$ with chiral two-index matter, whose cubic anomaly closes
+on $N_0=N_{12}-4$ for this $SO$ branch. The $USp$ alternative has symmetric tensors
+and $N_0=N_{12}+4$, with even $N_0$.}
+\label{tab:VI9-examples}
+\end{table}
+
+\subsection*{The \texorpdfstring{$\mathbb{C}^3$}{C\textasciicircum 3} honeycomb}
+
+The $\mathbb{C}^3$ tiling is the hexagonal honeycomb: a single gauge node, three adjoint chirals
+$X,Y,Z$ on the three edges of the trivalent graph, and the cubic superpotential
+$W=\operatorname{Tr}X[Y,Z]$ read from the two vertices of the unit cell. The orientifold is a
+point reflection fixing the single face. With one face there is no pairing to do; the face is
+fixed, its $U(N_0)$ projects to $SO(N_0)$ for the $+1$ sign (or $USp(N_0)$ for $-1$), and the
+three adjoints self-identify into three adjoint two-index tensors of that factor, as in
+\eqref{eq:VI9-c3matter}. The folded spectrum is three tensors and no bifundamental; there is no
+surviving unitary node, so no cubic $SU(N)^3$ anomaly and no rank relation. The projected
+superpotential is the $\sigma$-invariant image of $\operatorname{Tr}X[Y,Z]$, the orientifold
+projection of the $\mathcal{N}{=}4$ cubic, written in the tensors. This is a simple tiling
+orientifold and the warm-up for the others: the orientifold of $\mathcal{N}{=}4$ super
+Yang--Mills on $\mathbb{C}^3$, seen on the dimer (Figure~\ref{fig:VI9-honeycomb}).
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=1.0]
+  \begin{scope}[scale=0.62]
+    \def\R{0.66}
+    \fill[RoyalBlue!12]
+      ($(1.143,0)+(90:\R)$)--($(1.143,0)+(150:\R)$)--($(1.143,0)+(210:\R)$)--($(1.143,0)+(270:\R)$)--($(1.143,0)+(330:\R)$)--($(1.143,0)+(30:\R)$)--cycle;
+    \foreach \cx/\cy in {0/0, 1.143/0, 2.286/0, 0.5715/0.99, 1.7145/0.99, 0.5715/-0.99, 1.7145/-0.99} {
+      \draw[thick]
+        ($(\cx,\cy)+(90:\R)$)--($(\cx,\cy)+(150:\R)$)--($(\cx,\cy)+(210:\R)$)--($(\cx,\cy)+(270:\R)$)--($(\cx,\cy)+(330:\R)$)--($(\cx,\cy)+(30:\R)$)--cycle;
+    }
+    \foreach \cx/\cy in {0/0, 1.143/0, 2.286/0, 0.5715/0.99, 1.7145/0.99, 0.5715/-0.99, 1.7145/-0.99} {
+      \foreach \a in {90,210,330} \node[circle,draw,thick,fill=white,minimum size=2.2mm,inner sep=0pt] at ($(\cx,\cy)+(\a:\R)$) {};
+      \foreach \a in {30,150,270} \node[circle,draw,thick,fill=black,minimum size=2.2mm,inner sep=0pt] at ($(\cx,\cy)+(\a:\R)$) {};
+    }
+    \draw[RoyalBlue,thick] (1.00,-0.15)--(1.29,0.15);
+    \draw[RoyalBlue,thick] (1.00,0.15)--(1.29,-0.15);
+    \node[font=\scriptsize,RoyalBlue,align=center] at (1.143,-2.15) {fixed face $U(N_0)\!\to\!SO$, \ $+$};
+  \end{scope}
+  \begin{scope}[xshift=6.4cm]
+    \node[gaugenode] (so) at (0,0.35) {\scriptsize $SO$};
+    \node[font=\scriptsize] at (0,1.10) {$SO(N_0)$};
+    \draw[bifund] (so) to[out=-42,in=-138,looseness=9]
+      node[midway,below,font=\scriptsize]{$3\ T$ (tensors)} (so);
+    \node[font=\scriptsize,RoyalBlue,align=center] at (0,-1.85)
+      {no surviving $U$ node,\\ no rank relation};
+  \end{scope}
+\end{tikzpicture}
+\caption{The $\mathbb{C}^3$ honeycomb orientifold, a simple tiling case. \emph{Left}: the
+hexagonal $\mathbb{C}^3$ dimer under a point reflection (cross) about the centre of its single face;
+the face is fixed and projects to $SO(N_0)$ for the $+1$ sign (or $USp(N_0)$ for $-1$), the point
+reflection exchanging the white and black vertices, the two superpotential terms. \emph{Right}: the
+folded theory. With one face there is no pairing to do: the three adjoint chirals $X,Y,Z$
+self-identify into three antisymmetric adjoint tensors $T$ of $SO(N_0)$ (the self-loop box), and there is no
+surviving unitary node, hence no cubic $SU(N)^3$ anomaly and no rank relation. This is the
+orientifold of $\mathcal{N}{=}4$ super Yang--Mills, seen on the dimer. The figure is a schematic;
+the data is the single fixed face, its projection, and the three-tensor folded spectrum.}
+\label{fig:VI9-honeycomb}
+\end{figure}
+
+\subsection*{The conifold square}
+
+The conifold tiling is the square dimer: two gauge nodes, two arrows $A_1,A_2$ from node $0$ to
+node $1$ and two arrows $B_1,B_2$ from node $1$ to node $0$, and the quartic superpotential
+$W=\operatorname{Tr}(A_1B_1A_2B_2-A_1B_2A_2B_1)$ read from the two vertices of the square cell. The
+orientifold is a colour-preserving line reflection fixing both faces as sets. Each fixed face carries an O-plane sign;
+taking opposite signs gives
+\begin{equation}
+\label{eq:VI9-coniresult}
+G_{\mathrm{orient}}^{\,\mathrm{conifold}}=SO(N_0)\times USp(N_1),
+\end{equation}
+as in \eqref{eq:VI9-conigroup}. The four arrows fold under the involution: the two $A$'s pair with
+the two $B$'s (the image of $0\to1$ is $\sigma(1)\to\sigma(0)=1\to0$, a $B$-type arrow), so the
+folded matter is two bifundamentals running between the $SO(N_0)$ and $USp(N_1)$ nodes. The quiver
+is non-chiral, $a-a^{\mathsf T}=0$, the defining representations at both fixed factors have zero cubic trace, and there is no surviving unitary node: there is therefore no cubic anomaly and no forced
+rank relation. With a nondegenerate antisymmetric form $J$ at the $USp$ node, the image identification
+can be written $B_i=J A_i^{\mathsf T}$ up to the chosen field phases. Substitution gives
+\begin{equation}
+ W_{\rm coni}\sim\operatorname{Tr}\!\left(A_1JA_1^{\mathsf T}A_2JA_2^{\mathsf T}
+ -A_1JA_2^{\mathsf T}A_2JA_1^{\mathsf T}\right).
+ \label{eq:VI9-coniW}
+\end{equation}
+The form contracts the symplectic indices, and the orthogonal indices are traced.
+This displays the quartic of the two surviving matrices; its identification with the
+fixed-line string construction uses the orientifold dictionary. The conifold orientifold is the unconstrained-cubic case: a clean
+$SO\times USp$ probe theory, with no rank relation from this local cubic test. Global gauge anomalies and physical
+RR tadpoles still have to be checked independently
+(see Figure~\ref{fig:VI9-conifold}).
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=1.0]
+  \begin{scope}[scale=0.8]
+    \foreach \i in {-1,0,1,2} {\draw[thick] (\i,-1)--(\i,2);\draw[thick] (-1,\i)--(2,\i);}
+    \foreach \i in {-1,0,1,2} \foreach \j in {-1,0,1,2} {
+      \pgfmathparse{mod(\i+\j+4,2)==0 ? "white" : "black"}\edef\col{\pgfmathresult}
+      \node[circle,draw,fill=\col,inner sep=1.8pt] at (\i,\j) {};}
+    \draw[dashed,RoyalBlue] (0,0)--(1,1)--(2,0)--(1,-1)--cycle;
+    \draw[RoyalBlue,very thick] (-1,-1)--(2,2);
+    \draw[RoyalBlue,very thick] (0,-1)--(2,1);
+    \node[font=\scriptsize,fill=white] at (0.5,0.5) {$0,+$};
+    \node[font=\scriptsize,fill=white] at (1.5,0.5) {$1,-$};
+    \node[font=\scriptsize] at (0.5,-1.6) {two fixed lines, opposite signs};
+  \end{scope}
+  \begin{scope}[xshift=6.6cm]
+    \node[gaugenode] (so) at (180:1.35) {\scriptsize $SO$};
+    \node[font=\scriptsize] at ($(180:1.35)+(0,0.72)$) {$SO(N_0)$};
+    \node[gaugenode] (usp) at (0:1.35) {\scriptsize $USp$};
+    \node[font=\scriptsize] at ($(0:1.35)+(0,0.72)$) {$USp(N_1)$};
+    \draw[bifund] (so) to[bend left=22] node[midway,above,font=\scriptsize]{$2$ bifund.} (usp);
+    \draw[bifund] (usp) to[bend left=22] (so);
+    \node[font=\scriptsize,RoyalBlue,align=center] at (0,-1.15)
+      {non-chiral, \ $a-a^{\mathsf T}=0$\\ no forced rank relation};
+  \end{scope}
+\end{tikzpicture}
+\caption{The conifold orientifold, the unconstrained-cubic case. \emph{Left}: the conifold square dimer
+under a line reflection; both faces are \emph{fixed}, not
+swapped, and carry opposite O-plane signs ($+$ on one, $-$ on the other). \emph{Right}: the folded
+quiver. The two fixed faces project to $SO(N_0)$ (the $+$ sign) and $USp(N_1)$ (the $-$ sign), and
+the four arrows fold into two bifundamentals running between them. The quiver is non-chiral
+($a-a^{\mathsf T}=0$), the representations at both fixed factors have zero cubic trace, and there is no surviving
+unitary node, so this cubic test imposes no rank relation. It does not decide global anomalies or RR tadpoles. The figure is a schematic; the data is the
+both-fixed structure with opposite signs and the resulting $SO\times USp$ pairing.}
+\label{fig:VI9-conifold}
+\end{figure}
+
+\subsection*{The \texorpdfstring{$dP_0$}{dP\_0} orientifold}
+
+The $dP_0=\mathbb{C}^3/\mathbb{Z}_3$ tiling is the bipartite graph with three white and three
+black vertices, nine edges arranged so that the quiver has three arrows on each directed edge
+$0\to1$, $1\to2$, $2\to0$, and a cubic superpotential built from the six trivalent vertices. The
+orientifold is the involution \eqref{eq:VI9-dP0sigma}, fixing node $0$ and swapping nodes $1$ and
+$2$. The compatible embedded point reflection is the published $dP_0$ dimer action
+of Franco et al., Section 3.5.1, Figure 7. Starting from that action, the labelled
+fold and local consistency calculation run as follows:
+\begin{itemize}
+\item The face permutation fixes node $0$ and pairs $\{1,2\}$, so the gauge group is
+$SO(N_0)\times U(N_{12})$ of \eqref{eq:VI9-dP0group}, one orthogonal factor on the fixed O-plane
+and one surviving unitary factor on the diagonal of the paired nodes.
+\item The edge permutation self-identifies the three $1\to2$ arrows into three two-index tensors
+of $U(N_{12})$ and pairs the three $0\to1$ arrows with the three $2\to0$ arrows into three folded
+$SO(N_0)$--$U(N_{12})$ bifundamentals, the folded spectrum \eqref{eq:VI9-dP0matter}.
+\item For the supplied flavour-preserving field map, the six cubic words transform as
+\eqref{eq:VI9-Waction}. The projected $W$ is written in the surviving tensors and
+bifundamentals, and its nonzero uniform coupling requires $st=-1$.
+\item The cubic $SU(N_{12})^3$ anomaly \eqref{eq:VI9-dP0anomalyraw}, fed by the three tensors of
+index $N_{12}-4$ and three antifundamental bifundamentals, closes on
+$N_0=N_{12}-4$ for the displayed $SO$ branch. The $USp$ alternative requires symmetric
+tensors and gives $N_0=N_{12}+4$.
+\end{itemize}
+The resulting gauge group, matter, projected superpotential, and rank relation match the
+field-theory parent: $SO(N_0)\times U(N_{12})$, three antisymmetric tensors, three independent
+bifundamentals, and $N_0=N_{12}-4$. This is the bridge between Volume~VI's McKay fold and
+the labelled fold of the imported point-reflection dimer. Figure~\ref{fig:VI9-dP0tiling}
+shows the local half turn and its face and colour action; the full torus embedding remains
+the cited input.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=0.80]
+  \def\R{0.66}
+  \foreach \cx/\cy in {0/0, 1.143/0, 2.286/0, 0.5715/0.99, 1.7145/0.99, 0.5715/-0.99, 1.7145/-0.99} {
+    \draw[thick]
+      ($(\cx,\cy)+(90:\R)$)--($(\cx,\cy)+(150:\R)$)--($(\cx,\cy)+(210:\R)$)--($(\cx,\cy)+(270:\R)$)--($(\cx,\cy)+(330:\R)$)--($(\cx,\cy)+(30:\R)$)--cycle;
+  }
+  \foreach \cx/\cy in {0/0, 1.143/0, 2.286/0, 0.5715/0.99, 1.7145/0.99, 0.5715/-0.99, 1.7145/-0.99} {
+    \foreach \a in {90,210,330} \node[circle,draw,thick,fill=white,minimum size=2.2mm,inner sep=0pt] at ($(\cx,\cy)+(\a:\R)$) {};
+    \foreach \a in {30,150,270} \node[circle,draw,thick,fill=black,minimum size=2.2mm,inner sep=0pt] at ($(\cx,\cy)+(\a:\R)$) {};
+  }
+  \node[font=\scriptsize] at (1.49,0) {$0$};
+  \node[font=\scriptsize] at (0,0) {$1$};
+  \node[font=\scriptsize] at (2.286,0) {$2$};
+  \fill[RoyalBlue] (1.143,0) circle (2pt);
+  \begin{scope}[shift={(1.143,0)}]
+    \draw[RoyalBlue,thick,-{Stealth[length=1.6mm]}] (45:0.23) arc[start angle=45,end angle=310,radius=0.23];
+  \end{scope}
+  \node[font=\scriptsize,RoyalBlue] at (1.143,2.12) {$180^\circ$ about face $0$};
+  \node[font=\scriptsize,RoyalBlue] at (1.143,-2.20) {$1\leftrightarrow2$; white $\leftrightarrow$ black};
+\end{tikzpicture}
+\caption{Local honeycomb patch of the $dP_0=\mathbb{C}^3/\mathbb{Z}_3$ tiling.
+The blue dot is the isolated half-turn centre in face $0$; rotation by $180^\circ$
+fixes that face and exchanges faces $1$ and $2$. It also sends the plotted white
+vertex at $(0,0.66)$ to the black vertex at $(2.286,-0.66)$, with the other
+plotted vertices paired in the same way. Thus the displayed rotation has the
+correct colour action for the fixed-point class. The complete periodic torus
+embedding, edge and vertex action and remaining fixed points are imported from
+Franco et al., Section 3.5.1, Figure 7, not proved by this finite patch.
+Figure~\ref{fig:VI9-dP0fold} gives the labelled quiver fold and the local $SO$
+rank relation.}
+\label{fig:VI9-dP0tiling}
+\end{figure}
+
+\section{What is and is not given}
+\label{sec:VI9-gap}
+
+This chapter uses the established tiling involutions to determine what their labelled folds and
+projection data compute. For $dP_0$, the complete embedded point-reflection action is imported
+from Franco et al., Section 3.5.1, Figure 7. The local picture checks its half-turn colour and
+face action; the supplied field map and cubic are checked separately. The chapter enumerates
+the fixed-locus classes and reads the $SO$ versus $USp$ assignment off their signs; it folds
+the matter into two-index tensors and bifundamentals on the self-identified and paired nodes; it distinguishes projection signs from normalized crosscap charges; and it assembles the cubic gauge anomaly and the
+conditional rank relation for $dP_0$. For the uniform unflavoured cubic the
+$SO$ branch has antisymmetric tensors and $N_0=N_{12}-4$; the $USp$ branch has
+symmetric tensors and $N_0=N_{12}+4$, with even $N_0$. The calculation requires
+$N_{12}\geq3$ and nonnegative CP dimensions. The conifold and $\mathbb{C}^3$ orientifolds are worked as cases without a cubic rank constraint, with no rank relation from the local cubic test, and the construction is laid out for one representative
+involution per fixture.
+
+What is deferred, and to where, is the boundary of Volume~VI. The O-plane is represented here by a fixed locus and projection signs; its normalized
+covering-space charge is additional physical data; its \emph{backreaction}, the tension and charge sources and the geometry they produce, is not solved. The orientifold is the local,
+perturbative quotient; its \emph{F-theory lift}, the realization of the O7-plane as a degeneration
+of an elliptically fibered geometry in the Sen limit, is not constructed. And the crosscap charge
+is carried locally; the \emph{compact tadpole cancellation}, the gluing of the local O-plane charge
+into a compact Calabi--Yau with total Ramond--Ramond neutrality and the brane and flux content
+that cancels it globally, is not done. These three, the backreaction, the F-theory lift, and the
+global completion, are the chapter's load-bearing honest gap, routed to the F-theory and
+flux-compactification volumes. The amplitude analysis that determines crosscap couplings, using the
+Klein bottle together with the annulus and M\"obius strip, is foundations of the unoriented string and is cited,
+not re-derived; so are the precise normalization of the covering-space tadpole $Q_D+Q_O=0$ and its
+compact completion. The chapter names the O-plane charge and keeps it separate from the gauge
+anomaly, but does not derive the tadpole normalization or assume the charge vanishes.
+
+The projection machinery itself, the $SO$ versus $USp$ assignment, the iff-chain tying it to
+$\gamma_\Omega$, the two-index tensor indices, and the $W$-compatibility constraint, is taken from
+Volume~VI and made combinatorial here. The anomaly-closing rank relation $N_0=N_{12}\pm4$ is
+recovered from the supplied labelled fold as a local consistency check: the imported dimer
+action and projection data specify the folded spectrum, then the cubic indices give the sum.
+This does not reconstruct the full periodic edge and vertex action or its string lift.
+The atlas collects representative involutions and rank relations; it is not a complete classification;
+this chapter works one representative per fixture. The supersymmetric Calabi--Yau examples are chosen to preserve four supercharges;
+the flat O3 example has the enhanced sixteen-supercharge theory; the wider O-plane-type catalogue and the
+two-dimensional Spin(7) orientifolds of brane brick models are named and routed, not carried. And,
+as throughout the volume, the leading classical projection statements carry the probe
+$\alpha'$ and $g_s$ caveats of Volume~VI: the orientifold is a leading-order, local, probe
+statement, with subleading string effects and compact questions routed onward.
+The representation indices and conditional rank shifts computed here are exact at the
+stated finite ranks; they are not a large-rank approximation.
+
+\subsection*{Exercises: reconstruct the projection}
+\begin{enumerate}
+\item Starting from the labelled $dP_0$ arrows $A_a:0\to1$, $B_a:1\to2$,
+$C_a:2\to0$ and $\sigma_F=(0)(12)$, take $A_a\leftrightarrow C_a$ and
+$B_a\mapsto B_a$. List the face and individual edge orbits, recompute
+$A_{\sigma(j)\sigma(i)}$, and check every arrow endpoint. Repeat for the conifold
+with $A_i\leftrightarrow B_i$ and for the three fixed honeycomb loops.
+Solve the point- and line-reflection congruences on $\mathbb R^2/\mathbb Z^2$.
+Which extra information would be needed to turn these answers into an embedded dimer action?
+\item Expand the six terms in $\epsilon_{abc}\operatorname{Tr}(A_aB_bC_c)$.
+Apply \eqref{eq:VI9-Waction}, reversing each transposed word before using cyclicity.
+Compute its overall parity for three choices:
+$(s,t)=(+1,-1)$, $(-1,+1)$ and $(+1,+1)$.
+Independently expand the projected contraction with $H=I_2$ or the canonical
+antisymmetric $2\times2$ form. Determine when it is a nonzero polynomial.
+Evaluate the four-sign product for $(s,t,t,t)$ and compare with $N_W=6$.
+Explain why agreement of these sign tests does not supply RR tadpole cancellation.
+\item Using $q=(1,\ldots,1,1-N)$, compute the symmetric, antisymmetric and adjoint
+cubic indices by summing weights. For each tensor branch combine them with the
+edge-orbit multiplicities to find the affine anomaly as a function of $N_0$ and its
+zero. Test $N=3,4,6,8$ as applicable, enforcing nonnegative CP dimensions and even
+symplectic dimension. Identify the degenerate antisymmetric $N=4,N_0=0$ case.
+What changes if one counts a field and its orientifold image separately?
+\end{enumerate}
+See \texttt{benchmark/tasks.json} and \texttt{benchmark/PROTOCOL.md} for the public structured-answer format.
+Their calculations concern specified permutations, polynomials and representations;
+the source-supported identification with a string background remains an additional premise.
+
+\section*{Status and sources}
+\addcontentsline{toc}{section}{Status and sources}
+\markboth{Status and sources}{Status and sources}
+{\footnotesize
+\noindent Evidence and conventions are collected here.
+\ec{WS} means a controlled physical-worldsheet derivation in the
+untwisted string; worldvolume algebra and a passing symbolic calculation are not WS.
+\ec{MATH} requires stated hypotheses and a proof basis. The present physical dimer
+and orientifold identifications are source-backed premises with unassigned primary
+classification here. No physical-worldsheet derivation is supplied here.
+The finite orbit calculations, matrix projection algebra, weight-sum identities and
+conditional anomaly equation are separated from those premises in the companion inventory.
+The source premises are stated separately from the finite calculations.
+
+\medskip\noindent\textbf{\S\ref{sec:VI9-intro} and \S\ref{sec:VI9-involution}: the dimer action.}
+The parent dictionary uses bipartite tiling conventions, McKay multiplicities, fundamental-at-tail arrows, superpotential normalization, as in Chapter~3. The construction sources are \cite{Hanany:2005ve,Franco:2005rj}.
+For the orientifold action see \cite{Franco:2007ii}, \S2.3, \S3.1 footnote 5 and
+\S4.1 footnote 10: point reflections exchange colours, line reflections preserve them.
+Adjacency invariance is necessary, not sufficient for a symmetry of the embedded dimer.
+The finite face and edge exercises check explicit maps; they do not reconstruct the embedding.
+Figure~\ref{fig:VI9-involution} uses the square lattice with periods $(1,1),(1,-1)$.
+Figure~\ref{fig:VI9-dP0tiling} directly shows a half turn of a finite honeycomb patch:
+its marked centre fixes face $0$, pairs the plotted faces $1,2$ and exchanges vertex colours.
+The complete periodic fixed-point dimer action is imported from
+\cite{Franco:2007ii}, \S3.5.1, Figure 7. The local patch does not establish torus
+periods, all fixed points, or a complete edge/vertex permutation.
+
+\medskip\noindent\textbf{\S\ref{sec:VI9-fixed}: fixed sets and signs.}
+The rectangular-torus fixed sets follow by solving the congruences in
+\eqref{eq:VI9-pointfixed}--\eqref{eq:VI9-linefixed}. The one-circle rhombic alternative
+is described in \cite{Franco:2007ii}, \S4.1, Figure 12. The CP algebra reuses orientifold projection
+and the corrected VI.8 candidate, \texttt{eq:V8-Aproj} and its explicit $I,J$ calculations;
+physical projection sources include \cite{Gimon:1996rq,Witten:1998xy}.
+The sign rule \eqref{eq:VI9-signproduct} is imported from \cite{Franco:2007ii}, \S3.1.1
+and \S3.4, equation (3.12). Its parity evaluation is elementary arithmetic; the physical
+rule is a cited premise. Dimer signs, CP signs and RR charges are not interchangeable.
+The $U(1)$ is retained per quiver gauge groups and ranks; its dynamics and anomaly cancellation are not computed.
+
+\medskip\noindent\textbf{\S\ref{sec:VI9-matter}: fields and interaction.}
+The spectrum uses the supplied flavour-preserving image map and the local CP projection,
+orientifold projection. Three image pairs leave three independent $Q$ fields. The uniform cubic uses
+superpotential normalization and the explicit form $G$; \eqref{eq:VI9-Wcorrelation} and
+\eqref{eq:VI9-Waction} are algebraic statements over characteristic zero with
+$G^{\mathsf T}=sG$, $G$ invertible and $T^{\mathsf T}=tT$.
+They reproduce the corrected VI.8 candidate's \texttt{eq:V8-tensorcorrelation} and
+\texttt{eq:V8-dP0Winv}. The physical $dP_0$ examples appear in
+\cite{Franco:2007ii}, \S3.5.1, Table 5 and \S5.3.1, equations (5.12)--(5.13).
+Other rows of Table 5 have mixed tensor symmetries; they are not ruled out by this
+chapter's restriction to a uniform epsilon coupling. Crosscap-state foundations are
+\cite{Gimon:1996rq,Johnson:2003gi}; no normalized twisted RR vector is computed.
+The schematic \eqref{eq:VI9-tadpole} needs that vector and a common charge basis.
+
+\medskip\noindent\textbf{\S\ref{sec:VI9-anomaly}: cubic coefficients and ranks.}
+The mathematical proof basis for \eqref{eq:VI9-indices} is the traceless weight sum
+\eqref{eq:VI9-weightproof}, for $SU(N)$, $N\geq3$, and characteristic zero.
+The adjoint has zero cubic index, while $A(\Box\otimes\Box)=2N$.
+The physical spectrum is an imported premise; its local coefficient is one
+$SU(N_{12})^3$ coefficient, $-3N_0+3(N_{12}+4t)$, with three $Q$ and three $T$
+and no extra flavours. This is not an anomaly match between independently constructed
+backgrounds. The rank relation is conditional on this matter, the cubic domain and,
+for the uniform nonzero interaction, $st=-1$. Fixed-node statements concern the
+real or pseudoreal representations here, not all representations of every orthogonal
+algebra. Mod-two anomalies and RR/K-theory consistency are separate obligations.
+For sources of additional flavours and tadpoles see \cite{Franco:2007ii}, \S3.1.2,
+\S3.5.1 equation (3.13), and \S5.4; local singularity constructions are also discussed in
+\cite{Aldazabal:2000sa}.
+
+\medskip\noindent\textbf{\S\ref{sec:VI9-examples} and \S\ref{sec:VI9-gap}: scope.}
+The flat O3 example has three adjoint chirals and sixteen supercharges:
+\cite{Franco:2007ii}, \S3.1.1, cases 1--2, and \cite{Witten:1998xy}.
+The $SO\times USp$ conifold is a fixed-line construction. See
+\cite{Franco:2007ii}, \S4.3.2, the conifold discussion around (4.13),
+and the direct two-face fold here. Equation (4.9) describes the wider orbifold family;
+(4.10) is its three-factor $N=2$ example, not the two-face conifold.
+The point-reflection conifold in \S3.2.2 has different matter.
+The $SO$ $dP_0$ branch has antisymmetric tensors and $N_0=N_{12}-4$;
+the uniform symmetric branch instead has $USp$ and $N_0=N_{12}+4$.
+Figures~\ref{fig:VI9-dP0fold}--\ref{fig:VI9-dP0tiling} and
+Table~\ref{tab:VI9-examples} carry these same restrictions.
+Backreaction, F-theory lifts and compact completion remain orientifold backreaction and compact completion; crosscap amplitudes
+remain orientifold and crosscap amplitudes. The atlas is a list of representatives, not a full orientifold classification.
+The source-only physical premises include the string lift, preserved supersymmetry,
+abelian consistency, normalized RR charges and global/K-theory completion.
+
+\medskip\noindent\textbf{Projection and anomaly scope.}
+The fold and anomaly calculation require the representation and superpotential projections together. The coefficient $2N$ concerns the displayed matter representations. The RR shift $q_O$ requires sector data independent of the finite-rank anomaly calculation.
+
+\medskip\noindent\textbf{Related constructions.}\enspace
+The orientifold projection and folded-quiver conventions are those of Volume~VI, Chapter~8, applied here to a brane tiling. A graph fold requires additional projection data. The local probe uses the stated $\alpha\prime$ and $g_s$ limits. The finite-rank cubic coefficients are exact in their stated representation domain.
+}
+\section*{References}
+\addcontentsline{toc}{section}{References}
+\markboth{References}{References}
+\printbibliography[heading=none]

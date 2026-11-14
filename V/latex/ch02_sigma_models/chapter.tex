@@ -1,0 +1,343 @@
+\chapter{Topological sigma models and Gromov--Witten theory}
+\label{FI-IV-2-chapter}
+
+\section{Three points and one sphere map}
+\label{FI-IV-2-opening}
+
+Place three marked points on a worldsheet sphere and ask an A-model map to send them to three chosen points of a target sphere. A degree-one holomorphic map can meet those conditions exactly once. This simple observation is the beginning of curve counting in the A model. It is also a useful warning: a count made on smooth maps must still be related to the compact space of maps used to define a Gromov--Witten invariant.
+
+Chapter~1 supplied the scalar A charge in the ordinary sector with vanishing central charges. Here we first keep the worldsheet complex structure and insertion positions fixed. We then allow marked domains to move and acquire nodes. The distinction matters even for an elementary sphere example: fixed-domain localization motivates an incidence count, while stable maps and a virtual class define its mathematical extension. The resulting three-point invariant changes the product of cohomology classes. A rigid curve in a Calabi--Yau threefold gives a second lesson: degree-two maps can cover an existing curve, so a rational coefficient need not count new embedded curves.
+
+The target will be a smooth projective variety over $\mathbb C$ when a stable-map theorem is used. Our running compact target is $X=\mathbb{CP}^{1}$. We write $H\in H^2(X,\mathbb Z)$ for the point class, normalized by $\int_X H=1$. The local-curve example uses only positive-degree maps to a rigid embedded $\mathbb P^1$ and a specified obstruction integral. These two examples will supply the inputs for the mirror computations of Chapter~4 and the curve-counting organization of Chapter~8.
+
+\section{Holomorphic maps and observables}
+\label{FI-IV-2-holomorphic}
+
+What does an A-model insertion at a marked point actually constrain? Let $\Sigma$ be a fixed Riemann surface with complex coordinate $z$, let $X$ be Kähler, and let $\phi:\Sigma\to X$ be the bosonic map. In the ordinary zero-center A twist, the scalar-charge fixed equation on the map is the holomorphic-map equation. In target holomorphic coordinates $u^i$ it reads
+\begin{equation}\label{FI-IV-2-eq-holomorphic}
+ \bar\partial\phi^i=0,\qquad \partial\phi^{\bar i}=0.
+\end{equation}
+We use the target form and metric $J=i g_{i\bar j}\,du^i\wedge d\bar u^{\bar j}$ and $ds^2=2g_{i\bar j}\,du^i d\bar u^{\bar j}$. Thus $\int_CJ>0$ for an effective holomorphic curve $C$. The fixed equation selects a locus; the path-integral reduction also requires a compatible measure and the zero-mode conditions stated below.
+
+A closed A-model local observable associated with a cohomology class $\gamma\in H^*(X)$ is inserted at a chosen $x\in\Sigma$. On a smooth fixed-domain map space $\mathcal M_\Sigma(X,\beta)$, the marked point determines an evaluation map. Pulling back $\gamma$ turns the observable into a cohomology class on maps:
+\begin{equation}\label{FI-IV-2-eq-fixed-eval}
+ \operatorname{ev}_{x}:\mathcal M_\Sigma(X,\beta)\longrightarrow X,
+ \qquad f\longmapsto f(x),\qquad
+ \mathcal O_\gamma(x)\longleftrightarrow\operatorname{ev}_{x}^{*}\gamma.
+\end{equation}
+Here $\beta=f_*[\Sigma]$ is the homology class. If $\gamma$ is Poincaré dual to a subvariety $D$, the insertion asks that $f(x)$ lie on $D$. For $X=\mathbb{CP}^{1}$, $H$ is dual to a point, so $\operatorname{ev}_{x}^{*}H$ imposes one target-point condition. In the source's action convention, $\omega_{\rm Hori}$ is its Kähler form and $B_{\rm Hori}$ its real $B$ field. Relative to the book forms $J$ and $B$, they are $\omega_{\rm Hori}=J/(2\pi\alpha')$ and $B_{\rm Hori}=B/(2\pi\alpha')$. Define the fixed-class action weight $q_\beta=\exp[-\int_\beta(\omega_{\rm Hori}-iB_{\rm Hori})]$; its relation to the book parameter $q_C$ is given in \eqref{FI-IV-2-eq-q-book}. For the evaluation-only formula below, the fixed-worldsheet index must be nonnegative and the one-form fermion $\rho$ must have no zero modes. Geometrically, the latter is the unobstructed condition $H^1(\Sigma,f^*TX)=0$ for the fixed-source map deformation problem, whose obstruction space appears again in the next section. Assume also a smooth map space and transverse insertions. Under these restrictions, a product of observables reduces to an intersection of evaluation pullbacks:
+\begin{equation}\label{FI-IV-2-eq-fixed-intersection}
+ \left\langle\prod_{i=1}^{n}\mathcal O_{\gamma_i}(x_i)\right\rangle_{\beta,\Sigma}
+ \ \sim\ q_\beta\int_{\mathcal M_\Sigma(X,\beta)}
+           \bigwedge_{i=1}^{n}\operatorname{ev}_{x_i}^{*}\gamma_i.
+\end{equation}
+For a holomorphic map, the bosonic action in the source normalization is bounded below by its Kähler area. The excess is a nonnegative norm of the antiholomorphic derivative. Including the $B$ coupling gives the schematic fixed-locus decomposition
+\begin{equation}\label{FI-IV-2-eq-action-bound}
+ S_{\rm bos}(\phi)=\|\bar\partial\phi\|^2+
+  \int_{\beta}(\omega_{\rm Hori}-iB_{\rm Hori}),
+ \qquad S_{\rm bos}\big|_{\bar\partial\phi=0}
+  =\int_{\beta}(\omega_{\rm Hori}-iB_{\rm Hori}).
+\end{equation}
+The norm depends on the metrics, while the last term depends only on the curve class. Holomorphic maps minimize the action. Cancellation of other fluctuations is a separate localization premise.
+
+The symbol $\sim$ keeps these premises visible. When $\rho$ has zero modes, an obstruction contribution requires further treatment; the bare evaluation integral does not supply it, even on a smooth map space. For the genus-zero $\mathbb{CP}^{1}$ maps below, $f^*TX\simeq\mathcal O(2d)$ has vanishing $H^1$. The stable-map invariant defined later uses varying domains and a virtual class; this fixed-domain expression is not its definition.
+
+To see the incidence mechanism directly, take the domain and target to be $\mathbb{CP}^{1}$. Use the affine coordinate $z$ on the domain and $w$ on the target. Choose ordered domain marks $(x_1,x_2,x_3)=(0,1,\infty)$ and distinct target points $(y_1,y_2,y_3)=(1,\infty,0)$. A degree-one map has the Möbius form $w=(az+b)/(cz+d)$ with $ad-bc\ne0$. The first and third incidences give $b/d=1$ and $a/c=0$; the second forces $c+d=0$. Projective rescaling leaves one map:
+\begin{equation}\label{FI-IV-2-eq-mobius}
+ (a:b:c:d)=(0:1:-1:1),\qquad
+ f(z)=\frac{1}{1-z},\qquad
+ \bigl(f(0),f(1),f(\infty)\bigr)=(1,\infty,0).
+\end{equation}
+The matrix determinant is $1$, so this is genuinely degree one. More generally, each condition $f(x_i)=y_i$ is linear in the homogeneous coefficients $(a,b,c,d)$ once $x_i$ and $y_i$ are written as pairs of homogeneous coordinates. Three distinct source and target points give three independent rows. Their nullspace is one-dimensional, and its nonzero determinant selects a projective automorphism. Thus the special numerical choice is not a coincidence of the affine chart. Any two ordered triples of distinct points are related by unique coordinate changes on their spheres. Hence the special coordinates prove the same statement for generic distinct triples. Figure~\ref{FI-IV-2-fig-incidence} shows the two triples and their orientation as complex spheres.
+
+\begin{figure}[H]
+\centering
+\input{ch02_sigma_models/figures/incidence.tex}
+\caption{Three ordered smooth marks on the complex-oriented domain sphere and three distinct target points. The arrows encode the degree-one holomorphic map $f(z)=1/(1-z)$ in the displayed affine charts. The point at infinity is a chart point, not a fourth marked insertion.}
+\label{FI-IV-2-fig-incidence}
+\end{figure}
+
+This calculation has a useful limit. A smooth degree-$d$ map can exist without meeting the number of generic point conditions needed by a correlator. The fixed-domain argument also says nothing by itself about nodal limits. The next section supplies the dimension test; the third supplies the compactified object. These distinctions prevent a literal smooth-map count from being mistaken for a general definition of the A-model invariant.
+
+\section{Virtual dimension}
+\label{FI-IV-2-dimension}
+
+Why can an insertion correlator vanish when maps of the required degree exist? The first filter compares the complex dimension expected of the map space with the total complex codimension of the insertions. Let $D$ be a smooth connected genus-$g$ source with $n$ ordered markings, $f:D\to X$ a map of class $\beta$, and $m=\dim_{\mathbb C}X$. Infinitesimal deformations of $f$ with the source fixed lie in $H^0(D,f^*TX)$; obstructions lie in $H^1(D,f^*TX)$. Their difference is the map index
+\begin{equation}\label{FI-IV-2-eq-map-index}
+ \chi(D,f^*TX)=h^0(D,f^*TX)-h^1(D,f^*TX)
+ =m(1-g)+\int_\beta c_1(TX).
+\end{equation}
+This is Riemann--Roch for the rank-$m$ bundle $f^*TX$. It is an index even when the actual deformation space is larger than expected. For a smooth pointed source, infinitesimal automorphisms are sections of $TD(-p_1-\cdots-p_n)$, the tangent sheaf whose vector fields vanish at the marks; first-order deformations are measured by its $H^1$. Riemann--Roch gives $\chi\bigl(TD(-p_1-\cdots-p_n)\bigr)=\deg TD-n+1-g=3-3g-n$. Therefore the difference between deformations and infinitesimal automorphisms of the marked curve is the pointed-curve index
+\begin{equation}\label{FI-IV-2-eq-curve-index}
+ \dim\operatorname{Def}(D,p_1,\ldots,p_n)-
+ \dim\operatorname{Aut}(D,p_1,\ldots,p_n)=3g-3+n.
+\end{equation}
+For an unstable underlying marked curve, the two terms separately need not have the familiar moduli interpretation, but their difference still enters the stable-map deformation complex. Adding the two indices gives the expected complex dimension that will govern stable-map intersections. Denote this index by $v_{g,n}(X,\beta)$:
+\begin{equation}\label{FI-IV-2-eq-vdim}
+ v_{g,n}(X,\beta)
+ =(m-3)(1-g)+\int_\beta c_1(TX)+n.
+\end{equation}
+Figure~\ref{FI-IV-2-fig-index} keeps the map and domain contributions separate. The virtual class defined below will be assigned this dimension. It is not an assertion that every component of the ordinary moduli space has that dimension.
+
+\begin{figure}[H]
+\centering
+\input{ch02_sigma_models/figures/index.tex}
+\caption{The two complex deformation indices. The $H^0-H^1$ term varies the map with the domain fixed; the $3g-3+n$ term varies marked domains modulo infinitesimal automorphisms. Their sum is the virtual dimension, even when an obstruction space makes the actual moduli space singular.}
+\label{FI-IV-2-fig-index}
+\end{figure}
+
+Each insertion $\gamma_i\in H^{2c_i}(X)$ has complex codimension $c_i$. For the primary invariant defined below, its total complex codimension must fill $v_{g,n}(X,\beta)$:
+\begin{equation}\label{FI-IV-2-eq-degree-rule}
+ \sum_{i=1}^{n}c_i=
+ (m-3)(1-g)+\int_\beta c_1(TX)+n.
+\end{equation}
+This is a necessary condition. Even at matching degree, geometry or symmetry can make the invariant zero. There is a related physical selection rule on a fixed worldsheet. If an A observable comes from a Hodge class of bidegree $(p_i,q_i)$, the vector and axial charge balances in the fixed-domain treatment require equal holomorphic and antiholomorphic sums. Each sum equals the fixed-map index $k=m(1-g)+c_1(TX)\cdot\beta$ under that treatment's zero-mode assumptions:
+\begin{equation}\label{FI-IV-2-eq-fixed-selection}
+ \sum_i p_i=\sum_i q_i=k,
+ \qquad k=m(1-g)+c_1(TX)\cdot\beta.
+\end{equation}
+This is a selection rule for fixed source complex structure and fixed insertion positions. The stable-map dimension additionally includes the pointed-domain index $3g-3+n$. At genus zero with three marks, that extra index is zero. This is why the $H,H,H$ example can be read in both languages with the same number $k=3$. For general $g$ or $n$, simply copying the fixed-worldsheet selection rule into a stable-map integral would omit domain-moduli data. The virtual class used below has this top degree; its existence is a mathematical theorem.
+
+For $X=\mathbb{CP}^{1}$, $m=1$, $c_1(TX)=2H$, and $\beta=d[\mathbb{CP}^{1}]$. At genus zero with three marks, the two indices and their sum are especially transparent:
+\begin{equation}\label{FI-IV-2-eq-cp1-indices}
+ \chi(f^*T\mathbb{CP}^{1})=2d+1,
+ \qquad 3g-3+n=0,
+ \qquad v_{0,3}(\mathbb{CP}^{1},d)=2d+1.
+\end{equation}
+At $d=1$, three $H$ insertions have total codimension $1+1+1=3$, equal to $2d+1=3$. The Möbius calculation then gives a nonzero example, once the compactification and multiplicity are checked. Replace one $H$ by the identity $1\in H^0(X)$ and the insertion codimension falls to $2$, while the virtual dimension stays $3$. Thus $\langle H,H,1\rangle_{0,1}=0$ by dimension. Keep three $H$ insertions but set $d=2$ and the dimension rises to $5$; hence $\langle H,H,H\rangle_{0,2}=0$ by dimension. These zeros do not say that degree-two maps are absent.
+
+For comparison, $d=0$ gives virtual dimension $1$. The invariant $\langle H,1,1\rangle_{0,0}$ fills that dimension and reduces to $\int_XH=1$ because a three-marked degree-zero map is a constant map with its image in $X$. This is the unit's classical three-point pairing. These four cases are precisely the data used in the first two exercises.
+
+One can also see why $\mathbb{CP}^{1}$ is unusually friendly. For a smooth degree-$d$ sphere map, $f^*T\mathbb{CP}^{1}\simeq\mathcal O(2d)$, so $h^0=2d+1$ and $h^1=0$. The projective target is convex in genus zero. After the stable-map space is defined, this will identify its virtual class with its ordinary class. A general target can have nonzero $H^1$ and extra-dimensional or singular components. Replacing $\operatorname{vdim}$ by the actual dimension there would undo the reason virtual intersection theory is needed.
+
+A second count checks the genus-zero $\mathbb{CP}^{1}$ result without invoking Riemann--Roch anew. A degree-$d$ rational map is a pair of degree-$d$ homogeneous polynomials $(P_d,Q_d)$ without a common zero, modulo a common nonzero scalar. The coefficients give $2(d+1)-1=2d+1$ parameters for a fixed parameterized source. Quotienting by the three complex parameters of $\operatorname{PGL}_2$ and adding $n$ marked source points gives
+\begin{equation}\label{FI-IV-2-eq-parameter-count}
+ [2(d+1)-1]-3+n=2d-2+n.
+\end{equation}
+This agrees with $v_{0,n}(\mathbb{CP}^{1},d)=2d-2+n$. At $n=3$ and $d=1$, the result is $3$: exactly the three free target images of the ordered marks. The quotient count is valid on the smooth-map locus and uses the absence of a continuous stabilizer for a nonconstant map. It is a check of the index, not a replacement for virtual theory at the nodal boundary. The next section makes that boundary explicit.
+
+For primary insertions on $\mathbb{CP}^{1}$, let $r$ of the $n=r+s$ insertions be $H$ and the other $s$ be $1$. The degree rule simplifies to
+\begin{equation}\label{FI-IV-2-eq-cp1-selection}
+ r=2d-2+n=2d-2+r+s,
+ \qquad 2d-2+s=0.
+\end{equation}
+This exposes the two cases seen above: at positive degree with no identity insertions, $d=1$ is the only possibility; at degree zero, two identities are needed for the three-point pairing with one $H$. A compatible degree is still no guarantee of nonvanishing, because an actual incidence or virtual-intersection calculation remains necessary.
+
+\section{Compactification of map space}
+\label{FI-IV-2-compactification}
+
+What remains of a map when its domain develops a node? A stable map records more than a limiting rational function. It consists of a connected nodal curve $D$ of arithmetic genus $g$, ordered distinct smooth marks $p_1,\ldots,p_n$, and a map $f:D\to X$ with $f_*[D]=\beta$. Two such data sets are identified only by a marked-domain isomorphism $\tau$ satisfying $f'=f\circ\tau^{-1}$. A component of $D$ may be contracted. Stability requires a contracted genus-zero component to have at least three special points and a contracted genus-one component to have at least one; special points are marks or node branches. Equivalently, the automorphism group of the map must be finite.
+
+At a node, both branches must have the same image in $X$. If $D=D_1\cup D_2$ is a rational tree with one node, and $f_i=f|_{D_i}$ has degree $d_i$ into $\mathbb{CP}^{1}$, then the class and matching conditions are
+\begin{equation}\label{FI-IV-2-eq-split}
+ d=d_1+d_2,
+ \qquad f_1(q_1)=f_2(q_2),
+ \qquad q_1\sim q_2\text{ is the domain node}.
+\end{equation}
+The equality of images is geometric gluing data. It is not an equality of the two local coordinates on the normalization. Both components can have positive degree and hence be stable with only one node. If a degree-zero sphere is inserted between them, it must carry enough marks or further nodes to reach three special points.
+
+Here is an explicit degeneration rather than only a picture. For $t\ne0$ and $t\ne1$, consider the degree-two rational map
+\begin{equation}\label{FI-IV-2-eq-family}
+ f_t(z)=z+\frac{t}{z}=\frac{z^2+t}{z},
+ \qquad (p_1,p_2,p_3)=(1,\infty,t).
+\end{equation}
+The numerator and denominator have no common root for $t\ne0$, so the map has degree two. As $t\to0$, the marks $p_1,p_2$ stay at $1,\infty$, while $p_3$ approaches $z=0$. On the main chart, away from $z=0$, the map tends to $f_{
+m main}(z)=z$. To retain what concentrates near $z=0$, introduce a second chart $w=z/t$. Then
+\begin{equation}\label{FI-IV-2-eq-bubble-chart}
+ z=tw,
+ \qquad f_t(tw)=tw+\frac1w
+ \xrightarrow[t\to0]{}f_{\rm bubble}(w)=\frac1w,
+ \qquad p_3:w=1.
+\end{equation}
+The overlap between these charts has another useful coordinate $v=1/w=t/z$. The smoothing relation is $zv=t$, and the family map becomes $f_t=z+v$. At $t=0$, the equation $zv=0$ has two branches. The branch $v=0$ carries $f=z$; the branch $z=0$ carries $f=v=1/w$:
+\begin{equation}\label{FI-IV-2-eq-node-smoothing}
+ zv=t,\qquad f_t=z+v,
+ \qquad t=0:\ \{v=0\}\cup\{z=0\},
+ \qquad f|_{v=0}=z,\quad f|_{z=0}=v.
+\end{equation}
+The two branches meet at $(z,v)=(0,0)$, which maps to target $0$. This equation specifies the coordinate transformation and the gluing point instead of relying on a suggestive drawing. Both limiting maps have degree one. The main component attaches at $z=0$; the bubble attaches at $w=\infty$. Their node images agree, since $f_{\rm main}(0)=0$ and $f_{\rm bubble}(\infty)=0$. The total degree remains $1+1=2$. The first two marks are smooth points on the main component and the third is a smooth point on the bubble. No mark coincides with the node. Figure~\ref{FI-IV-2-fig-degeneration} shows both charts and the common target point. This construction is the model for written Exercise~E5. It also shows why simply cancelling the common factor $z$ in $f_0=(z^2+0)/z$ loses information: the resulting rational function $z$ remembers only the main component. The rescaled chart retains the missing degree. The family of stable maps retains total degree two while the naive cancelled expression has degree one.
+
+\begin{figure}[H]
+\centering
+\input{ch02_sigma_models/figures/degeneration.tex}
+\caption{A concrete degree-two limit of $f_t(z)=z+t/z$. For $t\ne0$ the domain is one sphere. In the limit, the $z$ chart carries $f_{\rm main}=z$ and the $w=z/t$ chart carries $f_{\rm bubble}=1/w$. The node identifies $z=0$ with $w=\infty$, both mapping to target $0$. The ordered marks distribute as $(p_1,p_2)$ and $p_3$; both components have degree one.}
+\label{FI-IV-2-fig-degeneration}
+\end{figure}
+
+A contracted bubble gives a different stability test. Imagine moving two marked points onto a degree-zero sphere attached by one node to a positive-degree component. That bubble has two marks plus the node, hence three special points and finite automorphisms. With just one mark and the node it would have only two special points; a continuous Möbius subgroup would remain, so that component is not stable. This rule is local to contracted components. The degree-one bubble in our explicit family is already stable because a nonconstant finite-degree map has finite automorphisms.
+
+For the displayed $\mathbb{CP}^{1}$ split, the boundary has the expected codimension one. If component $i$ carries $n_i$ ordinary marks and one node mark, its genus-zero virtual dimension is $2d_i-2+(n_i+1)=2d_i-1+n_i$. Add the two component dimensions, then impose equality of the two node evaluations in the one-complex-dimensional target:
+\begin{equation}\label{FI-IV-2-eq-boundary-dimension}
+ (2d_1-1+n_1)+(2d_2-1+n_2)-1
+ =2d-3+n.
+\end{equation}
+The smooth-map space has dimension $2d-2+n$, one higher. The missing dimension is the smoothing parameter $t$ in $zv=t$. This is a local dimension explanation of the boundary, not a proof of the general gluing theorem.
+
+The stable-map stack $\overline{\mathcal M}_{g,n}(X,\beta)$ allows such nodal domains and varying marks. Its complex virtual dimension is the previously computed $v_{g,n}(X,\beta)$. For smooth projective $X$, properness and the existence of a virtual fundamental class are established mathematical results. We use those theorems in the definition below. For $\gamma_i\in H^*(X)$, the primary Gromov--Witten invariant is defined by
+\begin{equation}\label{FI-IV-2-eq-gw-definition}
+ \left\langle\gamma_1,\ldots,\gamma_n\right\rangle_{g,\beta}^{X}
+ :=\int_{[\overline{\mathcal M}_{g,n}(X,\beta)]^{\mathrm{vir}}}
+       \prod_{i=1}^{n}\operatorname{ev}_i^*\gamma_i,
+ \qquad \operatorname{ev}_i([D,\mathbf p,f])=f(p_i).
+\end{equation}
+The virtual class has complex dimension given by \eqref{FI-IV-2-eq-vdim}. It weights obstructed families in their expected dimension. The formula neither identifies the virtual number with a count of isolated maps nor constructs the virtual class. Compactness, virtual-class construction and gluing are cited theorems; the chart limit above only teaches what one boundary point records.
+
+The physical and mathematical routes now meet in a controlled special case. Fixed-worldsheet A localization keeps the complex structure and insertion positions fixed. The stable-map invariant integrates over varying marked domains and includes nodal boundary strata. Coupling a worldsheet theory to the needed topological-gravity or domain-moduli measure is an additional physical step. For genus-zero three-point primary functions, $\overline{\mathcal M}_{0,3}$ has no continuous domain moduli, so the smooth incidence problem is particularly close to the stable-map one. That observation alone does not erase the boundary or prove a general path-integral equality.
+
+We can now justify the value of the degree-one three-$H$ invariant. A degree-one stable map has one positive-degree component. Any attached tree of contracted rational components would need at least two marks. Indeed, if such a tree has $k$ vertices and $m$ marks, the total number of special-point incidences is $2(k-1)+1+m$; stability demands at least $3k$, hence $m\ge k+1\ge2$. But two distinct target-point insertions cannot lie on the same contracted tree, because all its marks have the same image. Thus the three distinct incidences exclude contracted boundary trees. The combinatorics can be kept in one line:
+\begin{equation}\label{FI-IV-2-eq-tree-stability}
+ 2(k-1)+1+m\ge3k
+ \quad\Longrightarrow\quad m\ge k+1\ge2.
+\end{equation}
+The $1$ counts the attachment to the positive-degree component. If the contracted tree carried two marks, both would evaluate to its one image, contradicting their distinct target conditions. The remaining map is the unique Möbius map of \eqref{FI-IV-2-eq-mobius}. Its automorphism is trivial: $f\circ\tau=f$ and invertibility of $f$ imply $\tau=1$. The evaluation map from the smooth degree-one three-mark locus to triples of distinct target points is locally an isomorphism, so the incidence has multiplicity one. Consequently,
+\begin{equation}\label{FI-IV-2-eq-degree-one-count}
+ \left\langle H,H,H\right\rangle_{0,1}^{\mathbb{CP}^{1}}=1.
+\end{equation}
+This argument uses the convexity of $\mathbb{CP}^{1}$ to identify its virtual and ordinary classes. Distinct incidence is essential to the boundary exclusion. The result is the nontrivial coefficient needed by the next section.
+
+\section{Quantum product}
+\label{FI-IV-2-product}
+
+How can one map change a classical ring relation? Ordinary cohomology of $\mathbb{CP}^{1}$ has basis $(1,H)$ with $H\smile H=0$ for degree reasons. The A-model small quantum product uses genus-zero three-point invariants instead. To turn a three-point number into a product coefficient, first compute the Poincaré pairing $\eta_{ab}=\int_XT_a\smile T_b$ for $(T_0,T_1)=(1,H)$. The only nonzero entries are $\eta_{01}=\eta_{10}=1$, and the inverse matrix has the same off-diagonal form:
+\begin{equation}\label{FI-IV-2-eq-pairing}
+ (\eta_{ab})=(\eta^{ab})=
+ \begin{pmatrix}0&1\\1&0\end{pmatrix},
+ \qquad \int_X1\smile H=1,
+ \qquad \int_XH\smile H=0.
+\end{equation}
+Let $C_{abc}(q_C)=\sum_{d\ge0}q_C^d\langle T_a,T_b,T_c\rangle_{0,d}$. With the third index raised by the inverse pairing, the product is
+\begin{equation}\label{FI-IV-2-eq-product-definition}
+ T_a*T_b=\sum_{c,e}C_{abe}(q_C)\,\eta^{ec}T_c.
+\end{equation}
+For $H*H$, the coefficient along $1$ pairs the two $H$ factors with $H$, because $\eta^{H,1}=1$. At degree zero this is $\int_XH^3=0$. At degree one it is \eqref{FI-IV-2-eq-degree-one-count}; higher degrees fail \eqref{FI-IV-2-eq-degree-rule}. The coefficient along $H$ instead tests $\langle H,H,1\rangle_{0,d}$ and vanishes by dimension in every nonnegative degree. Thus the complete relation is
+\begin{equation}\label{FI-IV-2-eq-quantum-ring}
+ H*H=q_C\,1,
+ \qquad QH^*(\mathbb{CP}^{1})\simeq
+ \mathbb Q[H,q_C]/(H^2-q_C).
+\end{equation}
+The same index raising determines every basis entry, which is useful before using the quotient-ring presentation. At degree zero, $\langle1,1,H\rangle_{0,0}=\int_XH=1$ supplies the unit coefficient of $1*1$, and $\langle1,H,1\rangle_{0,0}=1$ supplies the $H$ coefficient of $1*H$. The other possible primary three-point degrees have mismatched codimension. We can summarize the nonzero data actually used as
+\begin{equation}\label{FI-IV-2-eq-threepoint-data}
+ \langle1,1,H\rangle_{0,0}
+ =\langle1,H,1\rangle_{0,0}
+ =\langle H,H,H\rangle_{0,1}=1.
+\end{equation}
+The unit property follows from the degree-zero pairing and the standard genus-zero primary axioms. For this ring, it can be checked directly on the basis: $1*1=1$ and $1*H=H$. The relation is a deformation of $H\smile H=0$, not a change of the underlying additive cohomology.
+
+The parameter $q_C$ has a physical normalization. For a curve class $C$ the book uses the complexified Kähler period
+\begin{equation}\label{FI-IV-2-eq-q-book}
+ t_C=\frac{1}{4\pi^2\alpha'}\int_C(B+iJ),
+ \qquad q_C=e^{2\pi i t_C}
+ =\exp\!\left[-\frac{1}{2\pi\alpha'}\int_C(J-iB)\right].
+\end{equation}
+A shift of the normalized $B$ period by an integer changes $t_C$ by an integer, so it leaves $q_C$ invariant. For an effective class $d[C]$, the action is additive and the weight is $q_C^d$. Thus the degree-one incidence found above enters the product with exactly one power of $q_C$, while the classical constant maps enter with $q_C^0=1$. The $B$ period is unit-periodic in this convention. The source expression $e^{-t_{\rm Hori}}$ uses $t_{\rm Hori}=\int_C(\omega_{\rm Hori}-iB_{\rm Hori})$. Its action weight matches \eqref{FI-IV-2-eq-q-book} when $\omega_{\rm Hori}=J/(2\pi\alpha')$ and $B_{\rm Hori}=B/(2\pi\alpha')$. We therefore identify $e^{-t_{\rm Hori}}=q_C$ at the level of weights. The two symbols $t_{\rm Hori}$ and $t_C$ have different definitions and are not equated. Figure~\ref{FI-IV-2-fig-ring} displays the pairing step and the resulting product.
+
+\begin{figure}[H]
+\centering
+\input{ch02_sigma_models/figures/quantum.tex}
+\caption{Raising the last index of a three-point invariant with the off-diagonal pairing. The $H,H,H$ coefficient at degree one contributes to the unit channel of $H*H$. The small multiplication table uses the book weight $q_C=e^{2\pi i t_C}$; its classical limit is $q_C\to0$.}
+\label{FI-IV-2-fig-ring}
+\end{figure}
+
+A nonunit example tests more than the single relation. For $a,b,c,d\in\mathbb Q$ the product is
+\begin{equation}\label{FI-IV-2-eq-general-product}
+ (a+bH)*(c+dH)=(ac+bdq_C)+(ad+bc)H.
+\end{equation}
+Set $q_C=2/3$. Multiplying $(1+2H)$ and $(3-H)$ gives the intermediate terms $3-H+6H-2H^2$, hence
+\begin{equation}\label{FI-IV-2-eq-nonunit}
+ (1+2H)*(3-H)=3+5H-2q_C=\frac53+5H.
+\end{equation}
+At $q_C=0$ the constant coefficient returns to $3$. Associativity is also visible in a small nontrivial check: $(H*H)*H=q_CH=H*(H*H)$. This calculation tests the presented ring, while the general associativity of quantum cohomology is a theorem about genus-zero invariants and gluing. The next chapter will use the B-model side; Chapter~4 will compare its periods with this A-model product.
+
+\section{Local Calabi--Yau curve counting}
+\label{FI-IV-2-local}
+
+Why can a genus-zero Gromov--Witten coefficient be rational when the geometric input consists of curves? A map of degree $d>1$ can cover a curve already present in the target. Such maps form families and are weighted by virtual intersection theory. Consider an embedded infinitesimally rigid $C\simeq\mathbb P^1$ in a smooth compact Calabi--Yau threefold $Y$, with normal bundle
+\begin{equation}\label{FI-IV-2-eq-normal}
+ N_{C/Y}\simeq\mathcal O_{\mathbb P^1}(-1)\oplus
+                    \mathcal O_{\mathbb P^1}(-1),
+ \qquad H^0(C,N_{C/Y})=0.
+\end{equation}
+The vanishing of normal sections explains the word rigid. It does not remove the families of degree-$d$ maps that cover $C$. The proper base for their genus-zero local contribution is the stable-map stack $\overline{\mathcal M}_{0,0}(C,d)$, not an unrestricted integral over the noncompact total space of $N_{C/Y}$.
+
+Let $\pi:\mathcal U\to\overline{\mathcal M}_{0,0}(C,d)$ be the universal domain curve and $F:\mathcal U\to C$ the universal map. For positive $d$, the concavity of $\mathcal O(-1)$ on every nonconstant component, together with stability of contracted trees, gives $R^0\pi_*F^*N_{C/Y}=0$ in the local construction. Thus the normal obstruction spaces form the bundle $E_d=R^1\pi_*F^*N_{C/Y}$. For a smooth degree-$d$ cover, Riemann--Roch gives $\chi(f^*\mathcal O(-1))=1-d$ and $h^0=0$, hence $h^1=d-1$ for each summand. The rank is therefore $2d-2$:
+\begin{equation}\label{FI-IV-2-eq-obstruction-rank}
+ \operatorname{rk}_{\mathbb C}E_d
+ =2(d-1)=2d-2
+ =\operatorname{vdim}_{\mathbb C}\overline{\mathcal M}_{0,0}(\mathbb P^1,d).
+\end{equation}
+The last equality follows by substituting $m=1$, $g=n=0$ and $c_1(T\mathbb P^1)\cdot d=2d$ into \eqref{FI-IV-2-eq-vdim}. Rank matching makes a top Euler-class integral possible. It does not determine its value.
+
+The vanishing of $R^0$ can be understood component by component. On a positive-degree rational component, a section of $f^*\mathcal O(-1)$ vanishes because its degree is negative. A contracted component has constant sections, but a node attached to a component where the section vanishes forces that constant to be zero. Since the domain is a connected tree and at least one component has positive degree, this condition propagates through all contracted components. This argument explains concavity for the stated positive-degree genus-zero family. It does not define a degree-zero local target invariant.
+
+The local contribution is defined by the proper-base obstruction integral
+\begin{equation}\label{FI-IV-2-eq-local-integral}
+ C_{0,d}:=\int_{[\overline{\mathcal M}_{0,0}(\mathbb P^1,d)]^{\rm vir}}
+ c_{2d-2}\!\left(R^1\pi_*F^*
+ [\mathcal O(-1)\oplus\mathcal O(-1)]\right),
+ \qquad d>0.
+\end{equation}
+Here the stable-map stack is proper and has a projective coarse moduli space; the integral over its virtual class is well-defined in the cited local-curve setup. Finite cover automorphisms remain part of the stack calculation. One may instead use an explicitly specified equivariant integral on the noncompact total space, with proper fixed loci and localized coefficients. An unrestricted noncompact degree-zero integral has not been defined by \eqref{FI-IV-2-eq-local-integral}.
+
+The localization theorem for this precise genus-zero rigid $(-1,-1)$ case is
+\begin{equation}\label{FI-IV-2-eq-cover-result}
+ C_{0,d}=\frac{1}{d^3},\qquad d=1,2,\ldots .
+\end{equation}
+The first values are $1,1/8,1/27$. For $d=1$, the base has virtual dimension zero and the obstruction bundle has rank zero; its contribution is $1$. For $d=2$, an explicit cover is $f([Z_0:Z_1])=[Z_0^2:Z_1^2]$. On its smooth domain, $f^*\mathcal O(-1)\simeq\mathcal O(-2)$, so each negative normal summand has $h^1=1$ and the two summands give rank two. The base has complex virtual dimension two and the obstruction bundle has rank two. Its Euler class is a top-degree class on that base, and the localization integral evaluates to $1/8$. The rank check tells us why this integral has the correct degree, while the localization calculation supplies the nontrivial fraction. We have defined the bundle and checked its rank; we have not replaced the virtual-localization proof with this arithmetic. Figure~\ref{FI-IV-2-fig-cover} separates the embedded curve from maps that cover it twice. Their target image can be the same even though their map degrees and virtual weights differ.
+
+\begin{figure}[H]
+\centering
+\input{ch02_sigma_models/figures/local_cover.tex}
+\caption{One infinitesimally rigid target curve $C\simeq\mathbb P^1$ with two negative normal directions. A degree-one map and a degree-two cover have the same image $C$ but enter different class coefficients. The double cover contributes $1/8$ under the proper-base obstruction integral; the diagram does not evaluate that integral.}
+\label{FI-IV-2-fig-cover}
+\end{figure}
+
+Under a stated inventory of isolated rigid curves in distinct primitive classes, let $N_d$ be the rational genus-zero Gromov--Witten coefficient at total degree $d$, and let $n_r$ denote the primitive contribution at degree $r$ in that inventory. Degree-$d$ maps include $k$-fold covers of primitive degree-$r$ curves when $d=kr$. In this restricted setting, summing their cover weights gives
+\begin{equation}\label{FI-IV-2-eq-divisor-sum}
+ N_d=\sum_{r\mid d}\frac{n_r}{(d/r)^3}
+     =\sum_{k\mid d}\frac{n_{d/k}}{k^3}.
+\end{equation}
+This divisor sum applies only to the stated rigid-curve inventory. It does not assert that every Calabi--Yau has such an inventory or that every $n_r$ is a proven integer. The local normal-bundle and rigidity assumptions are the reason the same $1/k^3$ weight can be used for each term.
+
+For a numerical example, suppose the inventory has $n_1=2$ and $n_2=3$. At total degree two the divisors are $r=1,2$. The two degree-one primitive curves contribute two double covers, each of weight $1/8$, while the three degree-two primitive curves contribute weight one:
+\begin{equation}\label{FI-IV-2-eq-degree-two}
+ N_2=\frac{n_1}{2^3}+n_2
+ =\frac{2}{8}+3=\frac{13}{4}.
+\end{equation}
+Conversely, if $N_2=13/4$ and $n_1=2$ are supplied under the same hypotheses, cover subtraction gives $n_2=13/4-1/4=3$. At total degree three the same conditional inventory would give $N_3=n_3+n_1/27$. This comparison shows that the denominator tracks cover degree, while the primitive degree labels which target curve is being covered. The fraction $13/4$ is a virtual amplitude made from distinct maps; it is not a literal count of new degree-two embedded curves. Chapter~8 will develop the broader integer and BPS organization. That later physics does not follow from the finite subtraction in this section.
+
+\section{Exercises}
+\label{FI-IV-2-exercises}
+
+For E1--E4, use the exact JSON fields and types in the public \texttt{questions.json} companion. Show the reasoning in written work as requested. E5 is a written interpretation task.
+\begin{enumerate}
+\item[\textbf{E1.}] For a genus-zero degree-one map to $\mathbb{CP}^{1}$ with three marks and three $H$ insertions, compute $c_1(TX)\cdot\beta$, $\chi(f^*TX)$, the pointed-curve index, the complex virtual dimension and insertion codimension. Decide whether they match. Explain why the first two indices have different geometric roles.
+\item[\textbf{E2.}] Compute the four primary invariants $\langle H,H,H\rangle_{0,1}$, $\langle H,H,1\rangle_{0,1}$, $\langle H,H,H\rangle_{0,2}$ and $\langle H,1,1\rangle_{0,0}$ in that order. For the nonzero degree-one case, use three distinct ordered domain marks and target points. Distinguish the unique-map argument from the dimension-forced zeros.
+\item[\textbf{E3.}] In $QH(\mathbb{CP}^{1})=\mathbb Q[H,q_C]/(H^2-q_C)$, set $q_C=2/3$. Compute the unit coefficient of $H*H$, both coefficients of $(1+2H)*(3-H)$, and the constant coefficient in the classical $q_C=0$ limit. Submit exact rational strings and show the multiplication.
+\item[\textbf{E4.}] Assume two primitive degree-one rigid $(-1,-1)$ curves and the genus-zero $1/k^3$ cover rule. Given $N_2=13/4$, compute the degree-two cover contribution from $n_1$, recover $n_2$, and reconstruct $N_2$. Submit exact rational strings. Explain why the rational total is not a literal count of new curves.
+\item[\textbf{E5.}] Draw a degree-two stable-map degeneration with two degree-one rational components. Use $f_t(z)=z+t/z$ as one possible family. Label both charts, node branches, node images, three ordered markings and component degrees. Work out the two chart limits, then explain when a degree-zero rational bubble is stable. State which additional definition is needed before using a noncompact local target in a curve-counting integral.
+\end{enumerate}
+
+\section{Take-home message}
+\label{FI-IV-2-takehome}
+
+\begin{keybox}{Take-home message}
+The A-model fixed equation selects holomorphic maps under the stated quantum localization conditions. Evaluation classes turn marked insertions into incidence conditions. Stable maps preserve nodal limits, and the virtual class makes their intersections meaningful at the expected dimension. For $\mathbb{CP}^{1}$, the one degree-one map through three distinct incidences gives $H*H=q_C1$ after raising an index with the Poincaré pairing. For a rigid $(-1,-1)$ curve, the defined positive-degree local obstruction integral assigns a degree-$d$ cover weight $1/d^3$.
+\end{keybox}
+
+The reader should be able to distinguish fixed-domain localization from a stable-map invariant, calculate a virtual dimension and insertion test, resolve a nodal map into component charts, compute a quantum product from three-point data, and subtract a rigid-curve cover contribution. Properness, virtual-class existence, general gluing and the local localization value are cited mathematical results. The displayed finite examples do not prove them.
+
+\section*{Status and sources}
+\addcontentsline{toc}{section}{Status and sources}
+\markboth{Status and sources}{Status and sources}
+
+\noindent\textbf{Holomorphic maps and observables.} The zero-center A frame and Kähler form are defined above. Fixed-worldsheet localization, its explicit no-$\rho$-zero-mode premise and evaluation pullbacks are at \cite[physical PDF pp.~429--433, especially p.~432 before eq.~(16.61)]{FI_IV_02_HoriEtAl2003Mirror} and \cite[physical PDF pp.~9--11]{FI_IV_02_Witten1991MirrorTopological} \ec{WS-T}. The source action uses the translation to the stated curve weight. The Möbius incidence is calculated here \ec{MATH}.
+
+\noindent\textbf{Virtual dimension.} The deformation sequence, pointed tangent sheaf and two indices are at \cite[physical PDF pp.~526--527, eqs.~(24.2)--(24.3)]{FI_IV_02_HoriEtAl2003Mirror} \ec{MATH}. The distinct fixed-worldsheet zero-mode rule is at \cite[physical PDF pp.~430--432, eqs.~(16.55)--(16.62)]{FI_IV_02_HoriEtAl2003Mirror} \ec{WS-T}. CP1 arithmetic is direct; convexity of projective space is cited on physical PDF p.~527.
+
+\noindent\textbf{Compactification of map space.} Stable-map definitions are at \cite[physical PDF p.~521, Definitions~24.0.3--24.0.5]{FI_IV_02_HoriEtAl2003Mirror}. Properness and gluing use its Chapter~24; the virtual class uses \cite[physical PDF pp.~539--540, Sec.~26.1]{FI_IV_02_HoriEtAl2003Mirror} \ec{MATH}. The two-chart limit and contracted-tree inequality are direct \ec{MATH}.
+
+\noindent\textbf{Quantum product.} The CP1 three-point result is at \cite[physical PDF pp.~435--436, eqs.~(16.77)--(16.82)]{FI_IV_02_HoriEtAl2003Mirror}; index raising is at \cite[physical PDF pp.~553--554, eqs.~(26.13)--(26.15)]{FI_IV_02_HoriEtAl2003Mirror} \ec{MATH}. The action weights use the specified curve period. The pairing and nonunit product are calculated here \ec{MATH}.
+
+\noindent\textbf{Local Calabi--Yau curve counting.} Rigid-curve premises, obstruction fiber and rank are at \cite[physical PDF pp.~566--567, Sec.~27.5]{FI_IV_02_HoriEtAl2003Mirror}. The proper-base integral and genus-zero value are at \cite[physical PDF p.~3, eq.~(7)]{FI_IV_02_FaberPandharipande1998Hodge} \ec{MATH}. Rank and $N_2$ arithmetic are direct. No all-genus equality, noncompact degree-zero integral or universal integrality is inferred. E1--E4 grade finite answers; E5 is written reasoning.
+
+\printbibliography[heading=subbibliography,title={References}]

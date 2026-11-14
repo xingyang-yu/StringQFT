@@ -1,0 +1,26 @@
+\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth,font=\small]
+ \draw[->,gray] (-5.45,1.83)--(5.5,1.83) node[right,black] {\(\operatorname{Re}\lambda\)};
+ \draw[->,gray] (0,1.02)--(0,2.68) node[above,black] {\(\operatorname{Im}\lambda\)};
+ \foreach \x/\parameter/\description in {-3.65/-2/{double roots at \(t=\pm 1\)},0/0/{four simple roots},3.65/2/{double roots at \(t=\pm i\)}}{
+   \draw[gray,densely dotted] (\x,1.73)--(\x,1.19);
+   \node[anchor=north,inner sep=1pt] at (\x,1.15) {\(\lambda=\parameter\)};
+   \node[anchor=north,font=\footnotesize] at (\x,-1.68) {\description};
+   \begin{scope}[shift={(\x,-0.62)}]
+     \draw[->,gray!85] (-1,0)--(1.00,0) node[right,black,font=\scriptsize] {\(\operatorname{Re}t\)};
+     \draw[->,gray!85] (0,-0.92)--(0,0.95) node[above,black,font=\scriptsize] {\(\operatorname{Im}t\)};
+   \end{scope}
+ }
+ \foreach \x in {-3.65,3.65}{
+   \draw[draw=RoyalBlue,fill=white,thick] (\x,1.83) circle[radius=2.6pt];
+ }
+ \fill[RoyalBlue] (0,1.83) circle[radius=1.9pt];
+ \foreach \x in {-4.35,-2.95}{
+   \draw[draw=RoyalBlue,fill=white,thick] (\x,-0.62) circle[radius=2.5pt];
+ }
+ \foreach \angle in {45,135,225,315}{
+   \fill[RoyalBlue] ($(0,-0.62)+(\angle:0.70)$) circle[radius=2pt];
+ }
+ \foreach \y in {-1.32,0.08}{
+   \draw[draw=RoyalBlue,fill=white,thick] (3.65,\y) circle[radius=2.5pt];
+ }
+\end{tikzpicture}

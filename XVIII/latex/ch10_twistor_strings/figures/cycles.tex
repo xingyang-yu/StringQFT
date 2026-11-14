@@ -1,0 +1,15 @@
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[>=Stealth]
+\foreach \i/\ang in {1/135,2/45,3/-45,4/-135}{\node[circle,draw] (s\i) at (\ang:1) {$\i$};}
+\draw[->] (s1)--(s2);\draw[->] (s2)--(s3);\draw[->] (s3)--(s4);\draw[->] (s4)--(s1);
+\node[align=center] at (0,-1.9) {one trace\\$D_4^{-1}$};
+\begin{scope}[xshift=6cm]
+\node[circle,draw] (a) at (-1,.6) {$1$};\node[circle,draw] (b) at (1,.6) {$2$};
+\node[circle,draw] (c) at (-1,-.6) {$3$};\node[circle,draw] (d) at (1,-.6) {$4$};
+\draw[->] (a) to[bend left=25] (b);\draw[->] (b) to[bend left=25] (a);
+\draw[->] (c) to[bend left=25] (d);\draw[->] (d) to[bend left=25] (c);
+\node[align=center] at (0,-1.9) {two traces\\$\langle12\rangle^{-2}\langle34\rangle^{-2}$};
+\end{scope}
+\end{tikzpicture}
+\caption{Wick cycles of the supplied chiral current system. An arrow represents a propagator linking color indices. One cycle produces a single trace; two closed cycles produce the $(12)(34)$ color structure. Overall orientation signs and current normalizations are not fixed by this drawing.}\label{fig:tw-cycles}
+\end{figure}

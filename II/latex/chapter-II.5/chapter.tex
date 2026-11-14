@@ -1,0 +1,768 @@
+\chapter{Heterotic strings and gauge enhancement}
+\label{FI-I-5-chapter}
+
+\section{Two different halves of one string}
+\label{FI-I-5-opening}
+
+A closed string has two waves that travel in opposite directions. In the
+bosonic string of Chapter~1 they carry the same sort of oscillator. In the
+superstring of Chapter~4 each wave can carry a worldsheet fermion. The
+heterotic string makes another choice: one wave has the bosonic string's
+internal degrees of freedom, while the other has those of a superstring.
+Its first surprising feature is that the asymmetry is compatible with a
+single ten-dimensional spacetime. Its practical payoff is a gauge sector
+whose roots are momenta of the bosonic wave.
+
+We call the wave depending on $\tau+\sigma$ \emph{left} and the one
+depending on $\tau-\sigma$ \emph{right}. The left side contains ten
+spacetime coordinates $X^\mu$ and sixteen internal chiral bosons $Y^I$;
+the right side contains ten $X^\mu$ and their ten real RNS partners
+$\psi^\mu$. The two sets of $X^\mu$ are the two chiral parts of the
+\emph{same} spacetime field. There are ten target coordinates, not twenty.
+Figure~\ref{FI-I-5-fig-sectors} fixes the directions and the ingredients.
+
+The chapter follows five questions. Why do the two chiral conformal
+theories each meet their own criticality condition? Which internal
+momenta produce gauge currents? When do momentum and winding produce
+new massless vectors? How does a circle holonomy remove some of those
+vectors? Finally, which part of this charge story can be carried into a
+comparison with K3? By the end, the reader should be able to perform
+the chiral charge count, distinguish evenness from self-duality, solve a
+heterotic circle mass shell, enumerate roots surviving a specified
+holonomy, and translate a $T^4$ charge convention between two sources.
+
+\section{Asymmetric worldsheet sectors}
+\label{FI-I-5-sectors}
+
+The immediate puzzle is whether two different critical strings can be
+joined without a worldsheet conformal anomaly. Criticality is imposed
+separately on the chiral stress tensors. A free real boson contributes
+$c=1$ to its chiral matter theory and a free real fermion contributes
+$c=1/2$. The bosonic reparametrization ghosts $bc$ contribute $-26$ on
+each side. The right RNS superconformal ghosts $\beta\gamma$ contribute
+$+11$; there is no corresponding superghost on the left. Therefore
+\begin{equation}\label{FI-I-5-eq-matter-c}
+ c_L^{\rm matter}=10+16=26,
+ \qquad c_R^{\rm matter}=10+10\left(\frac12\right)=15.
+\end{equation}
+Adding the ghost components separately gives
+\begin{equation}\label{FI-I-5-eq-ghost-c}
+ c_L^{\rm ghost}=-26,
+ \qquad c_R^{\rm ghost}=-26+11=-15,
+\end{equation}
+and hence
+\begin{equation}\label{FI-I-5-eq-total-c}
+ c_L^{\rm total}=26-26=0,
+ \qquad c_R^{\rm total}=15-26+11=0.
+\end{equation}
+The ghost numbers can also be recovered from their conformal weights,
+instead of memorizing the final totals. A fermionic first-order pair
+of weights $(\lambda,1-\lambda)$ has
+$c=-2(6\lambda^2-6\lambda+1)$; its bosonic counterpart has the
+opposite sign. Reparametrization gives $\lambda=2$, whereas the RNS
+superghost has $\lambda=3/2$. Substitution yields
+\begin{equation}\label{FI-I-5-eq-ghost-components}
+ c_{bc}=-2(24-12+1)=-26,\qquad
+ c_{\beta\gamma}=2\bigl(6\cdot\tfrac94-9+1\bigr)=11.
+\end{equation}
+The right superghost cancels part of the $bc$ contribution; it is not
+an extra right matter fermion. This distinction will reappear in the
+right mass-shell intercept, which is a physical-state condition rather
+than a central-charge contribution.
+This is the reason that the chiral mismatch works at the level of local
+central charges. The sixteen $Y^I$ supply exactly the left charge missing
+from ten bosons; the ten right fermions supply the right charge. The
+picture in Figure~\ref{FI-I-5-fig-sectors} displays two separate sums,
+not a cancellation between left and right anomalies.
+
+\begin{figure}[H]\centering
+\input{chapter-II.5/figures/sectors.tex}
+\caption{The same closed-string cylinder carries a left wave along
+constant $\tau+\sigma$ and a right wave along constant $\tau-\sigma$.
+The edges $\sigma=0$ and $\sigma=2\pi$ are identified.
+The left $16Y^I$ and the right $10\psi^\mu$ supply different matter
+charges. Each sector cancels its own ghosts. The arrows label propagation
+conventions, not two different target spaces.}\label{FI-I-5-fig-sectors}
+\end{figure}
+
+The arithmetic is sensitive to every ingredient. If one removed one
+internal boson while retaining the same ghosts, the left side would have
+\begin{equation}\label{FI-I-5-eq-fifteen}
+ c_L^{\rm matter}(15)=10+15=25,
+ \qquad c_L^{\rm total}(15)=25-26=-1,
+ \qquad c_R^{\rm total}=0.
+\end{equation}
+The failure cannot be repaired by adding the right total: the two
+chiral stress tensors impose independent constraints. Conversely,
+$c_L=c_R=0$ alone does not select the internal momentum lattice, the
+spin-structure sum, or a modular-invariant interacting theory. Those
+conditions are physical inputs to the heterotic construction, rather
+than consequences of the four sums above.
+
+There is another useful way to see why the number sixteen belongs to
+the left sector. If the target dimension is held at ten and the
+left-moving internal count is $k$, then
+\begin{equation}\label{FI-I-5-eq-k-central}
+ c_L^{\rm total}(k)=10+k-26=k-16,
+ \qquad c_R^{\rm total}=10+\frac{10}{2}-26+11=0.
+\end{equation}
+The local condition has the unique solution $k=16$ in this free-field
+setup. This statement does not choose between the two allowed
+rank-sixteen momentum lattices. Central charge sees a number of fields;
+the lattice choice supplies further information about the vertex
+operators and their pairings. That is the question of the next section.
+
+The oscillator intercept is a second place where the two halves must be
+kept distinct. We write the left bosonic intercept as $a_L=1$. In the
+right RNS description, $a_R=1/2$ in the NS sector and $a_R=0$ in the R
+sector. The right massless NS vector starts with a fermion oscillator of
+level $N_R=1/2$; a right R ground state has $N_R=0$. These are the
+physical levels after the appropriate GSO choices of Chapter~4.
+The original light-cone Green--Schwarz description of the right side
+uses a zero-intercept level $N_{\rm GS}$. For a state compared at the
+same mass shell, its level translates as
+\begin{equation}\label{FI-I-5-eq-gs-map}
+ N_{\rm GS}=N_R-\frac12\quad(\mathrm{NS}),
+ \qquad N_{\rm GS}=N_R\quad(\mathrm R).
+\end{equation}
+Thus the Green--Schwarz right ground with $N_{\rm GS}=0$ corresponds
+to the RNS massless NS level $N_R=1/2$, or to the R ground $N_R=0$,
+according to its spacetime representation. It is not the NS bare vacuum
+at $N_R=0$. In the source convention $\alpha'=1/2$; here $\alpha'$
+remains a length squared, so later momenta have inverse-length units.
+This translation will matter when we put a left lattice root beside a
+right vector oscillator.
+
+\section{Even self-dual gauge lattices}
+\label{FI-I-5-lattices}
+
+The sixteen internal bosons can carry quantized left momentum. Which
+momenta are allowed, and why do some become gauge fields? Write their
+dimensionless positive Euclidean momentum as $P\in\Lambda_{16}$. For
+a lattice $\Lambda$, three properties must be distinguished. It is
+\emph{integral} if $P\cdot Q\in\mathbb Z$ for every $P,Q\in\Lambda$.
+It is \emph{even} if $P^2\in2\mathbb Z$ for every $P\in\Lambda$.
+Its dual is
+\begin{equation}\label{FI-I-5-eq-dual-lattice}
+ \Lambda^*=\{v\in\Lambda\otimes\mathbb R:\ v\cdot P\in\mathbb Z
+ \text{ for all }P\in\Lambda\}.
+\end{equation}
+It is \emph{unimodular}, or self-dual, when $\Lambda=\Lambda^*$.
+For an integral lattice with a basis Gram matrix $G_{ij}=b_i\cdot b_j$,
+this is equivalent to $|\det G|=1$. Evenness implies integrality by
+polarization, since
+\begin{equation}\label{FI-I-5-eq-polarization}
+ 2P\cdot Q=(P+Q)^2-P^2-Q^2.
+\end{equation}
+The converse fails: the standard $\mathbb Z^{16}$ has integral pairings
+and determinant one, but each unit basis vector has odd squared norm.
+
+The source construction selects a positive even unimodular rank-sixteen
+gauge lattice. Its two possibilities, $E_8\oplus E_8$ and $D_{16}^{+}$,
+are a classification result cited here, not obtained by the finite
+examples below. A compact internal free-boson exponential of momentum
+$P$ has left conformal weight
+\begin{equation}\label{FI-I-5-eq-weight}
+ h_{\rm int}=\frac{\alpha' P_{\rm phys}^2}{4}
+ =\frac{P^2}{2},\qquad P=\sqrt{\frac{\alpha'}2}\,P_{\rm phys}.
+\end{equation}
+The chosen dimensionless normalization makes $P^2=2$ a weight-one
+operator. Along with the right massless vector oscillator and the
+physical-state constraints, that is the internal ingredient of a
+non-Cartan gauge vector. The sixteen internal derivatives supply the
+Cartan currents. A root list describes a Lie algebra; it does not yet
+say which representations or global quotient are present.
+
+The normalization in equation~\eqref{FI-I-5-eq-weight} has a direct
+dimensional check. $P_{\rm phys}$ has units of inverse length, so
+$\alpha'P_{\rm phys}^2$ is dimensionless and can appear in a conformal
+weight. If the internal momentum is written as
+$P_{\rm phys}=\sqrt{2/\alpha'}P$, then one unit of squared lattice norm
+contributes one half unit of left weight. For $P^2=2$, a left state
+with no extra oscillator has
+\begin{equation}\label{FI-I-5-eq-root-weight}
+ h_{\rm int}=1,\qquad N_L=0,\qquad
+ h_{\rm int}+N_L-a_L=1+0-1=0.
+\end{equation}
+This matches the left physical condition. The right massless vector
+condition is $N_R-a_R=1/2-1/2=0$. Their joint vanishing explains why
+the norm-two lattice momentum can label a spacetime vector, given the
+sourced heterotic physical-state construction. Merely drawing an
+arrow of squared length two without checking its weight would not make that link.
+
+Before accepting a rank-sixteen lattice, it helps to calculate a small
+root lattice by hand. In an orthonormal $\mathbb R^4$ basis $e_i$, take
+\begin{equation}\label{FI-I-5-eq-d4-simple}
+ \alpha_1=e_1-e_2,\quad\alpha_2=e_2-e_3,\quad
+ \alpha_3=e_3-e_4,\quad\alpha_4=e_3+e_4.
+\end{equation}
+Their Gram matrix and determinant are
+\begin{equation}\label{FI-I-5-eq-d4-gram}
+ G_{D_4}=\begin{pmatrix}
+ 2&-1&0&0\\-1&2&-1&-1\\0&-1&2&0\\0&-1&0&2
+ \end{pmatrix},\qquad \det G_{D_4}=4.
+\end{equation}
+Every integer combination is integral and has even norm: diagonal
+terms contribute multiples of two and off-diagonal terms appear twice.
+But determinant four means the lattice generated by these roots is not
+unimodular. For instance
+\begin{equation}\label{FI-I-5-eq-d4-example}
+ \alpha_1^2=2,\qquad
+ (\alpha_1+\alpha_2)^2=(e_1-e_3)^2=2,\qquad
+ \alpha_1\cdot\alpha_2=-1.
+\end{equation}
+There are $\binom42$ pairs $(i,j)$ and four independent signs for
+$\pm e_i\pm e_j$, hence $6\cdot4=24$ norm-two roots. Figure~\ref{FI-I-5-fig-lattice}
+shows one plane slice and labels why its root pattern alone cannot tell
+us whether a full lattice equals its dual.
+
+One can exhibit the missing dual points explicitly. The vector
+$v=e_1$ pairs integrally with every $x\in D_4$ because all coordinates
+of $x$ are integers, yet $v\notin D_4$ because its coordinate sum is
+odd. Therefore $D_4\subsetneq D_4^*$. The determinant gives the size
+of the finite quotient: $|D_4^*/D_4|=4$. This concrete witness is
+stronger than a visual impression of an evenly spaced root diagram.
+It also shows why the conditions have separate jobs. Evenness tests
+norm parity inside a proposed lattice; unimodularity asks whether every
+vector that pairs integrally with it is already included.
+
+\begin{figure}[H]\centering
+\input{chapter-II.5/figures/lattice.tex}
+\caption{A two-coordinate slice through the $D_4$ root set. Arrows
+$e_1-e_2$ and $e_1+e_2$ end at norm-two vectors; the full $D_4$
+set contains twenty-four such vectors. The displayed slice and even
+norms do not imply self-duality: its full simple-root Gram determinant
+is four.}\label{FI-I-5-fig-lattice}
+\end{figure}
+
+The glue in the two rank-sixteen examples repairs precisely this sort
+of missing dual-lattice information. Let
+\begin{equation}\label{FI-I-5-eq-dn}
+ D_n=\{x\in\mathbb Z^n:\ \textstyle\sum_i x_i\in2\mathbb Z\}.
+\end{equation}
+The coordinate-sum parity map $\mathbb Z^n\to\mathbb Z_2$ has kernel
+$D_n$. Thus $D_n$ has index two in $\mathbb Z^n$: its fundamental
+cell has volume two, and its Gram determinant, the square of that
+volume, is four. The integral vectors $\pm e_i\pm e_j$ have norm two. For $n=8$, a
+spinor coset represented by $s_8=(1/2,\ldots,1/2)$ joins $D_8$ to
+form $E_8=D_8\cup(D_8+s_8)$. The representative has
+$s_8^2=8/4=2$ and $s_8\cdot x=(\sum_i x_i)/2\in\mathbb Z$ for
+$x\in D_8$. For $n=8,16$, $s_n\notin D_n$ but
+$2s_n=(1,\ldots,1)\in D_n$. Adding two vectors from the new coset
+therefore returns to $D_n$: the two-coset union closes under addition.
+For $x\in D_n$, $(x+s_n)^2=x^2+2x\cdot s_n+s_n^2$ is even because
+$x^2$ and $s_n^2$ are even and $x\cdot s_n$ is integral. The larger
+lattice has half the $D_n$ cell volume. Since the Gram determinant is
+the squared cell volume, the new determinant is
+\begin{equation}\label{FI-I-5-eq-e8-index}
+ \det G_{E_8}=\frac{\det G_{D_8}}{2^2}=1.
+\end{equation}
+The coset has $2^7=128$ sign vectors of norm two, with the parity
+condition on minus signs. Together with $2\cdot8\cdot7=112$ integer
+roots, this gives $240$ roots. Two independent copies give
+$E_8\oplus E_8$ and $480$ roots.
+
+To see the sign count rather than simply quote it, a shortest
+half-integral vector has eight coordinates of magnitude $1/2$. There
+are $2^8$ sign choices, and the $D_8+s_8$ parity condition keeps half:
+\begin{equation}\label{FI-I-5-eq-e8-short}
+ P^2=8\left(\frac12\right)^2=2,
+ \qquad N_{\rm half}=\frac{2^8}{2}=128,
+ \qquad N_{E_8}^{P^2=2}=112+128=240.
+\end{equation}
+In contrast, sixteen half-unit coordinates have minimum norm four.
+The same gluing operation can therefore repair unimodularity in both
+ranks while changing the norm-two list only in rank eight. This is why
+the $D_{16}^{+}$ root count can agree with the $D_{16}$ root count even
+though the two lattices are different.
+
+For $n=16$, the analogous extension is
+\begin{equation}\label{FI-I-5-eq-d16plus}
+ D_{16}^{+}=D_{16}\cup(D_{16}+s_{16}),\qquad
+ s_{16}=(\tfrac12,\ldots,\tfrac12),\qquad s_{16}^2=4.
+\end{equation}
+Again the index-two extension turns determinant four into one, and
+$s_{16}\cdot D_{16}$ is integral. A half-integral vector in this coset
+has norm at least four, so it supplies no new norm-two roots. The roots
+are exactly $\pm e_i\pm e_j$, now numbering
+\begin{equation}\label{FI-I-5-eq-d16-count}
+ N_{D_{16}^{+}}^{P^2=2}=4\binom{16}{2}=480,
+ \qquad 480+16=496
+\end{equation}
+including the Cartan directions in the second count. The extension is
+the $D_{16}^{+}$ lattice, not the unextended $D_{16}$ root lattice.
+These gluing calculations illustrate parity, norm and volume; they do
+not prove that there are only two rank-sixteen even unimodular lattices,
+nor do they construct the full modular-invariant string by themselves.
+
+The $D_{16}$ roots have Lie algebra $\mathfrak{so}(32)$. The global
+heterotic gauge group is a separate question about the allowed weight
+and charge lattice, including the spinor coset. The sourced global form
+is commonly written $\mathrm{Spin}(32)/\mathbb Z_2$, with the relevant
+choice of the central subgroup. It cannot be replaced by
+$\mathrm{SO}(32)$ merely because both have the same Lie algebra.
+That distinction becomes visible again when we ask which Wilson-line
+shifts are genuine periods.
+
+\section{Gauge enhancement}
+\label{FI-I-5-enhancement}
+
+At a generic circle radius the compact coordinate gives an abelian
+vector. Can a state with both momentum and winding turn into an
+additional massless gauge boson? Work in the no-Wilson sector and set
+internal gauge momentum $P=0$. For integer momentum $n$ and winding
+$w$, radius $R>0$, and $\alpha'$ of dimension length squared, the book
+convention from Chapter~3 is
+\begin{equation}\label{FI-I-5-eq-circle-p}
+ p_L=\frac nR+\frac{wR}{\alpha'},\qquad
+ p_R=\frac nR-\frac{wR}{\alpha'}.
+\end{equation}
+The left bosonic level $N_L$ and right RNS level $N_R$ obey separate
+mass equations,
+\begin{equation}\label{FI-I-5-eq-mass-shell}
+ M_L^2=p_L^2+\frac4{\alpha'}(N_L-1),\qquad
+ M_R^2=p_R^2+\frac4{\alpha'}(N_R-a_R).
+\end{equation}
+For a right NS vector oscillator we use $N_R=a_R=1/2$. The mass on the
+two sides must agree. Subtracting the equations before setting either
+mass to zero and using $p_L^2-p_R^2=4nw/\alpha'$ gives
+\begin{equation}\label{FI-I-5-eq-residual}
+ \frac{\alpha'}4(M_L^2-M_R^2)
+ =nw+N_L-N_R-1+a_R=0.
+\end{equation}
+This is level matching in the chosen circle slice. It controls equality
+of the two shells, not their common value.
+
+Take the left ground oscillator level $N_L=0$ and the right NS vector
+level $N_R=1/2$. The residual becomes $nw-1=0$. To make the right
+shell massless, $p_R=0$; to make the left shell massless,
+$p_L^2=4/\alpha'$. Thus
+\begin{equation}\label{FI-I-5-eq-enhance-conditions}
+ nw=1,\qquad \frac nR=\frac{wR}{\alpha'},\qquad
+ p_L^2=\frac4{\alpha'}.
+\end{equation}
+With integer charges the elementary solutions are $(n,w)=(1,1)$ and
+$(-1,-1)$ at $R^2=\alpha'$. At that point
+\begin{equation}\label{FI-I-5-eq-enhance-result}
+ p_R=0,\qquad p_L=\pm\frac2{\sqrt{\alpha'}},\qquad M^2=0.
+\end{equation}
+The two opposite charges supply the raising and lowering roots that
+join the circle Cartan current into an $\mathfrak{su}(2)$ algebra in
+this slice. More general charge lattices can have additional special
+loci. A root and its algebra alone do not identify the global group.
+
+The condition $p_R=0$ can be solved without guessing the radius.
+For $n,w$ of the same nonzero sign it gives
+\begin{equation}\label{FI-I-5-eq-radius-solve}
+ \frac nR=\frac{wR}{\alpha'}
+ \quad\Longrightarrow\quad
+ R^2=\alpha'\frac nw,
+ \qquad p_L=\frac{2n}{R}.
+\end{equation}
+The left massless condition then becomes
+$4n^2/R^2=4/\alpha'$, or $nw=1$ after substituting the radius.
+Integer charges therefore force the two elementary sign-related
+solutions. This two-step derivation makes clear that $p_R=0$ alone
+would give a candidate radius for many rational ratios $n/w$; the
+left shell removes them for the oscillator levels under discussion.
+Changing oscillator levels changes the question and may produce other
+loci. We have solved only the specified vector slice.
+
+The dimensions matter. At $\alpha'=3$ in length-squared units, the
+self-dual radius is $R=\sqrt3$ in length units. For $(n,w)=(1,1)$,
+\begin{equation}\label{FI-I-5-eq-numeric-self}
+ p_L=\frac2{\sqrt3},\quad p_R=0,\quad
+ p_L^2=\frac43,\quad
+ M_L^2=\frac43-\frac43=0=M_R^2.
+\end{equation}
+Move to $R^2=12$ while keeping the same charges and levels. Then
+\begin{equation}\label{FI-I-5-eq-numeric-off-p}
+ p_L=\frac1{\sqrt{12}}+\frac{\sqrt{12}}3
+ =\frac5{2\sqrt3},\qquad
+ p_R=\frac1{\sqrt{12}}-\frac{\sqrt{12}}3
+ =-\frac3{2\sqrt3},
+\end{equation}
+so that
+\begin{equation}\label{FI-I-5-eq-numeric-off-m}
+ M_L^2=\frac{25}{12}-\frac43=\frac34,
+ \qquad M_R^2=\frac34,
+ \qquad \frac{\alpha'}4(M_L^2-M_R^2)=0.
+\end{equation}
+The state remains level matched but is no longer massless. This is the
+distinction drawn in Figure~\ref{FI-I-5-fig-radius}: a zero of $p_R$
+and the left intercept condition meet at one radius, while equality of
+the two massive shells persists along the charge path.
+
+For the same fixed state, the entire radius dependence can be written
+as a nonnegative square. With $n=w=1$ and $N_R=1/2$,
+\begin{equation}\label{FI-I-5-eq-mass-radius}
+ M^2=M_R^2=\left(\frac1R-\frac R{\alpha'}\right)^2,
+ \qquad M_L^2-M_R^2=0.
+\end{equation}
+The first expression vanishes only at $R^2=\alpha'$ for $R>0$;
+the second vanishes at every radius. At $R^2=4\alpha'$ the common
+mass is $9/(4\alpha')$, which becomes $3/4$ when $\alpha'=3$.
+The function explains the picture without hiding the left-shell
+check: its equality with the right expression follows from the
+level-matching residual, not from an independent positive-square
+ansatz.
+
+\begin{figure}[H]\centering
+\input{chapter-II.5/figures/radius.tex}
+\caption{For the fixed charges $n=w=1$, $P=0$, and levels
+$(N_L,N_R)=(0,1/2)$, the radius $R^2=\alpha'$ gives $p_R=0$ and
+$p_L^2=4/\alpha'$. At the displayed off-radius point $R^2=4\alpha'$
+both mass shells remain equal but their common $M^2$ is positive.
+The axis is $R/\sqrt{\alpha'}$; changing radius does not change the
+charges or oscillator levels.}\label{FI-I-5-fig-radius}
+\end{figure}
+
+The heterotic left intercept is essential. If one wrongly substituted
+$a_L=1/2$ into the self-dual example, the left result would be
+\begin{equation}\label{FI-I-5-eq-wrong-intercept}
+ M_{L,\,a_L=1/2}^2=\frac43+\frac4{3}(0-\tfrac12)
+ =\frac23,
+\end{equation}
+which fails the massless level match with the right. In ten dimensions
+there is another instructive limit: with $n=w=0$ and a gauge momentum
+$P^2=2$, equation~\eqref{FI-I-5-eq-weight} makes a left weight-one
+state at $N_L=0$. The right NS vector oscillator supplies the other
+massless side. This is the gauge-root vector underlying the counts in
+the previous section; it is distinct from the circle root with $P=0$.
+Chapter~3 supplied the momentum-winding kinematics, while this chapter's
+asymmetric intercepts decide which of those states become vectors.
+
+\section{Wilson lines}
+\label{FI-I-5-wilson}
+
+A gauge root may be massless before compactification but disappear from
+the zero-winding massless spectrum after a Cartan holonomy is turned on.
+Let $A$ be a dimensionless Cartan holonomy around a circle of
+circumference $2\pi R$. A state with lattice charge $P$ acquires phase
+$\exp(2\pi iP\cdot A)$ after one traversal. In a local gauge where the
+connection is constant, the covariant circle derivative shifts the
+Fourier momentum. With integer Fourier label $n$ we obtain
+\begin{equation}\label{FI-I-5-eq-wilson-derivative}
+ D_y=\partial_y-\frac{iP\cdot A}{R},\qquad
+ D_y e^{iny/R}=\frac iR(n-P\cdot A)e^{iny/R}.
+\end{equation}
+The sign of $A$ depends on the covariant-derivative convention, but the
+zero condition is invariant under $A\mapsto-A$. For a zero-winding
+gauge root the compact momentum can vanish precisely when
+\begin{equation}\label{FI-I-5-eq-wilson-condition}
+ n=P\cdot A\in\mathbb Z,
+ \qquad \exp(2\pi iP\cdot A)=1.
+\end{equation}
+The integer $n$ may change with the root. Insisting that the same
+$n=0$ work for every root would miss roots with integral nonzero
+holonomy. The equation tests the survival of pre-existing gauge roots
+in the $w=0$ sector. Winding and Wilson charge mix in the full
+compactified spectrum, so this equation cannot enumerate every
+massless state at a special radius.
+
+The zero-mode criterion may equivalently be read as periodicity after
+parallel transport. In a gauge with periodic charged fields, the
+covariant derivative in equation~\eqref{FI-I-5-eq-wilson-derivative}
+acts on $e^{iny/R}$ with shifted momentum
+$q=(n-P\cdot A)/R$. Gauging away the local connection instead gives a
+twisted boundary condition with the same spectrum. A covariantly
+constant mode requires $q=0$. When $P\cdot A=1$, the ordinary Fourier
+label is $n=1$; this state is covariantly constant although its local
+expression has an $e^{iy/R}$ factor. Calling it broken because
+$n\ne0$ would confuse ordinary with covariant momentum.
+
+We can do a complete finite count of these roots in $D_{16}^{+}$.
+Its norm-two roots are $P=\pm e_i\pm e_j$, $i<j$, giving $480$ before
+the holonomy. Set
+\begin{equation}\label{FI-I-5-eq-two-half}
+ A=(\tfrac12,\tfrac12,0^{14}).
+\end{equation}
+For the pair $(1,2)$ the four sign choices have dot products
+$1,0,0,-1$, all integral. A pair entirely among indices $3$ through
+$16$ also gives four integral zero products. A cross pair with exactly
+one index in $\{1,2\}$ gives $\pm1/2$ and is broken. The count is
+\begin{equation}\label{FI-I-5-eq-wilson-count}
+ N_{\rm survive}=4\binom22+4\binom{14}{2}
+ =4+364=368,
+ \qquad N_{\rm broken}=480-368=112.
+\end{equation}
+For a visible pair of tests, $(e_1+e_2)\cdot A=1$ survives with
+$n=1$, whereas $(e_1+e_3)\cdot A=1/2$ does not. Figure~\ref{FI-I-5-fig-wilson}
+shows the circle phase and the three pair types used in the count.
+
+The cross-pair arithmetic is also explicit. There are $2\cdot14=28$
+choices of a pair with one index in each block, and each pair carries
+four sign choices. Every such root has a half-integral pairing with
+$A$, giving $28\cdot4=112$ broken roots. The surviving pair counts
+sum to $1+\binom{14}{2}=92$ pairs, again with four signs each.
+Checking both $368+112=480$ and the partition into pair types is a
+useful guard against treating the two signs as only two roots per
+pair.
+
+\begin{figure}[H]\centering
+\input{chapter-II.5/figures/wilson.tex}
+\caption{Left: a zero-winding root $P$ transported around the circle
+acquires $e^{2\pi iP\cdot A}$. Right: for
+$A=(1/2,1/2,0^{14})$, the four roots on pair $(1,2)$ and the $364$
+roots on pairs in $3,\ldots,16$ survive, while $112$ cross-pair roots
+do not. The table concerns root zero modes, not winding-mixed states or
+the global gauge group.}\label{FI-I-5-fig-wilson}
+\end{figure}
+
+The origin $A=0$ gives all $480$ roots. A different half shift,
+$A'=(1/2,0^{15})$, retains only pairs among indices $2$ through $16$:
+\begin{equation}\label{FI-I-5-eq-one-half}
+ N_{\rm survive}(A')=4\binom{15}{2}=420,
+ \qquad N_{\rm broken}(A')=60.
+\end{equation}
+This is a useful counterexample to treating any half-unit shift as an
+invisible period. A genuine Wilson-line period must pair integrally
+with the charges of all allowed representations of the declared global
+group. A root-survival count alone sees the adjoint algebra and cannot
+determine that charge lattice or the quotient of $\mathrm{Spin}(32)$.
+Nor can it exclude extra vectors from nonzero winding. The full
+compactification conditions belong to the broader toroidal charge
+problem introduced in Chapter~3; the restricted calculation here tells
+us exactly which original gauge roots remain on this circle slice.
+
+Even in the restricted example, the surviving roots have a visible
+algebraic pattern. The four roots using only indices $1,2$ form the
+$D_2$ root set, while the $364$ roots using indices $3,\ldots,16$
+form $D_{14}$. The sixteen Cartan currents remain Cartan currents,
+so the zero-winding adjoint root algebra has the local pattern
+$\mathfrak{so}(4)\oplus\mathfrak{so}(28)$ at this holonomy.
+This is a statement about Lie algebra roots in the chosen sector.
+It does not by itself state the compact group, all charged matter,
+or whether additional winding states enhance the algebra at the
+same background. The one-half shift $A'$ gives a different finite
+pattern, with $D_{15}$ roots and the remaining Cartan direction.
+
+\section{Compactification interface}
+\label{FI-I-5-interface}
+
+The circle calculation suggests a more general question. Which part of
+its charge geometry remains useful when four heterotic directions are
+compactified and compared with a K3 construction? For a $d$-torus the
+book's signature convention assigns $16+d$ positive directions to
+the bosonic left charge projection and $d$ negative directions to the
+supersymmetric right projection. At $d=4$ the count is
+\begin{equation}\label{FI-I-5-eq-t4-signature}
+ \Gamma^{20,4}_{\rm book}:
+ \quad (16+4)_{L,+}+4_{R,-}=(20,4).
+\end{equation}
+This indefinite toroidal charge lattice is not the positive Euclidean
+$\Lambda_{16}$ used for ten-dimensional internal gauge momenta. Its
+moduli and all of its charge vectors require the full toroidal
+construction, which is beyond the circle slice calculated here.
+
+Aspinwall's K3 discussion writes the same signature as
+$\Gamma^{4,20}$. The notation reverses both the sector names and the
+sign convention used here: its \emph{left} side is supersymmetric, its
+\emph{right} side bosonic, and the latter has negative norm. Thus an
+enhancement root described there by
+\begin{equation}\label{FI-I-5-eq-source-root}
+ p_{L,\,\mathrm{source}}=0,\qquad
+ p_{R,\,\mathrm{source}}^2=-2
+\end{equation}
+becomes, in dimensionless book charge units,
+\begin{equation}\label{FI-I-5-eq-book-root}
+ p_{R,\,\mathrm{book}}=0,\qquad
+ p_{L,\,\mathrm{book}}^2=+2.
+\end{equation}
+The change of sign is part of the quadratic-form convention, not an
+exchange of a physical spacelike state for a timelike one. The change
+of letter is a sector-name translation. Equations~\eqref{FI-I-5-eq-source-root}
+and~\eqref{FI-I-5-eq-book-root} describe one root criterion in two
+notations, and the latter has the familiar left weight one of
+equation~\eqref{FI-I-5-eq-weight}.
+
+At a generic $T^4$ point, the abelian rank can be read as
+\begin{equation}\label{FI-I-5-eq-rank24}
+ \underbrace{16}_{\text{internal Cartan}}
+ +\underbrace4_{\text{metric vectors}}
+ +\underbrace4_{\text{two-form vectors}}=24.
+\end{equation}
+For example, choose a book-frame charge vector with right projection
+zero and left norm two. It is orthogonal to the right four-plane and
+lies on an enhancement condition, so it can contribute a non-Cartan
+root if the physical state and moduli conditions are satisfied. Away
+from that special locus the same integral charge generally has a
+nonzero right projection, just as the circle state acquired positive
+mass away from $R^2=\alpha'$. This comparison relates a root
+hyperplane and a generic rank count. It does not determine a K3
+singularity, a map of background fields, or an equivalence of full
+spectra.
+
+The $16+4+4$ decomposition has a direct field interpretation. The
+sixteen Cartan gauge fields descend from the ten-dimensional gauge
+sector. Reducing the metric with one index along each of four circle
+directions produces four Kaluza--Klein vectors. Reducing the
+antisymmetric two-form with one internal index gives another four.
+The total is rank twenty-four at a generic point, before special
+roots become massless. This count is a statement about generic
+abelian gauge fields; it does not assert that their individual
+couplings or charge normalizations are identical.
+
+The norm condition is also more precise than saying that a lattice
+has roots somewhere. A vector $v$ in the fixed integral lattice has
+projections $v_L$ and $v_R$ that depend on the chosen background
+plane. Its lattice norm is fixed, while its projections move:
+\begin{equation}\label{FI-I-5-eq-projection-norm}
+ (v,v)_{\rm book}=v_L^2-v_R^2,
+ \qquad (v,v)_{\rm book}=2,\ v_R=0\ \Longrightarrow\ v_L^2=2.
+\end{equation}
+The root condition therefore selects both an integral charge of the
+right norm and a locus where its right projection vanishes. A norm-two
+charge at a generic plane need not produce a massless vector. The
+zero right projection alone does not select a root: at zero Wilson line,
+$v=2(e_1-e_2)$ in the internal $D_{16}$ lattice has $v_R=0$ but
+$v_L^2=(v,v)_{\rm book}=8$. The
+circle calculation provided a one-parameter version of exactly this
+distinction. Here the cited toroidal and K3 discussion supplies the
+larger charge setting; our calculation is only this projection
+translation.
+
+The future K3 discussion in Part~III can use the signature and the
+root-plane condition as explicit questions: which integral charge
+lattice is identified, how is its positive or negative plane mapped,
+and which singular geometry produces the same extra states? A duality
+claim also needs the moduli and $B$ field, physical-state mapping,
+global and discrete charge information, and a controlled regime in
+which both descriptions can be compared. None follows from matching
+the number $24$ or the norm-two condition. The analogous F-theory and
+model-building uses later in the monograph demand their own geometric
+and physical arguments.
+
+\section{Exercises}
+\label{FI-I-5-exercises}
+
+Exercises 1--4 use the public exact-answer fields associated with this
+chapter. Submit the indicated numbers and Boolean choices, and show the
+intermediate argument in written work. Exercise~5 is a written
+interpretation task. In particular, a submitted finite count checks its
+arithmetic under the stated hypotheses; it does not certify a source
+theorem or a full compactified spectrum.
+
+\begin{enumerate}
+\item\label{FI-I-5-ex-E1} Take ten spacetime bosons on each side, ten
+right real fermions and sixteen left internal bosons. Find both matter
+central charges, both ghost charges and both totals. Repeat the left
+total with fifteen internal bosons. State why the right cancellation
+cannot compensate for a nonzero left total.
+
+\item\label{FI-I-5-ex-E2} Use the four $D_4$ simple roots in
+equation~\eqref{FI-I-5-eq-d4-simple}. Count all roots $\pm e_i\pm e_j$,
+compute $\alpha_1^2$ and $(\alpha_1+\alpha_2)^2$, and find the
+simple-root Gram determinant. Is the generated lattice unimodular?
+Explain why your answer cannot classify the two rank-sixteen lattices.
+
+\item\label{FI-I-5-ex-E3} Set $\alpha'=3$, $R^2=3$, $P=0$, $n=w=1$,
+$N_L=0$, $N_R=a_R=1/2$, and $a_L=1$. Calculate $p_L^2$, $p_R^2$,
+$M_L^2$, $M_R^2$ and $nw$. If $a_L$ were incorrectly changed to
+$1/2$, what would the left mass squared become? Explain why level
+matching and masslessness are separate tests.
+
+\item\label{FI-I-5-ex-E4} For zero-winding $D_{16}^{+}$ roots
+$P=\pm e_i\pm e_j$, take $A=(1/2,1/2,0^{14})$. Find total, surviving
+and broken root numbers. Decide whether $e_1+e_2$ and $e_1+e_3$
+survive, using an integer Fourier mode when possible. Repeat the
+survivor count for $A'=(1/2,0^{15})$. Explain why $A'$ is not an
+invisible period of this zero-winding root test.
+
+\item\label{FI-I-5-ex-E5} Translate Aspinwall's $\Gamma^{4,20}$ and
+his negative norm-two enhancement condition into the book's left/right
+and sign convention. Give the generic abelian rank in the $T^4$
+comparison. Then list the additional physical information required to
+turn a root or rank match into a heterotic/K3 duality argument. This is
+a written task without an automatic numerical score.
+\end{enumerate}
+
+\section{Take-home message}
+\label{FI-I-5-takehome}
+
+\begin{keybox}{Take-home message}
+The heterotic string joins a left critical bosonic sector to a right
+critical superstring sector in one ten-dimensional target. Sixteen
+left chiral bosons complete the left central charge and carry an even
+unimodular gauge lattice. Its norm-two vectors provide weight-one
+currents, but roots alone do not fix the global gauge group. With the
+heterotic intercepts, a circle state of charges $n=w=\pm1$ becomes an
+extra massless root at $R^2=\alpha'$. A Cartan holonomy removes precisely
+those zero-winding gauge roots with nonintegral $P\cdot A$ (holonomy
+phase unequal to one). On $T^4$,
+signature and root conditions supply a precise interface to K3; a
+duality needs further physical identifications.
+\end{keybox}
+
+\section*{Status and sources}
+\addcontentsline{toc}{section}{Status and sources}
+\markboth{Status and sources}{Status and sources}
+
+\noindent\textbf{Sections 1--2.} The asymmetric ten-dimensional free
+heterotic construction is \ec{WS} from
+\textcite[physical PDF pp.~4--5, printed pp.~256--257,
+Sec.~2.1; p.~5 states $T_0=1/(2\pi\alpha')=1/\pi$]{FI_I_05_GrossHarveyMartinecRohm1985I}.
+The separate matter and ghost sums are \ec{MATH} using the critical
+worldsheet values established in Chapters~2 and~4. The original
+right light-cone GS level and left intercept are \ec{WS} from
+\textcite[physical PDF p.~7, printed p.~259, eqs.~(2.17)--(2.19)]{FI_I_05_GrossHarveyMartinecRohm1985I}.
+The stated NS/R level translation uses the book's RNS intercepts.
+Central-charge arithmetic does not establish the spin-structure sum,
+no-ghost theorem, modular invariance or interacting consistency.
+
+\noindent\textbf{Section 3.} The heterotic consistency requirements of evenness,
+integrality and self-duality are \ec{WS} at the source construction
+scope in \textcite[physical PDF pp.~11--13, printed pp.~263--265,
+eqs.~(2.36)--(2.40)]{FI_I_05_GrossHarveyMartinecRohm1985I}.
+The classification into two positive-definite even unimodular lattices
+of rank sixteen is a separate \ec{MATH} input, cited from physical
+PDF p.~12, printed p.~264, rather than proved here.
+The $D_4$ Gram determinant, root enumeration, $E_8$ and $D_{16}^{+}$
+glue calculations and weight conversion are \ec{MATH} under the
+declared free-boson normalization. They illustrate the cited
+classification but do not prove it. The $D_{16}^{+}$ root count and
+massless discussion are anchored at physical PDF pp.~13--14, printed
+pp.~265--266, including eqs.~(2.40)--(2.42). The global
+$\mathrm{Spin}(32)/\mathbb Z_2$ distinction is \ec{WS} at GHMR
+physical p.~13, printed p.~265, and
+\textcite[physical PDF p.~2, printed p.~1]{FI_I_05_Witten1998VectorStructure};
+the Lie-algebra roots alone do not determine the quotient.
+
+\noindent\textbf{Section 4.} The heterotic mass-level construction is
+\ec{WS} from
+\textcite[physical PDF pp.~7, 14, printed pp.~259, 266,
+eqs.~(2.17)--(2.19), (2.42)]{FI_I_05_GrossHarveyMartinecRohm1985I}.
+The circle momentum convention uses the book's Chapter~3 result.
+Residual, masslessness and off-radius arithmetic are \ec{MATH} in the
+stated no-Wilson, $P=0$, right NS slice. The GSO and physical-state
+premises are sourced rather than established by the finite shell test.
+
+\noindent\textbf{Section 5.} The circle Wilson-line background and
+charge shifts are \ec{WS} from
+\textcite[physical PDF p.~36, printed p.~35,
+eqs.~(79)--(84)]{FI_I_05_Aspinwall1996K3}.
+Equations~\eqref{FI-I-5-eq-wilson-derivative}--\eqref{FI-I-5-eq-wilson-condition}
+are the local Fourier-mode derivation under that sourced background
+premise, not formulas quoted from Aspinwall.
+The $D_{16}^{+}$ roots used in the count are \ec{WS} from GHMR physical
+p.~13, printed p.~265. The $368$ and $420$ counts are \ec{MATH} for
+zero-winding gauge roots only. Gauge-period and global-group caution is
+\ec{WS} from \textcite[physical PDF p.~2, printed p.~1]{FI_I_05_Witten1998VectorStructure}.
+No full winding-mixed spectrum or allowed period lattice is deduced.
+
+\noindent\textbf{Section 6.} The toroidal charge signature and rank
+premises are \ec{WS} from
+\textcite[physical PDF p.~35, printed p.~34,
+eqs.~(77)--(78), and physical pp.~43--44, printed pp.~42--43,
+eq.~(95)]{FI_I_05_Aspinwall1996K3}.
+The sector-name, sign and finite-rank translations are \ec{MATH}
+under the book convention. The cited discussion of heterotic/IIA on
+K3 is not a duality proof here. The original Narain article was not
+read and supports no claim in this chapter. The full one-loop modular
+argument cited by GHMR lies outside the pages used here.
+
+\noindent\textbf{Section 7.} Exercises 1--4 ask for \ec{MATH}
+consequences of the declared physical premises. Exercise~5 is a
+written comparison and requires assessment of its physical argument.
+
+\printbibliography[heading=subbibliography]

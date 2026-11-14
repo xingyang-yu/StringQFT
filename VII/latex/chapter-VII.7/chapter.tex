@@ -1,0 +1,891 @@
+
+\chapter{Toric duality as Seiberg duality}
+\label{ch:VI7-toric-duality}
+
+\section{One cone, several gauge theories}
+\label{sec:VI7-intro}
+
+Chapter~2 built the dictionary from a toric Calabi--Yau threefold to its probe gauge theory and
+flagged, at once, that the dictionary is not a function. The forward map (a brane tiling, hence a
+quiver and a superpotential, gives a toric diagram) is well defined, but its inverse is not: a
+single toric diagram is the output of several inequivalent tilings. One cone, several gauge
+theories. Chapter~2 named this non-uniqueness \emph{toric duality} and recorded that its simplest
+instance is $F_0=\mathbb{P}^1\times\mathbb{P}^1$, whose centred-square diagram supports two
+genuinely distinct toric phases, while the conifold and $dP_0$ each support exactly one. It then
+deferred the question of what the non-uniqueness \emph{means}, and the combinatorial move that
+relates the phases, to this chapter.
+
+For the consistent regular-brane phases considered here, the physical identification is Seiberg duality. The different gauge theories are different ultraviolet
+descriptions of the same infrared physics. They are \emph{Seiberg-dual}: distinct ultraviolet
+Lagrangians that flow to one and the same infrared superconformal field theory, the theory dual to
+$AdS_5\times Y$ for the Sasaki--Einstein base $Y$ of the cone. Toric duality is Seiberg duality, seen on the brane tiling. The combinatorial
+non-uniqueness of the inverse algorithm is exactly the infrared equivalence of Seiberg's
+electric and magnetic frames, and the field-theory operation that takes one phase to another, the
+gauging of a node's electric--magnetic duality, is realized on the tiling as a strictly local move
+on a single face. We call this move the \emph{square move} (the dimer literature also calls it
+urban renewal or the spider move), and exhibiting it, with its invariants, is the work of the chapter.
+
+This is worth pausing on, because it sharpens a contrast carried the whole way from Volume~V.
+There, two different constructions could land on the same geometry: an orbifold read through the
+McKay correspondence and the same orbifold read through its toric dimer gave the same theory in two
+languages, a crosslink, not a new theory. Here the two phases are \emph{genuinely different} gauge
+theories. In the $F_0$ example they have different numbers of fields, different quivers, and different superpotentials. And
+yet they flow to the same infrared fixed point and probe the same cone. The slogan ``toric duality
+is Seiberg duality'' is the precise statement that the inverse algorithm's combinatorial ambiguity
+is the physical ambiguity of choosing an electric or a magnetic description of one infrared theory.
+
+A word on what the chapter proves and what it cites, since the line matters. The chapter
+\emph{states} the Seiberg-duality statement, the electric/magnetic pair for an $\mathcal{N}{=}1$
+gauge factor, and uses it; the field-theory evidence (the matching of 't~Hooft anomalies and chiral
+rings, the analysis of the conformal window) is the business of Part~III, cited here, not derived.
+What the chapter \emph{does}, the construction-intrinsic content that is its own, is twofold:
+exhibit the local square move on the tiling, use its sourced cone-preservation property, and
+compute necessary invariant comparisons, conditional on the physical duality. Matching a few invariants does not establish infrared equivalence. The single example worked in
+full is $F_0$; the next del Pezzo cases, $dP_2$ and $dP_3$, are reported as catalogued phase counts
+with their duality tree, the richest small example being $dP_3$.
+
+The plan is: the rank-preserving toric window $N_f=2N_c$ that makes a Seiberg move land back on a
+toric theory (\S\ref{sec:VI7-window}); the Seiberg-dual pair stated and read on the quiver
+(\S\ref{sec:VI7-seiberg}); the square move as the dimer realization of the move
+(\S\ref{sec:VI7-urban}); the worked example $F_0=\mathbb{P}^1\times\mathbb{P}^1$, its two phases
+and the move between them (\S\ref{sec:VI7-f0}); the invariants matched across phases, toric diagram,
+mesonic Hilbert series, and central charge (\S\ref{sec:VI7-invariants}); the del Pezzo phase counts
+and the duality tree (\S\ref{sec:VI7-tree}); and the closing map of what was computed and what is
+deferred (\S\ref{sec:VI7-gap}). Throughout, the organizing fact is the one Chapter~2 set up: the
+inverse map is one-to-many. The worked $F_0$ pair lies in one square-move orbit; for a general cone, reachable phases may form more than one component.
+
+\section{The rank-preserving toric window}
+\label{sec:VI7-window}
+
+Before the move, the arithmetic that makes it possible. We restrict the dualized node to an SQCD-like factor with bifundamental quarks, no adjoint at that node, and balanced fundamental and antifundamental flavor counts. Neighboring groups are first treated as flavor symmetries; their gauging and the superpotential deformation are restored using the physical Seiberg-duality prescription. We take $N\geq2$ for this nonabelian discussion; the single-brane mesonic ring below is a separate abelian construction. Seiberg duality acts on a single gauge
+node, and the reason a toric theory can be dual to another toric theory, rather than to something
+off the toric list entirely, is a constraint on which nodes can be dualized without changing the
+ranks. That constraint is the content of this section, and it is pure counting.
+
+Recall the Seiberg-dual pair for an $\mathcal{N}{=}1$ gauge factor, stated here and discussed in
+Part~III. An electric $SU(N_c)$ with $N_f$ fundamental flavours is dual, in the infrared, to a
+\emph{magnetic} theory with gauge group
+\begin{equation}
+\label{eq:VI7-dualrank}
+SU(N_c)\ \text{with } N_f\ \longrightarrow\ SU(N_f-N_c)\ \text{with } N_f,
+\end{equation}
+the same number of flavours but a shifted rank, together with a gauge-singlet meson field $M$ and a
+cubic coupling that we write down in \S\ref{sec:VI7-seiberg}. The magnetic rank is $N_f-N_c$. For a
+generic node this is not equal to $N_c$, and the dual theory carries unequal ranks: it is no longer
+a regular-brane (equal-rank) configuration, hence in general no longer a toric phase of the same
+cone.
+
+The toric phases of one cone are the equal-rank configurations, $N_i=N$ at every node, the
+regular-brane point. For the dual of a node to be again an equal-rank toric phase, the dualized
+node's rank must be preserved,
+\begin{equation}
+\label{eq:VI7-preserve}
+N_f-N_c\ \stackrel{!}{=}\ N_c\quad\Longleftrightarrow\quad N_f=2N_c.
+\end{equation}
+At the equal-rank point $N_c=N$ this is the condition $N_f=2N$, and the dual rank is
+\begin{equation}
+\label{eq:VI7-windowrank}
+N_f-N_c=2N-N=N=N_c,
+\end{equation}
+the rank is preserved. Remaining in a physical toric phase additionally requires the consistent square move and the transformed superpotential. This is
+the \emph{toric (rank-preserving) window}: a node sits in the window when it carries exactly
+$N_f=2N_c$ flavours, and only window nodes can be Seiberg-dualized within the toric class. It is the
+single fact behind the whole chapter, so it deserves to be stated as the reason the move exists at
+all: a square move can connect equal-rank phases because
+some nodes carry $N_f=2N_c$ and can be dualized without leaving the equal-rank toric family.
+
+\begin{keybox}{Why a Seiberg move can stay toric}
+Here a toric phase is a consistent brane tiling with its superpotential at equal regular ranks, $N_i=N$. Equal ranks alone are insufficient. Seiberg duality sends a node $SU(N_c)$ with $N_f$
+flavours to $SU(N_f-N_c)$. The new rank equals the old one, $N_f-N_c=N_c$, if and only if
+$N_f=2N_c$. Only such \emph{window} nodes can be dualized inside the toric class; dualizing a node
+with $N_f\neq 2N_c$ changes the ranks and leaves the toric phase (it is the rank-shifting step of
+the cascade, Chapter~8). The window $N_f=2N_c$ is the dimer's four-valent face.
+\end{keybox}
+
+The window has a combinatorial face on the tiling, and it is the link to the geometry that will run
+the rest of the chapter. The flavour count $N_f$ at a node is set by how much matter the node sees,
+and in the dimer dictionary the matter charged under a face is carried by the edges bounding that
+face. A node with $N_f=2N_c$ at equal rank is, on the tiling, a face bounded by exactly four edges:
+two incoming and two outgoing bifundamentals, each an $N\times N$ block, give $N_f=2N$ flavours
+against $N_c=N$ colours. In general a face of valency $2k$ has $k$ incoming and $k$ outgoing
+bifundamentals, hence $N_f=kN$ flavours (one counts the flavour pairs, not every incident edge
+separately), so the window $N_f=2N_c$ is exactly $k=2$. The window node is the \emph{four-valent}
+(square, quadrilateral) face. A face with more than four edges carries $N_f>2N_c$ and is outside the
+window; a face with fewer carries $N_f<2N_c$. So the question ``which nodes can be Seiberg-dualized while staying toric'' is,
+on the dimer, the question ``which faces are quadrilaterals,'' and the move will act on a
+quadrilateral face.
+
+The two boundary cases that Chapter~2 fixed are now explained, rather than merely recorded, by the
+window. The conifold's two nodes are each four-valent, $N_f=2N_c$: they are in the window, and a
+Seiberg move on either is allowed, but, as we will see, it returns the same quiver, so the conifold
+is \emph{self-dual} and has a single phase. The cone $dP_0=\mathbb{C}^3/\mathbb{Z}_3$ has three
+nodes, each carrying $N_f=3N_c$ (its adjacency is the directed triangle with three arrows per
+step, six edges per node), strictly outside the window: a Seiberg move on a $dP_0$ node sends
+$N_c=N$ to $N_f-N_c=2N\neq N$, changes the ranks, and produces no second equal-rank toric phase.
+$dP_0$ has no outgoing rank-preserving move from this phase. Its single-phase classification is a catalogued result, requiring more than that local observation. The local boundary arithmetic is
+\begin{equation}
+\label{eq:VI7-boundary}
+\text{conifold: }N_f=2N_c\ \text{(window, self-dual)};\quad
+dP_0: N_f=3N_c\ \text{(outside the window)},
+\end{equation}
+and these two anchors will bracket the genuinely two-phase example, $F_0$, where a window node
+exists, the move is non-trivial, and the second phase is real.
+
+\section{The Seiberg-dual pair on the quiver}
+\label{sec:VI7-seiberg}
+
+With the window in hand, write the Seiberg move itself, first as field theory and then as an
+operation on the quiver, deferring the dimer realization to the next section. The
+electric/magnetic statement \eqref{eq:VI7-dualrank} comes with matter, a superpotential coupling,
+and a prescription for the global charges; the toric setting specializes all three.
+
+The magnetic theory of an electric $SU(N_c)$ with $N_f$ flavours $q,\tilde q$ (the quarks and
+antiquarks) has, besides the dual quarks of the magnetic gauge group, a gauge-singlet
+\emph{meson} field
+\begin{equation}
+\label{eq:VI7-meson}
+M=\tilde q\,q,
+\end{equation}
+the electric mesonic bilinear promoted to an elementary field of the magnetic theory, with a holomorphic matching scale absorbed in the definition of $M$, and a cubic
+superpotential coupling it to the dual quarks $\hat q,\hat{\tilde q}$,
+\begin{equation}
+\label{eq:VI7-Wmag}
+W_{\mathrm{mag}}\ \supset\ M\,\hat q\,\hat{\tilde q}.
+\end{equation}
+At an interacting fixed point the superpotential has $R$-charge two, hence dimension three. The claim that the magnetic
+theory reproduces the electric 't~Hooft anomalies and chiral ring belongs to Seiberg duality,
+stated and used here, supported by field-theory arguments discussed in Part~III.
+
+On a quiver node the quarks and antiquarks are the bifundamentals attached to the dualized node $k$.
+The duality acts on the interacting $SU(N_c)$ factor of the construction's $U(N_c)$ at that node; the
+decoupled diagonal $U(1)$ is a spectator, as throughout the volume. At a window node $k$ the
+incoming arrows from neighbouring nodes are the electric quarks and the outgoing arrows the
+antiquarks (or the reverse; the move is symmetric in the two). At the regular
+ranks $N_i=N$, a four-valent window node carries two incoming and two outgoing $N\times N$
+bifundamentals, so the flavour and colour counts and the magnetic rank are
+\begin{equation}
+\label{eq:VI7-nodecount}
+N_c=N,\qquad N_f=2N=2N_c,\qquad N_f-N_c=2N-N=N=N_c,
+\end{equation}
+the magnetic gauge group $SU(N_f-N_c)=SU(N)$ equal to the electric one: the node's rank survives the
+move, which is why the dual is again a regular-brane phase of the same cone. The Seiberg move then
+rewrites the quiver in three steps.
+
+\begin{enumerate}
+\item \emph{Reverse the arrows at $k$.} Every arrow into $k$ becomes an arrow out of $k$, and every
+arrow out of $k$ an arrow in; the dual quarks of the magnetic node $SU(N_f-N_c)$ point the opposite
+way. On the adjacency matrix $a_{ij}$ (the number of arrows $i\to j$) this exchanges the $k$-th row
+and the $k$-th column.
+\item \emph{Add the magnetic mesons.} For each incoming arrow $i\to k$ and outgoing arrow $k\to j$
+of the electric quiver, the meson $M=\tilde q\,q$ is a composite that becomes an elementary field on
+a new arrow $i\to j$. The number of meson arrows added from $i$ to $j$ is the product
+$a_{ik}\,a_{kj}$ of the in- and out-multiplicities at $k$.
+\item \emph{Integrate out the massive fields.} The meson superpotential \eqref{eq:VI7-Wmag} is
+cubic, and where a new meson arrow $M$ on $i\to j$ runs antiparallel to an existing arrow $X$ on
+$j\to i$, the two form a two-cycle. Such a pair can be massive only if the transformed superpotential contains a nondegenerate gauge-invariant
+quadratic
+\begin{equation}
+\label{eq:VI7-mass}
+W\ \supset\ M\,X,
+\end{equation}
+a mass term for the pair $(M,X)$. The F-terms of a massive pair set both fields to their solutions,
+\begin{equation}
+\label{eq:VI7-Fmass}
+\frac{\partial W}{\partial M}=X+\cdots=0,\qquad \frac{\partial W}{\partial X}=M+\cdots=0,
+\end{equation}
+so $M$ and $X$ are eliminated algebraically (integrated out), removing one arrow in each direction
+and feeding the remaining quartic of the meson coupling back into the surviving fields. When the quadratic mass matrix has full rank, on the
+adjacency this cancels the matched arrows of an antiparallel pair, $a_{ij}\to a_{ij}-m$,
+$a_{ji}\to a_{ji}-m$ with $m=\min(a_{ij},a_{ji})$.
+\end{enumerate}
+
+The output is a new quiver, with a new field content and a new superpotential, for the same cone.
+The rules are entirely local to the dualized node and its neighbours, and they are involutive: a
+second move at the same node undoes the first, the magnetic of the magnetic being the electric,
+which the explicit example will confirm. Each surviving field still sits in exactly two
+superpotential terms, the toric two-terms-per-field condition, because the integrate-out step
+removes precisely the quadratic terms and the meson coupling supplies the cubic ones the dictionary
+requires.
+
+The adjacency records possible mesons, but a two-cycle alone does not determine a mass.
+Both bifundamental and adjoint mesons require the actual superpotential. In $F_0$, the first
+move has no possible mass partner, and the second move has a full-rank quadratic pairing
+that we derive below. For the conifold the mesons are adjoints of the spectator node.
+The electric quartic becomes quadratic in these mesons; eliminating them recovers the
+conifold quartic after field redefinitions. Thus its self-duality is a sourced statement
+about $W$, not a consequence of the rank count or a catalog entry.
+
+\section{Seiberg duality as the dimer square move}
+\label{sec:VI7-urban}
+
+The quiver mutation of the previous section has a sharper and more local form on the brane tiling, where
+a gauge node is a \emph{face} and Seiberg duality on a four-valent face is a rearrangement of the
+four edges around it. This is the local \emph{square move} (the dimer literature also calls it urban
+renewal or the spider move), and it is the construction-intrinsic content the chapter owns: a
+combinatorial operation that takes one consistent tiling of a cone to another consistent tiling of
+the same cone, with the field content changed and the toric diagram fixed.
+
+Recall the dictionary, used throughout the volume: faces are gauge nodes, edges are bifundamentals, the
+black and white vertices are the two signs of superpotential terms, and the convex hull of the support of the
+Kasteleyn determinant is the toric diagram. A four-valent face is a quadrilateral bounded by four
+edges, the dimer face of a window node. The square move acts on such a face by replacing its four edges with a smaller square
+of dual-quark edges and four spokes carrying mesons. The new square has alternating
+black and white vertices, and each spoke joins opposite colors. The outer connections
+to the surrounding tiling remain attached. This creates the four magnetic cubic terms.
+If a superpotential vertex becomes bivalent, its quadratic term pairs two fields;
+solving their F-terms removes those fields and merges their other superpotential terms.
+The resulting bipartite graph must retain a consistent torus embedding.
+
+Two properties make this a duality move rather than an arbitrary edit, with different evidential roles in the
+worked example: quiver involutivity is calculated below, whereas preservation of the toric polygon is imported from the square-move construction. First, the move is \emph{involutive} at the face: repeating the move and eliminating the massive pairs undoes
+it, the dimer face of $\text{magnetic}^2=\text{electric}$. Second, the move \emph{preserves the
+Newton polygon} of the Kasteleyn determinant. The toric diagram is computed from the tiling as the
+support of $\det K(z,w)$, and the square move, being a local rearrangement that conserves the winding
+content of the edges around the face, leaves that convex hull invariant up to the $GL(2,\mathbb{Z})$
+freedom of the toric lattice. The two tilings therefore have $GL(2,\mathbb{Z})$-equivalent toric
+diagrams: they probe the same cone. A move that changed the Newton polygon would not be a
+toric-duality move at all, since it would not preserve the geometry; the Newton-polygon invariance
+is a necessary geometric condition; physical admissibility also requires the superpotential and tiling consistency.
+
+\begin{keybox}{The square move}
+On a brane tiling, Seiberg duality at a four-valent (square) face is the local \emph{square move}:
+replace the face by the dual square and four meson spokes,
+and eliminate any massive pair associated to a two-valent vertex. The move is involutive at the
+face and preserves the Newton polygon of $\det K$ (hence the cone). The dimer literature also calls
+it urban renewal or the spider move. This pins the \emph{move} on the dimer dictionary; the static
+dictionary (faces, edges, vertices, Kasteleyn) is unchanged.
+\end{keybox}
+
+The calculation is exact on the adjacency, and it is worth doing the move once symbolically before
+the worked example renders it as a tiling, since the matrix step is what the finite matrix calculation checks. Take the
+square-necklace phase of $F_0$, the doubled four-cycle $0\to1\to2\to3\to0$, whose adjacency
+$a_{ij}=\#(i\to j)$ is the cyclic-shift-by-one matrix with entries $2$,
+\begin{equation}
+\label{eq:VI7-aImatrix}
+a^{\mathrm I}=
+\begin{pmatrix}
+0&2&0&0\\
+0&0&2&0\\
+0&0&0&2\\
+2&0&0&0
+\end{pmatrix},\qquad
+\#\text{fields}=\sum_{ij}a^{\mathrm I}_{ij}=8.
+\end{equation}
+Dualizing the four-valent node $k=1$ runs the three steps of \S\ref{sec:VI7-seiberg} on this matrix.
+Step (i), \emph{reverse the arrows at $k=1$}, exchanges the row and the column of node $1$: the two
+$0\to1$ become two $1\to0$ ($a_{01}=2\mapsto a_{10}=2$) and the two $1\to2$ become two $2\to1$
+($a_{12}=2\mapsto a_{21}=2$). Step (ii), \emph{add the magnetic mesons} $i\to1\to j$, deposits
+$a^{\mathrm I}_{01}\,a^{\mathrm I}_{12}=2\cdot2=4$ new arrows on $0\to2$, the only source--target pair
+flowing through node $1$. Step (iii), \emph{integrate out the two-cycles}, finds none, since
+$a^{\mathrm I}_{20}=0$ leaves the new $0\to2$ mesons no antiparallel partner to pair with. The
+output is the phase-II adjacency
+\begin{equation}
+\label{eq:VI7-aIImatrix}
+a^{\mathrm I}\ \xrightarrow{\ \text{mutate }k=1\ }\ a^{\mathrm{II}}=
+\begin{pmatrix}
+0&0&4&0\\
+2&0&0&0\\
+0&2&0&2\\
+2&0&0&0
+\end{pmatrix},\qquad
+\#\text{fields}=\sum_{ij}a^{\mathrm{II}}_{ij}=12,
+\end{equation}
+the doubled four-cycle with node~$1$'s arrows reversed and the quadruple meson arrow $0\to2$ added:
+eight fields become twelve. Reading the row and column sums of $a^{\mathrm{II}}$ gives the per-node
+$(\text{in},\text{out})$ valencies
+\begin{equation}
+\label{eq:VI7-valencies}
+(\text{in},\text{out})=(4,4),\,(2,2),\,(4,4),\,(2,2)\ \text{at nodes }0,1,2,3,
+\end{equation}
+so nodes $0,2$ are now eight-valent ($N_f=4N_c$, outside the window) and nodes $1,3$ stay
+four-valent; every node keeps incoming equal to outgoing, so the rank-weighted anomaly
+$(a^{\mathrm{II}}-a^{\mathrm{II}\mathsf T})\,\mathds{1}$ vanishes and phase~II is a regular-brane
+quiver, as a toric phase must be. Applying the same matrix move a second time at node~$1$ returns
+$a^{\mathrm I}$ exactly (the four $0\to2$ mesons of the first move pair with the four $2\to0$ mesons of
+the second and integrate out, $m=\min(4,4)=4$), so the move is involutive,
+\begin{equation}
+\label{eq:VI7-mutinvol}
+\mathrm{mutate}\bigl(\mathrm{mutate}(a^{\mathrm I},1),1\bigr)=a^{\mathrm I},
+\end{equation}
+the matrix form of $\mathrm{magnetic}^2=\mathrm{electric}$. This is the move the figure of
+\S\ref{sec:VI7-f0} draws on the tiling; the adjacency computation here is an exact finite calculation, and it is what
+the involutivity and field-count checks verify.
+
+The post-move graph must still be a \emph{consistent} tiling to be a physical phase, the dimer
+condition (each field in two terms of opposite sign, balanced zig-zag paths) that Chapter~3 imposed;
+a move whose output failed that filter would not produce a toric gauge theory, only a graph. In the
+worked example the inherited signed support polynomial has the $F_0$ Newton polygon, but is not certified as a physical Kasteleyn characteristic. The move is verified involutive at the quiver level; the second phase
+probes the same cone, so it shares that Newton polygon. The move is local, involutive,
+polygon-preserving, and consistency-respecting:
+the next section calculates the ranks, arrows, and superpotential for $F_0$, using the sourced tiling identification for the geometry.
+
+\section{The worked example: $F_0=\mathbb{P}^1\times\mathbb{P}^1$}
+\label{sec:VI7-f0}
+
+The simplest cone with two genuinely distinct toric phases is $F_0$, the zeroth Hirzebruch surface
+$\mathbb{P}^1\times\mathbb{P}^1$, whose complex cone is the Calabi--Yau singularity at hand. Its
+toric diagram is the centred square
+\begin{equation}
+\label{eq:VI7-f0td}
+\Delta_{F_0}=\mathrm{conv}\{(1,0),(0,1),(-1,0),(0,-1)\},\qquad\text{interior point }(0,0),
+\end{equation}
+four boundary lattice points and a single interior point. The two integers the chapter uses are read
+off it exactly as in Chapter~2,
+\begin{equation}
+\label{eq:VI7-f0count}
+G=2\,\mathrm{Area}(\Delta_{F_0})=4=\#\{\text{gauge nodes}\},\qquad d=4=\#\{\text{boundary points}\},
+\end{equation}
+so every phase of $F_0$ has four gauge nodes and four external $(p,q)$-web legs. The number $G=4$ is a
+property of the diagram, shared by both phases; what differs between the phases is the field content,
+the number and arrangement of the bifundamentals on those four nodes.
+
+\medskip\noindent\textbf{Phase~I: the doubled square necklace.}\enspace
+The first phase is the four-node quiver whose arrows run once around a square with each arrow
+doubled,
+\begin{equation}
+\label{eq:VI7-phaseI}
+a^{\mathrm{I}}_{01}=a^{\mathrm{I}}_{12}=a^{\mathrm{I}}_{23}=a^{\mathrm{I}}_{30}=2,
+\end{equation}
+a closed necklace $0\to1\to2\to3\to0$ with two bifundamentals on each step, eight fields in all.
+Every node has two incoming and two outgoing arrows, hence is four-valent, $N_f=2N_c$, and
+\emph{every node of phase~I sits in the window}. The gauge group is the construction's output
+$\prod_i U(N)_i=U(N)_0\times U(N)_1\times U(N)_2\times U(N)_3$ at the regular-brane ranks, with
+interacting sector $\prod_i SU(N)_i$ and the decoupled diagonal $U(1)$; we never write it as a bare
+$SU$. The superpotential is the toric necklace word built from the doubled edges. Writing the two
+$i\to i{+}1$ fields as $X^{(1)}_{i,i+1}$ and $X^{(2)}_{i,i+1}$ (indices mod $4$), it is the
+flavour-antisymmetrized sum of quartic loops around the square,
+\begin{equation}
+\label{eq:VI7-phaseIW}
+W_{\mathrm{I}}=\epsilon_{ac}\,\epsilon_{bd}\,
+\operatorname{Tr}\!\bigl(X^{(a)}_{01}X^{(b)}_{12}X^{(c)}_{23}X^{(d)}_{30}\bigr),
+\qquad a,b,c,d=1,2,
+\end{equation}
+the two $\epsilon$ tensors pairing opposite edges, $(01)$ with $(23)$ and $(12)$ with $(30)$.
+Set $A_a=X^{(a)}_{01}$, $B_b=X^{(b)}_{12}$, $C_c=X^{(c)}_{23}$,
+$D_d=X^{(d)}_{30}$ and $\epsilon_{12}=1$. Expanding the contraction gives four terms,
+
+\begin{equation}
+\label{eq:VI7-phaseIWexp}
+\begin{aligned}
+W_{\mathrm{I}}={}&\operatorname{Tr}(A_1B_1C_2D_2)-\operatorname{Tr}(A_1B_2C_2D_1)\\
+&{}-\operatorname{Tr}(A_2B_1C_1D_2)+\operatorname{Tr}(A_2B_2C_1D_1),
+\end{aligned}
+\end{equation}
+the doubled-square analogue of the conifold quartic (indeed $F_0$ is the $\mathbb{Z}_2$ quotient of
+the conifold, and $W_{\mathrm I}$ is the orbifold image of the Klebanov--Witten quartic). Each of the
+eight fields sits in exactly two of these terms with opposite sign, the toric two-terms-per-field
+condition that the brane tiling enforces. The standard square tiling identifies this superpotential with $F_0$. A separate inherited signed Laurent polynomial used for the support comparison is
+\begin{equation}
+\label{eq:VI7-detK}
+P_{\mathrm{supp}}(z,w)=2+z+\tfrac1z-w+\tfrac1w,\qquad
+\operatorname{conv}(\mathrm{supp}\,P_{\mathrm{supp}})=\Delta_{F_0},
+\end{equation}
+the centred square \eqref{eq:VI7-f0td}. The inherited eight-edge signed fixture has four central perfect matchings with contributions $+1,+1,-1,+1$, which cancel to the displayed coefficient $2$. It therefore does not establish a physical Kasteleyn characteristic or the tiling's perfect-matching multiplicities. The physical tiling identification uses the sourced standard $F_0$ construction, separately from this support comparison.
+
+\medskip\noindent\textbf{The move: dualize node~1.}\enspace
+Node~1 is in the window, so apply the Seiberg move of \S\ref{sec:VI7-seiberg} to it. This is exactly
+the adjacency mutation computed in \S\ref{sec:VI7-urban}: reversing node~1's arrows
+($0\to1\Rightarrow1\to0$, $1\to2\Rightarrow2\to1$) and adding the
+$a^{\mathrm{I}}_{01}\,a^{\mathrm{I}}_{12}=4$ magnetic mesons $0\to2$ (no two-cycle to cancel) sends
+$a^{\mathrm I}$ of \eqref{eq:VI7-aImatrix} to the phase-II adjacency $a^{\mathrm{II}}$ of
+\eqref{eq:VI7-aIImatrix}, twelve fields, with the per-node valencies \eqref{eq:VI7-valencies} making
+nodes $0,2$ eight-valent and leaving $1,3$ in the window; phase~II is again regular-brane
+anomaly-free. Figure~\ref{fig:VI7-f0quivers} draws the two quivers; Figure~\ref{fig:VI7-urbanmove}
+draws the square move on the square face.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=1.0]
+  \begin{scope}
+    \node[gaugenode] (a0) at (0,2) {$0$};
+    \node[gaugenode] (a1) at (2,2) {$1$};
+    \node[gaugenode] (a2) at (2,0) {$2$};
+    \node[gaugenode] (a3) at (0,0) {$3$};
+    \draw[bifund] (a0) to[bend left=14] (a1);
+    \draw[bifund] (a0) to[bend left=34] (a1);
+    \draw[bifund] (a1) to[bend left=14] (a2);
+    \draw[bifund] (a1) to[bend left=34] (a2);
+    \draw[bifund] (a2) to[bend left=14] (a3);
+    \draw[bifund] (a2) to[bend left=34] (a3);
+    \draw[bifund] (a3) to[bend left=14] (a0);
+    \draw[bifund] (a3) to[bend left=34] (a0);
+    \node[font=\scriptsize] at (1,-0.8) {phase~I: 8 fields};
+  \end{scope}
+  \begin{scope}[xshift=6cm]
+    \node[gaugenode] (b0) at (0,2) {$0$};
+    \node[gaugenode] (b1) at (2,2) {$1$};
+    \node[gaugenode] (b2) at (2,0) {$2$};
+    \node[gaugenode] (b3) at (0,0) {$3$};
+    \draw[bifund] (b1) to[bend left=14] (b0);
+    \draw[bifund] (b1) to[bend left=34] (b0);
+    \draw[bifund] (b2) to[bend left=14] (b1);
+    \draw[bifund] (b2) to[bend left=34] (b1);
+    \draw[bifund] (b2) to[bend left=14] (b3);
+    \draw[bifund] (b2) to[bend left=34] (b3);
+    \draw[bifund] (b3) to[bend left=14] (b0);
+    \draw[bifund] (b3) to[bend left=34] (b0);
+    \draw[bifund,RoyalBlue] (b0) to[bend left=4] (b2);
+    \draw[bifund,RoyalBlue] (b0) to[bend left=11] (b2);
+    \draw[bifund,RoyalBlue] (b0) to[bend right=4] (b2);
+    \draw[bifund,RoyalBlue] (b0) to[bend right=11] (b2);
+    \node[font=\scriptsize] at (1,-0.8) {phase~II: 12 fields};
+    \node[font=\scriptsize,RoyalBlue] at (0.62,0.66) {$\times4$};
+  \end{scope}
+\end{tikzpicture}
+\caption{The two toric phases of $F_0=\mathbb{P}^1\times\mathbb{P}^1$, related by one Seiberg move on
+node~1. Phase~I (left) is the doubled square necklace $0\to1\to2\to3\to0$, every node four-valent,
+eight fields; every node is in the window. Phase~II (right) is obtained by dualizing node~1: its
+arrows reverse ($0\to1\Rightarrow1\to0$, $1\to2\Rightarrow2\to1$) and four magnetic mesons (blue,
+$2\cdot2$) appear on $0\to2$, making nodes $0,2$ eight-valent and giving twelve fields. The
+node-label convention is the irrep/gauge index inside, the gauge factor $U(N)$ understood at each
+node. The schematic suppresses the multiplicities' precise routing.}
+\label{fig:VI7-f0quivers}
+\end{figure}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=0.95]
+\begin{scope}
+\draw[thick] (0,0)--(2,0)--(2,2)--(0,2)--cycle;
+\foreach \x/\y/\c in {0/0/black,2/0/white,2/2/black,0/2/white}
+ {\node[circle,draw,fill=\c,inner sep=2pt] at (\x,\y) {};}
+\node at (1,1) {$k$};
+\node[font=\scriptsize] at (1,-0.5) {electric square};
+\end{scope}
+\node at (3.2,1) {$\longrightarrow$};
+\begin{scope}[xshift=4.6cm]
+\draw[thick] (0.5,0.5)--(1.5,0.5)--(1.5,1.5)--(0.5,1.5)--cycle;
+\foreach \x/\y/\u/\v/\c/\d in {0/0/0.5/0.5/black/white,2/0/1.5/0.5/white/black,2/2/1.5/1.5/black/white,0/2/0.5/1.5/white/black}
+ {\draw[thick,RoyalBlue] (\x,\y)--(\u,\v);
+  \node[circle,draw,fill=\c,inner sep=2pt] at (\x,\y) {};
+  \node[circle,draw,fill=\d,inner sep=2pt] at (\u,\v) {};}
+\node at (1,1) {$k'$};
+\node[font=\scriptsize] at (1,-0.5) {dual square and meson spokes};
+\end{scope}
+\end{tikzpicture}
+\caption{Local square move before eliminating any massive pair. Black and white dots
+are superpotential vertices, the inner square carries dual quarks, and the blue spokes
+carry mesons. The surrounding edges attached to the four outer vertices are suppressed.
+A global torus embedding and its winding data are required to determine a Kasteleyn
+matrix; this local drawing alone supplies neither.}
+\label{fig:VI7-urbanmove}
+\end{figure}
+
+Table~\ref{tab:VI7-f0fields} reads the move off field by field. Write
+$M_{ab}=A_aB_b:0\to2$, $\alpha_a:1\to0$, and $\beta_b:2\to1$.
+A choice of dual-quark signs and meson normalization gives the complete magnetic potential
+\begin{equation}
+\label{eq:VI7-WII}
+W_{\mathrm{II}}=\sum_{a,b,c,d}\epsilon_{ac}\epsilon_{bd}
+\operatorname{Tr}(M_{ab}C_cD_d)
++\sum_{a,b}\operatorname{Tr}(M_{ab}\beta_b\alpha_a).
+\end{equation}
+Every cubic is a closed path, $0\to2\to3\to0$ or $0\to2\to1\to0$.
+No quadratic term occurs on this first move. The displayed basis fixes the mesons literally as $A_aB_b$. To display opposite signs
+for each field, set $\alpha_a=s_a\widetilde\alpha_a$ and
+$\beta_b=-s_b\widetilde\beta_b$, with $s_1=1,s_2=-1$. Since
+$L_{ab}=s_as_b C_{3-a}D_{3-b}$, the potential becomes
+$\sum_{ab}s_as_b\operatorname{Tr}[M_{ab}
+(C_{3-a}D_{3-b}-\widetilde\beta_b\widetilde\alpha_a)]$.
+Each field then occurs twice with opposite signs. We keep the original basis for
+elimination, since invertible sign changes do not change its F-term content.
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{lcc}
+\toprule
+arrow & phase~I & phase~II \\
+\midrule
+$0\to1$ / $1\to0$ & $2$ $(0\to1)$ & $2$ $(1\to0)$ \\
+\midrule
+$1\to2$ / $2\to1$ & $2$ $(1\to2)$ & $2$ $(2\to1)$ \\
+\midrule
+$2\to3$ & $2$ & $2$ \\
+\midrule
+$3\to0$ & $2$ & $2$ \\
+\midrule
+magnetic mesons $0\to2$ & $0$ & $4$ \\
+\midrule
+total & $8$ & $12$ \\
+\bottomrule
+\end{tabular}
+\caption{Field content across the node-1 Seiberg move on $F_0$. The arrows into and out of the
+dualized node~1 reverse, four magnetic mesons appear on $0\to2$, and no field is integrated out (no
+two-valent vertex), so eight fields become twelve. The superpotential gains the meson cubics; a
+second move on node~1 brings back phase~I by the integrate-out \eqref{eq:VI7-cancel}.}
+\label{tab:VI7-f0fields}
+\end{table}
+
+\medskip\noindent\textbf{Involutivity, read on the superpotential.}\enspace
+The adjacency computation \eqref{eq:VI7-mutinvol} already showed that a second move at node~1 returns
+phase~I; it is worth seeing \emph{why} the cancellation in that step is forced, since it is the
+two-cycle integrate-out and not a coincidence. The second move reverses node~1's arrows again
+(restoring $0\to1$, $1\to2$) and adds $2\cdot2=4$ mesons $M'$ on $2\to0$, the source-to-target pair
+through node~1. Phase~II already carries the four $0\to2$ fields $M$ from the first move, so each
+new $M'$ runs antiparallel to an $M$ and the superpotential acquires the mass term
+\begin{equation}
+\label{eq:VI7-cancel}
+W\ \supset\ \sum_{r=1}^{4}\operatorname{Tr}\bigl(M_r\,M'_r\bigr),\qquad
+\frac{\partial W}{\partial M_r}=M'_r+\cdots=0,\quad
+\frac{\partial W}{\partial M'_r}=M_r+\cdots=0,
+\end{equation}
+four two-cycles with an invertible mass pairing. The full elimination keeps the
+terms hidden by the dots. Define $L_{ab}=\sum_{cd}\epsilon_{ac}\epsilon_{bd}C_cD_d$
+and let $A'_a:0\to1$, $B'_b:1\to2$ be the twice-dual quarks. With
+$P_{ba}:2\to0$ the new mesons, choose their cubic coupling with a minus sign,
+\begin{equation}
+\label{eq:VI7-Wsecond}
+W''=\sum_{ab}\operatorname{Tr}(M_{ab}L_{ab}+M_{ab}P_{ba}-P_{ba}A'_aB'_b).
+\end{equation}
+The sign is absorbed in a dual-quark field redefinition. The cyclic derivatives give
+\begin{equation}
+\label{eq:VI7-elimination}
+P_{ba}=-L_{ab},\qquad M_{ab}=A'_aB'_b,\qquad
+W''_{\mathrm{eff}}=\sum_{abcd}\epsilon_{ac}\epsilon_{bd}
+\operatorname{Tr}(A'_aB'_bC_cD_d).
+\end{equation}
+Substitution cancels the $ML$ and $MP$ terms; the last term supplies the recovered
+quartic. This is why all four two-cycles may be removed in this fixture. It is a
+calculation in cyclic noncommuting words, so it applies to arbitrary matrix size
+with compatible quiver endpoints, not just commuting fields. Twelve fields return to eight,
+\begin{equation}
+\label{eq:VI7-involutive}
+\mathrm{mutate}\bigl(\mathrm{mutate}(\text{phase~I},1),1\bigr)=\text{phase~I},
+\end{equation}
+where equality includes the recovered superpotential up to field redefinitions.
+The algebra is conditional on the Seiberg-duality prescription; it does not derive
+that physical prescription.
+
+\section{The matched invariants}
+\label{sec:VI7-invariants}
+
+The two descriptions have different matter counts, yet a dual pair must agree on
+infrared quantities. We compare their toric geometry, single-brane mesonic ring,
+and leading central charge. These are necessary consistency conditions. Their
+agreement alone is not a sufficient criterion for Seiberg duality.
+
+\medskip\noindent\textbf{The toric diagram.}\enspace
+Both phases probe $F_0$, so both have the same toric diagram up to the $GL(2,\mathbb{Z})$ and
+translation freedom of the lattice. This is guaranteed by construction (the square move preserves the
+Newton polygon, \S\ref{sec:VI7-urban}) and compared with the inherited signed support fixture. The
+polynomial of \eqref{eq:VI7-detK} has
+\begin{equation}
+\label{eq:VI7-detKsupp}
+P_{\mathrm{supp}}(z,w)=2+z+\tfrac1z-w+\tfrac1w,\qquad
+\operatorname{conv}(\mathrm{supp}\,P_{\mathrm{supp}})=\Delta_{F_0},
+\end{equation}
+the centred square. As above, this signed polynomial is only a Newton-support comparison. The phase-II dimer is a different tiling, hence a different Kasteleyn characteristic, but the square move moved
+the winding content of the edges only locally, so the convex hull of the new support is the same polygon up to
+$GL(2,\mathbb{Z})$. We take this from the preservation duality statement (\S\ref{sec:VI7-urban}) rather than
+print a second Kasteleyn determinant; no independent phase-II determinant is computed in the inherited checks. The shared diagram fixes the shared counts \eqref{eq:VI7-f0count}, $G=4$ nodes and
+$d=4$ external legs, in both phases. The toric data is a phase-independent invariant, the most
+elementary one: it says the two theories live on the same geometry.
+
+\medskip\noindent\textbf{The mesonic Hilbert series.}\enspace
+The graded ring of mesonic gauge-invariant operators, the coordinate ring of the cone, is a
+property of the geometry alone, not of the gauge-theory frame used to compute it. Its generating
+function, the mesonic Hilbert series, is therefore the same in every phase: the two phases have the
+isomorphic single-brane mesonic coordinate rings under the imported cone identification, so the same rational Hilbert series
+in a declared grading. It is computable from the shared toric diagram alone. The coordinate ring is the semigroup algebra of the \emph{dual cone}.
+For rays $(1,0,1),(0,1,1),(-1,0,1),(0,-1,1)$, a dual lattice point $(u,v,k)$
+satisfies $k\pm u\geq0$ and $k\pm v\geq0$. At height $k\geq0$ it therefore lies
+in the square $[-k,k]^2$, giving $(2k+1)^2$ monomials. Consequently
+\begin{equation}
+\label{eq:VI7-hilbert}
+H_{\mathrm{mes}}(t)=\sum_{k\geq0}(2k+1)^2t^k
+=\frac{1+6t+t^2}{(1-t)^3}=1+9t+25t^2+49t^3+\cdots.
+\end{equation}
+Here degree one corresponds to an anticanonical section of
+$\mathbb P^1\times\mathbb P^1$, of bidegree $(2,2)$; its nine sections independently
+recover the coefficient nine. Using $\sum k t^k=t/(1-t)^2$ and
+$\sum k^2t^k=t(1+t)/(1-t)^3$ derives the full rational function.
+By contrast, the primal diamond has $2k^2+2k+1$ lattice points and Ehrhart series
+$(1+2t+t^2)/(1-t)^3$. That is a different count. The coordinate ring is determined
+by the cone identification, imported for each phase; we have not independently
+eliminated both phases' F-term ideals. Nor does equality of a Hilbert series by
+itself prove isomorphism of rings. At $k=0$ both counts give one constant, so this
+degenerate degree does not discriminate the two constructions; degree one does.
+The grading here is for one regular brane, with baryonic operators omitted.
+
+\medskip\noindent\textbf{The central charge.}\enspace
+The conformal central charge $a$, equivalently the volume of the Sasaki--Einstein base $Y$, is fixed
+by the infrared fixed point, so it too is phase-independent. We can compute its value directly in
+the phase-I frame, which is all this chapter needs; the general a-maximization / volume-minimization
+\emph{machinery} is Chapter~6. Phase~I has $G=4$ gauge nodes and eight bifundamental chirals, and the
+$SU(2)^2$ flavor symmetry equates the members of each doublet. The symmetric conformal solution, including the discrete node symmetries and a-maximization, assigns all eight $R=\tfrac12$, so at leading order in large $N$ the trial central
+charge $a(R)=\tfrac{3}{32}(3\operatorname{Tr}R^3-\operatorname{Tr}R)$ evaluates to
+\begin{equation}
+\label{eq:VI7-aF0gauge}
+\frac{a(F_0)}{N^2}=\frac{3}{32}\Bigl[\,2\cdot4+8\bigl(3(-\tfrac12)^3-(-\tfrac12)\bigr)\Bigr]=\frac{27}{32}.
+\end{equation}
+The geometry side returns the same number through the holographic relation of Chapter~6, which reads
+$a$ off the base volume,
+\begin{equation}
+\label{eq:VI7-a}
+a=\frac{\pi^3 N^2}{4\,\mathrm{Vol}(Y)},\qquad \mathrm{Vol}(Y_{F_0})=\frac{8\pi^3}{27}
+\ \Longrightarrow\
+\frac{a(F_0)}{N^2}=\frac{\pi^3}{4}\cdot\frac{27}{8\pi^3}=\frac{27}{32},
+\end{equation}
+with $\mathrm{Vol}(Y_{F_0})=8\pi^3/27$ the Sasaki--Einstein volume of the $F_0$ base (the MSY volume
+function of Chapter~6 evaluated on the $F_0$ diagram, not a value Chapter~6 itself records). The conifold base $T^{1,1}$ has $\mathrm{Vol}=16\pi^3/27$, twice
+the $F_0$ volume, so by the same relation
+\begin{equation}
+\label{eq:VI7-aratio}
+\frac{a(F_0)}{a(\text{conifold})}
+=\frac{\mathrm{Vol}(T^{1,1})}{\mathrm{Vol}(Y_{F_0})}
+=\frac{16\pi^3/27}{8\pi^3/27}=2,\qquad
+a(F_0)=2\cdot\tfrac{27}{64}N^2=\tfrac{27}{32}N^2,
+\end{equation}
+a clean reflection of $F_0$ being the $\mathbb{Z}_2$ quotient of the conifold that doubles the
+relevant degrees of freedom. The
+point is that one number serves both phases: $a$ is fixed by the shared cone, so phase~I and
+phase~II must return the same $a$ under $a$-maximization, a necessary field-theory comparison for the
+stated duality. A separate extremization in phase II is not performed here.
+
+\begin{keybox}{What is shared and what differs across phases}
+\emph{Shared} (the infrared SCFT / the cone): the toric diagram up to $GL(2,\mathbb{Z})$ (hence
+$G=4$, $d=4$), the mesonic Hilbert series, and the leading large-$N$ central charge $a$ / volume $\mathrm{Vol}(Y)$.
+\emph{Differs} (the ultraviolet frame): the field content (for $F_0$, $8$ vs $12$ fields), the
+quiver, and the superpotential. Seiberg-dual phases must match the first list. This list alone is not sufficient to establish the duality.
+\end{keybox}
+
+The three comparisons share physical premises; they are three faces of
+the single statement that both ultraviolet theories flow to the dual of $AdS_5\times Y$. The toric
+diagram says they live on the same cone, the Hilbert series compares the dimensions of the graded mesonic
+spaces, and the central charge says they have the same number of degrees of freedom at the fixed
+point. Field content is the one thing that may differ, and for $F_0$ it does, $8$ versus $12$, which
+is exactly why the two are distinct ultraviolet descriptions rather than a relabelling.
+
+\section{The del Pezzo phase counts and the duality tree}
+\label{sec:VI7-tree}
+
+$F_0$ is the first cone with more than one phase; the toric del Pezzo family continues the pattern,
+and the phases of a fixed cone organize into a graph. This section records the catalogued counts and
+records four phase nodes for the richest small example, $dP_3$, reporting rather than deriving every phase,
+since the full atlas of phase structure is the business of Chapter~11.
+
+The phases of a cone are the nodes of its \emph{duality tree}: a graph whose nodes are the toric
+phases and whose edges are square moves. The del Pezzo counts, recorded as literature data
+(Feng--Hanany--He--Uranga), are collected with their window status in Table~\ref{tab:VI7-counts}.
+\begin{table}[ht]
+\centering
+\begin{tabular}{lcc>{\raggedright\arraybackslash}p{5.0cm}}
+\hline
+cone & nodes $G$ & \#\{phases\} & window status\\
+\hline
+conifold & $2$ & $1$ & $N_f=2N_c$ at every node, but self-returning\\
+\hline
+$dP_0=\mathbb{C}^3/\mathbb{Z}_3$ & $3$ & $1$ & $N_f=3N_c$, no node in the window\\
+\hline
+$F_0=\mathbb{P}^1\times\mathbb{P}^1$ & $4$ & $2$ & a window node, one non-trivial move\\
+\hline
+$dP_1$ & $4$ & $1$ & also $G=4$, but a single toric phase\\
+\hline
+$dP_2$ & $5$ & $2$ & window nodes, two phases\\
+\hline
+$dP_3$ & $6$ & $4$ & window nodes, four phases\\
+\hline
+\end{tabular}
+\caption{Toric phase counts for the small del Pezzo cones (catalogued literature data,
+Feng--Hanany--He--Uranga). No monotone rule relating phase count to the number of window nodes is implied; the conifold and $dP_0$ are the single-phase boundary anchors, for the
+two distinct reasons of \eqref{eq:VI7-boundary}. That $dP_1$ shares $G=4$ with $F_0$ yet has a single
+phase shows that the node number $G$ alone does not fix the count. No exhaustiveness claim follows from the window count.}
+\label{tab:VI7-counts}
+\end{table}
+The two anchors have a single catalogued phase. The window arithmetic of
+\S\ref{sec:VI7-window} distinguishes their local moves, while their phase counts remain sourced. The conifold sits in the window, $N_f=2N_c$, so the rank is
+preserved, $N_f-N_c=N_c$, but the move returns the same quiver (the mesons are adjoints removed by the
+quartic $W$), so its tree is one self-dual node. The cone $dP_0$ has $N_f=3N_c$ at every node, and a
+Seiberg move there shifts the rank off the equal-rank locus,
+\begin{equation}
+\label{eq:VI7-dp0rank}
+N_f-N_c=3N_c-N_c=2N_c\neq N_c,
+\end{equation}
+so this move produces no second equal-rank toric phase. The single-node catalog requires a separate classification input. For $F_0$, the first nontrivial tree has two nodes joined by the move of
+\S\ref{sec:VI7-f0} and its inverse.
+
+The tree is built by a single rule. Its nodes are the toric phases; from any phase, dualizing each
+four-valent (window) face produces a neighbour, and an edge is drawn for each such move. A move that
+returns the same quiver (a self-dual node, as for the conifold) adds no new node, and a node outside
+the window ($N_f\neq2N_c$) is not dualized at all, since that rank-shifting move leaves the equal-rank
+toric class (it is a possible rank-changing step; an RG cascade also requires running couplings, Chapter~8). Enumerating the phases is then a breadth-first search:
+start from one tiling, apply the square move at each window face, keep the
+inequivalent tilings with their cyclic superpotentials, and repeat until no new phase appears. The conifold and $dP_0$
+terminate at once (no window move yields a new node); $F_0$ closes after the single move; $dP_2$ and
+$dP_3$ run a few rounds before closing on two and four phases.
+
+\begin{quote}\small
+\textsf{Duality tree (breadth-first).} (1)~Seed a queue with one consistent tiling. (2)~Pop a phase;
+for each four-valent (window) face apply the square move to produce a neighbour. (3)~Discard any
+neighbour equivalent as an embedded tiling with superpotential to a phase already seen, queue the rest, and
+draw an edge per move. Repeat until the queue empties; this enumerates the reachable component only. Polygon equivalence cannot distinguish phases of one cone, and exhaustiveness requires a separate classification argument.
+\end{quote}
+
+$dP_3$, with four phases, is the richest example small enough to draw. Its six-node diagram has enough
+four-valent faces that dualizing different window nodes reaches four inequivalent toric phases, and
+the square moves connect them into a closed graph: every phase is reachable from any other by a
+sequence of moves, so the four phases form one orbit of toric duality. The detailed phase
+identifications (which four-valent node, dualized in which phase, lands on which other phase) are the
+business of the phase atlas, Chapter~11; here we record the count and the connectivity.
+Figure~\ref{fig:VI7-tree} draws the catalogued phase nodes, with only the $F_0$ edge exhibited here.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=1.0,every node/.style={font=\scriptsize}]
+  \node[circle,draw,thick,minimum size=4mm,inner sep=0pt] (c) at (0,0) {};
+  \node at (0,-0.6) {conifold};
+  \node[circle,draw,thick,minimum size=4mm,inner sep=0pt] (d0) at (1.6,0) {};
+  \node at (1.6,-0.6) {$dP_0$};
+  \node[circle,draw,thick,minimum size=4mm,inner sep=0pt] (f1) at (3.4,0) {};
+  \node[circle,draw,thick,minimum size=4mm,inner sep=0pt] (f2) at (4.6,0) {};
+  \draw[thick] (f1)--(f2);
+  \node at (4.0,-0.6) {$F_0$};
+  \node[circle,draw,thick,minimum size=4mm,inner sep=0pt] (p1) at (6.6,0.5) {};
+  \node[circle,draw,thick,minimum size=4mm,inner sep=0pt] (p2) at (7.8,0.5) {};
+  \node[circle,draw,thick,minimum size=4mm,inner sep=0pt] (p3) at (6.6,-0.5) {};
+  \node[circle,draw,thick,minimum size=4mm,inner sep=0pt] (p4) at (7.8,-0.5) {};
+  \node at (7.2,-1.0) {$dP_3$ (4 phases)};
+\end{tikzpicture}
+\caption{Duality trees: nodes are toric phases, edges are square (Seiberg) moves. The
+conifold and $dP_0$ are single-phase (one node, no edge). $F_0$ has two phases joined by one move.
+The four $dP_3$ dots record the catalog count; no edge pattern is asserted for them in this drawing. The counts
+(Table~\ref{tab:VI7-counts}) are catalogued literature data; the static tree is shown here, the iterated
+\emph{rank-shifting} version (the cascade) is Chapter~8, and the full phase atlas is Chapter~11.}
+\label{fig:VI7-tree}
+\end{figure}
+
+A caution closes the section, to keep the static tree of this chapter apart from the dynamics of the
+next. The duality tree here is a graph of \emph{equal-rank} phases, connected by the rank-preserving
+window moves of \S\ref{sec:VI7-window}. Allowing the moves that change the ranks, dualizing a node
+outside the window, can, with appropriate running couplings and scales, produce a flow: a sequence of Seiberg dualities with shifting ranks,
+the duality cascade, which runs the theory down an energy scale rather than relabelling it at a fixed
+one. The single equal-rank move and the static tree are this chapter's; the iterated, rank-shifting
+move and the renormalization-group flow it generates are Chapter~8.
+
+\section{What has been computed, and what is deferred}
+\label{sec:VI7-gap}
+
+The chapter has given the non-uniqueness of Chapter~2 its physical content. A single toric
+Calabi--Yau threefold admits, in general, several inequivalent toric phases, and those phases are
+Seiberg-dual gauge theories, distinct ultraviolet descriptions of one infrared superconformal field
+theory. The rank-preserving toric window $N_f=2N_c$, the four-valent dimer face, is what lets a
+Seiberg move stay inside the equal-rank toric family; the move itself is the square move, a local,
+involutive, Newton-polygon-preserving rearrangement of a square face; and the duality is supported by
+three necessary invariant comparisons, the toric diagram, the mesonic Hilbert series, and the central charge $a$ /
+$\mathrm{Vol}(Y)$, while the field content differs. The ranks and superpotential were calculated explicitly on
+$F_0=\mathbb{P}^1\times\mathbb{P}^1$, whose two phases ($8$ and $12$ fields) are related by one move
+on node~1, with $dP_2$ and $dP_3$ reported as catalogued phase counts and its four catalogued phase nodes
+drawn without claiming an edge list.
+
+A reader leaving the chapter should be able to do the following without looking ahead: state the
+Seiberg-dual pair $SU(N_c)$ with $N_f$ flavours $\to SU(N_f-N_c)$ with a meson $M$ and the coupling
+$M\hat q\hat{\tilde q}$, and identify the rank-preserving window $N_f=2N_c$ as the four-valent dimer
+face; run the three-step quiver mutation (reverse the arrows, add the $a_{ik}a_{kj}$ magnetic mesons,
+eliminate pairs with nondegenerate quadratic terms) on a window node; perform the square move on a window face of a tiling
+and see that it is involutive and Newton-polygon-preserving; build $F_0$'s phase~I, dualize node~1 to
+phase~II ($8\to12$ fields), and check that a second move returns phase~I; separate the sourced conifold self-duality and catalogued $dP_0$ count
+from the window arithmetic; and list the three necessary invariant comparisons
+without treating them as a proof of infrared equivalence.
+
+What has been deferred, and to where, is the rest of the duality story.
+\begin{itemize}
+\item The Seiberg-duality \emph{duality statement} itself, the matching of 't~Hooft anomalies and chiral rings
+and the conformal-window analysis, is stated and used here but discussed in Part~III (the field-theory derivation of Seiberg duality). The
+chapter's claim is the construction-intrinsic content, the move and the invariants, not the
+field-theory duality statement.
+\item The central charge $a$ / $\mathrm{Vol}(Y)$ used as the ``same $a$'' invariant is computed
+locally here (the phase-I evaluation at the symmetric conformal charges, $a(F_0)/N^2=27/32$); the general a-maximization /
+volume-minimization machinery is Chapter~6. The chapter asserts only its phase-independence, since
+both phases flow to the same fixed point.
+\item The \emph{iterated} move with rank shifts, the duality cascade, the fractional branes, and the
+deformed-conifold infrared, are Chapter~8. This chapter gives only the single equal-rank move and the
+static duality tree; the cascade turns that tree into a renormalization-group flow.
+\item The square move is, mathematically, a quiver \emph{mutation}, the cluster-algebra and
+derived-category (tilting of the exceptional collection) reading of the move; that homological
+machinery is named here and developed in Volumes~III--IV (it extends the derived-McKay material,
+Volume~VI's the threefold derived McKay correspondence).
+\item Which phase is the correct description in which region of K\"ahler/Fayet--Iliopoulos moduli
+space, the marginal-stability and wall-crossing story, is named and routed to Part~III and Volume~V;
+the chapter does not analyze the stability of the dual phases.
+\item The full atlas of phase structure across cones, beyond the del Pezzo counts recorded here, is
+Chapter~11; the conifold's adjoint-meson self-duality, imported from its superpotential dualization
+rather than inferred from the rank count, is the one case where the $W$-dependent integrate-out is not
+tracked by the adjacency alone.
+\end{itemize}
+The single lesson to carry forward is the one in the opening: the inverse map from a cone to its
+gauge theory is one-to-many. The worked $F_0$ phases form one orbit of square moves;
+the general phase set is a union of reachable components unless connectivity is established separately.
+The next chapter lets the move change the ranks and watches the
+resulting cascade run.
+
+\section*{Status and sources}
+\addcontentsline{toc}{section}{Status and sources}
+\markboth{Status and sources}{Status and sources}
+{\footnotesize
+The chapter's physical duality and toric-geometry identifications are source-supported
+premises. The chapter derives the finite algebraic consequences of those premises.
+\ec{WS} means a controlled physical-worldsheet derivation in the untwisted
+string; quiver arithmetic and worldvolume F-term algebra do not supply that derivation.
+\ec{MATH} is reserved here for the explicitly stated finite algebra and lattice-count
+implications with their hypotheses, not the physical Seiberg duality.
+
+\medskip\noindent\textbf{Sections 7.1--7.3.}
+The Seiberg prescription is used as physical input, following \cite{Seiberg:1994pq}.
+The local application to a gauged quiver node, including deformation of $W$, is explained
+in \cite{Franco:2005rj}, section 6.1. Toric duality is developed in
+\cite{Feng:2000mi,Beasley:2001zp,Feng:2001xr}. Rank subtraction and flavor counting are
+conditional arithmetic consequences, not a proof of duality. Conventions 2, 5, 6, 17 and
+The square move uses the tiling and gauge conventions stated above.
+
+\medskip\noindent\textbf{Sections 7.4--7.5.}
+The physical square move uses \cite{Franco:2005rj}, sections 5--6 and Figure 14.
+The corrected opposite-edge contraction in \eqref{eq:VI7-phaseIW} agrees with
+\cite{Feng:2001xr}, section 4.1, equation (4.1), after the relabeling
+$(X,Y,Z,W)=(A,B,C,D)$; that source calls the eight-field phase II, whereas this chapter
+calls it I. Equations \eqref{eq:VI7-WII}--\eqref{eq:VI7-elimination} give a direct
+cyclic-word derivation in a declared sign convention. The inherited signed polynomial's
+Newton support is checked in the original calculations. Its four central matching
+contributions cancel to coefficient two; a physical Kasteleyn characteristic, perfect-matching multiplicities,
+torus embedding, and an independent phase-II determinant are not established by those checks.
+The physical cone identification is imported from the standard construction. Convention 7
+sets the lattice and convention 18 the dimer dictionary.
+
+\medskip\noindent\textbf{Section 7.6.}
+The dual-cone inequalities and summation in \eqref{eq:VI7-hilbert} prove the Hilbert
+series of the stated semigroup algebra. Identifying this algebra with the physical
+single-brane mesonic ring is a separate premise. The separate perfect-matching count gives
+lattice points in the primal diamond, giving $(1+2t+t^2)/(1-t)^3$; its successful
+arithmetic does not verify the corrected mesonic series. Both phase F-term eliminations
+remain unperformed. Equations \eqref{eq:VI7-aF0gauge}--\eqref{eq:VI7-aratio} use the
+leading large-$N$ anomaly formula and the classical holographic volume relation,
+with Chapter 6's convention 21 and \cite{Intriligator:2003jj}. For the interacting
+$SU(N)^4$ theory at the stated charges the finite-rank correction is $a=27N^2/32-3/4$;
+the displayed holographic ratio is only the leading term. Neither a phase-II
+extremization nor equality of all physical observables is calculated here.
+
+\medskip\noindent\textbf{Sections 7.7--7.8.}
+The phase counts in Table~\ref{tab:VI7-counts} are catalogued, not enumerated by this
+chapter. In particular \cite{Feng:2001xr}, sections 6.1--6.3 and Figure 12, supports
+the two $F_0$, two $dP_2$, and four $dP_3$ phases; the earlier
+\cite{Feng:2001bn} alone does not provide that complete $dP_3$ catalog.
+A complete phase graph, global exhaustiveness, stability chambers and the geometric
+interpretation of mutations are left to the phase atlas and later treatments, including
+\cite{Cachazo:2001sg}. the field-theory derivation of Seiberg duality routes the Seiberg-duality evidence to Part III;
+the threefold derived McKay correspondence routes the derived-category extension. The atlas is Chapter 11; rank-shifting
+cascades are Chapter 8 and require additional running-coupling dynamics.
+
+\medskip\noindent\textbf{Calculations and companion.}
+The exercises cover three submitted-answer families: fixed-node rank and matter counts, cyclic magnetic
+superpotential elimination, and dual-cone lattice counts with a rational generating
+function. It binds the named equations and records all other formulas as text identities
+only. The exercise calculations leave the physical premises separate.
+
+\medskip\noindent\textbf{Related constructions.}\enspace
+The local meson signs above follow from the chosen field definitions. Chapter~2 discusses why distinct toric phases can give the same geometry.
+}
+
+\section*{References}
+\addcontentsline{toc}{section}{References}
+\markboth{References}{References}
+\printbibliography[heading=none]

@@ -1,0 +1,1021 @@
+\chapter{ADE singularities, resolutions, and the McKay correspondence}
+\label{FI-III-3-chapter}
+
+\section{One quotient and two graphs}
+\label{FI-III-3-opening}
+
+The surface $\mathbb C^2/\mathbb Z_2$ has a point at which the two covering
+coordinates and their negatives become indistinguishable. Resolving that
+point inserts a sphere. The same finite group also has two irreducible
+representations, so tensoring them with its defining representation produces
+a graph with two vertices. Which vertex is the sphere? This small puzzle is
+the quickest way to see why the representation graph and the geometry must
+be calculated separately. The graph includes the trivial representation;
+the exceptional curves do not.
+
+The question matters for D-branes at orbifolds. A finite group labels
+Chan--Paton sectors after an orbifold projection, while exceptional cycles
+describe the resolved transverse space. The two descriptions meet in the
+McKay correspondence, but the projection, the metric, and the theorem about
+curves enter by different routes. Here we derive the character products,
+the smallest resolution, its quotient metric, and two instructive limits
+of the dictionary. General ADE and categorical results will be stated with
+their hypotheses, rather than inferred from these examples.
+
+We use the Kähler normalization of Chapter 1,
+$J=i g_{a\bar b}dz^a\wedge d\bar z^b$ and
+$ds^2=2g_{a\bar b}dz^a d\bar z^b$. Chapter 2 explains why a
+determinant-one finite action preserves the holomorphic volume form on the
+smooth locus. That condition underlies the $SU(2)$ and $SU(3)$ examples
+below; it does not itself construct a smooth metric or a brane theory.
+
+\section{Characters as a calculation tool}
+\label{FI-III-3-characters}
+
+How can one find the sectors of an orbifold without guessing a quiver? Let
+$\Gamma=\mathbb Z_n=\langle g\rangle$ and fix
+$\omega=\exp(2\pi i/n)$. Its irreducible complex representations are
+$R_i(g)=\omega^i$, with $i$ understood modulo $n$ and $R_0$ trivial.
+Their characters are $\chi_i(g^k)=\omega^{ik}$. A character records the
+trace of the group action, so it is directly suited to decomposing tensor
+products and the regular representation.
+
+The root-of-unity sum is the entire orthogonality calculation in this
+abelian case. A finite geometric series gives
+\begin{equation}\label{FI-III-3-eq-fourier}
+ \frac1n\sum_{k=0}^{n-1}\omega^{(i-j)k}
+ =\begin{cases}1,&i=j\pmod n,\\0,&i\ne j\pmod n.\end{cases}
+\end{equation}
+Indeed, when $i\ne j$, multiplying the sum by $1-\omega^{i-j}$ leaves
+$1-\omega^{n(i-j)}=0$. For $i=j$ every summand is one. This elementary
+calculation is the local tool; no finite-subgroup classification is needed
+to use it.
+
+The regular representation $\mathbb C[\Gamma]$ has a basis $|g^k\rangle$
+permuted by left multiplication. Its character is $n$ at the identity and
+zero on every nonidentity element. Orthogonality therefore gives the
+multiplicity of $R_i$ as
+\begin{equation}\label{FI-III-3-eq-regular}
+ m_i=\frac1n\sum_{k=0}^{n-1}\chi_{\rm reg}(g^k)
+ \overline{\chi_i(g^k)}=1,
+ \qquad \mathbb C[\Gamma]=\bigoplus_{i=0}^{n-1}R_i.
+\end{equation}
+The dimension check is $\sum_i(\dim R_i)^2=n$, here just $n$ copies of
+$1^2$. For a nonabelian finite group the same regular decomposition has
+multiplicity $\dim R_i$; its dimension check is the same sum of squares.
+
+For $n=3$ the full calculation can be read from one table. Each column is
+a group element and each row an irrep.
+\begin{center}
+\begin{tabular}{c|ccc}
+ & $1$ & $g$ & $g^2$\\ \hline
+$R_0$ & $1$ & $1$ & $1$\\ \hline
+$R_1$ & $1$ & $\omega$ & $\omega^2$\\ \hline
+$R_2$ & $1$ & $\omega^2$ & $\omega$\\
+\end{tabular}
+\end{center}
+For example, the inner product of rows $1$ and $2$ is
+\begin{equation}\label{FI-III-3-eq-z3-orth}
+ \langle\chi_1,\chi_2\rangle
+ =\tfrac13(1+\omega^2+\omega^4)
+ =\tfrac13(1+\omega+\omega^2)=0.
+\end{equation}
+Adding the three rows yields $(3,0,0)$, the regular character. This makes
+the meaning of the three labels concrete before any arrows are drawn.
+
+There is also a useful inverse operation. Given a vector $v$ in a
+$\mathbb Z_3$ representation, the Fourier operator
+\begin{equation}\label{FI-III-3-eq-projector}
+ P_i=\frac13\sum_{k=0}^{2}\omega^{-ik}\rho(g^k)
+\end{equation}
+projects onto the $R_i$ sector. Multiplying two such sums and using
+\eqref{FI-III-3-eq-fourier} gives $P_iP_j=\delta_{ij}P_i$, while
+$\sum_iP_i=I$. On the regular basis
+$(|1\rangle,|g\rangle,|g^2\rangle)$, for example,
+$P_1|1\rangle=(|1\rangle+\omega^{-1}|g\rangle+
+\omega^{-2}|g^2\rangle)/3$. Acting with $g$ on this vector multiplies
+it by $\omega$, so it really occupies $R_1$. The calculation makes
+the sector a subspace selected by an operator, rather than just a name
+in the character table. The normalization $1/3$ is essential: omitting
+it would yield $P_i^2=3P_i$ instead of a projection.
+
+Douglas and Moore supply the physical premise that an orbifold projection
+decomposes Chan--Paton factors into such representation sectors. A character
+table by itself is a statement about finite-dimensional representations,
+not a derivation of a D-brane worldvolume theory. Chapter VI.2 will impose
+the string boundary conditions and projection; the present table gives the
+finite-group calculation that construction consumes. One should also resist
+reading the $\mathbb Z_3$ table as a classification of all finite subgroups
+of $SU(2)$. Its virtue is that every orthogonality step is visible.
+
+\section{Tensoring and the affine McKay graph}
+\label{FI-III-3-affine}
+
+The next question is how the same sector labels acquire edges. Let
+$Q$ be the defining two-dimensional representation of a nontrivial finite
+$\Gamma\subset SU(2)$. Define $a_{ij}$ by
+\begin{equation}\label{FI-III-3-eq-tensor}
+ Q\otimes R_i=\bigoplus_j a_{ij}R_j,
+ \qquad a_{ij}=\frac1{|\Gamma|}\sum_{g\in\Gamma}
+ \chi_Q(g)\chi_i(g)\overline{\chi_j(g)}.
+\end{equation}
+An arrow is drawn from $i$ to $j$ for each copy counted by $a_{ij}$.
+The formula is the character inner product of $Q\otimes R_i$ with $R_j$.
+It fixes the row and column orientation before a picture can obscure it.
+
+Taking dimensions of the decomposition gives an immediate consistency
+condition. If $d_i=\dim R_i$, then
+\begin{equation}\label{FI-III-3-eq-null}
+ 2d_i=\sum_j a_{ij}d_j,
+ \qquad (2I-A)d=0.
+\end{equation}
+The vector $d$ is the regular dimension vector, since the regular
+representation has $d_i$ copies of $R_i$. It is also the positive null
+vector of the affine Cartan matrix. The equality follows from dimensions;
+it does not assign a compact curve to the trivial irrep.
+
+For $\mathbb Z_3\subset SU(2)$ choose the action with weights $(1,-1)$,
+so $Q=R_1\oplus R_2$. Tensoring one row at a time gives
+\begin{equation}\label{FI-III-3-eq-z3-products}
+ Q R_0=R_1\oplus R_2,\qquad
+ Q R_1=R_2\oplus R_0,\qquad
+ Q R_2=R_0\oplus R_1.
+\end{equation}
+The same answer follows from the character average. For example
+$a_{12}=\langle(\omega^k+\omega^{-k})\omega^k,
+\omega^{2k}\rangle=1$ after averaging over $k=0,1,2$. Thus
+\begin{equation}\label{FI-III-3-eq-z3-adjacency}
+ A=\begin{pmatrix}0&1&1\\1&0&1\\1&1&0\end{pmatrix},
+ \qquad (2I-A)\begin{pmatrix}1\\1\\1\end{pmatrix}=0.
+\end{equation}
+Figure~\ref{FI-III-3-fig-affine} shows the resulting affine triangle.
+The node $R_0$ is present because the tensor calculation includes every
+irrep. Removing it leaves two vertices joined by one edge, the finite
+$A_2$ diagram of the exceptional curves.
+
+\begin{figure}[H]
+\centering
+\input{chapter-IV.3/figures/affine_finite.tex}
+\caption{For the declared $(1,-1)$ action of $\mathbb Z_3$, tensoring
+with $Q$ gives the full affine $\widetilde A_2$ graph. The trivial
+representation $R_0$ is the affine vertex. The finite $A_2$ graph on the
+right records two exceptional curves, each with self-intersection $-2$
+and with mutual intersection one. The arrow indicates removal of a
+vertex from the representation graph, not a contraction of a curve.}
+\label{FI-III-3-fig-affine}
+\end{figure}
+
+The smallest case is a useful control against drawing an ordinary single
+edge by habit. For $\mathbb Z_2$ acting by $(-1,-1)$,
+$Q=R_1\oplus R_1$. Hence
+\begin{equation}\label{FI-III-3-eq-a1-double}
+ A=\begin{pmatrix}0&2\\2&0\end{pmatrix},
+ \qquad 2I-A=\begin{pmatrix}2&-2\\-2&2\end{pmatrix}.
+\end{equation}
+This is affine $A_1$ with a double edge. After deleting $R_0$ the finite
+diagram has one vertex and no edge, matching one exceptional curve. The
+double edge is a tensor multiplicity, not two different spheres.
+
+The null-vector calculation supplies another check in this special case.
+$d=(1,1)$ gives $Ad=(2,2)$, so each tensor product still has dimension
+two even though its two summands coincide. If the double edge were
+mistakenly drawn as a single edge, its adjacency would have row sum one,
+and \eqref{FI-III-3-eq-null} would fail. This detects an incorrectly
+simplified affine $A_1$ drawing before using it as a quiver. The same
+dimension test works for any finite group, though it cannot by itself
+establish the ADE classification.
+
+McKay's general statement identifies the connected graphs for nontrivial
+finite subgroups of $SU(2)$ as affine ADE. The calculation above proves
+only the displayed cyclic examples. The trivial group is a separate flat
+case, with neither a singular point nor an exceptional curve. Chapter VI.3
+uses the full affine quiver for orbifold gauge sectors; the finite graph
+enters when asking what a resolution contributes to geometry. For an
+$SU(2)$ action the adjacency is symmetric, so reversing every arrow does
+not test the convention. The directed example in Section~\ref{FI-III-3-su3}
+will.
+
+\section{Exceptional curves and finite ADE}
+\label{FI-III-3-curves}
+
+What replaces a singular quotient point when it is resolved? We can
+answer from coordinates for $\mathbb C^2/\mathbb Z_2$. To keep the two
+quotients in this chapter distinct, call the coordinates on the covering
+space $(\xi_1,\xi_2)$. The group acts by simultaneous sign reversal.
+An invariant monomial has even total degree, so every invariant is a
+polynomial in
+\begin{equation}\label{FI-III-3-eq-invariants}
+ U=\xi_1^2,\qquad V=\xi_2^2,\qquad W=\xi_1\xi_2,
+ \qquad UV-W^2=0.
+\end{equation}
+For the generation claim, write an even monomial
+$\xi_1^a\xi_2^b$. If both exponents are even, it is a product of $U$
+and $V$; if both are odd, remove one $W$ and reduce to the even case.
+The relation is the only one because monomials can be reduced to either
+$U^rV^s$ or $U^rV^sW$, which have different exponent parities on the
+cover. Thus the invariant ring is
+\begin{equation}\label{FI-III-3-eq-a1-ring}
+ \mathbb C[\xi_1,\xi_2]^{\mathbb Z_2}
+ \simeq\mathbb C[U,V,W]/(UV-W^2).
+\end{equation}
+The gradient of $F=UV-W^2$ is $(V,U,-2W)$, so the hypersurface is singular
+only at the origin. Away from it, the quotient is smooth.
+
+A resolution replaces this one point by a compact curve and is an
+isomorphism elsewhere. The two charts of the total space of
+$\mathcal O_{\mathbb P^1}(-2)$ make the replacement explicit. On the first
+chart use base coordinate $t$ and fiber coordinate $p$; map to the cone by
+\begin{equation}\label{FI-III-3-eq-chart-one}
+ (t,p)\longmapsto(U,V,W)=(p,pt^2,pt).
+\end{equation}
+On the second chart use $(s,p')$ and set
+\begin{equation}\label{FI-III-3-eq-chart-two}
+ (s,p')\longmapsto(U,V,W)=(p's^2,p',p's).
+\end{equation}
+Both maps obey $UV=W^2$. On the overlap $t\ne0$, equality of the maps
+forces
+\begin{equation}\label{FI-III-3-eq-chart-transition}
+ s=t^{-1},\qquad p'=pt^2.
+\end{equation}
+This is the fiber transition of $\mathcal O(-2)$ in the chosen local
+trivializations. The total space is smooth because $(t,p)$ and $(s,p')$
+are ordinary complex coordinates. The locus $p=0$, equivalently $p'=0$,
+is the zero section $E\simeq\mathbb P^1$; the two base charts cover it.
+For $p\ne0$ the first map has inverse $p=U$, $t=W/U$; where $V\ne0$ the
+second has inverse $p'=V$, $s=W/V$. These inverses show directly that
+the map changes only the origin.
+
+At a generic point one can see the two-chart construction without
+abstract bundle language. Take $(U,V,W)=(1,4,2)$ on the cone. It lies
+in the first chart at $(t,p)=(2,1)$ and in the second at
+$(s,p')=(1/2,4)$. The overlap rule sends $(2,1)$ to $(1/2,4)$ as it
+should. As $p\to0$ with $t$ fixed, all three cone coordinates tend
+to zero, but distinct values of $t$ remain distinct in the smooth
+total space. In the second chart the point $t=\infty$ is represented
+by $s=0,p'=0$. This shows how an entire $\mathbb P^1$ is contracted
+to one singular point.
+
+The normal bundle to the zero section is the fiber line bundle itself.
+Its degree is $-2$, so for this smooth compact curve
+\begin{equation}\label{FI-III-3-eq-self-intersection}
+ E\cdot E=\deg N_{E/\widetilde X}=-2.
+\end{equation}
+There is one $E$, hence one finite $A_1$ vertex, although the affine
+representation graph in \eqref{FI-III-3-eq-a1-double} has two vertices.
+The distinction is visible without a general theorem.
+Figure~\ref{FI-III-3-fig-affine} shows the same affine-versus-finite
+step for the next cyclic surface quotient, where two curves meet.
+
+The sign in the normal degree can be checked against the coordinate
+transition rather than guessed from the cone equation. The base
+transition is $s=t^{-1}$. A section of the normal line has components
+$p$ and $p'$ related by $p'=t^2p$, the standard local expression for
+$\mathcal O(-2)$ in these projective trivializations. Thus moving away
+from the exceptional curve is a nontrivial bundle direction. A product
+$\mathbb P^1\times\mathbb C$ would instead have $p'=p$ and normal
+degree zero; it could not reproduce this resolution map.
+
+The same chart map will arise from a gauge quotient, but its charged
+coordinates are different from $\xi_1,\xi_2$. With $z_i$ of charge $+1$
+and $w_i$ of charge $-1$, the holomorphic invariants on $z\cdot w=0$ are
+\begin{equation}\label{FI-III-3-eq-charged-invariants}
+ U=z_1w_2,\qquad V=-z_2w_1,\qquad W=z_2w_2,
+ \qquad UV-W^2=0.
+\end{equation}
+Indeed $z_1w_1+z_2w_2=0$ gives the last relation after multiplying by
+$-z_2w_2$. These are products of charged fields, not the squares of the
+cover coordinates in \eqref{FI-III-3-eq-invariants}. The common letters
+name coordinates on the same cone, not an identification of the fields
+before quotienting.
+
+For a general nontrivial finite $\Gamma\subset SL(2,\mathbb C)$,
+Gonz\'alez-Sprinberg and Verdier identify nontrivial irreps with the
+exceptional curves of the minimal resolution. Their intersection result
+gives the off-diagonal adjacency; the casewise resolutions give the
+diagonal self-intersections $-2$. Together they yield the negative finite
+ADE Cartan pairing
+\begin{equation}\label{FI-III-3-eq-general-intersection}
+ E_i\cdot E_j=-C^{\rm finite}_{ij},\qquad i,j\ne0.
+\end{equation}
+Our $A_1$ chart calculation illustrates this theorem but does not prove
+the assertion for every finite subgroup. Chapter 7 will use the finite
+curve configurations as geometric building blocks; the affine node must
+not be added to their compact intersection matrix.
+
+\section{The hyperkahler resolution}
+\label{FI-III-3-metric}
+
+The charts answer which smooth complex surface replaces the cone. They do
+not yet assign an area to its exceptional sphere. How does a level
+assign an area and a smooth metric to that sphere? A positive real
+Fayet--Iliopoulos level supplies that size in a four-real-dimensional
+hyperkähler quotient. Start from flat $\mathbb H^2\simeq\mathbb C^4$
+with coordinates $(z_1,z_2,w_1,w_2)$ and real metric
+\begin{equation}\label{FI-III-3-eq-flat-metric}
+ ds^2_{\rm flat}=2\sum_{i=1}^2
+ (dz_i d\bar z_i+dw_i d\bar w_i),\qquad
+ K_{\rm flat}=|z|^2+|w|^2.
+\end{equation}
+The common diagonal subgroup of $U(1)_0\times U(1)_1$ acts trivially in
+the two-node regular construction. Divide it out first. The resulting
+effective $U(1)$ has a primitive ratio character, represented here by
+charges $(+1,+1,-1,-1)$. Its moment-map levels are
+\begin{equation}\label{FI-III-3-eq-moment}
+ \mu_{\mathbb R}=|z_1|^2+|z_2|^2-|w_1|^2-|w_2|^2=\zeta>0,
+ \qquad \mu_{\mathbb C}=z_1w_1+z_2w_2=0.
+\end{equation}
+This $\zeta$ is the effective level in these primitive charges. A
+per-node FI vector in a larger quiver requires its own conversion.
+The positive level forces $z\ne0$, so the effective circle acts freely
+on the level set. At zero level the origin remains fixed and the quotient
+is singular.
+
+The dimension count checks the quotient before a metric is computed.
+Flat $\mathbb H^2$ has eight real coordinates. The real moment map
+imposes one real equation and the complex moment map two; dividing
+by the effective circle removes one more real direction. The result
+has real dimension four. Keeping the trivially acting diagonal
+$U(1)$ as an independent quotient would spoil both this count and
+the primitive charges. At $\zeta>0$, one of $z_1,z_2$ is nonzero, so
+the two holomorphic patches used below cover the entire level-set
+quotient.
+
+To solve the quotient, use the holomorphic chart $z_1\ne0$. A complex
+gauge representative can be written
+\begin{equation}\label{FI-III-3-eq-gauge-section}
+ z=(\lambda,\lambda t),\qquad
+ w=(-pt/\lambda,p/\lambda),\qquad \lambda\in\mathbb C^*.
+\end{equation}
+The complex moment map vanishes identically. The charged invariants of
+\eqref{FI-III-3-eq-charged-invariants} become $(U,V,W)=(p,pt^2,pt)$,
+precisely the first resolution chart. The $z_2\ne0$ representative
+produces $s=1/t$, $p'=pt^2$, so the complex surface is the two-chart
+$\mathcal O(-2)$ resolution already constructed.
+
+Let $A=1+|t|^2$ and $L=|\lambda|^2$. The real moment map is a quadratic
+equation for the positive gauge scale,
+\begin{equation}\label{FI-III-3-eq-level-solve}
+ AL-\frac{|p|^2 A}{L}=\zeta,\qquad
+ x:=AL=\frac{\zeta+D}{2},\qquad
+ D:=\sqrt{\zeta^2+4|p|^2A^2}.
+\end{equation}
+The norm of the negative-charge pair is $(D-\zeta)/2$. Their sum is $D$.
+Kähler reduction subtracts $\zeta\log L$ from the flat potential in
+this complex gauge. Since $L=x/A$, the reduced potential is
+\begin{equation}\label{FI-III-3-eq-reduced-K}
+ K_{\rm red}=D-\zeta\log\!\left(\frac{\zeta+D}{2}\right)
+ +\zeta\log(1+|t|^2).
+\end{equation}
+The subtraction has a local origin. Under a real positive complex-gauge
+rescaling, $z$ grows while $w$ shrinks. The derivative of
+$K_{\rm flat}-\zeta\log L$ with respect to $\log L$ is the real
+moment-map equation in \eqref{FI-III-3-eq-level-solve}. At its
+stationary point, $K_{\rm flat}=x+|p|^2A^2/x=D$. Substituting
+$\log L=\log x-\log A$ then gives
+\eqref{FI-III-3-eq-reduced-K}. This explains the logarithm's sign
+and why the Fubini--Study term survives on the zero section. Merely
+substituting the level solution into the flat potential without the
+FI subtraction would give the wrong quotient Hessian and area.
+On the other chart the two local potentials differ by a Kähler transform,
+so their Hessians define one metric. The last term restricts to the
+Fubini--Study potential when $p=0$. Consequently
+\begin{equation}\label{FI-III-3-eq-zero-metric}
+ g_{t\bar t}\big|_{p=0}=\frac{\zeta}{(1+|t|^2)^2},
+ \qquad g_{p\bar p}\big|_{p=0}=\frac{(1+|t|^2)^2}{\zeta},
+ \qquad g_{t\bar p}\big|_{p=0}=0.
+\end{equation}
+This patching can be checked at the zero section. In the $s=1/t$
+chart the base potential is $K_s=\zeta\log(1+|s|^2)$. On the overlap,
+\begin{equation}\label{FI-III-3-eq-K-patch}
+ K_t-K_s
+ =\zeta\log(1+|t|^2)
+  -\zeta\log(1+|t|^{-2})
+ =\zeta\log|t|^2.
+\end{equation}
+The right side is locally the real part of a holomorphic logarithm,
+so applying $i\partial\bar\partial$ removes it. The chart potentials
+therefore yield the same Kähler form even though neither potential is
+a global function on the compact sphere.
+The second coefficient follows by expanding
+$D=\zeta+2|p|^2A^2/\zeta+O(|p|^4)$ in \eqref{FI-III-3-eq-reduced-K}.
+The quotient is smooth at $p=0$ when $\zeta>0$; the apparent use of
+$\lambda^{-1}$ in one chart causes no singularity there.
+
+The period can be integrated on the first base chart, with the point at
+infinity supplied by the second. In polar coordinates $t=r e^{i\theta}$,
+\begin{equation}\label{FI-III-3-eq-area}
+ \int_E J
+ =i\zeta\int_{\mathbb C}\frac{dt\wedge d\bar t}{(1+|t|^2)^2}
+ =2\zeta\int_0^{2\pi}\!d\theta\int_0^\infty
+ \frac{r\,dr}{(1+r^2)^2}=2\pi\zeta.
+\end{equation}
+At $\zeta=3/2$ and $t=1,p=0$, the metric coefficients in
+\eqref{FI-III-3-eq-zero-metric} are $g_{t\bar t}=3/8$ and
+$g_{p\bar p}=8/3$, while the sphere area is $3\pi$. This is an area in
+the declared real-metric normalization, not a value imported from an
+unconverted FI convention.
+
+The zero-section calculation alone does not determine the full metric.
+Write $B=|p|^2A^2$. Differentiating the nontrivial part of
+\eqref{FI-III-3-eq-reduced-K} gives
+\begin{equation}\label{FI-III-3-eq-radial-derivatives}
+ \frac{\partial K_{\rm red}}{\partial B}=\frac{2}{\zeta+D},
+ \qquad \frac{\partial}{\partial B}
+ \left(B\frac{\partial K_{\rm red}}{\partial B}\right)=\frac1D.
+\end{equation}
+It follows that the horizontal quotient metric has, away from the zero
+section, the mixed and fiber entries
+\begin{equation}\label{FI-III-3-eq-mixed-metric}
+ g_{t\bar p}=\frac{2pA\bar t}{D},\qquad
+ g_{p\bar p}=\frac{A^2}{D}.
+\end{equation}
+For a nonsymmetric point, take $\zeta=3/2$ and $t=p=1$. Here $A=2$,
+$D=\sqrt{73}/2$, and direct differentiation of
+\eqref{FI-III-3-eq-reduced-K} gives
+\begin{equation}\label{FI-III-3-eq-full-example}
+ (g_{a\bar b})_{(t,p)=(1,1)}=
+ \begin{pmatrix}
+ 137\sqrt{73}/584 & 8/\sqrt{73}\\
+ 8/\sqrt{73} & 8/\sqrt{73}
+ \end{pmatrix},\qquad \det g=1.
+\end{equation}
+Thus a base slice or a fiber slice cannot stand in for the full metric.
+The off-diagonal entry measures how changing $t$ changes the norm of the
+fiber coordinate through $A$. This is also why a diagonal-only comparison
+to a radial metric would miss actual quotient information.
+
+One can see the mixed term directly from the invariant combination
+$B=|p|^2(1+|t|^2)^2$. At a point with $p,t\ne0$,
+$\partial_t B=2|p|^2A\bar t$ and
+$\partial_{\bar p}B=pA^2$. Differentiating the latter while keeping
+track of the $B$ dependence of $K_B$ yields
+$g_{t\bar p}=2pA\bar t(K_B+BK_{BB})$, which becomes
+\eqref{FI-III-3-eq-mixed-metric}. A calculation along $p=0$
+sets this expression to zero, but that is a property of the chosen
+slice. The matrix in \eqref{FI-III-3-eq-full-example} shows that it
+is not a property of the resolved space. Its determinant is positive
+and equal to one at the stated point, giving a local nondegeneracy
+check independent of either diagonal entry alone.
+
+The relation to the Eguchi--Hanson form fixes the scale. Away from $p=0$,
+put $\rho^2=4\sqrt{B}$ and $a^2=2\zeta$. Then
+\begin{equation}\label{FI-III-3-eq-radial-K}
+ K_{\rm rad}=D+\zeta\log\!\left(\frac{2\sqrt B}{\zeta+D}\right),
+ \qquad K_{\rm rad}-K_{\rm red}=\zeta\log|p|,
+\end{equation}
+up to an irrelevant constant. The difference is locally pluriharmonic
+when $p\ne0$, so the two Hessians agree there. Write
+$u=\sqrt B>0$, so $\rho^2=4u$ and
+$D=\sqrt{\zeta^2+4u^2}$. Direct differentiation of
+$F(u)=K_{\rm rad}$ gives
+\begin{equation}\label{FI-III-3-eq-radial-metric-derivatives}
+ uF'(u)=D,\qquad F'(u)+uF''(u)=\frac{4u}{D}.
+\end{equation}
+Away from $p=0$, choose a branch of the local double cover
+$p=\xi_1^2$, $t=\xi_2/\xi_1$. Its two sheets differ by
+$(\xi_1,\xi_2)\mapsto(-\xi_1,-\xi_2)$, and
+$u=\sqrt B=|p|(1+|t|^2)=|\xi_1|^2+|\xi_2|^2$.
+These cover coordinates are distinct from the charged fields $z_i,w_i$.
+The ordinary flat polar line element is
+$\sum_i|d\xi_i|^2=du^2/(4u)+u(\sigma_1^2+\sigma_2^2+\sigma_3^2)/4$, where
+$\sigma_3=d\psi+\cos\theta\,d\phi$ and
+$\sigma_1^2+\sigma_2^2=d\theta^2+\sin^2\theta\,d\phi^2$.
+Using $ds^2=2g_{i\bar\jmath}d\xi^i d\bar\xi^{\bar\jmath}$,
+the radial Hessian separates into
+\begin{equation}\label{FI-III-3-eq-radial-metric-intermediate}
+ ds^2=\frac{F'+uF''}{2u}\,du^2
+ +\frac{uF'}2(\sigma_1^2+\sigma_2^2)
+ +\frac{u(F'+uF'')}2\sigma_3^2
+ =\frac2D\,du^2+\frac D2(\sigma_1^2+\sigma_2^2)
+ +\frac{2u^2}{D}\sigma_3^2.
+\end{equation}
+Define $r^2=2D$. Since $a^2=2\zeta$, this gives
+$r^4=\rho^4+a^4$, with $\rho\ge0$ and $r\ge a$.
+Moreover $dr/du=4u/(rD)$ and
+$f=1-a^4/r^4=4u^2/D^2$. Substitution into
+\eqref{FI-III-3-eq-radial-metric-intermediate} gives the
+Eguchi--Hanson real metric
+\begin{equation}\label{FI-III-3-eq-EH}
+ ds^2=f(r)^{-1}dr^2+\frac{r^2}{4}
+ \left(\sigma_1^2+\sigma_2^2+f(r)\sigma_3^2\right),
+ \qquad f(r)=1-\frac{a^4}{r^4},\quad r\ge a.
+\end{equation}
+Eguchi and Hanson use angular forms $\sigma_i^{\rm EH}=\sigma_i/2$.
+For example, their $\sigma_3^{\rm EH}=(d\psi+\cos\theta\,d\phi)/2$;
+their $r^2(\sigma_i^{\rm EH})^2$ terms therefore become our
+$r^2\sigma_i^2/4$ terms. Their radial relation is the same
+$\rho^4=r^4-a^4$ in these metric units. Smoothness at $r=a$ requires the
+Euler fiber $\psi$ to have period $2\pi$, giving the asymptotic link
+$S^3/\mathbb Z_2$. At the bolt, the remaining metric is
+$(a^2/4)(d\theta^2+\sin^2\theta\,d\phi^2)$, hence
+\begin{equation}\label{FI-III-3-eq-bolt-area}
+ \operatorname{Area}(E)=4\pi\frac{a^2}{4}=\pi a^2
+ =2\pi\zeta,
+ \qquad a^2=2\zeta.
+\end{equation}
+The equality checks the FI-to-radial parameter map derived above. At
+$\zeta=3/2$ it yields $a^2=3$, fiber period $2\pi$, and boundary group
+of order two. As $\zeta\to0$ the sphere collapses and the quotient
+potential approaches the cone potential. Figure~\ref{FI-III-3-fig-a1}
+shows which cycle changes and which asymptotic identification remains.
+
+The required fiber period follows from the local radial plane rather
+than from a name assigned to $\psi$. Put $r=a+\varepsilon$ with
+$\varepsilon>0$ small. Then $f(r)=4\varepsilon/a+O(\varepsilon^2)$.
+Setting $R^2=a\varepsilon$, the radial and fiber terms become
+\begin{equation}\label{FI-III-3-eq-bolt-plane}
+ f^{-1}dr^2+\frac{r^2f}{4}\sigma_3^2
+ =dR^2+R^2(d\psi+\cos\theta\,d\phi)^2+O(R^2dR^2,R^4).
+\end{equation}
+At fixed $(\theta,\phi)$ this is a polar plane only when the shrinking
+angle has period $2\pi$. Giving it the $4\pi$ range of the full
+$S^3$ Euler coordinate would introduce a conical defect at the bolt.
+At large $r$ the same period divides the usual $S^3$ fiber by its
+central $\mathbb Z_2$. The smooth interior and asymptotic link
+constrain the same period.
+
+\begin{figure}[H]
+\centering
+\input{chapter-IV.3/figures/a1_resolution.tex}
+\caption{The two-chart resolution replaces the origin of $UV=W^2$ by
+one $\mathbb P^1$. Its normal transition is $p'=pt^2$, and the quotient
+Kähler period is $2\pi\zeta$. Sending the positive effective level to
+zero collapses this sphere; the smooth space at positive level retains
+the asymptotic $S^3/\mathbb Z_2$ link. The drawing shows topology and
+scale, not the full metric tensor.}
+\label{FI-III-3-fig-a1}
+\end{figure}
+
+The hyperkähler quotient principle applies to a free triholomorphic
+compact-group action at the chosen level. In this example freeness and
+the shifted central level were established explicitly. For general ADE,
+Kronheimer's ALE construction and marked-period classification are cited
+through the attributed review discussed in the end matter. They are not
+proved by the $A_1$ potential. Douglas and Moore connect the effective
+FI deformation to an orbifold D-brane construction; this physical input
+does not fix a string coupling, a $B$ field, or an exact brane metric here.
+Chapter VI.4 can use the local curve and its period while keeping those
+additional choices visible.
+
+\section{Beyond SU2}
+\label{FI-III-3-su3}
+
+Does every three-node orbifold diagram inherit ADE symmetry? No. Put
+$\mathbb Z_3$ in $SU(3)$ with weights $(1,1,1)$. The determinant is
+$\omega^3=1$, but the defining representation is now $Q=3R_1$.
+Using the same arrow convention and the character table from
+Section~\ref{FI-III-3-characters} gives
+\begin{equation}\label{FI-III-3-eq-su3-products}
+ Q\otimes R_i=3R_{i+1},\qquad
+ a_{ij}=3\delta_{j,i+1}\quad(i,j\bmod 3).
+\end{equation}
+For instance, multiplying the $R_2$ character by $3\omega^k$ gives the
+constant character $3$, so there are three arrows $2\to0$. This is a
+direct tensor-product calculation, not a choice of artistic orientation.
+The full adjacency and its transpose are
+\begin{equation}\label{FI-III-3-eq-su3-matrix}
+ A=\begin{pmatrix}0&3&0\\0&0&3\\3&0&0\end{pmatrix},\qquad
+ A^{\mathsf T}=\begin{pmatrix}0&0&3\\3&0&0\\0&3&0\end{pmatrix}.
+\end{equation}
+They are unequal. Taking dimensions gives
+\begin{equation}\label{FI-III-3-eq-su3-null}
+ A\begin{pmatrix}1\\1\\1\end{pmatrix}
+ =3\begin{pmatrix}1\\1\\1\end{pmatrix},
+ \qquad (3I-A)d=0.
+\end{equation}
+The equation resembles the $SU(2)$ dimension relation, but $3I-A$ is
+neither symmetric nor an ADE Cartan matrix. The $SU(2)$ McKay theorem
+used a two-dimensional self-dual defining representation. Its
+representation graph has a different mathematical type.
+
+The row orientation can be recovered directly from the Fourier sum,
+which is useful when a source draws arrows with the opposite convention.
+For this embedding $\chi_Q(g^k)=3\omega^k$, so
+\begin{equation}\label{FI-III-3-eq-su3-character}
+ a_{ij}=\frac13\sum_{k=0}^{2}
+ 3\omega^{(1+i-j)k}
+ =3\,\delta_{j,i+1}.
+\end{equation}
+For $i=0$, only the $j=1$ sum survives. For $i=1$, only $j=2$
+survives, and for $i=2$ the modular condition returns to $j=0$.
+This calculation produces the oriented cycle without relying on a
+picture. It also shows where the factor three enters: it is the
+multiplicity of the same character in the three coordinates, not the
+number of nodes in the group.
+
+Complex conjugating the chosen representation changes the weights
+to $(2,2,2)$ and reverses every arrow. The underlying abstract group
+and its ordinary irreps are unchanged. In formulas the new adjacency
+is
+\begin{equation}\label{FI-III-3-eq-su3-conjugate}
+ Q^*=3R_2,\qquad A(Q^*)=A(Q)^{\mathsf T}.
+\end{equation}
+This gives a useful orientation check: an arrow reversal is a change
+of the complex representation or of the declared row convention,
+not a consequence of forgetting the arrows. In a chiral orbifold
+problem that change matters to the field assignments. It is absent
+from the undirected ADE intersection graph of a surface resolution.
+
+\begin{figure}[H]
+\centering
+\input{chapter-IV.3/figures/su3_directed.tex}
+\caption{The declared $\mathbb Z_3\subset SU(3)$ action has three
+coordinates of weight one. Each node has three arrows to the next node
+in the $0\to1\to2\to0$ orientation; no reverse arrows are implied.
+The direction is determined by $Q\otimes R_i=3R_{i+1}$ and carries
+information that the symmetric $SU(2)$ ADE graph lacks.}
+\label{FI-III-3-fig-su3}
+\end{figure}
+
+The regular vector remains $(1,1,1)$ because the group is still
+$\mathbb Z_3$. What changed was the embedding, hence $Q$. A useful
+misconception is that a familiar group name alone fixes its quiver. The
+pair $(\Gamma,Q)$ is the input. Chapter VI.6 uses directed orbifold arrows
+to organize chiral matter; geometry and dynamics require their own
+premises. In particular, this drawing does not establish a crepant
+resolution or a derived-category equivalence. The theorem that can do
+the latter job will be stated in Section~\ref{FI-III-3-theorems}.
+
+For the actual linear action just used, $M=\mathbb C^3$ is smooth and
+quasiprojective, the finite group acts by automorphisms, and the
+determinant-one condition supplies the required local action on its
+canonical bundle. Thus the BKR theorem cited below has a concrete
+eligible input in this example. The point is logical: the directed
+matrix in \eqref{FI-III-3-eq-su3-matrix} is an independently computed
+representation object, while BKR supplies its own geometric and
+categorical conclusions from its stated hypotheses. Neither result
+is a derivation of a quantum worldvolume theory.
+
+\section{Projective characters}
+\label{FI-III-3-projective}
+
+Ordinary characters assume that a group element acts by an honest
+matrix representation. Which representation data survive when a
+commuting pair has a nontrivial phase? Discrete torsion changes the representation
+problem before any brane dynamics is discussed. A projective lift
+$\gamma$ obeys
+\begin{equation}\label{FI-III-3-eq-projective-law}
+ \gamma(g)\gamma(h)=c(g,h)\gamma(gh),\qquad
+ c(g,h)c(gh,k)=c(h,k)c(g,hk).
+\end{equation}
+The second identity is associativity of three matrices. Replacing
+$\gamma(g)$ by $b(g)\gamma(g)$ changes $c$ by a coboundary, so a table
+of phases depends on the lift. For commuting group elements the ratio
+\begin{equation}\label{FI-III-3-eq-beta}
+ \beta(g,h)=\frac{c(g,h)}{c(h,g)}
+\end{equation}
+is unchanged by that replacement. It is the phase relevant to the
+commuting-sector comparison, not generally the chosen factor set itself.
+
+For a complete small example take
+$\Gamma=\mathbb Z_2\times\mathbb Z_2$ with elements $(p,q)$,
+$p,q\in\{0,1\}$, and order them as $(00,10,01,11)$. Define the clock
+and shift matrices
+\begin{equation}\label{FI-III-3-eq-pauli}
+ X=\begin{pmatrix}0&1\\1&0\end{pmatrix},\qquad
+ Z=\begin{pmatrix}1&0\\0&-1\end{pmatrix},\qquad
+ XZ=-ZX,\qquad \gamma(p,q)=X^pZ^q.
+\end{equation}
+Moving $Z^q$ past $X^{p'}$ gives the exact factor set
+\begin{equation}\label{FI-III-3-eq-factor}
+ c((p,q),(p',q'))=(-1)^{qp'}.
+\end{equation}
+For clarity, its entire table in the declared order is
+\begin{equation}\label{FI-III-3-eq-factor-table}
+ (c(a,b))_{a,b=(00,10,01,11)}=
+ \begin{pmatrix}1&1&1&1\\1&1&1&1\\1&-1&1&-1\\1&-1&1&-1\end{pmatrix}.
+\end{equation}
+Two entries locate the otherwise easy-to-miss sign. Multiplying
+$\gamma(10)\gamma(01)=XZ$ introduces no reordering, hence
+$c(10,01)=1$. Multiplying in the opposite order gives
+$\gamma(01)\gamma(10)=ZX=-XZ$, hence $c(01,10)=-1$. The fourth lift
+is $\gamma(11)=XZ$, so $\gamma(11)^2=-I$ even though $(11)^2=00$
+in the group. That is allowed in a projective representation; it is
+the central phase retained by the factor set.
+The cocycle identity can be checked without enumerating every triple.
+Its left exponent is $qp'+(q+q')p''$, while its right exponent is
+$q'p''+q(p'+p'')$; they agree modulo two. For the two generators,
+\begin{equation}\label{FI-III-3-eq-beta-example}
+ \beta((1,0),(0,1))
+ =\frac{c((1,0),(0,1))}{c((0,1),(1,0))}
+ =\frac{1}{-1}=-1.
+\end{equation}
+A representative can change while this conclusion remains fixed.
+For example, choose a phase function $b$ that is $-1$ on $(11)$ and
+$+1$ on the other three elements. The new lift
+$\gamma'(g)=b(g)\gamma(g)$ has
+\begin{equation}\label{FI-III-3-eq-coboundary}
+ c'(g,h)=\frac{b(g)b(h)}{b(gh)}\,c(g,h),\qquad
+ c'(10,01)=-1,\quad c'(01,10)=+1.
+\end{equation}
+The two displayed entries flip, but their ratio remains $-1$.
+This is why the physical commuting-sector phase can be compared
+across conventions while an individual factor-set table cannot.
+An ordinary one-dimensional representation of this abelian group would
+make all matrices commute. It cannot realize $\beta=-1$. The four
+matrices $I,X,Z,XZ$ span $M_2(\mathbb C)$, so the twisted group algebra
+is the full $2\times2$ matrix algebra. It has one inequivalent simple
+module, of dimension two. The dimension-square check is
+\begin{equation}\label{FI-III-3-eq-twisted-count}
+ \sum_{\alpha\in\operatorname{Irr}_c(\Gamma)}
+ (\dim\alpha)^2=2^2=4=|\Gamma|,
+\end{equation}
+whereas ordinary $\mathbb Z_2^2$ has four one-dimensional irreps.
+The projective regular module therefore has two copies of the unique
+two-dimensional simple module.
+
+There is a direct way to see why the two-dimensional module is
+irreducible. Any one-dimensional invariant subspace would be a
+simultaneous eigenspace of $X$ and $Z$. If $v$ were a common eigenvector
+with nonzero eigenvalues $x,z$, then $XZv=xzv$ but
+$ZXv=zxv=-XZv$, an impossibility over $\mathbb C$. Since the matrices
+span all endomorphisms of $\mathbb C^2$, the commutant of this action
+consists only of scalar matrices; there is no second inequivalent
+simple module of the same twisted algebra. This checks the module
+count using actual matrices as well as the dimension-square identity.
+
+Douglas's Pauli-matrix construction motivates this Chan--Paton choice,
+and Vafa and Witten's commuting-sector phase corresponds to the invariant
+$\beta$. Their printed representatives need not equal
+\eqref{FI-III-3-eq-factor} entry by entry. Comparing phase tables without
+allowing a coboundary would manufacture a disagreement. Chapter VI.9 uses
+the projective sectors in a physical orbifold construction; the present
+matrix algebra establishes their representation count, not the resulting
+brane spectrum.
+
+\section{Lie-algebra and theorem interface}
+\label{FI-III-3-theorems}
+
+ADE also appears in Lie algebra and boundary problems. Which part of
+that recurrence can be calculated here? For rank two, take
+$J_i=\sigma_i/2$, with Hermitian Pauli matrices and
+$[J_i,J_j]=i\epsilon_{ijk}J_k$. Work on a local interval with
+$s\ne0$, away from the pole. Choose the connection gauge $A_s=0$,
+so $D_s=\partial_s$ on adjoint fields. In the boundary convention of
+Chapter IX.4, a simple pole $X_i=J_i/s$ then solves
+\begin{equation}\label{FI-III-3-eq-nahm}
+ D_sX_i-\frac{i}{2}\epsilon_{ijk}[X_j,X_k]=0,
+ \qquad -\frac{J_i}{s^2}
+ -\frac{i}{2s^2}\epsilon_{ijk}[J_j,J_k]=0.
+\end{equation}
+The last equality uses $\epsilon_{ijk}\epsilon_{jkl}=2\delta_{il}$;
+it fixes the sign of the pole rather than silently changing the
+boundary equation. The complex raising element is
+\begin{equation}\label{FI-III-3-eq-raising}
+ e=J_1+iJ_2=\begin{pmatrix}0&1\\0&0\end{pmatrix},
+ \quad f=\begin{pmatrix}0&0\\1&0\end{pmatrix},
+ \quad h=\begin{pmatrix}1&0\\0&-1\end{pmatrix}.
+\end{equation}
+Multiplication gives $[h,e]=2e$, $[h,f]=-2f$, and $[e,f]=h$.
+Thus the same rank-two matrices produce a nilpotent $\mathfrak{sl}_2$
+orbit calculation.
+
+Write a general traceless matrix as
+$N=\left(\begin{smallmatrix}a&b\\c&-a\end{smallmatrix}\right)$.
+Its square is scalar,
+\begin{equation}\label{FI-III-3-eq-nilpotent-cone}
+ N^2=(a^2+bc)I,
+ \qquad \overline{\mathcal O_e}
+ =\{(a,b,c)\in\mathbb C^3:a^2+bc=0\}.
+\end{equation}
+Every nonzero nilpotent traceless $2\times2$ matrix is conjugate to $e$;
+the closure adds the zero matrix. Setting $U=b$, $V=-c$, $W=a$ turns the
+equation into $UV-W^2=0$. This is an isomorphism of affine surfaces with
+the $A_1$ cone. It does not identify complete Nahm moduli spaces,
+boundary dynamics, or the Eguchi--Hanson metric. Chapter IX.4 will
+address the boundary conditions that the local residue calculation
+does not contain.
+
+One can check the orbit statement on a dense chart. If $b\ne0$ and
+$a^2+bc=0$, then
+\begin{equation}\label{FI-III-3-eq-nilpotent-chart}
+ N=\begin{pmatrix}a&b\\-a^2/b&-a\end{pmatrix},\qquad
+ N\begin{pmatrix}b\\-a\end{pmatrix}=0,\qquad
+ \operatorname{rank}N=1.
+\end{equation}
+A nonzero rank-one nilpotent has a one-dimensional image equal to its
+kernel. Choosing a vector that maps to a generator of this line gives
+a basis in which its matrix is $e$. The $c\ne0$ chart is analogous;
+the origin is obtained as the limit of scalar multiples of $e$ under
+diagonal conjugation. Thus the orbit closure is the whole cone, not
+only its smooth locus. The equation and its singular gradient are the
+same as for the quotient in Section~\ref{FI-III-3-curves}, but the
+construction that produced them is different.
+
+Three general results explain how far the examples extend, and their
+hypotheses do different work. For a nontrivial finite
+$\Gamma\subset SL(2,\mathbb C)$, geometric McKay identifies the
+nontrivial irreps with curves on the minimal resolution. Their
+intersections give the negative finite ADE Cartan matrix, with the
+trivial irrep reserved for the affine graph. This is a statement about
+a resolved surface and its compact curves, not about its metric.
+
+Kronheimer's ALE results concern a fixed minimal-resolution topology
+and three marked Kähler classes $\alpha_i=[\omega_i]$, $i=1,2,3$.
+For every integral two-cycle $\Sigma$ of square $\Sigma\cdot\Sigma=-2$,
+nondegeneracy requires that at least one period $\alpha_i(\Sigma)$
+be nonzero:
+\begin{equation}\label{FI-III-3-eq-root-periods}
+ \Sigma\cdot\Sigma=-2
+ \quad\Longrightarrow\quad
+ \bigl(\alpha_1(\Sigma),\alpha_2(\Sigma),\alpha_3(\Sigma)\bigr)
+ \ne(0,0,0).
+\end{equation}
+A root wall is the locus where all three pairings with
+one such root vanish simultaneously. In the attributed review we use,
+a nonfree effective quotient level lies on a root wall;
+levels away from those walls are a sufficient regular choice. The
+opposite implication is not asserted. The same review states existence
+of complete ALE hyperkähler metrics on the fixed minimal-resolution
+topology for nondegenerate marked triples. It also states that an
+ALE hyperkähler four-manifold has the minimal-resolution topology and
+that a diffeomorphism matching all three Kähler cohomology classes
+determines the isometry class. Group type alone therefore does not fix
+a metric. Our $A_1$ area is one period in a chosen complex structure,
+and the complete triple belongs to the general theorem. The original
+1989 papers are not used as directly read proofs here.
+
+In the $A_1$ family the positive real level already displays why
+period data matter. The smooth spaces at $\zeta=1$ and $\zeta=2$
+have the same exceptional sphere and the same end
+$S^3/\mathbb Z_2$, yet \eqref{FI-III-3-eq-area} gives respective
+sphere areas $2\pi$ and $4\pi$. An isometry respecting the marked
+two-cycle cannot identify those metrics. This concrete difference
+does not reconstruct the full three-period classification or prove
+existence for every allowed marked period.
+
+Finally, Bridgeland--King--Reid start with a nonsingular quasiprojective
+complex variety $M$ and a finite group of automorphisms $G$. Its
+canonical bundle is locally $G$-trivial when every point has a
+$G$-invariant neighbourhood carrying a nowhere-vanishing invariant
+top form. Equivalently, each stabilizer acts with determinant one on
+the tangent space at its fixed point. Assume this and
+$\dim_{\mathbb C}M\le3$. A $G$-cluster is a $G$-invariant
+zero-dimensional subscheme $Z\subset M$ whose functions form the
+regular representation:
+\begin{equation}\label{FI-III-3-eq-G-cluster}
+ H^0(\mathcal O_Z)\simeq\mathbb C[G],
+ \qquad \operatorname{length}(Z)=|G|.
+\end{equation}
+The space $G\text{-Hilb}(M)$ parametrizes these
+clusters. Under the stated hypotheses, their
+Theorem 1.2 says that the relevant $G$-Hilbert scheme is irreducible,
+gives a crepant resolution of $M/G$, and has a derived-category
+equivalence
+\begin{equation}\label{FI-III-3-eq-BKR}
+ D^b\!\left(\operatorname{Coh}(G\text{-Hilb}(M))\right)
+ \simeq D^b_G\!\left(\operatorname{Coh}(M)\right).
+\end{equation}
+Here crepant means that the resolution pulls back the canonical bundle
+of $M/G$ to the canonical bundle upstairs. $\operatorname{Coh}(Y)$ is
+the category of coherent sheaves on $Y$; $D^b$ consists of bounded
+complexes of such sheaves, with quasi-isomorphic complexes identified.
+The subscript $G$ on the right requires compatible $G$ actions on the
+sheaves and their maps. Thus the two sides compare sheaf complexes on
+the resolution with equivariant sheaf complexes on $M$.
+The theorem is categorical and geometric; it is not a conclusion of
+the three-arrow graph in Figure~\ref{FI-III-3-fig-su3}. Chapter V.6
+uses such derived categories for B-branes with additional physical
+interpretation. The finite-group computations here, the cited theorems,
+and that interpretation should remain distinct.
+
+\section{Exercises}
+\label{FI-III-3-exercises}
+
+Each numbered task has the same public identifier and JSON fields as the
+reader companion. The written steps request explanations beyond the
+bounded submitted answers.
+\begin{enumerate}
+\item \textbf{FI-III-3-E1.} For $\Gamma=\mathbb Z_4\subset SU(2)$ with
+weights $(1,-1)$, order $R_0,R_1,R_2,R_3$. Compute the $4\times4$
+adjacency $a_{ij}$ and primitive regular dimension vector. Derive one
+row by a character average and verify $(2I-A)d=0$. Submit fields
+\texttt{adjacency} and \texttt{regular\_vector}.
+
+\item \textbf{FI-III-3-E2.} For the sign action on the cover coordinates
+$(\xi_1,\xi_2)$, submit the exponent pairs of $U,V,W$ in that order,
+the coefficients of $UV$ and $W^2$ in the primitive relation whose $UV$
+coefficient is $+1$, and the normal degree of the exceptional curve.
+Locate the singular point and derive the degree from the overlap map.
+Submit \texttt{U\_exponents}, \texttt{V\_exponents},
+\texttt{W\_exponents}, \texttt{relation\_coefficients}, and
+\texttt{normal\_degree}.
+
+\item \textbf{FI-III-3-E3.} In the effective quotient of
+Section~\ref{FI-III-3-metric}, set $\zeta=3/2$, $t=1$, $p=0$.
+Compute $g_{t\bar t}$, $g_{p\bar p}$, area divided by $\pi$, the
+Eguchi--Hanson $a^2$, fiber period divided by $\pi$, and the order of
+the asymptotic link group. Use $ds^2=2g\,dz\,d\bar z$ and show the
+zero-section integral. Submit rational strings in fields
+\texttt{g\_t}, \texttt{g\_p}, \texttt{area\_over\_pi},
+\texttt{a\_squared}, \texttt{fiber\_period\_over\_pi}, and an integer
+in \texttt{boundary\_order}.
+
+\item \textbf{FI-III-3-E4.} For $\mathbb Z_2^2$ ordered
+$(00,10,01,11)$ and $\gamma(p,q)=X^pZ^q$, compute the $4\times4$
+factor-set table, $\beta(10,01)$, the irreducible projective-module
+dimension and number of inequivalent irreducibles. Explain how a
+coboundary changes a lift without changing $\beta$. Submit
+\texttt{factor\_table}, \texttt{beta\_gh},
+\texttt{projective\_irrep\_dimension}, and
+\texttt{projective\_irrep\_count}.
+
+\item \textbf{FI-III-3-E5.} For $\mathbb C^3/\mathbb Z_3$ with the
+declared $(1,1,1)$ weights, order nodes $R_0,R_1,R_2$ and compute the
+directed adjacency, primitive regular vector, and whether the adjacency
+is symmetric. Explain why this is not an ADE Cartan graph. Submit
+\texttt{adjacency}, \texttt{regular\_vector}, and \texttt{symmetric}.
+
+\item \textbf{FI-III-3-E6, written.} State BKR Theorem 1.2 with its
+standing hypotheses and distinguish its derived equivalence from both
+the affine $SU(2)$ representation graph and finite exceptional-curve
+graph. Then state the fixed-topology and marked-period limits of the
+attributed Kronheimer review. Explain why that restatement does not
+amount to a direct reading of the 1989 proofs. This task is written only.
+\end{enumerate}
+
+\section{Take-home message}
+\label{FI-III-3-takehome}
+
+\begin{keybox}{Take-home message}
+An orbifold group and its chosen linear action determine tensor-product
+arrows. For a nontrivial finite $SU(2)$ action the full graph is affine
+ADE, and the trivial irrep is its affine vertex. The minimal surface
+resolution instead has finite ADE exceptional curves. In the $A_1$
+example, the invariant cone $UV=W^2$ resolves to
+$\mathcal O_{\mathbb P^1}(-2)$; a positive effective quotient level gives
+its sphere area $2\pi\zeta$ and the Eguchi--Hanson scale $a^2=2\zeta$
+in our metric frame. Directed $SU(3)$ arrows, projective phases, the
+rank-two nilpotent cone, and derived equivalence answer different
+questions. Their common group or ADE vocabulary does not replace the
+hypotheses of each construction.
+\end{keybox}
+
+\section*{Status and sources}
+\addcontentsline{toc}{section}{Status and sources}
+\markboth{Status and sources}{Status and sources}
+
+Sections~\ref{FI-III-3-characters} and \ref{FI-III-3-affine} derive the
+cyclic character sums, tensor adjacency and dimension vectors under the
+declared actions \ec{MATH}. The general affine ADE identification for
+nontrivial finite $SU(2)$ subgroups is cited from
+\textcite[physical pp.~3--5, printed pp.~183--185]{FI_III_03_McKay1980} and
+\textcite[physical pp.~3--5]{FI_III_03_GSV1983}; no classification proof is given.
+The orbifold Chan--Paton use is a physical premise from
+\textcite[physical pp.~8--9, eqs.~(3.1)--(3.3); physical p.~13,
+eqs.~(4.1)--(4.5)]{FI_III_03_DouglasMoore1996} \ec{GEO-E}.
+The orbifold action and its projected quiver use the frame stated above.
+
+Section~\ref{FI-III-3-curves} computes the $A_1$ invariant ring,
+singular point, both resolution charts and normal degree \ec{MATH}.
+For general nontrivial finite $\Gamma\subset SL(2,\mathbb C)$, the
+nontrivial-irrep/curve pairing and off-diagonal intersections are
+\textcite[Theorem~2.2(i), physical p.~8, printed p.~415]{FI_III_03_GSV1983};
+the casewise $-2$ self-intersections are in
+\textcite[physical pp.~33--37, printed pp.~440--444]{FI_III_03_GSV1983}.
+The affine trivial node is not an exceptional curve. The flat trivial
+group lies outside this ADE statement.
+
+Section~\ref{FI-III-3-metric} derives the positive-level effective
+$\mathbb H^2/U(1)$ quotient potential, its full local Hessian and
+period \ec{MATH} in the Hermitian metric convention of Chapter~1.
+The physical orbifold/FI setting is
+\textcite[physical pp.~35--37, eqs.~(8.2)--(8.12)]{FI_III_03_DouglasMoore1996}
+\ec{GEO-E}. The free triholomorphic quotient principle is
+\textcite[Theorem~3.2, printed p.~549]{FI_III_03_HKLR1987}; its original online
+scan was read but has no local file hash. The radial metric, smooth
+$2\pi$ Euler-fiber period, bolt and $S^3/\mathbb Z_2$ asymptotics are
+\textcite[physical pp.~4, 9--11, eqs.~(2.2), (2.26), (2.31),
+(2.37)--(2.41)]{FI_III_03_EguchiHanson1979}.
+The radial Hessian and coordinate change yield $r^2=2D$ and
+$a^2=2\zeta$ in the present units; the bolt area checks this map.
+The general ALE construction, fixed minimal-resolution
+topology and three marked Kähler-period classification are cited only
+through the explicit Kronheimer-attributed review in
+\textcite[Section~2.1, physical pp.~3--5]{FI_III_03_Yan2026} \ec{MATH}.
+The two 1989 Kronheimer originals have not been directly read; no page
+locator or proof claim is assigned to them. Yan's duplicated moment-map
+component and ineffective-group notation are corrected by the stated
+three-component and effective-group setup. A nonfree level lying on a
+root wall is a necessary implication, not a converse.
+
+Section~\ref{FI-III-3-su3} calculates the directed $(1,1,1)$ example
+\ec{MATH}. Section~\ref{FI-III-3-projective} calculates one factor set,
+its associativity, invariant commutator and simple-module count
+\ec{MATH}. The projective Chan--Paton premise is
+\textcite[physical pp.~3--5]{FI_III_03_Douglas1998}; the commuting-sector phase
+is \textcite[eq.~(2.2), physical p.~5]{FI_III_03_VafaWitten1995} \ec{GEO-E}.
+Section~\ref{FI-III-3-theorems} computes only the rank-two residue and
+nilpotent affine cone \ec{MATH}; full Nahm boundary dynamics is outside
+this chapter. BKR's irreducibility, crepant resolution and derived
+equivalence use its smooth quasiprojective, finite-automorphism,
+locally canonical-trivial and dimension-at-most-three hypotheses
+\textcite[Theorem~1.2, physical pp.~2--5]{FI_III_03_BKR2001} \ec{MATH}.
+No directed graph alone establishes that theorem or a full QFT
+identification. Downstream pointers are Chapters VI.2--VI.4, VI.6, VI.9,
+IX.4, IV.7 and V.6. Readers should now be able to compute cyclic
+tensor arrows, separate affine nodes from compact curves, reproduce
+the $A_1$ area calculation, detect an orientation or cocycle error, and
+state the scope of the cited theorems.
+
+\printbibliography[heading=subbibliography]

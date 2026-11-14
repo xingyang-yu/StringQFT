@@ -1,0 +1,1266 @@
+\chapter{Curves, surfaces, and the 5D prepotential}
+\label{GE-IX-C-2-chapter}
+
+\section{A particle and a string ask for different volumes}
+\label{GE-IX-C-2-entrance}
+
+An M2-brane wrapped on a compact curve is a particle in the five
+uncompactified spacetime directions. An M5-brane wrapped on a compact
+surface leaves a string. Their masses and tensions vary as the internal
+Kähler class changes. A resolved Calabi--Yau threefold therefore offers
+more than a diagram of a singularity: its curve and surface volumes are
+quantities that a 5D observer can in principle measure.
+
+The question of this chapter is how much of a gauge theory those volumes
+determine. We shall answer it in the smallest example that contains both
+kinds of object, the total space of the canonical bundle of
+$F_0=\mathbb P^1\times\mathbb P^1$. Its compact surface $S=F_0$ has two
+distinguished ruling curves. One will supply the $W$ particle of a pure
+$SU(2)$ gauge chamber; the surface will supply its primitive magnetic
+string. The second curve measures a background parameter. We first
+calculate their intersections on the compact surface, then choose the
+Kähler coordinates by requiring positive curve areas. This fixes the
+signs in the cubic prepotential. Differentiating that cubic will let us
+compare the particle mass, string tension and effective coupling in one
+frame. Finally we ask which geometric periods these measurements can
+reconstruct, and which information is lost when only the compact triple
+intersection is specified.
+
+We work in the local, resolved gauge chamber and use the Cartan generator
+$H=\operatorname{diag}(1,-1)$ of the selected $SU(2)$ description. Thus
+$\Phi=aH$ with $a\geq0$ and a root has value $2a$. The parameter $m_0$
+will be the inverse bare coupling in the prepotential normalization of
+Intriligator--Morrison--Seiberg. It is a background coordinate, not a
+second vector multiplet scalar. We use relative units in which the
+selected M2 curve period equals $m_W$ and the compact M5 area equals the
+primitive magnetic-string tension. Restoring absolute M2 and M5 action
+constants is a separate step. Nothing in the following intersection
+calculation performs the gravitational decoupling limit for us.
+Figure~\ref{GE-IX-C-2-fig-cycles} shows which cycles the branes wrap
+and how the background divisor meets the compact surface.
+
+\begin{figure}[t]
+\centering
+\resizebox{\linewidth}{!}{\input{chapter-XIII.2/figures/local_f0.tex}}
+\caption{The zero section $S$ of $X=\operatorname{Tot}(K_S)$ has ruling
+curves $B$ and $F$. An M2 on $F$ supplies the selected $W$ particle and an
+M5 on the whole compact surface supplies a magnetic string. The
+bundle projection is $\pi:X\to S$. The noncompact divisor
+$D=\pi^{-1}(F)$ meets $S$ along $F$; its coefficient is a background
+parameter. The drawing records incidences and brane
+dimensions, not a metric embedding of the total space.}
+\label{GE-IX-C-2-fig-cycles}
+\end{figure}
+
+\section{What a triple-intersection tensor can measure}
+\label{GE-IX-C-2-general}
+
+Before specializing to one surface, it helps to state the general
+algebra that makes an intersection calculation useful to a 5D
+observer. Suppose a smooth local Calabi--Yau threefold contains
+compact divisors $S_i$, $i=1,\ldots,r$, and chosen noncompact
+divisors $N_\alpha$. A formal divisor class can be expanded in
+coordinates $x^I$ as
+\begin{equation}
+ \mathcal A=\sum_{i=1}^{r}x^iS_i
+              +\sum_\alpha x^\alpha N_\alpha,\qquad
+ C_{IJK}=D_I\cdot D_J\cdot D_K.
+ \label{GE-IX-C-2-general-class}
+\end{equation}
+Here $D_I$ runs over the combined list of $S_i$ and $N_\alpha$,
+and $C_{IJK}$ is symmetric in all three indices. Compact-divisor
+coordinates are candidates for dynamical Coulomb directions; the
+noncompact coefficients are fixed masses or couplings in the local
+description. The magnetic string associated with $S_i$ responds to
+a Coulomb variation at fixed background.
+
+In coordinates and orientations for which the physical
+prepotential is represented by the cubic of $\mathcal A$, the
+algebraic relations are
+\begin{align}
+ \mathcal F_{\rm cubic}
+    &=\frac16 C_{IJK}x^Ix^Jx^K,\notag\\
+ \partial_i\mathcal F_{\rm cubic}
+    &=\frac12 C_{iJK}x^Jx^K,\qquad
+ \partial_i\partial_j\mathcal F_{\rm cubic}
+     =C_{ijK}x^K,\qquad
+ \partial_i\partial_j\partial_k\mathcal F_{\rm cubic}
+     =C_{ijk}.
+ \label{GE-IX-C-2-general-derivatives}
+\end{align}
+The first derivative is quadratic, as an area of a compact
+complex surface should be. The second is linear, as a 5D inverse
+gauge coupling should be. The third is an integer intersection
+number in an integral divisor basis. In the physical dictionary,
+the first derivative is a relative magnetic-string tension and
+the second is a vector kinetic matrix, subject to the orientation
+and normalization of the chosen Coulomb coordinates. These
+relations are especially useful because a suspected factor or
+sign error has to survive all three derivatives.
+
+Every triple product with at least one compact insertion can be
+computed by restricting the other two divisors to that compact
+surface. For example,
+\begin{equation}
+ S_iN_\alpha N_\beta
+   =\int_{S_i}(N_\alpha|_{S_i})(N_\beta|_{S_i}).
+ \label{GE-IX-C-2-general-restriction}
+\end{equation}
+By contrast, a product of three noncompact divisors has no
+intrinsic ordinary degree in a local space. One may choose a
+relative or compactified prescription, but the resulting
+background-only polynomial has zero derivative in every
+dynamical Coulomb direction. This statement assumes the
+noncompact divisor lifts and the physical coordinates have
+already been fixed. A change of lift can mix the names assigned
+to compact and background coefficients, as we calculate in
+Section~\ref{GE-IX-C-2-ambiguity}.
+
+For a single compact class and one background coordinate, this
+structure reduces to a useful diagnostic polynomial,
+\begin{equation}
+ \mathcal F(q;m)
+ =\frac{c}{6}q^3+\frac{\ell}{2}mq^2
+    +\frac{p}{2}m^2q+U(m).
+ \label{GE-IX-C-2-general-rankone}
+\end{equation}
+Here $c,\ell,p$ are compact-supported intersections in the
+chosen oriented divisor basis, while $U(m)$ depends on the
+noncompact prescription. Its observable derivatives are
+\begin{equation}
+ T(q;m)=\frac c2q^2+\ell mq+\frac p2m^2,\qquad
+ g(q;m)=cq+\ell m.
+ \label{GE-IX-C-2-general-rankone-derivatives}
+\end{equation}
+The local $F_0$ calculation will give
+$(c,\ell,p)=(8,2,0)$ in the oriented coordinates $(q,m)=(a,m_0)$.
+Putting these values into \eqref{GE-IX-C-2-general-rankone-derivatives}
+gives the target for that calculation:
+\begin{equation}
+ T(q;m)=\tfrac{8}{2}q^2+2mq+\tfrac{0}{2}m^2=4q^2+2mq,
+ \qquad g(q;m)=8q+2m.
+ \label{GE-IX-C-2-general-example}
+\end{equation}
+The $pm^2/2$ term vanishes, but $\ell mq$ survives in $T$.
+The background can therefore still change the Hessian. At $q=1$ and
+$m=3$, for example, $T=4+6=10$ and $g=8+6=14$.
+
+In mass units $[a]=[m_0]=1$ and $[\mathcal F]=3$. Hence
+$[\mathcal F_{aa}]=1$ for an inverse 5D gauge coupling and
+$[\mathcal F_a]=2$ for a string tension. The geometric periods
+and areas carry powers of length; M2 and M5 tensions convert them
+into physical units. Our identifications with $2a$ and
+$\mathcal F_a$ use relative units and do not fix those constants.
+
+\section{The compact cube from adjunction}
+\label{GE-IX-C-2-geometry}
+
+Why does a surface know a cubic coupling? A compact divisor in a
+threefold can meet itself three times. Before assigning a physical
+meaning to that number, we can calculate it entirely on the surface.
+Let $B$ and $F$ denote the homology classes of the two projections'
+fibers on $S=\mathbb P^1_B\times\mathbb P^1_F$. Their pairing is
+\begin{equation}
+ \begin{array}{c|cc}
+ \cdot&B&F\\ \hline
+ B&0&1\\ F&1&0
+ \end{array}.
+ \label{GE-IX-C-2-pairing}
+\end{equation}
+Both self-intersections vanish because two distinct fibers of either
+projection do not meet; a fiber of one projection meets a fiber of the
+other once. The product tangent bundle has
+$c_1(TS)=2B+2F$, so
+\begin{equation}
+ K_S=-2B-2F,\qquad
+ K_S^2=(-2B-2F)^2=8(B\cdot F)=8.
+ \label{GE-IX-C-2-canonical}
+\end{equation}
+This is a computation in the compact intersection ring. In
+particular, it needs no regularization at infinity.
+
+It is helpful to make the operation behind this small table explicit.
+A curve on a smooth surface is also a divisor there, so its homology
+class has a Poincar\'e-dual class in $H^2(S)$. We use $B$ and $F$ for
+these dual classes when taking products. If
+$L=\alpha B+\beta F$ is a divisor class and
+$C=pB+qF$ is a curve class, its degree on that curve is
+\begin{equation}
+ \deg(L|_C)=L\cdot C
+ =\alpha p B^2+(\alpha q+\beta p)BF+\beta q F^2
+ =\alpha q+\beta p.
+ \label{GE-IX-C-2-degree-rule}
+\end{equation}
+The coefficient of $B$ therefore measures a period on $F$, and the
+coefficient of $F$ measures a period on $B$. This exchange is a
+consequence of the intersection pairing. It matters whenever we read
+an area from a restricted divisor class.
+
+
+Now take $X=\operatorname{Tot}(K_S)$ and identify $S$ with its zero
+section. The normal line bundle of the zero section is $K_S$. The same
+statement follows from adjunction:
+\begin{equation}
+ K_S=(K_X+S)|_S=S|_S,\qquad K_X\simeq\mathcal O_X.
+ \label{GE-IX-C-2-adjunction}
+\end{equation}
+Here $S|_S$ is a divisor class on the surface, while $S$ before the
+restriction is a divisor of the threefold. Restricting two copies of
+$S$ to the third one gives
+\begin{equation}
+ S^3=\int_S(S|_S)^2=K_S^2=8.
+ \label{GE-IX-C-2-cube}
+\end{equation}
+This use of adjunction is more informative than assigning the cubic
+coefficient from a known gauge-theory answer: it shows which geometric
+assumption carries the number.
+
+One can also read adjunction as a statement about line bundles.
+The divisor $S$ defines $\mathcal O_X(S)$, whose restriction to $S$
+is its normal bundle. Further restricting to a ruling curve gives
+\begin{equation}
+ \mathcal O_X(S)|_S\simeq K_S,\qquad
+ S\cdot F=\deg(K_S|_F)=(-2B-2F)\cdot F=-2.
+ \label{GE-IX-C-2-normal-degree}
+\end{equation}
+Thus the same negative normal degree appears when a compact divisor
+meets a ruling curve. The positive compact cube arises by taking
+\emph{two} restrictions of that divisor, not by making the normal
+degree positive:
+\begin{equation}
+ \int_S(-2B-2F)(-2B-2F)
+ =4\int_S B^2+8\int_S BF+4\int_S F^2=8.
+ \label{GE-IX-C-2-cube-expanded}
+\end{equation}
+A negative divisor--curve intersection and a positive triple
+self-intersection are therefore consistent. They are different
+operations in the same intersection ring.
+
+
+The full prepotential also needs a mixed intersection with a
+noncompact divisor. Let $\pi:X\to S$ be the bundle projection and choose
+$D=\pi^{-1}(F)$. It is the total space of the canonical line over the
+curve $F$, hence is noncompact, and
+\begin{equation}
+ D|_S=F,\qquad
+ S^2D=K_S\cdot F=-2,\qquad
+ SD^2=F^2=0.
+ \label{GE-IX-C-2-mixed}
+\end{equation}
+For the mixed product, restrict the two non-distinguished
+insertions to the compact surface first:
+\begin{align}
+ S^2D&=\int_S (S|_S)(D|_S)
+       =\int_S(-2B-2F)F=-2,\notag\\
+ SD^2&=\int_S(D|_S)^2=\int_S F^2=0.
+ \label{GE-IX-C-2-mixed-expanded}
+\end{align}
+Equivalently, $S^2D$ is the degree of the normal bundle on
+$S\cap D=F$. It is not a product of three curve classes on the
+surface. Restriction turns a triple product in the threefold into a
+pairing of two divisor classes on the surface.
+
+For practice, let $P=\alpha S+\beta D$ and
+$Q=\gamma S+\delta D$. The whole compact-supported bilinear
+calculation is
+\begin{align}
+ SPQ
+ &=\int_S(\alpha K_S+\beta F)(\gamma K_S+\delta F)\notag\\
+ &=8\alpha\gamma-2(\alpha\delta+\beta\gamma).
+ \label{GE-IX-C-2-bilinear-example}
+\end{align}
+For $P=S+D$ and $Q=2S-D$, this gives
+$SPQ=16-2(-1+2)=14$. Expanding the threefold product gives
+$2S^3+S^2D-SD^2=16-2=14$ as well. The two routes use the
+same compact pairing and require no choice of $D^3$.
+Choosing $\pi^{-1}(B)$ instead would
+exchange the roles of the rulings. The abstract surface is symmetric
+under that exchange, but a gauge description must still say which
+curve is its root.
+
+As a quick test, replace $F$ in \eqref{GE-IX-C-2-mixed} by $B$. The result
+$S^2\pi^{-1}(B)=-2$ survives, whereas the identity of the curve whose
+period is held fixed changes. This is why a table of triple
+intersections without a curve basis cannot yet specify the Coulomb
+coordinate.
+
+One triple product is deliberately absent from
+\eqref{GE-IX-C-2-cube}--\eqref{GE-IX-C-2-mixed}: $D^3$. Three noncompact
+divisors do not have an intrinsic ordinary finite intersection degree
+in this local threefold. A compactification, relative intersection
+scheme, or equivariant prescription can provide a value, but that value
+belongs to the chosen prescription. We shall see exactly which
+field-theory terms are insensitive to it.
+
+\section{A positive Kähler class and a signed divisor coordinate}
+\label{GE-IX-C-2-map}
+
+Which curve should have mass $2a$? The answer fixes the sign before we
+expand any cubic. The compact divisor restricts negatively:
+$S|_S=K_S=-2B-2F$. A positive coefficient multiplying $S$ therefore
+has negative intersection with both ruling curves. In the convention
+used below, the genuine positive Kähler class on compact curves is
+\begin{equation}
+ \omega=-aS+m_0D,\qquad
+ \omega|_S=-aK_S+m_0F
+          =2aB+(m_0+2a)F.
+ \label{GE-IX-C-2-omega}
+\end{equation}
+Its two ruling periods are
+\begin{equation}
+ t_F:=\omega\cdot F=2a,\qquad
+ t_B:=\omega\cdot B=m_0+2a.
+ \label{GE-IX-C-2-periods}
+\end{equation}
+Consequently the positive-area chamber is
+$a>0$ and $m_0+2a>0$. The slice $m_0\geq0$ has nonnegative inverse bare
+coupling. A hierarchy $m_0\gg a$ provides a weakly
+coupled gauge description at the $W$ scale.
+
+The class $F$ is our selected $W$ curve. Its intersection with the
+compact divisor gives the $A_1$ Cartan entry,
+\begin{equation}
+ -S\cdot F=-K_S\cdot F=2.
+ \label{GE-IX-C-2-cartan}
+\end{equation}
+An M2 on $F$ has mass proportional to $t_F=2a$. In the stated relative
+particle unit this is $m_W=2a$, exactly the root value of
+$\Phi=aH$. The second curve has period $m_0+2a$. Subtracting the
+$W$ period gives the background coordinate:
+\begin{equation}
+ m_0=t_B-t_F.
+ \label{GE-IX-C-2-mzero}
+\end{equation}
+This equation defines the geometric lift of the inverse coupling in
+our chosen divisor basis. It is not an arbitrary identification
+invented after the prepotential has been expanded.
+
+The periods can be organized by their Coulomb and background
+coefficients. For any curve class $C$, define the intersection
+coefficients
+\begin{equation}
+ q_C=-S\cdot C,\qquad b_C=D\cdot C.
+ \label{GE-IX-C-2-charge-definition}
+\end{equation}
+We call $q_C$ its \emph{Coulomb-period coefficient} and $b_C$ its
+\emph{background-period coefficient}. Their role follows directly
+from the chosen Kähler class:
+\begin{equation}
+ t_C=\omega\cdot C
+     =-a(S\cdot C)+m_0(D\cdot C)
+     =q_C a+b_Cm_0.
+ \label{GE-IX-C-2-charge-period}
+\end{equation}
+At fixed $m_0$, the period slope is therefore $\partial_a t_C=q_C$.
+For the selected root curve $F$, the coefficient $q_F=2$ agrees
+with the physical electric charge in our stated Cartan frame, and
+$t_F=2a$ gives its relative M2 particle mass. Interpreting $q_C$
+as an electric charge for a general wrapped class would additionally
+require its gauge-field reduction and M2 coupling dictionary. Here
+we compute the period coefficients for general $C$ and keep the
+physical charge comparison to the selected root.
+
+For the two ruling curves the four required intersections are
+\begin{equation}
+ \begin{array}{c|rr|rr|c}
+ C&S\cdot C&D\cdot C&q_C&b_C&t_C\\ \hline
+ F&-2&0&2&0&2a\\
+ B&-2&1&2&1&m_0+2a
+ \end{array}.
+ \label{GE-IX-C-2-charge-table}
+\end{equation}
+The Coulomb-period coefficients of $B$ and $F$ coincide, but the
+period of $B$ has an additional background contribution. This explains
+why the two curves can have different areas without supplying two
+independent Coulomb scalars. The period includes both coefficients
+and the values of the parameters; its slope alone does not determine
+its value.
+
+We can repeat the calculation for an effective class
+$C=pB+qF$, with $p,q\geq0$. Linearity gives
+\begin{equation}
+ q_C=2(p+q),\qquad b_C=p,\qquad
+ t_C=p(m_0+2a)+q(2a).
+ \label{GE-IX-C-2-effective-class}
+\end{equation}
+For example, $B+2F$ has period $m_0+6a$ and Coulomb-period
+coefficient $6$.
+At $(a,m_0)=(1,3)$ its period is $9=5+2\cdot2$.
+The same intersection rule thus determines periods for other classes
+in this surface. It does not assert that every
+effective class yields a distinct stable one-particle BPS state.
+Deciding whether a representative is irreducible, and whether the
+wrapped configuration is a bound state, requires additional information.
+
+
+The compact surface area provides an independent check on the same
+map. For the restricted positive Kähler class
+$\omega|_S=2aB+(m_0+2a)F$,
+\begin{equation}
+ \operatorname{vol}_{\omega}(S)
+   =\frac12\int_S(\omega|_S)^2
+   =\frac12\,2(2a)(m_0+2a)
+   =2m_0a+4a^2.
+ \label{GE-IX-C-2-area}
+\end{equation}
+This calculation uses only the compact surface ring. It can be
+checked before knowing any prepotential. Write
+$u=t_F$, $v=t_B$, so $\omega|_S=uB+vF$. Then
+\begin{equation}
+ \frac12\int_S(uB+vF)^2=uv,\qquad
+ \operatorname{vol}_{\omega}(S)=t_Ft_B.
+ \label{GE-IX-C-2-product-area}
+\end{equation}
+Both rulings are needed: a surface area is quadratic in curve periods.
+At fixed $m_0$, a Coulomb displacement $a\mapsto a+\epsilon$
+changes both periods by $2\epsilon$. The direct geometric area change
+is consequently
+\begin{align}
+ \Delta\operatorname{vol}(S)
+ &=(t_F+2\epsilon)(t_B+2\epsilon)-t_Ft_B\notag\\
+ &=2(t_F+t_B)\epsilon+4\epsilon^2
+   =(2m_0+8a)\epsilon+4\epsilon^2.
+ \label{GE-IX-C-2-finite-area-change}
+\end{align}
+For $a=1$, $m_0=3$, and $\epsilon=1/2$, the area grows from
+$2\cdot5=10$ to $3\cdot6=18$. Its initial slope is $14$.
+Later the Hessian of the cubic will reproduce this slope; here it
+has been found without differentiating that cubic.
+
+The factor $1/2$ comes from the Kähler volume form on a complex
+surface. At $m_0=0$ both ruling periods are $2a$ and the area is
+$4a^2$. A sign-flipped restriction would make one of the wrapped
+particle masses negative and could not describe this positive chamber.
+
+It is useful to introduce the \emph{formal signed class}
+\begin{equation}
+ A=-\omega=aS-m_0D.
+ \label{GE-IX-C-2-formal}
+\end{equation}
+This is the compact-divisor coordinate in which the algebraic cubic
+is written with a positive $S^3$ coefficient. It is not the positive
+Kähler class. In particular $A\cdot F=-2a$, and a curve volume is
+$-\!A\cdot F$. The surface area has no such minus sign because
+$A^2=\omega^2$. Keeping $A$ and $\omega$ separate resolves the
+apparently conflicting sign conventions that arise when one calls
+both of them $J$.
+
+There is one compact surface and hence one candidate normalizable
+Kähler degree of freedom in this local engineering description. The
+noncompact $D$ labels a background deformation. That distinction is
+part of the M-theory compactification dictionary: the finite
+intersection calculation by itself does not construct an
+$L^2$ harmonic representative, normalize its kinetic term, or
+demonstrate that bulk gravity decouples. We will use the dictionary in
+its toric, crepant-resolvable gauge-phase domain.
+
+\section{The cubic, effective metric, and magnetic string}
+\label{GE-IX-C-2-prepotential}
+
+The signed class now does the useful work. Expanding its cube while
+retaining only terms with at least one compact divisor gives
+\begin{align}
+ \frac16 A^3
+ &=\frac16\left(
+   a^3S^3-3a^2m_0S^2D+3am_0^2SD^2-m_0^3D^3
+   \right) \notag\\
+ &\equiv \frac16\left(8a^3+6m_0a^2\right)
+       =m_0a^2+\frac43a^3
+       \pmod{\text{background-only terms}}.
+ \label{GE-IX-C-2-cubic}
+\end{align}
+Because $SD^2=0$, the only undetermined contribution from $D^3$ is
+proportional to $m_0^3$ and has no $a$ derivative at fixed $m_0$.
+The cubic in \eqref{GE-IX-C-2-cubic} is therefore well defined as a
+function of the dynamical scalar up to a background polynomial, once
+the divisor lift and the curve-period definition
+\eqref{GE-IX-C-2-mzero} are fixed.
+
+The sign is worth checking rather than memorizing. If we wrote
+$+\omega^3/6$ and differentiated with respect to the positive physical
+$a$, the compact-dependent terms would be the negative of
+\eqref{GE-IX-C-2-cubic}. The correct derivative in the signed coordinate is
+\begin{equation}
+ \frac{\partial}{\partial a}\frac16A^3
+   =\frac12 A^2S
+   =\frac12 \omega^2S
+   =\operatorname{vol}_{\omega}(S).
+ \label{GE-IX-C-2-derivative-area}
+\end{equation}
+Thus the same sign choice that gives the positive $W$ mass also gives
+the positive compact-surface area. No absolute value is applied to
+the geometric cubic.
+
+The equality can be tested as two independent pieces of arithmetic.
+The compact tensor expansion gave
+$\mathcal F=m_0a^2+4a^3/3$, so at fixed $m_0$
+\begin{equation}
+ \left.\partial_a\mathcal F\right|_{m_0}
+ =m_0(2a)+\frac43(3a^2)=2m_0a+4a^2.
+ \label{GE-IX-C-2-direct-derivative}
+\end{equation}
+The surface computation instead squared $\omega|_S$ and integrated
+its $BF$ coefficient. Agreement tests both the cubic coefficients and
+the choice of derivative. At $a=1,m_0=3$ both calculations give $10$;
+using $+\omega^3/6$ would give $-10$ from its derivative, even though
+the actual area is $10$. The test would also detect dropping the
+$1/2!$ from the surface volume, which would incorrectly give $20$.
+
+The words ``at fixed $m_0$'' have geometric content. In the signed
+class they mean
+\begin{equation}
+ \left.\partial_a A\right|_{m_0}=S,\qquad
+ \left.\partial_a A^3\right|_{m_0}=3A^2S.
+ \label{GE-IX-C-2-fixed-background-insertion}
+\end{equation}
+One differentiation inserts precisely the primitive compact divisor.
+If the coefficient of $D$ changed during the differentiation, an
+additional insertion of $D$ would appear. Such a derivative would
+compare backgrounds as well as move along the Coulomb branch of one
+fixed theory. It would not measure the area of $S$ alone.
+
+
+The field-theory calculation supplies a stringent normalization
+comparison. In the IMS convention,
+$\operatorname{Tr}H^2=2$. The classical quadratic term is
+\begin{equation}
+ \frac{m_0}{2}\operatorname{Tr}(H^2)a^2=m_0a^2.
+ \label{GE-IX-C-2-ims-classical}
+\end{equation}
+The two roots evaluate to $+2a$ and $-2a$. In the chosen Weyl chamber
+$a\geq0$, their one-loop contribution is
+\begin{equation}
+ \frac1{12}\bigl(|2a|^3+|-2a|^3\bigr)
+   =\frac43a^3.
+ \label{GE-IX-C-2-ims-roots}
+\end{equation}
+Pure $SU(2)$ has no independent ordinary cubic Casimir term in this
+comparison. Equations \eqref{GE-IX-C-2-ims-classical} and
+\eqref{GE-IX-C-2-ims-roots} reproduce \eqref{GE-IX-C-2-cubic} term by term.
+They compare one protected gauge-phase function across two
+descriptions; they are not two independent demonstrations of a
+complete QFT equivalence.
+
+The first and second derivatives are the quantities most directly
+used in the 5D effective theory:
+\begin{align}
+ T_{\rm mag}^{\rm (rel)}
+  &=\mathcal F_a=2m_0a+4a^2
+    =\operatorname{vol}_{\omega}(S),\label{GE-IX-C-2-tension}\\
+ g_{aa}^{\rm IMS}
+  &=\mathcal F_{aa}=2m_0+8a.
+    \label{GE-IX-C-2-hessian}
+\end{align}
+Here $T_{\rm mag}^{\rm (rel)}$ is the tension of the string obtained
+from the primitive compact surface in the stipulated magnetic unit.
+The kinetic term can be written as
+$-\frac12g_{aa}^{\rm IMS}\partial_\mu a\,\partial^\mu a$ in this
+scalar normalization. The Hessian also gives the effective Abelian
+inverse coupling in the same frame. The conversion from geometry to these relative observables has two
+parts. A physical M2 mass multiplies a curve area by the M2 tension,
+while a physical wrapped-M5 string tension multiplies a surface volume
+by the M5 tension:
+\begin{equation}
+ M_C=T_{\mathrm{M2}}\int_C J_{\rm phys},\qquad
+ \tau_S=T_{\mathrm{M5}}\frac12\int_S J_{\rm phys}^2.
+ \label{GE-IX-C-2-absolute-versus-relative}
+\end{equation}
+Here $J_{\rm phys}$ carries geometric length units. We have chosen
+period and magnetic units so that the corresponding \emph{relative}
+quantities are $t_C$ and $\operatorname{vol}_{\omega}(S)$ in the
+IMS comparison. This convention does not set the two dimensionful
+brane tensions equal. Once the physical period conversion is selected,
+restoring an absolute string tension also requires the magnetic
+conversion factor. The equality $T_{\rm mag}^{\rm(rel)}=\mathcal F_a$
+uses the relative primitive unit already specified.
+
+Even within relative units, a coordinate rescaling changes a
+prepotential derivative. Suppose we prefer to use the particle mass
+itself as a coordinate, $z=2a$. Keep $m_0$ fixed. The same function is
+\begin{equation}
+ \widehat{\mathcal F}(z;m_0)
+ =\mathcal F(z/2;m_0)
+ =\frac{m_0z^2}{4}+\frac{z^3}{6}.
+ \label{GE-IX-C-2-root-coordinate-cubic}
+\end{equation}
+Its first derivative is only half the primitive string tension:
+\begin{equation}
+ \widehat{\mathcal F}_z
+ =\frac12\mathcal F_a,\qquad
+ \partial_z A=\frac12S,\qquad
+ T_{\rm mag}^{\rm(rel)}=2\widehat{\mathcal F}_z=m_0z+z^2.
+ \label{GE-IX-C-2-root-coordinate-tension}
+\end{equation}
+The factor comes from the divisor inserted by the derivative. The
+surface wrapped by the primitive string remains $S$, although the
+new coordinate derivative inserts $S/2$. Relabeling a scalar does not
+change which compact surface that string wraps.
+
+The kinetic term transforms at the same time. Since $da=dz/2$,
+\begin{equation}
+ g_{aa}^{\rm IMS}(da)^2
+  =g_{zz}(dz)^2,\qquad
+ g_{zz}=\frac14g_{aa}^{\rm IMS}
+  =\widehat{\mathcal F}_{zz}=\frac{m_0}{2}+z.
+ \label{GE-IX-C-2-root-coordinate-metric}
+\end{equation}
+For $a=1,m_0=3$, this coefficient is $7/2$ instead of $14$;
+the infinitesimal lengths are equal because $dz=2da$.
+In the Lie-algebra expression the same change reads
+$\Phi=z(H/2)$ and $\operatorname{Tr}(H/2)^2=1/2$.
+Its roots have values $\pm z$, so the IMS expression becomes
+\begin{equation}
+ \frac{m_0}{2}\operatorname{Tr}(H/2)^2z^2
+ +\frac1{12}\bigl(|z|^3+|-z|^3\bigr)
+ =\frac{m_0z^2}{4}+\frac{z^3}{6}\quad(z\geq0).
+ \label{GE-IX-C-2-root-coordinate-ims}
+\end{equation}
+This is a change of scalar normalization within the same local gauge
+calculation. It introduces no new electric lattice or global gauge-group
+choice. Both the period map and the primitive magnetic unit must be
+kept when comparing numbers between frames.
+
+The third derivative is
+$\mathcal F_{aaa}=8$, the compact triple intersection. Its meaning as
+an Abelian Chern--Simons coefficient depends on the chosen integral
+electric lattice and convention; $8$ does not determine the discrete
+$SU(2)$ theta choice.
+
+The surface and the Hessian test different aspects of the chamber.
+The string has positive tension when $a>0$ and $m_0+2a>0$; the
+Hessian is positive there because
+\begin{equation}
+ 2m_0+8a=2(m_0+2a)+4a>0.
+ \label{GE-IX-C-2-positivity}
+\end{equation}
+The converse fails at a boundary. At $m_0=-2a$ with $a>0$, the
+$B$ curve and the compact surface have zero area, while the Hessian
+remains $4a>0$. A positive scalar metric by itself has missed a
+tensionless geometric object.
+
+The metric has another direct consequence that can be checked without
+classifying the endpoint. Along a fixed-$m_0$ path with $m_0\geq0$,
+the relative scalar distance from $a=0$ to $a=a_*$ is
+\begin{equation}
+ L(a_*;m_0)
+ =\int_0^{a_*}\!\sqrt{2m_0+8x}\,dx
+ =\frac{(2m_0+8a_*)^{3/2}-(2m_0)^{3/2}}{12}.
+ \label{GE-IX-C-2-distance}
+\end{equation}
+For $m_0=0$ this reduces to
+$L(a_*;0)=\frac{4\sqrt2}{3}a_*^{3/2}$. The end $a_*\to0$
+is at finite distance in this one-scalar metric. The overall
+normalization of physical distance depends on the kinetic
+normalization already declared, and finite distance does not by
+itself identify the endpoint theory. This computation shows a
+different use of the Hessian: it controls how quickly a Coulomb
+coordinate is traversed, whereas the string tension measures the
+area of an entire surface.
+
+\section{Changing a background while watching the chamber}
+\label{GE-IX-C-2-variation}
+
+Holding $a$ fixed and changing $m_0$ gives a direct physical test of
+which parameter is a background. Let $m_0\mapsto m_0+\delta$ while
+remaining in the positive-area chamber. The two curve periods become
+\begin{equation}
+ t_F\mapsto t_F,\qquad t_B\mapsto t_B+\delta.
+ \label{GE-IX-C-2-period-variation}
+\end{equation}
+The root mass is unchanged. The surface area and effective metric
+instead respond linearly:
+\begin{equation}
+ \Delta T_{\rm mag}^{\rm (rel)}=2a\delta,\qquad
+ \Delta g_{aa}^{\rm IMS}=2\delta.
+ \label{GE-IX-C-2-background-variation}
+\end{equation}
+For example, at $a=1$, increasing $m_0$ from $3$ to $4$ gives
+\begin{equation}
+ (t_F,t_B,T_{\rm mag}^{\rm (rel)},g_{aa}^{\rm IMS}):
+ (2,5,10,14)\longmapsto(2,6,12,16).
+ \label{GE-IX-C-2-background-example}
+\end{equation}
+The unchanged first entry is the $W$ mass. The displacement changed
+the theory's coupling parameter without adding another dynamical
+Coulomb coordinate.
+
+\begin{figure}[t]
+\centering
+\resizebox{.91\linewidth}{!}{\input{chapter-XIII.2/figures/chamber.tex}}
+\caption{The positive local $F_0$ ruling-area region is to the right of
+$a=0$ and above $m_0=-2a$. Along a fixed effective-Hessian line
+$2m_0+8a=t$, the metric stays positive while the $B$ curve and
+compact surface can shrink. Here $T_S$ is the relative magnetic-string
+tension $T_{\rm mag}^{\rm (rel)}$ and $g_{\rm eff}^{-2}$ is the IMS
+Hessian $g_{aa}^{\rm IMS}$. The $m_0=0$ slice alone does not establish
+a UV fixed point.}
+\label{GE-IX-C-2-fig-chamber}
+\end{figure}
+
+The distinction between a Coulomb displacement and a background
+displacement can also be seen without referring to the divisor basis.
+Use the ruling periods as coordinates on the two-parameter family:
+\begin{equation}
+ u=t_F=2a,\qquad v=t_B=m_0+2a,\qquad
+ a=\frac u2,\quad m_0=v-u.
+ \label{GE-IX-C-2-period-plane}
+\end{equation}
+The open geometric chamber is the quadrant $u,v>0$; the
+nonnegative bare-coupling part has $v\geq u$. A Coulomb motion at fixed
+$m_0$ lies on a line $v-u=m_0$, with both periods changing equally.
+In particular, ``keep the second curve fixed'' is not the same
+instruction as ``keep the background fixed.''
+
+The representative cubic, now in these two periods, is
+\begin{equation}
+ \widetilde{\mathcal F}(u,v)
+ =(v-u)\frac{u^2}{4}+\frac{u^3}{6}
+ =\frac{u^2v}{4}-\frac{u^3}{12}.
+ \label{GE-IX-C-2-period-cubic}
+\end{equation}
+To extract a primitive tension we need the tangent that keeps
+$v-u$ fixed. The chain rule gives
+\begin{equation}
+ \left.\partial_a\right|_{m_0}
+   =2\partial_u+2\partial_v,\qquad
+ (2\partial_u+2\partial_v)\widetilde{\mathcal F}=uv
+       =\operatorname{vol}_{\omega}(S).
+ \label{GE-IX-C-2-period-tangent}
+\end{equation}
+The area derivative in the same direction is
+\begin{equation}
+ (2\partial_u+2\partial_v)(uv)=2(u+v)
+    =2m_0+8a=g_{aa}^{\rm IMS}.
+ \label{GE-IX-C-2-period-area-derivative}
+\end{equation}
+This reproduces the finite geometric area response of
+\eqref{GE-IX-C-2-finite-area-change}. No polynomial term depending
+only on $m_0=v-u$ can affect these derivatives, since
+$(\partial_u+\partial_v)(v-u)=0$.
+
+Now hold $v$ fixed while increasing $a$. The root period still obeys
+$u=2a$, but $m_0=v-2a$ changes. Substituting this condition before
+differentiating gives
+\begin{align}
+ \mathcal F(a;v-2a)&=va^2-\frac23a^3,\notag\\
+ \left.\frac{d\mathcal F}{da}\right|_v
+ &=2va-2a^2
+   =T_{\rm mag}^{\rm(rel)}-2a^2.
+ \label{GE-IX-C-2-wrong-held-period}
+\end{align}
+This derivative is mathematically correct for that path, but is not
+the primitive string tension. In the original variables it is
+$\mathcal F_a-2\mathcal F_{m_0}$, with
+$\mathcal F_{m_0}=a^2$ for our representative. If an arbitrary
+background polynomial were retained, the path derivative would also
+contain its change. A comparison that varies a background is sensitive
+to the chosen background representative; the fixed-background tension
+is insensitive to it.
+
+At $a=1,m_0=3$, we have $(u,v)=(2,5)$ and $T=10$.
+Increasing $a$ by $1/2$ at fixed $m_0$ gives $(3,6)$ and $T=18$;
+at fixed $v$ it instead gives $(3,5)$, $m_0=2$ and $T=15$.
+Figure~\ref{GE-IX-C-2-fig-period-paths} shows the different endpoints.
+The initial derivatives of the representative prepotential along the
+two paths are respectively $10$ and $8$. These are different questions
+asked of the same function, rather than a disagreement between a curve
+area and a surface area.
+
+\begin{figure}[t]
+\centering
+\input{chapter-XIII.2/figures/period_paths.tex}
+\caption{Two motions from the same positive-period point
+$P=(t_F,t_B)=(2,5)$. The blue path keeps the background
+$m_0=t_B-t_F=3$ fixed and ends at $Q=(3,6)$.
+The red path keeps $t_B=5$ fixed and ends at $R=(3,5)$, where
+$m_0=2$. Both paths increase $a$ by $1/2$. The product $t_Ft_B$
+is the compact-surface area at every point, so it becomes $18$ at
+$Q$ and $15$ at $R$, starting from $10$ at $P$.
+The diagonal grey line is $m_0=0$; the illustrated points all have
+positive bare inverse coupling.}
+\label{GE-IX-C-2-fig-period-paths}
+\end{figure}
+
+There is a sharper test in which the \emph{effective} Hessian is held
+fixed. Denote its positive value by $t$ and solve
+\eqref{GE-IX-C-2-hessian} for the background:
+\begin{equation}
+ m_0(a)=\frac t2-4a,\qquad
+ t_F=2a,\qquad t_B=\frac t2-2a,\qquad
+ T_{\rm mag}^{\rm (rel)}=ta-4a^2.
+ \label{GE-IX-C-2-fixed-metric}
+\end{equation}
+The positive-area interval is $0<a<t/4$. At its upper end $B$
+shrinks and the string becomes tensionless, even though
+$g_{aa}^{\rm IMS}=t$ is still strictly positive. For the concrete
+choice $t=8$, the point $(a,m_0)=(1,0)$ has
+$(t_F,t_B,T_{\rm mag})=(2,2,4)$; the point
+$(a,m_0)=(3/2,-2)$ has $(3,1,3)$. At $a=2$ the second
+curve and the surface reach zero area while the Hessian is still $8$.
+The latter point is a chamber boundary, not an interior smooth
+gauge vacuum. The intermediate point has positive geometric ruling
+areas, but its negative $m_0$ is not a weakly coupled bare gauge
+description; the continuation tests geometric positivity and the
+protected polynomial only.
+Figure~\ref{GE-IX-C-2-fig-chamber} shows where a fixed-Hessian line
+leaves the positive ruling-area chamber.
+
+On the simpler path with $m_0\geq0$ fixed and $a\to0^+$, the $W$
+mass and magnetic-string tension vanish, whereas the Hessian tends
+to $2m_0$. At $m_0=0$ the polynomial is purely cubic:
+$T_{\rm mag}^{\rm (rel)}=4a^2$ and
+$g_{aa}^{\rm IMS}=8a$. Equivalently, the curves and surface have the
+limiting behavior
+\begin{equation}
+ \begin{array}{c|ccc}
+ &t_F&t_B&T_{\rm mag}^{\rm (rel)}\\ \hline
+ m_0>0\text{ fixed},\ a\to0^+&2a&m_0+2a&2m_0a+O(a^2)\\
+ m_0=0,\ a\to0^+&2a&2a&4a^2
+ \end{array}.
+ \label{GE-IX-C-2-collapse-orders}
+\end{equation}
+Only the first ruling shrinks on the first path; both do on the second.
+These limits identify protected quantities that
+become small. Whether the singular point defines a particular UV
+fixed point also depends on the global geometry and physical
+decoupling data, which have not been extracted from this local cubic.
+
+\section{Can the observables reconstruct the two curve periods?}
+\label{GE-IX-C-2-reconstruction}
+
+The same relations can be read in reverse. Suppose that, within the
+selected pure $SU(2)$ chamber, one knows the $W$ mass $w$, the
+primitive relative string tension $T$, and the effective Hessian
+$g$. If the local $F_0$ description is correct, the first ruling
+period is $t_F=w$ and the area of the product surface is
+\begin{equation}
+  T=t_Ft_B=w\,t_B.
+  \label{GE-IX-C-2-observable-product}
+\end{equation}
+For $w>0$ this determines the other period:
+\begin{equation}
+ t_B=\frac{T}{w},\qquad
+ a=\frac w2,\qquad
+ m_0=t_B-t_F=\frac{T}{w}-w.
+ \label{GE-IX-C-2-observable-inverse}
+\end{equation}
+The inverse coupling is therefore inferred from a difference of
+periods after the $W$ normalization has been fixed. The formula also
+shows why a zero $W$ mass is a singular point for this reconstruction:
+one cannot divide by $w$ at the collapsing-curve boundary.
+
+The Hessian is then predicted rather than fitted. From
+\eqref{GE-IX-C-2-hessian} and \eqref{GE-IX-C-2-periods},
+\begin{equation}
+ g=2m_0+8a=2(t_F+t_B)
+   =2\left(w+\frac{T}{w}\right).
+ \label{GE-IX-C-2-observable-constraint}
+\end{equation}
+For example, if $w=2$ and $T=10$, the geometry requires
+$t_B=5$, $m_0=3$, and $g=14$. A measured Hessian of $13$ with the
+same $w$ and $T$ would contradict this \emph{particular} local-$F_0$
+parameter map; changing $D^3$ could not repair it, because $D^3$
+disappears from all three quantities. The conclusion is about
+protected gauge-chamber data. It does not claim that three
+observables identify an entire quantum field theory.
+
+There is also a differential version. At fixed background,
+\begin{equation}
+  \left.\frac{\partial T}{\partial a}\right|_{m_0}
+    =g,\qquad
+  dT=g\,da+w\,dm_0.
+  \label{GE-IX-C-2-tension-differential}
+\end{equation}
+The first equality is the prepotential relation between a magnetic
+string and the vector kinetic metric. The second says how a
+background displacement enters: its coefficient is precisely the
+$W$ period. It reproduces \eqref{GE-IX-C-2-background-variation}
+without treating $m_0$ as another dynamical scalar.
+
+The same differential tells us precisely where the inverse map fails.
+The Jacobian of the two observables with respect to the two parameters is
+\begin{equation}
+ \frac{\partial(w,T)}{\partial(a,m_0)}
+ =\begin{pmatrix}2&0\\g&w\end{pmatrix},\qquad
+ \det\frac{\partial(w,T)}{\partial(a,m_0)}=2w.
+ \label{GE-IX-C-2-observable-jacobian}
+\end{equation}
+It is invertible in the open chamber. At the worked point $w=2$,
+$T=10$, its determinant is $4$; a small change of either observable
+can therefore be translated into a unique parameter displacement.
+Differentiating the inverse formula makes that translation explicit:
+\begin{equation}
+ da=\frac12\,dw,\qquad
+ dm_0=\frac{dT}{w}-\left(1+\frac{T}{w^2}\right)dw.
+ \label{GE-IX-C-2-observable-inverse-differential}
+\end{equation}
+For instance, changing the tension at fixed nonzero $w$ changes only
+the background, by $dT/w$. Close to $w=0$ this inference becomes
+sensitive to a small error in the tension. To approach $a=0$ from
+inside the positive-area chamber at fixed finite $m_0$ requires
+$m_0\geq0$. Along any such path $(w,T)\to(0,0)$, so this limiting pair
+cannot distinguish backgrounds. The protected polynomial has limiting
+Hessian $g\to2m_0$, but the smooth Abelian description fails at the
+massless-$W$ wall.
+
+As a transfer example, take a nearby allowed pair of observables
+$w=3$ and $T=18$. The reconstruction gives
+\begin{equation}
+ t_B=\frac{18}{3}=6,\qquad a=\frac32,\qquad
+ m_0=6-3=3,\qquad g=2(3+6)=18.
+ \label{GE-IX-C-2-inverse-transfer}
+\end{equation}
+This is precisely the fixed-background endpoint $Q$ of
+Figure~\ref{GE-IX-C-2-fig-period-paths}. With the same $w=3$ but
+$T=15$, we would instead infer $t_B=5$, $m_0=2$, and $g=16$.
+The two equal $W$ masses do not fix the theory's coupling parameter.
+A surface measurement distinguishes the two backgrounds, while the
+Hessian checks the resulting geometric interpretation.
+
+
+\section{What changes with a divisor basis?}
+\label{GE-IX-C-2-ambiguity}
+
+An intersection tensor is useful only with a coordinate map. To see
+the issue, choose another noncompact divisor lift
+\begin{equation}
+ D'=D+\lambda S.
+ \label{GE-IX-C-2-shift}
+\end{equation}
+The same signed class is now
+\begin{equation}
+ A=aS-m_0D=a'S-m_0D',
+ \qquad a'=a+\lambda m_0.
+ \label{GE-IX-C-2-shift-coordinate}
+\end{equation}
+The coefficient $a'$ is generally \emph{not} the physical scalar
+defined by $m_W=2a$. Indeed, $D'|_S=F+\lambda K_S$ and
+\begin{equation}
+ m_W=-A\cdot F
+    =2(a'-\lambda m_0).
+ \label{GE-IX-C-2-shift-w}
+\end{equation}
+We can see the same point directly in the transformed intersection
+tensor. The compact cube stays $S^3=8$, but the mixed components
+become
+\begin{align}
+ S^2D'&=S^2D+\lambda S^3=-2+8\lambda,\notag\\
+ SD'^2&=SD^2+2\lambda S^2D+\lambda^2S^3
+       =-4\lambda+8\lambda^2.
+ \label{GE-IX-C-2-shift-tensor}
+\end{align}
+These changes follow from $D'=D+\lambda S$. If the original basis is
+integral, $\lambda\in\mathbb Z$ gives an integral change of basis.
+For $\lambda=1/2$ we work only in the rational span. In that example,
+$S^2D'=2$ while $SD'^2=0$. Reading the first number as if $a'$
+were still the root-normalized scalar would reverse the apparent
+sign of the quadratic coupling. The actual root period
+\eqref{GE-IX-C-2-shift-w} prevents that mistake.
+
+Choose the representative of \eqref{GE-IX-C-2-cubic} with
+$U(m_0)=0$ in the original coordinates. Substituting
+$a=a'-\lambda m_0$ gives
+\begin{align}
+ \mathcal F
+ &=m_0(a'-\lambda m_0)^2
+   +\frac43(a'-\lambda m_0)^3 \notag\\
+ &=\frac43a'^3+(1-4\lambda)m_0a'^2
+   +(4\lambda^2-2\lambda)m_0^2a'
+   +\left(\lambda^2-\frac43\lambda^3\right)m_0^3.
+ \label{GE-IX-C-2-basis-polynomial}
+\end{align}
+The mixed coefficients visibly change under a lift change. This is
+coordinate covariance, not a changed physical mass: one must
+transform the Coulomb coordinate and the W-period map together.
+
+The induced term proportional to $m_0^3$ is needed if we compare the
+\emph{same representative function} in the two coordinates. To see
+its geometric origin, temporarily assign $D^3=k$ in one chosen
+relative prescription. The transformed noncompact cube is then
+\begin{align}
+ D'^3&=D^3+3\lambda SD^2+3\lambda^2S^2D+\lambda^3S^3\notag\\
+ &=k-6\lambda^2+8\lambda^3.
+ \label{GE-IX-C-2-shift-noncompact-cube}
+\end{align}
+For $k=0$, its contribution to $A^3/6$ is
+$(\lambda^2-4\lambda^3/3)m_0^3$, exactly the last term of
+\eqref{GE-IX-C-2-basis-polynomial}. A choice $D^3=0$ in the old
+prescription does not also give $D'^3=0$ after this lift change.
+One can discard a background-only function after the comparison, but
+should not mistake that further choice for the coordinate change
+itself.
+
+Let
+$G(a',m_0)=\mathcal F(a'-\lambda m_0,m_0)$ denote the same
+representative. At fixed $m_0$, the old and new compact coordinates
+have identical increments: $da'=da$. The chain rule therefore yields
+\begin{equation}
+ G_{a'}=\mathcal F_a=T_{\rm mag}^{\rm(rel)},\qquad
+ G_{a'a'}=\mathcal F_{aa}=g_{aa}^{\rm IMS},\qquad
+ G_{a'a'a'}=8.
+ \label{GE-IX-C-2-lift-coulomb-chain}
+\end{equation}
+The expressions on the right are evaluated at
+$a=a'-\lambda m_0$. Explicitly,
+\begin{align}
+ G_{a'}&=4a'^2+(2-8\lambda)m_0a'
+                   +(4\lambda^2-2\lambda)m_0^2,\notag\\
+ G_{a'a'}&=8a'+(2-8\lambda)m_0.
+ \label{GE-IX-C-2-lift-explicit-derivatives}
+\end{align}
+Substitution of $a'=a+\lambda m_0$ reduces them to
+$4a^2+2m_0a$ and $8a+2m_0$. A term linear in $a'$ and quadratic
+in $m_0$ can appear in the new cubic even though $SD^2=0$ in the
+old lift. Its derivative is required for the area to stay unchanged.
+
+Background differentiation requires more care, because fixing $a'$
+is not fixing the physical root scalar $a$. The other chain-rule
+identities are
+\begin{align}
+ G_{m_0}&=\mathcal F_{m_0}-\lambda\mathcal F_a,\notag\\
+ G_{a'm_0}&=\mathcal F_{am_0}-\lambda\mathcal F_{aa},\notag\\
+ G_{m_0m_0}&=\mathcal F_{m_0m_0}
+            -2\lambda\mathcal F_{am_0}
+            +\lambda^2\mathcal F_{aa}.
+ \label{GE-IX-C-2-lift-background-chain}
+\end{align}
+These are algebraic derivatives on the two-parameter family, not the
+components of a kinetic matrix for an additional dynamical scalar.
+They tell us which direction was held fixed. To reproduce the earlier
+experiment that varied $m_0$ at fixed $a$, use
+\begin{equation}
+ \left.\partial_{m_0}\right|_a
+ =\left.\partial_{m_0}\right|_{a'}
+       +\lambda\left.\partial_{a'}\right|_{m_0},\qquad
+ G_{m_0}+\lambda G_{a'}=\mathcal F_{m_0}.
+ \label{GE-IX-C-2-lift-physical-background}
+\end{equation}
+The corresponding tension response is consequently
+\begin{equation}
+ \left(\partial_{m_0}+\lambda\partial_{a'}\right)G_{a'}
+ =G_{a'm_0}+\lambda G_{a'a'}=2a.
+ \label{GE-IX-C-2-lift-tension-response}
+\end{equation}
+This restores the coefficient of the fixed-$a$ background shift in
+\eqref{GE-IX-C-2-background-variation}.
+
+For a concrete integral lift, take $\lambda=1$. The point
+$(a,m_0)=(1,3)$ has new coordinate $a'=4$, and
+\begin{equation}
+ G(a',m_0)=\frac43a'^3-3m_0a'^2+2m_0^2a'-\frac13m_0^3.
+ \label{GE-IX-C-2-lift-numeric-polynomial}
+\end{equation}
+At $(a',m_0)=(4,3)$ this gives $G=13/3$, $G_{a'}=10$,
+and $G_{a'a'}=14$, agreeing with the original frame.
+But its background derivative at fixed $a'$ is $G_{m_0}=-9$,
+whereas at fixed $a$ it is
+\begin{equation}
+ G_{m_0}+G_{a'}=-9+10=1=\mathcal F_{m_0}.
+ \label{GE-IX-C-2-lift-numeric-chain}
+\end{equation}
+The difference has a simple geometric explanation: increasing $m_0$
+while holding $a'=4$ decreases $a=a'-m_0$, so the $W$ mass decreases.
+The old fixed-$a$ experiment instead keeps that mass constant and
+moves $a'$ along with $m_0$. The changed mixed coefficients describe
+these different coordinate directions on one and the same family.
+
+
+There is a narrower ambiguity even with the lift fixed. Assigning a
+prescription-dependent value $D^3=k$ adds
+$-km_0^3/6$ to \eqref{GE-IX-C-2-cubic}. At fixed $m_0$ it changes no
+derivative with respect to $a$. In contrast, changing the lift as in
+\eqref{GE-IX-C-2-shift} can put background parameters into the coefficient
+of $S$. One must not describe every noncompact ambiguity as a
+background-only constant before saying which physical coordinates
+are being held fixed.
+
+Finally, the compact cube does not identify a UV theory. The
+Hirzebruch surface $F_1$ also has $K^2=8$: with a section $E$ of
+$E^2=-1$ and a fiber $f$ with $f^2=0$, $E\cdot f=1$ and
+$K_{F_1}=-2E-3f$, so $K_{F_1}^2=8$. Yet $F_1$ has a
+$(-1)$-curve while the two generators of the $F_0$ Mori cone
+have square zero. The anticanonical degrees make the difference
+quantitative:
+\begin{equation}
+  -K_{F_0}\cdot B=-K_{F_0}\cdot F=2,\qquad
+  -K_{F_1}\cdot E=1,\quad
+  -K_{F_1}\cdot f=2.
+  \label{GE-IX-C-2-f1-counterexample}
+\end{equation}
+Thus even when both compact surfaces have cube $8$, their
+primitive curve areas on the $m_0=0$ compact ray need not have
+the same ratios. The curve chambers and possible contractions
+therefore carry information invisible to the one number $S^3$.
+It is still less reasonable to extract a global gauge group,
+discrete theta angle, or complete BPS spectrum from that number.
+Such questions need further geometric or physical input.
+
+\section{Exercises}
+\label{GE-IX-C-2-exercises}
+
+For Exercises 1--5, give exact polynomial answers. Use \texttt{a} for the Coulomb coordinate, \texttt{m} for
+$m_0$, and \texttt{d} for a parameter change or the basis-shift
+coefficient as specified. Write fractions in exact form, such as \texttt{4/3}.
+Use \path{benchmark/tasks.json} to find the question IDs and \path{benchmark/PROTOCOL.md} for submission. Include the derivation, with a complete written explanation for Exercise 6.
+
+\begin{enumerate}
+\item \textbf{Intersections to cubic (E1).}
+Using \eqref{GE-IX-C-2-pairing} and $D|_S=F$, calculate
+$S^3$, $S^2D$, and the compact-dependent prepotential.
+Submit \texttt{cube}, \texttt{mixed}, and
+\texttt{prepotential}.
+
+\item \textbf{Coupling displacement (E2).}
+Differentiate \eqref{GE-IX-C-2-cubic} to obtain its Hessian
+and primitive relative string tension. Then hold $a$ fixed and
+replace $m_0$ by $m_0+d$; find the changes of both quantities.
+Submit \texttt{hessian}, \texttt{tension},
+\texttt{delta\_hessian}, and \texttt{delta\_tension}.
+
+\item \textbf{The sign of the Kähler class (E3).}
+Start from the positive class $\omega=-aS+m_0D$.
+Compute its periods on $F$ and $B$. Give the compact-dependent
+polynomial obtained from the correct signed prescription
+$A^3/6=-\omega^3/6$, and the wrong-sign compact-dependent
+polynomial from $+\omega^3/6$. Submit \texttt{omega\_f},
+\texttt{omega\_b}, \texttt{physical\_from\_omega}, and
+\texttt{raw\_omega\_cubic}. Explain verbally why only one sign
+has the positive surface-area derivative.
+
+\item \textbf{Noncompact cubic (E4).}
+For illustration only, choose a relative prescription $D^3=1$.
+Expand $A^3/6$ and separate its compact-dependent part from
+the background-only part. Submit \texttt{compact\_dependent}
+and \texttt{background\_only}. Recalculate
+$\partial_a\mathcal F$ and say which part survives.
+
+\item \textbf{Change the divisor lift (E5).}
+Take $D'=D+dS$ and call the coefficient of $S$ in the
+new signed expansion $a'$; enter that coefficient as
+\texttt{a} in this exercise. Express the old physical scalar
+in terms of the new coefficient. Start with the representative of
+\eqref{GE-IX-C-2-cubic} with $U(m_0)=0$ and substitute $a=a'-dm_0$.
+Retain every generated term, including the background-only term in
+\eqref{GE-IX-C-2-basis-polynomial}. Give the resulting prepotential
+and the $W$ mass as functions of \texttt{a}, \texttt{m}, \texttt{d}. Submit
+\texttt{physical\_a}, \texttt{prepotential\_new},
+and \texttt{w\_mass\_new}. State why setting $m_W=2a'$
+would be a coordinate error.
+
+\item \textbf{Equal cubes (written E6).}
+Compute $K_{F_1}^2$ from its section and fiber pairing.
+Identify one geometric feature distinguishing $F_1$ from $F_0$
+that the equal cubes omit. Explain why this omission prevents
+the cube from identifying the UV completion or discrete gauge
+data.
+\end{enumerate}
+
+The following additional problems are written practice. They do not
+change the five graded submissions above.
+\begin{enumerate}
+\setcounter{enumi}{6}
+\item \textbf{A period and its coefficients.}
+For $C=2B+F$, compute $q_C$, $b_C$, and $t_C$.
+At fixed $m_0$, compare $\partial_a t_C$ with the Coulomb-period
+coefficient.
+Explain which extra question would have to be answered before
+calling this class a new stable BPS particle.
+
+\item \textbf{Choose the derivative before evaluating it.}
+At $(a,m_0)=(1,3)$, compute the initial area response to increasing
+$a$ while holding $m_0$ fixed, and while holding $t_B$ fixed.
+Then use $\widetilde{\mathcal F}(u,v)$ to compute the corresponding two first
+derivatives of the representative prepotential. Explain why the
+prepotential derivatives and the area derivatives have different units.
+
+\item \textbf{An integral lift.}
+Set $\lambda=1$ and use \eqref{GE-IX-C-2-lift-numeric-polynomial}.
+At $(a',m_0)=(4,3)$, calculate the tension response to $m_0$ first
+at fixed $a'$, then at fixed $a$. Account for their difference using
+the chain rule. Re-express the same primitive tension in the coordinate
+$z=2a$ and explain why $\widehat{\mathcal F}_z$ alone is insufficient.
+\end{enumerate}
+
+\begin{keybox}{Take-home message of this chapter}
+On local $F_0$, the compact surface and its two ruling curves give
+three linked observables: $m_W=2a$,
+$T_{\rm mag}^{\rm (rel)}=2m_0a+4a^2$, and
+$g_{aa}^{\rm IMS}=2m_0+8a$. Adjunction fixes the compact cube,
+but the physical polynomial also needs a signed Kähler-coordinate
+map and a fixed noncompact divisor lift. The protected gauge-phase
+data do not by themselves determine the singular UV theory.
+\end{keybox}
+
+\section*{Status and sources}
+\addcontentsline{toc}{section}{Status and sources}
+\noindent\textcolor{RoyalBlue}{\textsf{Section~\ref{GE-IX-C-2-entrance}: wrapped branes.}}
+The M2-particle and M5-string interpretation and the distinction
+between dynamical compact modes and noncompact backgrounds use the
+M-theory dictionary \ec{GEO-X} of
+\textcite[PDF pp.~12--14, eqs.~(2.6)--(2.15)]{Jefferson:2018irk}
+in the stated local gauge phase. Decoupling gravity and other coupled
+sectors remains a separate condition \ec{DEC}.
+
+\par\smallskip\noindent\textcolor{RoyalBlue}{\textsf{Section~\ref{GE-IX-C-2-general}: intersection derivatives.}}
+Equation~\eqref{GE-IX-C-2-general-derivatives} follows from the
+symmetric cubic \ec{MATH}. Its tension and kinetic interpretations
+use JKKV (2.9)--(2.12) \ec{GEO-X} in the chosen orientation.
+
+\par\smallskip\noindent\textcolor{RoyalBlue}{\textsf{Section~\ref{GE-IX-C-2-geometry}: compact intersections.}}
+The degree rule, ruling pairing, adjunction and the explicit restriction calculations give
+\eqref{GE-IX-C-2-cube} and \eqref{GE-IX-C-2-mixed} \ec{MATH}.
+An ordinary local degree for $D^3$ is not part of that calculation.
+
+\par\smallskip\noindent\textcolor{RoyalBlue}{\textsf{Section~\ref{GE-IX-C-2-map}: periods and sign.}}
+The periods and area in \eqref{GE-IX-C-2-periods} and
+\eqref{GE-IX-C-2-area} are computed from $\omega|_S$ \ec{MATH}.
+The period-coefficient table and effective-class periods follow by
+linearity of the same intersections. For general classes these are
+coefficient calculations, with no additional electric-charge dictionary
+or BPS-state inventory asserted.
+The root-fiber charge uses JKKV (2.15); its sign discussion at
+\textcite[PDF p.~16, eq.~(3.1) and following paragraph]{Jefferson:2018irk}
+motivates distinguishing $A$ from $\omega$ \ec{GEO-X}.
+For the area we use the $1/2!$ in JKKV (2.10), which the later
+signed-volume shorthand omits.
+
+\par\smallskip\noindent\textcolor{RoyalBlue}{\textsf{Section~\ref{GE-IX-C-2-prepotential}: IMS comparison.}}
+The cubic expansion, scalar distance, root-coordinate rescaling, and
+independent area/derivative comparison are calculations in the chosen
+coordinates \ec{MATH}. The factors in the absolute-versus-relative
+brane formulas recall the same wrapped-brane dictionary; their numerical
+action constants are not determined here. The trace form and root-minus-weight formula
+come from \textcite[PDF pp.~10--11, eq.~(2.22) and chamber discussion]{Intriligator:1997pq};
+\eqref{GE-IX-C-2-ims-classical}--\eqref{GE-IX-C-2-ims-roots} give our
+$SU(2)$ substitution. We use IMS's cubic root power; the inspected
+JKKV (2.2) prints $2$. The interpretation of
+\eqref{GE-IX-C-2-tension}--\eqref{GE-IX-C-2-hessian} uses JKKV
+(2.9)--(2.12) in the stated relative magnetic unit \ec{GEO-X}.
+The two cubics compare one protected function in a common gauge
+phase; they do not establish a complete equivalence or absolute M5 tension.
+
+\par\smallskip\noindent\textcolor{RoyalBlue}{\textsf{Section~\ref{GE-IX-C-2-variation}: paths and limits.}}
+Equations~\eqref{GE-IX-C-2-background-variation},
+\eqref{GE-IX-C-2-fixed-metric} and \eqref{GE-IX-C-2-collapse-orders}
+and the period-plane tangent calculation follow from the period and
+derivative formulas \ec{MATH}. In particular, fixed $t_B$ and fixed
+$m_0$ are different paths on the same two-parameter family. The
+collapse rates do not settle the decoupling or UV question \ec{DEC}.
+
+\par\smallskip\noindent\textcolor{RoyalBlue}{\textsf{Section~\ref{GE-IX-C-2-reconstruction}: inverse map.}}
+Equation~\eqref{GE-IX-C-2-observable-inverse} and the Jacobian
+\eqref{GE-IX-C-2-observable-jacobian} are algebra in the same
+period and tension frame \ec{MATH}; they do not introduce a new
+brane dictionary.
+
+\par\smallskip\noindent\textcolor{RoyalBlue}{\textsf{Section~\ref{GE-IX-C-2-ambiguity}: lift and equal cubes.}}
+Equations~\eqref{GE-IX-C-2-shift-tensor} and
+\eqref{GE-IX-C-2-basis-polynomial} follow by changing the lift
+and coordinates, including the full fixed-background chain rule and
+the induced noncompact cube, \ec{MATH}. For the Hirzebruch canonical square
+and rank-one context of \eqref{GE-IX-C-2-f1-counterexample}, see
+\textcite[PDF pp.~32--33, especially eq.~(4.5)]{Jefferson:2018irk}.
+The local calculation does not determine a UV SCFT, complete BPS
+spectrum, global gauge choice or discrete theta angle.
+
+\printbibliography[heading=subbibliography]

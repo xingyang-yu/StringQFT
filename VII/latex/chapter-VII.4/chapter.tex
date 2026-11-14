@@ -1,0 +1,993 @@
+\chapter{The NS5--D5 picture: brane tilings from T-duality}
+\label{ch:VI4-ns5d5}
+
+\section{Why the dimer is not just a drawing}
+\label{sec:VI4-intro}
+
+The last chapter introduced the brane tiling as a bipartite graph on a two-torus and showed it
+encodes a quiver and a superpotential at once: faces are gauge nodes, edges are bifundamentals,
+the two colours of node are the two signs of the superpotential terms. It was a remarkably
+efficient piece of calculation. But efficiency is not the same as necessity, and a reasonable
+reader leaves Chapter~3 with a question the combinatorics cannot answer on its own. Why this
+graph? A bipartite graph on $T^2$ is a drawing; one could draw a different one. What forces the
+dimer of a given toric singularity to be the dimer it is, rather than a convenient mnemonic that
+happens to reproduce the right quiver?
+
+This chapter answers that question through the Type IIB D5--NS5 realization of a
+chosen toric phase. Two transverse T-dualities take the D3 stack to D5-branes,
+while the degeneration of the toric fibre is represented by an NS5-brane on a
+holomorphic curve. The branes explain why faces carry gauge fields and why
+intersections carry charged matter. To recover a bipartite graph one also chooses
+compatible brane contours and a projection that preserves their intersections.
+The curve's full angular image is a region, not itself a graph. Thus the physical
+construction explains the tiling without asserting that an arbitrary polynomial
+with the right Newton polygon uniquely determines it.
+
+\begin{keybox}{Take-home message of this chapter}
+Take a D3-brane probe of a toric Calabi--Yau threefold. The two-circle duality
+relates it to a Type IIB D5--NS5 system, with the NS5 wrapping
+$\Sigma=\{P(z,w)=0\}$. In a compatible brane-tiling phase, D5 regions carry
+gauge factors, open strings at adjacent regions carry chiral matter, and oriented
+junctions encode signed superpotential monomials. The Newton polygon fixes the
+asymptotic winding directions. The coefficients, the brane contours and their
+faithful projection are further data.
+
+\end{keybox}
+
+A correctness warning belongs at the very start, because it is the single most common error about
+this construction. The configuration is \emph{Type IIB}. The D5-brane is a Type IIB object, and
+two T-dualities of a Type IIB setup return Type IIB, because each T-duality exchanges IIA and IIB
+and an even number of them is the identity on the string theory. A reader who has met NS5--brane
+constructions in the Type IIA Hanany--Witten language must resist importing it here: there are no
+Type IIA D6--branes wrapping a curve, no Type IIA NS5 spanning a fixed set of directions; this is a
+Type IIB D5--NS5 system. Stating this once, sharply, guards the rest of the chapter.
+
+\begin{keybox}{Type IIB, not Type IIA (do not confuse)}
+The brane tiling lives in \emph{Type IIB}. The chain of reasoning: the D3-brane probe is a Type IIB
+object; each T-duality flips the type IIA$\leftrightarrow$IIB; two T-dualities flip it twice, back
+to IIB; and the resulting D5-brane is a Type IIB brane, as it must be. The frequent claim that the
+dimer is ``a Type IIA picture'' is wrong, and so is the looser claim that it is ``just a drawing.''
+Its graph describes a compatible Type IIB D5--NS5 phase. The required contour and projection data matter as well as the curve.
+\end{keybox}
+
+The chapter develops one main line and names one alternative. The main line is the T-duality route:
+follow the D-brane dimensions through two T-dualities, identify the end configuration, and read the
+tiling off the projected NS5 curve. The alternative, named but not re-derived, is the
+mirror-symmetry route, in which suitable contours on the mirror curve recover the tiling; it
+recovers the chosen tiling with suitable brane contours and is cited as an alternative construction.
+
+One boundary is worth fixing before starting. T-duality is used here as a \emph{map between brane
+configurations}: the rule that a $\mathrm{D}p$ transverse to a circle becomes a $\mathrm{D}(p+1)$
+and that the toric degeneration becomes an NS5. The worldsheet derivation of that rule, the Buscher
+transformation of the background fields, belongs to the foundations and is cited, not reproved. The
+amoeba and coamoeba of the curve $\Sigma$, and the holomorphic-curve technology that makes the
+projection precise, are named as the relevant mathematics and routed likewise. What this chapter
+computes is the dimension and type sequence and the curve geometry in explicit examples.
+The physical duality and the faithful projection of the chosen brane contours remain imported premises.
+
+The plan is: the setup inherited from Chapters~1--2 and the toric $T^2$ one T-dualizes along
+(\S\ref{sec:VI4-setup}); the two T-dualities and the brane dictionary, with the dimension and type
+calculation (\S\ref{sec:VI4-tduality}); the NS5 holomorphic curve, its Newton polygon, and the
+careful relation to the Kasteleyn determinant (\S\ref{sec:VI4-curve}); the tiling as the skeleton
+of the projected curve, with faces, edges, and nodes read off the coamoeba
+(\S\ref{sec:VI4-projection}); the three-way identification of zig-zags, NS5 legs, and
+$(p,q)$-web legs (\S\ref{sec:VI4-zigzag}); the conifold and $\mathbb{C}^3$ worked anchors, with
+$dP_0$ named (\S\ref{sec:VI4-examples}); the mirror route as a one-paragraph cross-reference
+(\S\ref{sec:VI4-mirror}); and the closing map of what was constructed and what is deferred
+(\S\ref{sec:VI4-gap}).
+
+\section{The setup: a D3 probe and the toric two-torus}
+\label{sec:VI4-setup}
+
+The starting point is the configuration of Chapters~1 and~2, taken as given. A toric Calabi--Yau
+threefold cone $X$ is encoded by its toric diagram, a convex lattice polygon $\Delta\subset
+\mathbb{Z}^2$, and a stack of $N$ D3-branes sits at the tip of the cone, filling the four flat
+directions $\mathbb{R}^{1,3}$ and pointlike in the six transverse directions of $X$. The
+worldvolume theory is the $\mathcal{N}{=}1$ quiver gauge theory built in those chapters: gauge
+group the product of unitary factors over the faces,
+\begin{equation}
+\label{eq:VI4-gauge}
+\prod_{a} U(N_a),\qquad N_a=N\ \text{for the regular brane},
+\end{equation}
+bifundamentals on the arrows, and a toric superpotential whose terms are signed closed loops. The
+construction outputs the unitary factors; the interacting sector and the baryonic symmetries are
+read off as in Chapter~1, and we never write the gauge group as a bare $SU$.
+
+What this chapter adds is a change of duality frame, and for that the relevant feature of $X$ is its
+torus fibration. A toric threefold cone carries a $T^2\times\mathbb{R}$ fibration over a
+three-dimensional base, the $T^2$ being the orbits of the two toric $U(1)$ isometries that act on
+the fibres. Away from the degeneration locus the fibre is a smooth two-torus; over special loci one
+or the other cycle of the $T^2$ pinches, and the way the cycles pinch over the boundary of the base
+is exactly the combinatorial data the toric diagram records. It is along the two independent cycles
+of this $T^2$ that we will T-dualize. Schematically,
+\begin{equation}
+\label{eq:VI4-fibration}
+X\ \simeq\ \bigl(T^2\times\mathbb{R}\bigr)\ \text{fibred over a 3d base},\qquad
+T^2=\{\text{orbits of the two toric }U(1)\text{'s}\},
+\end{equation}
+with the fibre degenerating over the locus dual to the polygon. For a generic Calabi--Yau threefold probe the common supersymmetry is four real
+supercharges, or $\mathcal{N}{=}1$ in four dimensions. A Calabi--Yau condition does
+not exclude enhancement: the flat $\mathbb{C}^3$ D3 theory has sixteen supercharges
+and $\mathcal{N}{=}4$, written here in $\mathcal{N}{=}1$ multiplets. The two-circle
+construction retains the common four-supercharge description. Exact string
+T-duality preserves supersymmetry, but its realization as local Killing spinors
+in a dual background requires invariance along the dualized isometries. Neither
+the brane array nor the dimension count computes this spinor condition.
+
+For flat $\mathbb{C}^3$ the familiar moment-map base is the positive octant.
+That is the base of a $T^3$ fibration: a coordinate angle shrinks on each facet.
+It should not be identified with the base of the $T^2\times\mathbb{R}$ description
+in \eqref{eq:VI4-fibration}. The latter uses the two-dimensional subtorus that
+preserves the holomorphic three-form. For example, on coordinates $(x,y,t)$ of
+$\mathbb{C}^3$ it acts by
+$(x,y,t)\mapsto(e^{i\alpha}x,e^{i\beta}y,e^{-i(\alpha+\beta)}t)$.
+The product $xyt$ is invariant. This distinguishes the torus used in the brane
+construction from the entire toric $T^3$, while its degeneration data still
+lead to the triangle and its three external directions.
+
+\medskip\noindent\textbf{Why two circles and not three.}\enspace
+A toric Calabi--Yau threefold carries three angular $U(1)$ isometries, a $T^3$ moment-map fibration,
+and a reader meeting the construction may expect to T-dualize all three. The two-circle construction uses the kernel of the torus character by which
+the holomorphic three-form transforms. It therefore preserves that form and the
+common $\mathcal{N}{=}1$ supercharges. The remaining angular action includes the
+$R$ symmetry; on an irregular cone the Reeb flow need not even close to a circle.
+There is no universal splitting into this $T^2$ and a compact Reeb circle.
+Dualizing all three directions instead belongs to the mirror description, which
+has different branes. The two independent dual angles in the present description
+enter $(z,w)\in(\mathbb{C}^\ast)^2$.
+
+\medskip\noindent\textbf{What is reused and what is new.}\enspace
+The toric diagram, the $(p,q)$-web dual to it, the quiver, and the superpotential are all inputs
+here, built in Chapters~1, 2, and~3. The geometry of the fibration \eqref{eq:VI4-fibration}, in the
+precise sense of the metric and the special-Lagrangian structure, is part of the toric geometry
+routed to Part~I; this chapter uses only that the $T^2$ exists with two cycles and degenerates over
+the boundary of the base. Everything new in this chapter is the consequence of T-dualizing along
+those two cycles, to which we now turn.
+
+\section{The two T-dualities and the brane dictionary}
+\label{sec:VI4-tduality}
+
+T-duality along a circle acts on a D-brane by a simple rule of dimension. If the brane wraps the
+circle, T-duality removes that direction from the worldvolume and the brane loses a dimension; if
+the brane is transverse to the circle, sitting at a point on it, T-duality turns the dual winding
+into a worldvolume direction and the brane gains one. In symbols, for a $\mathrm{D}p$-brane and a
+circle it does not wrap,
+\begin{equation}
+\label{eq:VI4-Tdim}
+\mathrm{D}p\ \xrightarrow{\ T\text{ on a transverse circle}\ }\ \mathrm{D}(p+1),
+\end{equation}
+and the opposite, $\mathrm{D}p\to\mathrm{D}(p-1)$, if the brane wraps the circle. Alongside the
+dimension, T-duality flips the type of the string theory: a single T-duality maps Type IIA to Type
+IIB and back. We keep both pieces of calculation, because both carry physics, and the type
+calculation is what guards the Type IIB statement of the introduction.
+
+\medskip\noindent\textbf{The D3 becomes a D5.}\enspace
+The $N$ D3-branes sit at a point of the toric $T^2$, transverse to both of its cycles. T-dualize
+along the first cycle: the branes are transverse to it, so by \eqref{eq:VI4-Tdim} each $\mathrm{D}3$
+grows to a $\mathrm{D}4$, now wrapping the first dual cycle. T-dualize along the second cycle: the
+$\mathrm{D}4$ is still transverse to it, so it grows again, to a $\mathrm{D}5$ wrapping both dual
+cycles, that is, filling the dual $T^2$. The chain is
+\begin{equation}
+\label{eq:VI4-chain}
+\mathrm{D}3\ \xrightarrow{\ T_1\ }\ \mathrm{D}4\ \xrightarrow{\ T_2\ }\ \mathrm{D}5,
+\qquad 3\ \to\ 3+1\ \to\ 3+2=5,
+\end{equation}
+each step adding one to the dimension because the brane is transverse to the circle being dualized.
+At the end the $N$ branes fill $\mathbb{R}^{1,3}$ and the two cycles of the dual $T^2$: they are
+$N$ D5-branes wrapping $\mathbb{R}^{1,3}\times T^2$, spread out over the torus rather than localized
+at a point.
+
+\medskip\noindent\textbf{The type stays IIB.}\enspace
+Each of the two T-dualities flips the type, and two flips return the starting type. Writing the type
+as a parity that is unchanged by an even number of flips,
+\begin{equation}
+\label{eq:VI4-parity}
+\text{IIB}\ \xrightarrow{\ T_1\ }\ \text{IIA}\ \xrightarrow{\ T_2\ }\ \text{IIB},
+\qquad (\#\,T\text{-dualities})\bmod 2=2\bmod 2=0,
+\end{equation}
+so the end configuration is Type IIB, consistent with the D5-brane being a Type IIB object. This is
+the precise content of the introduction's warning: a Type IIA labeling would require an odd number
+of T-dualities, or a D5-brane in the wrong theory, and either is the dimension and type error under discussion. An odd
+chain, $\mathrm{D}3\to\mathrm{D}4$ alone, would land in Type IIA with a D4; a three-step chain would
+give a $\mathrm{D}6$ and again Type IIA. The toric $T^2$ has exactly two cycles, so exactly two
+T-dualities are performed, and the type is preserved.
+
+\medskip\noindent\textbf{The degeneration becomes an NS5.}\enspace
+The D-branes are not the whole story. The toric fibre degenerates over the boundary of the base,
+and that geometry T-dualizes into a brane as well. A locus where a cycle of the $T^2$ pinches is, in
+the T-dual frame, not a piece of geometry but an NS5-brane, the magnetic dual of the fundamental
+string and the natural partner of the D5 in Type IIB. A single NS5-brane appears. It wraps
+$\mathbb{R}^{1,3}$ and a two-real-dimensional surface $\Sigma$ inside the $(\mathbb{C}^\ast)^2$ of
+the dual torus angles and their radial partners, and that surface is a holomorphic curve. This
+$(\mathbb{C}^\ast)^2$ is not wholly transverse to the D5's: the D5's fill the angular $T^2$, while
+$\Sigma$ also runs in the radial directions, and the universally shared flat factor is $\mathbb{R}^{1,3}$; additional internal boundary intersections depend on the embedding. The
+next section makes $\Sigma$ precise; here we only
+record that the end configuration of the two T-dualities is
+\begin{equation}
+\label{eq:VI4-config}
+\boxed{\,N\ \mathrm{D5}\ \text{on}\ \mathbb{R}^{1,3}\times T^2\quad+\quad
+\text{one NS5 on}\ \mathbb{R}^{1,3}\times\Sigma\,}\qquad(\text{Type IIB}),
+\end{equation}
+with the D5 regions and NS5 embedding understood in the chosen brane-tiling limit. A smooth irreducible curve gives one connected NS5 component; reducible limits require a component analysis.
+Both branes share the four flat directions $\mathbb{R}^{1,3}$ where the gauge theory lives, and the imported duality identifies the
+low-energy theory with the same quiver, written in $\mathcal{N}{=}1$ language,
+\eqref{eq:VI4-gauge} as before, now realized on a D5--NS5 system. T-duality is a duality: it has
+changed the description, not the physics.
+
+\medskip\noindent\textbf{The brane array.}\enspace
+Since the whole construction is a statement about dimensions, it pays to tabulate which brane
+occupies which directions. Split the ten directions into the gauge-theory spacetime
+$\mathbb{R}^{1,3}$, the two angles $\theta_1,\theta_2$ of the toric $T^2$ that are dualized, the two
+logarithmic moduli $r_1,r_2$ that complete those angles to the $(\mathbb{C}^\ast)^2$ of the next section, and a
+remaining transverse $\mathbb{R}^2$. The two five-branes are then six-dimensional in the two ways a
+six-dimensional worldvolume can sit here,
+\begin{equation}
+\label{eq:VI4-dimcount}
+\dim(\mathrm{D}5)=\underbrace{4}_{\mathbb{R}^{1,3}}+\underbrace{2}_{T^2}=6 ,\qquad
+\dim(\mathrm{NS}5)=\underbrace{4}_{\mathbb{R}^{1,3}}+\underbrace{2}_{\Sigma}=6,
+\end{equation}
+The D5 fills $\mathbb{R}^{1,3}$ and the whole $T^2$. The NS5 fills $\mathbb{R}^{1,3}$ and the
+two-real-dimensional curve $\Sigma$ inside the $(\mathbb{C}^\ast)^2$. Their common flat factor is
+$\mathbb{R}^{1,3}$; the internal boundaries of D5 regions can lie on $\Sigma$. Table~\ref{tab:VI4-array} records the full occupation.
+
+\begin{table}[ht]
+\centering
+\small
+\setlength{\tabcolsep}{6pt}
+\begin{tabular}{lcccccc}
+\hline
+ & $\mathbb{R}^{1,3}$ & $\theta_1$ & $\theta_2$ & $r_1$ & $r_2$ & transverse $\mathbb{R}^2$\\
+\hline
+$N$ D3 (before) & $=$ & $\cdot$ & $\cdot$ & $\cdot$ & $\cdot$ & $\cdot$\\
+$N$ D5 (after)  & $=$ & $=$ & $=$ & $\cdot$ & $\cdot$ & $\cdot$\\
+one NS5 (after) & $=$ & \multicolumn{4}{c}{wraps $\Sigma\subset(\mathbb{C}^\ast)^2$} & $\cdot$\\
+\hline
+\end{tabular}
+\caption{The brane array before and after the two T-dualities. A filled direction is marked $=$ and a
+point is marked $\cdot$. The $N$ D3-branes (a point on the toric $T^2$) become $N$ D5-branes filling
+$\mathbb{R}^{1,3}$ and the dual $T^2=(\theta_1,\theta_2)$; the toric degeneration becomes one NS5
+wrapping $\mathbb{R}^{1,3}$ and the holomorphic curve $\Sigma$ inside the
+$(\mathbb{C}^\ast)^2=(\theta_1,\theta_2,r_1,r_2)$. Both five-branes are six-dimensional
+\eqref{eq:VI4-dimcount} and share $\mathbb{R}^{1,3}$, where the $\mathcal{N}{=}1$ quiver lives.}
+\label{tab:VI4-array}
+\end{table}
+
+\medskip\noindent\textbf{A note on what the dictionary is and is not.}\enspace
+The rule \eqref{eq:VI4-Tdim}, the type flip, and the statement that a pinching cycle T-dualizes to
+an NS5 are quoted from the foundations; they follow from the Buscher transformation of the
+background and the action of T-duality on Ramond--Ramond and Neveu--Schwarz charges, which are not
+reproved here. What this chapter does with the dictionary is exactly the dimension and type
+calculation of \eqref{eq:VI4-chain}--\eqref{eq:VI4-config}: count the dimensions, track the type,
+identify the branes. The finite dimension and parity calculations test consequences of the dictionary;
+they do not establish the physical duality.
+
+\medskip\noindent\textbf{Areas and gauge couplings.}\enspace
+The graph determines adjacency, not numerical gauge couplings. In a weakly
+curved D5 region $D_a$, with constant dilaton $e^\phi=g_s$, vanishing background
+two-form and flux, the quadratic D5 action gives
+\begin{equation}
+\label{eq:VI4-coupling}
+\frac{1}{g_{4,a}^2}=\frac{\operatorname{Area}(D_a)}{g_6^2},\qquad
+ g_6^2=(2\pi)^3g_s\alpha'.
+\end{equation}
+Indeed, the D5 tension without its dilaton factor is
+$T_5=(2\pi)^{-5}(\alpha')^{-3}$. The $F^2$ term of the DBI expansion has
+coefficient $T_5(2\pi\alpha')^2/(4g_s)$; integrating over $D_a$ gives
+\eqref{eq:VI4-coupling}. Here the action convention is $-\frac{1}{4g_6^2}\int\operatorname{Tr}F^2$.
+The area and $\alpha'$ both have dimensions of length squared, so the resulting
+four-dimensional coupling is dimensionless. With nonconstant fields the same
+expansion involves a metric and dilaton weighted integral, with further changes
+from flux and boundary effects. A schematic torus drawing supplies none of
+these continuous data, and \eqref{eq:VI4-coupling} is not an evaluation of a
+coupling in the singular NS5 core.
+
+\section{The NS5 holomorphic curve and its Newton polygon}
+\label{sec:VI4-curve}
+
+The single NS5-brane wraps a curve $\Sigma$ in the $(\mathbb{C}^\ast)^2$ formed by the two dual torus
+directions. This $(\mathbb{C}^\ast)^2$ is not transverse to the D5's: it contains the torus angles
+the D5's fill, and their common flat factor is $\mathbb{R}^{1,3}$. After the two
+T-dualities, the natural coordinates on it are a pair of $\mathbb{C}^\ast$ variables, the
+complexified versions of the two dual torus circles,
+\begin{equation}
+\label{eq:VI4-cstar}
+(z,w)\in(\mathbb{C}^\ast)^2,\qquad z=e^{r_1+i\theta_1},\ w=e^{r_2+i\theta_2},
+\end{equation}
+the dimensionless angles $\theta_1,\theta_2$ having period $2\pi$ and
+$r_1,r_2\in\mathbb{R}$ being dimensionless logarithmic moduli, not nonnegative
+physical radii. Physical lengths require an additional scale and metric. The curve the NS5 wraps is the zero locus of a single Laurent polynomial
+in these variables,
+\begin{equation}
+\label{eq:VI4-sigma}
+\Sigma=\{\,P(z,w)=0\,\}\subset(\mathbb{C}^\ast)^2,\qquad
+P(z,w)=\sum_{(m,n)\in\Delta\cap\mathbb{Z}^2} c_{mn}\,z^{m}w^{n},
+\end{equation}
+a sum of monomials whose exponent vectors $(m,n)$ are lattice points of the toric diagram $\Delta$.
+The polygon fixes the allowed exponents. Individual coefficients can vanish;
+we retain nonzero coefficients at every vertex so that the Newton polygon remains $\Delta$.
+
+\medskip\noindent\textbf{The Newton polygon is the toric diagram.}\enspace
+The set of exponent vectors of a Laurent polynomial is its support, and the convex hull of the
+support is its Newton polygon. For the NS5-curve polynomial \eqref{eq:VI4-sigma}, nonzero vertex coefficients ensure
+\begin{equation}
+\label{eq:VI4-newton}
+\mathrm{Newton}(P)=\mathrm{conv}\bigl(\mathrm{supp}\,P\bigr)=\Delta,
+\end{equation}
+the toric diagram itself. This is the central geometric fact of the section: the polynomial whose
+zero locus the NS5 wraps has the toric diagram as its Newton polygon. The asymptotic behaviour of
+$\Sigma$ at large $|z|,|w|$ is governed by the boundary edges of this polygon, and that is the
+origin of the curve's external legs, taken up in \S\ref{sec:VI4-zigzag}.
+
+\medskip\noindent\textbf{How an edge gives a leg.}\enspace
+The legs are not an extra postulate; one balance computation forces them from the boundary edges of
+$\Delta$. Write the curve in logarithmic coordinates $u=(\log|z|,\log|w|)$. A monomial
+$c_{mn}z^mw^n$, with exponent vector $\mathbf{m}=(m,n)$, has log-modulus
+$\mathbf{m}\cdot u+\log|c_{mn}|$. In a generic region of the $u$-plane one monomial dominates and
+$P\neq0$; the curve can run to infinity only along a locus where two monomials
+$\mathbf{m},\mathbf{m}'$ balance in modulus,
+\begin{equation}
+\label{eq:VI4-balance}
+\mathbf{m}\cdot u+\log|c_{\mathbf{m}}|\ \simeq\ \mathbf{m}'\cdot u+\log|c_{\mathbf{m}'}|
+\quad\Longrightarrow\quad (\mathbf{m}-\mathbf{m}')\cdot u=\text{const},
+\end{equation}
+an affine line normal to the difference vector $\mathbf{m}-\mathbf{m}'$. For a primitive edge, its two endpoint monomials control this limit. For an edge
+of lattice length $L>1$, all its edge monomials can remain of the same order.
+After removing a monomial factor, the edge restriction is a polynomial of degree
+$L$ in a primitive tangential monomial. If its $L$ roots are nonzero and distinct,
+it gives $L$ punctures with the same primitive outward normal. This derives the
+multiplicity without assuming that adjacent monomials dominate in pairs.
+Coincident roots change the boundary geometry and require a separate limit.
+
+\medskip\noindent\textbf{What the polygon counts.}\enspace
+Assume that $P$ is irreducible and nondegenerate with respect to $\Delta$: for
+every face $\tau$, including $\Delta$ itself, the equations
+$P_\tau=z\partial_zP_\tau=w\partial_wP_\tau=0$ have no common solution in
+$(\mathbb{C}^\ast)^2$. Then its smooth toric compactification has the genus
+below, and its transverse boundary intersections give the punctures. Under
+these hypotheses two integers are read directly off $\Delta$. The number of asymptotic legs is the number
+of primitive segments along the boundary $\partial\Delta$, and the genus of the smooth curve in its
+class is the number of interior lattice points,
+\begin{equation}
+\label{eq:VI4-genuslegs}
+\begin{gathered}
+\#\{\text{legs of }\Sigma\}=\#\{\text{primitive boundary segments of }\Delta\},\\
+g(\overline\Sigma)=\#\{\text{interior lattice points of }\Delta\},
+\end{gathered}
+\end{equation}
+the second a standard fact about a curve in the toric surface defined by $\Delta$. The conifold
+square and the $\mathbb{C}^3$ triangle have no interior point, so their NS5 curves are rational, of
+genus zero; the triangle of $dP_0$ has a single interior point, so its NS5 curve has genus one, the
+first sign of the compact divisor that distinguishes $dP_0$ from the conifold. Both counts return in
+the worked examples of \S\ref{sec:VI4-examples}.
+
+\medskip\noindent\textbf{The careful relation to the Kasteleyn determinant.}\enspace
+Chapter~3 produced, from the dimer, a characteristic polynomial $\det K(z,w)$ whose Newton polygon
+is also the toric diagram. It is tempting to declare $P=\det K$ outright, but that is more than the
+construction supports at this stage, and the precise statement is worth making. For a consistent tiling with suitable nonvanishing weights, the characteristic
+polynomial has the prescribed Newton polygon. Its coefficients depend on edge
+weights and their possible cancellations; the graph alone fixes neither the
+physical coefficients nor every occupied lattice point. The relation needed here is
+\begin{equation}
+\label{eq:VI4-supports}
+\mathrm{Newton}(P)\cong\mathrm{Newton}(\det K)\cong\Delta
+\quad(\text{up to }GL(2,\mathbb{Z})\text{ and translation}).
+\end{equation}
+Equality of convex hulls is weaker than equality of supports. For example,
+$z+w+(zw)^{-1}+c$ retains the local-$\mathbb{P}^2$ polygon when $c$ vanishes,
+although its support loses the interior lattice point. Its smooth members still
+have genus one. A Kasteleyn polynomial is a weighted representative, not a unique
+canonical physical curve. In particular, neither the Newton polygon nor a choice
+of unweighted determinant proves that its coamoeba recovers a chosen tiling.
+
+\section{The tiling as the skeleton of the projected curve}
+\label{sec:VI4-projection}
+
+The curve $\Sigma$ lives in $(\mathbb{C}^\ast)^2$, which is a $T^2$ (the angles $\theta_1,\theta_2$)
+times an $\mathbb{R}^2$ (the logarithmic moduli $r_1,r_2$). There are two natural projections, one onto each
+factor, and they carry the two pieces of toric data the volume has been using.
+
+The logarithmic projection is the \emph{amoeba}; the angular projection is the
+\emph{coamoeba}. These are images of a real surface and generally have interiors.
+The amoeba's unbounded directions are fixed by the polygon. Its spine or an
+appropriate tropical degeneration gives a planar graph with these directions;
+finite edge lengths and subdivisions also depend on coefficients. A coamoeba
+need not retract onto the dimer of an arbitrarily chosen phase.
+\begin{equation}
+\label{eq:VI4-projections}
+\Sigma\subset T^2\times\mathbb{R}^2:\qquad
+\begin{cases}
+\mathrm{Log}(z,w)=(\log|z|,\log|w|),&\text{amoeba},\\
+\mathrm{Arg}(z,w)=(\arg z,\arg w),&\text{coamoeba}.
+\end{cases}
+\end{equation}
+To obtain the tiling, use compatible contours on $\Sigma$ whose intersections
+realize the brane configuration and whose angular projection preserves that
+intersection graph. Deforming these contours into the bipartite presentation
+then gives the chosen dimer. This additional condition is substantive: projected
+crossings alone do not imply intersections upstairs. The drawings in
+Figure~\ref{fig:VI4-projections} display this compatible limit, not a universal
+retraction theorem.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=1.0]
+  \begin{scope}
+    \draw[rounded corners,thick] (-0.85,-0.85) rectangle (0.85,0.85);
+    \draw[thick] (-0.65,-0.35) .. controls (-0.2,0.5) and (0.2,-0.5) .. (0.65,0.4);
+    \node[font=\scriptsize] at (0,-1.2) {$\Sigma=\{P=0\}$};
+  \end{scope}
+  \draw[-{Stealth[length=2mm]},thick] (-1.05,0) -- (-2.4,0)
+     node[midway,above,font=\scriptsize]{$\log|\cdot|$};
+  \begin{scope}[xshift=-4.3cm]
+    \fill[gray!16] (0,0) circle (0.5);
+    \foreach \a in {0,90,180,270}
+      \draw[gray!32,line width=5pt,rotate=\a] (0.3,0)--(1.2,0);
+    \draw[dashed] (-1.25,0)--(1.25,0); \draw[dashed] (0,-1.25)--(0,1.25);
+    \fill (0,0) circle (1pt);
+    \node[font=\scriptsize,align=center] at (0,-1.55) {amoeba in $\mathbb{R}^2$\\ web directions (Ch.~2)};
+  \end{scope}
+  \draw[-{Stealth[length=2mm]},thick] (1.05,0) -- (2.4,0)
+     node[midway,above,font=\scriptsize]{$\arg(\cdot)$};
+  \begin{scope}[xshift=4.0cm,scale=0.62]
+    \foreach \j in {0,1,2} \draw[thick] (0,\j)--(3,\j);
+    \foreach \i in {0,1,2,3} \draw[thick] (\i,0)--(\i,2);
+    \foreach \i in {0,1,2,3} \foreach \j in {0,1,2} {
+      \pgfmathparse{mod(\i+\j,2)==0 ? "white" : "black"}\edef\col{\pgfmathresult}
+      \node[circle,draw,thick,fill=\col,minimum size=2.0mm,inner sep=0pt] at (\i,\j) {};
+    }
+    \draw[dashed,RoyalBlue,thick] (0.5,1)--(1.5,2)--(2.5,1)--(1.5,0)--cycle;
+    \node[font=\scriptsize,align=center] at (1.5,-0.7) {compatible contours on $T^2$\\ dimer phase (Ch.~3)};
+  \end{scope}
+\end{tikzpicture}
+\caption{The logarithmic and angular projections of $\Sigma$, drawn schematically
+in a compatible brane-tiling phase. The left panel records the external web
+directions, not a computed amoeba shape or metric. The right panel is the
+bipartite graph obtained from suitable projected brane contours; it is not the
+full coamoeba. The dashed cell has square-grid periods $(1,1)$ and $(1,-1)$.
+Coefficients and contour choices are needed in addition to the
+Newton polygon.}
+
+\label{fig:VI4-projections}
+\end{figure}
+
+\medskip\noindent\textbf{Faces, edges, nodes from the projection.}\enspace
+In the compatible brane-tiling limit, the projected contours delimit regions, and the D5-branes filling the torus
+are divided by the curve into the same regions. This reconciles the two ways of speaking: the D5
+worldvolume covers the whole dual $T^2$, but the NS5 curve partitions it into face regions, and a
+regular stack puts $N$ D5 sheets on each region, so each face carries one $U(N)$ factor (not a
+single D5 producing many nodes). Each region is a piece of D5 worldvolume, hence a
+gauge factor; the dictionary of Chapter~3 reads
+\begin{equation}
+\label{eq:VI4-dict}
+\text{faces}\ \leftrightarrow\ \text{D5 regions}\ \leftrightarrow\ \text{gauge nodes }U(N_a),
+\end{equation}
+exactly the faces of the bipartite graph. At an interface between adjacent D5 regions, the brane construction supplies
+open-string chiral matter. Its two Chan--Paton endpoints determine the representation.
+The thin-tube picture represents this interface in the tiling limit, so
+\begin{equation}
+\label{eq:VI4-edges}
+\text{edges}\ \leftrightarrow\ \text{curve pinches}\ \leftrightarrow\ \text{bifundamentals},
+\end{equation}
+the edges of the graph, oriented by the arrow convention of the quiver. Concretely, a string across
+the pinch between D5 region $a$ and D5 region $b$ has one endpoint on each stack, so it transforms as
+a fundamental of $U(N_a)$ at one end and an antifundamental of $U(N_b)$ at the other, a bifundamental
+$(\mathbf{N}_a,\overline{\mathbf{N}}_b)$; the orientation of the string, fixed by the handedness of
+the junction it runs from, selects this representation over its conjugate
+$(\overline{\mathbf{N}}_a,\mathbf{N}_b)$, and that orientation is the arrow $a\to b$ of the quiver. The bipartite graph has
+vertices where these interfaces meet; a smooth holomorphic curve itself has no such singular vertices. In the graph, these come in two
+orientations, according to the handedness with which the curve sheets join, and the two orientations
+are precisely the black and white nodes of the bipartite graph,
+\begin{equation}
+\label{eq:VI4-nodes}
+\text{nodes}\ \leftrightarrow\ \text{NS5 junction orientations}\ \leftrightarrow\
+W\text{ terms},\quad
+\text{white }=+,\ \text{black }=-,
+\end{equation}
+the two signs of the superpotential, matching the sign rule frozen in Chapter~3. In the projected
+bipartite skeleton the valency of a node, the number of edges meeting it, equals the length of the
+superpotential monomial it carries: a trivalent node is a cubic term, a four-valent node a quartic
+term, and so on. This is a property of the skeleton, not a claim that the unresolved five-brane
+junction is locally trivalent (the conifold's nodes are genuinely four-valent in the dimer).
+
+\begin{keybox}{How to read the projection}
+In a compatible phase, read D5 regions as gauge nodes, interfaces as chiral
+matter, and the two orientations of graph vertices as the two signs of the
+superpotential. Node valency counts fields in the corresponding monomial.
+The graph describes selected brane contours in the angular projection. The
+entire coamoeba is a region, and an arbitrary projection need not preserve the
+brane intersections.
+
+\end{keybox}
+
+\medskip\noindent\textbf{The graph is forced by a chosen configuration.}\enspace
+This is the payoff promised in the introduction, stated with the right quantifier. The toric
+singularity fixes the Newton polygon of $\Sigma$ \eqref{eq:VI4-newton}, and hence the asymptotic
+legs. But it does \emph{not} fix a unique curve or a unique tiling. The coefficients of $P$ are
+complex-structure moduli, and a singularity with several toric phases (Chapter~7) is realized by
+different compatible brane contour configurations with the same polygon and legs.
+A change of curve coefficients alone is not a derivation of Seiberg duality. The graph describes a
+\emph{particular} D5--NS5 configuration and a faithful choice of projected contours. Once compatible contours and their projection are chosen, their D5 face
+data determine the graph. The number of faces, the pattern of
+pinches, and the orientations of the junctions are read off it, not chosen separately. A useful
+invariant that any such projection must respect is the Euler relation on the torus: for a cellular graph on
+$T^2$ with disk faces, $V$ nodes, $E$ edges, and $F$ faces,
+\begin{equation}
+\label{eq:VI4-euler}
+V-E+F=0,
+\end{equation}
+the vanishing Euler characteristic of $T^2$. Any candidate projection that violates
+\eqref{eq:VI4-euler}, or that gives the wrong face count, or a junction orientation inconsistent
+with the superpotential sign rule, is not the projection of the actual curve and is rejected. These necessary conditions are not sufficient to select a physical tiling.
+The compatible brane contours supply the remaining construction data.
+
+\section{Zig-zags, NS5 legs, and the $(p,q)$-web}
+\label{sec:VI4-zigzag}
+
+The chapter's structural bridge ties three objects from three chapters into one. Chapter~2 gave the
+$(p,q)$-web, the external legs dual to the boundary edges of the toric diagram. Chapter~3 gave the
+zig-zag paths, the closed paths on the bipartite graph that turn maximally and alternately, each
+carrying a homology class in $H_1(T^2;\mathbb{Z})=\mathbb{Z}^2$. This chapter gives the NS5 curve
+$\Sigma$, whose tentacles run off to infinity in definite asymptotic directions. The claim is that
+these three are the same data, read on three sides of the construction.
+
+\medskip\noindent\textbf{The NS5 legs are the $(p,q)$-web legs.}\enspace
+The asymptotics of the curve $\Sigma=\{P=0\}$ are governed by the boundary edges of its Newton
+polygon $\Delta$. A boundary edge of length $L$ with primitive outward normal $(p,q)$ gives $L$
+punctures under the nondegeneracy assumptions above. Each asymptotic cylinder
+winds the angular torus in that direction. Here $(p,q)$ labels a geometric
+winding, not the local RR/NS charge of a segment of the same NS5. In the separate
+five-brane web frame one uses $D5=(1,0)$ and $NS5=(0,1)$; identifying its charge
+lattice with this winding lattice is part of the duality dictionary. Thus
+
+\begin{equation}
+\label{eq:VI4-legs}
+\begin{aligned}
+\{\text{NS5-curve asymptotic legs}\}&=\{\text{external }(p,q)\text{-web legs}\}\\
+&=\{\text{primitive outward normals of }\partial\Delta\}.
+\end{aligned}
+\end{equation}
+The web of Chapter~2 and the curve have the same asymptotic integer directions. A consistency requirement comes for free: a closed polygon has its directed boundary
+edges summing to zero, and for a counterclockwise edge $e_i=(d x_i,d y_i)$ of lattice length
+$L_i=\gcd(|d x_i|,|d y_i|)$, its primitive normal is
+$n_i=(d y_i,-d x_i)/L_i$. With $L_i$ copies of each normal, their sum is the
+right-angle rotation of $\sum_i e_i=0$, so
+\begin{equation}
+\label{eq:VI4-close}
+\sum_{\text{legs}}(p,q)=(0,0),
+\end{equation}
+a lattice closure identity. In a five-brane web frame it expresses external
+charge balance; it is not by itself a compact-space RR tadpole cancellation
+calculation for the D5--NS5 tiling.
+
+\medskip\noindent\textbf{The zig-zags are the legs.}\enspace
+The third side is the dimer. A zig-zag path on the bipartite graph, traced by turning to the next
+edge in the cyclic order at each node and alternating the sense of the turn at black and white
+nodes, is a closed curve on $T^2$ with a homology class $[a,b]\in\mathbb{Z}^2$. The identification
+this chapter makes is that the zig-zag homology classes are the asymptotic directions of the NS5
+curve, hence the $(p,q)$-web legs,
+\begin{equation}
+\label{eq:VI4-threeway}
+\boxed{\
+[a,b]_{\text{zig-zag (Ch.3)}}\ =\ (p,q)_{\text{NS5 leg (Ch.4)}}\ =\
+(p,q)_{(p,q)\text{-web leg (Ch.2)}}\
+}
+\end{equation}
+as multisets of primitive vectors, compared up to the $GL(2,\mathbb{Z})$ equivalence under which
+toric diagrams are quoted. This is the three-way identification: the combinatorial object of
+Chapter~3 (a path on a graph), the geometric object of Chapter~2 (a leg dual to a polygon edge), and
+the brane object of Chapter~4 (a tentacle of the wrapped NS5) are one and the same direction in
+$\mathbb{Z}^2$. Near a primitive puncture, the leading edge polynomial reduces to a binomial
+$z^{-q}w^p=C$. Its angular equation is $-q\theta_1+p\theta_2=\arg C$
+modulo $2\pi$, so its tangent cycle has winding $(p,q)$. In a compatible
+contour construction these puncture cycles become the zig-zags. The winding
+calculation alone does not prove the required global intersections.
+
+\medskip\noindent\textbf{The counting that follows.}\enspace
+Counting both sides gives a clean equality of integers,
+\begin{equation}
+\label{eq:VI4-count}
+\#\{\text{zig-zags}\}=\#\{\text{external legs}\}=\#\{\text{primitive boundary segments of }\Delta\},
+\end{equation}
+the number of zig-zag paths on the dimer equal to the number of legs of the web equal to the number
+of primitive segments along the polygon boundary. This count is one of the sharpest checks of a
+candidate tiling, because it is computed two genuinely independent ways: trace the zig-zags on the
+graph and count them, or read the boundary of the polygon and count its primitive segments. When the
+two disagree, the tiling is not the projection of the right curve. Table~\ref{tab:VI4-threeway}
+collects the three-way identification on the fixtures.
+
+\begin{table}[ht]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{6pt}
+\begin{tabular}{l>{\raggedright\arraybackslash}p{4.4cm}ccc}
+\hline
+fixture & toric polygon & NS5 legs & zig-zags & junction valency\\
+\hline
+$\mathbb{C}^3$ & unit triangle & $3$ & $3$ & trivalent (cubic $W$)\\
+\hline
+conifold & unit square & $4$ & $4$ & four-valent (quartic $W$)\\
+\hline
+$dP_0$ & local-$\mathbb{P}^2$ triangle, one interior point & $3$ & $3$ & trivalent (cubic $W$)\\
+\hline
+\end{tabular}
+\caption{The three-way identification \eqref{eq:VI4-threeway} on the fixtures: the number of NS5
+asymptotic legs, the number of zig-zag paths of the dimer, and the number of primitive boundary
+segments of the toric polygon agree, and the junction valency equals the superpotential
+monomial length. $dP_0$ has the same leg/zig-zag count as $\mathbb{C}^3$ (three) but a compact
+interior point, the first sign of its richer dimer.}
+\label{tab:VI4-threeway}
+\end{table}
+
+\section{Worked anchors: the conifold and $\mathbb{C}^3$}
+\label{sec:VI4-examples}
+
+The two worked examples of the volume, the conifold square and the $\mathbb{C}^3$ honeycomb, make
+the three-way identification concrete. Both are re-read here through the T-dual lens: the curve
+solves below reuse the Newton-polygon polynomials fixed in Chapters~1--3, now read as the
+asymptotics of the wrapped NS5.
+
+\medskip\noindent\textbf{The conifold square.}\enspace
+The conifold's toric diagram is the unit square with vertices $(0,0),(1,0),(1,1),(0,1)$, and its
+NS5-curve polynomial has these as its support,
+\begin{equation}
+\label{eq:VI4-conP}
+P_{\mathcal{C}}(z,w)=c_{00}+c_{10}\,z+c_{01}\,w+c_{11}\,zw,
+\qquad \mathrm{Newton}(P_{\mathcal{C}})=\text{unit square},
+\end{equation}
+the four monomials of the $1\times1$ Kasteleyn determinant computed in Chapter~3, with generic coefficients.
+Assume all four coefficients are nonzero and
+$D=c_{00}c_{11}-c_{10}c_{01}\ne0$. The compactification is a sphere; the
+curve in $(\mathbb{C}^\ast)^2$ is that sphere with four punctures. To see this, solving $P_{\mathcal{C}}=0$ for
+$z$,
+\begin{equation}
+\label{eq:VI4-conparam}
+z=-\frac{c_{00}+c_{01}\,w}{c_{10}+c_{11}\,w},
+\end{equation}
+exhibits the curve as a rational (genus-zero) curve, with one puncture at each of $w=0$,
+$w=\infty$, and the two points $c_{00}+c_{01}w=0$ and $c_{10}+c_{11}w=0$ where $z$ vanishes or blows
+up. They are distinct precisely under the stated conditions. These four punctures are its four tentacles, one per edge of the
+square, in the four primitive outward-normal directions
+\begin{equation}
+\label{eq:VI4-conlegs}
+\{(1,0),(0,1),(-1,0),(0,-1)\},
+\end{equation}
+which sum to zero as \eqref{eq:VI4-close} requires. These are the four legs of the conifold
+$(p,q)$-web of Chapter~1 (two pairs of antiparallel rays), and they are the four zig-zag classes of
+the square tiling: the conifold dimer has four zig-zags, in these four directions, matching the four
+legs leg for leg. For the compatible square phase, the projected brane contours delimit two faces
+of the tiling (the two gauge nodes $U(N)_1\times U(N)_2$), with four pinches (the four bifundamentals
+$A_1,A_2,B_1,B_2$) and two four-valent junctions (the two quartic superpotential terms, of opposite
+sign). The four-valence of the junctions is the brane-side reason the conifold superpotential is
+quartic: a four-valent NS5 junction carries a length-four monomial. The face, edge, and node counts
+of the square tiling close on the torus Euler relation \eqref{eq:VI4-euler},
+\begin{equation}
+\label{eq:VI4-coneuler}
+(V,E,F)_{\mathcal{C}}=(2,4,2),\qquad V-E+F=2-4+2=0,
+\end{equation}
+two nodes (one white, one black), four edges, two faces. Figure~\ref{fig:VI4-conifold}
+collects the conifold's four legs as web, zig-zags, and NS5 tentacles.
+
+The excluded case is informative. For $c_{00}=c_{10}=c_{01}=c_{11}=1$,
+\begin{equation}
+\label{eq:VI4-degenerate}
+P=(1+z)(1+w),\qquad \partial_zP=1+w,\qquad\partial_wP=1+z.
+\end{equation}
+The curve is the union of $z=-1$ and $w=-1$, crossing at $(-1,-1)$.
+The rational expression \eqref{eq:VI4-conparam} cancels to $z=-1$ and misses
+the other component. Its Newton polygon is still a square: polygon agreement
+alone cannot establish smoothness or a connected NS5 curve. As $D\to0$, two
+punctures in the smooth parametrization collide. This is a degeneration, not
+another generic four-punctured sphere.
+
+\medskip\noindent\textbf{The $\mathbb{C}^3$ honeycomb.}\enspace
+$\mathbb{C}^3$ is the simplest check. Its toric diagram is the unit triangle
+$(0,0),(1,0),(0,1)$, and its NS5-curve polynomial is the three-monomial
+\begin{equation}
+\label{eq:VI4-c3P}
+P_{\mathbb{C}^3}(z,w)=c_{00}+c_{10}\,z+c_{01}\,w,
+\qquad \mathrm{Newton}(P_{\mathbb{C}^3})=\text{unit triangle},
+\end{equation}
+a genus-zero curve with three tentacles when $c_{00}c_{10}c_{01}\ne0$. Solving $P_{\mathbb{C}^3}=0$ for $z$ is immediate,
+\begin{equation}
+\label{eq:VI4-c3param}
+z=-\frac{c_{00}+c_{01}\,w}{c_{10}},
+\end{equation}
+a rational (genus-zero) curve with punctures at $w=0$, $w=\infty$, and $c_{00}+c_{01}w=0$ (where
+$z=0$), its three tentacles, one per edge of the triangle, the same solve as the conifold's
+\eqref{eq:VI4-conparam} but with one monomial fewer. Taking the chosen representative of the
+triangle's three primitive outward normals, the legs are
+\begin{equation}
+\label{eq:VI4-c3legs}
+\{(0,-1),(-1,0),(1,1)\},
+\end{equation}
+again summing to zero, and these are the three legs of the $\mathbb{C}^3$ junction of Chapter~2 and
+the three zig-zags of the honeycomb tiling. For the compatible honeycomb phase, the projected brane contours delimit its single face (the one gauge node $U(N)$ of $\mathbb{C}^3$, whose adjoint matter $X,Y,Z$ are the
+three edges) and two trivalent junctions (the two cubic terms of the superpotential
+$\mathrm{Tr}\,X[Y,Z]$, of opposite sign). The trivalence of the honeycomb junctions is the
+brane-side reason the $\mathbb{C}^3$ superpotential is cubic: a trivalent junction carries a
+length-three monomial. Its tiling closes on the same torus Euler relation,
+\begin{equation}
+\label{eq:VI4-c3euler}
+(V,E,F)_{\mathbb{C}^3}=(2,3,1),\qquad V-E+F=2-3+1=0,
+\end{equation}
+two nodes, three edges, one face. The contrast with the conifold is exactly the contrast between a
+triangle and a square: three boundary segments and trivalent junctions versus four boundary segments
+and four-valent junctions. Figure~\ref{fig:VI4-c3} draws the honeycomb and its three legs.
+
+
+
+\medskip\noindent\textbf{$dP_0$, named.}\enspace
+The orbifold $\mathbb{C}^3/\mathbb{Z}_3$, equal to $dP_0$, is the bridge back to Volume~VI, where it
+was built as a McKay quiver. Its toric diagram is the triangle of local $\mathbb{P}^2$, with three
+boundary segments and one interior point, so a nondegenerate NS5 curve has genus one and three asymptotic legs, while its chosen dimer has
+three zig-zags, matching the three $(p,q)$-web legs of the $dP_0$ web. The interior point, absent
+for $\mathbb{C}^3$ and the conifold, signals a compact divisor and a more elaborate dimer (a
+nine-edge graph with three faces); the polygon and web are introduced in Chapter~2, the full tiling
+and its Kasteleyn determinant in Chapter~3, and the perfect-matching and moduli-space computation in
+Chapter~5. Here $dP_0$ is named only for its
+leg and zig-zag count, three each, to record that the same orbifold has a Volume~VI description as a
+McKay quiver and a Volume~VII description as a brane tiling, the two descriptions of the same probe.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=1.0]
+  \begin{scope}
+    \coordinate (o) at (0,0);
+    \draw[thick,-{Stealth[length=2mm]}] (o)--(0,-1.1) node[below,font=\scriptsize]{$(0,-1)$};
+    \draw[thick,-{Stealth[length=2mm]}] (o)--(-1.1,0) node[left,font=\scriptsize]{$(-1,0)$};
+    \draw[thick,-{Stealth[length=2mm]}] (o)--(0.85,0.85) node[right,font=\scriptsize]{$(1,1)$};
+    \fill (o) circle (1.6pt);
+    \node[font=\scriptsize] at (0,-1.75) {three legs $=$ three zig-zags};
+  \end{scope}
+  \begin{scope}[xshift=5.4cm,scale=0.8]
+    \def\R{0.6}
+    \foreach \cx/\cy in {0/0, 1.039/0, 0.5196/0.9, -0.5196/0.9, 0.5196/-0.9} {
+      \draw[thick]
+        ($(\cx,\cy)+(90:\R)$)--($(\cx,\cy)+(150:\R)$)--($(\cx,\cy)+(210:\R)$)--($(\cx,\cy)+(270:\R)$)--($(\cx,\cy)+(330:\R)$)--($(\cx,\cy)+(30:\R)$)--cycle;
+    }
+    \foreach \cx/\cy in {0/0, 1.039/0, 0.5196/0.9, -0.5196/0.9, 0.5196/-0.9} {
+      \foreach \a in {90,210,330} \node[circle,draw,thick,fill=white,minimum size=2.1mm,inner sep=0pt] at ($(\cx,\cy)+(\a:\R)$) {};
+      \foreach \a in {30,150,270} \node[circle,draw,thick,fill=black,minimum size=2.1mm,inner sep=0pt] at ($(\cx,\cy)+(\a:\R)$) {};
+    }
+    \node[font=\scriptsize] at (0,0) {$U(N)$};
+    \node[fill=white,inner sep=0.6pt,font=\scriptsize] at (0.27,0.45) {$X$};
+    \node[fill=white,inner sep=0.6pt,font=\scriptsize] at (-0.27,0.45) {$Y$};
+    \node[fill=white,inner sep=0.6pt,font=\scriptsize] at (0,0.9) {$Z$};
+    \draw[dashed,RoyalBlue,thick] (-0.78,0.15)--(0.26,0.15)--(0.78,1.05)--(-0.26,1.05)--cycle;
+    \node[font=\scriptsize] at (0.3,-1.85) {honeycomb on $T^2$};
+  \end{scope}
+\end{tikzpicture}
+\caption{The $\mathbb{C}^3$ honeycomb, read three ways. Left: the three external legs
+$(0,-1),(-1,0),(1,1)$, equally the three NS5 tentacles and the three zig-zags, summing to zero.
+Right: a patch of the honeycomb tiling on the universal cover of $T^2$, one fundamental domain
+dashed. Each hexagonal face is the single gauge node $U(N)$; the three edge directions $X,Y,Z$ are
+the three adjoint fields; the white and black vertices are the two cubic superpotential terms. One
+fundamental domain holds one white and one black vertex, the three edges, and one face, giving the
+two trivalent junctions of the cubic
+$\operatorname{Tr}(XYZ)-\operatorname{Tr}(XZY)=\operatorname{Tr}\,X[Y,Z]$.}
+\label{fig:VI4-c3}
+\end{figure}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=1.0]
+  \begin{scope}
+    \coordinate (o) at (0,0);
+    \draw[thick,-{Stealth[length=2mm]}] (o)--(1.0,0) node[right,font=\scriptsize]{$(1,0)$};
+    \draw[thick,-{Stealth[length=2mm]}] (o)--(0,1.0) node[above,font=\scriptsize]{$(0,1)$};
+    \draw[thick,-{Stealth[length=2mm]}] (o)--(-1.0,0) node[left,font=\scriptsize]{$(-1,0)$};
+    \draw[thick,-{Stealth[length=2mm]}] (o)--(0,-1.0) node[below,font=\scriptsize]{$(0,-1)$};
+    \fill (o) circle (1.6pt);
+    \node[font=\scriptsize] at (0,-1.7) {four legs $=$ four zig-zags};
+  \end{scope}
+  \begin{scope}[xshift=5.2cm,yshift=-0.55cm,scale=0.6]
+    \foreach \i in {0,1,2} \foreach \j in {0,1} {
+      \pgfmathtruncatemacro{\g}{mod(\i+\j,2)==0 ? 1 : 2}
+      \node[font=\scriptsize,gray] at (\i+0.5,\j+0.5) {$\g$};
+    }
+    \foreach \j in {0,1,2} \draw[thick] (0,\j)--(3,\j);
+    \foreach \i in {0,1,2,3} \draw[thick] (\i,0)--(\i,2);
+    \foreach \i in {0,1,2,3} \foreach \j in {0,1,2} {
+      \pgfmathparse{mod(\i+\j,2)==0 ? "white" : "black"}\edef\col{\pgfmathresult}
+      \node[circle,draw,thick,fill=\col,minimum size=2.4mm,inner sep=0pt] at (\i,\j) {};
+    }
+    \draw[dashed,RoyalBlue,thick] (0.5,1)--(1.5,2)--(2.5,1)--(1.5,0)--cycle;
+    \node[font=\scriptsize] at (1.5,-0.7) {square tiling on $T^2$};
+  \end{scope}
+\end{tikzpicture}
+\caption{The conifold's four legs, read three ways. Left: the four external $(p,q)$-web legs
+$(1,0),(0,1),(-1,0),(0,-1)$, equally the four asymptotic tentacles of the NS5 curve
+$\Sigma_{\mathcal{C}}$, summing to zero. Right: a patch of the square brane tiling on the universal
+cover of $T^2$, one fundamental domain dashed (faces $1,2$ are the gauge nodes; the black and white
+vertices are the two quartic superpotential terms; the four edges of a cell are the bifundamentals).
+The dashed cell has square-grid periods $(1,1)$ and $(1,-1)$.
+Its four zig-zag paths carry exactly the four leg directions on the left. Read the left panel as the
+asymptotics of the projected curve and the right panel as the chosen compatible brane-tiling phase, not a literal plot of the full coamoeba.}
+\label{fig:VI4-conifold}
+\end{figure}
+
+\newpage
+\section{The mirror route, named}
+\label{sec:VI4-mirror}
+
+There is a second derivation of the same tiling, equivalent to the T-duality route and worth naming
+so the reader meets it under the right heading later. Mirror symmetry maps the toric Calabi--Yau
+threefold $X$ to a mirror geometry built from the same Newton-polygon polynomial. In the
+Hori--Vafa presentation the mirror is the hypersurface
+\begin{equation}
+\label{eq:VI4-mirror}
+\check X=\bigl\{\,uv=P(z,w)\,\bigr\}\subset\mathbb{C}^2\times(\mathbb{C}^\ast)^2,
+\qquad P(z,w)=\sum_{(m,n)\in\Delta\cap\mathbb{Z}^2}c_{mn}\,z^{m}w^{n},
+\end{equation}
+a conic bundle $uv=P$ over the $(z,w)$-cylinder. Over a generic point of the cylinder $P(z,w)\neq0$,
+so the fibre $uv=P$ is a smooth conic, a copy of $\mathbb{C}^\ast$. Over the curve $P(z,w)=0$ the
+right-hand side vanishes, and the conic degenerates to the pair of lines $u=0$ and $v=0$ meeting at
+$u=v=0$. The locus of degeneration is therefore exactly $\{P(z,w)=0\}$, the same polynomial whose
+zero locus the T-dual NS5 wraps. The two descriptions therefore share this algebraic curve,
+\begin{equation}
+\label{eq:VI4-routes}
+\begin{aligned}
+\text{T-duality:}\quad & \mathrm{D}3\ \text{on}\ X_\Delta\ \longrightarrow\ \mathrm{D}5/\mathrm{NS}5,
+\quad \Sigma=\{P(z,w)=0\},\\
+\text{mirror:}\quad & \check X=\{uv=P(z,w)\}\ \longrightarrow\ \text{degeneration curve}\ P=0,\\
+\text{common output:}\quad & \text{chosen contours}\rightsquigarrow\text{dimer},\qquad
+\operatorname{amoeba}(P{=}0)\rightsquigarrow(p,q)\text{-web},
+\end{aligned}
+\end{equation}
+so the conic degeneration and the NS5 locus are represented by the same equation.
+The fibre statement follows directly from $uv=P$: for $P\ne0$ one can use
+$u\in\mathbb{C}^\ast$ and set $v=P/u$, whereas $P=0$ gives two intersecting
+coordinate lines. Its interpretation as mirror symmetry is additional physics.
+Likewise, obtaining the tiling requires compatible brane cycles and a faithful
+angular projection; the two algebraic equations alone do not establish that
+condition. The mirror construction supplies a useful independent description
+of the brane data, but neither route here computes the worldsheet amplitudes or
+the background metric. The detailed mirror map and contour construction belong
+to the foundations.
+
+\section{What has been constructed, and what is deferred}
+\label{sec:VI4-gap}
+
+The chapter relates the D3 probe to a Type IIB D5--NS5 description and computes
+the resulting dimension sequence and finite curve geometry. The physical
+T-duality dictionary is an input. For a chosen compatible phase, D5 regions,
+open-string intersections and oriented graph vertices reproduce gauge factors,
+chiral matter and superpotential monomials. The common four-supercharge
+presentation allows enhanced examples such as $\mathbb{C}^3$.
+
+The Newton polygon fixes asymptotic directions with lattice multiplicities.
+Irreducibility and toric nondegeneracy give the smooth genus and puncture counts.
+Equality of Newton polygons does not fix coefficients, occupied interior
+points, a unique toric phase, or the full coamoeba. The conifold computation
+makes the distinction concrete: its generic curve is a four-punctured sphere,
+while $(1+z)(1+w)=0$ is reducible with the same polygon. The triangle gives the
+three-punctured $\mathbb{C}^3$ curve; the local-$\mathbb{P}^2$ triangle has one
+interior point and gives genus one in the nondegenerate case.
+
+A reader leaving the chapter should be able to do the following without looking ahead: run the
+dimension calculation $\mathrm{D}3\to\mathrm{D}4\to\mathrm{D}5$ through two transverse T-dualities
+and check that the type stays Type IIB; state the end configuration as $N$ D5 on
+$\mathbb{R}^{1,3}\times T^2$ plus one NS5 on $\mathbb{R}^{1,3}\times\Sigma$; write the NS5-curve
+polynomial with the prescribed Newton polygon, and distinguish that polygon from
+the support and coefficients; read faces, edges, and nodes in a compatible projected brane configuration and
+match them to the gauge nodes, bifundamentals, and superpotential terms; identify the zig-zag
+classes with the $(p,q)$-web legs and the NS5 tentacles, and check $\sum(p,q)=(0,0)$; and count the
+conifold's four legs and $\mathbb{C}^3$'s three, with the matching junction valencies.
+
+What has been deferred, and to where, is the rest of the volume and the foundations.
+\begin{itemize}
+\item The worldsheet derivation of T-duality on D-branes, the Buscher transformation and the
+$\mathrm{D}p\leftrightarrow\mathrm{D}(p\pm1)$ dictionary, and the statement that a pinching cycle
+T-dualizes to an NS5, are foundations: they are quoted here and routed to the T-duality material of
+Volume~III (T-duality and NS5 mirror geometry). This chapter checks the dimension and type calculation; it does not reprove
+the dictionary.
+\item The NS5-brane worldvolume theory and the holomorphic-curve, amoeba, and coamoeba technology
+that makes the projection precise are used with compatible contours and a faithful angular projection; the worldvolume analysis and the precise curve geometry are routed to the NS5 and
+brane-curve material (T-duality and NS5 mirror geometry, Volume~II and Volume~III) and to Part~I.
+\item The mirror-symmetry derivation of the same tiling, the dimer from compatible brane contours on the mirror
+curve, is named as the equivalent alternative route and routed to the mirror-symmetry volume; this
+chapter gives the T-duality route only.
+\item The dimer itself, its Kasteleyn matrix, perfect matchings, and zig-zag combinatorics, is
+Chapter~3, used here, not rebuilt; the forward algorithm from a tiling to a toric diagram, the GLSM
+charge matrices, the master space, and the Hilbert series are Chapter~5. The $(p,q)$-web and the
+toric diagram are Chapter~2.
+\item The identification ``dimer $=$ projected NS5 curve'' is the leading brane-engineering picture
+and is topological and combinatorial: it fixes the leg directions and, with compatible brane contours, a graph, but not
+the metric or gauge couplings. Like the probe construction of Volume~VI it carries the $\alpha'$ and
+$g_s$ caveats; the precise complex structure of $\Sigma$, the isoradial and consistency refinements,
+and the metric data are geometry-dependent and are routed (the consistency filters themselves are
+Chapter~3).
+\item The dynamics that the construction supports, $a$-maximization (Chapter~6), toric duality as
+Seiberg duality realized as a move on the tiling (Chapter~7), and fractional branes and cascades
+(Chapter~8), all build on the physical tiling established here; the holographic spectra and the
+field-theory machinery beyond the construction are Part~III. Orientifolds of the tiling are
+Chapter~9, and the higher-dimensional brane-brick analogue is Chapters~10--11.
+\end{itemize}
+The physical lesson is that the tiling describes a brane configuration with
+specified contour and phase data. The curve geometry gives stringent checks of
+that description, while gauge couplings and a physical-worldsheet derivation
+require information beyond the finite graph. The next chapter computes the
+moduli space from the quiver and superpotential on this stated footing.
+
+\section*{Status and sources}
+\addcontentsline{toc}{section}{Status and sources}
+\markboth{Status and sources}{Status and sources}
+{\footnotesize
+ \ec{WS} means a controlled physical-worldsheet derivation in the
+untwisted string, not arbitrary worldvolume algebra. No such derivation is
+supplied here. The physical premises are supplied by the cited sources. \ec{MATH} applies only to the stated
+mathematical domain and proof basis; a sourced premise is distinct from a
+calculation using it.
+
+\medskip\noindent\textbf{Setup and duality, \S\ref{sec:VI4-setup}--\ref{sec:VI4-tduality}.}
+The D3 probe, Chan--Paton interpretation and T-duality rules are imported from
+\cite{Klebanov:1998hh,Polchinski:1998rr,Johnson:2003gi,Uranga:1998vf,Aganagic:1999fe}.
+The physical tiling construction is described in
+\cite{Hanany:2005ve,Franco:2005rj}; the NS5--D5 route through the mirror circle
+is discussed explicitly in \cite{KennawayVI4:2007}, \S4.6.2.
+Dimension arithmetic in \eqref{eq:VI4-chain} and parity in
+\eqref{eq:VI4-parity} are conditional on that dictionary. They do not prove
+supersymmetry preservation, localization at a degenerate fibre, or decoupling.
+The flat-$\mathbb{C}^3$ enhancement to sixteen supercharges is retained.
+Equation~\eqref{eq:VI4-coupling} is the quadratic D5 action in the displayed
+constant-background approximation, using the D-brane action conventions in
+\cite{Polchinski:1998rr,Johnson:2003gi}. Metric, dilaton and core corrections
+are not computed.
+
+\medskip\noindent\textbf{Curve and projections, \S\ref{sec:VI4-curve}--\ref{sec:VI4-projection}.}
+Newton polygon equality is weaker than support equality. The genus formula
+\eqref{eq:VI4-genuslegs} uses irreducibility and toric nondegeneracy over
+$\mathbb{C}$; the cited mathematical basis is
+\cite{CastryckVoightVI4:2009}, \S1--2, especially Proposition~1.7 and the
+adjunction discussion. The puncture count also requires transverse boundary
+intersections. The curve/dimer contour construction is in
+\cite{Feng:2005gw}, \S5.3, \S6.1 and \S7.1--7.2. In particular, \S7.2
+assumes a faithful projection of the intersection graph. A universal coamoeba
+retraction statement is not used: \cite{ForsgardVI4:2019}, Theorem~1.2 and
+\S5, gives a criterion involving maximal complement components for its
+specified shell construction and examples obstructing a general assertion.
+That criterion is not tested here. Euler's relation assumes a cellular torus
+embedding. The three preserved drawings are schematic phase descriptions;
+they are not computed amoeba/coamoeba images.
+
+\medskip\noindent\textbf{Legs and examples, \S\ref{sec:VI4-zigzag}--\ref{sec:VI4-examples}.}
+The weighted normal sum is the rotated polygon boundary sum. Asymptotic
+cylinder winding is derived in \cite{Feng:2005gw}, equations (7.26)--(7.31).
+The geometric winding lattice is distinguished from the RR/NS charge lattice
+in a web duality frame. This is not a tadpole calculation. The conifold
+parametrization, its nonzero determinant condition, the factorization
+\eqref{eq:VI4-degenerate}, and the triangle parametrization are elementary
+algebra in this chapter. The smooth compactification and puncture statement
+has the explicitly stated coefficient domain. The honeycomb, square tiling
+and $dP_0$ counts are taken from the examples of Chapter~3; their physical
+identification is not established by comparing stored polygons.
+
+\medskip\noindent\textbf{Mirror and scope, \S\ref{sec:VI4-mirror}--\ref{sec:VI4-gap}.}
+The mirror presentation and physical brane cycles follow
+\cite{Feng:2005gw}, \S2 and \S5. The fibre $uv=P$ is checked algebraically in
+the text; the mirror equivalence is cited, not proved. The foundation debt is
+T-duality and NS5 mirror geometry (T-duality, NS5 and mirror technology), with toric geometry for toric geometry.
+The dynamics destinations remain Chapters~6--8 and Part~III, orientifolds
+Chapter~9, and brane bricks Chapters~10--11.
+
+\medskip\noindent\textbf{Conventions and calculation scope.}
+We retain toric lattice orientation (web orientation and its charge convention), bipartite tiling conventions
+(dimer and signs), quiver gauge groups and ranks ($\prod U(N_a)$), superpotential normalization (cyclic words),
+fundamental-at-tail arrows (arrows), and spinor and supersymmetry counting (supercharges).
+The derivations give dimensions, parity, polygon normals and zig-zag homology for the stated examples. A coamoeba, a Killing spinor and a gauge coupling require separate calculations.
+
+\medskip\noindent\textbf{Exercise scope.}
+The three exercise families cover
+brane orientation under fixed circle dualities; polygon area, boundary lengths
+and weighted normals; and rational parametrization with a reducible limit.
+See \texttt{benchmark/tasks.json} and \texttt{benchmark/PROTOCOL.md} for the public structured-answer format. The exercises recompute finite instances of \eqref{eq:VI4-chain},
+\eqref{eq:VI4-parity}, \eqref{eq:VI4-close}, \eqref{eq:VI4-conparam},
+\eqref{eq:VI4-c3param} and \eqref{eq:VI4-degenerate}. The exercises take the physical premises as inputs.
+}
+
+
+
+\section*{References}
+\addcontentsline{toc}{section}{References}
+\markboth{References}{References}
+\printbibliography[heading=none]

@@ -1,0 +1,760 @@
+\chapter{Dijkgraaf--Vafa: matrix models and glueball superpotentials}
+\label{ch:XII:dv}
+
+A massive adjoint field can be integrated out of an $\mathcal N=1$ gauge
+theory. The resulting holomorphic couplings remember its interactions even
+at energies where the adjoint no longer propagates. Which part of this
+low-energy information can a worldsheet construction calculate? The
+Dijkgraaf--Vafa construction answers this question through a matrix integral.
+Wrapped branes supply the gauge theory, the selected open B-model sector
+supplies the integral, and a proposed geometric transition turns its spectral
+periods into a flux superpotential. A separate four-dimensional calculation
+explains why planar matrix graphs encode the perturbative glueball coupling
+dependence.
+
+The chapter develops this dictionary rather than assuming it from the
+resemblance of two curves. The recurring example is a massive adjoint with a
+quartic interaction. We will compute its first two interaction corrections
+both from a continuous eigenvalue density and from discrete Wick contractions.
+The Gaussian limit then tests the holomorphic mass threshold. These examples
+also expose the extra gauge-dynamics information needed to complete the answer.
+
+\begin{keybox}{Reader contract}
+Use the $\mathcal N=1$ superfield language of Volume~I, the periods and
+fixed-filling matrix integrals of Volume~V, and the relative open and closed
+B-model actions of XVIII.5--6. The local derivations below recall their needed
+normalizations. Our target is a flat-space Wilsonian holomorphic F-term with
+abelian gaugino backgrounds set to zero. The K\"ahler potential, a mass-gap
+calculation and gravitational F-terms are separate questions.
+\end{keybox}
+
+\section{From wrapped curves to a protected coupling}
+\label{sec:dv:physical}
+
+Begin with $N$ D5-branes filling spacetime and wrapping isolated resolved
+curves in a local type-IIB Calabi--Yau threefold. The local brane-engineering
+dictionary associates their transverse position with an adjoint chiral field
+$\Phi$ of a $U(N)$ gauge theory. A polynomial deformation supplies its
+superpotential:
+\begin{equation}
+ W_{\mathrm{tree}}=\Tr V(\Phi),\qquad
+ V(x)=\sum_k\frac{g_k}{k+1}x^{k+1}.
+ \label{eq:dv:tree}
+\end{equation}
+The trace is the ordinary fundamental trace. Near a semisimple critical-point
+vacuum, eigenvalues sit at simple roots $a_i$ of $V'$. The rank partition and
+adjoint masses are
+\begin{equation}
+ V'(a_i)=0,\qquad V''(a_i)\ne0,\qquad
+ N=\sum_i N_i,\qquad U(N)\longrightarrow\prod_i U(N_i).
+ \label{eq:dv:ranks}
+\end{equation}
+Branes on different curves give the different factors. Strings connecting
+different groups of branes account for massive off-diagonal fields. We use the
+sourced spectrum and potential as local physical input; the equation of a
+threefold by itself does not determine a brane spectrum.
+
+At energies below these masses, retain the nonabelian glueball variables
+\begin{equation}
+ S_i=-\frac{1}{32\pi^2}\Tr_i W_\alpha W^\alpha,
+ \qquad w_{\alpha,i}=0.
+ \label{eq:dv:glueball}
+\end{equation}
+Here $w_{\alpha,i}$ is the abelian trace component of the gaugino field;
+setting it to zero removes single-gaugino trace insertions. The spinor order
+in the definition of $S_i$ fixes a sign used throughout. Dynamical
+pure-$SU(N_i)$ examples require $N_i\ge2$. A local decoupling limit is assumed
+to remove string, Kaluza--Klein and gravity sectors while retaining the stated
+masses and couplings. Noncompactness alone does not establish this
+factorization. The polynomial interactions are holomorphic effective
+couplings at a fixed ultraviolet cutoff.
+
+The selected B-brane theory has an auxiliary matrix description. Denote its
+size by $\Nh$, keeping it distinct from the physical gauge rank. At fixed
+occupations the matrix variables are
+\begin{equation}
+ Z=\int dM\,e^{-\Tr V(M)/\hm},\qquad
+ t_i=\hm\Nh_i,\qquad t=\sum_i t_i.
+ \label{eq:dv:matrix}
+\end{equation}
+The quotient measure and holomorphic contour, or formal occupied Gaussian
+saddle, are part of the prescription. The planar limit sends $\hm$ to zero
+with $t_i$ fixed. It does not send the physical $N_i$ to infinity. In the
+four-dimensional normalization,
+\begin{equation}
+ [x]=[M]=[\Phi]=1,\quad [V]=[\hm]=[t_i]=[S_i]=3,
+ \qquad [m]=1,\quad [g]=-1
+ \label{eq:dv:dimensions}
+\end{equation}
+for $V=mx^2/2+gx^4/4$. Thus $\hm$ is not literally the dimensionless physical
+string coupling.
+
+\input{figures/01_transition.tex}
+
+The geometric proposal replaces the wrapped curves by deformed three-spheres
+carrying RR flux ranks $N_i$. In the calibrated protected dictionary the
+compact periods are identified with $S_i$. The matrix free energy is defined
+with a minus sign relative to the logarithmic convention of V.9:
+\begin{equation}
+ F_0=\big[-\hm^2\log Z\big]_{\mathrm{planar}}
+       =-F_0^{\log},\qquad
+ W_{\mathrm{pert}}=\left.\sum_iN_i\partial_{t_i}F_{0,\mathrm{pert}}
+                        \right|_{t_i=S_i}.
+ \label{eq:dv:headline}
+\end{equation}
+Sections~\ref{sec:dv:planar} and \ref{sec:dv:gaussian} explain the separate
+field-theory premises and flux calibration in this formula. It determines
+perturbative coupling dependence. A coupling-independent function of $S_i$
+still requires pure-gauge or precisely fixed measure information.
+
+For orientation, the one-cut quartic example will give
+\begin{equation}
+ F_{0,\mathrm{int}}=\frac{gt^3}{2m^2}
+                 -\frac{9g^2t^4}{8m^4}+O(g^3),\qquad
+ W_{\mathrm{int}}=\frac{3NgS^2}{2m^2}
+                 -\frac{9Ng^2S^3}{2m^4}+O(g^3).
+ \label{eq:dv:preview}
+\end{equation}
+Here interactions mean the ratio $Z/Z_{\mathrm G}$. For a displayed finite-rank
+example take $N\ge4$, keeping these powers below the pure-$SU(N)$ degree-$N$
+relation. The general coupling series is formal before finite-rank quantum
+relations are imposed. XVIII.5 supplied the relative open action; the new
+physical embedding and gauge dictionary are what let it address this F-term.
+
+\section{Why the open theory becomes a matrix}
+\label{sec:dv:open}
+
+The geometric question is how a polynomial potential isolates curves. Cover
+the resolved $\mathbb P^1$ by coordinates $z,z'$ and use a constant normal
+coordinate $x$. The deformed transition is
+\begin{equation}
+ x'=x,\qquad z'=z^{-1},\qquad
+ z'\phi_1'=z\phi_1+V'(x).
+ \label{eq:dv:charts}
+\end{equation}
+This is also a way to see why critical points of $V$ matter. Introduce
+functions on the contracted space by
+\begin{equation}
+ \omega=z'\phi_1',\qquad u=2\phi_1',\qquad v=2\phi_1,
+ \qquad y_g=i(2\omega-V').
+\end{equation}
+The transition gives $\phi_1'=z\omega$ and
+$\phi_1=(\omega-V')/z$. Consequently
+\begin{equation}
+ uv=4\omega(\omega-V'),\qquad
+ y_g^2=-(2\omega-V')^2,\qquad
+ uv+y_g^2+V'(x)^2=0.
+ \label{eq:dv:hypersurface}
+\end{equation}
+This calculation checks the chart-to-hypersurface map without invoking a
+gauge-theory claim. When $V'$ has isolated simple zeros, it supplies the
+local geometry used in the brane construction.
+
+\input{figures/02_charts.tex}
+
+In the topological sector the normal scalar is an adjoint field $\phi_0$,
+and its partner $\phi_1$ is a $(1,0)$ form on the curve. With a $(0,1)$
+connection $A$, write $\bp_A=\bp+[A,\,\cdot\,]$ for the covariant
+Dolbeault operator on adjoint-valued forms. The sourced reduced action is
+\begin{equation}
+ I_{\mathrm{red}}=\frac1{\hm}\int_{\mathbb P^1}
+ \Tr\big(\phi_1\wedge\bp_A\phi_0+V(\phi_0)\omega_{\mathbb P^1}\big),
+ \qquad \int_{\mathbb P^1}\omega_{\mathbb P^1}=1.
+ \label{eq:dv:reduced}
+\end{equation}
+Work with smooth fields, no punctures and a trivial holomorphic Chan--Paton
+bundle. Integrating the field appearing linearly imposes
+\begin{equation}
+ \bp_A\phi_0=0,\qquad
+ H^0(\mathbb P^1,\mathcal O)=\mathbb C
+ \quad\Longrightarrow\quad \phi_0=M.
+ \label{eq:dv:constant}
+\end{equation}
+In a holomorphic trivialization the scalar is therefore a constant matrix.
+Substitution into \eqref{eq:dv:reduced} leaves $\Tr V(M)/\hm$. The step from
+this formal constraint to the matrix integral uses the supplied B-brane
+BRST, gauge-fixing and measure prescription. It is not a
+determinant-cancellation proof for all bundles or boundary conditions.
+
+The exterior sign deserves a derivation, since the one-form precedes the
+Dolbeault derivative in the action. For a scalar variation on the compact
+curve, Stokes gives
+\begin{equation}
+ 0=\int\bp\Tr(\phi_1\delta\phi_0)
+  =\int\Tr\big((\bp\phi_1)\delta\phi_0
+                    -\phi_1\wedge\bp\delta\phi_0\big).
+\end{equation}
+Hence the scalar Euler equation, in the exterior convention used here, is
+\begin{equation}
+ \bp_A\phi_1+V'(\phi_0)\omega_{\mathbb P^1}=0.
+ \label{eq:dv:euler}
+\end{equation}
+For $\phi_1=f\,dz$ and $\omega=w\,dz\wedge d\bar z$ this becomes
+\begin{equation}
+ \bp\phi_1=-(\partial_{\bar z}f)\,dz\wedge d\bar z,
+ \qquad \partial_{\bar z}f=V'(\phi_0)w.
+\end{equation}
+A coefficient derivative with $dz$ written first thus has the opposite
+displayed derivative sign from the exterior equation. Mixing the two
+notations would change the classical constraint.
+
+Integrating \eqref{eq:dv:euler} with $\phi_0=M$ gives $V'(M)=0$.
+Why can this matrix be diagonalized? Its minimal polynomial divides $V'$.
+If $V'$ is square-free, the minimal polynomial has distinct roots, so $M$
+is semisimple. The variation of $A$ also imposes $[\phi_0,\phi_1]=0$;
+after holomorphic trivialization $H^0(\mathbb P^1,K)=0$, with
+$K=T^{*(1,0)}\mathbb P^1$ the canonical bundle, removes a surviving
+holomorphic one-form. Commutation alone would not establish diagonalizability.
+For example,
+\begin{equation}
+ V'(x)=x^2,\qquad
+ M=\begin{pmatrix}0&1\\0&0\end{pmatrix},\qquad M^2=0,\quad M\ne0
+ \label{eq:dv:nilpotent}
+\end{equation}
+is a repeated-root counterexample. The simple-root condition is doing
+physical work: it selects isolated massive adjoint vacua. The finite algebra
+and global sections explain the reduction of fields; the functional measure
+remains the topological input inherited at the stated scope from the open
+B-model construction.
+
+\section{Cuts, Ward identities and glueballs}
+\label{sec:dv:curve}
+
+The matrix integral packages infinitely many moments into a resolvent.
+Before taking a planar limit, distinguish its random value and its mean:
+\begin{equation}
+ \widehat R(z)=\hm\Tr G(z),\qquad G(z)=(z-M)^{-1},\qquad
+ R_{\mathrm m}(z)=\langle\widehat R(z)\rangle.
+\end{equation}
+Assume integration by parts has no boundary term on the specified contour
+or formal saddle. Under $\delta M=G$, the matrix derivative gives
+\begin{equation}
+ \frac{\partial G_{ij}}{\partial M_{kl}}=G_{ik}G_{lj},\qquad
+ \sum_{ij}\frac{\partial G_{ij}}{\partial M_{ij}}
+       =(\Tr G)^2.
+\end{equation}
+The Jacobian balances the potential variation. Multiplying the resulting
+identity by $\hm^2$ yields
+\begin{equation}
+ \hm^2\langle(\Tr G)^2\rangle
+        =\hm\langle\Tr V'(M)G\rangle.
+\end{equation}
+Subtract $V'(z)$ inside the right-hand side to obtain a polynomial:
+\begin{equation}
+ \langle\widehat R(z)^2\rangle-V'(z)R_{\mathrm m}(z)+P(z)=0,
+ \qquad
+ P(z)=\hm\left\langle\Tr\frac{V'(z)-V'(M)}{z-M}\right\rangle.
+ \label{eq:dv:ward}
+\end{equation}
+The degree of $P$ is at most $\deg V'-1$. In particular, this is an
+expectation of a square. It is not generally the square of an expectation.
+
+For a scalar Gaussian, $\Nh=1$, moments already diagnose the distinction:
+\begin{equation}
+ R_{\mathrm m}(z)=\frac{\hm}{z}+\frac{\hm^2}{mz^3}
+                 +\frac{3\hm^3}{m^2z^5}+\cdots,
+ \qquad
+ R_{\mathrm m}^2-mzR_{\mathrm m}+m\hm
+          =-\frac{\hm^3}{mz^4}+\cdots.
+ \label{eq:dv:scalar}
+\end{equation}
+The false factorization fails at finite size. At fixed fillings the formal
+topological expansion instead has connected covariance $O(\hm^2)$, so its
+leading mean $R_0$ obeys
+\begin{equation}
+ R_0^2-V'R_0+P=0,\qquad R_0(z)\sim\frac{t}{z}.
+ \label{eq:dv:planarward}
+\end{equation}
+Here and below $P$ in a planar formula means its leading value.
+There is also a distinct equation for one stationary eigenvalue configuration.
+Writing $r(z)=\hm\sum_a(z-\lambda_a)^{-1}$ and using
+$V'(\lambda_a)=2\hm\sum_{b\ne a}(\lambda_a-\lambda_b)^{-1}$ gives
+\begin{equation}
+ r^2+\hm r'-V'r+P_{\mathrm{stat}}=0.
+\end{equation}
+The derivative subtracts the diagonal pole sum of that stationary configuration.
+It does not replace the covariance in \eqref{eq:dv:ward}.
+
+Define the force variable and choose its sheet by its asymptotics:
+\begin{equation}
+ Y=V'-2R_0,\qquad Y^2=V'^2-4P,\qquad
+ Y\sim V'-\frac{2t}{z}.
+ \label{eq:dv:force}
+\end{equation}
+The square of $Y$ alone leaves a sign ambiguity. The sheet and filling fix
+that sign. For a real cut, the Sokhotski jump of the resolvent gives the
+unit-normalized eigenvalue density. Here the bank values mean
+$R_\pm(x)=\lim_{\epsilon\downarrow0}R_0(x\pm i\epsilon)$, and likewise
+for $Y_\pm$. With a full counterclockwise contour
+$A_i$ around a cut on the physical sheet,
+\begin{equation}
+ \rho(x)=\frac{R_-(x)-R_+(x)}{2\pi i t}
+        =\frac{Y_+(x)-Y_-(x)}{4\pi i t},\qquad
+ t_i=\frac1{2\pi i}\oint_{A_i}R_0\,dz
+       =-\frac1{4\pi i}\oint_{A_i}Y\,dz.
+ \label{eq:dv:period}
+\end{equation}
+The minus sign follows because the upper edge of a counterclockwise contour
+runs from right to left. For the Gaussian cut $[-a,a]$, the upper value is
+$Y_+=im\sqrt{a^2-x^2}$. The jump gives the positive semicircle density and
+the full contour returns $t=ma^2/4$.
+
+\input{figures/03_cuts.tex}
+
+The geometric coordinate of \eqref{eq:dv:hypersurface} is $y_g=iY$.
+Consequently the deformed hypersurface and the matrix curve are related by
+\begin{equation}
+ uv+y_g^2+V'^2-4P=0,\qquad
+ f_{\mathrm{DV,matrix}}=4P,\quad
+ f_{\mathrm{DV,geometry}}=f_{\mathrm{CDSW}}=-4P.
+\end{equation}
+These are changes of variables in one curve. They acquire a gauge-theory
+meaning through separate physical input. Define the chiral resolvent
+\begin{equation}
+ R_{4d}(z)=-\frac1{32\pi^2}
+ \left\langle\Tr\frac{W_\alpha W^\alpha}{z-\Phi}\right\rangle.
+\end{equation}
+The generalized Konishi anomaly and chiral-ring relations, with their supplied
+normalization, give a quadratic equation of the form
+\eqref{eq:dv:planarward}. In a selected supersymmetric
+vacuum, chiral position independence and cluster decomposition factorize
+the gauge-theory correlators. This is a different reason for factorization
+from auxiliary matrix large $\Nh$. Matching the equation, asymptotics and
+fillings identifies $R_{4d}=R_0$ at $t_i=S_i$. The matrix mathematics of V.9
+is thereby applied to a protected gauge observable, with the anomaly and
+vacuum assumptions explicitly supplied.
+
+\section{Why four dimensions select planar graphs}
+\label{sec:dv:planar}
+
+The spectral equation suggests a dictionary. The superspace calculation
+explains its planar derivative. Integrate out the massive adjoint in a fixed
+chiral gaugino background. For a connected orientable vacuum ribbon graph,
+let $E,V,h$ count edges, vertices and color faces, let $L$ count momentum
+loops, and let $q$ be the genus. Then
+\begin{equation}
+ L=E-V+1,\qquad V-E+h=2-2q,\qquad h=L+1-2q.
+ \label{eq:dv:eulergraph}
+\end{equation}
+The superspace loop integrations require $2L$ insertions of $W_\alpha$.
+In the pure glueball chiral sector, at most two can lie on each color face;
+single insertions vanish with the abelian backgrounds set to zero. Thus
+\begin{equation}
+ 2h\ge2L\quad\Longrightarrow\quad 1-2q\ge0
+ \quad\Longrightarrow\quad q=0.
+\end{equation}
+A planar graph has $h=L+1$. Exactly one face is left empty and the other
+$L$ carry pairs. Choosing its position and tracing its identity matrix
+produces
+\begin{equation}
+ h\,N\,S^{h-1}=N\frac{\partial}{\partial S}S^h.
+ \label{eq:dv:markedface}
+\end{equation}
+For several occupied cuts the empty face may have any color label $i$,
+giving $\sum_iN_i\partial_{S_i}$. This counting uses the supplied chiral
+relations; unrestricted products of gauginos would not justify the face bound.
+
+Topology alone does not show that the momentum integrals leave a matrix
+amplitude. Their cancellation is the other essential step of the superspace derivation. Assign positive Schwinger parameters $s_e$ and write
+edge momenta as $p_e=\sum_a L_{ea}p_a$. The quadratic form is
+\begin{equation}
+ Q_{ab}=\sum_e s_e L_{ea}L_{eb}.
+\end{equation}
+The bosonic Gaussian in four dimensions contributes
+\begin{equation}
+ B=(4\pi)^{-2L}(\det Q)^{-2}.
+ \label{eq:dv:boson}
+\end{equation}
+The fermionic momentum integrals and allowed commutator insertions contribute,
+in the sourced spinor and glueball normalization,
+\begin{equation}
+ F=NhS^{h-1}(4\pi)^{2L}(\det Q)^2,
+ \qquad BF=NhS^{h-1}.
+ \label{eq:dv:fermion}
+\end{equation}
+Thus the Schwinger dependence cancels before the remaining ordinary massive
+propagators are integrated. The relative signs of the two ribbon edges in
+the adjoint commutator are needed for this result.
+
+\input{figures/04_sunset.tex}
+
+The sunset graph makes the determinant visible. For rows
+$(1,0),(0,1),(-1,-1)$ of the loop matrix,
+\begin{equation}
+ Q=\begin{pmatrix}s_1+s_3&s_3\\s_3&s_2+s_3\end{pmatrix},\qquad
+ D_s:=\det Q=s_1s_2+s_1s_3+s_2s_3.
+ \label{eq:dv:sunset}
+\end{equation}
+One can isolate the Grassmann algebra from the physical functional-integral
+input. For a single spinor component expand
+$\exp(-\sum_{ab}W_aQ_{ab}\pi_b)$. Its coefficient of
+$W_1W_2\pi_1\pi_2$ is $-\det Q$. Taking the ordered product of the two
+spinor components gives
+\begin{equation}
+ [W_{1+}W_{2+}\pi_{1+}\pi_{2+}W_{1-}W_{2-}\pi_{1-}\pi_{2-}]
+ \exp\left(-\sum_{\sigma,a,b}W_{a\sigma}Q_{ab}\pi_{b\sigma}\right)
+ =D_s^2.
+\end{equation}
+The bracket here extracts a coefficient. The two minus signs cancel.
+This explains the determinant power in \eqref{eq:dv:fermion}; the overall
+spinor/color normalization remains that of the superspace derivation.
+Changing only the first loop matrix in the fermionic exponent tests the
+mechanism. If its third row is $(-1,0)$ while the momentum matrix is unchanged,
+the fermionic determinant becomes $s_2(s_1+s_3)$. At $(s_1,s_2,s_3)=(1,2,4)$,
+\begin{equation}
+ \frac{\det(Q_{\mathrm{ferm}})^2}{\det(Q_{\mathrm{bos}})^2}
+       =\frac{100}{196}=\frac{25}{49}.
+\end{equation}
+The cancellation is then lost. A common change of loop basis would preserve
+both determinants and would not test this relative structure.
+
+There is also a dimensional test. Continuing only the bosonic integral to
+$D$ dimensions leaves the determinant residue
+\begin{equation}
+ (\det Q)^{2-D/2},
+\end{equation}
+with the corresponding $(4\pi)^{2L-DL/2}$ factor. It becomes parameter
+independent at $D=4$. Setting momenta to zero in another dimension would
+miss this cancellation. Under the stated superspace premises, each planar
+matrix graph therefore receives precisely the empty-face replacement in
+\eqref{eq:dv:markedface}. With $F_0=-[\hm^2\log Z]_{\mathrm{planar}}$ in
+the CDSW normalization, this yields \eqref{eq:dv:headline}. It explains
+perturbative holomorphic couplings rather than a full equivalence of the
+gauge theory and a zero-dimensional integral.
+
+\section{Gaussian periods, thresholds and gauge input}
+\label{sec:dv:gaussian}
+
+The simplest period calculation asks whether the construction reproduces
+the threshold of a massive adjoint. Take $m,t>0$ and choose the physical sheet
+\begin{equation}
+ Y=m\sqrt{z^2-a^2},\qquad a^2=\frac{4t}{m},\qquad
+ \sqrt{z^2-a^2}\sim z.
+\end{equation}
+Its $A$ period has already fixed the filling. A noncompact period needs a
+cutoff $\Lc>a$. The one-sheet force integral is elementary, but retaining
+its endpoint is essential:
+\begin{equation}
+ I(t,\Lc)=\int_a^{\Lc}Y\,dz
+ =\frac m2\left[\Lc\sqrt{\Lc^2-a^2}
+       -a^2\log\frac{\Lc+\sqrt{\Lc^2-a^2}}a\right].
+ \label{eq:dv:exactI}
+\end{equation}
+At fixed $m,\Lc$, differentiating under the integral has no endpoint term
+because $Y(a)=0$. It gives
+\begin{equation}
+ \partial_tI=-2\int_a^{\Lc}\frac{dz}{\sqrt{z^2-a^2}}
+            =-2\operatorname{arcosh}(\Lc/a).
+\end{equation}
+For large cutoff the square root and logarithm give
+\begin{equation}
+ I=\frac{m\Lc^2}{2}-t-t\log\frac{m\Lc^2}{t}
+       +\frac{t^2}{m\Lc^2}+\frac{t^3}{m^2\Lc^4}
+       +O(\Lc^{-6}).
+ \label{eq:dv:Iseries}
+\end{equation}
+The first correction is already a reason to distinguish a finite geometric
+period from a continuum Gaussian matrix expression.
+
+Normalize the reduced CY one-form by its full $A$ contour:
+\begin{equation}
+ \lambda_A=-\frac{Y\,dz}{4\pi i},\qquad
+ \oint_A\lambda_A=t,\qquad
+ \Pi_B=-\frac{I}{2\pi i}.
+ \label{eq:dv:form}
+\end{equation}
+Here $B$ is the doubled relative path: it goes from the branch point to
+the cutoff on one sheet and returns on the other, with orientation chosen
+as in Figure~\ref{fig:dv:cut}. A single outgoing interval would give half
+this result. Define the scaled, subtracted dual period
+\begin{equation}
+ \widehat B=-I+\frac{m\Lc^2}{2}
+ =t\left[1-\log\frac{t}{m\Lc^2}\right]
+       -\frac{t^2}{m\Lc^2}-\frac{t^3}{m^2\Lc^4}
+       +O(\Lc^{-6}).
+ \label{eq:dv:Bhat}
+\end{equation}
+An antiderivative in $t$, up to a $t$-independent constant, is
+\begin{equation}
+ F_{0,\mathrm G}^{\mathrm{finite}}
+ =-\frac{t^2}{2}\log\frac{t}{m\Lc^2}+\frac{3t^2}{4}
+       -\frac{t^3}{3m\Lc^2}-\frac{t^4}{4m^2\Lc^4}
+       +O(\Lc^{-6}).
+ \label{eq:dv:Ffinite}
+\end{equation}
+The notation $\Fg$ without the superscript will refer only to the leading
+large-cutoff Gaussian expression in the chosen cutoff scheme, namely the
+first two terms of this equation. It still contains a logarithmic cutoff
+dependence at fixed $t,m$; the running bare coupling will cancel that
+dependence in the superpotential below.
+For example, the continuum Gaussian determinant gives
+\begin{equation}
+ \partial_m\Fg=\frac{t^2}{2m}.
+ \label{eq:dv:thresholdderivative}
+\end{equation}
+The inverse-cutoff terms in \eqref{eq:dv:Ffinite} have further mass
+dependence and cannot be included in that exact continuum identity.
+
+\input{figures/05_gaussian.tex}
+
+The physical transition proposal now supplies RR $A$-flux $N$ and fixed
+noncompact flux or bare coupling. In our threshold-calibrated one-cut frame,
+\begin{equation}
+ W_{\mathrm{flux}}=N\widehat B+2\pi i\tau_{\mathrm{UV}}t.
+\end{equation}
+This convention defines $\tau$ by its source term and instanton factor.
+It does not calculate an absolute ten-dimensional DBI normalization. For
+the Gaussian mass deformation the higher-energy theory is $\mathcal N=2$
+and the low-energy nonabelian theory is pure $\mathcal N=1$. Their holomorphic
+scale matching is
+\begin{equation}
+ \Lambda_{\mathrm{hi}}^{2N}=\Lc^{2N}e^{2\pi i\tau_{\mathrm{UV}}},\qquad
+ \Lambda_{\mathrm{lo}}^{3N}=m^N\Lambda_{\mathrm{hi}}^{2N}.
+ \label{eq:dv:scales}
+\end{equation}
+The exponents $2N$ and $3N$ are the respective holomorphic beta-function
+coefficients. Identifying $t=S$ gives at finite cutoff
+\begin{equation}
+ W_{\mathrm G}^{\mathrm{finite}}
+ =NS\left[1-\log\frac{S}{\Lambda_{\mathrm{lo}}^3}\right]
+       -\frac{NS^2}{m\Lc^2}+O(\Lc^{-4}).
+\end{equation}
+Run $\tau_{\mathrm{UV}}$ as $\Lc\to\infty$ to keep the strong scale fixed.
+Only this renormalized limit gives the VY form in our spinor/free-energy frame:
+\begin{equation}
+ W_{\mathrm G}=NS\left[1-\log\frac{S}{\Lambda_{\mathrm{lo}}^3}\right].
+ \label{eq:dv:VY}
+\end{equation}
+The flux-to-rank interpretation and pure-gauge or measure/scale completion
+are physical inputs. The integral of a square root has checked their
+threshold dependence, not established the transition or confinement.
+
+There is a direct way to see the remaining freedom. Potential-coupling
+derivatives determine $F_0$ only up to a function $H(t_i)$ independent of
+those couplings. In one cut,
+\begin{equation}
+ F_0\longmapsto F_0+H(S),\qquad H(S)=cS^2
+ \quad\Longrightarrow\quad
+ W\longmapsto W+2NcS.
+ \label{eq:dv:H}
+\end{equation}
+All mass and interaction-coupling derivatives at fixed $S$ are unchanged.
+Thus the anomaly/coupling equations alone cannot choose the complete
+superpotential. Once the Gaussian measure/volume has already supplied
+\eqref{eq:dv:VY}, adding a second independent VY term would count the
+same completion twice.
+
+Taking this pure-gauge completion as input, the exponentiated stationarity
+condition is
+\begin{equation}
+ S^N=\Lambda_{\mathrm{lo}}^{3N},\qquad
+ S_k=\Lambda_{\mathrm{lo}}^3e^{2\pi ik/N},\quad k=0,\ldots,N-1.
+\end{equation}
+A single chosen logarithm sees one local solution. The full set requires
+the theta and logarithm lifts. For $N=2$ these are the two opposite points
+$\pm\Lambda_{\mathrm{lo}}^3$. Their algebraic enumeration is not a mass-gap
+or confinement derivation. This is precisely where the period construction
+needs more physical information than the relative closed action of XVIII.6.
+
+\section{A quartic interaction by two routes}
+\label{sec:dv:quartic}
+
+We can test the perturbative dictionary without fixing $H$. Use the Gaussian
+ratio and take
+\begin{equation}
+ V(x)=\frac m2x^2+\frac g4x^4,\qquad m,t>0,\quad g\ge0.
+\end{equation}
+These inequalities define a convergent positive real one-cut branch.
+For other holomorphic couplings the following series is formal around the
+nondegenerate Gaussian saddle. Symmetry places the cut at
+$[-\sqrt s,\sqrt s]$. Write
+\begin{equation}
+ Y=(gz^2+b)\sqrt{z^2-s},\qquad
+ \sqrt{z^2-s}=z-\frac{s}{2z}-\frac{s^2}{8z^3}-\cdots.
+\end{equation}
+Matching $Y\sim V'-2t/z$ fixes first the $z$ coefficient and then the
+$1/z$ coefficient:
+\begin{equation}
+ b=m+\frac{gs}{2},\qquad
+ \frac{ms}{2}+\frac{3gs^2}{8}=2t,\qquad
+ s=\frac{8t}{m+\sqrt{m^2+12gt}}.
+ \label{eq:dv:endpoint}
+\end{equation}
+The rationalized root has a smooth Gaussian limit $s\to4t/m$. The other
+root of the quadratic does not describe that branch. The jump formula gives
+\begin{equation}
+ \rho(x)=\frac{gx^2+b}{2\pi t}\sqrt{s-x^2},\qquad
+ |x|\le\sqrt s,\qquad \int\rho\,dx=1.
+ \label{eq:dv:quarticrho}
+\end{equation}
+Both the polynomial factor and square root are nonnegative in this domain.
+
+To compute the coupling derivative, define the unnormalized moments
+$M_k=t\int\rho(x)x^k dx$. Rescale $x=\sqrt{s}\,u$; the needed integrals are
+\begin{equation}
+ J_n=\int_{-\sqrt s}^{\sqrt s}x^{2n}\sqrt{s-x^2}\,dx
+     =s^{n+1}B\left(n+\tfrac12,\tfrac32\right),
+\end{equation}
+\begin{equation}
+ J_0=\frac{\pi s}{2},\quad J_1=\frac{\pi s^2}{8},\quad
+ J_2=\frac{\pi s^3}{16},\quad J_3=\frac{5\pi s^4}{128}.
+\end{equation}
+Normalization gives $M_0=ms/4+3gs^2/16=t$, reproducing the endpoint
+condition. The next moments are
+\begin{equation}
+ M_2=\frac{ms^2}{16}+\frac{gs^3}{16},\qquad
+ M_4=\frac{ms^3}{32}+\frac{9gs^4}{256}.
+ \label{eq:dv:moments}
+\end{equation}
+At $g=0$ these give $M_2=t^2/m$ and $M_4=2t^3/m^2$, as required by the
+Gaussian density. At small $g$ the endpoint and fourth moment become
+\begin{equation}
+ s=\frac{4t}{m}-\frac{12gt^2}{m^3}
+              +\frac{72g^2t^3}{m^5}+\cdots,\qquad
+ M_4=\frac{2t^3}{m^2}-\frac{9gt^4}{m^4}+O(g^2).
+\end{equation}
+Differentiate the matrix integral at fixed filling with the ordinary trace:
+\begin{equation}
+ \partial_gF_{0,\mathrm{int}}
+       =\frac14\lim_{\mathrm{planar}}\hm\langle\Tr M^4\rangle
+       =\frac{M_4}{4}.
+ \label{eq:dv:couplingderivative}
+\end{equation}
+Integrating from $g=0$ gives the first formula in \eqref{eq:dv:preview}.
+The factor $\hm$ follows directly by differentiating $-\hm^2\log Z$;
+omitting it would change both the large-size order and the normalization.
+
+\input{figures/06_wick.tex}
+
+An independent route uses Gaussian index contractions. For one labelled
+cyclic quartic vertex there are three pairings, two planar and one of genus
+one.
+
+Two labelled vertices give $7!!=105$ pairings. A pairing is an
+involution $\alpha$ of the half-edges; let $\sigma$ be their cyclic order
+at each vertex. Faces are cycles of $\sigma\alpha$. Connectivity and Euler
+characteristic classify all of them:
+
+For one vertex the pairings $(12)(34)$ and $(14)(23)$ have three faces;
+$(13)(24)$ has one. For two vertices the nine disconnected pairings are
+the $3\times3$ independent one-vertex pairings. The remaining 96 are connected;
+counting cycles gives 36 with four faces and 60 with two. This is a finite
+enumeration of these two orders, not an all-order proof.
+
+\begin{table}[htbp]
+\centering
+\begin{tabular}{lrrr}
+\toprule
+Vertices & Connected planar & Connected genus one & Disconnected\\
+\midrule
+One & 2 & 1 & 0\\
+Two & 36 & 60 & 9\\
+\bottomrule
+\end{tabular}
+\caption{Wick pairings classified by connectivity and ribbon genus.
+The vertices are labelled and each has a fixed cyclic half-edge order.}
+\label{tab:dv:counts}
+\end{table}
+
+Each propagator is
+\begin{equation}
+ \langle M_{ab}M_{cd}\rangle_{\mathrm G}
+      =\frac{\hm}{m}\delta_{ad}\delta_{bc}.
+\end{equation}
+The expansion factors are $-g/(4\hm)$ at one vertex and
+$g^2/(2\cdot16\hm^2)$ at two. The two connected planar contributions to
+the logarithm are therefore
+\begin{equation}
+ \log\frac{Z}{Z_{\mathrm G}}\bigg|_{\mathrm{planar}}
+ =-\frac{g}{4\hm}\,2\left(\frac{\hm}{m}\right)^2\Nh^3
+ +\frac{g^2}{32\hm^2}\,36\left(\frac{\hm}{m}\right)^4\Nh^4
+ +O(g^3).
+\end{equation}
+Multiplication by $-\hm^2$ and substitution $t=\hm\Nh$ gives
+\begin{equation}
+ F_{0,\mathrm{int}}=\frac{gt^3}{2m^2}-\frac{9g^2t^4}{8m^4}+O(g^3).
+\end{equation}
+The nine disconnected contractions cancel against one half the square of
+the one-vertex term in $\log Z$. The sixty connected genus-one terms remain
+in the full logarithm, but carry the different topological order. The
+insertion count of Section~\ref{sec:dv:planar} excludes them from the flat
+pure-glueball superpotential considered here.
+
+Finally use $N\partial_t$ while keeping physical $N$ independent:
+\begin{equation}
+ W_{\mathrm{int}}(S)
+ =\frac{3NgS^2}{2m^2}-\frac{9Ng^2S^3}{2m^4}+O(g^3),\qquad
+ \epsilon=\frac{gS}{m^2}.
+\end{equation}
+The expansion parameter is dimensionless, $[F_0]=6$ and $[W]=3$.
+The spectral and Wick routes agree at $g$ and $g^2$ through different
+calculations. Turning this finite check into the general protected formula
+uses the four-dimensional premises already stated, rather than the agreement
+alone. This worked example applies the matrix techniques of V.9 to the
+gauge-theory observable selected by the B-model construction.
+
+\section{What the dictionary determines}
+\label{sec:dv:exit}
+
+The physical chain starts from a local brane theory with an adjoint potential.
+Its chosen topological sector reduces to a matrix integral. The proposed
+brane-to-flux transition relates compact and relative periods to a protected
+superpotential, while the superspace and chiral-anomaly routes explain its
+perturbative coupling dependence in four dimensions. These statements have
+different premises. Figure~\ref{fig:dv:dictionary} separates the calculable
+steps from the physical identifications.
+
+\input{figures/07_dictionary.tex}
+
+For the quartic example the usable low-energy expression, after a chosen
+Gaussian and pure-gauge completion, is
+\begin{equation}
+ W(S)=NS\left[1-\log\frac{S}{\Lambda_{\mathrm{lo}}^3}\right]
+       +\frac{3NgS^2}{2m^2}-\frac{9Ng^2S^3}{2m^4}+O(g^3).
+ \label{eq:dv:result}
+\end{equation}
+The VY term uses the renormalized limit and separate gauge input;
+the displayed interaction terms use a fixed-cutoff holomorphic EFT and the
+protected perturbative formula. For a finite-rank illustration use $N\ge4$.
+The expression is a Wilsonian F-term, not a prediction of an elementary
+glueball kinetic term or physical mass spectrum. The freedom $H(S)$ explains
+why knowing every potential-coupling derivative would still leave a
+completion choice.
+
+XVIII.5 constructed a relative classical open action. XVIII.6 described the
+relative closed B-model deformation theory. Neither result fixes an absolute
+ten-dimensional normalization or identifies its relative coupling with
+$\hm$. The threshold-calibrated form \eqref{eq:dv:form}, flux boundary data
+and gauge-theory normalization supply additional information here. Equating
+the two polynomial curves merely translates variables within that dictionary;
+it is not another independent physical test. Superspace and chiral anomaly
+arguments provide distinct explanations but share supersymmetry and chiral
+premises, so their agreement does not automatically create two independent
+construction routes.
+
+There is a different question in XVIII.8: a double-scaling limit near a matrix
+critical point can retain nonplanar contributions and describe minimal-string
+physics. The fixed-filling expansion used here selects the planar data of a
+protected four-dimensional coupling. It neither classifies general
+holomorphic contours nor proves an all-genus BCOV equality. The two matrix
+applications share techniques while retaining different physical targets.
+
+The practical calculation can now be repeated for another massive polynomial
+saddle: specify occupations and a sheet, solve the asymptotic moment problem,
+integrate coupling derivatives at fixed fillings, and apply the physical
+empty-face derivative. A complete answer must also state its noncompact
+flux/coupling data and pure-gauge prescription. The Gaussian threshold and
+the two-order quartic agreement are concrete tests of this procedure at its
+stated scope.
+
+\input{reading_guide.tex}
+
+\section*{Exercises}
+\label{nav:unified:011}
+\addcontentsline{toc}{section}{Exercises}
+\input{exercises/questions.tex}
+
+\section*{Sources and scope}
+\label{nav:unified:012}
+\addcontentsline{toc}{section}{Sources and scope}
+\input{status_sources.tex}

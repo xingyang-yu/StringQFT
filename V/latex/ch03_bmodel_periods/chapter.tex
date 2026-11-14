@@ -1,0 +1,331 @@
+\chapter{The B-model, special geometry, and Picard--Fuchs equations}
+\label{FI-IV-3-chapter}
+
+\section{A cycle that remembers complex structure}
+\label{FI-IV-3-opening}
+
+On a torus, an oriented closed path can be carried as its complex structure varies. Integrating a holomorphic one-form along that path produces a number that varies with the torus. The analogous construction on a Calabi--Yau threefold integrates its holomorphic three-form over a three-cycle. These integrals, called periods, turn a family of geometries into functions of parameters. Their differential equations make complex-structure variation calculable.
+
+The B model of Chapter~1 singles out a protected sector in which complex-structure variation has this geometric description. This chapter follows one concrete route from cycles to equations. We first separate an intrinsic ratio of periods from the arbitrary scale of the form. We then derive the differential operator for the invariant periods of the mirror quintic, solve it near one boundary point, and examine what a loop around that point does to the solutions. The final section asks which further information is required before a local limit can describe gauge-theory masses. Chapter~4 will use the local coordinate obtained here in the mirror comparison.
+
+\section{Periods and cycles}
+\label{FI-IV-3-periods}
+
+What remains fixed when a complex structure changes? Let $\pi:\mathcal X\to U$ be a smooth proper family of compact Kähler Calabi--Yau threefolds over a regular, simply connected patch $U$. On the free lattice $H_3(X_u,\mathbb Z)/\mathrm{torsion}$, the intersection form is integral, perfect and antisymmetric. Transport in the family identifies these lattices locally. The Hodge decomposition of their complexification varies with $u$. These are results of the standard compact Hodge and smooth-family package; we use them under the stated hypotheses. Choose oriented cycles $A^I,B_I$ with
+\begin{equation}\label{FI-IV-3-eq-pairing}
+ A^I\cdot A^J=0,\qquad B_I\cdot B_J=0,\qquad A^I\cdot B_J=\delta^I_J.
+\end{equation}
+The index runs from $0$ to $h^{2,1}$. If $\Omega_u$ is a locally chosen nonzero holomorphic three-form, its period column is
+\begin{equation}\label{FI-IV-3-eq-periods}
+ X^I(u)=\int_{A^I}\Omega_u,\qquad F_I(u)=\int_{B_I}\Omega_u,
+ \qquad \Pi(u)=\begin{pmatrix}X^I(u)\\F_I(u)\end{pmatrix}.
+\end{equation}
+The column depends on the chosen cycle basis and on the scale of $\Omega$. The family and the form must both be specified before the numbers are defined. For a Calabi--Yau threefold the compact Hodge decomposition has four types,
+\begin{equation}\label{FI-IV-3-eq-hodge}
+ H^3(X_u,\mathbb C)=H^{3,0}_u\oplus H^{2,1}_u\oplus H^{1,2}_u\oplus H^{0,3}_u,
+ \qquad b_3=2h^{2,1}+2.
+\end{equation}
+The holomorphic form spans $H^{3,0}_u$. Its derivative with respect to a complex-structure coordinate can acquire an $H^{2,1}_u$ component. This is why periods vary even though the transported integral cycles and their intersection numbers stay fixed locally. The decomposition and derivative statement require the compact Hodge package just specified. For the simply connected Calabi--Yau threefold setting of the cited B-model description, selected chiral primaries are represented by components of $H^3$. Variation of the holomorphic form and its periods supplies protected geometric information in that sector. This does not identify every state of the full conformal field theory with a cohomology class.
+
+The torus makes both choices visible. Put $E_\tau=\mathbb C/(\mathbb Z+\tau\mathbb Z)$, with $\operatorname{Im}\tau>0$. Orient $A$ from $0$ to $1$, $B$ from $0$ to $\tau$, and choose their intersection as $A\cdot B=+1$. For $\Omega=\lambda\,du$, $\lambda\ne0$, direct integration on the covering plane gives
+\begin{equation}\label{FI-IV-3-eq-elliptic-periods}
+ \Pi_A=\int_0^1\lambda\,du=\lambda,
+ \qquad\Pi_B=\int_0^\tau\lambda\,du=\lambda\tau,
+ \qquad\frac{\Pi_B}{\Pi_A}=\tau.
+\end{equation}
+At $\lambda=7/3$ and $\tau=2i$, the individual periods are $7/3$ and $14i/3$. Their ratio is $2i$. Replacing $\lambda$ by $2\lambda$ doubles both integrals but leaves the complex structure and their ratio unchanged. Figure~\ref{FI-IV-3-fig-torus} fixes the orientation used in this calculation. Its edge labels are identifications, so a path crossing an edge continues on the opposite edge.
+
+\begin{figure}[H]\centering
+\input{ch03_bmodel_periods/figures/torus_cycles.tex}
+\caption{A fundamental parallelogram for $E_\tau$, with opposite edges identified. The blue $A$ path runs from $0$ to $1$ and the red $B$ path from $0$ to $\tau$. Their ordered intersection at the origin is chosen positive. The diagram fixes the period and active-transport conventions used below.}
+\label{FI-IV-3-fig-torus}
+\end{figure}
+
+The torus also displays the pairing numerically. In the ordered basis $(A,B)$, its matrix and two possible shears are
+\begin{equation}\label{FI-IV-3-eq-elliptic-pairing}
+ J=\begin{pmatrix}0&1\\-1&0\end{pmatrix},\qquad
+ A\cdot(B+A)=1,\qquad A\cdot(B+2A)=1.
+\end{equation}
+Both combinations have the same intersection with $A$, but they record different transported cycles. The distinction cannot be read from the pairing alone. A path in parameter space must decide which combination occurs.
+
+The cycle basis carries more information than an arbitrary basis of solutions of a differential equation. An integral change of cycles preserves integer intersection numbers. A local differential equation, in contrast, is linear over $\mathbb C$ and allows any complex linear combination of its solutions. Identifying a solution with an integral period therefore requires the cycle and continuation data, not only a power series. This distinction will matter when logarithms appear near $z=0$.
+
+The compact hypotheses also matter. The affine quadric $Q=\{\sum_{i=1}^4w_i^2=1\}\subset\mathbb C^4$ is noncompact. Writing $w=x+iy$ shows that $|x|^2-|y|^2=1$ and $x\cdot y=0$. The complex quadric retracts onto its real $S^3$, and $H_3(Q,\mathbb Z)$ has rank one. A nondegenerate antisymmetric pairing cannot live on a rank-one free lattice. Thus a local threefold can possess a meaningful vanishing three-cycle without admitting the compact symplectic-basis statement of \eqref{FI-IV-3-eq-pairing}. Chapter~IV.2 supplies the compact holomorphic-top-form setting; the local models used in later construction chapters require their own boundary and charge conditions.
+
+\section{Special coordinates}
+\label{FI-IV-3-special}
+
+Which period quantities describe a complex structure without remembering how we scaled $\Omega$? Under $\Omega\mapsto\lambda\Omega$, every entry of \eqref{FI-IV-3-eq-periods} transforms by the same $\lambda$. On a chart with $X^0\ne0$, define the affine coordinate $t^i=X^i/X^0$. It is unchanged by that transformation. The full vector still matters, since it contains the dual periods and their pairing. Figure~\ref{FI-IV-3-fig-cone} distinguishes the ray of homogeneous vectors from its representative on the $X^0=1$ chart.
+
+\begin{equation}\label{FI-IV-3-eq-scale}
+ \Omega\longmapsto\lambda\Omega\quad\Longrightarrow\quad
+ (X^I,F_I)\longmapsto\lambda(X^I,F_I),\qquad
+ t^i=\frac{X^i}{X^0}\longmapsto t^i.
+\end{equation}
+
+\begin{figure}[H]\centering
+\input{ch03_bmodel_periods/figures/period_cone.tex}
+\caption{A schematic slice of the homogeneous period cone. Scaling the holomorphic form moves along a ray. Where $X^0\ne0$, that ray meets the affine $X^0=1$ slice once. The displayed $t=X^1/X^0$ is a coordinate on this local slice, not an additional period.}
+\label{FI-IV-3-fig-cone}
+\end{figure}
+
+The local special-geometry premise says that the dual periods can be obtained as derivatives of a homogeneous function of degree two. In the source notation this function is $G=z^aw_a$, with $\partial_aG=2w_a$. Translating $z^a=X^I$ and $w_a=F_I$, we set $F=G/2$. Euler's identity then reads
+\begin{equation}\label{FI-IV-3-eq-prepotential}
+ F_I=\frac{\partial F}{\partial X^I},\qquad
+ 2F=X^IF_I,\qquad
+ F=\frac12X^IF_I=\frac12G.
+\end{equation}
+The existence of such an $F$ is a local special-geometry statement in an appropriate period chart. The algebra here checks its normalization once that premise is in place. It does not construct a global single-valued prepotential across arbitrary monodromy patches.
+
+For one modulus, write $t=X^1/X^0$ and $F(X^0,X^1)=(X^0)^2f(t)$. The chain rule must account for the change of $t$ when $X^0$ changes. Holding $X^1$ fixed gives $\partial t/\partial X^0=-t/X^0$, while holding $X^0$ fixed gives $\partial t/\partial X^1=1/X^0$. Therefore
+\begin{equation}\label{FI-IV-3-eq-chain}
+ \frac{\partial t}{\partial X^0}=-\frac{t}{X^0},\qquad
+ \frac{\partial t}{\partial X^1}=\frac1{X^0},\qquad
+ \frac{F_0}{X^0}=2f-tf',\qquad \frac{F_1}{X^0}=f'.
+\end{equation}
+One can check the chain rule independently against homogeneity. Substitute the two expressions for $F_I$ into $X^0F_0+X^1F_1$. The terms proportional to $tf'$ cancel:
+\begin{equation}\label{FI-IV-3-eq-chain-euler}
+ X^0F_0+X^1F_1=(X^0)^2(2f-tf')+X^0X^1f'=2(X^0)^2f.
+\end{equation}
+This reproduces Euler's identity in \eqref{FI-IV-3-eq-prepotential}. It is an algebraic consistency check of the local chart, independent of the numerical example.
+
+This calculation explains why $F_0$ is not simply $2X^0f$. The dependence of $t$ on $X^0$ supplies the second term. It also separates the homogeneous dual periods $F_I$ from affine derivatives of $f$.
+
+For a numerical algebraic example, take
+\begin{equation}\label{FI-IV-3-eq-f-example}
+ f(t)=\frac76t^3+3t^2-5t+2,\qquad
+ f'(t)=\frac72t^2+6t-5,\qquad f'''(t)=7.
+\end{equation}
+At $t=2$, $f=\frac{28}{3}+12-10+2=\frac{40}{3}$ and $f'=14+12-5=21$. Choosing $X^0=3$, $X^1=6$ gives $F_1=3(21)=63$ and $F_0=3(80/3-42)=-46$. The homogeneous identity checks this arithmetic:
+\begin{equation}\label{FI-IV-3-eq-euler-example}
+ 2F=2(3)^2\frac{40}{3}=240,\qquad
+ X^0F_0+X^1F_1=3(-46)+6(63)=240.
+\end{equation}
+If we scale the period vector by $2$, the affine value $t=2$ and $f'''=7$ remain fixed, while $F$, $F_0$ and $F_1$ scale by $4$, $2$ and $2$ respectively. The number $7$ is the third derivative of this declared local function. A physical Yukawa coupling needs the source's field normalization and the appropriate covariant relation; the polynomial exercise alone does not fix one. This is the same reason that Hori's third derivatives of $G$ differ by a factor of two from derivatives of our $F$.
+
+The next task is to determine actual period functions rather than manipulate a chosen polynomial. For the mirror quintic, a defining equation supplies differential relations among period integrals. Solving those relations produces a local projective coordinate, but the choice of an integral basis remains a further geometric question.
+
+\section{Picard--Fuchs from geometry}
+\label{FI-IV-3-pf}
+
+How can a polynomial equation constrain its periods? Consider the degree-five hypersurface $P=0$ in $\mathbb P^4$, with $P=\sum_{i=1}^5a_iX_i^5+a_0\prod_{i=1}^5X_i$. On the invariant chart set $a_i=1$ and $a_0=-5\psi$. The mirror construction quotients by diagonal fifth-root phases $X_i\mapsto\lambda_iX_i$ with $\prod_i\lambda_i=1$, modulo the common projective phase. This is $(\mathbb Z_5)^3$; resolving its fixed loci gives the one-parameter invariant sector used here. We do not need the resolution construction to compute these periods. Near large complex structure,
+\begin{equation}\label{FI-IV-3-eq-quintic-family}
+ P=\sum_{i=1}^5X_i^5-5\psi\prod_{i=1}^5X_i,\qquad
+ x=\frac{a_1a_2a_3a_4a_5}{a_0^5}=-z,\qquad
+ z=(5\psi)^{-5}.
+\end{equation}
+Define $\theta_x=x\,d/dx$ and $\theta=z\,d/dz$. Because $x=-z$, these operators agree on functions of $x$ or $z$. A residue representation of a period contains $1/P$. Repeated differentiation with respect to polynomial coefficients inserts monomials into that denominator. This is the source of the toric relation
+\begin{equation}\label{FI-IV-3-eq-toric}
+ \left(\prod_{i=1}^5\frac{\partial}{\partial a_i}
+       -\frac{\partial^5}{\partial a_0^5}\right)\Pi=0,\qquad
+ \Pi=a_0^{-1}v(x).
+\end{equation}
+Here $\Pi$ is the raw period in the displayed source gauge, while $v$ is a rescaled function. The residue signs can be checked directly. Set $M=\prod_iX_i$. Differentiating $P^{-1}$ once with respect to each $a_i$ gives $-5!M^5/P^6$; five $a_0$ derivatives give the same expression. In the $\psi$ chart, $\partial_\psi/5=-\partial_{a_0}$, so five such derivatives instead give $+5!M^5/P^6$. Thus the $\psi$-frame relation has a plus sign between these two derivative terms. This sign is fixed before rescaling the period.
+
+The rescaling in \eqref{FI-IV-3-eq-toric} has real algebraic consequences. Since $x$ is linear in each $a_i$, $\partial_{a_i}=(1/a_i)\theta_x$ on $v$. Since $a_0\partial_{a_0}x=-5x$, differentiation of $a_0^{-1}v$ gives $\partial_{a_0}(a_0^{-1}v)=-a_0^{-2}(1+5\theta_x)v$. Repeating it five times gives
+\begin{equation}\label{FI-IV-3-eq-five-derivatives}
+ \prod_{i=1}^5\partial_{a_i}\Pi
+ =a_0^{-6}x^{-1}\theta_x^5v,\qquad
+ \partial_{a_0}^5\Pi
+ =-a_0^{-6}\prod_{j=1}^5(5\theta_x+j)v.
+\end{equation}
+For example, the first two $a_0$ derivatives are
+\begin{equation}\label{FI-IV-3-eq-a0-first-two}
+ \partial_{a_0}\Pi=-a_0^{-2}(5\theta_x+1)v,
+ \qquad \partial_{a_0}^2\Pi=a_0^{-3}(5\theta_x+2)(5\theta_x+1)v.
+\end{equation}
+Each additional derivative increases the integer in the new left factor and reverses the sign. The second product in \eqref{FI-IV-3-eq-five-derivatives} therefore has $j=1,2,3,4,5$; omitting its last factor changes the operator. Multiplying \eqref{FI-IV-3-eq-toric} by $a_0^6x$ yields a fifth-order relation
+\begin{equation}\label{FI-IV-3-eq-fifth}
+ \left[\theta_x^5+x\prod_{j=1}^5(5\theta_x+j)\right]v=0.
+\end{equation}
+One cannot move $x$ through $\theta_x$ as if they commute. The identity $\theta_x x=x(\theta_x+1)$ implies
+\begin{equation}\label{FI-IV-3-eq-factor}
+ \theta_x\left[\theta_x^4+5x\prod_{j=1}^4(5\theta_x+j)\right]v=0,
+ \qquad \theta_x x=x(\theta_x+1).
+\end{equation}
+The factor $5$ comes from $5\theta_x+5=5(\theta_x+1)$. Replacing $x$ by $-z$ changes the sign of the second term.
+
+Define the fourth-order operator
+\begin{equation}\label{FI-IV-3-eq-operator}
+ L=\theta^4-5z(5\theta+1)(5\theta+2)(5\theta+3)(5\theta+4).
+\end{equation}
+Equation \eqref{FI-IV-3-eq-factor} says $\theta Lv=0$, hence only $Lv=C$ on a connected punctured chart. The geometric input is that these periods obey the fourth-order equation: Hori gives this result from the weight-three Hodge variation, while HKTY invokes period asymptotics as $a_0\to\infty$ to set $C=0$. Neither claim follows by cancelling $\theta$. To see what an asymptotic exclusion must do, suppose a period has a local expansion whose leading part is a polynomial in $\log z$ of degree at most three, with analytic coefficient functions. Then $\theta^4$ kills its leading logarithmic polynomial; the remaining terms in $Lv$ vanish as $z\to0$ (also when multiplied by finite powers of $\log z$). Since $Lv$ is constant, it is zero. A fourth-log leading term could instead leave a nonzero constant. This conditional calculation explains the boundary test; the geometric choice of period space is the cited input. For a holomorphic $v$, the zero constant term of $Lv$ gives the same conclusion directly. The raw source period is $\Pi=-(5\psi)^{-1}v$. A separate source convention writes $\Omega_i=(5\psi)^{-1}\omega_i$. Their signs and chosen forms differ; neither raw period is asserted to have leading coefficient one. We choose $v(0)=1$ only for the rescaled holomorphic solution.
+
+The operator now produces coefficients without further integration. Write $v(z)=\sum_{n\ge0}c_nz^n$, with $c_{-1}=0$. Since $\theta z^n=nz^n$, the coefficient of $z^n$ in $Lv$ is
+\begin{equation}\label{FI-IV-3-eq-recurrence}
+ n^4c_n-5(5n-4)(5n-3)(5n-2)(5n-1)c_{n-1}=0
+ \qquad(n\ge1).
+\end{equation}
+At $n=1$, $c_1=5(1)(2)(3)(4)c_0=120c_0$. At $n=2$, $16c_2=5(6)(7)(8)(9)c_1=15120c_1$, so $c_2=945c_1=113400c_0$. At $n=3$, the recurrence becomes $81c_3=5(11)(12)(13)(14)c_2$. Its right-hand multiplier is $120120$, so $c_3=(120120/81)c_2=168168000c_0$. This third step checks both the $n^4$ denominator and the shift of the four numerator factors. The general ratio telescopes:
+\begin{equation}\label{FI-IV-3-eq-factorial}
+ \frac{c_n}{c_{n-1}}=
+ \frac{(5n)(5n-1)(5n-2)(5n-3)(5n-4)}{n^5},
+ \qquad c_n=c_0\frac{(5n)!}{(n!)^5}.
+\end{equation}
+For unit $c_0$, the coefficients through $n=5$ are
+\begin{equation}\label{FI-IV-3-eq-six-coefficients}
+ \begin{aligned}
+ (c_0,c_1,c_2,c_3,c_4,c_5)=(&1,120,113400,168168000,\\
+ &305540235000,623360743125120).
+ \end{aligned}
+\end{equation}
+The nonunit choice $c_0=7/3$ instead begins $7/3,280,264600,392392000$. The last three entries are the coefficients requested in E1. Substitution into \eqref{FI-IV-3-eq-recurrence} checks each displayed value and shows that changing the initial scale changes all coefficients together.
+
+The location of a singular point is also visible in $L$. Expanding the product, its highest-derivative term is $(1-3125z)\theta^4$. Thus the finite discriminant point in this chart is $z=1/3125$, corresponding to $\psi^5=1$; it is not $z=1$. The displayed equation locates a singular coordinate value. It does not calculate continuation around it. Figure~\ref{FI-IV-3-fig-zplane} shows the punctures and the separate loop around $z=0$ used in the next section.
+
+\begin{figure}[H]\centering
+\input{ch03_bmodel_periods/figures/z_plane.tex}
+\caption{The local $z$ plane with the large-complex-structure point at $0$ and the finite discriminant point at $1/3125$. The blue path is a counterclockwise loop around $0$ from the marked base point $z_*$, avoiding the second puncture. No monodromy around the discriminant or at infinity is inferred from this drawing.}
+\label{FI-IV-3-fig-zplane}
+\end{figure}
+
+The construction has produced a local equation for the rescaled invariant periods. It has not chosen which four solutions arise from a particular integral basis of $H_3$. That distinction sets the scope of the monodromy calculation.
+
+\section{Singular points and monodromy}
+\label{FI-IV-3-monodromy}
+
+What can the differential equation say about going around $z=0$? The indicial polynomial of $L$ there is $\rho^4$. A repeated root allows solutions with logarithms. A convenient way to obtain the first one is to vary the exponent in a Frobenius family. Define
+\begin{equation}\label{FI-IV-3-eq-frobenius}
+ c_n(\rho)=\frac{\Gamma(5n+5\rho+1)}{\Gamma(n+\rho+1)^5},
+ \qquad \Phi(\rho,z)=\sum_{n\ge0}c_n(\rho)z^{n+\rho}.
+\end{equation}
+For $n\ge1$, the ratio $c_n(\rho)/c_{n-1}(\rho)$ cancels the coefficient of $z^{n+\rho}$ in $L\Phi$. To verify the cancellation, the coefficient of $z^{n+\rho}$ for $n\ge1$ is
+\begin{equation}\label{FI-IV-3-eq-rho-recurrence}
+ (n+\rho)^4c_n(\rho)-5\prod_{j=1}^4(5n+5\rho-5+j)c_{n-1}(\rho)=0.
+\end{equation}
+The gamma quotient supplies exactly this ratio. The $n=0$ term remains, so
+\begin{equation}\label{FI-IV-3-eq-frobenius-residual}
+ L\Phi(\rho,z)=\rho^4c_0(\rho)z^\rho.
+\end{equation}
+The zeroth through third $\rho$ derivatives at $\rho=0$ therefore solve the homogeneous equation as local formal series. The fourth derivative instead has $L\partial_\rho^4\Phi|_{\rho=0}=24$, a diagnostic for the extra fifth-order branch, not a proof that geometry selects the first four. The first derivative is $f_{\log}=f_0\log z+g$, where $f_0=\Phi(0,z)$ and $g(0)=0$. The derivative of the gamma ratio can be written using harmonic numbers $H_m=\sum_{k=1}^m1/k$:
+\begin{equation}\label{FI-IV-3-eq-log-coefficients}
+ g_n=c_n(0)\,5(H_{5n}-H_n),\qquad
+ f_{\log}=f_0\log z+\sum_{n\ge1}g_nz^n.
+\end{equation}
+Indeed, the digamma recurrence $\Psi(m+1)=H_m-\gamma$ at nonnegative integers gives
+\[
+ \left.\partial_\rho\log c_n(\rho)\right|_{\rho=0}
+ =5\Psi(5n+1)-5\Psi(n+1)=5(H_{5n}-H_n).
+\]
+The two Euler constants cancel, including at $n=0$.
+
+At $n=1$, $H_5-H_1=77/60$, so $g_1=120\cdot 5\cdot77/60=770$. At $n=2$, $H_{10}-H_2=3601/2520$, hence $g_2=113400\cdot5\cdot3601/2520=810225$. Continuing gives
+\begin{equation}\label{FI-IV-3-eq-g-values}
+ g(z)=770z+810225z^2+\frac{3745679000}{3}z^3
+       +\frac{4627120640625}{2}z^4+O(z^5).
+\end{equation}
+There is also a direct operator check. Since $\theta\log z=\log z\,\theta+1$ and $Lf_0=0$, writing $P(s)=\prod_{j=1}^4(5s+j)$ gives
+\[
+ \begin{aligned}
+ Lg&=-[L,\log z]f_0,\\
+ P'(0)&=250,\\
+ [z][L,\log z]f_0&=4(120)-5P'(0)\\
+ &=480-1250=-770.
+ \end{aligned}
+\]
+The $z$ coefficient of $Lg$ is $g_1$, hence $g_1=770$. Substitution of the four displayed $g_n$ through $z^4$ tests this same inhomogeneous equation; changing the sign of $g_2$ leaves the first coefficient intact but gives a nonzero $z^2$ residual. These are finite formal-series checks, not a proof that the series equals a chosen integral period.
+
+Choose a branch of $\log z$ near a base point $z_*$ and the positive loop in Figure~\ref{FI-IV-3-fig-zplane}. Analytic coefficients return to themselves, while $\log z$ gains $2\pi i$. Thus the local Frobenius pair transforms as
+\begin{equation}\label{FI-IV-3-eq-local-monodromy}
+ f_0\longmapsto f_0,\qquad
+ f_{\log}\longmapsto f_{\log}+2\pi i f_0.
+\end{equation}
+Define $t_B=f_{\log}/(2\pi i f_0)$ and $q_B=\exp(2\pi i t_B)$ on this branch. The logarithm cancels in the exponential:
+\begin{equation}\label{FI-IV-3-eq-flat-coordinate}
+ t_B=\frac{\log z}{2\pi i}+\frac{g}{2\pi i f_0},\qquad
+ q_B=z\exp(g/f_0)=z+770z^2+O(z^3).
+\end{equation}
+Under simultaneous multiplication of $f_0$ and $f_{\log}$ by $7/3$, the function $g$ also multiplies by $7/3$. Both $t_B$ and $q_B$ remain the same. Scaling only one member of the pair changes the ratio and is a different choice of functions. The coordinate $q_B$ is local B-side data; identifying it with an A-model Kähler coordinate requires the mirror statement of Chapter~4.
+
+An actual cycle transformation can be shown in the separate elliptic nodal example. Keep $A\cdot B=+1$ and choose an active positive primitive continuation with $A\mapsto A$ and $B\mapsto B+A$. On the ordered period column $(\Pi_A,\Pi_B)^T$, this gives
+\begin{equation}\label{FI-IV-3-eq-elliptic-monodromy}
+ T=\begin{pmatrix}1&0\\1&1\end{pmatrix},\qquad
+ J=\begin{pmatrix}0&1\\-1&0\end{pmatrix},\qquad
+ T^TJT=J.
+\end{equation}
+The last equality follows by multiplication, or from $\det T=1$ in this rank-two case. Acting on the earlier numerical periods produces $(7/3,14i/3+7/3)^T$. A two-shear also preserves $J$, but it represents $B\mapsto B+2A$, not the specified primitive path. Reversing the loop or using a passive basis changes the matrix convention. The genus-one picture does not determine a four-by-four integral monodromy matrix for the mirror quintic. To obtain that matrix, one must match local solutions to transported integral three-cycles and continue them along declared paths around the other singular points.
+
+The lesson is precise. The differential equation supplies analytic continuation in its local solution space. Integral monodromy asks how actual cycles continue. Their identification is additional global information, even when the local logarithmic shift looks familiar.
+
+\section{From CY periods to an engine}
+\label{FI-IV-3-engine}
+
+A compact period equation is useful in later field-theory constructions only after the relevant limit is identified. Consider first a sourced local example, the noncompact bundle $\mathcal O(-1)\oplus\mathcal O(-1)\to\mathbb P^1$. In the local mirror description its Kähler parameter is $t$, with $Q=e^{-t}$. Its prepotential has a trilogarithm term and a polynomial ambiguity,
+\begin{equation}\label{FI-IV-3-eq-local-F}
+ F_{\mathrm{loc}}(t)=P_3(t)+\sum_{n\ge1}\frac{Q^n}{n^3},
+ \qquad Q=e^{-t},\qquad \Pi_2=t,\quad\Pi_4=\frac{\partial F_{\mathrm{loc}}}{\partial t}.
+\end{equation}
+The series and its termwise derivatives initially converge for $|Q|<1$, equivalently $\operatorname{Re}t>0$, or can be read as formal series near $Q=0$. Analytic continuation is a separate step. The source interprets $\Pi_2$ as a compact curve period and $\Pi_4$ as a dual noncompact-brane period. The coefficients of $P_3$ are not all fixed because the dual brane has infinite volume. This is a different setting from the compact free-$H_3$ symplectic basis used earlier.
+
+The local example has its own differential-operator route. In the mirror Landau--Ginzburg contour representation, take periodic variables $Y_i$, nonzero coefficients $\mu_i$, a chosen local branch of their logarithms, and an integer Calabi--Yau charge row $Q_i$ with $\sum_iQ_i=0$. On a contour where differentiation under the integral is valid, the relevant integrand is $\exp(-\sum_i\mu_i e^{-Y_i})$ subject to $\sum_iQ_iY_i=t$. Each $\partial_{\mu_i}$ inserts $-e^{-Y_i}$. The Calabi--Yau sum condition makes the two derivative orders, and hence their minus signs, equal. The constraint then gives the source's relation
+\begin{equation}\label{FI-IV-3-eq-local-charge}
+ \prod_{Q_i>0}\left(\frac{\partial}{\partial\mu_i}\right)^{Q_i}\Pi
+ =e^{-t}\prod_{Q_i<0}\left(\frac{\partial}{\partial\mu_i}\right)^{-Q_i}\Pi.
+\end{equation}
+For the bundle $\mathcal O(-1)\oplus\mathcal O(-1)\to\mathbb P^1$, order the charge row as $(1,1,-1,-1)$. Then $Y_1+Y_2-Y_3-Y_4=t$ implies $e^{-Y_1-Y_2}=e^{-t}e^{-Y_3-Y_4}$. Each side has two coefficient derivatives, so its two minus signs cancel. The resulting relation and invariant parameter are
+\begin{equation}\label{FI-IV-3-eq-local-charge-example}
+ \partial_{\mu_1}\partial_{\mu_2}\Pi
+ =e^{-t}\partial_{\mu_3}\partial_{\mu_4}\Pi,
+ \qquad t_{\rm eff}=t-\log\frac{\mu_1\mu_2}{\mu_3\mu_4}.
+\end{equation}
+Explicitly set $Y_i'=Y_i-\log\mu_i$, so $\mu_i e^{-Y_i}=e^{-Y_i'}$. The constraint becomes $\sum_iQ_iY_i'=t-\sum_iQ_i\log\mu_i=t_{\rm eff}$, giving the displayed ratio on the chosen branch. This change assumes the chosen contour can be shifted consistently; it acts on specified noncompact contours with boundary conditions different from those of the compact mirror quintic.
+
+There is a short calculation behind the nonpolynomial term. Since $dQ/dt=-Q$, each derivative of $\sum_{n\ge1}Q^n/n^3$ removes one power of $n$ and changes sign. Three derivatives yield a geometric series:
+\begin{equation}\label{FI-IV-3-eq-local-third}
+ \frac{d^3}{dt^3}\sum_{n\ge1}\frac{Q^n}{n^3}
+ =-\sum_{n\ge1}Q^n=-\frac{Q}{1-Q}.
+\end{equation}
+If $P_3$ has a cubic term, its third derivative adds a constant; lower-degree terms disappear. The local contour calculation quoted in the source obtains the displayed $-Q/(1-Q)$ contribution after differentiating the dual period twice. The contour endpoints and regularization control its polynomial part. Thus even when a differential equation determines the varying part, it need not fix a noncompact period's complete polynomial normalization.
+
+For a concrete comparison, take $t=\log 2$, so $Q=1/2$. The nonpolynomial third derivative in \eqref{FI-IV-3-eq-local-third} is $-1$. Adding $P_3(t)=\alpha t^3+\beta t^2+\gamma t+\delta$ changes it to
+\begin{equation}\label{FI-IV-3-eq-local-ambiguity}
+ \left.F_{\rm loc}'''(t)\right|_{t=\log2}=6\alpha-1,
+ \qquad\left.\frac{d^3}{dt^3}\sum_{n\ge1}\frac{e^{-nt}}{n^3}\right|_{t=\log2}=-1.
+\end{equation}
+In contrast, the compact affine polynomial of \eqref{FI-IV-3-eq-f-example} has the declared derivative $f'''=7$ in its own coordinate and normalization. Equating these numbers would mix different geometry, coordinates and source conventions. The example makes the ambiguity tangible without assigning either number a gauge-theory interpretation.
+
+A proposed passage to four-dimensional Seiberg--Witten variables must specify more than an ODE. It needs a local scaling parameter and a limit of the family, cycles that survive with finite periods, an electric-magnetic charge lattice, and a conversion from geometric period units to physical mass units. Only then can periods be assigned to the variables $a$ and $a_D$ in $Z=n_ea+n_ma_D$ and $M=\sqrt2|Z|$. Figure~\ref{FI-IV-3-fig-local} places these missing maps next to the two period settings. It does not assert that the displayed local bundle is itself a Seiberg--Witten limit.
+
+\begin{figure}[H]\centering
+\input{ch03_bmodel_periods/figures/compact_local.tex}
+\caption{Two distinct period problems. The left box represents a smooth compact family with its free integral $H_3$ pairing; the right box represents a chosen local neighborhood and noncompact cycles. The lower arrow names the extra scaling, cycle, charge and unit maps needed before a four-dimensional mass formula can be used. The arrow is a required construction, not an established identification in this chapter.}
+\label{FI-IV-3-fig-local}
+\end{figure}
+
+The compact-to-noncompact relation in the source uses boundary-state and deformation premises to compare selected periods. It is not a general theorem that every compact differential equation fixes a gauge-theory mass dictionary. Chapter~4 can use $q_B$ to compare mirror coordinates. Future engineering chapters must make the scaling and charge identifications separately. The reader can now calculate a local period series, state its geometric limits, and recognize precisely where an additional physical construction enters.
+
+\section{Exercises}
+\label{FI-IV-3-exercises}
+
+For E1--E4, submit the exact fields and types specified in the public \texttt{questions.json} companion. Give the intermediate reasoning in written work. E5 is a written interpretation task.
+\begin{enumerate}
+\item[\textbf{E1.}] Set $c_0=7/3$ in \eqref{FI-IV-3-eq-recurrence}. Compute $c_1,c_2,c_3$ as exact rational strings. Show the recurrence at $n=1,2,3$ and check one value against the factorial expression.
+\item[\textbf{E2.}] Use $f_0=1+120z+\cdots$ and the first $\rho$ derivative in \eqref{FI-IV-3-eq-log-coefficients}. Find the coefficient of $z^2$ in $q_B=\exp(f_{\log}/f_0)$. Explain why this local logarithmic solution is not, by itself, an integral B-cycle period.
+\item[\textbf{E3.}] For $f(t)=7t^3/6+3t^2-5t+2$, compute $f'''$ as an exact rational string. Reconstruct $F_0/X^0$ and $F_1/X^0$ at $t=2$, and explain why the derivative does not yet have a physical Yukawa normalization.
+\item[\textbf{E4.}] In the ordered elliptic basis with $A\cdot B=+1$, a chosen active continuation sends $A\mapsto A$, $B\mapsto B+A$. Submit its integer matrix and whether it preserves $J$. Multiply out $T^TJT$ and explain why this calculation does not give the full mirror-quintic integral monodromy.
+\item[\textbf{E5.}] Suppose one proposes to read a Seiberg--Witten central charge directly from a compact Calabi--Yau period equation. State the scaling parameter, surviving cycles, charge lattice, dimensions and conversion to the declared mass units that would have to be supplied. Say which of these is absent from the compact differential equation, and distinguish the noncompact dual-period polynomial ambiguity from a numerical scaling limit.
+\end{enumerate}
+
+\section{Take-home message}
+\label{FI-IV-3-takehome}
+\begin{keybox}{Take-home message}
+An oriented cycle and a holomorphic form produce a period. Compact smooth-family hypotheses supply a free integral symplectic lattice, while a local differential equation supplies analytic solutions. For the mirror quintic, the toric relation, source rescaling and geometric period asymptotics lead to $L=\theta^4-5z\prod_{j=1}^4(5\theta+j)$ and the holomorphic series $\sum_n(5n)!z^n/(n!)^5$. Its logarithmic companion gives the local coordinate $q_B=z+770z^2+\cdots$. Integral monodromy and any gauge-theory mass interpretation require additional cycle and physical normalization data.
+\end{keybox}
+
+The reader should be able to orient and integrate an elliptic cycle pair, distinguish homogeneous periods from affine ratios, derive the invariant quintic recurrence, calculate the leading logarithmic coordinate and an elliptic shear, and list the data needed for a local gauge-theory limit. Compact Hodge variation, the special-geometry prepotential, geometric period asymptotics and the local contour interpretation are source premises. The finite algebra above does not prove those general statements.
+
+\section*{Status and sources}
+\addcontentsline{toc}{section}{Status and sources}
+\markboth{Status and sources}{Status and sources}
+
+\noindent\textbf{Periods and cycles.} The selected B-model chiral-sector premise and moving weight-three Hodge summands are in \cite[physical PDF pp.~26--28, eqs.~(2.25)--(2.30)]{FI_IV_03_BCOV1994} \ec{WS-T}. The compact smooth-family and free-lattice hypotheses delimit the cited Hodge and intersection package \ec{MATH}; the elliptic periods and affine-quadric rank calculation are direct \ec{MATH}. The oriented torus convention is also in \cite[physical PDF p.~110]{FI_IV_03_HoriEtAl2003Mirror}.
+
+\noindent\textbf{Special coordinates.} The local period chart and the source $G=z^aw_a$, $\partial_aG=2w_a$ are in \cite[physical PDF pp.~105--107]{FI_IV_03_HoriEtAl2003Mirror} \ec{MATH}. Our $F=G/2$ and the one-modulus chain rule are explicit algebra, not a global-prepotential theorem. The declared polynomial derivative is not a physically normalized Yukawa.
+
+\noindent\textbf{Picard--Fuchs from geometry.} The projective quintic, diagonal phase quotient, resolution and invariant one-parameter sector are in \cite[physical PDF pp.~109--110]{FI_IV_03_HoriEtAl2003Mirror}. The residue period and fourth-order geometric-period statement are in \cite[physical PDF pp.~111--113, especially p.~113]{FI_IV_03_HoriEtAl2003Mirror}; the toric relation, raw $a_0^{-1}v$ rescaling and asymptotic appeal are in \cite[physical PDF pp.~20--21, eqs.~(3.16), (3.19), (3.20)]{FI_IV_03_HKTY1993} \ec{GEO-E}. HKTY p.~21 says the period asymptotics set the fifth-order integration constant to zero and points to section~4, without giving a separate local three-log expansion theorem there; the body's logarithmic boundary test is conditional algebra. The literal HKTY (3.20) lacks the factor $5$ forced by its (3.16)/(3.19). The literal Hori p.~112 five-derivative relation has a minus sign in the $\psi$ frame; residue differentiation gives plus, while p.~113 has the resulting fourth-order operator. Hori p.~115 labels the conifold $z=1$; in the chapter's fixed $z=(5\psi)^{-5}$ chart, the leading $\theta^4$ coefficient is $1-3125z$, so the finite discriminant is $z=1/3125$. These are source-printing qualifications, not changes to the derived algebra. The recurrence and finite coefficients are direct \ec{MATH}. No claim is anchored to the unread Candelas original.
+
+\noindent\textbf{Singular points and monodromy.} Local Frobenius and period discussion is in \cite[physical PDF pp.~113--114]{FI_IV_03_HoriEtAl2003Mirror} \ec{MATH}. Hori p.~114 calls its fourth $\rho$-derivative solution a linear combination of the first four; for the displayed gamma family, however, $L\partial_\rho^4\Phi|_0=24$ while derivatives of orders zero through three have zero residual. For the source-normalized fourth derivative $f_4=\partial_\rho^4\Phi|_0/[4!(2\pi i)^4]$, the residual is $1/(2\pi i)^4$. That literal statement cannot hold for this family and normalization. The orientation-dependent nodal continuation and elliptic example are in \cite[physical PDF pp.~460--461]{FI_IV_03_HoriEtAl2003Mirror}. The displayed finite logarithmic coefficients and pairing multiplication are direct; no full quintic integral monodromy is asserted.
+
+\noindent\textbf{From CY periods to an engine.} The local charge operator, dual noncompact period and polynomial ambiguity are in \cite[physical PDF pp.~59--61, eqs.~(6.4)--(6.20)]{FI_IV_03_HoriVafa2000} \ec{GEO-E}. Its compact/noncompact comparison retains the boundary-state premises. The Seiberg--Witten central charge uses the normalization of Volume~I, Chapter~5; the scaling, charge and unit map is not derived here. E1--E4 test bounded answers; E5 asks for written physical premises.
+
+\printbibliography[heading=subbibliography,title={References}]

@@ -1,0 +1,549 @@
+\chapter{BPS particles and spectral networks}
+\label{ch:XIB1}
+
+A Seiberg--Witten curve determines the central charge of an electromagnetic charge. To determine whether a particle carries that charge, we need a further physical construction. In the M5 description, a particle can arise from a membrane whose boundary lies on the spectral curve. Its projection to the base is a finite path or web. The phase of the differential selects the allowed directions of that projection.
+
+We will follow this construction in the simplest interacting Argyres--Douglas example. Two finite paths give periods that we can evaluate exactly at a symmetric point. Moving the Coulomb parameter then rotates those periods through a wall of marginal stability. A two-node quiver explains which bound representation becomes stable, while an explicit identity of rational transformations describes the corresponding wall-crossing product. Finally, a rank-three example shows why paths need sheet labels and why composable paths generate a third path at a joint.
+
+We use the spectral differential and period convention of XVI.4, the Argyres--Douglas scaling geometry of XVI.9, and the distinction between particle and line charges in XVI.11. The local vanishing-cycle picture of XII.4 is useful, but a vanishing cycle alone will not determine particle existence. The physical identifications of finite saddles and stable representations with BPS states are additional inputs. Keeping that distinction visible lets us calculate the geometry without assigning a state to every available period.
+
+\section{M2 boundaries and central charges}
+\label{sec:XIB1-boundaries}
+
+Why does the boundary of a membrane carry a four-dimensional charge? The M5 wraps a spectral cover $\pi\colon\Sigma\to C$. Away from ramification, a point of the base has several lifts. In a local coordinate $z$, the differential on sheet $i$ is $\lambda_i=x_i(z)\,dz$. A membrane strip stretched between sheets $i$ and $j$ projects to an oriented path $p$ in $C$. Its two boundary components have opposite orientations. Consequently its boundary class and period are
+\begin{equation}
+ \gamma=p_i-p_j,\qquad
+ \int_\gamma\lambda_{\rm geom}
+ =\int_p(\lambda_i-\lambda_j),\qquad
+ Z_\gamma=c_{\rm SW}\int_\gamma\lambda_{\rm geom}.
+ \label{eq:XIB1-boundary}
+\end{equation}
+Here $c_{\rm SW}$ is a fixed nonzero complex normalization. We keep its magnitude and phase unspecified. The strip closes when its endpoints reach branch points where the two sheets coincide. Figure~\ref{fig:XIB1-lift} displays this closure. For the compact rank-two charge sector used below, these closed lifted paths are particle charges. In a general class-S theory the physical charge lattice requires additional restrictions or quotients, as discussed in XVI.11.
+
+The membrane description supplies a useful local mass functional. Let $s$ be arclength along its projected path. The effective tension along that path and the integrated mass are
+\begin{equation}
+ T_{ij}(s)=|c_{\rm SW}|\,
+ \bigl|(\lambda_i-\lambda_j)(\partial_s)\bigr|,
+ \qquad
+ M[p]=|c_{\rm SW}|\int_p|\lambda_i-\lambda_j|.
+ \label{eq:XIB1-tension}
+\end{equation}
+The triangle inequality now compares a sum of local positive contributions with the complex period,
+\begin{equation}
+ M[p]\ \geq\ |c_{\rm SW}|\left|\int_p(\lambda_i-\lambda_j)\right|
+ =|Z_\gamma|.
+ \label{eq:XIB1-bound}
+\end{equation}
+Equality requires all nonzero infinitesimal contributions to have the same phase. If that geometric phase is $\theta$, the local condition is
+\begin{equation}
+ e^{-i\theta}(\lambda_i-\lambda_j)(\partial_s)\in\mathbb R_{>0},
+ \qquad \arg Z_\gamma=\theta+\arg c_{\rm SW}.
+ \label{eq:XIB1-calibration}
+\end{equation}
+Thus the mass bound becomes a direction field on the base. It is a condition on a candidate membrane. The existence and quantization of a finite solution remain physical questions.
+
+We can check orientations before solving that direction field. Reversing $p$ changes the sign of both its boundary charge and its period. Exchanging the sheet labels does the same. Performing both operations leaves the represented boundary unchanged,
+\begin{equation}
+ \gamma[-p;i,j]=-\gamma[p;i,j],\qquad
+ \gamma[p;j,i]=-\gamma[p;i,j],\qquad
+ \gamma[-p;j,i]=\gamma[p;i,j].
+ \label{eq:XIB1-orientation}
+\end{equation}
+A single reversal describes the opposite charge. It does not change the mass, because $|-Z|=|Z|$. These orientation conventions will fix both the intersection pairing and the wall-crossing signs.
+
+Our recurring curve is the deformed $(A_1,A_2)$ Argyres--Douglas scaling family,
+\begin{equation}
+ x^2=P(z),\qquad P(z)=z^3-3\Lambda^2z+u,\qquad
+ \lambda_{\rm geom}=x\,dz,\qquad \Lambda>0.
+ \label{eq:XIB1-curve}
+\end{equation}
+The discriminant follows by eliminating a common root of $P$ and $P'$. Since $P'=3(z^2-\Lambda^2)$, a repeated root is $z=\pm\Lambda$. Substitution gives the singular parameters,
+\begin{equation}
+ P(\Lambda)=u-2\Lambda^3,\qquad
+ P(-\Lambda)=u+2\Lambda^3,\qquad
+ \operatorname{Disc}_zP=27(4\Lambda^6-u^2).
+ \label{eq:XIB1-discriminant}
+\end{equation}
+We work away from those values. In this irregular scaling chart $z$ is dimensionful. Requiring the two sides of $x^2=z^3+\cdots$ to have equal weight and requiring the differential to have mass dimension one yields
+\begin{equation}
+ 2[x]=3[z],\qquad [x]+[z]=1,
+ \qquad [z]=[\Lambda]=\frac25,\quad [x]=\frac35,\quad [u]=\frac65.
+ \label{eq:XIB1-dimensions}
+\end{equation}
+These are scaling dimensions of the irregular chart, rather than the dimensionless regular coordinate used elsewhere on $C$.
+
+For example, the outgoing and returning portions of a two-sheet lift contribute equally. On return the sheet value and the path orientation both change sign. For the left interval at $u=0$, with $a=\sqrt3\Lambda$, this gives
+\begin{equation}
+ \int_{\gamma_2}\lambda_{\rm geom}
+ =\int_{-a}^0\sqrt{P(z)}\,dz
+   +\int_0^{-a}(-\sqrt{P(z)})\,dz
+ =2\int_{-a}^0\sqrt{P(z)}\,dz.
+ \label{eq:XIB1-two-sheets}
+\end{equation}
+A one-sheet integral would miss a factor of two in the charge period. The next section evaluates both finite intervals and determines their geometric phases.
+
+\begin{figure}[tb]
+ \centering\input{chapter-XVII.1/figures/lift.tex}
+ \caption{A closed two-sheet lift of an interval between two branch points. The upper boundary runs from $A$ to $B$ on sheet $i$, while the lower boundary returns from $B$ to $A$ on sheet $j$. The base path has the orientation $A\to B$. The separation of the two drawn sheets is schematic. Their meeting at each endpoint closes the membrane boundary $p_i-p_j$.}
+ \label{fig:XIB1-lift}
+\end{figure}
+
+\section{Finite WKB trajectories}
+\label{sec:XIB1-wkb}
+
+The local phase condition now has a concrete differential equation. For a two-sheet curve, $x_i-x_j=2\sqrt{P(z)}$. Rescaling the positive path parameter from arclength to $\tau$ absorbs the magnitude of this difference. Equation~\eqref{eq:XIB1-calibration} becomes
+\begin{equation}
+ 2\sqrt{P(z)}\,\frac{dz}{d\tau}=e^{i\theta},
+ \qquad
+ \frac{dz}{d\tau}=\frac{e^{i\theta}}{2\sqrt{P(z)}}.
+ \label{eq:XIB1-wkb}
+\end{equation}
+The rescaled parameter is convenient for the direction field; it is not arclength. An integral curve is called a WKB trajectory. A finite trajectory joining turning points is the candidate saddle relevant here.
+
+Near a simple turning point $z_0$, put $\delta=z-z_0$ and $p_1=P'(z_0)\ne0$. The leading differential and its primitive are
+\begin{equation}
+ 2\sqrt{P(z)}\,dz=2\sqrt{p_1}\,\delta^{1/2}d\delta+O(\delta^{3/2}d\delta),
+ \qquad
+ w=\frac43\sqrt{p_1}\,\delta^{3/2}+O(\delta^{5/2}).
+ \label{eq:XIB1-turning-primitive}
+\end{equation}
+A trajectory has $e^{-i\theta}w$ real. On an outgoing sheet one chooses it positive. Squaring that relation removes the sheet choice and gives the three projected directions,
+\begin{equation}
+ \arg\delta=\frac{2\theta-\arg p_1+2\pi k}{3},
+ \qquad k=0,1,2\pmod3.
+ \label{eq:XIB1-three-rays}
+\end{equation}
+Changing the sheet can reverse the oriented lift without changing the projected ray. The three rays are separated by $2\pi/3$, rather than the four directions that a naive treatment of the square root as a regular linear coordinate would suggest.
+
+At $u=0$, the turning points are $-a,0,a$. On the two real intervals, the polynomial has opposite signs. The outgoing branches and geometric phases are
+\begin{equation}
+ \begin{aligned}
+ -a<z<0&\colon\quad x=+\sqrt{z^3-3\Lambda^2z},\quad \theta_2=0,\\
+ 0<z<a&\colon\quad x=+i\sqrt{3\Lambda^2z-z^3},\quad \theta_1=\frac\pi2.
+ \end{aligned}
+ \label{eq:XIB1-real-saddles}
+\end{equation}
+With $dz>0$, multiplying $2x\,dz$ by the corresponding $e^{-i\theta}$ gives a positive real number throughout either interval. These are actual finite WKB saddles of the cubic. They are drawn in Figure~\ref{fig:XIB1-saddles}.
+
+The left period can be evaluated by two substitutions. First write $z=-a s$, reversing the limits, and use $a^2=3\Lambda^2$. Then put $t=s^2$,
+\begin{equation}
+ \begin{aligned}
+ \mathcal Z_2\equiv\int_{\gamma_2}\lambda_{\rm geom}
+ &=2a^{5/2}\int_0^1s^{1/2}(1-s^2)^{1/2}ds\\
+ &=a^{5/2}\int_0^1t^{-1/4}(1-t)^{1/2}dt
+ =3^{5/4}\Lambda^{5/2}B\left(\frac34,\frac32\right).
+ \end{aligned}
+ \label{eq:XIB1-beta}
+\end{equation}
+The symbol $\mathcal Z$ denotes a geometric period, so the physical central charge is $Z=c_{\rm SW}\mathcal Z$. The right outgoing branch contributes an extra factor $i$, while its real positive integral is the same. Defining $\mathcal B$ as the positive beta-function value gives
+\begin{equation}
+ \mathcal B=3^{5/4}\Lambda^{5/2}B\left(\frac34,\frac32\right),
+ \qquad (\mathcal Z_1,\mathcal Z_2)=(i\mathcal B,\mathcal B),
+ \qquad \mathcal B\big|_{\Lambda=1}=3.78441894434\ldots.
+ \label{eq:XIB1-symmetric-periods}
+\end{equation}
+The two candidate masses agree at this point, although their central-charge phases differ by $\pi/2$. Equality of masses is therefore quite different from marginal alignment.
+
+Scaling the curve supplies another useful check. At fixed $\widehat u=u/\Lambda^3$, put $z=\Lambda\widehat z$ and $x=\Lambda^{3/2}\widehat x$. The curve and differential reduce to
+\begin{equation}
+ \widehat x^2=\widehat z^3-3\widehat z+\widehat u,
+ \qquad \lambda_{\rm geom}=\Lambda^{5/2}\widehat x\,d\widehat z,
+ \qquad \mathcal Z_\gamma=\Lambda^{5/2}\widehat{\mathcal Z}_\gamma.
+ \label{eq:XIB1-scaling}
+\end{equation}
+In particular, doubling $\Lambda$ multiplies the symmetric periods by $2^{5/2}$, not by four. The exponent has mass dimension $(5/2)(2/5)=1$. It supplies no calibration of $|c_{\rm SW}|$.
+
+A changed phase tests what the trajectory condition actually selects. Keep the left real interval fixed, but set $\theta=\pi/8$. At $\Lambda=1,z=-1$ the differential coefficient is $2\sqrt2$, and hence
+\begin{equation}
+ \operatorname{Im}\left(e^{-i\pi/8}2\sqrt2\right)
+ =-2\sqrt2\sin\frac\pi8\ne0.
+ \label{eq:XIB1-wrong-phase}
+\end{equation}
+The same projected interval is no longer a trajectory of that phase. Conversely, satisfying the phase equation on a short segment is insufficient for a finite particle. It must close appropriately at its endpoints, and the isolated-saddle quantization that supplies a hypermultiplet is a physical input. We now combine that input with the two finite saddles.
+
+\begin{figure}[tb]
+ \centering\input{chapter-XVII.1/figures/saddles.tex}
+ \caption{The cubic at $u=0$ has turning points $-a,0,a$, with $a=\sqrt3\Lambda$. The left interval is the outgoing part of $\gamma_2$ at geometric phase zero; the right interval is the outgoing part of $\gamma_1$ at phase $\pi/2$. Arrows follow increasing $z$. The inset shows the three projected rays near the central turning point for $\theta=0$; since $P'(0)<0$, their angles are $-\pi/3,\pi/3,\pi$. The intervals are actual finite trajectories, while the inset only describes their local direction rule.}
+ \label{fig:XIB1-saddles}
+\end{figure}
+
+\section{The two-particle AD chamber}
+\label{sec:XIB1-chamber}
+
+The two saddles supply two candidate charges. To compare them as electromagnetic charges, we must orient their intersection on the cover, rather than intersect their projections on the base. Near the common branch point $z=0$, a nonsingular cover coordinate is $t=\sqrt z$. At $\Lambda=1$ the curve has the local form
+\begin{equation}
+ z=t^2,\qquad x=i\sqrt3\,t+O(t^5).
+ \label{eq:XIB1-local-cover}
+\end{equation}
+The closed lift of the right interval passes through the branch point along the positive real $t$ direction. The left lift passes along the positive imaginary direction. Using the complex orientation $(\operatorname{Re}t,\operatorname{Im}t)$ gives
+\begin{equation}
+ v_1=(1,0),\qquad v_2=(0,1),\qquad
+ \langle\gamma_1,\gamma_2\rangle=\det(v_1,v_2)=+1.
+ \label{eq:XIB1-intersection}
+\end{equation}
+This is the compact rank-two odd lattice in this example. Reversing just one lifted orientation reverses the pairing and changes the arrow convention accordingly.
+
+The physical identification of this Argyres--Douglas chamber states that the two isolated finite saddles give its complete particle spectrum in a chosen half-plane. We use a geometric particle half-plane that contains both rays strictly,
+\begin{equation}
+ -\frac\pi4<\arg\mathcal Z<\frac{3\pi}4,
+ \qquad \Omega(\gamma_1)=\Omega(\gamma_2)=1.
+ \label{eq:XIB1-two-spectrum}
+\end{equation}
+The physical half-plane is rotated by $\arg c_{\rm SW}$. The index convention assigns $+1$ to a hypermultiplet. CPT-conjugate antiparticles occupy the opposite half-plane. The statement of completeness in this chamber is sourced physics, beyond our evaluation of the two periods.
+
+The quiver gives a second way to organize the stability question. Our arrow convention assigns $j\to i$ to a positive $\langle\gamma_i,\gamma_j\rangle$. Thus the quiver and a representation of dimension vector $(1,1)$ are
+\begin{equation}
+ 2\longrightarrow1,\qquad V_1=\mathbb C,\quad V_2=\mathbb C,
+ \qquad B\colon V_2\longrightarrow V_1.
+ \label{eq:XIB1-quiver}
+\end{equation}
+The node order is part of the convention. Exchanging labels relative to another presentation must exchange the central charges as well. Figure~\ref{fig:XIB1-quiver} relates the local intersection to this arrow.
+
+A subrepresentation consists of subspaces $S_i\subset V_i$ satisfying $B(S_2)\subset S_1$. Since each $V_i$ has dimension one, every subspace is either zero or the whole node space. For a nonzero arrow, $B$ is invertible. The only nonzero proper allowed dimension vector is therefore
+\begin{equation}
+ B\ne0\quad\Longrightarrow\quad
+ (\dim S_1,\dim S_2)=(1,0),
+ \qquad (0,1)\text{ is excluded by }B(V_2)\not\subset0.
+ \label{eq:XIB1-nonzero-subrep}
+\end{equation}
+For $B=0$, that obstruction disappears,
+\begin{equation}
+ B=0\quad\Longrightarrow\quad
+ (\dim S_1,\dim S_2)\in\{(1,0),(0,1)\}.
+ \label{eq:XIB1-zero-subrep}
+\end{equation}
+The zero-arrow representation is the direct sum of the two simple representations. The nonzero arrows are all isomorphic, because independent changes of basis at the two nodes can set any nonzero scalar $B$ to one.
+
+With all phases in the chosen half-plane, the stability prescription is a strict inequality for every nonzero proper subrepresentation,
+\begin{equation}
+ \arg Z(S)<\arg Z(R),\qquad
+ Z(R)=Z_1+Z_2,\qquad
+ Z(S)=n_1Z_1+n_2Z_2.
+ \label{eq:XIB1-stability}
+\end{equation}
+The common factor $c_{\rm SW}$ rotates all these arguments together and does not change the comparison. For $B\ne0$, equation~\eqref{eq:XIB1-nonzero-subrep} reduces the whole stability calculation to one inequality,
+\begin{equation}
+ \arg\mathcal Z_1<\arg(\mathcal Z_1+\mathcal Z_2).
+ \label{eq:XIB1-bound-stability}
+\end{equation}
+At the symmetric point we have $\arg\mathcal Z_1=\pi/2$ and $\arg(\mathcal Z_1+\mathcal Z_2)=\pi/4$. The inequality fails. The additive central charge certainly exists,
+\begin{equation}
+ \mathcal Z_{\gamma_1+\gamma_2}=(1+i)\mathcal B,
+ \qquad |Z_{\gamma_1+\gamma_2}|=\sqrt2\,|c_{\rm SW}|\mathcal B,
+ \qquad \frac\pi2\not<\frac\pi4.
+ \label{eq:XIB1-absent-bound}
+\end{equation}
+It does not label a stable bound state in this chamber. The formal value of a central charge should never be mistaken for a list of occupied charges.
+
+For the zero arrow, both simple subrepresentations would have to have phase below the phase of their sum. In a half-plane of width $\pi$, the sum lies strictly between two unequal phases. One of the two inequalities must fail. When the phases coincide, the strict inequality fails for both. Thus the zero arrow is never a stable $(1,1)$ representation in these circumstances. The physical prescription relating stable quiver representations to BPS states is imported; the subspace enumeration itself is elementary linear algebra. Varying the periods will now show precisely when the nonzero arrow becomes stable.
+
+\begin{figure}[tb]
+ \centering\input{chapter-XVII.1/figures/quiver.tex}
+ \caption{On the left, the two oriented tangents on the smooth $t$-plane intersect with determinant $+1$. Labels are attached to the corresponding cycles, rather than to their base projections. On the right, the adopted arrow convention converts $\langle\gamma_1,\gamma_2\rangle=+1$ into $B\colon V_2\to V_1$. For $B\ne0$, the node-one simple is a subrepresentation; the node-two simple is not.}
+ \label{fig:XIB1-quiver}
+\end{figure}
+
+\section{Crossing the wall and the pentagon}
+\label{sec:XIB1-wall}
+
+A wall of marginal stability occurs when the central charges of possible constituents align positively. We will locate a wall by actually varying the Coulomb parameter. Set $\Lambda=1$ and move along $u=iv$, with $0\le v\le3$. This path encounters neither discriminant point $u=\pm2$. The roots can be written without solving a new cubic at every value of $v$. Substituting $z=ih$ gives
+\begin{equation}
+ h^3+3h=v,\qquad
+ h=2\sinh\left(\frac13\operatorname{arsinh}\frac v2\right),
+ \qquad A=\sqrt{3+\frac{3h^2}4}.
+ \label{eq:XIB1-root-parameter}
+\end{equation}
+Indeed, $h=2\sinh t$ gives $h^3+3h=2\sinh3t$. Factoring out $z-ih$ yields the three continuously labeled roots,
+\begin{equation}
+ P(z)=(z-ih)(z^2+ihz-3-h^2),\qquad
+ r_-=-A-\frac{ih}2,\quad r_0=ih,\quad r_+=A-\frac{ih}2.
+ \label{eq:XIB1-moving-roots}
+\end{equation}
+At $v=0$ these recover $-\sqrt3,0,\sqrt3$. They provide integration representatives for the transported left and right cycles.
+
+For adjacent roots $a,b$ and the remaining root $c$, use the straight segment $z=a+(b-a)t$. Put $d=b-a$ and $m=(a+b)/2$. Endpoint factorization gives
+\begin{equation}
+ \begin{gathered}
+ P(a+dt)=-d^2t(1-t)(a+dt-c),\\
+ \mathcal I(a,b;c)=2d\sqrt{-d^2(m-c)}
+ \int_0^1\sqrt{t(1-t)}\sqrt{\frac{a+dt-c}{m-c}}\,dt.
+ \end{gathered}
+ \label{eq:XIB1-regular-period}
+\end{equation}
+The square roots are continued from the outgoing sheets at $v=0$. The left and right periods are then
+\begin{equation}
+ \mathcal Z_2(v)=\mathcal I(r_-,r_0;r_+),\qquad
+ \mathcal Z_1(v)=\mathcal I(r_0,r_+;r_-).
+ \label{eq:XIB1-continued-periods}
+\end{equation}
+These straight segments represent transported cycles. Away from $v=0$, we have not shown that they obey the WKB direction equation. Period integration and trajectory construction are distinct operations.
+
+The square-root continuation in equation~\eqref{eq:XIB1-regular-period} can be followed explicitly. For the left interval, $d=A+3ih/2$ and $m-c=-3A/2+3ih/4$; for the right interval their values are $A-3ih/2$ and $3A/2+3ih/4$. Using $A^2=3+3h^2/4$ gives
+\begin{equation}
+ \begin{aligned}
+ -d_L^2(m_L-c_L)&=\frac{9A}{2}
+   +i\left(\frac{45h}{4}+\frac{9h^3}{2}\right),\\
+ -d_R^2(m_R-c_R)&=-\frac{9A}{2}
+   +i\left(\frac{45h}{4}+\frac{9h^3}{2}\right).
+ \end{aligned}
+ \label{eq:XIB1-sheet-domain}
+\end{equation}
+The left radicand stays to the right of the imaginary axis. The right stays in the upper half-plane, starting on the negative real axis with the prescribed positive imaginary square root. The normalized ratios under the integral also have positive real part. This follows because $m-c$ and each $a+dt-c$ have real parts of the same fixed sign and nonnegative imaginary parts. Thus their scalar product has positive real part. The principal-root expression continues the original sheets along this path.
+
+Reflection of the root configuration gives a useful relation between the periods. Write $\mathcal Z_1=a_1+ib_1$ with real $a_1,b_1$. The continued sheets give
+\begin{equation}
+ \mathcal Z_1=i\overline{\mathcal Z_2},\qquad
+ \mathcal Z_2=b_1+ia_1,\qquad
+ \mathcal Z_1\overline{\mathcal Z_2}=2a_1b_1+i(b_1^2-a_1^2).
+ \label{eq:XIB1-reflection}
+\end{equation}
+The equivalent relation is $\mathcal Z_2=i\overline{\mathcal Z_1}$. In particular it agrees with $(i\mathcal B,\mathcal B)$ at $v=0$.
+
+Quadrature of the transported periods gives the following representative values. The entries refer to the geometric differential at $\Lambda=1$, rather than absolute physical masses,
+\begin{equation}
+ \begin{array}{c|c|c|r}
+ v&\mathcal Z_1&\mathcal Z_2&\operatorname{Im}(\mathcal Z_1\overline{\mathcal Z_2})\\ \hline
+ 1&1.981595+3.721383i&3.721383+1.981595i&9.921974\\
+ 2&3.912025+3.555878i&3.555878+3.912025i&-2.659673\\
+ 3&5.776036+3.327226i&3.327226+5.776036i&-22.292160
+ \end{array}
+ \label{eq:XIB1-period-values}
+\end{equation}
+The phase order reverses between $v=1$ and $v=2$. At $v=3$ the charges remain in the declared particle half-plane, and the same reversed order persists. Numerically the positively aligned solution on this interval is
+\begin{equation}
+ v_*\simeq1.830440607764,\qquad
+ \mathcal Z_1(v_*)=\mathcal Z_2(v_*)\simeq3.589348833914(1+i).
+ \label{eq:XIB1-wall-value}
+\end{equation}
+Endpoint-regularized quadrature and direct quadrature of the unfactored polynomial with independently determined roots agree at the selected sample points. These numerical comparisons have no certified error enclosure and establish no global uniqueness theorem for walls. The quoted digits describe a numerical solution.
+
+Positive alignment needs a second condition beyond the vanishing imaginary part,
+\begin{equation}
+ \operatorname{Im}(Z_1\overline{Z_2})=0,\qquad
+ \operatorname{Re}(Z_1\overline{Z_2})>0,
+ \qquad |Z_1+Z_2|=|Z_1|+|Z_2|.
+ \label{eq:XIB1-positive-alignment}
+\end{equation}
+Replacing $Z_2$ by $-Z_2$ also makes the imaginary part vanish at the same point, but makes the real part negative. That is anti-alignment. It does not give the positive constituent mass equality. The common normalization $c_{\rm SW}$ multiplies $Z_1\overline{Z_2}$ by $|c_{\rm SW}|^2$, so it does not move the alignment condition.
+
+The stability calculation of the previous section now becomes quantitative. Reflection fixes the phase of $\mathcal Z_1+\mathcal Z_2$ to $\pi/4$ on this path. The sample phases are
+\begin{equation}
+ \begin{aligned}
+ v=1&\colon\quad \arg\mathcal Z_1\simeq1.0815>\pi/4,
+    &&B\ne0\text{ unstable},\\
+ v=2&\colon\quad \arg\mathcal Z_1\simeq0.7377<\pi/4,
+    &&B\ne0\text{ stable},\\
+ v=3&\colon\quad \arg\mathcal Z_1\simeq0.5226<\pi/4,
+    &&B\ne0\text{ stable}.
+ \end{aligned}
+ \label{eq:XIB1-changed-stability}
+\end{equation}
+At the wall the strict inequality becomes equality, so the representation is semistable. The sourced Argyres--Douglas spectrum in the adjacent three-particle chamber is
+\begin{equation}
+ \Omega(\gamma_1)=\Omega(\gamma_2)=\Omega(\gamma_1+\gamma_2)=1.
+ \label{eq:XIB1-three-spectrum}
+\end{equation}
+The period calculation locates an alignment and the representation calculation explains the stability change. Completeness of these two- and three-state spectra is additional physical input. Figure~\ref{fig:XIB1-wall} shows the changed order of the geometric rays.
+
+We next compute the classical wall-crossing product exactly. Introduce commutative torus coordinates and a quadratic refinement,
+\begin{equation}
+ X_{(a,b)}=x^ay^b,\qquad
+ \langle(a,b),(c,d)\rangle=ad-bc,\qquad
+ \sigma(a,b)=(-1)^{a+b+ab}.
+ \label{eq:XIB1-torus}
+\end{equation}
+Modulo two, the cross term in $(a+c)(b+d)$ is $ad+bc=ad-bc$. Therefore this sign obeys
+\begin{equation}
+ \sigma(\gamma+\eta)=(-1)^{\langle\gamma,\eta\rangle}
+ \sigma(\gamma)\sigma(\eta),\qquad
+ \sigma(1,0)=\sigma(0,1)=\sigma(1,1)=-1.
+ \label{eq:XIB1-refinement}
+\end{equation}
+The minus sign of the composite charge is essential even though its coordinate is the ordinary product $xy$.
+
+For a hypermultiplet, define the classical Kontsevich--Soibelman transformation by
+\begin{equation}
+ K_\gamma(X_\eta)=X_\eta
+ (1-\sigma(\gamma)X_\gamma)^{\langle\eta,\gamma\rangle}.
+ \label{eq:XIB1-ks-rule}
+\end{equation}
+Applying the pairing to $\eta=\gamma_1$ and $\eta=\gamma_2$ gives three explicit rational maps,
+\begin{equation}
+ \begin{gathered}
+ A=K_1=\left(x,\frac{y}{1+x}\right),\qquad
+ B=K_2=\bigl(x(1+y),y\bigr),\\
+ C=K_{12}=\left(x(1+xy),\frac{y}{1+xy}\right).
+ \end{gathered}
+ \label{eq:XIB1-ks-maps}
+\end{equation}
+We use composition of coordinate maps, so $F\circ G$ means substitute the pair $G(x,y)$ into $F$. The left product is immediately
+\begin{equation}
+ (A\circ B)(x,y)=\left(x(1+y),\frac{y}{1+x(1+y)}\right).
+ \label{eq:XIB1-left-product}
+\end{equation}
+To compare with three factors, first apply $A$ and then $C$. Put $D=1+x+xy$. Direct substitution gives
+\begin{equation}
+ (C\circ A)(x,y)
+ =\left(\frac{xD}{1+x},\frac{y}{D}\right),\qquad
+ (B\circ C\circ A)(x,y)
+ =\left(\frac{x(D+y)}{1+x},\frac{y}{D}\right).
+ \label{eq:XIB1-right-substitution}
+\end{equation}
+Since $D+y=(1+x)(1+y)$, the result agrees with equation~\eqref{eq:XIB1-left-product}. We have derived the exact classical pentagon identity,
+\begin{equation}
+ A\circ B=B\circ C\circ A,
+ \qquad (x,y)\longmapsto\left(x(1+y),\frac{y}{1+x+xy}\right).
+ \label{eq:XIB1-pentagon}
+\end{equation}
+This is an identity of rational maps on their common domain, away from the denominator divisors. Its exactness is algebraic. Applying it to physical wall crossing still uses the sourced BPS spectrum and wall-crossing prescription.
+
+Omitting the composite factor gives a different map,
+\begin{equation}
+ (B\circ A)(x,y)=\left(\frac{x(1+x+y)}{1+x},\frac{y}{1+x}\right).
+ \label{eq:XIB1-omitted-factor}
+\end{equation}
+At $x=y=1$, the correct product gives $(2,1/3)$, whereas this product gives $(3/2,1/2)$. This small example makes the role of the bound factor explicit. The coordinates commute throughout. We have neither introduced a quantum torus parameter nor proved a quantum-dilogarithm identity.
+
+\begin{figure}[tb]
+ \centering\input{chapter-XVII.1/figures/wall.tex}
+ \caption{Geometric period rays at $v=1$, at the numerical wall $v_*$, and at $v=2$. Only directions are shown; lengths are rescaled for readability. The diagonal is the ray of $\gamma_1+\gamma_2$. Before the wall, the node-one subrepresentation has larger phase than the sum. After the wall, it has smaller phase and the nonzero-arrow representation is stable. At the wall, the two constituent rays coincide positively. The physical rays undergo a common rotation by $\arg c_{\rm SW}$.}
+ \label{fig:XIB1-wall}
+\end{figure}
+
+\section{What higher rank adds}
+\label{sec:XIB1-joints}
+
+For a double cover, the difference of the two sheets determines a single local trajectory field at fixed phase. With three or more sheets, each ordered pair determines a different field. A path can change its sheet type at a joint, so a projected curve without sheet labels no longer carries enough information to recover its lift.
+
+A concrete rank-three spectral chart is
+\begin{equation}
+ x^3+3\Lambda^2x+z^2+u=0,\qquad
+ \lambda_i=x_i\,dz.
+ \label{eq:XIB1-rankthree}
+\end{equation}
+In the positive-$\phi$ convention of XVI.4, where $x^3-\phi_2x-\phi_3=0$ in a local trivialization, this means
+\begin{equation}
+ \phi_2=-3\Lambda^2dz^2,\qquad
+ \phi_3=-(z^2+u)dz^3,\qquad
+ \operatorname{Disc}_x=-27\bigl((z^2+u)^2+4\Lambda^6\bigr).
+ \label{eq:XIB1-rankthree-signs}
+\end{equation}
+This is a separate spectral presentation. It does not identify its $z,x$ coordinates with those of the rank-two scaling family. The discriminant identifies where two sheets collide, but we will use a regular point where all sheets are distinct.
+
+Take $\Lambda=1,z=1,u=0$, so that the sheets solve $x^3+3x+1=0$. Order their labels by increasing imaginary part,
+\begin{equation}
+ \begin{aligned}
+ x_1&\simeq0.1610926773-1.7543809598i,\\
+ x_2&\simeq-0.3221853546,\\
+ x_3&\simeq0.1610926773+1.7543809598i.
+ \end{aligned}
+ \label{eq:XIB1-actual-sheets}
+\end{equation}
+Their sum vanishes, as required by the missing quadratic coefficient. The three cyclic sheet differences are
+\begin{equation}
+ \begin{gathered}
+ d_{12}\simeq0.4832780319-1.7543809598i,\\
+ d_{23}\simeq-0.4832780319-1.7543809598i,\\
+ d_{31}\simeq3.5087619196i,\qquad d_{12}+d_{23}+d_{31}=0.
+ \end{gathered}
+ \label{eq:XIB1-sheet-differences}
+\end{equation}
+They determine the local directions directly. With a positive rescaling of the path parameter, the trajectory condition is
+\begin{equation}
+ \frac{dz_{ij}}{d\tau}=\frac{e^{i\theta}}{d_{ij}},\qquad
+ e^{-i\theta}(\lambda_i-\lambda_j)(\partial_\tau)=1.
+ \label{eq:XIB1-local-directions}
+\end{equation}
+At $\theta=0$, for example, the first two directions have positive imaginary parts and opposite real parts. They are transverse. The third cyclic direction is negative imaginary. This computes possible local tangent directions at the specified point. It does not construct three globally arriving streets.
+
+The direction equation also explains the local balance of tensions. The unit tangent and the corresponding force vector, up to a common positive normalization, are
+\begin{equation}
+ \widehat t_{ij}=e^{i\theta}\frac{\overline{d_{ij}}}{|d_{ij}|},\qquad
+ T_{ij}=|c_{\rm SW}|\,|d_{ij}|,\qquad
+ F_{ij}=T_{ij}\widehat t_{ij}
+ =|c_{\rm SW}|e^{i\theta}\overline{d_{ij}}.
+ \label{eq:XIB1-forces}
+\end{equation}
+The cyclic sheet differences sum to zero, so the three outward cyclic forces can balance,
+\begin{equation}
+ F_{12}+F_{23}+F_{31}=0,\qquad
+ d_{13}=d_{12}+d_{23}=-d_{31}.
+ \label{eq:XIB1-force-balance}
+\end{equation}
+The second equality is the composability rule for a child path of type $13$. Its orientation is opposite to the cyclic outward $31$ leg. This distinction prevents a sheet-label error when translating a balanced drawing into path multiplication.
+
+At a local joint, a lifted $12$ path followed by a lifted $23$ path can compose to a $13$ path. Matrix units encode just the endpoint labels. With $E_{ij}$ the matrix having a single one in row $i$, column $j$, multiplication gives
+\begin{equation}
+ E_{ij}E_{kl}=\delta_{jk}E_{il},\qquad
+ E_{12}E_{23}=E_{13},\qquad E_{23}E_{12}=0.
+ \label{eq:XIB1-matrix-units}
+\end{equation}
+Thus reversing the order changes the possible lifted path, rather than merely changing the sign of a scalar. Let $a,b$ denote the local soliton coefficients of the two parents. One ordering of their contributions gives
+\begin{equation}
+ (I+aE_{12})(I+bE_{23})
+ =I+aE_{12}+bE_{23}+abE_{13}.
+ \label{eq:XIB1-joint-left}
+\end{equation}
+The other route around the joint has the reversed parent order and a child contribution $c$. Its product is
+\begin{equation}
+ (I+bE_{23})(I+cE_{13})(I+aE_{12})
+ =I+aE_{12}+bE_{23}+cE_{13}.
+ \label{eq:XIB1-joint-right}
+\end{equation}
+Equality of the two local path transports requires $c=ab$. Figure~\ref{fig:XIB1-joint} depicts this local composition rule. The coefficients count local soliton data; they are not the bulk hypermultiplet indices $\Omega$ used in the pentagon.
+
+Relative winding introduces a sign in the formal composite generator. If $w$ is the relative winding number, write
+\begin{equation}
+ X_c=(-1)^wE_{13},\qquad
+ \Delta\mu_{13}=(-1)^wab,\qquad
+ \Delta\mu_{13}X_c=abE_{13}.
+ \label{eq:XIB1-winding}
+\end{equation}
+Both signs are required. For example, $a=2,b=3$ gives $\Delta\mu_{13}=6$ at $w=0$ and $-6$ at $w=1$, while the actual coefficient multiplying $E_{13}$ remains six. Using the odd-winding coefficient with the unsigned generator would reverse that matrix coefficient and spoil equality of the two products.
+
+The local rule is powerful because it tells us which additional path must occur when two composable types meet. A full spectral network additionally requires branch-point initial data, trajectories integrated on the whole base, their global incidence and lifted homotopy classes, and the appropriate soliton data. Those data are absent from a single matrix identity. The next use of networks must supply them before extracting a global BPS spectrum.
+
+\begin{figure}[tb]
+ \centering\input{chapter-XVII.1/figures/joint.tex}
+ \caption{A local schematic $12,23\to13$ joint. The two incoming labels share the intermediate sheet $2$, so their ordered lifts compose. The child has endpoints on sheets $1$ and $3$. The left panel records path composition; the right panel compares the two ordered local transport products. It does not assert a global network for the rank-three curve or the existence of three streets reaching the illustrated point.}
+ \label{fig:XIB1-joint}
+\end{figure}
+
+\section*{Take-home message}
+
+The membrane boundary converts a finite sheet-labeled path into a particle charge, while constant differential phase saturates its mass bound. In the cubic Argyres--Douglas example the two real saddles have exactly calculable beta-function periods. Their transported periods positively align as $u=iv$ varies, and the nonzero $2\to1$ representation becomes stable when their phase order reverses. The exact classical pentagon relates the two- and three-factor products appropriate to the sourced adjacent spectra. At higher rank, sheet composability and a winding sign already matter locally. Physical state existence, chamber completeness and global network reconstruction each require more than the corresponding period or local algebra.
+
+\section*{Exercises}
+\label{sec:XIB1-exercises}
+\begin{enumerate}
+ \item Set $\Lambda=1,u=0$. Compute the outgoing, returning and full left period numerically, and the full period after reversing its charge. Give the sign of the period after reversing both the projected path and the sheet labels. Derive the equality of the outgoing and returning contributions, and explain why the double reversal preserves the represented membrane boundary.
+ \item At a simple turning point with $P'(z_0)=1$ and $\theta=0$, determine the three projected ray angles in $[0,2\pi)$. At $z=-1$ on the actual cubic, compute the imaginary part in equation~\eqref{eq:XIB1-wrong-phase}. Derive the fractional-power primitive and explain why these local rays alone do not establish a finite BPS particle.
+ \item Derive the beta-function period through both substitutions in equation~\eqref{eq:XIB1-beta}. Compute its scaling exponent and the ratio of periods at $\Lambda=2$ and $\Lambda=1$, holding $u/\Lambda^3$ fixed. Explain how the weighted dimensions restore mass dimension one, and which normalization is still missing from an absolute BPS mass.
+ \item Use the continued periods at $v=1,2,3$ to compute $\operatorname{Im}(\mathcal Z_1\overline{\mathcal Z_2})$. Determine whether the nonzero and zero $(1,1)$ arrows are stable at each sample. At the wall, also compute the sign of the real part after replacing $\mathcal Z_2$ by $-\mathcal Z_2$. Derive the subrepresentation condition and distinguish the sourced physical stability prescription from the finite representation calculation.
+ \item Derive both sides of the classical pentagon by substitution. Evaluate the correct product and the product omitting $C$ at $x=y=1$. Give $\sigma(1,1)$ and explain why treating it as $\sigma(1,0)\sigma(0,1)$ would change the composite map. State the domain restrictions and the distinction from a quantum or full-spectrum identity.
+ \item Set the parent joint coefficients to $a=2,b=3$. For $w=0$ and $w=1$, find the child coefficient and its signed generator, and give the coefficient of $E_{13}$ in each full product. Compute the reversed matrix-unit product $E_{23}E_{12}$. Derive the local transport equality and list the global data needed before this becomes a network calculation.
+\end{enumerate}
+For benchmark submissions, see \texttt{benchmark/PROTOCOL.md}. Equivalent numerical and symbolic forms are accepted. Include the requested written derivations and explanations.
+
+\begingroup
+\small
+\section*{Sources and scope}
+\label{sec:XIB1-sources}
+
+\noindent\textcolor{RoyalBlue}{\textbf{Section 1.1.}}
+The M2 boundary, sheet-difference tension and BPS interpretation are sourced \ec{GEO-E} and \ec{BPS:1/2|idx} input, following \cite[arXiv v2, pp.~22--24, \S3.1.3, eqs.~(3.8)--(3.11)]{Gaiotto:2009hg}; the general charge-lattice qualification is in \cite[arXiv v2, pp.~9--11, \S\S2--3.1]{Gaiotto:2012rg}. The half fraction refers to the eight supercharges of the four-dimensional theory. The boundary integral, triangle inequality, orientation algebra, discriminant and scaling dimensions are explicit calculations. The common uncalibrated $c_{\rm SW}$ follows XVI.4. The oriented cycles and the irregular scaling coordinates are specified above.
+
+\medskip\noindent\textcolor{RoyalBlue}{\textbf{Section 1.2.}}
+The WKB direction rule and three turning-point rays follow \cite[arXiv v2, pp.~76--78, \S\S6.1--6.3, eq.~(6.3)]{Gaiotto:2009hg}. The actual AD family is its eqs.~(9.7), (9.29), pp.~105--106, 112--114. The two real saddles, beta integral and scaling are explicit \ec{MATH} calculations. The isolated-saddle-to-hypermultiplet identification is sourced physical input, not a consequence of the numerical period alone.
+
+\medskip\noindent\textcolor{RoyalBlue}{\textbf{Section 1.3.}}
+The rank-two pairing and complete two-particle chamber are sourced \ec{BPS:1/2|idx} statements in \cite[arXiv v2, \S9.4.4, eqs.~(9.29)--(9.32), Figs.~46--48]{Gaiotto:2009hg}. The arrow convention and phase-stability prescription follow \cite[arXiv v1, p.~7, \S2.1.1; pp.~13--16, eqs.~(2.14)--(2.24)]{Alim:2011ae}. The source interchanges the labels of the two nodes relative to those used here. The determinant and subrepresentation enumeration are finite calculations. The physical correspondence between stable representations and BPS states remains an input.
+
+\medskip\noindent\textcolor{RoyalBlue}{\textbf{Section 1.4.}}
+Root continuation, geometric periods, positive-alignment diagnostics and rank-one stability are explicit calculations; numerical values lack certified interval bounds or a global wall-uniqueness theorem. The two- and three-state physical spectra are sourced from \cite[arXiv v2, pp.~112--114, \S9.4.4]{Gaiotto:2009hg} and \cite[arXiv v1, pp.~15--17, \S2.3.1]{Alim:2011ae}. The classical wall-crossing premise and KS rule follow \cite[arXiv v2, p.~16, eq.~(2.6), pp.~17--18, eqs.~(2.10)--(2.11)]{Gaiotto:2009hg}. The displayed rational-map identity is exact \ec{MATH}; it is not independently a proof of the physical spectra, and no quantum refinement is claimed.
+
+\medskip\noindent\textcolor{RoyalBlue}{\textbf{Section 1.5.}}
+The rank-three chart is \cite[arXiv v2, p.~46, \S8.1, eq.~(8.3)]{Gaiotto:2012rg}. Its coefficient signs reuse XVI.4. Local soliton composition and relative winding follow \cite[arXiv v2, pp.~21--23, \S5.2, eqs.~(5.5)--(5.9)]{Gaiotto:2012rg}. The sheet roots, directions, force sum and signed matrix products are explicit local calculations. They do not reconstruct globally arriving streets or a bulk spectrum. These finite geometry and algebra calculations do not certify the physical premises.
+
+\printbibliography[heading=subbibliography]
+\endgroup

@@ -1,0 +1,16 @@
+\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth,font=\small]
+\foreach \xc/\ang/\lab/\radius/\pos/\old in {0/120/{1/3}/{3/2}/{1/2}/{1/3},4/216/{3/5}/{2}/{6/5}/{-2/5},8/60/{1/6}/{6/5}/{1/5}/{7/6}} {
+ \begin{scope}[shift={(\xc,0)}]
+ \draw[thick] (0,0) circle (1);
+ \draw[->,RoyalBlue,thick] (0:1) arc[start angle=0,end angle=\ang,radius=1];
+ \fill (1,0) circle (1.7pt);
+ \node[right] at (1,0) {$0$};
+ \fill[RoyalBlue] (\ang:1) circle (2.7pt);
+ \draw[dashed,gray] (0,0) -- (\ang:1);
+ \node[fill=white,inner sep=3pt] at (0,0) {$+\widetilde\theta$};
+ \node[align=center] at (0,1.65) {$a=\old\pmod1$};
+ \node[align=center] at (0,-1.65) {$\widetilde\theta/(2\pi)=\lab$\\[3pt]
+ $R'=\radius,\quad\widetilde X/(2\pi)=\pos$};
+ \end{scope}
+}
+\end{tikzpicture}

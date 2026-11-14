@@ -1,0 +1,1370 @@
+\chapter{Matrix models and topological recursion}
+\label{FI-IV-9-chapter}
+
+A Gaussian matrix already contains surfaces. Contract four entries in a
+cyclic trace and the two index lines of each propagator distinguish a
+sphere from a torus. The same contractions also compute moments of an
+eigenvalue distribution. Summing those moments produces a function with
+a cut, and resolving that cut produces a Riemann surface. This is the
+route from a matrix integral to a spectral curve.
+
+The useful question is how much of the original problem survives on that
+curve. We shall derive its planar resolvent from an expectation-value
+identity, specify the sheets and periods, and then compute the first
+stable correlators by branch-point residues. A nonunit Gaussian example
+will run through the entire construction; a quartic example will show
+which parts depend on the potential. The last step is to identify what
+a formal series leaves undetermined about contours and physical
+couplings. Chapters~3--5 supply the period and topological-amplitude
+background, while Chapter~10 returns to the physical F-term interface.
+
+\section{A matrix integral as an expansion}
+\label{FI-IV-9-expansion}
+
+Why should a finite collection of integration variables know about genus?
+The answer is the cyclic order supplied by an ordinary matrix trace.
+Let $M$ be an $N\times N$ Hermitian matrix. Take $dM$ to be flat Lebesgue
+measure on its independent real components, up to an overall constant:
+it is the product of $dM_{ii}$ and $d\operatorname{Re}M_{ij}\,
+d\operatorname{Im}M_{ij}$ for $i<j$. This measure is both translation
+invariant and unitarily invariant; unitary invariance alone would not
+suffice. For a convergent contour we define normalized expectations by
+\begin{equation}\label{FI-IV-9-expectation}
+ Z=\int dM\,e^{-\operatorname{Tr}V(M)/\hbar_{\mathrm m}},
+ \qquad
+ \langle\mathcal O\rangle=\frac{1}{Z}\int dM\,\mathcal O(M)
+ e^{-\operatorname{Tr}V(M)/\hbar_{\mathrm m}},
+ \qquad t_{\mathrm m}=N\hbar_{\mathrm m}.
+\end{equation}
+The trace here is the ordinary trace on matrix indices. Multiplying
+$dM$ by a constant changes $Z$ but leaves every normalized expectation
+unchanged. We keep this distinction because the correlators below will
+not determine an absolute partition-function normalization.
+The parameter $\hbar_{\mathrm m}$ belongs to this matrix problem.
+Identifying it with a physical string coupling $g_s$ requires a further
+physical dictionary.
+
+For $V(M)=mM^2/2$, with $m,\hbar_{\mathrm m}>0$, completing the square
+in a matrix source $J$ gives
+\begin{equation}\label{FI-IV-9-source}
+ \frac{Z[J]}{Z[0]}=
+ \left\langle e^{\operatorname{Tr}JM}\right\rangle
+ =\exp\!\left[\frac{\hbar_{\mathrm m}}{2m}
+                    \operatorname{Tr}J^2\right].
+\end{equation}
+Differentiating twice with respect to $J_{ji}$ and $J_{lk}$ produces
+the covariance
+\begin{equation}\label{FI-IV-9-covariance}
+ \langle M_{ij}M_{kl}\rangle
+ =\frac{\hbar_{\mathrm m}}{m}\delta_{il}\delta_{jk}.
+\end{equation}
+Thus a contraction joins the first index of one entry to the second
+index of the other. Drawing both index lines turns an edge into a
+ribbon. The ordering in $\operatorname{Tr}M^k$ tells us how these
+ribbons attach around a vertex; it cannot be discarded as it could for
+$k$ identical scalar variables.
+
+Consider the first example that distinguishes the topologies. Write
+$\operatorname{Tr}M^4=M_{ij}M_{jk}M_{kl}M_{li}$ and label its four
+factors cyclically. The three Wick pairings give
+\begin{equation}\label{FI-IV-9-four-pairings}
+\begin{aligned}
+ (12)(34)&:\quad (\hbar_{\mathrm m}/m)^2N^3,\\
+ (14)(23)&:\quad (\hbar_{\mathrm m}/m)^2N^3,\\
+ (13)(24)&:\quad (\hbar_{\mathrm m}/m)^2N.
+\end{aligned}
+\end{equation}
+For example, pairing the first and third factors gives
+$\delta_{il}\delta_{jk}$, and pairing the second and fourth gives
+$\delta_{ji}\delta_{kl}$. All four indices coincide. Pairing adjacent
+factors instead leaves three independent indices. Each free index sums
+to $N$, so the different powers have a direct origin in the integral.
+Dividing by $N$ and using $c=t_{\mathrm m}/m$ gives the exact answer
+\begin{equation}\label{FI-IV-9-four-answer}
+ \frac{1}{N}\langle\operatorname{Tr}M^4\rangle
+ =2c^2+\frac{c^2}{N^2}.
+\end{equation}
+The third pairing is suppressed by $N^{-2}$, although its covariance
+and its four factors are identical to those of the first two.
+Figure~\ref{FI-IV-9-ribbons} displays the cyclic attachment data.
+
+\begin{figure}[htbp]
+ \centering
+ \input{ch09_matrix_models/figures/ribbons.tex}
+ \caption{Three contractions of the same cyclic trace. Thick bands join
+ paired half-edges, whose cyclic order is fixed counterclockwise. The
+ number $F$ counts closed matrix-index lines after the ribbons are
+ attached to the trace vertex and the faces are filled. Crossing in the
+ last planar drawing represents a genus-one ribbon surface; it is not
+ an interaction vertex. Every edge has covariance
+ $\hbar_{\mathrm m}/m$.}
+ \label{FI-IV-9-ribbons}
+\end{figure}
+
+To extend the count, expand polynomial interactions about the Gaussian.
+Every interaction vertex contributes $\hbar_{\mathrm m}^{-1}$, every
+edge contributes $\hbar_{\mathrm m}$, and every closed index face
+contributes $N$. If a connected vacuum graph has $V$ interaction
+vertices, $E$ edges and $F$ faces, then
+\begin{equation}\label{FI-IV-9-euler}
+ V-E+F=2-2g,
+ \qquad
+ \hbar_{\mathrm m}^{E-V}N^F
+ =\hbar_{\mathrm m}^{2g-2}t_{\mathrm m}^{F}.
+\end{equation}
+Masses, interaction coefficients and graph symmetry factors multiply
+this expression. They do not change its genus exponent. The cyclic
+ribbons are orientable because of the two Kronecker deltas in
+\eqref{FI-IV-9-covariance}.
+
+An inserted trace has the same cyclic index structure as a vertex but
+no factor $\hbar_{\mathrm m}^{-1}$. With $n$ such insertions the closed
+surface obtained by filling all faces instead obeys
+\begin{equation}\label{FI-IV-9-boundaries}
+ V+n-E+F=2-2g,
+ \qquad
+ \hbar_{\mathrm m}^{E-V}N^F
+ =\hbar_{\mathrm m}^{2g+n-2}t_{\mathrm m}^{F}.
+\end{equation}
+Equivalently the inserted traces mark $n$ boundaries before they are
+capped. Connected expectations select connected ribbon graphs. This
+explains the powers used later in stable recursion, but says nothing
+by itself about convergence after summing all graphs.
+
+We now turn from individual pairings to their generating function.
+Define the random trace $r$, the scaled expectation $R$, and its
+planar coefficient $R_0$ by
+\begin{equation}\label{FI-IV-9-resolvents}
+ r(x)=\operatorname{Tr}\frac{1}{x-M},\qquad
+ R(x)=\hbar_{\mathrm m}\langle r(x)\rangle,
+ \qquad w_0(x)=\frac{R_0(x)}{t_{\mathrm m}}.
+\end{equation}
+The formal large-$x$ expansion follows by expanding each inverse:
+\begin{equation}\label{FI-IV-9-moments}
+ w_0(x)=\sum_{k\geq0}\frac{\mu_k}{x^{k+1}},
+ \qquad
+ \mu_k=\lim_{N\to\infty}\frac{1}{N}
+              \langle\operatorname{Tr}M^k\rangle,
+ \qquad \mu_0=1.
+\end{equation}
+Here the planar limit holds $t_{\mathrm m}$ fixed. It is also meaningful
+as extraction of the genus-zero ribbon coefficient in a formal series.
+Those are distinct ways to supply the expansion; an arbitrary
+convergent integral is not automatically accompanied by such an
+asymptotic expansion.
+
+There is a short combinatorial derivation of the Gaussian answer.
+In a planar pairing of $2k$ cyclic factors, contract the first factor.
+The remaining factors on its two sides must pair within their own
+intervals, otherwise the ribbons cross. Summing over the length of the
+first interval gives
+\begin{equation}\label{FI-IV-9-catalan-recurrence}
+ \mu_{2k}=c\sum_{j=0}^{k-1}\mu_{2j}\mu_{2(k-1-j)},
+ \qquad \mu_{2k+1}=0,\qquad \mu_0=1.
+\end{equation}
+The factor $c$ combines the edge covariance with its planar index
+sum. Odd moments vanish under $M\mapsto-M$. Multiplying this recurrence
+by $x^{-2k-1}$ and summing gives a quadratic for the generating
+function:
+\begin{equation}\label{FI-IV-9-gaussian-quadratic}
+ c w_0(x)^2-xw_0(x)+1=0,
+ \qquad
+ w_0(x)=\frac{x-\sqrt{x^2-4c}}{2c}.
+\end{equation}
+The square root is asymptotic to $x$ at the chosen infinity. The other
+root grows as $x/c$ and cannot generate moments with $\mu_0=1$.
+The recurrence or the binomial expansion gives the entire planar
+moment sequence,
+\begin{equation}\label{FI-IV-9-catalan}
+ \mu_{2k}=\frac{1}{k+1}\binom{2k}{k}c^k,
+ \qquad
+ w_0=\frac1x+\frac{c}{x^3}+\frac{2c^2}{x^5}
+                  +\frac{5c^3}{x^7}+\frac{14c^4}{x^9}+\cdots.
+\end{equation}
+The coefficient $2c^2$ is exactly the two planar pairings in
+\eqref{FI-IV-9-four-answer}.
+
+For the real positive Gaussian the cut has a spectral meaning. The
+unit-mass planar density $\rho$ is defined by
+$w_0(x)=\int \rho(\lambda)d\lambda/(x-\lambda)$.
+Let $w_+$ and $w_-$ denote its upper and lower boundary values.
+On the upper lip of $[-2\sqrt c,2\sqrt c]$ the selected square root is
+$+i\sqrt{4c-\lambda^2}$, so
+\begin{equation}\label{FI-IV-9-density}
+ \rho(\lambda)=\frac{w_-(\lambda)-w_+(\lambda)}{2\pi i}
+ =\frac{\sqrt{4c-\lambda^2}}{2\pi c},
+ \qquad |\lambda|<2\sqrt c.
+\end{equation}
+It is zero outside this interval. This jump convention is essential:
+$R_0$ instead of $w_0$ would give a density of total mass
+$t_{\mathrm m}$. The unit mass can be checked without the generating
+function. Substitute $\lambda=2\sqrt c\,u$ and use the beta integral:
+\begin{equation}\label{FI-IV-9-density-integral}
+ \int \lambda^{2k}\rho(\lambda)d\lambda
+ =\frac{2(4c)^k}{\pi}
+   B\!\left(k+\frac12,\frac32\right)
+ =\frac{1}{k+1}\binom{2k}{k}c^k.
+\end{equation}
+In particular $B(1/2,3/2)=\pi/2$ gives normalization one.
+The density integral and the planar contraction recurrence therefore
+answer the same moment problem by different calculations.
+
+We will keep $m=3/2$ and $t_{\mathrm m}=6$ as the running example.
+They give $c=4$, so
+\begin{equation}\label{FI-IV-9-gaussian-example}
+ \rho(\lambda)=\frac{\sqrt{16-\lambda^2}}{8\pi},
+ \quad \operatorname{supp}\rho=[-4,4],
+ \quad
+ (\mu_0,\ldots,\mu_8)=(1,0,4,0,32,0,320,0,3584).
+\end{equation}
+For example $\mu_6=5(4)^3=320$; it is not the unit-variance value
+five. The cut shrinks when $t_{\mathrm m}\to0$ at fixed $m$, eventually
+collapsing to a point. The limiting measure is well defined, but the
+collapsed curve will not be regular recursion data. Similarly $m=0$
+does not define this confining Gaussian reference.
+
+The matrix integral has now produced both a topological count and a
+planar spectrum. To change the potential efficiently we need an
+identity that does not enumerate pairings individually. The next section
+derives that identity at the level of expectations. This will also
+separate it from an equation for a stationary eigenvalue configuration,
+a distinction needed before using matrix curves in Chapter~10 or in
+the local-CY constructions of Volume~XVIII.
+
+\section{Loop equations}
+\label{FI-IV-9-loops}
+
+What fixes the curve when the matrix weight is no longer Gaussian?
+For the flat measure fixed above, unitary diagonalization converts the
+matrix integral into an eigenvalue integral, up to a normalization
+independent of the eigenvalues:
+\begin{equation}\label{FI-IV-9-eigenmeasure}
+ Z\ \propto\ \int\prod_{i=1}^N d\lambda_i\,
+ \Delta(\lambda)^2\exp\!\left[-\frac1{\hbar_{\mathrm m}}
+                         \sum_i V(\lambda_i)\right],
+ \qquad \Delta=\prod_{i<j}(\lambda_i-\lambda_j).
+\end{equation}
+The exponent two is the $\beta=2$ Hermitian ensemble. The logarithm of
+$\Delta^2$ makes coincident eigenvalues unfavorable, so an ensemble
+with a quadratic potential has a spread of eigenvalues even though
+its classical potential has a single minimum. This is the mechanism
+behind the semicircle.
+
+Assume that integration by parts has no boundary term on the chosen
+contour. For a formal Gaussian expansion, Gaussian integration by parts
+supplies the corresponding algebraic statement order by order. Apply
+it to $(x-\lambda_i)^{-1}$ times the weight, summing over $i$:
+\begin{equation}\label{FI-IV-9-ibp}
+ 0=\left\langle
+ \sum_i\frac{1}{(x-\lambda_i)^2}
+ +2\sum_{i\ne j}\frac{1}{(x-\lambda_i)(\lambda_i-\lambda_j)}
+ -\frac1{\hbar_{\mathrm m}}\sum_i
+                         \frac{V'(\lambda_i)}{x-\lambda_i}
+ \right\rangle.
+\end{equation}
+The first sign is positive because we differentiate with respect to
+$\lambda_i$, not $x$. The pair sum can be symmetrized before taking
+an expectation. Its contribution from a pair $i<j$ is
+\begin{equation}\label{FI-IV-9-pair-cancellation}
+ \frac{2}{\lambda_i-\lambda_j}
+ \left(\frac{1}{x-\lambda_i}-\frac{1}{x-\lambda_j}\right)
+ =\frac{2}{(x-\lambda_i)(x-\lambda_j)}.
+\end{equation}
+Consequently the first two terms of \eqref{FI-IV-9-ibp} combine into
+$r(x)^2$ exactly. There is no remaining diagonal derivative term in
+this expectation identity.
+
+To express the last term, subtract and add $V'(x)$. Define
+\begin{equation}\label{FI-IV-9-P-C}
+ \begin{split}
+ P(x)&=\hbar_{\mathrm m}\left\langle
+        \operatorname{Tr}\frac{V'(x)-V'(M)}{x-M}\right\rangle,\\
+ C_2(x,x')&=\langle r(x)r(x')\rangle
+                    -\langle r(x)\rangle\langle r(x')\rangle.
+ \end{split}
+\end{equation}
+For polynomial $V'$, the divided difference in $P$ is a polynomial;
+there is no singularity at an eigenvalue. Multiplying the identity by
+$\hbar_{\mathrm m}^2$ now gives
+\begin{equation}\label{FI-IV-9-ward}
+ R(x)^2+\hbar_{\mathrm m}^{2}C_2(x,x)
+                  -V'(x)R(x)+P(x)=0.
+\end{equation}
+The connected term is part of the exact expectation equation. Dropping
+it is a planar approximation, justified by the formal genus count or
+by an independently supplied large-$N$ expansion.
+
+It is useful to see precisely why a saddle equation differs. A stationary
+configuration of the effective eigenvalue action obeys
+\begin{equation}\label{FI-IV-9-saddle}
+ V'(\lambda_i)=2\hbar_{\mathrm m}\sum_{j\ne i}
+                                     \frac{1}{\lambda_i-\lambda_j}.
+\end{equation}
+Multiply this by $\hbar_{\mathrm m}/(x-\lambda_i)$ and sum, but do not
+perform integration by parts. With $\widehat R=\hbar_{\mathrm m}r$
+and the analogous unevaluated polynomial $\widehat P$ one obtains
+\begin{equation}\label{FI-IV-9-stationary-loop}
+ \widehat R^2+\hbar_{\mathrm m}\partial_x\widehat R
+                         -V'\widehat R+\widehat P=0.
+\end{equation}
+Indeed $\partial_x r=-\sum_i(x-\lambda_i)^{-2}$ restores the diagonal
+term that was absent from the pair sum alone. Equation
+\eqref{FI-IV-9-stationary-loop} concerns a stationary configuration;
+\eqref{FI-IV-9-ward} concerns a normalized expectation. Replacing the
+connected fluctuation by this derivative would change the finite-$N$
+problem. Both equations can have the same leading planar curve.
+
+Suppose now that $R=R_0+\hbar_{\mathrm m}^2R_1+\cdots$ and that the
+corresponding expansion exists for $P$ and $C_2$. At leading order
+\eqref{FI-IV-9-ward} becomes an algebraic equation. The half-force
+variable is defined by
+\begin{equation}\label{FI-IV-9-half-force}
+ R_0^2-V'R_0+P_0=0,
+ \qquad y=\frac{V'}2-R_0,
+ \qquad y^2=\frac{V'^2}{4}-P_0.
+\end{equation}
+For the Gaussian, $P=mt_{\mathrm m}$ is exact, and this recovers
+\eqref{FI-IV-9-gaussian-quadratic}. For a higher potential, coefficients
+of $P_0$ include moments not fixed until a filling sector and a physical
+branch have been chosen. The curve equation is therefore the start of
+a solution, rather than a contour prescription.
+
+We work out an even quartic example in a regime with a regular positive
+one-cut solution:
+\begin{equation}\label{FI-IV-9-quartic-potential}
+ V(x)=\frac m2x^2+\frac g4x^4,
+ \qquad m,t_{\mathrm m}>0,\quad g\geq0.
+\end{equation}
+Assume the cut is $[-\sqrt s,\sqrt s]$, with $s>0$. Evenness and the
+large-$x$ degree suggest the ansatz
+\begin{equation}\label{FI-IV-9-quartic-ansatz}
+ 2y=(gx^2+b)\sqrt{x^2-s},
+ \qquad R_0=\frac12\left(mx+gx^3-(gx^2+b)\sqrt{x^2-s}\right).
+\end{equation}
+The square root again approaches $x$ on the physical sheet. Expand it
+before fixing $b$ and $s$:
+\begin{equation}\label{FI-IV-9-quartic-expansion}
+ (gx^2+b)\sqrt{x^2-s}
+ =gx^3+\left(b-\frac{gs}{2}\right)x
+ -\left(\frac{bs}{2}+\frac{gs^2}{8}\right)x^{-1}
+ +O(x^{-3}).
+\end{equation}
+The unwanted $x$ term in $R_0$ vanishes when $b=m+gs/2$. Its
+$x^{-1}$ term must be $t_{\mathrm m}$, giving
+\begin{equation}\label{FI-IV-9-quartic-endpoint}
+ b=m+\frac{gs}{2},
+ \qquad \frac{ms}{4}+\frac{3gs^2}{16}=t_{\mathrm m},
+ \qquad
+ s=\frac{8t_{\mathrm m}}{m+\sqrt{m^2+12gt_{\mathrm m}}}.
+\end{equation}
+Rationalizing the positive quadratic root gives the last expression.
+Unlike a formula with $g$ in the denominator, it displays the Gaussian
+limit $s\to4t_{\mathrm m}/m$ without cancellation of two nearly equal
+terms. The other algebraic root cannot describe a positive real cut in
+this regime.
+
+The jump of this resolvent gives the normalized density
+\begin{equation}\label{FI-IV-9-quartic-density}
+ \rho(\lambda)=\frac{g\lambda^2+b}{2\pi t_{\mathrm m}}
+                  \sqrt{s-\lambda^2},
+ \qquad -\sqrt s<\lambda<\sqrt s.
+\end{equation}
+It is nonnegative because $b>0$. Its integral is one by
+\eqref{FI-IV-9-quartic-endpoint}. To check that assertion directly,
+the two required integrals are
+\begin{equation}\label{FI-IV-9-quartic-integrals}
+ \int_{-\sqrt s}^{\sqrt s}\sqrt{s-\lambda^2}\,d\lambda
+   =\frac{\pi s}{2},\qquad
+ \int_{-\sqrt s}^{\sqrt s}\lambda^2\sqrt{s-\lambda^2}\,d\lambda
+   =\frac{\pi s^2}{8}.
+\end{equation}
+They give $bs/(4t_{\mathrm m})+gs^2/(16t_{\mathrm m})=1$ after
+substituting $b$. The same beta integrals generate higher moments.
+This is one way to verify the large-$x$ conditions by real spectral
+data rather than by another expansion of the same square root.
+
+The polynomial in the Ward equation has an independent expression.
+For $V'=mx+gx^3$, the divided difference is
+$m+g(x^2+xM+M^2)$. The odd expectation vanishes, so if
+$M_2$ denotes the coefficient of $x^{-3}$ in $R_0$, then
+\begin{equation}\label{FI-IV-9-quartic-P}
+ P_0(x)=mt_{\mathrm m}+gM_2+gt_{\mathrm m}x^2,
+ \qquad
+ M_2=\frac{ms^2+gs^3}{16}.
+\end{equation}
+The second formula follows either from the $x^{-3}$ term of the ansatz
+or from $t_{\mathrm m}\int\lambda^2\rho\,d\lambda$. It closes the
+constant coefficient of $P_0$ without guessing it.
+
+Take $m=2$, $g=1$, $t_{\mathrm m}=5$. The endpoint equation is
+$s/2+3s^2/16=5$, whose positive root is $s=4$, and $b=4$.
+Thus $M_2=(2\cdot16+64)/16=6$ and
+\begin{equation}\label{FI-IV-9-quartic-example}
+ P_0=5x^2+16,\qquad
+ (x^3+2x)^2-4(5x^2+16)=(x^2+4)^2(x^2-4).
+\end{equation}
+To recover several moments without a long binomial expansion, insert
+$R_0=\sum M_kx^{-k-1}$ into its quadratic. The constant term fixes
+$M_2=6$; the next three even powers give
+\begin{equation}\label{FI-IV-9-quartic-moments}
+ \begin{split}
+ M_4&=M_0^2-2M_2=25-12=13,\\
+ M_6&=2M_0M_2-2M_4=60-26=34,\\
+ M_8&=2M_0M_4+M_2^2-2M_6=130+36-68=98.
+ \end{split}
+\end{equation}
+Here $M_0=5$ and every odd $M_k$ vanishes. In particular this resolvent
+is $5/x+6/x^3+13/x^5+34/x^7+98/x^9+\cdots$, not a unit-mass
+resolvent. Its normalized density has moments $M_k/5$.
+
+The factor $(x^2+4)^2$ in \eqref{FI-IV-9-quartic-example} is a warning
+about geometry. Its double zeros are not additional simple branch
+points of the normalized double cover. In this one-cut solution we may
+use $x=z+1/z$ and
+$2y=(x^2+4)(z-1/z)$ on a sphere. The only ramification points of $x$
+are still $z=\pm1$. The plane equation alone has concealed this smooth
+normalization, the infinity sheet, and the contour defining the total
+filling. These are the extra data we now supply. They are related to
+the period vocabulary of Chapter~3, but are not fixed by that vocabulary.
+
+\section{Branch points and local data}
+\label{FI-IV-9-branches}
+
+A residue is computed in a local coordinate on a smooth curve. Which
+curve and coordinate does the matrix solution provide? Return to the
+Gaussian and set $a=\sqrt{t_{\mathrm m}/m}>0$. Its normalized compact
+curve is a sphere $\Sigma=\mathbb P^1$, carrying meromorphic functions
+\begin{equation}\label{FI-IV-9-uniformization}
+ x(z)=a(z+z^{-1}),\qquad
+ y(z)=\frac{ma}{2}(z-z^{-1}),\qquad
+ \bar z=z^{-1}.
+\end{equation}
+They obey $y^2=m^2(x^2-4a^2)/4$ and satisfy
+$x(\bar z)=x(z)$, $y(\bar z)=-y(z)$. The two points over a generic
+$x$ are $z$ and $1/z$. The infinity $z\to\infty$ is physical because
+\begin{equation}\label{FI-IV-9-Rz}
+ R_0(z)=\frac{mx(z)}2-y(z)=\frac{ma}{z}
+          \sim\frac{t_{\mathrm m}}{x(z)}.
+\end{equation}
+At $z=0$ the same expression diverges. That point is the other
+infinity on the compact curve, rather than a finite eigenvalue.
+
+The projection loses a local inverse when $dx$ vanishes. Differentiating
+\eqref{FI-IV-9-uniformization} gives
+\begin{equation}\label{FI-IV-9-differentials}
+ dx=a(1-z^{-2})dz,\qquad
+ dy=\frac{ma}{2}(1+z^{-2})dz,\qquad
+ d\bar z=-\frac{dz}{z^2}.
+\end{equation}
+For $e=\pm1$ we have
+\begin{equation}\label{FI-IV-9-branch-values}
+ x(e)=2ae,\qquad x'(e)=0,\qquad
+ x''(e)=2ae,\qquad y'(e)=ma.
+\end{equation}
+A point $e$ of $\Sigma$ is a ramification point; $x(e)$ is its branch
+value in the base plane. Locally $u=z-e$ satisfies
+\begin{equation}\label{FI-IV-9-local-branch}
+ x(z)-2ae=ae\,u^2+O(u^3),\qquad
+ y(z)=ma\,u+O(u^2),\qquad
+ \bar z=e-u+O(u^2).
+\end{equation}
+The two local inverse branches meet here. The conditions that $dx$
+have a simple zero and that $dy$ be nonzero at that zero are the
+regularity conditions used below. They hold for both Gaussian endpoints
+when $m,t_{\mathrm m}>0$.
+
+\begin{figure}[htbp]
+ \centering
+ \input{ch09_matrix_models/figures/cover.tex}
+ \caption{The normalized Gaussian cover. Points $z$ and $1/z$ on the
+ sphere have the same base coordinate $x$. Its unit circle maps to the
+ cut; $|z|>1$ contains the physical infinity and $|z|<1$ the other
+ infinity. Ramification points $z=\pm1$ map to the endpoints
+ $x=\pm2a$. The right panel shows the local quadratic projection near
+ $z=1$; the two inverse branches are exchanged, not identified as
+ points of the smooth curve.}
+ \label{FI-IV-9-cover}
+\end{figure}
+
+Figure~\ref{FI-IV-9-cover} distinguishes these points from their images.
+For the running example $a=2$, so the branch values are $-4,4$ and
+the prefactor in $y$ is $ma/2=3/2$. The radius of the cut has changed
+with $t_{\mathrm m}/m$, while the ramification preimages remain $-1,1$.
+At $t_{\mathrm m}=0$ the map loses this regular structure. It is not
+permissible simply to insert $a=0$ into a recursion requiring simple
+ramification.
+
+The next object is a symmetric bidifferential $B(p,q)$ on $\Sigma$.
+It has a unit double pole on the diagonal, no residue and no other
+poles; on higher-genus curves we also choose its vanishing compact
+$A$ periods. We use the ordinary normalized choice, conventionally
+called $\kappa=0$. On the sphere there are no compact handle periods
+to impose, and the answer is
+\begin{equation}\label{FI-IV-9-B}
+ B(p,q)=\frac{dp\,dq}{(p-q)^2}.
+\end{equation}
+It is regular at an infinity in either variable away from the diagonal.
+For example $p=1/v$ turns it into $-dv\,dq/(1-qv)^2$.
+The unit coefficient is fixed, not another adjustable matrix coupling.
+In the residue calculation one evaluates both arguments at functions
+of the same point. The result is a quadratic differential:
+\begin{equation}\label{FI-IV-9-Bpullback}
+ B(q,\bar q)=\frac{dq\,d(1/q)}{(q-1/q)^2}
+       =-\frac{dq^2}{q^2(q-1/q)^2}
+       =-\frac{dq^2}{(q^2-1)^2}.
+\end{equation}
+Treating $\bar q$ as an independent variable after this substitution
+would lose the negative derivative. The sign will enter both of our
+stable examples.
+
+A curve also needs its filling data. Let $A_{\rm ccw}$ enclose the
+whole cut counterclockwise in the physical $x$ sheet. Its upper lip
+goes from the right endpoint to the left endpoint. Shrinking the
+contour onto the cut gives
+\begin{equation}\label{FI-IV-9-full-cut}
+ \begin{split}
+ \frac{1}{2\pi i}\oint_{A_{\rm ccw}}R_0\,dx
+ &=\frac{1}{2\pi i}\int_{-2a}^{2a}
+                       (R_{0,-}-R_{0,+})\,d\lambda\\
+ &=t_{\mathrm m}\int_{-2a}^{2a}\rho(\lambda)d\lambda
+ =t_{\mathrm m}.
+ \end{split}
+\end{equation}
+This is a full contour, including both lips. The polynomial $V'/2$
+has zero contour integral, so
+\begin{equation}\label{FI-IV-9-yperiod}
+ t_{\mathrm m}=-\frac{1}{2\pi i}\oint_{A_{\rm ccw}}y\,dx.
+\end{equation}
+A convention with a positive period of this half-force $y$ uses the
+reversed contour. A source using twice this $y$ also changes the factor.
+Both choices must be translated before comparing period formulas.
+
+\begin{figure}[htbp]
+ \centering
+ \input{ch09_matrix_models/figures/density_cut.tex}
+ \caption{Actual Gaussian density for $m=3/2$, $t_{\mathrm m}=6$,
+ together with the full physical-sheet contour. The density has unit
+ area and height $1/(2\pi)$ at the origin. The cut endpoints are
+ $-4,4$. The upper lip of the counterclockwise contour runs right to
+ left; the lower lip runs left to right, giving
+ $R_{0,-}-R_{0,+}$ in the filling integral. The diagram uses the
+ physical infinity sheet throughout.}
+ \label{FI-IV-9-density-cut}
+\end{figure}
+
+There is an independent coordinate calculation of the same period.
+Using \eqref{FI-IV-9-Rz} and \eqref{FI-IV-9-differentials} gives
+\begin{equation}\label{FI-IV-9-zperiod}
+ R_0\,dx=t_{\mathrm m}(z^{-1}-z^{-3})dz,
+ \qquad
+ \frac{1}{2\pi i}\oint_{|z|=r>1}R_0\,dx=t_{\mathrm m}.
+\end{equation}
+The large circle is oriented positively and deforms toward the unit
+circle on the physical sheet. The residue of the expression at zero
+is $t_{\mathrm m}$; its residue at the other infinity is the negative
+of that value, as required on a compact sphere. One cannot contract
+the contour freely when poles and punctures are retained. Nevertheless
+it is not a compact handle cycle: $H_1(\mathbb P^1)=0$. This distinction
+prevents importing an independent symplectic handle pair from the
+compact-period discussion of Chapter~3.
+
+For several regular cuts the corresponding convention is
+\begin{equation}\label{FI-IV-9-multifilling}
+ t_i=\frac{1}{2\pi i}\oint_{A_{i,\rm ccw}}R_0\,dx,
+ \qquad \sum_i t_i=t_{\mathrm m},
+ \qquad t_i=\hbar_{\mathrm m}N_i
+ \quad\hbox{in a fixed-occupation sector}.
+\end{equation}
+The contour choice supplies information not contained in the polynomial
+Ward equation. The integers $N_i$ describe occupations at finite
+matrix size; fixed fillings in a large-$N$ expansion mean fixed scaled
+parameters or occupation ratios as $N$ varies, not holding all these
+integers and $N$ separately constant.
+
+The data for recursion are now explicit: the smooth curve, the two
+meromorphic functions, their local conjugation, the normalized
+bidifferential and the filling sector. Figure~\ref{FI-IV-9-density-cut}
+explains the orientation behind the positive filling six in our
+example. None of these operations fixes a Calabi--Yau holomorphic
+3-form or its noncompact-period regulator. Chapter~4 treats those
+normalizations in the mirror setting. Here they perform the more
+limited job of making the next branch residues unambiguous.
+
+\section{Topological recursion}
+\label{FI-IV-9-recursion}
+
+How do local branch neighborhoods recover higher-topology matrix
+correlators? The recursion answers this question for a specified set of
+curve data. Its general relation to formal matrix integrals is a cited
+theorem, with hypotheses stated below. We first make its operation
+visible by computing two complete Gaussian examples and comparing them
+with the Ward identity and finite Wick contractions.
+
+We write $W_n^{(g)}$ for a meromorphic $n$-form on $\Sigma^n$.
+The stable range is $2g-2+n>0$. We use the source convention
+\begin{equation}\label{FI-IV-9-initial}
+ W_1^{(0)}=0,\qquad W_2^{(0)}(p_1,p_2)=B(p_1,p_2),
+ \qquad 2g-2+n>0\ \hbox{for stable correlators}.
+\end{equation}
+The zero here is a recursion initial value. The physical disc
+$R_0\,dx$ is supplied separately and is nonzero. Inserting $y\,dx$
+in place of the zero in the recursive sum would define a different
+formula unless all unstable terms were correspondingly removed.
+In the formal matrix sector the relation to connected trace expectations
+has the genus powers derived in \eqref{FI-IV-9-boundaries}:
+\begin{equation}\label{FI-IV-9-trace-dictionary}
+\begin{split}
+ \langle r(x_1)\cdots r(x_n)\rangle_c
+ ={}&\delta_{n,1}\frac{R_0(x_1)}{\hbar_{\mathrm m}}
+          -\frac{\delta_{n,2}}{(x_1-x_2)^2}\\
+ &+\sum_{g\geq0}\hbar_{\mathrm m}^{2g+n-2}
+       \frac{W_n^{(g)}(p_1,\ldots,p_n)}{\prod_{i=1}^n dx(p_i)},
+       \qquad x_i=x(p_i).
+\end{split}
+\end{equation}
+The second term is present only for $n=2$. The disc term and that
+Cauchy subtraction are exceptional; stable forms use the displayed
+genus power directly. Dividing a form by the product of differentials
+here means taking its scalar coefficient in the chosen $x_i$ charts.
+
+For $q$ near a ramification point, let $\bar q$ be its other local
+preimage at the same $x$. Define the kernel by a short local integral
+with the direction shown:
+\begin{equation}\label{FI-IV-9-kernel-definition}
+ K(p,q)=\frac{\frac12\displaystyle\int_q^{\bar q}B(p,\xi)}
+                    {(y(q)-y(\bar q))dx(q)}.
+\end{equation}
+It is a one-form in $p$ divided by a one-form in $q$. The integral
+stays inside the branch neighborhood. Its direction fixes a sign;
+reversing it while leaving the denominator unchanged reverses the
+computed residues.
+
+Let $I=\{p_1,\ldots,p_n\}$. With an ordered splitting of its labeled
+arguments the recursion is
+\begin{equation}\label{FI-IV-9-recursive-formula}
+\begin{split}
+ W_{n+1}^{(g)}(p,I)=\sum_e\operatorname*{Res}_{q=e}K(p,q)
+ \Bigg[&W_{n+2}^{(g-1)}(q,\bar q,I)\\
+ &+\sum_{h=0}^{g}\ \sum_{J\subseteq I}'
+ W_{|J|+1}^{(h)}(q,J)
+ W_{n-|J|+1}^{(g-h)}(\bar q,I\setminus J)\Bigg].
+\end{split}
+\end{equation}
+The first term is absent when $g=0$. The prime removes factors
+$W_1^{(0)}$; equivalently they vanish under \eqref{FI-IV-9-initial}.
+Both $J$ and its complement occur when distinct ordered terms survive.
+The first term reduces the genus by one and supplies two local
+arguments. The second term splits the other arguments and the genus
+between two correlators. Products in square brackets are quadratic
+differentials in $q$ after pullback, so multiplication by $K$ leaves
+a one-form in the variable whose residue is taken.
+
+The sphere Gaussian data make the local integral elementary. Since
+$B(p,\xi)=dp\,d\xi/(p-\xi)^2$, its antiderivative is
+$dp/(p-\xi)$. Also $(y(q)-y(1/q))dx(q)
+=t_{\mathrm m}(q-1/q)(1-q^{-2})dq$. Therefore
+\begin{equation}\label{FI-IV-9-kernel-explicit}
+ K(p,q)=\frac{\displaystyle\frac{1}{p-1/q}-\frac{1}{p-q}}
+ {2t_{\mathrm m}(q-1/q)(1-q^{-2})}\frac{dp}{dq}.
+\end{equation}
+The combination $ma^2=t_{\mathrm m}$ explains why $m$ has disappeared
+in this uniformizer. It will reappear when we return to the $x$
+coordinate.
+
+\begin{figure}[htbp]
+ \centering
+ \input{ch09_matrix_models/figures/residues.tex}
+ \caption{The first stable residue mechanisms with the fixed Gaussian
+ data. For $W_1^{(1)}$ the kernel multiplies the pulled-back
+ $B(q,1/q)$ and the two branch residues add. For $W_3^{(0)}$ there are
+ two ordered products, related by exchange of the external arguments.
+ The displayed weights are the actual coefficients of
+ $\prod_i(p_i-e)^{-2}dp_1dp_2dp_3$, with $e=+1,-1$.
+ The kernel integral runs from $q$ to $\bar q$ in both cases.}
+ \label{FI-IV-9-residue-figure}
+\end{figure}
+
+Start with the genus-one one-form. Only the nonseparating term remains
+in \eqref{FI-IV-9-recursive-formula}:
+\begin{equation}\label{FI-IV-9-W11-integral}
+ W_1^{(1)}(p)=\sum_{e=\pm1}\operatorname*{Res}_{q=e}
+                         K(p,q)B(q,1/q).
+\end{equation}
+The negative sign in \eqref{FI-IV-9-Bpullback} and the difference of
+the two fractions in the kernel both matter. Simplifying their product
+before expanding gives
+\begin{equation}\label{FI-IV-9-W11-integrand}
+ K(p,q)B(q,1/q)
+ =\frac{q^3\,dp\,dq}
+ {2t_{\mathrm m}(q^2-1)^3(pq-1)(p-q)}.
+\end{equation}
+There is a third-order pole at each branch point for generic external
+$p$. Its residue cannot be found from the leading singular term alone.
+
+To carry out the local calculation, remove that pole at $e=\pm1$:
+\begin{equation}\label{FI-IV-9-Hjet}
+ H_e(q)=\frac{q^3}{2t_{\mathrm m}(q+e)^3(pq-1)(p-q)},
+ \qquad
+ \operatorname*{Res}_{q=e}KB=\frac12H_e''(e)\,dp.
+\end{equation}
+This is simply the coefficient of $(q-e)^2$ in the Taylor expansion
+of $H_e$. A convenient way to take the two derivatives is to use
+$L_e=H_e'/H_e$. Direct differentiation gives
+\begin{equation}\label{FI-IV-9-Hjet-values}
+ \begin{split}
+ H_e(e)&=\frac{1}{16t_{\mathrm m}e(p-e)^2},\qquad
+ L_e(e)=\frac e2,\\
+ L_e'(e)&=-\frac94+\frac{p^2+1}{(p-e)^2},\qquad
+ \frac12H_e''(e)=\frac{H_e(e)}2
+       \left[-2+\frac{p^2+1}{(p-e)^2}\right].
+ \end{split}
+\end{equation}
+For example $L_e(q)=3/q-3/(q+e)-p/(pq-1)+1/(p-q)$,
+so every term in these evaluations follows from a rational derivative.
+Substitution of $e=-1$ and $e=+1$ yields the two distinct answers
+\begin{equation}\label{FI-IV-9-W11-branches}
+ \begin{split}
+ \operatorname*{Res}_{q=-1}KB
+ &=\frac{p^2+4p+1}{32t_{\mathrm m}(p+1)^4}\,dp,\\
+ \operatorname*{Res}_{q=+1}KB
+ &=\frac{-p^2+4p-1}{32t_{\mathrm m}(p-1)^4}\,dp.
+ \end{split}
+\end{equation}
+Putting them over a common denominator gives the numerator identity
+\begin{equation}\label{FI-IV-9-W11-numerator-sum}
+ \begin{split}
+ &(p^2+4p+1)(p-1)^4\\
+ &\qquad+(-p^2+4p-1)(p+1)^4=32p^3.
+ \end{split}
+\end{equation}
+Thus the complete form is
+\begin{equation}\label{FI-IV-9-W11}
+ W_1^{(1)}(p)=\frac{p^3}{t_{\mathrm m}(p^2-1)^4}\,dp.
+\end{equation}
+It has poles only at the branch points and decays at physical infinity.
+Figure~\ref{FI-IV-9-residue-figure} keeps the two contributions
+separate; omitting either one would spoil this full rational function.
+
+We can test it by a route that never evaluates a recursion residue.
+The planar connected two-resolvent uses the Cauchy subtraction
+\begin{equation}\label{FI-IV-9-two-point}
+ C_2^{(0)}(x,x')\,dx\,dx'
+ =B(p,p')-\frac{dx\,dx'}{(x-x')^2},
+ \qquad x=x(p),\quad x'=x(p').
+\end{equation}
+The subtraction cancels the diagonal double pole when viewed as a
+matrix connected expectation. It is the reason that $W_2^{(0)}=B$
+is not itself the scalar two-resolvent. Substituting the Gaussian
+uniformization and simplifying gives
+\begin{equation}\label{FI-IV-9-C2closed}
+ C_2^{(0)}(x,x')=\frac{1}{2(x-x')^2}
+ \left[\frac{xx'-4c}{\sqrt{x^2-4c}\sqrt{x'^2-4c}}-1\right],
+ \qquad
+ C_2^{(0)}(x,x)=\frac{c}{(x^2-4c)^2}.
+\end{equation}
+For the diagonal limit set $x'=x+\delta$. The expression inside square
+brackets starts as $2c\delta^2/(x^2-4c)^2$; both its constant and
+linear terms vanish. This makes the coincident value finite away
+from the endpoints.
+
+For the Gaussian $P=mt_{\mathrm m}$ has no genus-one coefficient.
+The $\hbar_{\mathrm m}^2$ term of the exact Ward identity is therefore
+\begin{equation}\label{FI-IV-9-R1ward}
+ (2R_0-mx)R_1+C_2^{(0)}(x,x)=0,
+ \qquad
+ R_1(x)=\frac{t_{\mathrm m}}{m^2(x^2-4c)^{5/2}}.
+\end{equation}
+Here $2y=m\sqrt{x^2-4c}$, so this also says $2yR_1=C_2^{(0)}$.
+On the physical branch $\sqrt{x^2-4c}=a(p-1/p)$. Multiplying the last
+expression by $dx=a(1-p^{-2})dp$ gives
+\begin{equation}\label{FI-IV-9-R1-transform}
+ R_1(x(p))dx(p)
+ =\frac{t_{\mathrm m}}{m^2a^4}
+             \frac{p^3}{(p^2-1)^4}dp
+ =W_1^{(1)}(p).
+\end{equation}
+This verifies the entire one-form, not only its first asymptotic
+coefficient. It also identifies the matrix observable computed by the
+residue.
+
+For a finite comparison with entrywise contractions, expand the answer
+at infinity:
+\begin{equation}\label{FI-IV-9-R1series}
+ R_1(x)=\frac{t_{\mathrm m}}{m^2x^5}
+ \left[1+\frac{10c}{x^2}+\frac{70c^2}{x^4}
+                         +\frac{420c^3}{x^6}+O(x^{-8})\right].
+\end{equation}
+For a single trace of $2k$ factors, a genus-one pairing has $E=k$,
+$V=1$ and $F=k-1$. After multiplying the trace expectation by
+$\hbar_{\mathrm m}$ its coefficient of
+$\hbar_{\mathrm m}^2$ is $t_{\mathrm m}^{k-1}/m^k$ times the
+number of such pairings. The finite numbers for lengths $4,6,8,10$
+are respectively $1,10,70,420$, exactly the numbers in
+\eqref{FI-IV-9-R1series}. The length-four result was already obtained
+explicitly in \eqref{FI-IV-9-four-pairings}.
+
+For clarity, those counts can be reconstructed by a permutation
+calculation. Label all factors and let $\gamma$ advance once around
+each trace. A pairing is a fixed-point-free involution $\alpha$;
+its index faces are the cycles of $\gamma\alpha$. Count these cycles
+and apply $V-E+F=2-2g$, retaining only pairings connecting all trace
+vertices for a cumulant. This gives the following finite census:
+\begin{center}
+\begin{tabular}{crrr}
+\toprule
+Trace length & Total pairings & Genus zero & Genus one\\
+\midrule
+4 & 3 & 2 & 1\\
+6 & 15 & 5 & 10\\
+8 & 105 & 14 & 70\\
+10 & 945 & 42 & 420\\
+\bottomrule
+\end{tabular}
+\end{center}
+Higher genera account for the remaining length-eight and length-ten
+pairings. This is a finite check of the displayed coefficients, rather
+than a proof of the recursion for arbitrary length or genus.
+At our nonunit parameters the coefficients of
+$x^{-1},\ldots,x^{-11}$ in $R_1$ are
+\begin{equation}\label{FI-IV-9-R1numbers}
+ (0,0,0,0,8/3,0,320/3,0,8960/3,0,71680).
+\end{equation}
+For instance the $x^{-9}$ coefficient is
+$70t_{\mathrm m}^3/m^4=70\cdot216\cdot16/81=8960/3$.
+It belongs to a genus-one correction to $R$, whereas the corresponding
+planar coefficient in $w_0$ was $3584$. Mixing these two moment
+normalizations would obscure the comparison.
+
+The other first stable object is $W_3^{(0)}$. Only the two ordered
+splitting terms survive:
+\begin{equation}\label{FI-IV-9-W03-recursion}
+ W_3^{(0)}(p_0,p_1,p_2)=\sum_{e=\pm1}\operatorname*{Res}_{q=e}
+ K(p_0,q)\big[B(q,p_1)B(1/q,p_2)
+                       +B(q,p_2)B(1/q,p_1)\big].
+\end{equation}
+To compute their residues, take $q=e+u$. Equations
+\eqref{FI-IV-9-local-branch} and \eqref{FI-IV-9-kernel-explicit}
+give
+\begin{equation}\label{FI-IV-9-W03-local}
+ \begin{split}
+ K(p_0,q)&=-\frac{1}{4t_{\mathrm m}e\,u(p_0-e)^2}
+                      \frac{dp_0}{dq}+O(1)\frac{dp_0}{dq},\\
+ B(q,p_1)B(1/q,p_2)&=
+ -\frac{dq^2\,dp_1dp_2}{(p_1-e)^2(p_2-e)^2}+O(u)dq^2dp_1dp_2.
+ \end{split}
+\end{equation}
+The negative pullback sign cancels the kernel sign. The ordered sum
+supplies a factor two. Therefore the residue at $e$ is
+$dp_0dp_1dp_2/[2t_{\mathrm m}e\prod_{i=0}^2(p_i-e)^2]$, and the full result is
+\begin{equation}\label{FI-IV-9-W03}
+ W_3^{(0)}(p_0,p_1,p_2)=\frac{dp_0dp_1dp_2}{2t_{\mathrm m}}
+ \left[\frac{1}{\prod_{i=0}^2(p_i-1)^2}
+              -\frac{1}{\prod_{i=0}^2(p_i+1)^2}\right].
+\end{equation}
+The answer is symmetric in all three external points even though the
+kernel singled out $p_0$. Equivalently one obtains the same weights
+by taking residues of $\prod_i B(q,p_i)/(dx(q)dy(q))$:
+$x''(e)y'(e)=2t_{\mathrm m}e$. This is a check of the ordered sum and
+its factor, not an additional physical correspondence.
+
+A direct connected Wick comparison tests a different observable from
+$R_1$. For three traces of length two there are eight connected
+pairings. Each trace must send one factor to each of the other two
+traces, so choosing which labeled factor follows one specified edge
+at each vertex gives $2^3=8$. Every such pairing has $E=3$, $V=3$,
+$F=2$ and $g=0$. Consequently
+\begin{equation}\label{FI-IV-9-Wick222}
+ \left\langle(\operatorname{Tr}M^2)^3\right\rangle_c
+     =\hbar_{\mathrm m}\frac{8t_{\mathrm m}^2}{m^3}
+ \quad\hbox{at its planar connected order}.
+\end{equation}
+One can extract precisely this coefficient from \eqref{FI-IV-9-W03}.
+On physical infinity set $u=1/x$. Solving the quadratic map gives
+$p^{-1}=au+a^3u^3+O(u^5)$, whence
+\begin{equation}\label{FI-IV-9-W03-coefficient}
+ \frac{dp/dx}{(p-e)^2}=\frac{a}{x^2}
+                 +\frac{2ea^2}{x^3}+O(x^{-4}),
+ \qquad
+ [x_0^{-3}x_1^{-3}x_2^{-3}]
+ \frac{W_3^{(0)}}{dx_0dx_1dx_2}
+   =\frac{8a^6}{t_{\mathrm m}}=\frac{8t_{\mathrm m}^2}{m^3}.
+\end{equation}
+The first sign in the expansion is positive because both $dp/dx$ and
+$(p-e)^2$ are positive on large positive real $p$. The difference of
+the two branch products cancels terms of odd total matrix degree and
+retains this even-degree coefficient. At $m=3/2,t_{\mathrm m}=6$ its
+value is $256/3$. Other finite comparisons give
+$2t_{\mathrm m}/m^2$ for lengths $(2,1,1)$ and
+$12t_{\mathrm m}^2/m^3$ for $(3,2,1)$.
+
+We can now state the precise boundary of the all-orders statement.
+For polynomial formal one-matrix sectors, the cited formal
+matrix-model theorem identifies the fixed-filling coefficients with
+the $\kappa=0$ curve invariants, with the source's separate definitions
+for the exceptional free energies. Its Gaussian-block construction
+expands about chosen occupied critical points $X_i$, with
+\begin{equation}\label{FI-IV-9-formal-reference}
+ V'(X_i)=0,\qquad V''(X_i)\ne0\quad(N_i>0),
+ \qquad \hbar_{\mathrm m}=T/N,\qquad
+ t_i=T\frac{N_i}{N}.
+\end{equation}
+The nonzero Hessian gives an invertible reference covariance. The
+expansion is formal in $T$, organized into genus coefficients at the
+specified fillings. Separately, the finite-filling spectral curve used
+in the regular residue formula must have simple zeros of $dx$ and
+nonzero $dy$ there. We use this polynomial theorem as a sourced
+mathematical result. The general all-orders proof is not supplied by
+the finite calculations above, and no extension to arbitrary convergent
+integrals or critical double-scaling limits is assumed.
+
+The distinction between the two regularity requirements has a concrete
+example. For the pure quartic $V=x^4/4$ the real integral converges,
+but its occupied classical critical point at zero has $V''(0)=0$.
+Its finite-$t_{\mathrm m}>0$ one-cut curve nevertheless has
+\begin{equation}\label{FI-IV-9-pure-quartic}
+ s=4\sqrt{t_{\mathrm m}/3},\qquad b=s/2,
+ \qquad 2y=(x^2+s/2)\sqrt{x^2-s}.
+\end{equation}
+Parameterize $x=\sqrt s\,(z+z^{-1})/2$.
+At $z=\pm1$, $x^2=s$ and
+$y'(z)=3s^{3/2}/4\ne0$. Thus the branch neighborhoods are regular,
+although this is not the nondegenerate Gaussian reference required
+by \eqref{FI-IV-9-formal-reference}. A theorem about that reference
+cannot be justified solely by seeing a regular finite-$t_{\mathrm m}$
+curve. Degenerate references need their own construction.
+
+Finally, $W_1^{(1)}$ is a one-form correlator, not the genus-one free
+energy $F_1$. A variation with respect to a potential can relate
+correlators to free-energy derivatives, but integration requires
+normalization information. Genus zero and genus one have their own
+exceptional free-energy definitions; the stable residue formula alone
+does not fix them. Chapter~5's nonholomorphic BCOV amplitudes also
+carry different geometric and boundary data. A similar splitting of
+surfaces does not identify those amplitudes with the meromorphic
+objects calculated here. We have a worked tool for the formal matrix
+sector and applications in Volume~XVIII, with its limits visible.
+
+\section{Which partition function?}
+\label{FI-IV-9-partition}
+
+The recursion has produced numbers and meromorphic forms, but which
+partition function do they describe? Four objects enter at different
+stages. A formal fixed-filling matrix expansion starts from a reference
+covariance and occupations. Recursion starts from
+$(\Sigma,x,y,B)$ and its branch and cycle choices. A convergent matrix
+integral additionally specifies an integration chain and measure.
+A protected physical coupling additionally needs a string embedding
+and an identification of observables. We work through the missing
+information rather than identifying these four objects by their use
+of the word partition function.
+
+First consider absolute normalization. If the convention for formal
+logarithmic coefficients is
+\begin{equation}\label{FI-IV-9-logF}
+ \log Z=\sum_{g\geq0}\hbar_{\mathrm m}^{2g-2}F_g^{\log},
+ \qquad F=-\log Z\quad\hbox{in the cited curve convention},
+\end{equation}
+then the coefficients called $F_g$ in those two conventions have
+opposite signs in a common measure and parameter frame. Moreover,
+a multiplicative factor independent of the potential changes the
+free energy without changing the normalized trace expectations:
+\begin{equation}\label{FI-IV-9-normalization}
+ \widetilde Z=C(\hbar_{\mathrm m},N)Z,
+ \qquad \langle\mathcal O\rangle_{\widetilde Z}
+          =\langle\mathcal O\rangle_Z,
+ \qquad \log\widetilde Z=\log Z+\log C.
+\end{equation}
+The resolvent cannot determine $C$. Gaussian volume factors, division
+by a group volume, and exceptional low-genus definitions therefore
+matter when making a partition-function comparison. They were not
+needed for the normalized calculations of the preceding sections.
+
+Second, a formal expansion about one sector does not select a
+convergent chain. A generalized scalar chain has the form
+$\gamma=\sum_i c_i\gamma_i$ with complex coefficients and convergent
+ends. Its integral is defined linearly. For eigenvalues the
+corresponding expansion separates occupation components:
+\begin{equation}\label{FI-IV-9-chain-sectors}
+ \begin{split}
+ Z_\gamma&=\frac1{N!}\int_{\gamma^N}
+       \prod_j d\lambda_j\,\Delta(\lambda)^2
+                  e^{-\sum_jV(\lambda_j)/\hbar_{\mathrm m}}\\
+ &=\sum_{\sum_iN_i=N}\left(\prod_i c_i^{N_i}\right)
+                 Z_{N_1,\ldots,N_d}.
+ \end{split}
+\end{equation}
+Here $Z_{N_1,\ldots,N_d}$ uses the product chain with $N_i$
+eigenvalues on $\gamma_i$ and includes $1/\prod_iN_i!$.
+For a complex chain this is an oriented holomorphic integral, not a
+positive probability measure. Each component satisfies the same
+integration-by-parts equations when the boundary terms vanish.
+Those equations do not fix the coefficients $c_i$. In applying a
+large-$N$ genus expansion to convergent components one must supply a
+separate topological-expansion hypothesis; convergence itself is not
+that hypothesis.
+
+A scalar example isolates what perturbation theory misses. Assume two
+nondegenerate critical points $x_0,x_1$ of a polynomial $V$ and
+independently specified convergent steepest-descent chains
+$\mathcal J_0,\mathcal J_1$ in a non-Stokes coupling sector. Let
+$V_j=V(x_j)$ and suppose
+\begin{equation}\label{FI-IV-9-gap}
+ V'(x_j)=0,\qquad V''(x_j)\ne0,
+ \qquad \operatorname{Re}\frac{V_1-V_0}{\hbar_{\mathrm m}}>0.
+\end{equation}
+We assume these chains exist with the stated descent and dominance
+properties. This is a conditional example, not a construction of
+global chains for every matrix potential. Near $x_j$ the Taylor
+expansion is
+\begin{equation}\label{FI-IV-9-saddle-taylor}
+ V(x_j+\xi)=V_j+\frac12V''(x_j)\xi^2+O(\xi^3).
+\end{equation}
+Rescale $\xi$ by $\sqrt{\hbar_{\mathrm m}}$ along the chosen descent
+direction. Its Gaussian integral gives
+\begin{equation}\label{FI-IV-9-saddle-integral}
+ I_j=\int_{\mathcal J_j}e^{-V(x)/\hbar_{\mathrm m}}dx
+ \sim e^{-V_j/\hbar_{\mathrm m}}
+ \sqrt{\frac{2\pi\hbar_{\mathrm m}}{V''(x_j)}}
+       \left(A_j+O(\hbar_{\mathrm m})\right).
+\end{equation}
+The nonzero $A_j$ includes the oriented chain phase and the square-root
+choice. Odd local Gaussian moments vanish, so the expansion after the
+leading square root proceeds in integer powers under these saddle
+assumptions. The chain sum has a relative correction
+\begin{equation}\label{FI-IV-9-exponential-sector}
+ \frac{I_1}{I_0}\sim\frac{A_1}{A_0}
+ \sqrt{\frac{V''(x_0)}{V''(x_1)}}
+ e^{-(V_1-V_0)/\hbar_{\mathrm m}}
+       \left(1+O(\hbar_{\mathrm m})\right).
+\end{equation}
+Thus $\Gamma=\mathcal J_0$ and
+$\Gamma'=\mathcal J_0+\mathcal J_1$ have the same formal power
+series in their dominant sector and different exact integrals.
+Along a fixed ray with positive real action gap, the correction is
+smaller than every power of the small coupling. For example, if the
+ray parameter is $\epsilon>0$ and the real gap is $3/(2\epsilon)$,
+then
+\begin{equation}\label{FI-IV-9-exponential-limit}
+ \lim_{\epsilon\to0^+}\epsilon^{-k}e^{-3/(2\epsilon)}=0
+ \quad\hbox{for every fixed }k,
+ \qquad e^{-3/(2\cdot0.1)}=e^{-15}\simeq3.06\times10^{-7}.
+\end{equation}
+The limit follows by taking the logarithm,
+$-3/(2\epsilon)-k\log\epsilon\to-\infty$. This numerical value
+illustrates an action-gap suppression only; no particular polynomial
+or global contour with this value has been inferred.
+
+\begin{figure}[htbp]
+ \centering
+ \input{ch09_matrix_models/figures/sectors.tex}
+ \caption{A conditional two-saddle comparison. The upper panel states
+ the assumed chains through $x_0,x_1$ and the two choices
+ $\Gamma=\mathcal J_0$ and $\Gamma'=\mathcal J_0+\mathcal J_1$.
+ It does not specify a global polynomial or assert chain existence.
+ The lower panel plots the actual suppression function
+ $e^{-3/(2\epsilon)}$ on a logarithmic vertical scale. Both choices
+ share the dominant formal sector; their difference survives in an
+ exponential sector invisible to its power-series coefficients.}
+ \label{FI-IV-9-sectors}
+\end{figure}
+
+Figure~\ref{FI-IV-9-sectors} separates the assumed chain geometry
+from the actual suppression function. On a Stokes ray, descent chains
+can change their decomposition and the coefficients representing a
+fixed contour can change with them. This is a change of representation
+of an analytically continued exact integral, not a discontinuity of
+that same integral. A complete matrix transseries, its coefficients
+and its global continuation are further problems. Neither the scalar
+example nor the branch recursion proves their general existence.
+
+Third, even the planar curve comparison at the physical interface
+requires explicit translations. In the Dijkgraaf--Vafa matrix notation,
+write $\omega_{\rm DV}$ for their resolvent and
+$y_{\rm mat}$ for their matrix curve variable. With their matrix
+parameter mapped to $\hbar_{\mathrm m}$ we have
+\begin{equation}\label{FI-IV-9-DV-translation}
+ \omega_{\rm DV}=-\frac{R_0}{t_{\mathrm m}},\qquad
+ y_{\rm mat}=V'+2t_{\mathrm m}\omega_{\rm DV}=2y,
+ \qquad f_{\rm mat}=4P_0.
+\end{equation}
+These are translations of matrix definitions. They do not yet identify
+their parameter with the physical string coupling $g_s$. The normalized density
+and the full-contour filling following from these definitions are
+\begin{equation}\label{FI-IV-9-DV-density-period}
+ \begin{split}
+ \rho(\lambda)&=
+ \frac{y_{{\rm mat},+}-y_{{\rm mat},-}}{4\pi i t_{\mathrm m}},\\
+ t_i&=-\frac{1}{4\pi i}\oint_{A_{i,\rm ccw}}y_{\rm mat}\,dx,
+ \qquad \Delta t_i=\hbar_{\mathrm m}\Delta N_i
+                    \quad(\hbar_{\mathrm m}\ \hbox{fixed}).
+ \end{split}
+\end{equation}
+For our Gaussian example the upper jump is
+$2im\sqrt{16-\lambda^2}$. Dividing it by $4\pi i\cdot6$ gives
+the unit-mass density in \eqref{FI-IV-9-gaussian-example}.
+The same full contour gives
+$\oint y_{\rm mat}dx/(2\pi i)=-12$, rather than six.
+The sign and factor two are fixed by the contour already drawn, not
+by a name assigned to its period.
+
+The source's geometric variable has a further phase. Its geometric
+curve and its matrix curve are written respectively as
+\begin{equation}\label{FI-IV-9-geometric-phase}
+ y_{\rm geo}^2+V'^2+f_{\rm geo}=0,\qquad
+ y_{\rm mat}^2-V'^2+f_{\rm mat}=0.
+\end{equation}
+An algebraic translation is
+$y_{\rm geo}=iy_{\rm mat}$ and $f_{\rm geo}=-f_{\rm mat}$.
+It follows that the differentials also change phase,
+$y_{\rm geo}dx=i\,y_{\rm mat}dx$. A holomorphic 3-form normalization
+and the reduction over its fiber must be specified before using this
+as a physical period dictionary. A plane equation alone does not
+supply them. Noncompact conjugate periods also need a regulator, as
+in Chapters~3 and 4.
+
+The historical physical proposal is that a specified local-CY
+B-model sector and its type-IIB brane/flux embedding relate these
+fixed-filling matrix quantities to protected physical F-terms.
+The local geometry, normalization of the holomorphic form, relation
+between flux and ranks, choice of periods and their regulator, and
+identification of the protected observable are additional physical
+inputs. The curve and its period rewriting share those same inputs;
+they are not two independent physical tests of the proposal.
+We have derived matrix quantities and displayed the necessary
+translations. We use this as a historical physical proposal with the stated
+local-CY and protected-sector assumptions.
+Chapter~8 discusses the restrictions on protected spacetime couplings,
+and Chapter~10 develops the F-term mechanisms. 
+Chapters~XVIII.7 and XVIII.8 are the downstream construction targets for the
+matrix tools, not results established by this chapter.
+
+\begin{keybox}{A common misconception}
+A formal genus series is not a complete definition of a nonperturbative
+integral. The chain coefficients in \eqref{FI-IV-9-chain-sectors} and
+the exponentially small distinction in
+\eqref{FI-IV-9-exponential-sector} survive the same boundary-free loop
+equations. A physical interpretation needs its own coupling and
+observable dictionary. In particular the meromorphic curve invariants
+here are not identified with the full nonholomorphic BCOV amplitudes
+of Chapter~5.
+\end{keybox}
+
+\section{Exercises}
+\label{FI-IV-9-exercises}
+
+The first four exercises have bounded exact-answer checks. Use the
+same conventions as the derivations, including the ordinary trace,
+physical infinity, half-force $y$ and full counterclockwise contour.
+In the public companion each submission has fields \texttt{task} and
+\texttt{answer}. Rational answer entries are strings, including zeros;
+only the sheet sign is an integer. Arrays include every zero
+coefficient and use ascending degree order where polynomial
+coefficients are requested. The companion's public question records
+specify the exact JSON structure. Written explanations accompany the
+calculations but are not certified by the numerical checks.
+
+\begin{enumerate}
+\item \textbf{Gaussian spectrum (IV09-E1).}
+Take $m=3/2$, $t_{\mathrm m}=6$ and a unit-mass density.
+Use the ansatz
+$w_0=2[x-\sigma\sqrt{x^2-D}]/D$, with the square root asymptotic to
+$x$. Derive $D$, choose $\sigma=\pm1$, and give all nine moments
+$\mu_0,\ldots,\mu_8$. Explain the physical-sheet choice and check
+the total density mass by integration. Submit
+\texttt{discriminant}, \texttt{sheet\_sign} and
+\texttt{moments} in \texttt{answer}; the last field has nine entries.
+
+\item \textbf{A quartic cut (IV09-E2).}
+For $V=x^2+x^4/4$, $t_{\mathrm m}=5$, take
+$2y=(x^2+b)\sqrt{x^2-A^2}$ with $A^2,b>0$.
+Derive the expectation-value Ward equation, then its planar quadratic.
+Determine $A^2,b$, all three ascending coefficients of $P_0$, and all
+nine coefficients $M_0,\ldots,M_8$ of $R_0$.
+Explain why $M_0$ is not one and why the double zeros of the plane
+polynomial are not new simple branch points.
+Submit \texttt{A2}, \texttt{b}, \texttt{P} (length three) and
+\texttt{moments} (length nine).
+
+\item \textbf{The normalized cover (IV09-E3).}
+For $m=3/2$, $t_{\mathrm m}=6$, write
+$x=2(z+1/z)$ and $y=Y(z-1/z)$.
+Find the two ramification preimages in increasing real order, their
+$x$ images in the same order, the coefficient $Y$, and the coefficient
+$C$ in $B=C\,dz_1dz_2/(z_1-z_2)^2$.
+Evaluate $(2\pi i)^{-1}\oint_{A_{\rm ccw}}R_0dx$.
+Explain why the upper lip is traversed right to left and why this
+contour is not a compact handle cycle.
+Submit \texttt{branch\_z}, \texttt{branch\_x},
+\texttt{y\_prefactor}, \texttt{bergman\_coefficient} and
+\texttt{filling}; each branch array has length two.
+
+\item \textbf{The first stable residues (IV09-E4).}
+Use \eqref{FI-IV-9-kernel-explicit} with $t_{\mathrm m}=6$ and
+$B(q,1/q)=-dq^2/[q^2(q-1/q)^2]$.
+Evaluate both residues as
+$N_-(p)dp/(p+1)^4$ and $N_+(p)dp/(p-1)^4$.
+Give the three ascending coefficients of each numerator, including
+zeros. Sum them as $N(p)dp/[(p-1)^4(p+1)^4]$ and give all five
+coefficients of $N$.
+Compute the two ordered terms for $W_3^{(0)}$ and give its weights
+$[\alpha,\beta]$ multiplying respectively
+$\prod_i(p_i-1)^{-2}$ and $\prod_i(p_i+1)^{-2}$.
+Finally transform $W_1^{(1)}=R_1dx$ with $x=2(p+1/p)$ and give all
+11 coefficients of $x^{-1},\ldots,x^{-11}$ in $R_1$.
+Submit \texttt{branch\_minus\_num}, \texttt{branch\_plus\_num},
+\texttt{W11\_num}, \texttt{W03\_weights} and
+\texttt{R1\_moments}, with lengths $3,3,5,2,11$.
+Explain the pullback sign and why this does not determine $F_1$.
+
+\item \textbf{Two conditional contours (IV09-E5, written).}
+Assume two nondegenerate critical points, independently specified
+convergent descent chains, and a non-Stokes sector with positive real
+action gap as in \eqref{FI-IV-9-gap}. At scalar $N=1$, compare
+$\mathcal J_0$ and $\mathcal J_0+\mathcal J_1$.
+Explain the shared dominant formal power series and the differing
+exponential sector, the change of chain representation on a Stokes
+ray, and why vanishing-boundary loop equations do not select one
+contour. Separate what follows from the assumed chains from a global
+chain-existence assertion.
+
+\item \textbf{The physical interface (IV09-E6, written).}
+Separate a formal fixed-filling expansion, normalized recursion data,
+a convergent contour integral with measure, and the protected local-CY
+physical proposal. Name the normalization, regulator, flux/rank and
+observable inputs needed at each interface. Explain why the Gaussian
+checks and the formal theorem do not establish a universal
+nonperturbative physical partition function. State what further
+dictionary would be needed to compare the curve invariants with the
+BCOV amplitudes or a chosen holomorphic limit in Chapter~5.
+\end{enumerate}
+
+\section{Take-home message}
+\label{FI-IV-9-takehome}
+
+The matrix trace fixes a cyclic ordering, its index contractions give
+ribbon topology, and the exact expectation Ward equation gives the
+planar curve after a filling sector is chosen. The normalized curve,
+local conjugation and bidifferential then let branch residues compute
+stable correlators. In the Gaussian example both branch contributions
+are essential for $W_1^{(1)}$; the pullback sign and ordered splitting
+are essential for $W_3^{(0)}$. The complete one-form agrees with a
+separate Ward calculation, and the retained coefficients agree with
+finite connected Wick counts. The all-orders formal theorem is cited
+under its own hypotheses. Contours, absolute normalization and the
+protected physical dictionary remain further information.
+
+After working through the chapter the reader should be able to derive
+a Gaussian resolvent and its sheet, solve the regular quartic one-cut
+example, specify branch and filling data on the normalized curve,
+evaluate the first stable residues with their pullbacks, and separate
+a formal expansion from a convergent integral or physical F-term
+identification.
+
+\section*{Status and sources}
+\addcontentsline{toc}{section}{Status and sources}
+\markboth{Status and sources}{Status and sources}
+
+\noindent\textcolor{RoyalBlue}{\S\ref{FI-IV-9-expansion}.}
+The covariance, index-loop Euler count, Gaussian generating function,
+positive-sheet resolvent and normalized density are conditional
+mathematical derivations \ec{MATH}. The matrix-sector definitions use
+ordinary traces and the local $\hbar_{\mathrm m},t_{\mathrm m},R,w_0,y$
+frame. General formal matrix expansion and the trace interpretation
+are discussed by
+\textcite[v4, physical PDF pp.~47--49, Definition~10.1 and
+(10-7)--(10-14)]{FI_IV_09_EynardOrantin2007}; the matrix formulation
+also appears in
+\textcite[v2, physical PDF pp.~11--13, secs.~3.1--3.2]{FI_IV_09_DijkgraafVafa2002}.
+The Gaussian density moments are derived here for all nonnegative
+integer degrees. The finite nonplanar counts in the text have only
+the stated finite scope.
+
+\smallskip\noindent\textcolor{RoyalBlue}{\S\ref{FI-IV-9-loops}.}
+The boundary-free $\beta=2$ expectation identity and the quartic
+one-cut solution are mathematical consequences of the stated ensemble
+and planar-expansion premises \ec{MATH}. The expectation equation is
+\textcite[v4, physical PDF p.~48, (10-9)]{FI_IV_09_EynardOrantin2007}.
+The equation obtained from stationary eigenvalues in
+\textcite[v2, physical PDF p.~13, (3.3)]{FI_IV_09_DijkgraafVafa2002}
+is a different finite-$N$ object. The explicit cancellation in
+\eqref{FI-IV-9-pair-cancellation} is the reason no stationary
+resolvent derivative remains in the expectation identity.
+The quartic example is restricted to $m,t_{\mathrm m}>0,g\geq0$ and
+the displayed regular real one-cut branch.
+
+\smallskip\noindent\textcolor{RoyalBlue}{\S\ref{FI-IV-9-branches}.}
+Normalization, simple branch data and the sphere bidifferential are
+used in the sense of
+\textcite[v4, sec.~3, physical PDF pp.~9--13; sec.~4.1, p.~20]{FI_IV_09_EynardOrantin2007}.
+The Gaussian uniformization, pullback and full cut-period evaluations
+are mathematical calculations \ec{MATH}. The cycle is a puncture/cut
+contour, not a compact handle generator. Chapter~3's period frame and
+Chapter~4's holomorphic-form conventions are not redefined.
+
+\smallskip\noindent\textcolor{RoyalBlue}{\S\ref{FI-IV-9-recursion}.}
+The recursion initial values and the $q$-to-$\bar q$ integral are
+source definitions, specifically
+\textcite[v4, physical PDF pp.~20--21, Definition~4.2 and
+(4-3), (4-7)--(4-9)]{FI_IV_09_EynardOrantin2007}.
+The symmetric three-point residue formula is its Theorem~4.1,
+physical PDF p.~23, (4-20). The full $W_1^{(1)}$ and $W_3^{(0)}$
+calculations and their stated finite Wick comparisons are conditional
+mathematics \ec{MATH}; they do not determine $F_1$ or prove an
+all-orders statement. The general identification is the cited
+polynomial formal matrix-model theorem \ec{MATH},
+\textcite[v4, physical PDF pp.~47--49, Definition~10.1 and
+Theorem~10.1]{FI_IV_09_EynardOrantin2007}.
+We retain the nondegenerate occupied Gaussian reference, fixed
+fillings, $\kappa=0$, and separately regular simple-ramification
+curve; rational-potential extensions, degenerate references and
+critical/double-scaling limits are excluded here. The source's
+exceptional definitions of $F^{(0)},F^{(1)}$ are on physical PDF
+pp.~22--23. Its $-\log Z$ convention is explicit on physical PDF
+p.~48, (10-6), whereas \eqref{FI-IV-9-logF} labels the log-$Z$
+coefficients separately.
+
+\smallskip\noindent\textcolor{RoyalBlue}{\S\ref{FI-IV-9-partition}.}
+Convergent generalized paths, occupation components and common
+boundary-free loop equations follow
+\textcite[v1, physical PDF pp.~4--6, (1.5)--(1.20)]{FI_IV_09_Eynard2008Convergent}.
+Its sec.~1.1.3 separately assumes the component topological expansion;
+no general asymptotic existence theorem is imported here. The
+conditional two-saddle estimate follows from the supplied
+nondegenerate descent-chain and positive-action-gap premises
+\ec{MATH}. It is not a matrix transseries construction.
+
+The local-CY and protected physical proposal is historically attributed
+to \textcite[v2, physical PDF pp.~1--8 and 11--16]{FI_IV_09_DijkgraafVafa2002}.
+The physical equality is a proposal. Curve rewriting and its period reformulation do not
+supply independent physical tests. In particular neither a physical
+coupling identification, a flux/rank dictionary, higher-genus physical
+matching nor a nonperturbative completion has been established by the
+finite matrix calculations. The Chapter~5 BCOV amplitudes retain their
+own Hodge, anomaly and boundary conditions.
+
+There are literal normalization inconsistencies in this exact DV v2
+source. Physical PDF p.~14 (printed p.~13), (3.9), prints
+$\mu/(\pi i)$ times the upper-minus-lower jump of its matrix $y$;
+its preceding definitions instead imply the coefficient
+$1/(4\pi i\mu)$ in our translated frame. Physical PDF p.~15
+(printed p.~14) prints $\Delta S_i=\Delta N_i/g_s$, although
+$S_i=g_sN_i$ gives $\Delta S_i=g_s\Delta N_i$ at fixed $g_s$.
+These are inconsistencies in the displayed source formulas;
+no published erratum is asserted. Its (3.10) on that page writes a
+positive $(2\pi i)^{-1}\oint y_{\rm mat}dx$. Our explicitly full
+$A_{\rm ccw}$ contour gives $-2t_i$ for that integral.
+Equation~\eqref{FI-IV-9-DV-density-period} states our derived
+full-contour convention and does not silently replace the source
+by an unspecified half-contour. Its geometric (2.7) on physical
+PDF p.~6 and matrix (3.7) on physical PDF p.~13 also require the
+phase and sign translation in \eqref{FI-IV-9-geometric-phase}.
+
+Exact originals of EO v4, DV v2 and Eynard v1 are available for these
+anchors, including original-page images of the kernel direction and
+the two DV discrepancies. Earlier limited source access is not a
+restriction on the present exposition. Physical page numbers count the
+DV cover as page one; its body printed page numbers are one less.
+The source versions stated here govern the formulas, independently of
+the publication metadata in the bibliography.
+
+\printbibliography[heading=subbibliography]

@@ -1,0 +1,1395 @@
+\chapter{\texorpdfstring{$\mathbb{C}^3/\Gamma$}{C3/Gamma}: \texorpdfstring{$\mathcal{N}{=}1$}{N=1} quivers and superpotentials}
+\label{ch:V6-c3}
+
+\section{Out of the ADE miracle}
+\label{sec:V6-intro}
+
+The $\mathbb{C}^2/\Gamma$ chapters linked a D3-brane quiver to an affine ADE diagram
+and an ALE space. In three complex dimensions the same projection still gives a
+quiver, but its defining representation can be complex, so arrows need not pair.
+The cubic superpotential then carries geometric information that the graph alone lacks.
+
+The previous block told a tidy story. When $\Gamma$ is a finite subgroup of
+$SU(2)$, the McKay graph of the orbifold $\mathbb{C}^2/\Gamma$ is exactly an affine ADE
+Dynkin diagram; the brane probe is an $\mathcal{N}{=}2$ quiver gauge theory whose nodes,
+edges and ranks are read off a Cartan matrix, and whose Higgs branch is the resolved ALE
+space. The classification of the singularities, of the gauge theories, and of the
+resolutions all collapse onto the single A--D--E list. That triple coincidence is the
+reason the $\mathbb{C}^2$ story felt inevitable. It is also special to two complex
+dimensions, and this chapter is about what happens when it goes away.
+
+It is worth placing the chapter in the arc of the volume. Chapter~2 built the orbifold
+projection machine and ran it on small abelian examples. Chapter~3 turned the non-abelian
+$\mathbb{C}^2/\Gamma$ into the affine ADE quivers and read the McKay correspondence as gauge
+theory. Chapter~4 gave those quivers their geometry, the ALE moduli spaces as hyperk\"ahler
+quotients, and Chapter~5 the fractional branes wrapping the exceptional cycles. Those four
+chapters are the $\mathbb{C}^2/\Gamma$, $\mathcal{N}{=}2$ block, organized from beginning to
+end by ADE. The present chapter opens the parallel $\mathbb{C}^3/\Gamma$, $\mathcal{N}{=}1$
+block, and the first thing to absorb is that the organizing diagram is gone.
+
+The construction machine itself does not change. The worldvolume theory is still obtained by
+the orbifold projection of Chapter~2, the nodes are still the irreducible representations of
+$\Gamma$, and the arrows are still counted by tensoring with the defining representation.
+What changes is the defining representation, which we call $Q$ throughout: the $\mathbf{2}$ of
+$SU(2)$ or the $\mathbf{3}$ of $SU(3)$, the representation by which $\Gamma$ acts on the
+transverse coordinates. (Here and below $Q$ is a representation of $\Gamma$, the data that
+draws the quiver; it is not a supercharge.) For $SU(2)$ it is the two-dimensional $\mathbf{2}$,
+which is pseudoreal, and pseudoreality is what forced the McKay graph to be undirected. For
+$SU(3)$ it is the three-dimensional $\mathbf{3}$, and its restriction to a typical subgroup is a \emph{complex}
+representation, not equivalent to its conjugate. The McKay graph therefore acquires an
+orientation, the gauge theory can become \emph{chiral}, and there is no Cartan matrix and no
+Dynkin classification to lean on. Table~\ref{tab:V6-axes} lines up the two cases.
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{lll}
+\hline
+ & $\mathbb{C}^2/\Gamma$ (Chapters 3--5) & $\mathbb{C}^3/\Gamma$ (this chapter)\\
+\hline
+ambient group & $\Gamma\subset SU(2)$ & $\Gamma\subset SU(3)$\\
+\hline
+defining rep $Q$ & $\mathbf{2}$ & $\mathbf{3}$\\
+\hline
+reality of $Q$ & pseudoreal & generically complex\\
+\hline
+McKay graph & undirected & directed quiver\\
+\hline
+supersymmetry & $4d\ \mathcal{N}{=}2$ & $4d\ \mathcal{N}{=}1$ when $Q^\Gamma=0$\\
+\hline
+organizing object & affine ADE Cartan matrix & adjacency $a_{ij}$ $+$ cubic $W$\\
+\hline
+typical matter & non-chiral hypermultiplets & chiral bifundamentals\\
+\hline
+geometry & ALE resolution & CY$_3$ orbifold / resolution chambers\\
+\hline
+\end{tabular}
+\caption{The two orbifold blocks. The right column describes an $SU(3)$ action with no
+invariant vector in $Q$. A subgroup fixing a complex direction preserves more supersymmetry.}
+\label{tab:V6-axes}
+\end{table}
+
+Figure~\ref{fig:V6-contrast} makes the same contrast visually: the $\mathbb{C}^2$ McKay graph
+is an undirected ADE diagram, where each edge is one hypermultiplet, or a
+conjugate pair of chiral multiplets; the
+$\mathbb{C}^3$ quiver is directed, and the arrows need not pair.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=1.0]
+  \begin{scope}[xshift=-3.3cm]
+    \node[gaugenode,label={[font=\scriptsize]above:$U(N)$}] (a0) at (90:1.0) {$0$};
+    \node[gaugenode,label={[font=\scriptsize]left:$U(N)$}] (a1) at (210:1.0) {$1$};
+    \node[gaugenode,label={[font=\scriptsize]right:$U(N)$}] (a2) at (330:1.0) {$2$};
+    \draw[thick] (a0)--(a1); \draw[thick] (a1)--(a2); \draw[thick] (a2)--(a0);
+    \node[font=\footnotesize] at (0,-1.95) {$\mathbb{C}^2/\mathbb{Z}_3$: undirected};
+  \end{scope}
+  \begin{scope}[xshift=3.3cm]
+    \node[gaugenode,label={[font=\scriptsize]above:$U(N)$}] (b0) at (90:1.0) {$0$};
+    \node[gaugenode,label={[font=\scriptsize]right:$U(N)$}] (b1) at (-30:1.0) {$1$};
+    \node[gaugenode,label={[font=\scriptsize]left:$U(N)$}] (b2) at (210:1.0) {$2$};
+    \draw[bifund] (b0) to[bend left=10] node[midway,right,font=\scriptsize]{$\times3$} (b1);
+    \draw[bifund] (b1) to[bend left=10] node[midway,below,font=\scriptsize]{$\times3$} (b2);
+    \draw[bifund] (b2) to[bend left=10] node[midway,left,font=\scriptsize]{$\times3$} (b0);
+    \node[font=\footnotesize] at (0,-1.95) {$\mathbb{C}^3/\mathbb{Z}_3$: directed};
+  \end{scope}
+\end{tikzpicture}
+\caption{The same cyclic group $\mathbb{Z}_3$ gives an undirected McKay graph in $SU(2)$ (left,
+the affine $\widehat{A}_2$, edges drawn undirected as in Chapter~3, non-chiral) and a directed
+quiver in $SU(3)$ (right, the $dP_0$ triple-arrow triangle drawn as in Chapter~2, $\times3$ the
+three chiral fields per edge, chiral). The orientation is the whole difference.}
+\label{fig:V6-contrast}
+\end{figure}
+
+The loss of ADE is not a defect, and it helps to say why. The representation-theoretic
+tensor-product rule that produced the quiver is unchanged and still runs for every finite
+$\Gamma\subset SU(3)$: write the irreducibles, tensor with $\mathbf{3}$, read off the arrows.
+What disappears is only the miraculous \emph{collapse} of that output onto a finite Dynkin
+list. In three complex dimensions there is no such list; there are instead a few named
+families of subgroups, and the quivers are as varied as the groups. Our task is to compute the directed adjacency and the inherited cubic, then read
+the regular-brane geometry from their vacuum equations.
+
+\begin{keybox}{Take-home message of this chapter}
+In $\mathbb{C}^2/\Gamma$ the McKay correspondence lands on affine ADE. In
+$\mathbb{C}^3/\Gamma$ the same projection still works, but the defining $\mathbf{3}$ of
+$SU(3)$ is generically complex, so the McKay graph is naturally \emph{directed}, the
+four-dimensional theory can be \emph{chiral}, and the organizing data is the directed McKay
+quiver together with the cubic superpotential inherited from the $\mathcal{N}{=}4$ parent,
+not a Cartan matrix. \emph{Do not look for a Cartan matrix in this chapter; the adjacency
+$a_{ij}$ is the object.}
+\end{keybox}
+
+Two things must therefore be supplied that the ADE story handed us for free. The first is the
+orientation of the quiver, which carries the chirality and is the genuinely new content. The
+second is the superpotential: in $\mathcal{N}{=}1$ the cubic coupling is not decoration, it is
+the projected image of the unique cubic invariant of $SU(3)$, and without it the quiver is not
+the theory. The path of the chapter is to run the projection slowly in the $\mathbb{C}^3$
+language (\S\ref{sec:V6-projection}); build the directed McKay quiver
+(\S\ref{sec:V6-mckay}); read off chirality and the anomaly (\S\ref{sec:V6-chirality}); derive
+the cubic superpotential (\S\ref{sec:V6-superpotential}); and then work a deliberately graded
+set of examples, two abelian ones, the recalled $dP_0$ and the non-isolated
+$\mathbb{C}^3/(\mathbb{Z}_2\times\mathbb{Z}_2)$ (\S\ref{sec:V6-dP0}), and the non-abelian
+$\Delta(27)$ with $A_4$ as a foil and the exceptional $\Sigma(168)$ as a closing taste
+(\S\ref{sec:V6-Delta27}), before turning to the Higgs branch
+(\S\ref{sec:V6-higgs}) and the limits of the construction (\S\ref{sec:V6-gap}). A word on the
+classification, since there is no A--D--E list: the finite subgroups of $SU(3)$ come in the
+diagonal abelian groups $\mathbb{Z}_m\times\mathbb{Z}_n$, the trihedral series $\Delta(3n^2)$
+and $\Delta(6n^2)$, and a finite set of exceptionals $\Sigma$. We will name these as a map and
+work representatives; the full taxonomy, and the resolution geometry, belong to later volumes.
+The ADE miracle was special to $SU(2)$. For an $SU(3)$ action with $Q^\Gamma=0$,
+the projection gives an $\mathcal{N}{=}1$ theory; its directed quiver is chiral
+when $Q$ is complex.
+
+\section{The D3-brane projection, slowly}
+\label{sec:V6-projection}
+
+The projection is the same machine introduced in Chapter~2, but it is worth running once
+slowly in the $\mathbb{C}^3$ language, because every new feature of this chapter enters
+through the representation $Q=\mathbf{3}$. We begin before the orbifold and add it in.
+
+Before projection, $N$ regular D3-branes at an orbifold point are represented on the
+covering space by $K=N|\Gamma|$ images. Their flat-space parent carries $4d$
+$\mathcal{N}{=}4$ $U(K)$ super Yang--Mills. In $\mathcal{N}{=}1$ language its fields are one
+vector multiplet $A_\mu$ and three adjoint chiral multiplets $\Phi_1,\Phi_2,\Phi_3$, the
+latter the three complex coordinates of the transverse $\mathbb{C}^3$; as a triple the
+$\Phi_a$ form the defining $\mathbf{3}$ of the $SU(3)$ flavour symmetry that rotates the
+transverse space. Placing the branes at the tip of $\mathbb{C}^3/\Gamma$ with
+$\Gamma\subset SU(3)$ introduces two simultaneous actions of $\Gamma$:
+\begin{itemize}
+\item a \emph{geometric} action $Q(g)$ on the transverse index $a=1,2,3$, the defining
+$\mathbf{3}$ restricted to $\Gamma$;
+\item a \emph{Chan--Paton} action $\gamma(g)\in U(K)$ on the brane labels, the representation
+$\gamma:\Gamma\to U(K)$ carried by the open-string endpoints.
+\end{itemize}
+The orbifold keeps exactly the fields on which the two actions compensate:
+\begin{align}
+  A_\mu &= \gamma(g)\,A_\mu\,\gamma(g)^{-1}, &
+  \Phi_a &= Q(g)_{ab}\,\gamma(g)\,\Phi_b\,\gamma(g)^{-1},
+  \qquad g\in\Gamma.
+  \label{eq:V6-projection}
+\end{align}
+The gauge field, a Chan--Paton matrix with no transverse index, survives where it commutes
+with $\gamma(g)$ for all $g$. The scalars, which carry the extra factor $Q(g)$, survive only
+in the combinations that the geometric and Chan--Paton rotations leave invariant together.
+That single difference, the presence or absence of the factor $Q(g)$, is the whole content of
+the projection. Figure~\ref{fig:V6-projflow} shows the three stages of the construction.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[node distance=6mm,font=\footnotesize]
+  \node[draw,thick,rounded corners,align=center,inner sep=4pt] (par)
+    {$\mathcal{N}{=}4$ $U(K)$\\[1pt] $A_\mu,\ \Phi_1,\Phi_2,\Phi_3$};
+  \node[draw,thick,rounded corners,align=center,inner sep=4pt,right=18mm of par] (proj)
+    {project by $\Gamma\subset SU(3)$\\[1pt] $Q(g)$ on $\Phi_a$, $\gamma(g)$ on $\mathbb{C}^K$};
+  \node[draw,thick,rounded corners,align=center,inner sep=4pt,right=18mm of proj] (out)
+    {$\prod_i U(N_i)$ nodes\\[1pt] $a_{ij}$ arrows, cubic $W$};
+  \draw[-{Stealth[length=2mm]},thick] (par)--(proj);
+  \draw[-{Stealth[length=2mm]},thick] (proj)--(out);
+\end{tikzpicture}
+\caption{The orbifold projection from the flat-space $\mathcal{N}{=}4$ parent, the
+two $\Gamma$-actions of \eqref{eq:V6-projection}, and the quiver they leave
+invariant. It has exactly $\mathcal{N}{=}1$ when $Q^\Gamma=0$. Only the chiral fields carry the geometric factor $Q(g)$, which is what makes the
+matter (the arrows) sensitive to $Q$ while the gauge group (the nodes) is not.}
+\label{fig:V6-projflow}
+\end{figure}
+
+\paragraph{The gauge group from Schur's lemma.} Decompose the Chan--Paton space into the
+isotypic blocks of $\Gamma$,
+\begin{equation}
+  \mathbb{C}^{K}=\bigoplus_i \mathbb{C}^{N_i}\otimes R_i,
+  \qquad R_i\ \text{the irreducibles of }\Gamma,
+  \label{eq:V6-isotypic}
+\end{equation}
+where $R_i$ is the space on which $\Gamma$ acts irreducibly and $\mathbb{C}^{N_i}$ is the
+multiplicity space it does not touch. A surviving gauge field commutes with every
+$\gamma(g)$, that is, it is an endomorphism of $\mathbb{C}^K$ intertwining the $\Gamma$-action.
+Schur's lemma says such intertwiners act as scalars on each irreducible and freely on each
+multiplicity space, so the commutant is block-diagonal and the gauge group is one unitary
+factor per irreducible,
+\begin{align}
+  \operatorname{End}_\Gamma(\mathbb{C}^K)
+   &=\bigoplus_i \operatorname{Mat}_{N_i}(\mathbb{C})
+   \;\Longrightarrow\; G=\prod_i U(N_i), \notag\\
+  N_i &= N\,\dim R_i,\qquad K=\sum_i N_i\dim R_i = N\,|\Gamma|.
+  \label{eq:V6-gauge}
+\end{align}
+The second line records the \emph{regular} brane, the case $\gamma=$ the regular
+representation $\mathbb{C}[\Gamma]$, in which each irreducible $R_i$ appears with multiplicity
+equal to its own dimension and the ranks are $N_i=N\dim R_i$. A small picture fixes this: for
+an abelian $\Gamma$ with four one-dimensional irreducibles, the regular Chan--Paton space of
+one brane is four one-dimensional blocks, and \eqref{eq:V6-gauge} gives four $U(1)$ factors,
+one sitting on each block. For $N$ branes the same four blocks become four $U(N)$ factors.
+
+A regular brane is, physically, an ordinary bulk D3-brane that happens to sit at the
+singularity: it can move off into $\mathbb{C}^3/\Gamma$, and its $\gamma$ is the regular
+representation. A \emph{fractional} brane instead occupies a single isotypic block and has $\gamma$ supported on one irreducible. By itself it
+cannot move to a generic bulk point; on a non-isolated quotient it may move along a fixed locus. We will use only the
+regular brane in this chapter, and recall the fractional vocabulary only so the later
+references make sense; the geometry of fractional branes was the subject of Chapter~5 in the
+$\mathbb{C}^2$ case.
+
+\paragraph{How many supercharges survive.} The geometric action on $Q$ is a physical
+premise of the orbifold construction; the dimension sum in \eqref{eq:V6-gauge} says nothing
+about supersymmetry. The positive-chirality transverse spinor of $Spin(6)\simeq SU(4)$
+restricts under $SU(3)$ as $\mathbf{4}=\mathbf{1}\oplus\mathbf{3}$. The singlet leaves
+one $4d$ supersymmetry multiplet, and every invariant vector of $Q=\mathbf{3}|_\Gamma$
+leaves another. Thus the preserved count is
+\begin{equation}
+  \mathcal{N}=1+\dim_{\mathbb C}Q^\Gamma.
+  \label{eq:V6-susycount}
+\end{equation}
+For the examples below, $Q^\Gamma=0$ and the result is exactly $\mathcal{N}{=}1$.
+If $\Gamma$ fixes a complex direction, its action is conjugate into an $SU(2)$ subgroup
+and the count rises to $\mathcal{N}{=}2$; the trivial action gives the flat
+$\mathcal{N}{=}4$ parent. The invariant holomorphic three-form follows from
+$\det Q(g)=1$ and ensures at least the first singlet. It does not exclude these
+enhancements. The group embedding, rather than the character-degree identity, chooses
+the supercharges.
+
+\begin{keybox}{Projection checklist}
+To build the probe of $\mathbb{C}^3/\Gamma$: (1) choose
+$\Gamma\subset SU(3)$ and check $Q^\Gamma=0$ for exactly $\mathcal{N}{=}1$; (2) restrict the defining $\mathbf{3}$ to $\Gamma$ to get $Q$;
+(3) choose the Chan--Paton representation $\gamma$ (regular, for a regular brane);
+(4) decompose $\gamma$ into irreducibles, fixing the gauge group $\prod_i U(N_i)$;
+(5) keep the invariant gauge fields and the invariant chiral fields. Steps (4) and (5) are
+the next two sections.
+\end{keybox}
+
+The matter is what \eqref{eq:V6-projection} keeps among the scalars, and the rule is
+already visible: a chiral field $\Phi_a$ survives between block $i$ and block $j$ exactly when
+the geometric rotation $Q(g)$ can be undone by a Chan--Paton rotation, that is, when $R_j$
+sits inside $Q\otimes R_i$. Counting those is the quiver. By this point the reader can already
+fix the regular-brane gauge group $\prod_i U(N_i)$ from the character degrees of $\Gamma$ alone,
+and say why the nodes are blind to $Q$ while only the matter feels it.
+
+\section{From Chan--Paton blocks to the directed McKay quiver}
+\label{sec:V6-mckay}
+
+The matter content is the most important object in the chapter, so we build it carefully. A
+surviving scalar is a map from one Chan--Paton block to another that carries one unit of the
+transverse index. Concretely, $\Phi_a$ restricted to the pair of blocks $(i,j)$ is a linear
+map $\mathbb{C}^{N_j}\otimes R_j \to \mathbb{C}^{N_i}\otimes R_i$ that intertwines the
+$\Gamma$-actions after accounting for the geometric factor $Q(g)$. By
+\eqref{eq:V6-projection}, such a map exists precisely when there is a $\Gamma$-intertwiner
+\begin{equation}
+  R_j \longrightarrow Q\otimes R_i,
+  \label{eq:V6-intertwiner}
+\end{equation}
+and the surviving fields between the two blocks are bifundamentals of $U(N_i)\times U(N_j)$, one
+for each independent intertwiner. We fix the arrow convention once and use it throughout: an
+arrow $i\to j$ carries a chiral field
+\begin{equation}
+  X_{ij}\in(\square_i,\overline{\square}_j),
+  \label{eq:V6-arrowconv}
+\end{equation}
+the fundamental of $U(N_i)$ times the antifundamental of $U(N_j)$. As a matrix it
+maps the $j$ multiplicity space to the $i$ multiplicity space; the drawn arrow still
+runs $i\to j$. This distinction fixes the order of products in $W$. The dimension of that intertwiner space is the number of fields, so we tensor and
+decompose,
+\begin{equation}
+  Q\otimes R_i \;=\; \bigoplus_j a_{ij}\,R_j,
+  \qquad
+  a_{ij}=\dim\operatorname{Hom}_\Gamma\!\bigl(R_j,\;Q\otimes R_i\bigr).
+  \label{eq:V6-mckay}
+\end{equation}
+The numbers $a_{ij}$ are the McKay multiplicities. They organize the matter into a quiver by
+the rule:
+
+\begin{keybox}{The McKay rule}
+Draw one node for each irreducible $R_i$. Draw $a_{ij}$ arrows from node $i$ to node $j$, one
+for each copy of $R_j$ inside $Q\otimes R_i$. Each arrow is a chiral bifundamental
+$X_{ij}\in(\square_i,\overline{\square}_j)$. The defining representation $Q=\mathbf{3}$, not
+the shape of the singular space, draws the quiver.
+\end{keybox}
+
+A multiplicity larger than one means several arrows, not several gauge groups: a double arrow
+$a_{ij}=2$ is two independent chiral fields with the same gauge quantum numbers, and a triple
+arrow is three. We will meet triple arrows already in $dP_0$. Figure~\ref{fig:V6-mckayrule}
+shows the rule in action: the decomposition of $Q\otimes R_i$ is literally the list of arrows
+leaving node $i$.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[font=\footnotesize]
+  \node[gaugenode,label={[font=\scriptsize]left:$U(N_i)$}] (i) at (0,0) {$i$};
+  \node[gaugenode,label={[font=\scriptsize]right:$U(N_{j_1})$}] (j1) at (3.0,1.4) {$j_1$};
+  \node[gaugenode,label={[font=\scriptsize]right:$U(N_{j_2})$}] (j2) at (3.0,0) {$j_2$};
+  \node[gaugenode,label={[font=\scriptsize]right:$U(N_{j_3})$}] (j3) at (3.0,-1.4) {$j_3$};
+  \draw[bifund] (i) -- node[midway,above,font=\scriptsize]{$a_{ij_1}$} (j1);
+  \draw[bifund] (i) -- node[midway,above,font=\scriptsize]{$a_{ij_2}$} (j2);
+  \draw[bifund] (i) -- node[midway,below,font=\scriptsize]{$a_{ij_3}$} (j3);
+  \node[font=\footnotesize] at (1.7,-2.35)
+    {$Q\otimes R_i = a_{ij_1}R_{j_1}\oplus a_{ij_2}R_{j_2}\oplus a_{ij_3}R_{j_3}$};
+\end{tikzpicture}
+\caption{The McKay rule: tensor $R_i$ by the defining $Q$, decompose into irreducibles, and
+draw $a_{ij}$ arrows from $i$ to each constituent $R_j$. The outgoing arrows of node $i$ are
+exactly the summands of $Q\otimes R_i$.}
+\label{fig:V6-mckayrule}
+\end{figure}
+
+The multiplicity is computed by character orthogonality, which turns the abstract
+$\operatorname{Hom}$ into a sum over the group. Writing $\chi_i$ for the character of $R_i$ and
+using that the multiplicity of $R_j$ in a representation is its inner product with $\chi_j$,
+\begin{equation}
+  a_{ij}=\bigl\langle \chi_j,\ \chi_Q\,\chi_i\bigr\rangle
+        =\frac{1}{|\Gamma|}\sum_{g\in\Gamma}\chi_Q(g)\,\chi_i(g)\,\overline{\chi_j(g)}.
+  \label{eq:V6-character}
+\end{equation}
+The order of the slots matters: $\chi_Q$ and $\chi_i$ enter directly, and it is $\chi_j$, the
+character of the \emph{outgoing} node, that is complex-conjugated. That asymmetry is exactly
+what will make the quiver directed.
+
+It pays to see \eqref{eq:V6-character} work once in the simplest setting, an abelian $\Gamma$,
+before the worked examples. There every irreducible is one-dimensional, a character $\rho$,
+and tensoring is multiplication of characters. If the defining representation is a sum of three
+one-dimensional weights,
+\begin{equation}
+  Q=\rho_1\oplus\rho_2\oplus\rho_3,
+  \qquad
+  Q\otimes\rho_i = (\rho_i\rho_1)\oplus(\rho_i\rho_2)\oplus(\rho_i\rho_3),
+  \label{eq:V6-abelianrule}
+\end{equation}
+so from the node $\rho_i$ there is exactly one arrow to each of the three nodes
+$\rho_i\rho_1,\rho_i\rho_2,\rho_i\rho_3$. The reader can check from \eqref{eq:V6-character}
+that the same three arrows come out of the character sum. This one rule already contains both
+abelian examples below: for $\mathbb{Z}_3$ with all three weights equal it collapses three
+arrows onto one target, and for $\mathbb{Z}_2\times\mathbb{Z}_2$ it spreads them onto three
+distinct targets.
+
+\begin{keybox}{Common misconception: the geometry does not draw the quiver}
+The quiver is not read off the shape of the singular space. It is fixed by the representation
+theory of $\Gamma$: the nodes are the irreducibles, and the arrows are the decomposition of
+$Q\otimes R_i$. Two orbifolds with very different singular geometries can share a quiver if
+they share the representation $Q|_\Gamma$, and the geometry reappears only later, as the moduli
+space the quiver \emph{produces}. Tensor by $Q$, decompose, draw arrows: that is the whole
+construction.
+\end{keybox}
+
+After this section the reader can draw the entire quiver of any $\Gamma\subset SU(3)$ from its
+character table alone: one node per irreducible, and $a_{ij}$ arrows $i\to j$ read off the
+decomposition of $Q\otimes R_i$. What the orientation of those arrows means physically is the
+next section.
+
+\section[Chirality, reality of \texorpdfstring{$Q$}{Q}, anomaly]{Chirality, the reality of \texorpdfstring{$Q$}{Q}, and the anomaly}
+\label{sec:V6-chirality}
+
+The quiver of \S\ref{sec:V6-mckay} has an orientation, and the orientation is the new physics.
+A chiral bifundamental from node $i$ to node $j$ is not the same field as one from $j$ to $i$:
+the two carry conjugate gauge representations, and in four dimensions a left-handed
+$(\square_i,\overline{\square}_j)$ cannot be traded for a $(\square_j,\overline{\square}_i)$.
+The net number of chiral arrows between two nodes is therefore the \emph{difference}
+\begin{equation}
+  (a_{ij}-a_{ji}),
+  \label{eq:V6-net}
+\end{equation}
+and a theory is chiral when this antisymmetric part is nonzero somewhere. What controls it is
+the reality of the defining representation. Take the complex conjugate of the character
+formula \eqref{eq:V6-character}, use $\overline{\chi_Q}=\chi_{Q^\vee}$ for the dual
+representation, and read the conjugated sum as the same multiplicity formula with $i$ and $j$
+exchanged:
+\begin{equation}
+  \overline{a_{ij}(Q)}
+   =\frac{1}{|\Gamma|}\sum_g \overline{\chi_Q}\,\overline{\chi_i}\,\chi_j
+   = \frac{1}{|\Gamma|}\sum_g \chi_{Q^\vee}\,\chi_j\,\overline{\chi_i}
+   = a_{ji}(Q^\vee).
+  \label{eq:V6-conj}
+\end{equation}
+The multiplicities are non-negative integers, $\overline{a_{ij}}=a_{ij}$, so
+\eqref{eq:V6-conj} says the adjacency built from the conjugate representation is the transpose
+of the one built from $Q$,
+\begin{equation}
+  a_{ij}(Q^\vee) = a_{ji}(Q),
+  \qquad\text{hence}\qquad
+  a-a^{\mathsf T}\ \ \text{is controlled by}\ \ Q-Q^\vee.
+  \label{eq:V6-chirality}
+\end{equation}
+If $Q\cong Q^\vee$, that is if $\chi_Q$ is real, the adjacency is symmetric and the quiver is
+non-chiral; the arrows pair up into conjugate pairs, which for $SU(2)$ is exactly the
+undirected McKay graph of Chapter~3. If $Q$ is genuinely complex the pairing fails, the
+antisymmetric part is nonzero, and the theory is chiral. The decisive variable is the reality
+of $Q$, and the natural guess that chirality follows from $\Gamma$ being
+non-abelian is wrong in both directions, as Table~\ref{tab:V6-chirality} shows.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{llll}
+\hline
+$\Gamma$ & reality of $Q$ & abelian? & chiral?\\
+\hline
+$\mathbb{Z}_3$, weights $(1,1,1)$ & complex & yes & yes\\
+$\mathbb{Z}_2\times\mathbb{Z}_2$ & real (sum of three real characters) & yes & no\\
+$\Delta(27)$ & complex ($\mathbf{3}\not\cong\overline{\mathbf{3}}$) & no & yes\\
+$A_4=\Delta(12)$ & real ($\mathbf{3}\subset SO(3)$) & no & no\\
+\hline
+\end{tabular}
+\caption{Chirality is governed by the reality of $Q$, not by whether $\Gamma$ is abelian.
+The four entries are the worked examples of this chapter.}
+\label{tab:V6-chirality}
+\end{table}
+
+\begin{keybox}{Common misconception: ``non-abelian means chiral''}
+Chirality of a $\mathbb{C}^3/\Gamma$ quiver is decided by whether the defining $\mathbf{3}$ is
+complex, not by whether $\Gamma$ is abelian. The abelian $\mathbb{Z}_3=(1,1,1)$ is chiral; the
+abelian $\mathbb{Z}_2\times\mathbb{Z}_2$ is non-chiral; the non-abelian $\Delta(27)$ is
+chiral; the non-abelian $A_4$ is non-chiral, because its $\mathbf{3}$ is the real rotation
+representation. There is no affine-Dynkin or Cartan structure for $SU(3)$ in any of these
+cases.
+\end{keybox}
+
+A chiral gauge theory must have its anomalies cancel, and the regular brane does so
+automatically, for a reason worth seeing. Two dimension identities hold for any
+$\Gamma\subset SU(3)$. Summing \eqref{eq:V6-mckay} against the dimensions reproduces the
+dimension of $Q\otimes R_i$,
+\begin{equation}
+  \sum_j a_{ij}\dim R_j = (\dim Q)\,\dim R_i = 3\dim R_i,
+  \label{eq:V6-rowsum}
+\end{equation}
+the outgoing arrows weighted by ranks. The incoming arrows obey the same identity, but for a
+different reason. The regular representation absorbs any tensor factor up to multiplicity,
+\begin{equation}
+  Q\otimes\mathbb{C}[\Gamma]=\mathbb{C}[\Gamma]^{\oplus 3},
+  \qquad
+  \mathbb{C}[\Gamma]=\bigoplus_i R_i^{\oplus\dim R_i},
+  \label{eq:V6-regular}
+\end{equation}
+so the multiplicity of $R_i$ in $Q\otimes\mathbb{C}[\Gamma]$ is $3\dim R_i$ on the one hand,
+and $\sum_j a_{ji}\dim R_j$ on the other (reading the second slot of \eqref{eq:V6-mckay}
+through every $R_j$), giving
+\begin{equation}
+  \sum_j a_{ji}\dim R_j = 3\dim R_i.
+  \label{eq:V6-colsum}
+\end{equation}
+At the regular ranks $N_i=N\dim R_i$, the cubic $SU(N_i)^3$ gauge anomaly at node $i$ is
+proportional to the chiral matter leaving the node minus the chiral matter entering it,
+weighted by the ranks at the other end,
+\begin{equation}
+  \mathcal{A}_i \ \propto\ \sum_j a_{ij}\,N_j - \sum_j a_{ji}\,N_j
+   = N\Bigl(\sum_j a_{ij}\dim R_j - \sum_j a_{ji}\dim R_j\Bigr)=0,
+  \label{eq:V6-anomaly}
+\end{equation}
+zero by \eqref{eq:V6-rowsum} and \eqref{eq:V6-colsum}. The two identities, one from
+$\dim(Q\otimes R_i)$ and one from the regular representation, are exactly what is needed.
+Notice that this settles only the non-abelian $SU(N_i)^3$ anomaly; the fate of the $U(1)$
+factors, some of which become massive or anomalous, is the consistency question of Chapter~7,
+not of this chapter.
+
+\begin{keybox}{Rank and anomaly check}
+For any $\Gamma$, three numbers must agree. The dimension sum
+$\sum_i(\dim R_i)^2=|\Gamma|$ confirms no irreducible was missed. The two rank-weighted sums
+$\sum_j a_{ij}\dim R_j$ and $\sum_j a_{ji}\dim R_j$ must each equal $3\dim R_i$ at every node;
+their difference is the $SU(N_i)^3$ anomaly, which vanishes at the regular ranks. The reader
+can carry these three checks through every worked example below; we will point to them as we
+go. For an abelian $\Gamma$ with $Q=\rho_1\oplus\rho_2\oplus\rho_3$, the row sum is $3$ at
+every node because there are exactly three outgoing arrows, and the reader can check that the
+adjacency is symmetric precisely when the weight set $\{\rho_1,\rho_2,\rho_3\}$ is closed under
+inversion, that is when $Q\cong Q^\vee$ is real, recovering \eqref{eq:V6-chirality}.
+\end{keybox}
+
+\section[The cubic superpotential]{The cubic superpotential, inherited from \texorpdfstring{$\mathcal{N}{=}4$}{N=4}}
+\label{sec:V6-superpotential}
+
+The arrows are only half of an $\mathcal{N}{=}1$ theory. In the $\mathbb{C}^2/\Gamma$ block
+the geometry was controlled by the hyperk\"ahler quotient, the moment maps of the
+$\mathcal{N}{=}2$ structure, and the superpotential was forced by that extended supersymmetry.
+With only $\mathcal{N}{=}1$ there is no such crutch: the $F$-term equations from a genuinely
+cubic superpotential are an essential part of the data, and the quiver without its
+superpotential is not a definite theory. It is worth seeing why the bare quiver is not enough.
+Two orbifolds can share a quiver while differing in their superpotentials, and the difference
+is physical: it is the $F$-term relations \eqref{eq:V6-Fterm} that cut the space of arrow
+configurations down to the right moduli space, so without $W$ the would-be geometry is far too
+big and does not reconstruct $\mathbb{C}^3/\Gamma$. The projected superpotential supplies the relations needed for the
+regular-brane moduli problem in \S\ref{sec:V6-higgs}. Fortunately it is not free to choose; it descends, intact, from the parent.
+
+On the unprojected branes the $\mathcal{N}{=}4$ theory carries the cubic coupling
+\begin{equation}
+  W_{\text{parent}} = \varepsilon^{abc}\,\operatorname{Tr}\bigl(\Phi_a\Phi_b\Phi_c\bigr)
+   = 3\,\operatorname{Tr}\bigl(\Phi_1[\Phi_2,\Phi_3]\bigr),
+  \label{eq:V6-parent}
+\end{equation}
+the commutator form on the right following from the antisymmetry of $\varepsilon$ and the
+cyclicity of the trace. The three adjoints $\Phi_{1,2,3}$ are the components of the defining
+$\mathbf{3}$ of the $SU(3)$ flavour symmetry, and the coupling is fixed by that symmetry
+together with $\mathcal{N}{=}4$: the only cubic invariant one can form from three copies of the
+$\mathbf{3}$ is the totally antisymmetric one, the determinant
+$\Lambda^3\mathbf{3}=\mathbf{1}$. The tensor $\varepsilon^{abc}$ is that invariant, and under
+$g\in SU(3)$ it transforms by the determinant,
+\begin{equation}
+  \varepsilon^{abc}\,g_{a}{}^{d}\,g_{b}{}^{e}\,g_{c}{}^{f}=\det(g)\,\varepsilon^{def}
+  =\varepsilon^{def},
+  \label{eq:V6-epsinv}
+\end{equation}
+the last step because $\det g=1$. This is exactly why \eqref{eq:V6-parent} survives the
+projection by $\Gamma\subset SU(3)$, and it is the algebraic expression of the Calabi--Yau
+condition: the invariant $\varepsilon$ is the holomorphic three-form
+$dz_1\wedge dz_2\wedge dz_3$. (A would-be $U(3)$ element with $\det g\neq 1$ would not preserve
+the cubic, so the $SU(3)$ embedding is doing real work here, just as it did for the
+supersymmetry count.)
+
+Projecting \eqref{eq:V6-parent} splits each adjoint into arrow blocks. Gauge-index
+contraction requires a closed path $i\to j\to k\to i$, but closure alone does not
+fix its coupling. Choose a basis $\alpha$ of the intertwiner space for each arrow
+and let $B^{\alpha}_{ij,a}$ be its component in transverse direction $a$, with
+Chan--Paton indices ordered as in \eqref{eq:V6-arrowconv}. Restricting the parent
+trace to these blocks gives the actual coefficient
+\begin{equation}
+  C^{ijk}_{\alpha\beta\gamma}
+   =\varepsilon^{abc}\operatorname{tr}_{R_i}
+       \bigl(B^{\alpha}_{ij,a}B^{\beta}_{jk,b}B^{\gamma}_{ki,c}\bigr),
+  \qquad
+  W=\frac{1}{3}\sum_{i,j,k}\sum_{\alpha,\beta,\gamma}
+       C^{ijk}_{\alpha\beta\gamma}
+       \operatorname{Tr}\bigl(X^\alpha_{ij}X^\beta_{jk}X^\gamma_{ki}\bigr).
+  \label{eq:V6-daughter}
+\end{equation}
+The outer sums run over every ordered, composable node and arrow-label triple;
+terms with no closed path are absent. The factor $1/3$ divides the ordered parent
+trace by its three cyclic starting positions, counting repeated-arrow words with
+their actual multiplicity. Equivalently, a cyclic orbit contributes its orbit size
+divided by three times the displayed $C$. Thus a word made from one repeated
+arrow carries weight $1/3$, while a word with three distinct rotations carries
+weight one. The contraction over $a,b,c$ inside $C$ is a different sum: it selects
+the inherited coupling and cannot be replaced by a count of triangles. For a
+non-abelian group the $B$ matrices and their trace must
+actually be supplied to determine $C$; the adjacency tells us which channels are
+available, not whether a particular $C$ vanishes. This distinction matters for the
+$\Delta(27)$ and exceptional examples below, whose full cubic coefficient tables are
+not calculated here.
+
+The repeated-arrow issue already appears in the $A_4$ example below. At its
+$\mathbf 3$ node, choose two self-arrow intertwiners $B^A_{a,bc}=\epsilon_{abc}$
+and $B^S_{a,bc}=|\epsilon_{abc}|$. Their contraction gives
+$C_{AAA}=C_{ASS}=C_{SAS}=C_{SSA}=6$. On commuting diagonal test fields $A,S$,
+the ordered formula therefore reads $2\operatorname{Tr}A^3+6\operatorname{Tr}AS^2$,
+up to the common parent normalization. Taking one unweighted representative
+would instead give $6\operatorname{Tr}A^3+6\operatorname{Tr}AS^2$ and change
+the relative coupling. This finite test fixes the counting convention; it
+does not supply a general table of non-abelian coefficients.
+
+Differentiating the ordered sum counts every occurrence of the chosen arrow,
+including repeated occurrences in one word. Cyclicity of the contracted trace
+combines the three derivative positions. In the following expression the remaining
+indices still range over every ordered, composable triple,
+\begin{equation}
+  \frac{\partial W}{\partial X^\alpha_{ij}}
+    =\sum_{k,\beta,\gamma} C^{ijk}_{\alpha\beta\gamma}
+       X^\beta_{jk}X^\gamma_{ki}.
+  \label{eq:V6-Fterm}
+\end{equation}
+The product runs from $j$ back to $i$ in the drawn-arrow convention. Its order
+cannot be reversed: cyclicity relates traces of closed words, while this derivative
+is an open path with fixed endpoints. Vanishing of these derivatives cuts down the
+space of arrow configurations before the gauge quotient.
+
+For a diagonal abelian action, write the three character weights as $q_a$.
+The arrow $X_i^a$ runs from $i$ to $i+q_a$ and the determinant-one condition reads
+$q_1+q_2+q_3=0$ in the character group. In the conventional normalization that
+counts each cyclic orbit once, the projected cubic becomes
+\begin{equation}
+  W=\frac{1}{3}\sum_i\varepsilon_{abc}\,
+    \operatorname{Tr}\bigl(X_i^{a}\,X_{i+q_a}^{b}\,X_{i+q_a+q_b}^{c}\bigr).
+  \label{eq:V6-toricW}
+\end{equation}
+The factor $1/3$ removes the three cyclic copies of each traced word. It only
+fixes a common normalization relative to \eqref{eq:V6-parent}; it does not change
+any $F$-flat equation. After this cyclic reduction each arrow occurs in one
+positive and one negative cubic word,
+\begin{equation}
+  \#\{\text{distinct cyclic $W$ words containing a fixed }X^{a}_{ij}\}=2,
+  \qquad\text{with opposite signs}.
+  \label{eq:V6-toric}
+\end{equation}
+This is the toric incidence property. It holds for these abelian orbifold
+projections even when two weights coincide, because the arrows retain their
+transverse labels. The following examples show the two complementary paths
+in an $F$-term explicitly.
+
+\begin{keybox}{Warning: a triangle of nodes is not a superpotential term}
+In an abelian quiver a triangle is almost literally a term: each closed oriented triangle,
+with its three distinct weights, contributes one word, and \eqref{eq:V6-toricW} reads it off
+the graph. In a non-abelian quiver the arrows carry intertwiner labels, and a term is one
+$\varepsilon$-contracted invariant built from the arrow channels
+$\operatorname{Hom}_\Gamma(R_j,Q\otimes R_i)$; a visible triangle of nodes may support several
+such invariants or none. The cubic coupling is always the projected $\varepsilon$ tensor,
+never a count of triangles in the drawing. The daughter superpotential is not optional data:
+it is the projected holomorphic three-form coupling of the parent.
+\end{keybox}
+
+By the end of this section the reader can identify allowed cubic paths and their ordered
+$F$-terms. For a general non-abelian group, evaluating $W$ also requires the actual
+intertwiners and their inherited coefficients. In the abelian case, the reader can
+recognize the toric ``two terms per field'' pattern that the moduli space will turn back into
+geometry.
+
+\section[Abelian examples: isolated vs non-isolated]{Abelian examples: isolated versus non-isolated}
+\label{sec:V6-dP0}
+
+The two abelian $\mathbb{C}^3$ orbifolds of this chapter run through the identical projection
+machine yet land at opposite poles: $dP_0=\mathbb{C}^3/\mathbb{Z}_3$ is chiral and isolated,
+while $\mathbb{C}^3/(\mathbb{Z}_2\times\mathbb{Z}_2)$ is non-chiral and non-isolated. Worked side
+by side they are the chapter's antidote to two tempting heuristics, that abelian should mean
+non-chiral and that abelian should mean isolated. Both fail, and the quiver registers the
+difference first.
+
+\subsection*{The isolated, chiral case: \texorpdfstring{$dP_0=\mathbb{C}^3/\mathbb{Z}_3$}{dP0=C3/Z3}}
+
+The smallest chiral case was worked in full in Chapter~2, as the cone over $\mathbb{P}^2$, the
+local $dP_0$ geometry. We recall it, not to redo it, but to fix orientation and notation and
+to watch the formulas of \S\S\ref{sec:V6-mckay}--\ref{sec:V6-superpotential} run on a case the
+reader already trusts. Take $\mathbb{C}^3/\mathbb{Z}_3$ with weights $(1,1,1)$: the generator
+acts as $\omega\,\mathds{1}$ with $\omega=e^{2\pi i/3}$, the three one-dimensional
+irreducibles are $R_k(\omega\mathds{1})=\omega^{k}$, and the defining representation is
+$Q=\omega\oplus\omega\oplus\omega$, all three weights equal to $1$. The abelian rule
+\eqref{eq:V6-abelianrule} then collapses the three arrows onto a single target,
+\begin{equation}
+  Q\otimes R_i = 3\,R_{i+1},
+  \qquad
+  a_{ij}=3\,\delta_{j,\,i+1\bmod 3}.
+  \label{eq:V6-dP0}
+\end{equation}
+Three nodes, a triple arrow $i\to i{+}1$ in one common orientation, drawn in
+Figure~\ref{fig:V6-dP0}; the quiver is manifestly chiral, $a_{ij}\neq a_{ji}$, because the
+weight set $\{1,1,1\}$ is not closed under inversion. The superpotential is the single $\varepsilon$-contracted triangle, which expands into the six
+sign-weighted words
+\begin{equation}
+  W=\varepsilon_{abc}\operatorname{Tr}\bigl(X^{a}_{01}X^{b}_{12}X^{c}_{20}\bigr)
+   =\sum_{(a,b,c)\in\operatorname{cyc}(1,2,3)}
+      \operatorname{Tr}\bigl(X^a_{01}X^b_{12}X^c_{20}
+                 -X^a_{01}X^c_{12}X^b_{20}\bigr),
+  \label{eq:V6-dP0W}
+\end{equation}
+where $\operatorname{cyc}(1,2,3)=\{(1,2,3),(2,3,1),(3,1,2)\}$. The nine fields
+$X^{a}_{i,i+1}$ ($a=1,2,3$, $i=0,1,2$) each appear in exactly two terms
+with opposite sign by \eqref{eq:V6-toric}. The ordered products cannot be
+combined into a matrix commutator because their factors connect different pairs of nodes. The dimension checks are immediate, $\sum_i(\dim R_i)^2=3=|\Gamma|$
+and $\sum_j a_{ij}\dim R_j=3$ at each node. Table~\ref{tab:V6-dP0} packages the data in the
+format we will reuse for every example.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{ll}
+\hline
+group & $\mathbb{Z}_3$, weights $(1,1,1)$ (order $3$)\\
+\hline
+irreducibles & $R_0,R_1,R_2$, all $\dim 1$\\
+\hline
+defining $Q$ & $\omega\oplus\omega\oplus\omega$ (complex)\\
+\hline
+adjacency & $a_{ij}=3\delta_{j,i+1}$ (triple arrow $i\to i{+}1$)\\
+\hline
+chiral? & yes ($a\neq a^{\mathsf T}$)\\
+\hline
+isolated? & yes (no nontrivial $g$ fixes a line)\\
+\hline
+role here & the simplest isolated chiral anchor\\
+\hline
+\end{tabular}
+\caption{The recalled $dP_0=\mathbb{C}^3/\mathbb{Z}_3$ data.}
+\label{tab:V6-dP0}
+\end{table}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=1.6]
+  \node[gaugenode,label={[font=\scriptsize]above:$U(N)$}] (a0) at (90:1.5) {$0$};
+  \node[gaugenode,label={[font=\scriptsize]right:$U(N)$}] (a1) at (-30:1.5) {$1$};
+  \node[gaugenode,label={[font=\scriptsize]left:$U(N)$}] (a2) at (210:1.5) {$2$};
+  \draw[bifund] (a0) to[bend left=10] node[midway,above right]{$\times 3$} (a1);
+  \draw[bifund] (a1) to[bend left=10] node[midway,below]{$\times 3$} (a2);
+  \draw[bifund] (a2) to[bend left=10] node[midway,above left]{$\times 3$} (a0);
+\end{tikzpicture}
+\caption{The $dP_0=\mathbb{C}^3/\mathbb{Z}_3$ quiver (recalled from Chapter~2, drawn as there):
+three $U(N)$ nodes joined cyclically $0\to1\to2\to0$ by a triple bifundamental arrow on each
+edge ($\times3$ denotes three distinct chiral fields, $a_{ij}=3\delta_{j,i+1}$, not a
+charge-three field). No reverse arrows and no adjoint loops: the theory is chiral, isolated.}
+\label{fig:V6-dP0}
+\end{figure}
+
+One fact about $dP_0$ will be the foil for the second example: it is an \emph{isolated}
+singularity. No nontrivial element of $\mathbb{Z}_3$ fixes any direction, the only fixed point
+of $\omega\mathds{1}$ being the origin, so the singular set is a point. The second example
+changes only the group, not the machine, and both the chirality and the isolation are lost.
+
+\subsection*{The non-isolated, non-chiral case: \texorpdfstring{$\mathbb{C}^3/(\mathbb{Z}_2\times\mathbb{Z}_2)$}{C3/(Z2xZ2)}}
+\label{sec:V6-Z2Z2}
+
+This is the example to dwell on, and we work it in full. Take
+$\Gamma=\mathbb{Z}_2\times\mathbb{Z}_2$ generated by
+\begin{equation}
+  g_1=\operatorname{diag}(1,-1,-1),\qquad
+  g_2=\operatorname{diag}(-1,1,-1),\qquad
+  g_3=g_1g_2=\operatorname{diag}(-1,-1,1),
+  \label{eq:V6-Z2gens}
+\end{equation}
+an order-four group inside $SU(3)$ (each generator has determinant $+1$). Being abelian, it has
+four one-dimensional irreducibles, labeled by the two signs $(s,t)\in\{0,1\}^2$ under
+$(g_1,g_2)$ via $\chi_{(s,t)}(g_1)=(-1)^s$, $\chi_{(s,t)}(g_2)=(-1)^t$; the trivial one is
+$(0,0)$. Table~\ref{tab:V6-Z2char} is the character table.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{lcccc}
+\hline
+ & $e$ & $g_1$ & $g_2$ & $g_3$\\
+\hline
+$\chi_{(0,0)}$ & $1$ & $1$ & $1$ & $1$\\
+$\chi_{(1,0)}$ & $1$ & $-1$ & $1$ & $-1$\\
+$\chi_{(0,1)}$ & $1$ & $1$ & $-1$ & $-1$\\
+$\chi_{(1,1)}$ & $1$ & $-1$ & $-1$ & $1$\\
+\hline
+\end{tabular}
+\caption{Character table of $\mathbb{Z}_2\times\mathbb{Z}_2$. All entries are real, so every
+representation is real.}
+\label{tab:V6-Z2char}
+\end{table}
+
+The three transverse coordinates carry the three \emph{nontrivial} characters. Reading
+\eqref{eq:V6-Z2gens}, $z_1$ is fixed by $g_1$ and flipped by $g_2$, so $z_1=\chi_{(0,1)}$;
+similarly $z_2=\chi_{(1,0)}$ and $z_3=\chi_{(1,1)}$. The defining representation is therefore
+\begin{equation}
+  Q=\chi_{(0,1)}\oplus\chi_{(1,0)}\oplus\chi_{(1,1)},
+  \label{eq:V6-Z2Q}
+\end{equation}
+a sum of three \emph{real} characters, so $\chi_Q$ is real and the quiver will be non-chiral by
+\eqref{eq:V6-chirality}, before we even compute it. Table~\ref{tab:V6-Z2weights} records the
+three weights once, since every arrow below is a shift by one of them.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{cccc}
+\hline
+weight & coordinate & character $(s,t)$ & arrow shift\\
+\hline
+$q_1$ & $z_1$ & $(0,1)$ & $i\to i+(0,1)$\\
+$q_2$ & $z_2$ & $(1,0)$ & $i\to i+(1,0)$\\
+$q_3$ & $z_3$ & $(1,1)$ & $i\to i+(1,1)$\\
+\hline
+\end{tabular}
+\caption{The three transverse weights of $\mathbb{C}^3/(\mathbb{Z}_2\times\mathbb{Z}_2)$. Each
+coordinate $z_a$ carries one nontrivial character, and the McKay arrow of color $a$ shifts a
+node by that character. The three shifts are distinct and sum to zero in
+$\mathbb{Z}_2\times\mathbb{Z}_2$, so from each node the three arrows reach the three other
+nodes.}
+\label{tab:V6-Z2weights}
+\end{table}
+
+Now the adjacency. The four characters form the dual group
+$\widehat{\Gamma}\cong\mathbb{Z}_2\times\mathbb{Z}_2$, on which tensoring is addition of labels,
+\begin{equation}
+  \chi_{(s,t)}\otimes\chi_{(s',t')}=\chi_{(s+s',\,t+t')\bmod 2},
+  \qquad
+  Q\otimes\chi_{(s,t)}=\!\!\sum_{(u,v)\neq(0,0)}\!\!\chi_{(s+u,\,t+v)}.
+  \label{eq:V6-Z2tensor}
+\end{equation}
+Adding the three nonzero labels to a fixed $(s,t)$ lands on the three \emph{other} labels, so
+from every node there is exactly one arrow to each of the other three and none to itself,
+\begin{equation}
+  a_{ij}=1-\delta_{ij},
+  \qquad\text{i.e.}\qquad
+  a=J-\mathds{1}_4,
+  \label{eq:V6-Z2mckay}
+\end{equation}
+with $J$ the all-ones matrix. The reader can confirm the same matrix from the character formula
+\eqref{eq:V6-character} and the table, and can read it off the explicit projection too: with
+$\gamma$ diagonal in the four blocks, a field $\Phi_a$ survives between blocks whose characters
+differ by the weight of $z_a$, and the surviving pattern is exactly the off-diagonal
+$J-\mathds{1}$. The quiver is the complete graph on four nodes with a bidirectional arrow on
+every edge, the ``doubled $K_4$'' of Figure~\ref{fig:V6-Z2Z2}. It is symmetric,
+$a=a^{\mathsf T}$, hence non-chiral, just as \eqref{eq:V6-Z2Q} predicted.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=1.4]
+  \node[gaugenode,label={[font=\scriptsize]left:$U(N)$}] (0) at (135:1.3) {$0$};
+  \node[gaugenode,label={[font=\scriptsize]right:$U(N)$}] (1) at (45:1.3) {$1$};
+  \node[gaugenode,label={[font=\scriptsize]right:$U(N)$}] (2) at (315:1.3) {$2$};
+  \node[gaugenode,label={[font=\scriptsize]left:$U(N)$}] (3) at (225:1.3) {$3$};
+  \foreach \a/\b in {0/1,1/2,2/3,3/0,0/2,1/3}{
+    \draw[bifund] (\a) to[bend left=16] (\b);
+    \draw[bifund] (\b) to[bend left=16] (\a);
+  }
+\end{tikzpicture}
+\caption{The $\mathbb{C}^3/(\mathbb{Z}_2\times\mathbb{Z}_2)$ quiver: four nodes, a
+bidirectional arrow on every pair (the doubled $K_4$), $a=J-\mathds{1}$. Symmetric, hence
+non-chiral: each edge is two opposite chiral multiplets whose net chirality cancels, not one
+undirected line. The superpotential triangles are suppressed.}
+\label{fig:V6-Z2Z2}
+\end{figure}
+
+It is worth being careful about what ``doubled $K_4$'' means. A symmetric adjacency means one
+arrow each way on every unordered edge. In the quiver this is \emph{not} an undirected edge: it
+is two opposite chiral multiplets, $X_{ij}$ and $X_{ji}$, whose net chirality cancels. The
+matter is vectorlike rather than chiral, which is the gauge-theory signature of the symmetric
+$Q$. Labeling the three arrows out of node $0$ by their weights, $X_0^1,X_0^2,X_0^3$ run to the
+nodes $0{+}q_1,0{+}q_2,0{+}q_3$, that is to the three other nodes, and similarly for every
+node; this is the concrete content of \eqref{eq:V6-Z2tensor}.
+
+The superpotential is the toric one of \eqref{eq:V6-toricW}. The three weights are the three
+nontrivial labels, which sum to zero in $\mathbb{Z}_2\times\mathbb{Z}_2$, so $q_1+q_2+q_3=0$
+and the closed triangles are the loops $i\to j\to k\to i$ carrying the three distinct weights.
+Writing $X^a_{ij}$ for the arrow of weight $q_a$ from $i$ to $j$, a representative pair of
+terms makes the toric structure concrete,
+\begin{equation}
+  W \supset
+  \operatorname{Tr}\bigl(X^1_{0,2}X^2_{2,1}X^3_{1,0}\bigr)
+  -\operatorname{Tr}\bigl(X^1_{0,2}X^3_{2,3}X^2_{3,0}\bigr),
+  \label{eq:V6-Z2W}
+\end{equation}
+the field $X^1_{0,2}$ appearing in both, with opposite sign. Differentiating in it opens both
+triangles at that shared arrow,
+\begin{equation}
+  \frac{\partial W}{\partial X^1_{0,2}}
+   = X^2_{2,1}X^3_{1,0}-X^3_{2,3}X^2_{3,0}=0,
+  \label{eq:V6-Z2Fterm}
+\end{equation}
+and the vanishing $F$-term equates the two length-two paths that return from node $2$ to node
+$0$: the path $2\to1\to0$ equals the path $2\to3\to0$. Every one of the twelve fields sits in exactly two cyclic words and gives an ordered
+path relation. These are the projected commuting-coordinate relations used in the
+regular-brane moduli problem of \S\ref{sec:V6-higgs}. The anomaly check is immediate: every node has rank $N$, three arrows in and three
+out, so the rank-weighted sums of \eqref{eq:V6-rowsum} and \eqref{eq:V6-colsum} are $3N$ each
+way and the difference \eqref{eq:V6-anomaly} vanishes.
+
+Now the second heuristic. The singularity is \emph{not} isolated. Each generator in
+\eqref{eq:V6-Z2gens} has an eigenvalue $+1$, so it fixes a whole complex line: $g_1$ fixes the
+$z_1$-axis, along which it acts as $\operatorname{diag}(-1,-1)$ on the transverse $(z_2,z_3)$,
+that is as $\mathbb{C}^2/\mathbb{Z}_2$. The three generators fix the three coordinate axes, and
+the singular set of $\mathbb{C}^3/(\mathbb{Z}_2\times\mathbb{Z}_2)$ is three lines of
+$\mathbb{C}^2/\mathbb{Z}_2$ singularities meeting at the origin
+(Figure~\ref{fig:V6-fixedloci}), not an isolated point. For a faithful finite subgroup of $SU(3)$, the quotient is isolated precisely when no
+nonidentity element fixes a nonzero vector. The determinant-one condition rules out
+complex reflections, so a fixed line really contributes to the singular locus. The reader can verify directly that
+each of $g_1,g_2,g_3$ has eigenvalue $+1$ and so fixes a line, which is why this quotient is
+non-isolated while $dP_0$ was isolated.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=1.0]
+  \draw[thick,-{Stealth[length=2mm]}] (0,0) -- (3,0) node[right,font=\footnotesize]{$z_1$};
+  \draw[thick,-{Stealth[length=2mm]}] (0,0) -- (-1.5,-1.1) node[below left,font=\footnotesize]{$z_2$};
+  \draw[thick,-{Stealth[length=2mm]}] (0,0) -- (0,2.4) node[above,font=\footnotesize]{$z_3$};
+  \fill (0,0) circle (1.6pt);
+  \node[font=\scriptsize,align=center] at (2.0,0.42) {$g_1$ fixes;\\ $\mathbb{C}^2/\mathbb{Z}_2$ in $(z_2,z_3)$};
+  \node[font=\scriptsize,align=center] at (-1.95,-0.5) {$g_2$ fixes;\\ $(z_1,z_3)$};
+  \node[font=\scriptsize,align=center] at (1.15,2.0) {$g_3$ fixes;\\ $(z_1,z_2)$};
+\end{tikzpicture}
+\caption{The non-isolated singular locus of $\mathbb{C}^3/(\mathbb{Z}_2\times\mathbb{Z}_2)$:
+each nontrivial generator has eigenvalue $+1$ and fixes a coordinate line, along which the
+transverse action is $\mathbb{C}^2/\mathbb{Z}_2$. The three lines of singularities meet at the
+origin. (Schematic: the three complex lines are drawn as real axes.)}
+\label{fig:V6-fixedloci}
+\end{figure}
+
+\begin{keybox}{Common misconception: ``abelian means isolated''}
+Whether $\mathbb{C}^n/\Gamma$ is an isolated singularity is a property of the action, not of
+whether $\Gamma$ is abelian. For the finite $SU(3)$ actions considered here, the quotient is isolated exactly when no
+nonidentity $g\in\Gamma$ has eigenvalue $1$. The abelian $\mathbb{Z}_3=(1,1,1)$ acts freely and $dP_0$ is isolated; the
+abelian $\mathbb{Z}_2\times\mathbb{Z}_2$ has three fixed lines and is non-isolated. A
+non-isolated point carries whole lines of lower singularities, and its resolution involves
+families of cycles rather than a finite set, a structural difference the gauge theory already
+registers in its vectorlike matter.
+\end{keybox}
+
+Side by side, the two abelian examples isolate the cause. The difference is entirely in the
+representation $Q$: complex with a free action for $dP_0$, real with three fixed lines for
+$\mathbb{Z}_2\times\mathbb{Z}_2$, and the quiver sees it first, in the orientation of its arrows.
+
+\section[Non-abelian examples: \texorpdfstring{$\Delta(27)$}{Delta(27)}, \texorpdfstring{$A_4$}{A4}, \texorpdfstring{$\Sigma(168)$}{Sigma(168)}]{Non-abelian examples: \texorpdfstring{$\Delta(27)$}{Delta(27)} with \texorpdfstring{$A_4$}{A4} as contrast, and the exceptional \texorpdfstring{$\Sigma(168)$}{Sigma(168)}}
+\label{sec:V6-Delta27}
+
+For a genuinely non-abelian chiral example we take the trihedral group $\Delta(27)$, the
+smallest non-abelian piece of the $\Delta(3n^2)$ series. It is cleanest to define it by its
+matrices. Inside $SU(3)$ it is generated by a diagonal phase and the cyclic permutation of the
+three axes,
+\begin{equation}
+  d=\operatorname{diag}(1,\omega,\omega^2),
+  \qquad
+  T=\begin{pmatrix}0&1&0\\0&0&1\\1&0&0\end{pmatrix},
+  \qquad \omega=e^{2\pi i/3},\quad \det d=\det T=1.
+  \label{eq:V6-D27gens}
+\end{equation}
+The diagonal $SU(3)$ matrices with cube-root entries form a \emph{normal abelian subgroup},
+\begin{equation}
+  A=\bigl\{\operatorname{diag}(\omega^a,\omega^b,\omega^c):a+b+c\equiv 0\ (\mathrm{mod}\ 3)\bigr\}
+   =\langle d,\ \omega\mathds{1}\rangle\cong\mathbb{Z}_3\times\mathbb{Z}_3
+   \quad(\text{order }9),
+  \label{eq:V6-D27normal}
+\end{equation}
+and $T$ cyclically permutes its phases, $TdT^{-1}=\operatorname{diag}(\omega,\omega^2,1)=\omega d$, so
+$T$ normalizes $A$. Hence $\Delta(27)$ is an \emph{extension} of the cyclic $\mathbb{Z}_3$
+generated by $T$ by the normal $A\cong\mathbb{Z}_3\times\mathbb{Z}_3$, of order $9\cdot 3=27$.
+The extension splits, with $T$ a complement, so it is the semidirect product
+$(\mathbb{Z}_3\times\mathbb{Z}_3)\rtimes\mathbb{Z}_3$ written in the standard form of
+$\Delta(3n^2)$. Seen instead through its centre, $\Delta(27)$ is the Heisenberg group over
+$\mathbb{F}_3$: every commutator lands in the central
+$Z=\langle\omega\mathds{1}\rangle\cong\mathbb{Z}_3$, with $[T,d]=TdT^{-1}d^{-1}=\omega\mathds{1}$, and
+$\Delta(27)$ is then the \emph{non-split} central extension
+$1\to Z\to\Delta(27)\to\mathbb{Z}_3\times\mathbb{Z}_3\to 1$ of $\mathbb{Z}_3\times\mathbb{Z}_3$
+by $Z$. The split extension by the axis permutation and the non-split extension by the centre
+are the same group of order $27$ seen from two angles. (Of the two non-abelian groups of order
+$27$, this is the one of \emph{exponent three}: every non-identity element cubes to the
+identity, as one checks from the generators, so it has no element of order nine and is the
+Heisenberg group, not the exponent-nine group $\mathbb{Z}_9\rtimes\mathbb{Z}_3$.)
+
+The representation content follows from the dimension budget, with no character table needed to
+start. The commutator subgroup is exactly the centre, so the abelianization is
+$\Delta(27)/\langle\omega\mathds{1}\rangle\cong\mathbb{Z}_3\times\mathbb{Z}_3$, which has nine
+one-dimensional characters; these pull back to nine one-dimensional irreducibles of
+$\Delta(27)$. The remaining dimension-squared budget is $27-9=18$, and the only way to write
+$18$ as a sum of squares of integers larger than one, consistent with each dimension dividing
+the order, is $18=3^2+3^2$. So there are exactly two three-dimensional irreducibles, and a
+group with a faithful three-dimensional representation that is not real must have them as a
+complex-conjugate pair: the defining $\mathbf{3}$ and its conjugate $\overline{\mathbf{3}}$.
+The reader can see in this dimension count why $\Delta(27)$ \emph{cannot} have a single
+three-dimensional irreducible: $18$ is not a perfect square. Table~\ref{tab:V6-D27} collects
+the irreducibles.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{lll}
+\hline
+irreducibles & dimensions & role in the quiver\\
+\hline
+nine $\mathbf{1}_{r,s}$ & $1$ each & nine small nodes\\
+$\mathbf{3}$ & $3$ & the defining node ($Q$)\\
+$\overline{\mathbf{3}}$ & $3$ & its conjugate\\
+\hline
+\multicolumn{3}{l}{$\sum_i(\dim R_i)^2 = 9\cdot 1 + 9 + 9 = 27 = |\Gamma|$}\\
+\hline
+\end{tabular}
+\caption{Irreducibles of $\Delta(27)$. The pair $\mathbf{3},\overline{\mathbf{3}}$ is
+complex-conjugate, the source of the chirality.}
+\label{tab:V6-D27}
+\end{table}
+
+The tensor products are computed cleanly from one fact about the defining character. The
+diagonal centre acts on $\mathbf{3}$ as $\omega^k\mathds{1}$, with trace $3\omega^k$; every
+\emph{non-central} element, being either a non-scalar diagonal like $d$ (trace
+$1+\omega+\omega^2=0$) or an off-diagonal permutation type like $T$ (trace $0$), is traceless.
+So the defining character is supported on the centre,
+\begin{equation}
+  \chi_{\mathbf{3}}(\omega^{k}\mathds{1})=3\omega^{k},
+  \qquad
+  \chi_{\mathbf{3}}(g)=0\ \ \text{for non-central }g.
+  \label{eq:V6-D27char}
+\end{equation}
+From \eqref{eq:V6-D27char} the products are immediate as functions on the group:
+$\chi_{\mathbf{3}}(g)^2 = 3\,\chi_{\overline{\mathbf{3}}}(g)$ holds pointwise (both sides are
+$9\omega^{2k}=9\overline{\omega^k}\cdot$ on the centre and $0$ off it), and
+$|\chi_{\mathbf{3}}(g)|^2$ equals $9$ on the centre and $0$ elsewhere, which is the character
+of the sum of the nine one-dimensional irreducibles. Decoding these as tensor products,
+\begin{equation}
+  \mathbf{3}\otimes\mathbf{3} = 3\,\overline{\mathbf{3}},
+  \qquad
+  \mathbf{3}\otimes\overline{\mathbf{3}} = \bigoplus_{r,s}\mathbf{1}_{r,s},
+  \label{eq:V6-D27tensor}
+\end{equation}
+where $r,s\in\mathbb{Z}_3$ label the nine one-dimensional characters of the abelianisation
+$\mathbb{Z}_3\times\mathbb{Z}_3$. Reading \eqref{eq:V6-D27tensor} as McKay data fixes the quiver
+(Figure~\ref{fig:V6-Delta27}).
+The nine one-dimensional nodes all point to the \emph{same} three-dimensional node: a
+one-dimensional character is trivial on the centre, where $\chi_{\mathbf{3}}$ is supported by
+\eqref{eq:V6-D27char}, so $\chi_{\mathbf{3}}\cdot\chi_{\mathbf{1}}=\chi_{\mathbf{3}}$ as a class
+function and
+\begin{equation}
+  Q\otimes\mathbf{1}_{r,s}=\mathbf{3}\quad\text{for all nine}\ \mathbf{1}_{r,s},
+  \label{eq:V6-D27onedim}
+\end{equation}
+one arrow from each one-dimensional node to the $\mathbf{3}$. The $\overline{\mathbf{3}}$ node
+emits one arrow to each of the nine $\mathbf{1}$'s, from
+$\mathbf{3}\otimes\overline{\mathbf{3}}=\bigoplus_{r,s}\mathbf{1}_{r,s}$; and the $\mathbf{3}$
+node emits a triple arrow to the $\overline{\mathbf{3}}$, from
+$\mathbf{3}\otimes\mathbf{3}=3\,\overline{\mathbf{3}}$. The three arrow types,
+\begin{equation}
+  \mathbf{1}_{r,s}\longrightarrow\mathbf{3}
+  \overset{\times3}{\longrightarrow}\overline{\mathbf{3}}
+  \longrightarrow\mathbf{1}_{r,s},
+  \label{eq:V6-D27arrows}
+\end{equation}
+close into one directed cycle, the middle arrow tripled. The adjacency is plainly not symmetric. To see the chirality
+explicitly, compare the pair $(\mathbf{3},\overline{\mathbf{3}})$: there is a triple arrow
+$\mathbf{3}\to\overline{\mathbf{3}}$ but none in return, $a_{\mathbf{3},\overline{\mathbf{3}}}=3
+\neq 0=a_{\overline{\mathbf{3}},\mathbf{3}}$, the direct gauge-theory expression of
+$\mathbf{3}\not\cong\overline{\mathbf{3}}$. The dimension checks hold as before:
+$\sum a_{ij}\dim R_j = 3\dim R_i$ at every node (for the $\mathbf{3}$ node,
+$3\cdot 3 = 9 = 3\cdot 3$; for a $\mathbf{1}$ node, $3 = 3\cdot 1$).
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=1.0]
+  \foreach \i in {0,1,2,3,4,5,6,7,8}{
+    \node[gaugenode,minimum size=5mm,font=\tiny] (a\i) at ({-3.6+0.9*\i},2.2) {$\mathbf{1}$};
+  }
+  \node[gaugenode,label={[font=\scriptsize]left:$U(3N)$}] (3) at (-1.7,-0.1) {$\mathbf{3}$};
+  \node[gaugenode,label={[font=\scriptsize]right:$U(3N)$}] (3b) at (1.7,-0.1) {$\overline{\mathbf{3}}$};
+  \foreach \i in {0,1,2,3,4,5,6,7,8}{
+    \draw[bifund,gray!70] (a\i) -- (3);
+    \draw[bifund,gray!70] (3b) -- (a\i);
+  }
+  \draw[bifund] (3) to[bend right=40] node[midway,below,font=\footnotesize]{$\times3$} (3b);
+\end{tikzpicture}
+\caption{The $\Delta(27)$ quiver (schematic, the standard McKay quiver of $\Delta(27)$; the
+nine top nodes are the one-dimensional irreps, each a $U(N)$ factor, the two lower nodes the
+$\mathbf{3},\overline{\mathbf{3}}$ with $U(3N)$). The
+nine one-dimensional nodes (top) each send one arrow to the defining $\mathbf{3}$ (from
+$Q\otimes\mathbf{1}=\mathbf{3}$); the $\mathbf{3}$ sends a triple arrow to
+$\overline{\mathbf{3}}$ (from $\mathbf{3}\otimes\mathbf{3}=3\,\overline{\mathbf{3}}$); and
+$\overline{\mathbf{3}}$ sends one arrow back to each $\mathbf{1}_{r,s}$ (from
+$\mathbf{3}\otimes\overline{\mathbf{3}}=\bigoplus_{r,s}\mathbf{1}_{r,s}$). The three layers close into one
+directed cycle $\{\mathbf{1}\}\to\mathbf{3}\to\overline{\mathbf{3}}\to\{\mathbf{1}\}$; the
+asymmetry is the chirality.}
+\label{fig:V6-Delta27}
+\end{figure}
+
+The contrast that sharpens the lesson is the smaller sibling
+$A_4=\Delta(12)=(\mathbb{Z}_2\times\mathbb{Z}_2)\rtimes\mathbb{Z}_3$, the rotation group of the
+tetrahedron. It too is non-abelian, with irreducibles
+$\{\mathbf{1},\mathbf{1}',\mathbf{1}'',\mathbf{3}\}$. But its three-dimensional representation
+is the ordinary rotation representation, $A_4\subset SO(3)\subset SU(3)$, which is \emph{real}:
+its character is real on every class. The tensor product comes out
+$\mathbf{3}\otimes\mathbf{3}=\mathbf{1}\oplus\mathbf{1}'\oplus\mathbf{1}''\oplus\mathbf{3}
+\oplus\mathbf{3}$, symmetric, so the McKay adjacency is symmetric and the theory is
+non-chiral: a non-abelian but vectorlike quiver. Table~\ref{tab:V6-D27A4} sets the two
+trihedral groups against each other.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{lll}
+\hline
+ & $\Delta(27)$ & $A_4=\Delta(12)$\\
+\hline
+order & $27$ & $12$\\
+irreducibles & nine $\mathbf{1}$'s $\oplus\,\mathbf{3}\oplus\overline{\mathbf{3}}$ & $\mathbf{1},\mathbf{1}',\mathbf{1}'',\mathbf{3}$\\
+defining $\mathbf{3}$ & complex & real ($\subset SO(3)$)\\
+quiver & chiral & non-chiral\\
+lesson & complex $Q$ gives chirality & non-abelian alone does not\\
+\hline
+\end{tabular}
+\caption{$\Delta(27)$ against $A_4$. The two are both non-abelian trihedral groups; the
+chirality tracks the reality of the defining $\mathbf{3}$, nothing else.}
+\label{tab:V6-D27A4}
+\end{table}
+
+\begin{keybox}{The lesson of the two trihedral groups}
+Non-abelian does not imply chiral. $\Delta(27)$ is chiral because its defining $\mathbf{3}$ is
+genuinely complex, $\mathbf{3}\not\cong\overline{\mathbf{3}}$. $A_4$ is non-chiral because its
+defining $\mathbf{3}$ is real, $A_4\subset SO(3)$. Complex $Q$ is the source of chirality, in
+the abelian and the non-abelian case alike, which is the single message of
+Table~\ref{tab:V6-chirality}.
+\end{keybox}
+
+This is the first genuinely non-abelian chiral example, and it shows how non-abelian McKay data
+is computed rather than merely asserted: the dimension budget fixes the irreducibles, one fact
+about the defining character (supported on the centre) fixes the tensor products, and the
+arrows follow. $A_4$ then proves that non-abelianity itself is not the cause of chirality.
+
+\subsection*{The exceptional case: \texorpdfstring{$\Sigma(168)=PSL(2,7)$}{Sigma(168)=PSL(2,7)}}
+\label{sec:V6-exceptional}
+
+We close the non-abelian examples with one exceptional group, to show that the directed McKay
+construction
+is not confined to the abelian and trihedral families. The exceptional subgroups of $SU(3)$
+are a finite list, and the same formula \eqref{eq:V6-mckay} handles each; we sample
+$\Sigma(168)\cong PSL(2,7)$, the simple group of order $168$ and the symmetry group of the
+Klein quartic. Here $PSL(2,7)=PSL(2,\mathbb{F}_7)$ is the projective special linear group of
+$2\times2$ matrices over the field $\mathbb{F}_7=\mathbb{Z}/7\mathbb{Z}$ (determinant one,
+modulo $\pm\mathds{1}$). The reader is not asked to learn its representation theory here, only
+to see the same construction with more irreducibles.
+
+Its irreducibles have dimensions
+\begin{equation}
+  \Sigma(168):\quad \{\mathbf{1},\mathbf{3},\overline{\mathbf{3}},\mathbf{6},\mathbf{7},\mathbf{8}\},
+  \qquad 1^2+3^2+3^2+6^2+7^2+8^2 = 168,
+  \label{eq:V6-PSLdims}
+\end{equation}
+the dimension-squared sum confirming the list is complete. The defining $\mathbf{3}$ and its
+conjugate $\overline{\mathbf{3}}$ are a complex-conjugate pair, so the probe is again chiral.
+The complexity of $Q$ is visible on an order-seven element, which sits in the defining
+representation as the diagonal phase
+\begin{equation}
+  T=\operatorname{diag}(\beta,\beta^2,\beta^4),\qquad \beta=e^{2\pi i/7},\qquad
+  \chi_{\mathbf{3}}(T)=\beta+\beta^2+\beta^4=\tfrac12\bigl(-1+i\sqrt7\bigr),
+  \label{eq:V6-PSLchar}
+\end{equation}
+whose trace is not real; its conjugate $\tfrac12(-1-i\sqrt7)$ is the value on
+$\overline{\mathbf{3}}$, and that $\sqrt{-7}$ is the fingerprint of this group. A few rows of
+the adjacency show the same machine at work; tensoring the defining representation,
+\begin{equation}
+  \mathbf{3}\otimes\mathbf{3}=\overline{\mathbf{3}}\oplus\mathbf{6},
+  \qquad
+  \mathbf{3}\otimes\overline{\mathbf{3}}=\mathbf{1}\oplus\mathbf{8},
+  \qquad
+  \mathbf{3}\otimes\mathbf{8}=\mathbf{3}\oplus\mathbf{6}\oplus\mathbf{7}\oplus\mathbf{8},
+  \label{eq:V6-PSLtensor}
+\end{equation}
+each line obeying the dimension identity \eqref{eq:V6-rowsum} (for instance
+$3+6=9=3\cdot 3$ in the first). Read as arrows: the $\mathbf{3}$ node sends an arrow to
+$\overline{\mathbf{3}}$ and one to $\mathbf{6}$; the $\overline{\mathbf{3}}$ direction sends to
+$\mathbf{1}$ and $\mathbf{8}$; the $\mathbf{8}$ sends to $\mathbf{3},\mathbf{6},\mathbf{7},
+\mathbf{8}$. The six-node directed quiver is recorded in the atlas; explicit inherited cubic
+coefficients require an intertwiner calculation that is not supplied by these tensor products.
+The tensor products establish the displayed arrows and their chirality; they do not establish
+the exceptional superpotential. The point is only that an exceptional $SU(3)$
+subgroup requires no new physical idea, just more representation data: the same projection
+delivers a chiral $\mathcal{N}{=}1$ gauge theory for $PSL(2,7)$ as readily as for
+$\mathbb{Z}_3$.
+
+By the end of this section the reader can build a non-abelian quiver from a character table, and
+explain the chapter's sharpest contrast: $\Delta(27)$ is chiral because its $\mathbf{3}$ is
+genuinely complex ($\mathbf{3}\not\cong\overline{\mathbf{3}}$), while $A_4$ is non-chiral because
+its $\mathbf{3}$ is the real rotation representation in $SO(3)$, even though both groups are
+non-abelian. An exceptional group such as $\Sigma(168)$ then adds no new idea, only more
+representation data.
+
+\section[The Higgs branch and FI chambers]{The Higgs branch, FI chambers, and what is not proved}
+\label{sec:V6-higgs}
+
+We have built the gauge theory; its distinguished regular-brane bulk component probes the
+geometry. This is the construction of Chapter~1: a D3-brane can move in its transverse
+space, and its position appears as a scalar vacuum expectation value. We sketch how the
+classical bulk component recovers the space probed by one regular brane.
+
+The moduli space is carved out by two sets of equations. The $F$-terms are the derivatives
+\eqref{eq:V6-Fterm} of the superpotential,
+\begin{equation}
+  \frac{\partial W}{\partial X^\alpha_{ij}} = \sum_{k,\beta,\gamma}\ C^{ijk}_{\alpha\beta\gamma}\,X^\beta_{jk}\,X^\gamma_{ki} = 0,
+  \label{eq:V6-Fflat}
+\end{equation}
+holomorphic relations among arrows; for the abelian examples they equate two
+ordered paths with the same endpoints. The $D$-terms are the moment maps of the gauge group
+$\prod_i U(N_i)$, set equal to the Fayet--Iliopoulos parameters,
+\begin{equation}
+  \mu_i \;=\; \sum_{\text{arrows out of }i}\!\! X X^{\dagger}
+            \;-\; \sum_{\text{arrows into }i}\!\! X^{\dagger} X
+        \;=\; \zeta_i\,\mathds{1}_{N_i},
+  \qquad \sum_i N_i\,\zeta_i = 0.
+  \label{eq:V6-Dflat}
+\end{equation}
+With the usual compatibility of the moment-map and stability parameters, the symplectic
+quotient has a GIT description. A generic chamber admits a stable-locus description; at a
+wall, semistable points and their orbit closures must also be included:
+\begin{equation}
+  \mathcal{M}_\zeta \;=\; \{X:\ \partial W = 0,\ \mu=\zeta\}\Big/\prod_i U(N_i)
+  \;\simeq\; \bigl\{F\text{-flat}\bigr\}\ /\!/_\zeta\ \prod_i GL(N_i,\mathbb{C}).
+  \label{eq:V6-GIT}
+\end{equation}
+For one regular brane the ranks are $N_i=\dim R_i$. Moving the brane to a
+point with trivial stabilizer gives a three-complex-dimensional family of vacua.
+The finite-group invariant ring has the same dimension, because
+$\mathbb{C}[z_1,z_2,z_3]$ is integral over
+$\mathbb{C}[z_1,z_2,z_3]^\Gamma$. Thus the bulk component has
+\begin{equation}
+  \dim_{\mathbb{C}}\mathcal{M}_{\text{reg,bulk}}=3.
+  \label{eq:V6-Higgsdim}
+\end{equation}
+This dimension calculation does not by itself identify an entire moduli scheme.
+The physical identification of the distinguished one-regular-brane component at
+zero FI with $\operatorname{Spec}\mathbb{C}[z_1,z_2,z_3]^\Gamma$ uses the projected
+$F$-term relations and the brane-probe interpretation. Extra branches or nonreduced
+structure are separate questions. For $N$ regular branes there is a bulk branch
+$\operatorname{Sym}^N(\mathbb{C}^3/\Gamma)$; it need not exhaust all vacua.
+
+At zero FI the affine invariant ring describes the singular target. A nonzero FI
+parameter changes the stability condition, and an appropriate chamber can give a
+crepant resolution. The existence of such a chamber for a specified group and the
+identification of its quotient with a chosen resolution are geometric results,
+not consequences of \eqref{eq:V6-Higgsdim}. In the $dP_0$ example the familiar
+resolution is the total space of $\mathcal{O}_{\mathbb{P}^2}(-3)$; for
+$\mathbb{Z}_2\times\mathbb{Z}_2$ the fixed lines yield a richer chamber problem.
+The $F$-terms are relations in the projected path algebra, and Figure~\ref{fig:V6-higgsflow}
+shows how they enter the quotient.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[node distance=5mm,font=\footnotesize,scale=.88,transform shape]
+  \node[draw,thick,rounded corners,align=center,inner sep=4pt] (arr)
+    {quiver arrows\\[1pt] $X_{ij}$};
+  \node[draw,thick,rounded corners,align=center,inner sep=4pt,right=10mm of arr] (F)
+    {$F$-terms\\[1pt] $\partial W=0$};
+  \node[draw,thick,rounded corners,align=center,inner sep=4pt,right=10mm of F] (git)
+    {GIT quotient\\[1pt] $/\!\!/_\zeta\ \prod_i GL(N_i,\mathbb C)$};
+  \node[draw,thick,rounded corners,align=center,inner sep=4pt,above right=3mm and 10mm of git] (zero)
+    {$\zeta=0$\\[1pt] one-brane bulk component};
+  \node[draw,thick,rounded corners,align=center,inner sep=4pt,below right=3mm and 10mm of git] (cham)
+    {$\zeta$-chamber\\[1pt] suitable resolution component};
+  \draw[-{Stealth[length=2mm]},thick] (arr)--(F);
+  \draw[-{Stealth[length=2mm]},thick] (F)--(git);
+  \draw[-{Stealth[length=2mm]},thick] (git)--(zero);
+  \draw[-{Stealth[length=2mm]},thick] (git)--(cham);
+\end{tikzpicture}
+\caption{For one regular brane, the $F$-term arrows and stability quotient describe a
+distinguished bulk component. At zero FI parameter, its identification with
+$\mathbb{C}^3/\Gamma$ uses the physical probe construction; its dimension is derived
+here. A suitable nonzero-FI chamber can describe a resolution component. The diagram
+does not identify the full moduli scheme or every chamber.}
+\label{fig:V6-higgsflow}
+\end{figure}
+
+The recalled $dP_0$ makes the affine invariant ring concrete. For one regular brane the nine arrows
+$X^a_{i,i+1}$ are complex numbers, and the gauge-invariant data are the closed cubic loops
+$X^a_{01}X^b_{12}X^c_{20}$. These map to the degree-three $\mathbb{Z}_3$-invariant monomials
+$z_az_bz_c$ of $\mathbb{C}^3$ (the ten symmetric cubics $z_1^3,\ z_1^2z_2,\ \dots,\ z_1z_2z_3$),
+which generate the coordinate ring of the cone over $\mathbb{P}^2$, subject to their relations,
+\begin{equation}
+  \begin{aligned}
+  \mathcal R_{dP_0}
+     &=\mathbb{C}[z_1,z_2,z_3]^{\mathbb{Z}_3}
+       =\mathbb{C}[\,z_a z_b z_c:1\leq a,b,c\leq3\,],\\
+  \operatorname{Spec}\mathcal R_{dP_0}
+     &=\operatorname{Cone}\bigl(\nu_3(\mathbb{P}^2)\bigr).
+  \end{aligned}
+  \label{eq:V6-dP0ring}
+\end{equation}
+Here $\nu_3$ is the cubic Veronese embedding of $\mathbb{P}^2$.
+The ring equality establishes the affine quotient independently of the quiver. Matching
+it to the one-regular-brane moduli component additionally uses the projected $F$-terms
+and the gauge quotient; the shared dimension alone would be insufficient. The same logic, with the
+$F$-terms and the invariant ring of the relevant group, runs for every example, though for the
+non-abelian ones the invariant theory is heavier.
+
+That is as far as this chapter goes, and it is worth being explicit about the boundary.
+
+\begin{keybox}{What the Higgs-branch discussion does \emph{not} prove}
+We identify the distinguished bulk component at zero FI with
+$\mathbb{C}^3/\Gamma$ under the standard probe construction and check its complex dimension. We do \emph{not} carry out the full GIT quotient, extract the toric fan, build the
+brane tiling or perfect matchings for the abelian cases, prove the Bridgeland--King--Reid
+derived equivalence, establish the existence or classification of crepant resolutions, or
+compute the exact metric. Those are the business of the toric volume and the foundations. In
+particular we do not assert unconditionally that the Higgs branch \emph{is} the resolved
+$\mathbb{C}^3/\Gamma$: the one-brane bulk component is identified with the singular quotient
+at zero FI and can reach a resolution only in an appropriate chamber.
+\end{keybox}
+
+One caveat carries over from Chapter~1. The variety the probe sees is an algebraic object, the
+classical moduli space; the exact stringy geometry, including the metric, receives $\alpha'$
+and $g_s$ corrections, and the bulk-component identification with the orbifold is a
+leading classical statement. The lesson is that the quiver-with-superpotential is not just a
+gauge theory: its distinguished regular-brane bulk component remembers the orbifold it was
+built from. But the
+machinery that turns that memory into an explicit resolved geometry is deliberately deferred.
+In capability terms, the reader can now impose $F$- and $D$-flatness on a $\mathbb{C}^3/\Gamma$
+quiver, identify the distinguished one-regular-brane bulk component with the orbifold at zero FI
+under the probe premise, verify that its
+complex dimension is three, and state exactly where the construction stops short of the resolved
+geometry.
+
+\section[What the construction gives]{What the construction gives, and where it goes next}
+\label{sec:V6-gap}
+
+The reader leaves this chapter with a definite construction. Given any finite
+$\Gamma\subset SU(3)$, the probe is built in a fixed sequence, with its supersymmetry count checked separately.
+
+\begin{keybox}{Building the $\mathbb{C}^3/\Gamma$ probe}
+(1) Specify $Q$ and count its invariant vectors using \eqref{eq:V6-susycount}.
+(2) Find the irreducibles $R_i$ of $\Gamma$.
+(3) Decompose $Q\otimes R_i=\bigoplus_j a_{ij}R_j$.
+(4) Draw $a_{ij}$ arrows $i\to j$.
+(5) Decide chirality from the reality of $Q$.
+(6) Project the parent cubic; for a non-abelian group this requires actual arrow
+intertwiners and their coefficients.
+(7) Set the regular ranks $N_i=N\dim R_i$.
+(8) Check $\sum_i(\dim R_i)^2=|\Gamma|$ and the two rank-weighted identities
+$\sum_j a_{ij}\dim R_j=\sum_j a_{ji}\dim R_j=3\dim R_i$ for the non-abelian
+cubic anomaly at nodes where it applies.
+(9) Identify the distinguished one-regular-brane bulk component at zero FI under
+the standard probe construction, and check its complex dimension is three.
+\end{keybox}
+
+Return for a moment to the opening contrast. In $\mathbb{C}^2$ the A--D--E list packaged the
+answer: knowing the Dynkin type told you the quiver, the ranks, and the resolved geometry at
+once. In $\mathbb{C}^3$ the construction above is just as general, but its output is not a
+Dynkin diagram and does not collapse onto a finite list. The same nine steps run for
+$\mathbb{Z}_3$, for $\mathbb{Z}_2\times\mathbb{Z}_2$, for $\Delta(27)$ and for $PSL(2,7)$, and
+they produce as many different chiral quivers as there are groups.
+
+Several threads are deliberately left for later, and it helps to say what each would answer.
+The resolution geometry of $\mathbb{C}^3/\Gamma$, its toric fan and brane tiling for the
+abelian cases, and the three-dimensional derived McKay correspondence are named here and
+constructed in the toric volume and the foundations: they would turn the ``main branch
+reconstructs $\mathbb{C}^3/\Gamma$'' of \S\ref{sec:V6-higgs} into an explicit resolved
+Calabi--Yau. The full classification of the finite subgroups of $SU(3)$, the higher trihedral
+series and the remaining exceptionals, is a map here and a table in the atlas. The infrared
+dynamics of these chiral quivers, their superconformal points, $a$-maximization, and the
+dualities among them, belong to the dynamics volumes; the orbifold construction stops at
+building the theory and identifying its classical geometry. And the $U(1)$ factors, the
+tadpoles, and the full quiver-consistency conditions are the subject of Chapter~7, where the
+twisted-sector calculation at regular rank is extended.
+
+What the chapter does settle is the structural fact that organizes the whole block, and it is
+worth carrying away in one line: in three complex dimensions the McKay quiver is directed, the
+theory is chiral exactly when the defining representation is complex, and its cubic
+superpotential is obtained by projecting the $\mathcal{N}{=}4$ parent trace.
+
+\section*{Status and sources}
+\addcontentsline{toc}{section}{Status and sources}
+\markboth{Status and sources}{Status and sources}
+{\footnotesize
+\noindent The source notes distinguish the physical assumptions from the mathematical statements and indicate where a precise source location remains open.
+
+\medskip\noindent\textsf{\textcolor{RoyalBlue}{\textbf{\S\ref{sec:V6-intro}\enspace Physical setting.}}}\enspace
+The finite-subgroup and quiver context follows \textcite{Hanany:1998sd} and the
+orbifold construction of \textcite{Douglas:1996sw}. The $SU(2)$ ADE comparison is
+inherited from earlier chapters. The right column of Table~\ref{tab:V6-axes}
+requires $Q^\Gamma=0$ for exactly $\mathcal N=1$. The precise primary passage for
+the spinor branching and enhanced subgroup cases remains to be located.
+
+\medskip\noindent\textsf{\textcolor{RoyalBlue}{\textbf{\S\ref{sec:V6-projection}\enspace Projection and supercharges.}}}\enspace
+The D3 Chan--Paton projection is a physical input associated with
+\textcite{Douglas:1996sw} and \textcite{Lawrence:1998ja}; Schur's-lemma
+centralizer and regular-representation dimensions are representation arithmetic.
+Equation~\eqref{eq:V6-susycount} uses the $SU(4)\downarrow SU(3)$ spinor
+branching and distinguishes the generic $SU(3)$ case from $SU(2)$ and trivial
+actions. The spinor branching determines the preserved supercharges independently of the character-degree sum used for the ranks.
+
+\medskip\noindent\textsf{\textcolor{RoyalBlue}{\textbf{\S\ref{sec:V6-mckay}\enspace Directed McKay data.}}}\enspace
+The physical arrow projection is attributed to \textcite{Douglas:1996sw} and
+the finite-group examples to \textcite{Hanany:1998sd}. The multiplicity and
+character formulas are exact representation identities once $Q$, irrep order,
+and orientation are fixed. The character count and the abelian group law both give the adjacency. Its spectrum alone cannot specify the orientation of a named asymmetric matrix. The nonabelian tables use numerical Dixon diagonalization and rounding, with exact character calculations for the smaller groups. Their adjacency does not determine the cubic intertwiners.
+
+\medskip\noindent\textsf{\textcolor{RoyalBlue}{\textbf{\S\ref{sec:V6-chirality}\enspace Chirality and anomaly.}}}\enspace
+The equality $a(Q^\vee)=a(Q)^{\mathsf T}$ is a character identity; its converse
+for symmetric $a$ follows from the row of the trivial representation. The two
+weighted-sum identities use the regular representation. Their field-theory
+reading as perturbative cubic $SU(N_i)^3$ anomaly cancellation assumes regular
+ranks and a node with a meaningful cubic anomaly; $U(1)$ and possible global
+issues belong to Chapter~7. The cubic condition leaves the abelian and global consistency conditions separate.
+
+\medskip\noindent\textsf{\textcolor{RoyalBlue}{\textbf{\S\ref{sec:V6-superpotential}\enspace Inherited cubic.}}}\enspace
+The parent $\mathcal N=4$ cubic and its orbifold projection are physical inputs
+associated with \textcite{Lawrence:1998ja}. The parent trace identity has an
+exact cyclic-word proof: three positive permutations become the same trace,
+as do the three negative permutations. The six $4\times4$ matrix evaluations illustrate the exact trace identity. Numerical determinant and QR evaluations illustrate the determinant identity. The abelian cubic uses the ordered products, since matching endpoints alone leaves the order undetermined. For nonabelian $\Gamma$, the actual coefficients in
+\eqref{eq:V6-daughter} need chosen intertwiners and the parent trace.
+
+
+\medskip\noindent\textsf{\textcolor{RoyalBlue}{\textbf{\S\ref{sec:V6-dP0}\enspace Abelian examples.}}}\enspace
+The $dP_0$ orientation recalls Chapter~2. The $\mathbb Z_2\times\mathbb Z_2$
+character table, $J-I$ adjacency, ordered path pair and fixed axes are finite
+calculations for the specified generators. The resolution interpretation is
+associated with \textcite{Douglas:1997de}; a precise theorem or passage
+locator remains open. The character and cubic statements here apply to the specified abelian examples.
+
+\medskip\noindent\textsf{\textcolor{RoyalBlue}{\textbf{\S\ref{sec:V6-Delta27}\enspace Nonabelian examples.}}}\enspace
+The named subgroup examples are associated with \textcite{Hanany:1998sd}.
+The $\Delta(27)$ character and tensor identities have a small-group symbolic
+derivation by character identities; the $A_4$ comparison is likewise finite.
+The $PSL(2,7)$ character table and adjacency come from a numerical representation calculation with a specified order-seven class. Exact external support for the displayed exceptional tensor
+rows needs a locator. None of these adjacency calculations supplies inherited
+nonabelian cubic coefficients.
+
+\medskip\noindent\textsf{\textcolor{RoyalBlue}{\textbf{\S\ref{sec:V6-higgs}\enspace Moduli and FI chambers.}}}\enspace
+The classical D-brane probe interpretation is associated with
+\textcite{Douglas:1997de}. Finite invariant-ring dimension and the displayed
+$dP_0$ ring are algebraic statements. Identifying the distinguished
+zero-FI component with that ring also uses the physical projected-quiver
+construction. Stability quotients, chamber-to-resolution identifications and
+the dimension-three derived McKay theorem associated with
+\textcite{Bridgeland:2001xf} are source-only here; no theorem locator or
+full quotient computation is claimed. the threefold derived McKay correspondence retains the geometric work.
+
+The finite examples cover oriented $\mathbb Z_5$ adjacency, cyclic $dP_0$ words with ordered derivatives and the regular-rank counts for $\Delta(27)$ at fixed $N$. The invariant-vector counts assume the stated spinor branching. The parent trace accounts for the factor of three in the abelian cyclic sum. The imported string projection, nonabelian cubic coefficients and source-only moduli identifications require their separate physical or mathematical premises.
+}
+
+\section*{References}
+\addcontentsline{toc}{section}{References}
+\markboth{References}{References}
+\printbibliography[heading=none]

@@ -1,0 +1,1448 @@
+\chapter{From Calabi--Yau fourfolds to Chern--Simons theories}
+\label{VIIIr13-5-chapter}
+\emergencystretch=3em
+
+An M2-brane sees an eight-real-dimensional transverse space. Reducing its
+M-theory circle leaves a D2-brane moving through a seven-real-dimensional
+space, and the lost angular coordinate reappears as a compact degree of
+freedom in the three-dimensional gauge theory. For a toric Calabi--Yau
+fourfold, this observation is more useful than a dimension count. A chosen
+circle produces a family of Calabi--Yau threefolds, its curvature supplies
+Ramond--Ramond (RR) two-form flux, and that flux fixes the Chern--Simons (CS)
+levels carried by wrapped fractional branes.
+
+The choice of circle and of fractional-brane classes is part of the
+construction. We will calculate its consequences, rather than try to recover
+a unique quantum theory from an arbitrary fourfold. The conifold gives a
+complete local example: its exceptional curve has flux period $-k$, while
+the two ordered brane classes yield levels $(k,-k)$. We then use a
+three-node suspended pinch point (SPP) to test two independent curve periods.
+The distinction between a circle that twists and one that actually collapses
+will identify where D6-branes may enter.
+
+\section{What does a membrane circle leave behind?}
+\label{VIIIr13-5-sec-family}
+
+The reduction has to retain both the position along the base and the circle
+angle. Start with $m+4$ complex GLSM coordinates $z_i$ and an integral
+rank-$m$ charge matrix $Q^a_i$. In a chamber with regular quotient, the
+fourfold is
+\begin{equation}
+ X_4=\bigl\{z:\mu_a(z)=r_a\bigr\}/U(1)^m,
+ \qquad \mu_a(z)=\sum_{i=1}^{m+4}Q^a_i|z_i|^2,
+ \quad \sum_iQ^a_i=0.
+ \label{VIIIr13-5-eq-X4}
+\end{equation}
+The row-sum condition preserves the holomorphic volume form on the regular
+Calabi--Yau quotient. It does not, by itself, choose a reduction circle.
+The GLSM variables are homogeneous coordinates. The moment equations
+and the $m$ gauge phases remove $m$ complex directions, so in this
+regular chamber
+\begin{equation}
+ \dim_{\mathbb C}X_4=(m+4)-m=4.
+ \label{VIIIr13-5-eq-X4-count}
+\end{equation}
+This count assumes an effective action on a populated stable locus.
+The charge matrix alone does not identify the circle that should be
+reduced or the chamber explored by a D2-brane.
+The row-sum condition has a direct holomorphic interpretation. The
+coordinate top form $dz_1\wedge\cdots\wedge dz_{m+4}$ has weight
+$\sum_iQ_i^a$ under the $a$th complexified gauge action. Contracting
+it with the $m$ gauge vector fields gives a candidate holomorphic
+four-form of the quotient. If every row sum vanishes, that form has
+no residual gauge weight on the smooth locus. Requiring
+$\sum_iq_i=0$ makes the corresponding fixed-$s$ threefold
+Calabi--Yau on its regular locus:
+\begin{equation}
+ \mathrm{wt}_{Q^a}(dz_1\wedge\cdots\wedge dz_{m+4})
+ =\sum_iQ_i^a=0,
+ \qquad \mathrm{wt}_{q}=\sum_iq_i=0.
+ \label{VIIIr13-5-eq-CY-weights}
+\end{equation}
+This canonical-bundle test does not guarantee smoothness in every
+chamber or settle the global circle stabilizers.
+There is a useful redundancy in the choice of the extra charge row.
+If $t_a$ are integers and $q'_i=q_i+\sum_a t_aQ_i^a$, then on the
+original moment shell
+\begin{equation}
+ \mu_{q'}=\mu_q+\sum_a t_a\mu_a
+        =s+\sum_a t_a r_a.
+ \label{VIIIr13-5-eq-row-redundancy}
+\end{equation}
+The corresponding phase rotations differ by an action already
+gauged in $X_4$. They describe the same circle on the quotient,
+with a shifted origin for its moment coordinate. A genuinely
+different primitive row modulo the old charge lattice can instead
+select a different circle. This calculation shows why specifying
+only the fourfold variety does not supply a unique reduction
+dictionary: one must also specify the circle in the quotient
+lattice and its chamber.
+Choose an additional primitive integral row $q_i$, independent of the $Q^a$
+rows, with $\sum_iq_i=0$. Write its moment value as the real variable
+\begin{equation}
+ s=\mu_q(z)=\sum_iq_i|z_i|^2,
+ \qquad z_i\longmapsto e^{iq_i\lambda}z_i,
+ \qquad \lambda\sim\lambda+2\pi.
+ \label{VIIIr13-5-eq-s}
+\end{equation}
+The square on $|z_i|$ matters: this is the Hamiltonian moment map for
+phase rotation with the ordinary flat K\"ahler form. Replacing it by
+$|z_i|$ changes the geometry, even if the two expressions have the same
+zeros on a coordinate axis.
+For $z=x+iy$, rotation by
+$v=-y\partial_x+x\partial_y$ contracts the flat symplectic form as
+\begin{equation}
+ \iota_v(dx\wedge dy)=-x\,dx-y\,dy
+       =-d\left(\frac{|z|^2}{2}\right).
+ \label{VIIIr13-5-eq-moment-derivation}
+\end{equation}
+The overall sign depends on the generator convention; the quadratic
+dependence does not. This check fixes the moment equation used below.
+
+To display the circle explicitly, add an angle $\theta\sim\theta+2\pi$
+and identify
+\begin{equation}
+ (z_i,\theta)\sim
+ (e^{iq_i\lambda}z_i,\theta+\lambda).
+ \label{VIIIr13-5-eq-augmented}
+\end{equation}
+Gauge fixing $\theta$ on a free orbit recovers the original $z$-space.
+No fifth complex coordinate has been created. At fixed $s$, however,
+we quotient the $z_i$ by one more $U(1)$ and obtain
+\begin{equation}
+ X_3(s)=\{\mu_a=r_a,\ \mu_q=s\}/U(1)^{m+1},
+ \qquad \dim_{\mathbb R}X_3(s)=2(m+4)-2(m+1)=6.
+ \label{VIIIr13-5-eq-X3s}
+\end{equation}
+The order of these operations matters conceptually. If we first fix
+$s$ and discard $\theta$, we obtain only one member of the
+threefold family. If we keep $\theta$ but forget the extra phase
+identification, we incorrectly enlarge the dimension. The augmented
+space has one new real coordinate and one periodic coordinate, but
+the additional $U(1)$ removes precisely the added angle on each
+free orbit. The surviving circle of the original fourfold is a
+relative angular coordinate whose local representative depends on
+the chosen gauge chart. This is why a global angle need not exist
+when the resulting bundle has nonzero Chern class.
+On the free locus, $s$ and the residual angle add two real directions to
+this six-dimensional fiber. The result has the expected eight real
+dimensions. At special $s$ the quotient can change chamber or acquire a
+singular fiber; the dimension count is local to a regular stratum.
+At fixed $s$ the quotient has a definite K\"ahler class. Across
+different $s$, its complex affine cone can remain the same even as an
+exceptional cycle grows, contracts, or flops. The circle above the
+family retains information that one fixed-$s$ quotient discards.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=Latex,scale=.82]
+ \draw[->] (-3.8,0)--(3.8,0) node[right] {$s\in\mathbb R$};
+ \draw[fill=blue!8] (-2.4,.15) ellipse (.85 and .28);
+ \draw[fill=blue!8] (0,.15) ellipse (.85 and .36);
+ \draw[fill=blue!8] (2.35,.15) ellipse (.85 and .25);
+ \node at (-2.4,.16) {$X_3(s_-)$};
+ \node at (0,.16) {$X_3(0)$};
+ \node at (2.35,.16) {$X_3(s_+)$};
+ \draw[thick,->] (0,.6) arc (210:-115:.28 and .22);
+ \node[right] at (.45,.84) {$\theta\sim\theta+2\pi$};
+ \draw[dashed] (1.15,-.55)--(1.15,.62);
+ \node[below] at (1.15,-.55) {possible fixed locus};
+ \node[above] at (-2.4,.55) {regular fiber};
+\end{tikzpicture}
+\caption{A chosen circle presents the fourfold over the real moment value
+$s$. A regular $X_3(s)$ has a circle above each base point. The dashed
+position marks a possible degeneration, not a claim that every fiber is
+smooth or that the circle always collapses.}
+\label{VIIIr13-5-fig-family}
+\end{figure}
+
+The simplest moving threefold is the conifold quotient. Take four
+coordinates $A_1,A_2,B_1,B_2$ and the extra row
+\begin{equation}
+ q=(1,1,-1,-1),\qquad
+ s=|A_1|^2+|A_2|^2-|B_1|^2-|B_2|^2.
+ \label{VIIIr13-5-eq-conifold-row}
+\end{equation}
+At fixed positive $s$ the $A$ doublet cannot vanish, so its projective
+ratio describes an exceptional $\mathbb P^1$. At negative $s$, the $B$
+doublet instead gives the other small resolution. At $s=0$ the affine
+quotient contracts the curve. A D2-brane can move through these chambers
+because $s$ is its transverse scalar, rather than a fixed coupling of a
+single four-dimensional theory.
+At $s>0$, setting $B_1=B_2=0$ leaves
+$|A_1|^2+|A_2|^2=s$. Its three-sphere divided by the relative
+$U(1)$ is precisely the exceptional $\mathbb P^1$, with area
+proportional to $s$. For $s<0$ the same test with $A_1=A_2=0$
+produces the flopped curve from the $B$ doublet:
+\begin{equation}
+ s>0:\ B=0,\ [A_1:A_2]\in\mathbb P^1;
+ \qquad
+ s<0:\ A=0,\ [B_1:B_2]\in\mathbb P^1.
+ \label{VIIIr13-5-eq-two-chambers}
+\end{equation}
+The singular value $s=0$ is not a third smooth resolution.
+
+The augmented presentation depends on a genuinely integral circle. If
+$\theta$ shifted by $p\lambda$ instead of $\lambda$, gauge fixing it would
+leave a $\mathbb Z_{|p|}$ identification. Likewise, a nonprimitive charge
+row can hide a finite stabilizer. We therefore keep the primitive action
+explicit before interpreting the threefold family or its RR flux. The
+quiver vacuum calculation in Chapter~6 will meet the same integer
+lattice from the worldvolume side.
+For $p=3$, setting $\theta=0$ still permits
+$\lambda=0,2\pi/3,4\pi/3$. If a coordinate has unit $q$ charge,
+the last two transformations rotate it nontrivially, so the quotient
+is genuinely divided by $\mathbb Z_3$. If all $q_i$ shared a factor
+three, the action would not be effective and the residual group
+would need to be recomputed from the faithful lattice. This finite
+identification is invisible in the real moment equations. It will
+become the $\mathbb Z_k$ position quotient in the conifold example
+once the CS level fixes the angle shift.
+The real moment coordinate and the integral circle generator play
+different roles. A positive real rescaling of $s$ can amount to a
+change of symplectic units. Multiplying the circle generator by an
+integer changes the compact lattice and may change the finite
+quotient. One can rescale the horizontal axis in
+Figure~\ref{VIIIr13-5-fig-family}; one cannot replace a primitive
+circle by an ineffective multiple and keep the same bundle.
+
+\section{The circle remembers a two-form}
+\label{VIIIr13-5-sec-curvature}
+
+A varying family of threefolds does not yet determine CS levels. Those
+levels need the curvature of the circle over the threefold. On a patch where
+a charged coordinate $w$ is nonzero, put $\beta=\arg w$. For the local
+transformation $w\mapsto e^{-i\lambda}w$ and
+$\theta\mapsto\theta+p\lambda$, the real one-form
+\begin{equation}
+ \eta=d\theta+p\,d\beta,
+ \qquad \delta_\lambda\eta=p\,d\lambda-p\,d\lambda=0
+ \label{VIIIr13-5-eq-eta}
+\end{equation}
+is invariant. Different nonzero coordinates give different local angle
+charts. Their transition functions, rather than an everywhere-defined
+angle, describe the circle bundle.
+
+We use charge-normalized RR fields from the outset. If $C_1$ is the
+dimensionful IIA potential and $\mu_0$ is the D0 RR charge, set
+\begin{equation}
+ \mathcal C_1=\mu_0 C_1,\qquad
+ \mathcal F_2=d\mathcal C_1,\qquad
+ c_1(S^1)=\left[\frac{\mathcal F_2}{2\pi}\right]
+ \label{VIIIr13-5-eq-RR-normalization}
+\end{equation}
+on the free circle locus. A unit D0 couples to $\int\mathcal C_1$;
+consequently $\mathcal F_2/(2\pi)$ has integer periods on closed
+two-cycles there. The local IIA/M reduction identifies this Chern class
+with RR two-form flux. The reduction is a physical duality input; the
+integral pairing that follows is an ordinary bundle calculation.
+
+For a toric divisor $D_i=\{z_i=0\}$ and an oriented compact curve
+$C\subset X_3(s)$, a connection assembled from coordinate phases with
+integer coefficients $n_i$ has period
+\begin{equation}
+ \left[\frac{\mathcal F_2}{2\pi}\right]=\sum_i n_i[D_i],
+ \qquad f_C:=\int_C\frac{\mathcal F_2}{2\pi}
+       =\sum_i n_i(D_i\cdot C).
+ \label{VIIIr13-5-eq-divisor-pairing}
+\end{equation}
+The intersection is signed. It must be evaluated in the chosen chamber
+and curve orientation. In a patch description, $d(d\arg w)$ has a
+$2\pi$ distributional contribution at $w=0$; globally the transition
+functions make that contribution a divisor class. A local exact form
+does not make the class globally exact.
+For example, cover $C\simeq\mathbb P^1$ by north and south patches
+whose circle angles differ on the equator by winding $n\varphi$.
+Integrating the local curvatures and keeping the opposite boundary
+orientations gives
+\begin{equation}
+ \frac{1}{2\pi}\int_C\mathcal F_2
+   =\frac{1}{2\pi}\int_{\rm equator}
+      (\mathcal C_{1,N}-\mathcal C_{1,S})=n.
+ \label{VIIIr13-5-eq-patch-period}
+\end{equation}
+The construction has no global $\mathcal C_1$ when $n\ne0$.
+Applying Stokes' theorem once to the entire closed $C$ with such a
+fictitious potential would incorrectly set the period to zero.
+Locally, $d\arg w$ has zero ordinary exterior derivative wherever
+$w\ne0$. On overlapping patches, however, the two angles can differ
+by a winding function. The transition $e^{in\varphi}$ cannot be
+removed by one continuous gauge choice on the sphere when $n\ne0$.
+The period measures this global obstruction, which the toric
+description records as a divisor intersection in
+\eqref{VIIIr13-5-eq-divisor-pairing}.
+An explicit free bundle makes the point concrete. Use polar angles
+$(\vartheta,\varphi)$ on a positively oriented $S^2$, and choose
+local normalized connections
+\begin{equation}
+ \mathcal C_{1,N}=\frac n2(1-\cos\vartheta)d\varphi,
+ \qquad
+ \mathcal C_{1,S}=-\frac n2(1+\cos\vartheta)d\varphi.
+ \label{VIIIr13-5-eq-monopole-patches}
+\end{equation}
+The north form is regular near $\vartheta=0$, the south form near
+$\vartheta=\pi$, and on the overlap they differ by $n\,d\varphi$.
+Their common curvature is
+\begin{equation}
+ \mathcal F_2=\frac n2\sin\vartheta\,
+          d\vartheta\wedge d\varphi,
+ \qquad \int_{S^2}\frac{\mathcal F_2}{2\pi}=n.
+ \label{VIIIr13-5-eq-monopole-period}
+\end{equation}
+For every point of the base sphere the fiber is an honest circle;
+there is no D6 locus on this sphere. The same unit bundle can occur
+as the boundary of a region containing the fixed orbit in
+\eqref{VIIIr13-5-eq-C2-model}. The distinction is whether the
+circle action extends freely through the interior, not whether its
+boundary Chern number happens to vanish.
+
+There are two geometrically different reasons for a nonzero flux
+integral. First, a free circle bundle may twist over a compact curve;
+its first Chern class is nonzero although no orbit collapses. Second, the
+circle may actually have a fixed locus. Only the latter has the local
+Kaluza--Klein monopole behavior that reduces to a D6 source. One can see
+this distinction without invoking a full brane construction. Consider
+\begin{equation}
+ (u,v)\mapsto(e^{i\lambda}u,e^{-i\lambda}v),
+ \qquad z=uv,\quad s=|u|^2-|v|^2.
+ \label{VIIIr13-5-eq-C2-model}
+\end{equation}
+The orbit-space coordinates $(\Re z,\Im z,s)$ range over $\mathbb R^3$.
+For $(z,s)\ne(0,0)$ at least one of $u,v$ is nonzero, and the orbit is
+free. At $u=v=0$, the whole circle fixes the point. Over a small sphere
+linking the origin in the orbit space, the circle is the Hopf bundle, with
+one unit of first Chern number after choosing its orientation.
+The preimage of that linking sphere is a three-sphere, rather than
+$S^2\times S^1$. Moving the sphere without crossing the origin
+leaves its period unchanged; shrinking it through the origin meets
+the degeneration. A compact curve in a region where the circle is
+everywhere free can carry a nonzero period without this local magnetic
+source.
+One can verify the orbit-space claim directly. With
+$a=|u|^2$ and $b=|v|^2$, the invariants obey $ab=|z|^2$ and
+$a-b=s$. Thus
+\begin{equation}
+ a=\frac{s+\sqrt{s^2+4|z|^2}}{2},\qquad
+ b=\frac{-s+\sqrt{s^2+4|z|^2}}{2}.
+ \label{VIIIr13-5-eq-orbit-inverse}
+\end{equation}
+Both are nonnegative for every $(z,s)$, and their phases are unique
+up to the circle action away from the origin. At $(z,s)=(0,0)$,
+$a=b=0$, so the stabilizer jumps from trivial to the whole circle.
+On a small sphere $|u|^2+|v|^2=\varepsilon^2$ in $\mathbb C^2$,
+the same circle action has no fixed point. Its orbit space is a
+two-sphere. The north chart may use the phase of $u$ to fix the
+circle, while the south chart uses the phase of $v$; on their
+overlap the two gauge choices differ by one full winding. This is
+the elementary clutching construction of the Hopf bundle. It
+calculates the unit period in \eqref{VIIIr13-5-eq-link} without
+assuming it from a D6-brane label. The D6 interpretation then uses
+the IIA reduction of precisely this local fixed-circle geometry.
+\begin{equation}
+ \int_{S^2_{\rm link}}\frac{\mathcal F_2}{2\pi}=+1,
+ \qquad d\mathcal F_2=2\pi\,\delta_{\rm fixed}
+ \quad\hbox{in the local transverse model}.
+ \label{VIIIr13-5-eq-link}
+\end{equation}
+Here the delta form indicates the magnetic source after extending across
+the fixed locus. Reversing the circle orientation changes both signs.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=Latex,scale=.87]
+ \node[font=\bfseries] at (-3.1,1.45) {free bundle};
+ \draw[thick] (-3.1,.65) ellipse (.85 and .22);
+ \draw[thick] (-3.1,-.05) ellipse (.85 and .22);
+ \draw[->,thick] (-2.27,.65) arc (0:220:.18 and .13);
+ \node[align=center] at (-3.1,-.85) {$c_1\ne0$ can hold\\without a fixed orbit};
+ \node[font=\bfseries] at (2,1.9) {collapsing circle};
+ \draw[thick,->] (2,-.75)--(2,1.05) node[above] {$s$};
+ \draw[thick,->] (1,-.1)--(3,-.1) node[right] {$\Re z$};
+ \draw[thick] (2,.05) circle (.65);
+ \fill (2,.05) circle (.055);
+ \node at (3.75,.8) {$S^2_{\rm link}$};
+ \node at (3.75,-.72) {fixed orbit $\to$ D6};
+ \node at (2,-1.55) {$\int_{S^2}\mathcal F_2/(2\pi)=+1$};
+\end{tikzpicture}
+\caption{A twisted free circle and a collapsing circle are different
+situations. The right panel is the local $(z,s)$ orbit space of
+\eqref{VIIIr13-5-eq-C2-model}; its linking sphere detects a D6 magnetic
+source. Both panels use the same positive circle orientation.}
+\label{VIIIr13-5-fig-free-fixed}
+\end{figure}
+
+The D6 interpretation requires the stated local smooth reduction near
+the primitive fixed orbit. A nonzero divisor pairing elsewhere does not
+diagnose a D6-brane. Chapter~8 will use actual D6 loci to introduce
+flavors and their quantum monopole relations. Here the immediate job of
+$f_C$ is to determine the CS term of a brane wrapped on $C$.
+
+\section{Why RR flux writes a Chern--Simons level}
+\label{VIIIr13-5-sec-WZ}
+
+A fractional D2-brane can carry D4 charge on a compact curve in the
+threefold. Put a positively oriented D4 on $M_3\times C$ with
+$M_3=\mathbb R^{2,1}$ locally. In the book convention $D=d+iA$ and the
+Hermitian fundamental-trace CS form is
+\begin{equation}
+ \omega_3(A)=\operatorname{Tr}_{\rm f}
+       \left(A\,dA+\frac{2i}{3}A^3\right),
+ \qquad d\omega_3(A)=\operatorname{Tr}_{\rm f}(F\wedge F).
+ \label{VIIIr13-5-eq-omega}
+\end{equation}
+This equation fixes the cubic sign. A change to anti-Hermitian gauge
+fields requires a correlated change of convention; changing the cubic
+term alone would spoil the transgression identity.
+For a single $U(1)$ factor the cubic term vanishes and
+$\omega_3=A\wedge dA$. The full expression is needed for a stack
+of fractional branes, where the worldvolume connection is matrix
+valued. The fundamental trace is the same trace used to state the
+book's integer bare level. A different trace normalization would
+rescale the numerical coefficient that one reads from the WZ term.
+The sign of a level also depends on the orientation of $M_3$;
+throughout the calculation that orientation is held fixed while
+wrapped-brane charge or curve flux is varied.
+
+The relevant D4 Wess--Zumino term is second order in its gauge field.
+With $B=0$ and the RR charge convention
+$\mu_p=(2\pi)^{-p}\alpha'^{-(p+1)/2}$, its coefficient is
+\begin{equation}
+ S_{\rm WZ}\supset
+ \frac{\mu_4(2\pi\alpha')^2}{2}
+ \int_{M_3\times C} C_1\wedge\operatorname{Tr}_{\rm f}(F\wedge F),
+ \qquad
+ \frac{\mu_4(2\pi\alpha')^2}{2\mu_0}=\frac{1}{8\pi^2}.
+ \label{VIIIr13-5-eq-WZ-coefficient}
+\end{equation}
+The factor $1/2$ from the exponential and the $2\pi$ normalization are
+both needed. Omitting the former would double the level. The brane
+tension is $\mu_4/g_s$, but the RR WZ charge in this expression is
+$\mu_4$.
+Substitution shows every factor explicitly:
+\begin{equation}
+ \mu_4=\frac{1}{(2\pi)^4\alpha'^{5/2}},\qquad
+ \mu_0=\alpha'^{-1/2},\qquad
+ \frac{\mu_4(2\pi\alpha')^2}{2\mu_0}
+ =\frac{1}{2(2\pi)^2}.
+ \label{VIIIr13-5-eq-WZ-arithmetic}
+\end{equation}
+The last expression is $1/(8\pi^2)$. A bare integer period for the
+dimensionful $dC_1$ would conceal the D0 normalization and obscure
+this result.
+The book quotes the bare ultraviolet level in the action
+$K\omega_3/(4\pi)$. A quantum effective level can change when
+massive fermions are integrated out. Such a shift depends on a
+specified spectrum and regulator; it does not change the classical
+RR period in \eqref{VIIIr13-5-eq-RR-normalization}. This distinction
+becomes useful when D6 fixed loci add charged flavors. We calculate
+the WZ-induced bare term here and leave the flavored effective theory
+to Chapter~8.
+
+One must interpret the five-dimensional term globally. On a nontrivial
+RR bundle, $\mathcal C_1$ cannot be chosen everywhere on $C$; also a
+purely external $F\wedge F$ vanishes pointwise on a three-manifold.
+The level arises from WZ descent on overlapping patches, or from a
+four-dimensional extension of the external gauge field. In that
+extension the transgression is
+\begin{equation}
+ S_{\rm WZ}\rightsquigarrow
+ \frac{1}{8\pi^2}\int_{M_3\times C}
+      \mathcal F_2\wedge\omega_3(A)
+ =\frac{1}{4\pi}\left(\int_C\frac{\mathcal F_2}{2\pi}\right)
+      \int_{M_3}\omega_3(A).
+ \label{VIIIr13-5-eq-descent}
+\end{equation}
+The arrow denotes the globally defined descended coupling, with the
+extension ambiguity fixed modulo the quantized CS action. It is not a
+global integration by parts using an everywhere-defined RR potential.
+Equivalently, choose a spin-compatible four-dimensional filling $W_4$
+of the external $M_3$ and extend the gauge connection. This uses the
+spin Chern--Simons prescription appropriate to the fermionic brane theory. The integral of $\operatorname{Tr}F^2$
+over $W_4$ records the difference of boundary CS forms. Changing the
+spin-compatible extension changes the phase by an integer multiple of
+$2\pi$ under the stated flux and gauge quantization. Arbitrary oriented
+fillings are insufficient: at odd abelian level an odd self-intersection
+of an integral first Chern class would instead produce a $\pi$ ambiguity. This is why the coefficient
+is an integer level instead of a freely chosen real coupling.
+In this language the descended topological expression is
+\begin{equation}
+ \frac{1}{8\pi^2}
+   \int_{C\times W_4}\mathcal F_2\wedge
+        \operatorname{Tr}_{\rm f}(F\wedge F)
+ =\frac{f_C}{4\pi}\int_{W_4}
+        \operatorname{Tr}_{\rm f}(F\wedge F).
+ \label{VIIIr13-5-eq-four-extension}
+\end{equation}
+Its boundary variation is $f_C\omega_3/(4\pi)$. This expression
+does not require a globally defined $\mathcal C_1$ on $C$, and the
+four-dimensional field strength is allowed to have a nonzero square.
+It makes explicit which two separate dimensional operations were
+compressed into the three-dimensional CS term: first integrate RR
+flux over the internal curve, then take the boundary transgression
+of the gauge characteristic form.
+The two-dimensional flux and three-dimensional CS form also carry
+independent orientations. Reversing $C$ flips $f_C$ with its class
+held fixed; reversing $M_3$ flips $\int\omega_3$. We fix $M_3$
+once and use the complex orientation of each curve. A source
+formula with suppressed orientations cannot then decide by itself
+which ordered node has $+k$.
+For positive wrapped D4 orientation we therefore read the integer bare
+level
+\begin{equation}
+ K_C=\int_C\frac{\mathcal F_2}{2\pi}.
+ \label{VIIIr13-5-eq-level}
+\end{equation}
+An anti-D4 on the same oriented $C$ has level $-K_C$. A pure D2 charge
+does not contribute to this $\mathcal F_2$ pairing. Thus a D4 and
+anti-D4 with $f_C=n$ have ordered levels $(n,-n)$, even when one of the
+two constituents also carries a pointlike D2 charge.
+For a curve of period $-4$, the positive D4 receives $-4$ and the
+anti-D4 receives $+4$. Placing the anti-D4 at the first node gives
+$(+4,-4)$. Reversing the curve orientation together with the
+wrapping charge preserves the physical pairing; reversing only one
+changes its sign.
+This distinction is useful in quiver examples because node labels are
+ordered by the actual constituents. A relabeling of nodes exchanges
+the ordered pair, while a reversal of the RR class changes both
+levels without relabeling. The operations may produce similar-looking
+vectors, but they act differently on the geometric dictionary.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=Latex,scale=.85]
+ \node[draw,rounded corners,align=center] (flux) at (-4.4,-.3)
+  {oriented $C$\\RR period $n$};
+ \node[draw,rounded corners,align=center] (d4) at (-.6,.55)
+  {D4 on $C$\\$K=+n$};
+ \node[draw,rounded corners,align=center] (anti) at (-.6,-1.1)
+  {anti-D4 on $C$\\$K=-n$};
+ \node[draw,rounded corners] (cs) at (3,-.3)
+  {$\displaystyle\frac{K}{4\pi}\int_{M_3}\omega_3(A)$};
+ \draw[->,thick] (flux)--(d4);
+ \draw[->,thick] (flux)--(anti);
+ \draw[->] (d4)--(cs);
+ \draw[->] (anti)--(cs);
+\end{tikzpicture}
+\caption{The same oriented two-form period pairs with opposite wrapped
+D4 charges. The WZ descent fixes each CS coefficient; the drawing does
+not determine infrared dynamics.}
+\label{VIIIr13-5-fig-WZ}
+\end{figure}
+
+More generally write the charges of a chosen fractional basis as
+\begin{equation}
+ \Delta_\alpha=c_\alpha[\mathrm{pt}]
+       +\sum_Cm_{\alpha C}[C]+\sum_Dh_{\alpha D}[D].
+ \label{VIIIr13-5-eq-fractional}
+\end{equation}
+For the D4 component under the present hypotheses the pairing is
+\begin{equation}
+ K_\alpha^{(2)}=\sum_Cm_{\alpha C}f_C,
+ \qquad f_C=\int_C\frac{\mathcal F_2}{2\pi}.
+ \label{VIIIr13-5-eq-level-matrix}
+\end{equation}
+Wrapped D6 charge may contribute through independently normalized
+four-form flux. Nonzero $B$, curvature and Freed--Witten shifts, and
+Romans mass also require their own treatment. Equation
+\eqref{VIIIr13-5-eq-level-matrix} is the exact two-form contribution
+under the declared local assumptions; it is not a general all-flux
+formula.
+The superscript $(2)$ names the two-form contribution. If a constituent
+has D6 charge $h_{\alpha D}[D]$, its higher-form pairing must be
+normalized and included before the full $K_\alpha$ is quoted. A
+background $B$ field can also shift induced lower-dimensional charges.
+These effects are not hidden inside $c_\alpha$: pointlike D2 charge
+does not enter the $\mathcal F_2$ term in
+\eqref{VIIIr13-5-eq-level-matrix}.
+
+If a regular D2 is a combination $[\mathrm{pt}]=\sum_\alpha
+n_\alpha\Delta_\alpha$, cancellation of its wrapped charges gives
+\begin{equation}
+ \sum_\alpha n_\alpha m_{\alpha C}=0,
+ \qquad \sum_\alpha n_\alpha K_\alpha^{(2)}=0.
+ \label{VIIIr13-5-eq-regular-sum}
+\end{equation}
+The multiplicities $n_\alpha$ and the individual D2 charges
+$c_\alpha$ are different numbers. In examples with all $n_\alpha=1$,
+the second relation becomes an ordinary sum of levels. It does not
+justify an unweighted sum in an arbitrary fractional basis. We use the
+no-$F_0$ regular-brane pairing in the two examples below.
+The distinction can be tested with a hypothetical two-constituent
+charge basis. Suppose one regular D2 contains two copies of
+$\Delta_1$ and one copy of $\Delta_2$, and their D4 charges on a
+single oriented curve are $m_1=1$, $m_2=-2$. Then
+\begin{equation}
+ 2m_1+m_2=0,
+ \qquad (K_1^{(2)},K_2^{(2)})=(f_C,-2f_C),
+ \qquad 2K_1^{(2)}+K_2^{(2)}=0.
+ \label{VIIIr13-5-eq-multiplicity-example}
+\end{equation}
+The unweighted sum is $-f_C$ and need not vanish. This elementary
+example prevents a statement valid for unit-multiplicity regular
+branes from being promoted to an arbitrary fractional basis. It
+also shows why $n_1=2$ is not a claim that $\Delta_1$ itself has
+twice the pointlike D2 charge: multiplicity in the regular-brane
+combination and the coefficient $c_1$ in an individual charge class
+answer different questions.
+
+\section{From FI slope to the missing circle coordinate}
+\label{VIIIr13-5-sec-FI}
+
+The WZ calculation supplies integers, but the D2 still has to move
+through the family $X_3(s)$. On a connected geometric branch of a
+three-dimensional $\mathcal N=2$ quiver, an occupied bifundamental
+joining nodes $\alpha$ and $\beta$ contributes a nonnegative term
+\begin{equation}
+ V_{\alpha\beta}\supset
+ |\phi_{\alpha\beta}|^2(\sigma_\alpha-\sigma_\beta)^2,
+ \qquad \phi_{\alpha\beta}\ne0
+ \ \Longrightarrow\ \sigma_\alpha=\sigma_\beta=s.
+ \label{VIIIr13-5-eq-sigma}
+\end{equation}
+Connectivity propagates this equality across the populated support.
+It is a branch statement, not an identity on every component of the
+vacuum space.
+For three nodes with nonzero arrows $1\to2$ and $2\to3$, the two
+positive terms separately force $\sigma_1=\sigma_2$ and
+$\sigma_2=\sigma_3$. If the second arrow vanishes on another
+component, this conclusion need not hold there. The common scalar
+belongs to the connected brane-position component.
+
+The supersymmetric completion of each bare CS term includes a
+$K_\alpha D_\alpha\sigma_\alpha$ coupling. In the source FI
+normalization, eliminating the auxiliary fields on this branch yields
+\begin{equation}
+ r_\alpha=K_\alpha s+r_\alpha^{(0)},
+ \qquad \sum_\alpha n_\alpha K_\alpha=0
+ \quad\hbox{for the specified regular D2}.
+ \label{VIIIr13-5-eq-FI-line}
+\end{equation}
+The constants $r_\alpha^{(0)}$ select a reference chamber. With them
+set to zero, moving the common scalar $s$ moves the D-term levels
+along the ray selected by the RR periods. The slope is therefore the
+worldvolume expression of the circle-family geometry.
+Multiplying the node equations by regular-brane multiplicities and
+summing eliminates the $s$-dependent part by
+\eqref{VIIIr13-5-eq-regular-sum}. Thus the center-of-mass regular D2
+does not acquire a spurious FI force. For two unit-multiplicity nodes,
+the levels $(k,-k)$ give
+\begin{equation}
+ (r_1,r_2)=(ks,-ks),\qquad r_1+r_2=0,
+ \qquad r_1-r_2=2ks.
+ \label{VIIIr13-5-eq-two-node-FI}
+\end{equation}
+The last factor of two belongs to this particular relative variable;
+the conifold equation below uses its directly normalized moment level.
+
+The angular coordinate is more delicate because the compact gauge
+group remembers finite quotients. In the two-node case retain the full
+$U(1)_1\times U(1)_2$ and choose the unimodular basis
+\begin{equation}
+ b=A_1-A_2,\qquad c=A_2,
+ \qquad
+ \begin{pmatrix}A_1\\A_2\end{pmatrix}
+ =\begin{pmatrix}1&1\\0&1\end{pmatrix}
+ \begin{pmatrix}b\\c\end{pmatrix}.
+ \label{VIIIr13-5-eq-primitive-basis}
+\end{equation}
+Its determinant is one, so integral flux sectors are preserved. For
+ordered levels $(k,-k)$ the symmetric CS matrix becomes
+\begin{equation}
+ \begin{pmatrix}1&0\\1&1\end{pmatrix}
+ \begin{pmatrix}k&0\\0&-k\end{pmatrix}
+ \begin{pmatrix}1&1\\0&1\end{pmatrix}
+ =\begin{pmatrix}k&k\\k&0\end{pmatrix},
+ \qquad
+ S_{\rm CS}=\frac{k}{4\pi}\int b\,db+
+                 \frac{k}{2\pi}\int b\,dc.
+ \label{VIIIr13-5-eq-BF}
+\end{equation}
+The $c$ field is the primitive common connection. A half-sum or a
+nonprimitive diagonal shortcut would change the integral lattice and
+could lose the finite $\mathbb Z_k$ action.
+For example, the symmetric variables $b'=A_1-A_2$ and
+$c'=A_1+A_2$ have determinant two relative to the original
+connections. They cover only a sublattice unless an additional parity
+condition is imposed on flux sectors. A Lie-algebra calculation can
+miss this while still reproducing a local BF term. The unimodular
+choice in \eqref{VIIIr13-5-eq-primitive-basis} avoids that loss.
+
+Dualize $c$ by replacing $dc$ with an independent integral-period
+two-form $f$ and imposing its Bianchi identity with a scalar
+$\tau\sim\tau+2\pi$. Locally the first-order terms and their equation
+are
+\begin{equation}
+S_{\rm first}=\frac{k}{2\pi}\int b\wedge f
+       +\frac{1}{2\pi}\int\tau\,df,
+ \qquad kb=d\tau.
+ \label{VIIIr13-5-eq-dualize}
+\end{equation}
+The local equation follows by integrating the $\tau df$ term once
+on a patch and varying $f$. Its global use requires the compact
+period of $\tau$ and the integral flux lattice of $c$. A real,
+noncompact Lagrange multiplier would impose the same differential
+equation but would fail to identify the discrete gauge transformations
+that survive after $\tau$ is fixed. Conversely, retaining only a
+discrete quotient without the equation $kb=d\tau$ would lose the
+continuous angular coordinate paired with $s$.
+The relation has a simple test on a closed loop $\gamma$ in a local
+region with no insertion. If the compact scalar winds $m$ times,
+then
+\begin{equation}
+ \oint_\gamma d\tau=2\pi m,
+ \qquad \oint_\gamma b=\frac{2\pi m}{k}.
+ \label{VIIIr13-5-eq-dual-winding}
+\end{equation}
+Thus a full turn of the scalar corresponds locally to a fraction of
+the relative gauge holonomy when $k>1$. The statement is local
+because nontrivial bundles, monopole insertions and global flux
+sectors require the complete compact treatment of the theory.
+For the present one-brane geometric branch, it already reveals why
+the angle cannot simply be discarded after imposing the D-term
+equation. It carries precisely the periodic information needed to
+restore the fourth complex direction.
+With $b\mapsto b-d\lambda$, the constraint is invariant when
+\begin{equation}
+ \tau\mapsto\tau-k\lambda,
+ \qquad \tau=0\ \Longrightarrow\ 
+ \lambda=\frac{2\pi j}{k}\pmod{2\pi}.
+ \label{VIIIr13-5-eq-residual}
+\end{equation}
+For $k=1$ no finite group remains. For $k=3$, the three values
+$j=0,1,2$ produce a $\mathbb Z_3$ action on the chiral coordinates.
+If a matter field has relative charge one, the $j$th transformation
+multiplies it by $e^{2\pi i j/k}$; a charge-minus-one field gets the
+inverse phase. For a faithful matter representation these are $k$
+distinct identifications. At $k=3$ they act as
+\begin{equation}
+ (A,B)\mapsto(\zeta^j A,\zeta^{-j}B),
+ \qquad \zeta=e^{2\pi i/3},\quad j=0,1,2.
+ \label{VIIIr13-5-eq-k3}
+\end{equation}
+The source angle used for the conifold circle below transforms with
+the opposite sign: $\theta_{\rm AG}=-\tau$ after matching matter
+gauge conventions. The two descriptions therefore recover one
+compact angular direction, while $s$ supplies its real partner.
+At $k=1$, the residual transformation in
+\eqref{VIIIr13-5-eq-residual} is the identity, so the four complex
+position coordinates are unrestricted by a finite group. At $k=3$,
+the generator rotates each $A$ by $e^{2\pi i/3}$ and each $B$ by
+its inverse. These two calculations use the same primitive gauge
+basis; the difference is entirely in the integer BF coefficient.
+If one kept only the local equation for $s$, both cases would look
+like a four-complex-dimensional family. Their coordinate rings
+differ because the compact scalar is identified differently.
+The sign map is a coordinate statement, not a claim that the two
+formulas for a local connection have the same literal appearance.
+In the book gauge convention the relative field transforms as
+$b\mapsto b-d\lambda$, and $\tau$ transforms by $-k\lambda$.
+In the source's conifold phase convention $B_1$ has charge minus one
+and its angle transforms by $-\lambda$; the corresponding source
+angle transforms by $+k\lambda$. Thus $\theta_{\rm AG}=-\tau$
+is forced by the paired transformations. The next section checks
+the actual invariant real one-form, including its sign.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=Latex,scale=.82]
+ \node[draw,rounded corners,align=center,minimum width=2.3cm] (one) at (-4,0)
+ {$U(1)_1\times U(1)_2$\\$K=(k,-k)$};
+ \node[draw,rounded corners,align=center,minimum width=2.3cm] (two) at (0,0)
+ {$b=A_1-A_2$\\$c=A_2$};
+ \node[draw,rounded corners,align=center,minimum width=2.3cm] (three) at (4,0)
+ {$kb=d\tau$\\$\tau\sim\tau+2\pi$};
+ \draw[->,thick] (one)--(two);
+ \draw[->,thick] (two)--(three);
+ \node at (0,-1) {$s\text{ moves }X_3(s),\qquad\tau\text{ leaves }\mathbb Z_k$};
+\end{tikzpicture}
+\caption{The FI motion and the dual circle use the same ordered level
+pair. The original two compact gauge factors remain explicit until the
+integer basis is fixed.}
+\label{VIIIr13-5-fig-FI-circle}
+\end{figure}
+
+These steps are the local classical mechanism. They do not, on their
+own, establish an infrared fixed point or identify the metric of the
+full M2 moduli space. Chapter~6 proves the corresponding compact
+quotient in a broader class of quivers, including conditions on the
+F-term component and the populated vacuum branch.
+
+\section{The conifold calculation returns ABJM}
+\label{VIIIr13-5-sec-conifold}
+
+We can now run the entire chain for one compact curve. The conifold
+threefold has relative charges $q=(1,1,-1,-1)$ on
+$(A_1,A_2,B_1,B_2)$. Its four basic invariant monomials are
+\begin{equation}
+ x=A_1B_1,\qquad y=A_2B_2,\qquad
+ u=A_1B_2,\qquad v=A_2B_1,
+ \qquad xy=uv.
+ \label{VIIIr13-5-eq-conifold-ring}
+\end{equation}
+At $s=0$, the coordinate ring is
+$\mathbb C[x,y,u,v]/(xy-uv)$, a complex threefold singularity. For
+$s>0$ the two $A$ coordinates cannot vanish together and define
+$[A_1:A_2]\in\mathbb P^1$. The $B$ coordinates have charge $-1$,
+so each is a fiber coordinate of $\mathcal O(-1)$ over this curve:
+\begin{equation}
+ X_3(s>0)=\operatorname{Tot}
+       \bigl(\mathcal O(-1)\oplus\mathcal O(-1)
+                    \longrightarrow\mathbb P^1\bigr).
+ \label{VIIIr13-5-eq-resolution}
+\end{equation}
+The two small resolutions exchange the roles of $A$ and $B$ across
+$s=0$. Their complex affine cone is the same, while their K\"ahler
+chambers differ.
+The invariant relation follows from the rank-one matrix
+\begin{equation}
+ M=\begin{pmatrix}A_1B_1&A_1B_2\\A_2B_1&A_2B_2\end{pmatrix},
+ \qquad \det M=xy-uv=0.
+ \label{VIIIr13-5-eq-conifold-matrix}
+\end{equation}
+Conversely, a nonzero rank-one matrix factors as an $A$ column times
+a $B$ row, uniquely up to their relative $\mathbb C^*$ scaling.
+The affine relation captures the generic complex quotient, while
+the real moment value chooses the K\"ahler resolution. This is why
+the exceptional curve used in the flux calculation belongs to the
+chosen positive chamber.
+
+Let $C=\mathbb P^1$ in the positive chamber, oriented by its complex
+structure. The divisor $D_{B_1}=\{B_1=0\}$ restricts to a section of
+$\mathcal O(-1)$ on $C$. Hence
+\begin{equation}
+ D_{B_1}\cdot C=\deg\mathcal O(-1)=-1,
+ \qquad \left[\frac{\mathcal F_2}{2\pi}\right]
+              =k[D_{B_1}],\quad k>0.
+ \label{VIIIr13-5-eq-B-intersection}
+\end{equation}
+The circle orientation and this divisor choice are physical input to
+the local reduction. Their signed period is not $+k$:
+\begin{equation}
+ f_C=\int_C\frac{\mathcal F_2}{2\pi}
+       =k(D_{B_1}\cdot C)=-k.
+ \label{VIIIr13-5-eq-conifold-period}
+\end{equation}
+This minus sign is the point of carrying the curve orientation through
+the derivation. If the RR flux were chosen with the opposite class while
+the fractional basis stayed fixed, the ordered levels would reverse.
+The line-bundle degree can be checked in two patches. On $A_1\ne0$
+use $t=A_2/A_1$, while on $A_2\ne0$ use $t'=1/t$.
+The $B_1$ fiber coordinate transforms with one inverse power of the
+base transition, the defining transition of $\mathcal O(-1)$.
+Thus its restriction to $C$ has degree $-1$. The intersection was
+computed from the resolution, not chosen to obtain a desired CS sign.
+More explicitly, choose gauge-invariant fiber coordinates
+$p=A_1B_1$, $q=A_1B_2$ on the first chart. On the second chart use
+$p'=A_2B_1$, $q'=A_2B_2$. Over their overlap,
+\begin{equation}
+ t'=t^{-1},\qquad p'=t p,\qquad q'=t q.
+ \label{VIIIr13-5-eq-conifold-transition}
+\end{equation}
+The zero section is $p=q=0$ in the first chart and $p'=q'=0$
+in the second. The locus $B_1=0$ is $p=0$ or $p'=0$;
+restricting its associated line bundle to that zero section gives
+the degree in \eqref{VIIIr13-5-eq-B-intersection}. The
+coordinate relation also shows why the fiber divisor is a legitimate
+geometric object even though the homogeneous field $B_1$ itself is
+not a gauge-invariant function on the quotient.
+
+The specified fractional classes are
+\begin{equation}
+ \Delta_1=[\mathrm{pt}]-[C],\qquad
+ \Delta_2=[C],\qquad
+ \Delta_1+\Delta_2=[\mathrm{pt}].
+ \label{VIIIr13-5-eq-conifold-classes}
+\end{equation}
+The first constituent contains an anti-D4 on $C$ and one unit of D2
+charge; the second contains a D4. Their $\mathcal F_2$ pairings are
+therefore
+\begin{equation}
+ (K_1,K_2)=(-f_C,+f_C)=(k,-k).
+ \label{VIIIr13-5-eq-ABJM-levels}
+\end{equation}
+This is an ordered statement: node 1 has bare level $+k$. The D2
+charge in $\Delta_1$ makes the sum a regular brane but does not change
+either level in the present two-form WZ calculation.
+The charge computation can be displayed as a one-row matrix
+multiplication. In the ordered basis $(\Delta_1,\Delta_2)$,
+the D4 charge vector on $C$ is $(-1,+1)$, so
+\begin{equation}
+ \begin{pmatrix}K_1\\K_2\end{pmatrix}
+ =\begin{pmatrix}-1\\+1\end{pmatrix}f_C
+ =\begin{pmatrix}-1\\+1\end{pmatrix}(-k).
+ \label{VIIIr13-5-eq-conifold-matrix-pairing}
+\end{equation}
+The regular-brane multiplicities are $(1,1)$, and their sum
+annihilates the D4 vector. This explains the zero-sum levels from
+brane charge cancellation rather than imposing them as a separate
+quiver rule.
+
+For clarity, we can see the same sign in an angular patch. Put
+$\beta=\arg B_1$ where $B_1\ne0$. The source's local circle action
+may be written
+\begin{equation}
+ B_1\mapsto e^{-i\lambda}B_1,\qquad
+ \theta_{\rm AG}\mapsto\theta_{\rm AG}+k\lambda,
+ \qquad \eta=d\theta_{\rm AG}+k\,d\arg B_1.
+ \label{VIIIr13-5-eq-conifold-angle}
+\end{equation}
+Both shifts cancel in $\eta$. Its transition at $B_1=0$ gives
+$k[D_{B_1}]$, whose curve period is $-k$. With the book's dual scalar
+in \eqref{VIIIr13-5-eq-dualize}, the angle dictionary is
+\begin{equation}
+ \theta_{\rm AG}=-\tau,\qquad
+ \tau\mapsto\tau-k\lambda.
+ \label{VIIIr13-5-eq-angle-map}
+\end{equation}
+The real connection in \eqref{VIIIr13-5-eq-conifold-angle} is the
+quantity used here. A complex logarithmic expression with a different
+sign cannot be substituted for it without checking its gauge
+transformation and its real part.
+Indeed $\delta\beta=-\lambda$, so the two terms in $\eta$ change
+by $+k\,d\lambda$ and $-k\,d\lambda$. Their cancellation forces
+the plus sign in the real form. The divisor class is then fixed by
+the positively oriented angle around $B_1=0$ and the negative
+degree of the $B_1$ fiber on $C$.
+
+The D-term level now moves with the same $k$. In a convention where
+$s$ is the relative moment level, the one-brane branch obeys
+\begin{equation}
+ |A_1|^2+|A_2|^2-|B_1|^2-|B_2|^2=k s.
+ \label{VIIIr13-5-eq-conifold-FI}
+\end{equation}
+For each set of four chiral coordinates, this equation determines $s$.
+The connected relative gauge action can be absorbed by the periodic
+angle, leaving only its finite stabilizer. After fixing $\tau=0$ the
+remaining action is
+\begin{equation}
+ (A_1,A_2,B_1,B_2)
+  \sim(\zeta A_1,\zeta A_2,\zeta^{-1}B_1,\zeta^{-1}B_2),
+ \qquad \zeta^k=1.
+ \label{VIIIr13-5-eq-chiral-orbifold}
+\end{equation}
+At $k=1$ the quotient is $\mathbb C^4$. At $k=2$, $\zeta=-1$
+reverses the sign of all four coordinates. At $k=3$, the chiral chart
+has weights $(1,1,-1,-1)$, so its last two coordinates transform by
+$\zeta^{-1}$. These weights should not be called uniform in this
+complex chart.
+At $k=3$, the product $A_1B_1$ is invariant, whereas $A_1^2$
+and $B_1^2$ are not. For $k=2$, every quadratic monomial is
+invariant because the generator flips all four signs. These
+low-degree tests expose the finite quotient that a dimension count
+would miss. They also explain why the shorthand
+$\mathbb C^4/\mathbb Z_k$ needs a declared complex coordinate chart
+when $k>2$.
+At $k=3$, the chiral invariant ring admits both mixed bilinears
+$A_iB_j$ and pure cubic monomials in either the $A$ or $B$
+variables. The bilinears alone reproduce the conifold coordinate
+ring \eqref{VIIIr13-5-eq-conifold-ring}; the cubic invariants
+record the additional angular direction of the fourfold quotient.
+For instance,
+\begin{equation}
+ A_1^3,\quad B_1^3,\quad A_1B_1
+ \quad\hbox{are }\mathbb Z_3\hbox{-invariant},
+ \qquad (A_1^3)(B_1^3)=(A_1B_1)^3.
+ \label{VIIIr13-5-eq-k3-invariants}
+\end{equation}
+This relation is a small visible part of the fourfold coordinate
+ring. It illustrates why the quotient contains more information
+than the conifold base at one fixed $s$. It is not a substitute for
+an all-generator presentation of $\mathbb C^4/\mathbb Z_3$.
+
+The standard membrane position coordinates use the conjugate $B$
+variables. Define the real-scalar chart
+\begin{equation}
+ C=(A_1,A_2,B_1^\dagger,B_2^\dagger).
+ \label{VIIIr13-5-eq-C-chart}
+\end{equation}
+Complex conjugation turns the last two factors of
+\eqref{VIIIr13-5-eq-chiral-orbifold} into $\zeta$, so in this distinct
+complex-structure chart
+\begin{equation}
+ C^I\sim\zeta C^I,\qquad
+ \mathcal M_{N=1}^{\rm position}=\mathbb C^4/\mathbb Z_k.
+ \label{VIIIr13-5-eq-uniform-orbifold}
+\end{equation}
+The ordered levels and the one-brane position quotient agree with the
+ABJM construction of Chapters~2 and 3. Matching these
+quantities is a consistent local IIA/M picture. It is not, by itself,
+a proof of quantum equivalence or of supersymmetry enhancement.
+The change from $B_i$ to $B_i^\dagger$ is not a holomorphic change
+of the chiral coordinates. In the chiral chart the finite action
+preserves the evident $\mathcal N=2$ complex structure and has two
+positive and two negative weights. In the real scalar position
+chart the same group acts uniformly on four complex coordinates.
+Both descriptions concern one real eight-dimensional position space,
+but they organize its complex coordinates differently. In
+particular, calling the chiral action uniform would erase the very
+sign that the conifold divisor calculation supplied.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[>=Latex,scale=.82]
+ \draw[thick] (-3.1,0) circle (.57);
+ \node at (-3.1,0) {$C$};
+ \draw[thick,blue] (-3.82,-.87)--(-2.38,.87);
+ \node at (-3.1,1.2) {$D_{B_1}\cdot C=-1$};
+ \node at (-3.1,-1.25) {$f_C=-k$};
+ \node[draw,rounded corners,align=center] (first) at (1.3,.65)
+  {$\Delta_1=[\mathrm{pt}]-[C]$\\$K_1=+k$};
+ \node[draw,rounded corners,align=center] (second) at (1.3,-.7)
+  {$\Delta_2=[C]$\\$K_2=-k$};
+ \draw[->,thick] (-2.25,.2)--(first.west);
+ \draw[->,thick] (-2.25,-.2)--(second.west);
+\end{tikzpicture}
+\caption{Conifold divisor and brane pairing. The positive exceptional curve has negative intersection with
+the $B_1$ fiber divisor. The same oriented period $-k$ pairs with an
+anti-D4 and a D4 to give the ordered ABJM levels. The diagram records
+charges; the IR identification uses additional physical input.}
+\label{VIIIr13-5-fig-conifold}
+\end{figure}
+
+\section{Two curve periods test the construction}
+\label{VIIIr13-5-sec-SPP}
+
+Figure~\ref{VIIIr13-5-fig-conifold} summarizes the preceding one-curve calculation.
+The conifold has only one compact curve, so it cannot test whether the
+brane pairing keeps track of several independent periods. The suspended
+pinch point supplies two compact curve classes $C_1,C_2$ and three
+fractional constituents. This example has a narrower premise: we
+specify the oriented RR periods and derive their level pairing, but do
+not identify the supplied flux with the source's printed circle angle.
+
+Choose the fractional classes
+\begin{equation}
+ \Delta_1=[C_1],\qquad
+ \Delta_2=[C_2],\qquad
+ \Delta_3=[\mathrm{pt}]-[C_1]-[C_2],
+ \qquad \sum_{\alpha=1}^3\Delta_\alpha=[\mathrm{pt}].
+ \label{VIIIr13-5-eq-SPP-classes}
+\end{equation}
+For any supplied oriented period vector
+$f=(f_1,f_2)$, the two-form pairing has the integer matrix form
+\begin{equation}
+ \begin{pmatrix}K_1\\K_2\\K_3\end{pmatrix}
+ =\begin{pmatrix}1&0\\0&1\\-1&-1\end{pmatrix}
+  \begin{pmatrix}f_1\\f_2\end{pmatrix},
+ \qquad f_i=\int_{C_i}\frac{\mathcal F_2}{2\pi}.
+ \label{VIIIr13-5-eq-SPP-pairing}
+\end{equation}
+The first two rows ask separately for each curve period; the third
+uses the negative of both because $\Delta_3$ contains both anti-D4
+charges. For $f=(k,-k)$ the result is
+\begin{equation}
+ (K_1,K_2,K_3)=(k,-k,0),
+ \qquad K_1+K_2+K_3=0.
+ \label{VIIIr13-5-eq-SPP-levels}
+\end{equation}
+The vanishing unweighted sum holds because all three regular-brane
+multiplicities in \eqref{VIIIr13-5-eq-SPP-classes} are one. It is a
+special case of \eqref{VIIIr13-5-eq-regular-sum}.
+The full two-parameter form is instructive. If one changes only
+$f_1$ by one unit, the levels change by $(1,0,-1)$; if one changes
+only $f_2$, they change by $(0,1,-1)$. These are linearly
+independent deformations of the ordered level vector within the
+two-form pairing. At $f=(k,-k)$ they cancel in the third node,
+but the zero there does not mean that the third constituent carries
+no wrapped D4 charge. It carries minus one unit on each of the two
+curves, and its two induced contributions happen to cancel:
+\begin{equation}
+ K_3=-f_1-f_2=-k-(-k)=0.
+ \label{VIIIr13-5-eq-SPP-zero}
+\end{equation}
+This is a useful physical reason to keep the full charge vector
+instead of remembering only the numerical level zero.
+
+The abelian geometric component can be described by six homogeneous
+coordinates in the order
+$p=(a_1,a_2,b_1,b_2,B_1,B_2)$. They factor the quiver fields as
+\begin{equation}
+ A_1=a_1b_1,\quad A_2=a_2b_2,\quad
+ C_1^{\rm field}=a_1b_2,\quad C_2^{\rm field}=a_2b_1,
+ \quad \Phi=B_1B_2.
+ \label{VIIIr13-5-eq-SPP-factorization}
+\end{equation}
+We distinguish the fields $C_i^{\rm field}$ from the curve classes
+$C_i$. On this component the homogeneous charge rows are
+\begin{equation}
+ \begin{array}{c|rrrrrr}
+ &a_1&a_2&b_1&b_2&B_1&B_2\\ \hline
+ Q_1&1&-1&0&0&0&0\\
+ Q_2&0&1&-1&0&-1&1\\
+ Q_3&0&1&0&-1&1&-1\\
+ Q_{\rm aux}&-1&-1&1&1&0&0
+ \end{array}
+ \label{VIIIr13-5-eq-SPP-Q}
+\end{equation}
+Their sum is zero and their rank is three. At fixed chamber they
+therefore describe a threefold quotient of $\mathbb C^6$. The $Q_1$
+row moves along the FI line while the remaining zero-level continuous
+rows can be taken as
+\begin{equation}
+ H_1=Q_1+Q_2=(1,0,-1,0,-1,1),
+ \qquad H_2=Q_{\rm aux}=(-1,-1,1,1,0,0).
+ \label{VIIIr13-5-eq-SPP-H}
+\end{equation}
+At $k=1$ their quotient has complex dimension $6-2=4$. For $k>1$
+the stated source gauge leaves a $\mathbb Z_k$ action on
+$(a_1,a_2)$ with weights $(1,-1)$. The dimension count and finite
+action describe this specified geometric component; they do not
+classify every F-flat branch.
+It is useful to see how the row relation works before eliminating any
+variable. If $\rho_j=|p_j|^2$ in the displayed coordinate order, the
+four moment functions are
+\begin{equation}
+ \begin{aligned}
+ \mu_1&=\rho_{a_1}-\rho_{a_2},\\
+ \mu_2&=\rho_{a_2}-\rho_{b_1}-\rho_{B_1}+\rho_{B_2},\\
+ \mu_3&=\rho_{a_2}-\rho_{b_2}+\rho_{B_1}-\rho_{B_2},\\
+ \mu_{\rm aux}&=-\rho_{a_1}-\rho_{a_2}+\rho_{b_1}+\rho_{b_2}.
+ \end{aligned}
+ \label{VIIIr13-5-eq-SPP-moments-full}
+\end{equation}
+Adding the four lines gives zero for every point, not only on a
+solution. The independent moment levels must satisfy the same linear
+relation. This is why eliminating the auxiliary row without tracking
+its integer coefficients can change a divisor class.
+
+To verify the divisor periods, take the positive $r_1$ chamber where
+$a_1$ is nowhere zero. The integral reduced rows are
+\begin{equation}
+ R_1=Q_1+Q_{\rm aux}=(0,-2,1,1,0,0),
+ \qquad R_2=Q_2=(0,1,-1,0,-1,1).
+ \label{VIIIr13-5-eq-SPP-reduced}
+\end{equation}
+The first row gives the corrected reduced moment equation
+\begin{equation}
+ |b_1|^2+|b_2|^2-2|a_2|^2=r_1
+ \label{VIIIr13-5-eq-SPP-moment}
+\end{equation}
+after fixing $a_1$ in the chosen chamber. The factor two follows
+directly from the integral row and is needed for the correct divisor
+basis. In this reduced basis the divisor columns and curve pairings
+are
+\begin{equation}
+ \mu_1=r_1>0\quad\Longrightarrow\quad
+ |a_1|^2=r_1+|a_2|^2>0,
+ \qquad \mu_1+\mu_{\rm aux}
+   =-2|a_2|^2+|b_1|^2+|b_2|^2.
+ \label{VIIIr13-5-eq-SPP-eliminate}
+\end{equation}
+The calculation uses the actual nonvanishing of $a_1$, rather than
+declaring a coordinate to be one on a chamber where it could vanish.
+As a numerical check, take the six squared radii
+$(2,1,1,2,0,1)$. The four original moments are
+$(1,1,-2,0)$, and the reduced first moment is $1$.
+Replacing $-2|a_2|^2$ by $-|a_2|^2$ would give $2$ at the same
+point, so it is not an equivalent reduced row.
+\begin{equation}
+ \begin{array}{c|rr}
+ &C_1&C_2\\\hline
+ D_{a_1}&0&0\\
+ D_{b_1}&1&-1
+ \end{array},
+ \qquad
+ \left[\frac{\mathcal F_2}{2\pi}\right]
+       =k([D_{a_1}]+[D_{b_1}]).
+ \label{VIIIr13-5-eq-SPP-divisors}
+\end{equation}
+Here the flux class is supplied independently with its orientation.
+It yields
+\begin{equation}
+ \begin{pmatrix}f_1\\f_2\end{pmatrix}
+ =\begin{pmatrix}0&1\\0&-1\end{pmatrix}
+   \begin{pmatrix}k\\k\end{pmatrix}
+ =\begin{pmatrix}k\\-k\end{pmatrix}.
+ \label{VIIIr13-5-eq-SPP-flux}
+\end{equation}
+This matrix makes two wrong alternatives visible. $kD_{a_1}$ alone
+has periods $(0,0)$ and cannot give $(k,-k,0)$. With the supplied
+$(k,-k)$ periods, the level vector $(k,k,-2k)$ fails
+\eqref{VIIIr13-5-eq-SPP-pairing} even though its entries sum to zero.
+An arbitrary zero-sum assignment is therefore weaker than a
+fractional-brane charge calculation.
+For $k=2$, for example, the period vector is $(2,-2)$. The proposed
+levels $(2,2,-4)$ would require periods $(2,2)$ for the first two
+constituents, contrary to the oriented divisor matrix. The sum of
+those proposed levels is still zero, so the regular-brane sum alone
+cannot detect the mistake. Likewise the isolated divisor $2D_{a_1}$
+is cohomologically invisible to these two curves even though it has
+a nonzero coefficient in the chosen divisor presentation. These
+checks separate a basis-dependent divisor expression from the
+curve periods that the D4 constituents actually measure.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=Latex,scale=.84]
+ \draw[thick,->] (-4,.25)--(-2,.25);
+ \draw[thick,->] (-4,-.55)--(-2,-.55);
+ \node[above] at (-3,.25) {$C_1,\ f_1=k$};
+ \node[below] at (-3,-.55) {$C_2,\ f_2=-k$};
+ \node[draw,align=left,inner sep=5pt] (pair) at (1.4,.1)
+ {$\Delta_1=C_1,\quad K_1=k$\\
+  $\Delta_2=C_2,\quad K_2=-k$\\
+  $\Delta_3=\mathrm{pt}-C_1-C_2,\quad K_3=0$};
+ \draw[->,thick] (-1.7,-.15)--(pair.west);
+ \node at (1.4,-1.35) {$D_{a_1}\cdot(C_1,C_2)=(0,0)$};
+ \node at (1.4,-1.75) {$D_{b_1}\cdot(C_1,C_2)=(1,-1)$};
+\end{tikzpicture}
+\caption{Two oriented SPP curves give three ordered levels after pairing
+with the stated fractional classes. The displayed divisor pairings act on
+the supplied flux coefficients $(k,k)$; the source's printed circle
+angle is not used to establish that class.}
+\label{VIIIr13-5-fig-SPP}
+\end{figure}
+
+There is a useful algebraic check on the fixed-$s$ threefold in the
+$a_1\ne0$ chamber. After setting $a_1=1$, the two residual rows are
+\eqref{VIIIr13-5-eq-SPP-reduced}. The four monomials
+\begin{equation}
+ U=a_2b_1^2B_2,\qquad V=a_2b_2^2B_1,
+ \qquad Z=a_2b_1b_2,\qquad T=B_1B_2
+ \label{VIIIr13-5-eq-SPP-monomials}
+\end{equation}
+are neutral under those reduced rows. Their exponents immediately give
+\begin{equation}
+ UV=Z^2T,
+ \qquad \mathbb C[U,V,Z,T]/(UV-Z^2T).
+ \label{VIIIr13-5-eq-SPP-ring}
+\end{equation}
+This relation is not just an identity among four examples.
+The homogeneous variables in \eqref{VIIIr13-5-eq-SPP-monomials}
+give a presentation of the neutral semigroup. Under the reduced
+rows $R_1,R_2$, a monomial
+$a_2^a b_1^b b_2^c B_1^d B_2^e$ is neutral precisely when
+\begin{equation}
+ -2a+b+c=0,
+ \qquad a-b-d+e=0,
+ \quad\text{or}\quad b+c=2a,\ e=b+d-a.
+ \label{VIIIr13-5-eq-SPP-semigroup}
+\end{equation}
+If $b\ge a$, the equations give $c=2a-b$ and $e=b+d-a$.
+The monomial is then exactly
+\begin{equation}
+ U^{b-a}Z^{2a-b}T^d,
+ \qquad b\ge a.
+ \label{VIIIr13-5-eq-SPP-case-U}
+\end{equation}
+If $b\le a$, nonnegativity of $e$ gives $d\ge a-b$, and the same
+monomial is
+\begin{equation}
+ V^{a-b}Z^bT^e,
+ \qquad b\le a.
+ \label{VIIIr13-5-eq-SPP-case-V}
+\end{equation}
+Thus every neutral monomial is generated by $U,V,Z,T$,
+and their primitive relation is $UV=Z^2T$. The precise geometric
+component is the one selected by the factorization
+\eqref{VIIIr13-5-eq-SPP-factorization}; other F-flat components
+are not removed by the ring calculation.
+For a concrete $b\ge a$ instance, take
+$(a,b,c,d,e)=(2,3,1,1,2)$. The two neutrality equations hold,
+and the monomial is $UZT$. In the opposite case take
+$(a,b,c,d,e)=(2,1,3,2,1)$; it is $VZT$.
+\begin{equation}
+ \begin{aligned}
+ a_2^2b_1^3b_2B_1B_2^2&=UZT,\\
+ a_2^2b_1b_2^3B_1^2B_2&=VZT.
+ \end{aligned}
+ \label{VIIIr13-5-eq-SPP-semigroup-examples}
+\end{equation}
+The two formulas are not separate generators for two disconnected
+parts. They meet at $b=a$, where both descriptions reduce to
+$Z^aT^d$ with $e=d$. Multiplying the primitive relation lets one
+move between different factorizations of the same neutral monomial.
+This is the semigroup reason the single equation in
+\eqref{VIIIr13-5-eq-SPP-ring} is sufficient on this component.
+For example, the field configuration in which all $A_i,C_i,B_i$
+vanish but $\Phi=1$ can satisfy the abelian F equations of the
+source quiver. It is absent from the factorization
+$\Phi=B_1B_2$ when both $B_i$ vanish. The displayed ring therefore
+describes the selected geometric component in its stated chamber,
+not a claim that the full F-flat scheme has only this component.
+
+The SPP example also marks an orientation limit. In the source's
+printed angular variables, $\arg a_1+\arg b_1$ and its $\theta$
+shift produce an invariant real connection whose class is
+$-k(D_{a_1}+D_{b_1})$, opposite to the class supplied in
+\eqref{VIIIr13-5-eq-SPP-divisors}. We have therefore used the latter
+only as a specified flux for the WZ pairing. An oriented translation
+of the entire SPP circle, base, and FI convention would be required
+before claiming the same full circle-to-position derivation as for
+the conifold.
+
+The construction leaves a clear boundary for subsequent chapters.
+Chapter~6 analyzes which F-term components and compact quotients
+actually produce fourfold vacua. Chapter~7 develops toric
+methods beyond these two charge tables. Circle fixed loci can add
+D6-branes and flavors, treated in Chapter~8; D6-wrapped
+fractional constituents may also receive four-form contributions.
+Neither a fourfold coordinate ring nor a successful position match
+selects a unique full quantum Chern--Simons quiver.
+
+The two worked examples test different parts of the dictionary. It is
+helpful to keep their input and output types side by side.
+\begin{center}
+\begin{tabular}{>{\raggedright\arraybackslash}p{.23\linewidth}
+                >{\raggedright\arraybackslash}p{.31\linewidth}
+                >{\raggedright\arraybackslash}p{.31\linewidth}}
+\toprule
+ & Conifold & SPP preview\\
+\midrule
+Compact curve basis & $C$ & $(C_1,C_2)$\\
+\midrule
+Oriented RR periods & $-k$ from the stated circle divisor
+ & $(k,-k)$ supplied as a flux class\\
+\midrule
+Wrapped charge rows & $(-1,+1)$
+ & $(1,0),(0,1),(-1,-1)$\\
+\midrule
+Ordered bare levels & $(k,-k)$ & $(k,-k,0)$\\
+\midrule
+Geometric conclusion & $\mathbb C^4/\mathbb Z_k$ in the
+ one-brane position chart & $UV=Z^2T$ for the fixed-$s$
+ geometric component\\
+\bottomrule
+\end{tabular}
+\end{center}
+The last row does not assert the same kind of completed construction
+in both columns. The conifold computation follows one circle through
+its divisor curvature, wrapped charges, FI line and finite position
+quotient. The SPP preview begins with an independently supplied
+oriented flux and tests two curve periods against three fractional
+charges; its displayed ring verifies the chosen threefold component.
+Its printed source angle would reverse the chosen flux class under
+the convention used here. Keeping these inputs distinct prevents a
+correct numerical level vector from being mistaken for a complete
+M-theory circle lift.
+There is one final algebraic reason not to guess levels from a
+threefold alone. The flux periods form a covector on compact curve
+charge. The ordered levels are obtained only after a basis of
+fractional-brane charges has been specified. If an integral change
+of charge basis is written $\Delta'=M\Delta$, its level vector
+changes by the same matrix, while the regular-brane multiplicities
+change contragrediently:
+\begin{equation}
+ K'=M K,\qquad n'=(M^{\mathsf T})^{-1}n,
+ \qquad (n')^{\mathsf T}K'=n^{\mathsf T}K.
+ \label{VIIIr13-5-eq-basis-covariance}
+\end{equation}
+This is a statement about the charge pairing, not a declaration
+that every integral change of basis produces a physical quiver
+duality. It identifies the invariant content of the regular-D2
+zero-sum rule and the basis dependence of an individual node level.
+For the chosen conifold and SPP bases, the physical node order is
+fixed by the supplied fractional constituents. A different basis
+would require its own brane and quiver interpretation before its
+entries could be read as a new theory.
+
+The take-home result is a chain of signed pairings. A chosen M-theory
+circle makes $X_3(s)$, its Chern class fixes $f_C$, and the wrapped
+charges of chosen fractional D2 constituents turn those periods into
+ordered bare CS levels. For the conifold the chain gives the ABJM
+pair $(k,-k)$ and its one-brane position quotient. For SPP, a supplied
+two-period vector gives $(k,-k,0)$ and the geometric ring
+$UV=Z^2T$ on the specified component.
+
+\subsection*{Exercises}
+\begin{enumerate}
+\item \textbf{Conifold orientation.} With $D_{B_1}\cdot C=-1$,
+$[\mathcal F_2/2\pi]=3[D_{B_1}]$, and ordered fractional classes
+$([\mathrm{pt}]-[C],[C])$, submit the signed period, the two bare
+levels, and the finite chiral action weights modulo three. Repeat the
+levels after reversing only the flux class.
+
+\item \textbf{A wrapped-brane coefficient.} Using the stated $\mu_p$,
+compute $8\pi^2\mu_4(2\pi\alpha')^2/(2\mu_0)$ and the ordered
+levels for a D4 and anti-D4 on a positive curve of period $-4$.
+State which missing factor would double both levels.
+
+\item \textbf{SPP divisor and brane pairing.} For the divisor matrix in
+Figure~\ref{VIIIr13-5-fig-SPP} and supplied coefficients $(2,2)$,
+submit the two periods and three ordered levels. Compute the periods
+for coefficients $(2,0)$. Also submit the third level in the proposed
+vector $(2,2,-4)$ and explain why that vector does not describe the
+original supplied class.
+
+\item \textbf{The geometric component.} Verify that $U,V,Z,T$ in
+\eqref{VIIIr13-5-eq-SPP-monomials} are neutral under both reduced
+rows. Submit their exponent vectors and the primitive integer relation
+among them. Use the two equations in
+\eqref{VIIIr13-5-eq-SPP-semigroup} to explain the two cases in the
+all-degree generator argument.
+\end{enumerate}
+
+\section*{Status and sources}
+\addcontentsline{toc}{section}{Status and sources}
+\markboth{Status and sources}{Status and sources}
+
+\noindent\textbf{Sources by section.} Source coordinates and scope qualifications follow.
+
+\medskip\noindent\textbf{\textcolor{RoyalBlue}{\S\ref{VIIIr13-5-sec-family}.}} The toric quotient [MATH] is conditional on a primitive independent GLSM row and a regular free chamber (\cite{Aganagic:2009zk}, \S2.1); The inverse field-theory interpretation is a source-supported premise.
+
+\medskip\noindent\textbf{\textcolor{RoyalBlue}{\S\ref{VIIIr13-5-sec-curvature}.}} [MATH] gives integral curvature and periods on the free circle locus; [DUAL] is the restricted IIA/M interpretation using the local M-theory circle (\cite{Aganagic:2009zk}, \S2.1).
+
+\medskip\noindent\textbf{\textcolor{RoyalBlue}{\S\ref{VIIIr13-5-sec-WZ}.}} The WZ coupling is a sourced premise; The level pairing [MATH] is the conditional level sum for actual fractional classes and $F_0=0$ (\cite{Aganagic:2009zk}, \S3.1--3.3; \cite{Witten:2003ya}, \S2.1).
+
+\medskip\noindent\textbf{\textcolor{RoyalBlue}{\S\ref{VIIIr13-5-sec-FI}.}} The branch interpretation is a sourced premise; The dual-scalar argument [MATH] is the compact dual-circle calculation with primitive compact flux (\cite{Aganagic:2009zk}, \S3.1--3.3).
+
+\medskip\noindent\textbf{\textcolor{RoyalBlue}{\S\ref{VIIIr13-5-sec-conifold}.}} The oriented periods are source inputs; The geometric calculation [MATH] is the local $\mathbb C^4/\mathbb Z_k$ quotient conditional on it (\cite{Aganagic:2009zk}, \S4).
+
+\medskip\noindent\textbf{\textcolor{RoyalBlue}{\S\ref{VIIIr13-5-sec-SPP}.}} The flux is a supplied premise; The resulting quotient [MATH] is only the corrected conditional GLSM and level pairing (\cite{Aganagic:2009zk}, \S6--6.1).
+
+
+The spin-compatible extension used in the CS descent follows
+\textcite{Witten:2003ya}, Section~2.1: the book's level-one abelian
+functional is one half of that source's $I(A)$. The even intersection
+form on a spin filling removes the odd-level extension ambiguity.
+
+This chapter establishes a specified local circle, chamber, flux and
+fractional-brane construction. The IIA/M identification and the D2
+quiver are sourced physical premises. The integral GLSM dimensions,
+divisor periods, WZ coefficient, conifold ordered levels and SPP
+supplied-flux pairings are conditional calculations. They do not
+establish a unique inverse theory for every Calabi--Yau fourfold,
+full quantum equivalence, or the SPP source-angle translation.
+The construction uses the stated brane-action units, Chern--Simons trace and level conventions, and local IIA circle and flux-to-level map. The general inverse interpretation remains a geometric proposal [GEO-E]. The local IIA/M-circle construction and the IIB suspension-circle construction use separate hypotheses. The ABJM comparison concerns its local positions.
+
+\medskip\noindent\textbf{Circle family and curvature,
+\S\ref{VIIIr13-5-sec-family} and
+\S\ref{VIIIr13-5-sec-curvature}.}
+\textcite{Aganagic:2009zk}, \S2.1, printed pages 6--9,
+equations (2.1)--(2.8), supplies the chosen GLSM circle, divisor
+curvature and fixed-locus discussion. Its added charge row in (2.4)
+and (2.6) is printed with an unsquared modulus; the Hamiltonian
+moment equation here uses $|z_i|^2$, as its ordinary GLSM equation
+(2.2) requires. A nonzero free-bundle class is distinct from a D6
+fixed locus.
+
+\medskip\noindent\textbf{WZ descent and FI slope,
+\S\ref{VIIIr13-5-sec-WZ} and
+\S\ref{VIIIr13-5-sec-FI}.}
+\textcite{Aganagic:2009zk}, \S3.1--3.3, printed pages 11--17,
+equations (3.1)--(3.9), supplies the fractional-brane and FI/dual
+circle route, with $2\pi$ factors suppressed in its WZ display.
+Equations \eqref{VIIIr13-5-eq-WZ-coefficient}--
+\eqref{VIIIr13-5-eq-level} restore the book normalization. Their
+descent is global or patchwise; an everywhere-defined potential and
+a direct three-dimensional $F\wedge F$ argument would be invalid.
+Four-form flux, $B$ shifts, Freed--Witten effects and $F_0$ are
+outside the two-form coefficient derived here.
+
+\medskip\noindent\textbf{Conifold and SPP,
+\S\ref{VIIIr13-5-sec-conifold} and
+\S\ref{VIIIr13-5-sec-SPP}.}
+\textcite{Aganagic:2009zk}, \S4, printed pages 18--20,
+equations (4.1)--(4.6), supplies the conifold classes and divisor
+period. Its $\theta$ in (4.5) is $-\tau$ in the book compact
+quotient. The printed complex-log connection is not used as the
+invariant real form; equation \eqref{VIIIr13-5-eq-conifold-angle}
+states that form explicitly. The SPP charge rows and classes are in
+\S6--6.1, printed pages 23--25, equations (6.1)--(6.3). The
+reduced row in (6.3) needs the factor $-2|a_2|^2$.
+The supplied SPP flux has the opposite class from the source's
+printed angle under the conifold orientation convention, so only
+the conditional period-to-level pairing is used. The SPP ring is
+the stated geometric component, not the entire F-flat variety.
+
+\printbibliography[heading=subbibliography]

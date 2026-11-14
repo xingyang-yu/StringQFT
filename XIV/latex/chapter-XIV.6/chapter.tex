@@ -1,0 +1,695 @@
+\chapter{Abelian charges and the global gauge group}
+\label{ch:XA6}
+
+\section{An extra section and a gauge field}
+\label{sec:XA6-sections}
+
+Which piece of an elliptic fourfold can supply a photon? In Chapter~2 the resolved root curves carried charge under the Cartan vectors. An extra section offers another route to a vector: it gives a divisor with which a wrapped membrane can have a nonzero intersection. The section itself still meets the generic elliptic fiber, just as the zero section does. To isolate an abelian direction we must first subtract that common intersection, then remove overlap with the zero section and with any roots. We will build both sections, perform these subtractions, and test the resulting charge on actual curves. The global gauge group will then require a further test: which integral weights and periods occur together?
+
+Take $\pi:Y\to B$ with $B=\mathbb P^3$ and let $H$ be its hyperplane class, normalized by $\int_B H^3=1$. We use the toric quotient description of elliptic fibers from Volume~III. Here the ambient fiber is a blowup of $\mathbb P_{1,1,2}$, with coordinates $(u,v,w,s)$ and two independent scalings. The excluded sets and the class of each coordinate divisor are
+\begin{align}
+ (u,v,w,s)&\sim(\lambda u,\lambda\mu v,\lambda^2\mu w,\mu s),\notag\\
+ (u,w)&\ne(0,0),\qquad (v,s)\ne(0,0),\label{eq:XA6-toric}\\
+ ([u],[v],[w],[s])&=(U,U+S+\alpha,2U+S+\beta,S),
+ &\alpha&=\beta-\bar K,\quad \bar K=-K_B=4H .
+ \label{eq:XA6-classes}
+\end{align}
+Here $U,S$ denote ambient coordinate classes and later their restrictions to $Y$. We suppress base pullbacks in total-space divisor formulas. The twists are $\beta=5H$ and $\alpha=H$. Twisting changes how the coordinates glue over $B$; it does not change either scaling on an individual fiber.
+
+The ambient relative anticanonical class is the sum of the four toric coordinate divisors. Adding $\bar K$ from the base gives the required hypersurface class
+\begin{equation}
+ -K_{\rm amb}=4U+3S+\alpha+\beta+\bar K
+              =4U+3S+2\beta .
+ \label{eq:XA6-anti}
+\end{equation}
+We call the following standalone family MP-Q2. Its equation is
+\begin{equation}
+ \begin{aligned}
+ P_1={}&sw^2+b_0s^2u^2w+b_1suvw+b_2v^2w\\
+       &+c_0s^3u^4+c_1s^2u^3v+c_2su^2v^2+c_3uv^3=0 .
+ \end{aligned}
+ \label{eq:XA6-P1}
+\end{equation}
+For example, $v^2w$ has class $4U+3S+2\alpha+\beta$, so its coefficient has class $2\bar K-\beta$. The monomial $s^2u^3v$ instead has class $4U+3S+\alpha$, leaving $2\beta-\alpha=\bar K+\beta$ for its coefficient. Applying the same subtraction to all the terms gives
+\begin{align}
+ ([b_0],[b_1],[b_2])&=(\beta,\bar K,2\bar K-\beta)=(5,4,3)H,\\
+ ([c_0],[c_1],[c_2],[c_3])&=(2\beta,\bar K+\beta,2\bar K,3\bar K-\beta)
+                         =(10,9,8,7)H .
+ \label{eq:XA6-degrees}
+\end{align}
+The term $sw^2$ has the required class without any coefficient bundle. We take its coefficient to be one. A bare $v^4$ cannot be added to~\eqref{eq:XA6-P1}: its $S$ degree is four and the other terms have degree three. A coefficient pulled back from the base cannot repair a mismatch in a fiber scaling. The degree-four deformation will belong to the blown-down model.
+
+The two nonvanishing conditions in~\eqref{eq:XA6-toric} give four charts, according to which pair $uv,us,vw,ws$ is nonzero. In the first three, the matrix of weights of the nonzero coordinates has determinant $+1$ or $-1$, so those coordinates can be set to one without a residual action. The last pair has determinant two. Setting $w=s=1$ there leaves the action
+\begin{equation}
+ (u,v)\longmapsto(-u,-v),\qquad
+ P_1\big|_{u=v=0,\ w=s=1}=1 .
+ \label{eq:XA6-vertex}
+\end{equation}
+Thus the hypersurface misses the singular vertex of the ambient quotient in every fiber.
+
+One can also recover the local meaning of this toric surface directly. In $v=1$ the residual action sends $(u,w,s)$ to $(\lambda u,\lambda w,\lambda^{-1}s)$. The invariant coordinates $u'=su$ and $w'=sw$ are constrained by
+\begin{equation}
+ (u',w')\in \mathbb C(u,w),\qquad
+ w u'-u w'=0,\qquad [u:w]\in\mathbb P^1 .
+ \label{eq:XA6-ambient-incidence}
+\end{equation}
+For $(u',w')\ne(0,0)$ this fixes a unique direction. Over the origin the direction is free. In $u=1$ the chart has coordinates $(w/u,su)$, and in $w=1$ they are $(u/w,sw)$. This is the ordinary blowup of the affine chart $v'=1$ at $(u',w')=(0,0)$. Outside that center the projective map is an isomorphism; the quotient singularity in the other chart was not part of the blowup center. Over $B$ the weighted projective bundle and its blowup along the section of centers are projective, giving the projective ambient morphism. In particular a new line exists in the ambient fiber over every point of $B$, but whether the hypersurface contains it must be tested with its equation.
+
+To see why smoothness holds for a general choice of coefficients, temporarily allow the constant coefficient of $sw^2$ to vary as well. The four charts are covered by nonvanishing monomials:
+\begin{equation}
+ uv\longrightarrow uv^3,\qquad
+ us\longrightarrow s^3u^4,\qquad
+ vw\longrightarrow v^2w,\qquad
+ ws\longrightarrow sw^2 .
+ \label{eq:XA6-support}
+\end{equation}
+The coefficient bundles of the first three monomials are generated by their global sections. For example, at any chosen base point one can choose a homogeneous polynomial of degree seven that is nonzero there and multiply $uv^3$ by it. Thus at every ambient point some member of the linear system does not vanish. On the smooth ambient locus Bertini gives a smooth general member. Restrict to the open set where the coefficient of $sw^2$ is nonzero and normalize it to one. The remaining ambient singular locus is disjoint by~\eqref{eq:XA6-vertex}. This argument uses the full coefficient spaces; it gives no smoothness conclusion for a particular sparse tuple of polynomials.
+
+The toric ambient bundle is projective over the projective base and locally is a product with the toric surface. Its relative hypersurface equation is nonzero on every surface fiber, since the coefficient of $sw^2$ is fixed. The fibers of the ambient bundle are integral, so the nonzero equation is a nonzerodivisor on each of them. The relative Cartier divisor criterion gives flatness over $B$, and adjunction on the smooth locus gives
+\begin{equation}
+ K_Y=(K_{\rm amb}+[P_1])|_Y=0 .
+ \label{eq:XA6-adjunction}
+\end{equation}
+In this argument projectivity, smoothness of the general total space, and flatness have separate causes. Flatness still allows the shape and number of components of a fiber to change.
+
+Now restrict the equation to the two coordinate divisors. At $u=0$, the exclusion forces $w\ne0$, and the remaining equation forces $v\ne0$. In the $v=1$ chart the residual scaling has weights $(+1,+1,-1)$ on $(u,w,s)$. Set $w=1$ there. On $s=0$, again $v\ne0$, and $(u,w)$ are homogeneous coordinates of weight one. The restrictions give
+\begin{align}
+ Z=U:\qquad & u=0,\quad s=-b_2 \quad (v=w=1),\label{eq:XA6-Z}\\
+ S:\qquad & s=0,\quad b_2w+c_3u=0 \quad (v=1).
+ \label{eq:XA6-S}
+\end{align}
+The first equation defines a holomorphic zero section, including over $b_2=0$. For the second, the projective point is $[u:w]=[b_2:-c_3]$ off the locus $C_1=\{b_2=c_3=0\}$. There the two coefficients no longer select a point: the full projective line satisfies the equation. With $b_2,c_3$ independent transverse coordinates, this incidence equation is locally the blowup of their common zero locus on $B$. The generic point defines a rational section; its closure is the divisor $S$.
+
+The blowdown coordinates have weights $(1,1,2)$, with the following map and polynomial identity:
+\begin{align}
+ [u':v':w']&=[su:v:sw],\\
+ P_0(u',v',w')&=w'^2+(b_0u'^2+b_1u'v'+b_2v'^2)w'\\
+ &\hspace{1.6em}+c_0u'^4+c_1u'^3v'+c_2u'^2v'^2+c_3u'v'^3,\notag\\
+ P_0(su,v,sw)&=sP_1(u,v,w,s).
+ \label{eq:XA6-blowdown}
+\end{align}
+On the chart $v'=1$, write $W=w'/v'^2$. The restriction $u'=0$ gives $W(W+b_2)=0$. The two roots by themselves do not label the sections. The map of~\eqref{eq:XA6-blowdown}, applied to~\eqref{eq:XA6-Z} and~\eqref{eq:XA6-S}, assigns
+\begin{equation}
+ Z\ \longmapsto\ [0:1:-b_2],\qquad
+ S\ \longmapsto\ [0:1:0] \qquad (b_2\ne0).
+ \label{eq:XA6-images}
+\end{equation}
+For $b_2=3$ in a local trivialization the roots are $-3$ and $0$, in that order. At $b_2=c_3=0$ the two images coincide, but only $S$ contains the exceptional line. Figure~\ref{fig:XA6-sections} separates the two situations.
+
+\begin{figure}[htbp]
+ \centering\input{chapter-XIV.6/figures/sections.tex}
+ \caption{The resolved section charts in the patch $v=1$. Away from $b_2=0$, the blowdown keeps the two images distinct. Over $C_1$ it contracts the exceptional line inside $S$; the zero section meets that line at $[u:w]=[0:1]$.}
+ \label{fig:XA6-sections}
+\end{figure}
+
+There is a useful intermediate case. Suppose $b_2=0$ but $c_3\ne0$. Then~\eqref{eq:XA6-S} sets $u=0$ and the two sections meet at the same resolved point. Nevertheless the exceptional line is not in the fiber. At the corresponding point of $P_0$ in $v'=1$ one has
+\begin{equation}
+ P_0(0,1,0)=0,\qquad
+ \left(\frac{\partial P_0}{\partial u'},\frac{\partial P_0}{\partial w'}\right)
+      =(c_3,b_2).
+ \label{eq:XA6-center-derivatives}
+\end{equation}
+With either derivative nonzero the center lies on a smooth part of the fiber curve and the blowup only records its tangent direction. This explains why the coincidence class $[b_2]$ used in the height is a divisor, while containing a new component requires both derivatives to vanish and happens over a curve.
+
+The generic fiber can also be checked in the primed coordinates. Put $B_2=b_0u'^2+b_1u'v'+b_2v'^2$ and let $C_4$ denote the binary quartic in the last line of $P_0$. Completing the square gives
+\begin{equation}
+ (2w'+B_2)^2=B_2^2-4C_4 .
+ \label{eq:XA6-double-cover}
+\end{equation}
+For a generic evaluation of the coefficients there are four distinct branch points in $[u':v']$. To check that squarefreeness is a nonempty open condition, take $b_i=c_1=c_2=0$ and $c_0=c_3=1$ at one point of the base. The right side is $-4u'(u'^3+v'^3)$, which has four simple roots. Riemann--Hurwitz gives $2g-2=2(-2)+4=0$. Over a smooth fiber the blowup at a smooth fiber point preserves the curve. We therefore start with a genuine genus-one generic fiber and two points on it, with $Z$ fixing the origin of the group law. The next question is what divisor combination of those points produces the gauge direction.
+
+\section{Removing vertical and Cartan components}
+\label{sec:XA6-projection}
+
+Which intersections must vanish before the difference of two sections can be used as an abelian gauge divisor? The generic elliptic fiber $F$ has degree one against either section. A divisor giving a new four-dimensional vector must be distinguished from the zero-section direction and any Cartan vectors in the circle description. In the ordinary M/F dictionary, we impose the following projection conditions:
+\begin{equation}
+ \sigma\cdot F=0,\qquad
+ \pi_*(\sigma Z)=0,\qquad
+ \sigma\cdot C_j=0
+ \quad\text{for each simple-root curve }C_j .
+ \label{eq:XA6-projection}
+\end{equation}
+The last condition keeps the roots neutral under the additional abelian factor. The first is already satisfied by $S-Z$. The second uses the pushforward of an intersection surface to a divisor on the threefold base. If the surface maps into a curve, it has zero pushforward as a divisor. This is why the wrapping of $S$ over a curve will affect the individual membrane charges, yet does not invalidate the divisor pushforward used here.
+
+Compute the vertical subtraction directly. On $Z$ the local equation of $S$ is $s=-b_2$, so $SZ$ pushes to the divisor $b_2=0$. For a general cubic this is a simple zero. Write $L=[b_2]$. Adjunction on $Z$ gives $Z|_Z=K_B$ because $K_Y=0$ and $Z\simeq B$. On the open subset where $S$ is a section, the same argument gives $S|_S=K_B$ there. The omitted locus is over $C_1$ of codimension two in $B$, so it cannot change the pushforward divisor class. Thus
+\begin{align}
+ \pi_*(SZ)&=L,& \pi_*(Z^2)&=-\bar K,& \pi_*(S^2)&=-\bar K,\\
+ D:=\pi_*((S-Z)Z)&=L+\bar K .
+ \label{eq:XA6-vertical}
+\end{align}
+For a divisor $D_B$ on the base the projection formula gives $\pi_*(Z\pi^*D_B)=D_B$. The same formula for $S$ uses its generic degree one. Subtracting $\pi^*D$ from $S-Z$ therefore removes the entire zero-section pushforward without changing its intersection with any curve in a single fiber.
+
+There is an equivalent way to see that the subtraction is fixed, without choosing a basis of the base divisors. For any candidate $S-Z-\pi^*D'$ and any base curve class $\gamma$, the intersection that measures overlap with $Z$ is
+\begin{equation}
+ \int_Y (S-Z-\pi^*D')Z\,\pi^*\gamma
+      =\int_B (L+\bar K-D')\,\gamma .
+ \label{eq:XA6-probe-vertical}
+\end{equation}
+For $\gamma=H^2$ this determines the single coefficient of $D'$ in the present base. In the uncorrected class that number is $7$, and subtracting any value other than $7$ leaves a detectable pairing. At the same time, the pullback $\pi^*D'$ restricts to a trivial bundle on each fiber. This is why using a height calculation to change the charges of individual fibral curves would be inconsistent.
+
+In the MP-Q2 family there are no generic root curves over a base divisor. The proof uses the two independent square conditions for the quadratic~\eqref{eq:XA6-double-cover}, derived in Section~\ref{sec:XA6-charges}. The Shioda divisor, the projection of the rational section into the gauge direction, is then
+\begin{equation}
+ \sigma=S-Z-D=S-Z-7H.
+ \label{eq:XA6-sigma}
+\end{equation}
+One can now compute the height directly from the divisor intersections. In the basis $(S,Z,H)$ let $P$ be the symmetric matrix whose entries are pushforwards of products. The pullback $H^2$ has zero divisor pushforward: its support maps into a base curve. Using~\eqref{eq:XA6-vertical} and the projection formula yields
+\begin{equation}
+ \begin{aligned}
+ P&=H\begin{pmatrix}-4&3&1\\3&-4&1\\1&1&0\end{pmatrix},
+ &v_\sigma&=\begin{pmatrix}1\\-1\\-7\end{pmatrix},\\
+ Pv_\sigma&=H\begin{pmatrix}-14\\0\\0\end{pmatrix},
+ &h:=-\pi_*(\sigma^2)&=-v_\sigma^{\mathsf T}Pv_\sigma=14H.
+ \end{aligned}
+ \label{eq:XA6-height}
+\end{equation}
+The calculation can be performed without coordinates on the space of divisors. Put $\mathcal A=S-Z$, so that $\pi_*(\mathcal A)=1-1=0$ as a degree on the base. Expanding $\sigma^2$ gives
+\begin{align}
+ \pi_*\big((\mathcal A-\pi^*D)^2\big)
+   &=\pi_*(\mathcal A^2)-2D\pi_*(\mathcal A)+\pi_*\big((\pi^*D)^2\big),\\
+ \pi_*(\mathcal A^2)
+   &=\pi_*(S^2)-2\pi_*(SZ)+\pi_*(Z^2)
+     =-2(\bar K+L).
+ \label{eq:XA6-height-general}
+\end{align}
+The last two terms of the first line vanish. In particular, the self-pairing would have the same pushforward if we had used an incorrect $D$. This does not make the subtraction optional. The height is insensitive to a vertical shift of a degree-zero class, while the mixed pushforward with $Z$ detects that shift. One should check both quantities. For a Cartan shift the situation is different, because the root divisors have nonzero mutual pushforwards.
+
+The middle zero in $Pv_\sigma$ checks the zero-section condition. Reversing the sign of the subtraction would give $14H$ in that entry. The last zero checks that the fiber degree vanished before the vertical subtraction. Figure~\ref{fig:XA6-projection} follows the three projections and identifies the pairings each one preserves.
+
+\begin{figure}[htbp]
+ \centering\input{chapter-XIV.6/figures/projection.tex}
+ \caption{Projection of an extra section into a gauge divisor. A vertical pullback changes the zero-section pushforward while leaving fibral intersections unchanged. If there are roots, the Cartan term changes their intersections and leaves the zero-section condition intact.}
+ \label{fig:XA6-projection}
+\end{figure}
+
+On the base ray $J_B=tH$ with $t>0$, the geometric pairing of the height is $\int_B J_B^2h=14t^2$. The sign comes from the minus in the definition of $h$. This pairing does not fix the physical units of a gauge kinetic term. Its nonzero value shows that $\sigma$ does not vanish in rational cohomology. Because the Shioda map is a homomorphism from sections to rational divisor classes, a torsion section would map to zero. In the ordinary F-theory limit and in the absence of a background that breaks this gauge direction, the non-torsional class gives an abelian vector. Counting all such vectors would require information about the other sections. Also, replacing $\sigma$ by $m\sigma$ gives
+\begin{equation}
+ q_{m\sigma}(C)=m q_\sigma(C),\qquad
+ h_{m\sigma}=m^2h_\sigma .
+ \label{eq:XA6-scale}
+\end{equation}
+Positive height cannot decide whether the normalization is primitive. To do that we will find a unit intersection.
+
+The twist parameter gives a useful test of the vertical part. Change $\beta$ to $6H$ with the base fixed. The fiber scalings and the form of~\eqref{eq:XA6-P1} stay fixed, but $\alpha$ becomes $2H$. The key coefficients now have
+\begin{equation}
+ [b_2]=2H,\qquad [c_3]=6H,\qquad [c_4]=4H .
+ \label{eq:XA6-beta-six}
+\end{equation}
+Here $c_4$ is the coefficient of $v'^4$ after blowdown: $v'$ has class $U+S+\alpha$, so this coefficient has class $2\beta-4\alpha=4\bar K-2\beta$. For general coefficients the complete intersection $(b_2,c_3)$ has degree $2\cdot6=12$. The new coincidence class is $2H$, so the vertical subtraction is $6H$. In the matrix in~\eqref{eq:XA6-height}, the off-diagonal $3$ becomes $2$, while the two self-intersection entries remain $-4$. Acting on $(1,-1,-6)^{\mathsf T}$ gives $(-12,0,0)^{\mathsf T}H$ and hence
+\begin{equation}
+ \sigma_{\beta=6H}=S-Z-6H,\qquad h_{\beta=6H}=12H .
+ \label{eq:XA6-height-six}
+\end{equation}
+Keeping the old $7H$ subtraction would give a nonzero zero-section pushforward in the new geometry.
+
+For comparison, suppose a distinct model has an ordinary split gauge divisor $W_B\subset B$. Let $E_i$ be its Cartan divisors and fix the sign $E_i\cdot C_j=-\mathsf C_{ij}$ for the Cartan matrix $\mathsf C$. The intersections of the unprojected section difference form the column $a$, with $a_j=(S-Z)\cdot C_j$. The vertical subtraction still has zero intersection with each $C_j$. Write $\sigma_0=S-Z-D$ and add $\sum_i\ell_i E_i$. The root equations become
+\begin{equation}
+ (\sigma_0+\textstyle\sum_i\ell_iE_i)\cdot C_j
+     =a_j-\sum_i\mathsf C_{ij}\ell_i=0,
+ \qquad \mathsf C^{\mathsf T}\ell=a.
+ \label{eq:XA6-root-proj}
+\end{equation}
+The holomorphic zero section meets the identity component, so $\pi_*(E_i Z)=0$ in this ordinary geometry. The Cartan term preserves the zero-section subtraction.
+
+The inverse Cartan matrix, rather than one independent subtraction for each curve, is essential once roots intersect. For a split $A_2$ root pair with $a=(1,0)^{\mathsf T}$ the two neutrality equations are
+\begin{equation}
+ 2\ell_1-\ell_2=1,\qquad
+ -\ell_1+2\ell_2=0,\qquad
+ (\ell_1,\ell_2)=(2/3,1/3).
+ \label{eq:XA6-root-A2}
+\end{equation}
+A subtraction confined to the first root with $(\ell_1,\ell_2)=(1/2,0)$ would neutralize the first pairing but give charge $1/2$ on the second curve. The second coefficient corrects that charge and thereby changes the first coefficient as well. The general height correction below uses the solution of the coupled system.
+
+For a simply laced factor, the ordinary divisor pushforwards are
+\begin{equation}
+ \pi_*(\sigma_0 E_i)=a_i W_B,\qquad
+ \pi_*(E_iE_j)=-\mathsf C_{ij}W_B .
+ \label{eq:XA6-cart-push}
+\end{equation}
+Indeed the generic fiber intersections over $W_B$ give the multiplicities of that divisor; contributions over smaller loci do not push to divisors. Expanding the square shows the sign of the height shift:
+\begin{align}
+ h&=h_0-\big(2\ell^{\mathsf T}a-\ell^{\mathsf T}\mathsf C\ell\big)W_B
+    =h_0-a^{\mathsf T}\mathsf C^{-1}a\,W_B,\label{eq:XA6-height-cart}\\
+ \mathsf C=(2),\quad a=1
+ &\quad\Longrightarrow\quad
+ \ell=\tfrac12,\qquad
+ h=2(\bar K+L)-\tfrac12 W_B
+ \label{eq:XA6-height-A1}
+\end{align}
+when the same section pushforwards as in~\eqref{eq:XA6-vertical} hold. For this $A_1$ example the cross term contributes $-W_B$ to $h$ and the Cartan self-intersection contributes $+W_B/2$. An addition of $-E_1/2$ would instead leave root charge $2$. The fraction in the correct projection is therefore forced by a root intersection. In Section~\ref{sec:XA6-lattices} it will also determine a relation between the global periods of the two gauge directions.
+
+\section{The charge-two and charge-one fibers}
+\label{sec:XA6-charges}
+
+How can a section that contains a curve give a negative intersection with it? For a curve $C$ lying in a divisor, the intersection with that divisor is the degree of its associated line bundle restricted to $C$. It need not count points. In the charge-two fiber one section contains an entire component, so we will compute a normal line rather than count section crossings. In the charge-one fiber both intersections reduce to ordinary point counts.
+
+At $C_1$ use $v'=1$ in the blowdown and take $b_2,c_3$ as transverse coordinates near a smooth point of their intersection in $B$. On the total-space chart set
+\begin{align}
+ X&=w', & T_0&=u',\\
+ W_0&=w'+b_0u'^2+b_1u'+b_2,\qquad&
+ Y_0&=c_3+c_2u'+c_1u'^2+c_0u'^3 .
+ \label{eq:XA6-node-coordinates}
+\end{align}
+Here $T_0,W_0,Y_0$ are coordinates and not divisor classes. The blowdown equation becomes
+\begin{equation}
+ P_0=XW_0+T_0Y_0 .
+ \label{eq:XA6-conifold}
+\end{equation}
+To see that this is a genuine change of coordinates, hold $X,T_0$ fixed. At the node $X=T_0=0$ the derivative of $(W_0,Y_0)$ with respect to $(b_2,c_3)$ is the identity. Thus the transverse space is the conifold, with the coordinate along the base curve unaffected. Under $(T_0,X)=(su,sw)$ the factor $s$ cancels and the proper transform is $wW_0+uY_0=0$. The exceptional locus has one projective line $[u:w]$ over each point of $C_1$. It has dimension two in the fourfold, so this is a small resolution.
+
+The same conifold coordinates make it possible to follow the resolution chart by chart. Retain $[u:w]$ as the direction of $(T_0,X)$. The resolved conifold is locally described by the two equations
+\begin{equation}
+ uX-wT_0=0,\qquad wW_0+uY_0=0 .
+ \label{eq:XA6-conifold-incidence}
+\end{equation}
+On $u=1$, use $(T_0,W_0,w)$ and eliminate $X=wT_0$ and $Y_0=-wW_0$. On $w=1$, use $(X,Y_0,u)$ and eliminate $T_0=uX$ and $W_0=-uY_0$. In both charts two coordinates must vanish to reach the exceptional line. On their overlap the transition is
+\begin{equation}
+ (X,Y_0)=(wT_0,-wW_0),\qquad u=1/w .
+ \label{eq:XA6-conifold-transition}
+\end{equation}
+Up to the sign on one coordinate, both transitions are the tautological ones. The charts exhibit smoothness along the exceptional line for a transverse $C_1$ independently of the generic total-space argument. They also distinguish a normal coordinate to $S$ inside the total space, $T_0$ or $X$ on the corresponding chart, from the direction $[u:w]$ along the curve.
+
+Over a point of $C_1$ the actual fiber equation is
+\begin{align}
+ P_1=s R,\qquad R={}&w^2+b_1uvw+b_0su^2w+c_2u^2v^2
+                         +c_1su^3v+c_0s^2u^4 .
+ \label{eq:XA6-fiber-one}
+\end{align}
+The component $C_s$ has $s=0$, and we call the residual component $C_r$. On $R=0$, $u=0$ would force $w=0$, which is excluded. After setting $u=1$, the remaining scaling acts on $(w,v,s)$ with equal weights, and the other exclusion removes $[1:0:0]$ from that projective chart. The conic does not contain that point, since its $w^2$ coefficient is one. In the resulting $\mathbb P^2$ the conic and its intersection with $s=0$ are controlled by
+\begin{equation}
+ \begin{aligned}
+ R|_{u=1}&=(w,v,s)
+ \begin{pmatrix}
+ 1&b_1/2&b_0/2\\ b_1/2&c_2&c_1/2\\ b_0/2&c_1/2&c_0
+ \end{pmatrix}
+ \begin{pmatrix} w\\v\\s\end{pmatrix},\\
+ R|_{u=1,\ s=0}&=w^2+b_1vw+c_2v^2 .
+ \end{aligned}
+ \label{eq:XA6-conic}
+\end{equation}
+Write $M_r$ for the symmetric matrix. The conic is smooth if $\det M_r\ne0$. Its two crossings with $C_s$ are distinct and transverse if $b_1^2-4c_2\ne0$. The two tests answer different questions. For instance $R=w^2+sv$ is a smooth conic, but at $s=0$ its equation has a repeated root. In an ordinary $I_2$ fiber both tests must pass.
+
+At a node of the fiber one may take $u=v=1$. Near that point write the fiber coordinates as $(w,s)$, and let $w_*$ be a root of $R(w,0)$. The gradients of the two equations $s=0$ and $R=0$ have determinant, up to ordering,
+\begin{equation}
+ \left.\frac{\partial R}{\partial w}\right|_{w_*,\,s=0}
+      =2w_*+b_1 .
+ \label{eq:XA6-conic-transverse}
+\end{equation}
+Thus the discriminant test measures the actual intersection in the quotient chart. When it is nonzero the pair $(s,R)$ gives local coordinates on the ambient fiber, and $sR=0$ is a crossing of two branches. When it vanishes, the conic can remain smooth but these two local equations fail to be independent.
+
+The $Z$ intersection on $C_s$ comes from $u=0$ at one reduced point. To compute $S\cdot C_s$, use $v=1$ and cover the line by $u\ne0$ and $w\ne0$. The two invariant normal coordinates to $s=0$ are $su$ and $sw$. Their relation on the overlap is
+\begin{equation}
+ t_u=su,\qquad t_w=sw=\frac wu\,t_u .
+ \label{eq:XA6-normal}
+\end{equation}
+This is the tautological line: the same vector on the line $[u:w]$ has first coordinate $t_u$ in the first patch and second coordinate $t_w$ in the second. Hence $\mathcal O_Y(S)|_{C_s}\simeq\mathcal O_{\mathbb P^1}(-1)$. By contrast $C_r$ misses $Z$ and meets $S$ twice by~\eqref{eq:XA6-conic}. Base pullbacks have degree zero on either component, so the charge degrees in the effective orientations are
+\begin{equation}
+ \begin{array}{c|rr|r}
+ &Z\cdot C&S\cdot C&\sigma\cdot C\\ \hline
+ C_s&1&-1&-2\\
+ C_r&0& 2& 2\\ \hline
+ C_s+C_r&1&1&0
+ \end{array}
+ \label{eq:XA6-C1-degrees}
+\end{equation}
+In particular the zero section meets the exceptional component, even though it is the other section that wraps it. The sum row gives the intersections with the full fiber. Assigning $+1$ to $S\cdot C_s$ would violate that sum.
+
+The curve along which this happens can itself be checked by base intersection theory. For a transverse complete intersection of the cubic $b_2$ and septic $c_3$, adjunction on the base gives
+\begin{align}
+ [C_1]&=(3H)(7H)=21H^2, & \deg_C H&=21,\\
+ K_{C_1}&=(K_B+3H+7H)|_{C_1}=6H|_{C_1},&
+ 2g(C_1)-2&=6\cdot21=126 .
+ \label{eq:XA6-genus}
+\end{align}
+This gives genus $64$ for the general complete intersection. The genus describes the locus along which the fiber changes. A four-dimensional zero-mode calculation would also require the bundle of modes along that locus.
+
+To find a unit charge, go instead to $b=b_2\ne0$. In~\eqref{eq:XA6-blowdown} the fiber is a quadratic in $w'$. Reducibility is equivalent to factoring it into two monic linear polynomials in $w'$ with quadratic homogeneous constant terms. This follows also from~\eqref{eq:XA6-double-cover}: the binary discriminant must be a square, in which case half the sum and difference of its square root and $B_2$ give the constant terms. At $u'=0$ they are $0$ and $bv'^2$, which fixes the order of the factors. Write
+\begin{equation}
+ P_0=(w'+A u'^2+B_1u'v')
+     (w'+D_1u'^2+E u'v'+b v'^2).
+ \label{eq:XA6-factors}
+\end{equation}
+The $w'$ coefficient fixes $A+D_1=b_0$ and $B_1+E=b_1$. The $u'v'^3$ and $u'^2v'^2$ terms in the product of the constant terms fix $b B_1=c_3$ and $b A+B_1 E=c_2$. In order, one obtains
+\begin{align}
+ B_1&=c_3/b,& E&=b_1-B_1,&
+ A&=(c_2-B_1 E)/b,& D_1&=b_0-A,\\
+ c_0&=A D_1,& c_1&=AE+B_1D_1 .
+ \label{eq:XA6-square}
+\end{align}
+The last line consists of the two remaining equations. At fixed $b,b_0,b_1,c_2,c_3$ they independently prescribe $c_0,c_1$. This gives a description of the square locus $C_2$ on the specified open chart. It does not describe all of its strata on $b=0$.
+
+These conditions also justify using no Cartan term for general MP-Q2. Over $b\ne0$ the center of the blowup is a smooth point on the fiber, and the square condition is codimension two in the values of the coefficients. On $b=0,\ c_3\ne0$, the binary discriminant has a simple root at $u'=0$: its linear term there in the $v'=1$ chart is $-4c_3 u'$. Hence it cannot be square, and the center is again a smooth fiber point. Over $b=c_3=0$, the exceptional component appears, also subject to two independent conditions. At any fixed base point the evaluations of all the coefficient bundles are independently surjective. The incidence of reducible fibers in the product of coefficient space and $B$ therefore has codimension at least two. Its components that dominate coefficient space have general fibers of dimension at most one. The nondominant components can be avoided by general coefficients. No base divisor carries a reducible fiber in this general family.
+
+We must check ordinary crossings before assigning the charge-one fiber type. At an intersection the factors in~\eqref{eq:XA6-factors} agree as graphs of $w'$ over $[u':v']$. They cannot meet at $u'=0$, since $b\ne0$. For $\tau=v'/u'$ their difference gives
+\begin{align}
+  b\tau^2+(E-B_1)\tau+D_1-A&=0,\\
+  \delta_{\rm node}&=(E-B_1)^2-4b(D_1-A).
+ \label{eq:XA6-C2-nodes}
+\end{align}
+In the same patch put $\omega=w'/u'^2$. At a common point the equations of the two components are $\omega+A+B_1\tau=0$ and $\omega+D_1+E\tau+b\tau^2=0$. Their Jacobian in $(\omega,\tau)$ is
+\begin{equation}
+ \det\begin{pmatrix}1&B_1\\1&E+2b\tau\end{pmatrix}
+      =E-B_1+2b\tau .
+ \label{eq:XA6-graph-transverse}
+\end{equation}
+At a root $\tau_*$ its square equals $\delta_{\rm node}$. For a repeated root the difference of the two graph equations starts at order $(\tau-\tau_*)^2$. Thus both components are individually smooth in that case, while their intersection multiplicity is two at one point. This difference is drawn in Figure~\ref{fig:XA6-tangency}.
+
+Nonzero $\delta_{\rm node}$ means the difference of the graphs has two simple zeros. Each graph is itself a smooth projective line. Since $b\ne0$, their intersections do not lie at the blowup center. Pulling the factors back gives $P_1=FG$ with
+\begin{align}
+ F&=w+A s u^2+B_1uv,&
+ G&=s w+D_1s^2u^2+E suv+bv^2 .
+ \label{eq:XA6-FG}
+\end{align}
+On $s=0$ one has $G=bv^2\ne0$, so the section cuts only the $F=0$ component, at a reduced point by the linear equation in $[u:w]$. On $u=0$, $F=w\ne0$, so $Z$ cuts only the $G=0$ component, with multiplicity one as in~\eqref{eq:XA6-Z}. Let $C_F,C_G$ be the corresponding curves. In the same normalization as~\eqref{eq:XA6-C1-degrees},
+\begin{equation}
+ \begin{array}{c|rr|r}
+ &Z\cdot C&S\cdot C&\sigma\cdot C\\ \hline
+ C_F&0&1&1\\
+ C_G&1&0&-1
+ \end{array}
+ \label{eq:XA6-C2-degrees}
+\end{equation}
+The projections are different from those at $C_1$ because neither section contains a component here. Figure~\ref{fig:XA6-fibers} shows both distributions of the section intersections.
+
+\begin{figure}[htbp]
+ \centering\input{chapter-XIV.6/figures/fibers.tex}
+ \caption{Incidence graphs of the ordinary split fibers. Two edges represent the two transverse crossings. The labels give the Shioda degrees of the effective curves. On the left the blue outline marks the entire curve contained in $S$, whereas on the right each section meets a component at a point.}
+ \label{fig:XA6-fibers}
+\end{figure}
+
+An explicit compact coefficient tuple lets us test whether both ordinary loci persist under coefficient variation. Use homogeneous base coordinates $[X_0:X_1:X_2:X_3]$ and take
+\begin{equation}
+ \begin{aligned}
+ b_0&=5X_1^5, & b_1&=3X_1^4, & b_2&=X_0^2X_2+X_1^3,\\
+ c_0&=-X_0^{10}+4X_1^{10}+X_1^9X_2,&
+ c_1&=9X_1^9+X_1^8X_3,\\
+ c_2&=-X_0^8+3X_1^8,& c_3&=X_0^6X_3+2X_1^7 .
+ \end{aligned}
+ \label{eq:XA6-witness}
+\end{equation}
+At $p=[1:0:0:0]$ the cubic and septic vanish, with derivatives $(1,0)$ and $(0,1)$ in the $X_2,X_3$ directions in the chart $X_0=1$. The conic is $w^2-v^2-s^2=0$, with determinant $1$ and node discriminant $4$. Its crossings in $u=v=1$ are at $w=\pm1$. At $p'=[0:1:0:0]$, in the chart $X_1=1$, the values are $(b_0,b_1,b)=(5,3,1)$ and $(c_0,c_1,c_2,c_3)=(4,9,3,2)$. Substituting gives
+\begin{equation}
+ (A,B_1,D_1,E;b)=(1,2,4,1;1),\qquad
+ \tau^2-\tau+3=0,\qquad \delta_{\rm node}=-11 .
+ \label{eq:XA6-witness-nodes}
+\end{equation}
+Here $b,b_0,b_1,c_2,c_3$ have zero $X_2,X_3$ derivatives, while $c_0,c_1$ have respective derivatives $(1,0),(0,1)$. The derivative matrix of the two remaining square equations is therefore the identity in those directions. In each case the equations can be solved locally in the base variables as the coefficients vary. More explicitly, if $G_1,G_2$ are the two defining equations at either witness and $\lambda_{\rm coeff}$ denotes the coefficient tuple, a small change $\delta\lambda_{\rm coeff}$ is accompanied by a change of the two transverse coordinates satisfying
+\begin{equation}
+ \begin{pmatrix}\delta X_2\\ \delta X_3\end{pmatrix}
+ =-\left(\frac{\partial(G_1,G_2)}{\partial(X_2,X_3)}\right)^{-1}
+     \frac{\partial(G_1,G_2)}{\partial\lambda_{\rm coeff}}
+     \,\delta\lambda_{\rm coeff}
+ \label{eq:XA6-incidence-motion}
+\end{equation}
+to first order in the chosen affine chart. The nonvanishing determinants and node discriminants persist near these points. The projection of each incidence locus to coefficient space is consequently dense, and its constructible image contains a nonempty Zariski open set. Intersect those open sets with the open set of general smooth members. The tuple proves occurrence of both local geometries for general coefficients; its own total space has not been certified smooth everywhere.
+
+Changing $D_1$ and $E$ to $1$ and $2$ in~\eqref{eq:XA6-witness-nodes}, with the other factor coefficients fixed, still gives a square discriminant in~\eqref{eq:XA6-double-cover}. But the node equation becomes $\tau^2=0$: the two graphs now touch at one point. Conversely, keeping $D_1=4$ and changing only $E$ to $2$ gives $\tau^2+3=0$ and two crossings. In both changed cases $2c_3-b_1b=0$. Dividing by that expression would discard the ordinary second case. The factor equations need only division by $b$, while the crossing test is separate from the square test.
+
+\begin{figure}[htbp]
+ \centering\input{chapter-XIV.6/figures/tangency.tex}
+ \caption{The graph equation difference on the real $\tau$ axis for two real choices of the node polynomial. After subtracting the first graph, its height is zero. For $\tau^2-1$ there are two simple intersections; for $\tau^2$ the two branches share a tangent. The complex intersection test is the same derivative test.}
+ \label{fig:XA6-tangency}
+\end{figure}
+
+Finally, $\sigma$ in~\eqref{eq:XA6-sigma} is an integral divisor class. If it were an integer multiple of another integral divisor modulo vertical divisors, say $\sigma=mD'+\pi^*V$, then $1=\sigma\cdot C_F=m(D'\cdot C_F)$, forcing $|m|=1$. This unit intersection fixes the primitive charge normalization for this direction. In the ordinary resolved M/F limit the membrane coupling gives $q(C)=\sigma\cdot C$ for the effective orientation and $-q(C)$ for the reverse. Equations~\eqref{eq:XA6-C1-degrees} and~\eqref{eq:XA6-C2-degrees} thus give geometric sectors of magnitudes two and one with the same height normalization. They do not count four-dimensional zero modes or decide whether one can condense. The joint charge lattice in the next example will require more than this single-direction divisibility test.
+
+\section{The character and cocharacter lattices}
+\label{sec:XA6-lattices}
+
+Can two geometries have the same Lie algebra but allow different large gauge transformations? An ordinary split $I_2$ fiber supplies the root of $\mathfrak{su}(2)$. If there is also an abelian vector, the root alone cannot tell us whether a half period of the Cartan circle is equivalent to a half period of the abelian circle. The section placements on the two components provide that information. To see the effect we compare two resolved toric tops, separate from the standalone MP-Q2 fourfold.
+
+The tops have a gauge divisor whose defining function pulls back to $e_0e_1$. Write $E_i=\{e_i=0\}$ on the resolved space. At a generic point of the divisor the fiber consists of the identity component in $E_0$ and the simple-root component $c$ in $E_1$. The two polynomials are
+\begin{equation}
+ \begin{aligned}
+ P_{\rm same}={}&c_0e_0^2s^3u^4+c_1e_0s^2u^3v+c_2su^2v^2+c_3e_1uv^3\\
+ &+b_0e_0s^2u^2w+b_1suvw+b_2e_1v^2w+sw^2,\\
+ P_{\rm mixed}={}&e_0(c_0s^3u^4+c_1s^2u^3v+c_2su^2v^2+c_3uv^3)\\
+ &+w(b_0s^2u^2+b_1suv+b_2v^2+e_1sw).
+ \end{aligned}
+ \label{eq:XA6-tops}
+\end{equation}
+Here the letters $b_i,c_i$ belong to these tops, with their own bundles. The displayed terms are useful for seeing what changes when a section equation is restricted:
+\begin{equation}
+ \begin{array}{c|ll}
+ &u=0&s=0\\ \hline
+ P_{\rm same}&w(b_2e_1v^2+sw)&e_1v^2(b_2w+c_3uv)\\
+ P_{\rm mixed}&w(b_2v^2+e_1sw)&v^2(b_2w+c_3e_0uv)
+ \end{array}
+ \label{eq:XA6-top-restrict}
+\end{equation}
+A factor in a restriction is not by itself a fiber component met by the section: the toric exclusions still decide which coordinate strata exist. We use as input the resolved topology of the two tops, including their triangulation data. It gives the following absolute placements, with one reduced intersection on the indicated component in each case:
+\begin{equation}
+ \begin{array}{c|cc|c}
+ &Z&S&(S-Z)\cdot c\\ \hline
+ {\rm same}&E_0&E_0&0\\
+ {\rm mixed}&E_0&E_1&1
+ \end{array}
+ \label{eq:XA6-top-places}
+\end{equation}
+Figure~\ref{fig:XA6-tops} shows the placement data and the resulting charge lattice. The restrictions in~\eqref{eq:XA6-top-restrict} distinguish the two equations; the locations in~\eqref{eq:XA6-top-places} are inputs from their actual resolutions.
+
+Using $E_1\cdot c=-2$ in~\eqref{eq:XA6-root-proj}, the mixed model requires the addition of $E_1/2$, whereas the same-component model needs no Cartan addition. For any fibral curve $C$ put $n=E_1\cdot C$ and $q=\sigma\cdot C$. Here $n$ is the integral Cartan weight in the sign convention of the intersection. With the mixed correction one has
+\begin{align}
+ q&=(S-Z)\cdot C+\tfrac12 n,\\
+ Q&:=2q,\qquad Q-n=2(S-Z)\cdot C\in2\mathbb Z .
+ \label{eq:XA6-parity}
+\end{align}
+We use the integer labels $(n,Q)$ for the mixed model. Odd weights then have odd abelian labels; even weights have even labels. The root itself has $(n,Q)=(-2,0)$ and obeys the condition. In the same-component model we keep $q$ as the integer abelian label.
+
+A character of a torus gives a phase. For coordinates $(n,Q)$ and periods measured in turns, the phase on the pair $(r,t)$ of Cartan and abelian angles is $\exp(2\pi i(nr+Qt))$. The character lattice tells us which linear functionals must be integral on a period. Equation~\eqref{eq:XA6-parity} gives a containing lattice, but to know that it is the actual lattice we need characters that span it. The mixed top supplies a doublet with $q=1/2$ and a singlet with $q=1$ in the geometric normalization. Choose the weight $+1$ of the doublet. Then
+\begin{align}
+ (1,1),\quad (0,2)&\quad\text{occur},\\
+ (n,Q)&=n(1,1)+\tfrac{Q-n}{2}(0,2).
+ \label{eq:XA6-character-basis}
+\end{align}
+Every integral pair of the required parity is therefore generated. The $q=3/2$ doublet gives the weight $(1,3)=(1,1)+(0,2)$, consistent with the same lattice. The character basis has index two in $\mathbb Z^2$. A subset of allowed characters need not determine that index: keeping $(1,3)$ and $(0,4)$ instead would generate an index-four sublattice and miss the actual primitive singlet.
+
+\begin{figure}[htbp]
+ \centering\input{chapter-XIV.6/figures/tops.tex}
+ \caption{Left: section placements on the generic resolved $I_2$ fibers of the two tops. Right: mixed character pairs $(n,Q)$; filled dots satisfy the parity rule, and open dots fail it. Both signs of a doublet weight have the same parity.}
+ \label{fig:XA6-tops}
+\end{figure}
+
+A cocharacter is a homomorphism from a circle into the torus. In the same angle coordinates it is a period vector: traversing one circle gives a phase of one on every character. With the character generators as columns of $M$, the condition is $M^{\mathsf T}(r,t)^{\mathsf T}\in\mathbb Z^2$. Thus the cocharacter generators are columns of $M^{-\mathsf T}$:
+\begin{equation}
+ \begin{aligned}
+ M&=\begin{pmatrix}1&0\\1&2\end{pmatrix},&
+ M^{-\mathsf T}&=\begin{pmatrix}1&-1/2\\0&1/2\end{pmatrix},\\
+ \Lambda^\vee&=\mathbb Z^2+\mathbb Z(\tfrac12,\tfrac12).
+ \end{aligned}
+ \label{eq:XA6-cocharacters}
+\end{equation}
+The second column differs from the half-diagonal by an integral vector. Pairing $(1,1),(0,2),(1,3)$ with the half-diagonal gives $1,1,2$ respectively. Pairing them with $(1/2,0)$ gives $1/2,0,1/2$. In geometric terms the relation $q-n/2=(S-Z)\cdot C$ means that the shifted half-diagonal is realized by the integral section difference, since vertical classes have no degree on $C$. One cannot retain a pure half-Cartan period with the odd doublet present. Likewise a singlet of label $(0,1)$ would detect the half-diagonal and is incompatible with this mixed lattice.
+
+The same dual lattice can be derived without a matrix. The singlet fixes $2t\in\mathbb Z$, and the doublet weight fixes $r+t\in\mathbb Z$. If $t$ is an integer, then so is $r$. If $t$ is a half-integer modulo integers, so is $r$. This gives exactly the two cosets in~\eqref{eq:XA6-cocharacters}. One can see the identification in the two eigenangles of the defining $U(2)$ representation:
+\begin{equation}
+ (r,t)\longmapsto(t+r,t-r),\qquad
+ t+r\in\mathbb Z,\quad t-r\in\mathbb Z
+       \quad\text{for a period}.
+ \label{eq:XA6-eigenangles}
+\end{equation}
+The determinant angle is $2t$, detected by $(0,2)$. The second eigenangle, corresponding to the other doublet weight, is integral whenever the first one and the determinant angle are. In particular the half-diagonal changes one eigenangle by a full turn and leaves the other unchanged. A pure half-Cartan shift changes the two eigenangles by half a turn in opposite senses and gives the matrix $-I$, not the identity.
+
+In an $SU(2)$ representation of highest weight $n$ the central element $-I$ acts by $(-1)^n$. The other weights differ by even integers. Hence the element $(-I,-1)$ in the product group acts by $(-1)^{n+Q}$, which is one on the mixed lattice. The $(0,2)$ singlet requires any central kernel element to have $z^2=1$ in the $U(1)$, and the $(1,1)$ doublet requires the two signs to coincide. Under the ordinary connected gauge-group dictionary the kernel is exactly the indicated $\mathbb Z_2$. There is a concrete realization of the quotient:
+\begin{equation}
+ SU(2)\times U(1)\longrightarrow U(2),\qquad
+ (g,z)\longmapsto zg,\qquad
+ \ker=\{(I,1),(-I,-1)\}.
+ \label{eq:XA6-U2}
+\end{equation}
+Surjectivity follows by choosing a square root $z$ of the determinant of a unitary matrix and dividing the matrix by $z$. The ambiguity of that square root is precisely the kernel.
+
+Changing the character basis also changes the generators of the dual basis. For example, replace the columns $(1,1),(0,2)$ by $(1,3),(0,2)$. With
+\begin{equation}
+ N=\begin{pmatrix}1&0\\1&1\end{pmatrix},
+ \qquad M'=MN,\qquad (M')^{-\mathsf T}=M^{-\mathsf T}N^{-\mathsf T},
+ \label{eq:XA6-basis-change}
+\end{equation}
+the second change of basis is also integral and unimodular. The periods in physical angle coordinates are therefore unchanged. Explicitly, $(1,3)$ paired with the old half-diagonal gives $2$, and $(0,2)$ paired with it gives $1$. The different-looking first column of $M'$ is a change of generators, not a change of global form. By contrast, replacing $(0,2)$ by $(0,4)$ as well makes $N$ nonunimodular. Its dual would admit, for instance, $(1/4,1/4)$: the two retained characters pair to integers, but the discarded $(0,2)$ pairs to $1/2$. A few surviving weights can thus suggest a spurious period unless they generate the full lattice.
+
+In the same-component example the actual $q=0$ doublet and $q=1$ singlet give $(1,0)$ and $(0,1)$ in its own integral coordinates. They detect the two centers independently, giving the direct product $SU(2)\times U(1)$ in that example. Multiplying the mixed Shioda class by two makes the charges integral but also multiplies its height by four. It does not remove the parity constraint or produce the same-component product. The quotient identifies elements of a connected group; there is no extra discrete gauge factor in this identification. These lattices determine the indicated connected global form under the ordinary geometry dictionary, without specifying a dynamical line spectrum or a discrete theta angle. A pure half-Cartan period will become possible in a different model where the geometry excludes odd weights.
+
+\section{A torsion section and a quotient group}
+\label{sec:XA6-torsion}
+
+How can a second point on the elliptic fiber change the group without giving another photon? The Shioda map takes values in a rational vector space, so a finite-order point maps to zero. But the divisors appearing in that zero relation can encode a period that was absent from the coroot lattice. The distinction can be seen in a different Tate model, with a section $T$ at a fixed point of elliptic inversion.
+
+Take the Tate equation with $a_3=a_6=0$ and coefficient classes $[a_i]=i\bar K$:
+\begin{equation}
+ P_T=-y^2-a_1xyz+x^3+a_2x^2z^2+a_4xz^4=0.
+ \label{eq:XA6-tate}
+\end{equation}
+In the chart $z=1$ elliptic inversion fixes $x$ and sends $y$ to $-y-a_1x$. It exchanges the two solutions of the quadratic in $y$ for each $x$. The point $(x,y)=(0,0)$ satisfies the equation and is invariant under this map. It is not the origin at infinity. Hence on the smooth generic elliptic curve it has exact order two.
+
+To locate the ordinary singular fiber, first set $Y_T=y+a_1x/2$ and $A_T=a_2+a_1^2/4$, then shift $x=X_T-A_T/3$ to remove the quadratic term. This gives
+\begin{align}
+ Y_T^2&=x^3+A_Tx^2+a_4x=X_T^3+fX_T+g,\\
+ f&=a_4-\tfrac13 A_T^2,\qquad
+ g=\tfrac{2}{27}A_T^3-\tfrac13 A_T a_4,\\
+ \Delta_{\rm book}&=4f^3+27g^2=a_4^2(4a_4-A_T^2).
+ \label{eq:XA6-tate-discriminant}
+\end{align}
+At a generic point of $a_4=0$ with $A_T\ne0$, the discriminant order is two while $f,g$ are nonzero. This is consistent with the ordinary resolved $I_2$ fiber of this model. The divisor relation of interest requires the resolution and cannot be read off from those orders.
+
+Use the two toric substitutions $(x,y)\mapsto(sx,sy)$ and then $(x,s)\mapsto(tx,ts)$. The variables $s,t$ here are the exceptional coordinates of this Tate resolution. In each substitution divide out the indicated exceptional factor once to obtain the proper transform. The two equations are
+\begin{align}
+ P_T^{(1)}&=-s y^2-a_1sxyz+s^2x^3+a_2sx^2z^2+a_4xz^4,\\
+ P_T^{(2)}&=-s y^2-a_1s txyz+s^2t^4x^3+a_2s t^2x^2z^2+a_4xz^4.
+ \label{eq:XA6-tate-blowups}
+\end{align}
+At $x=0$, the second polynomial reduces to $-sy^2$. The resolved ambient exclusions prohibit $s=x=0$ and also $y=x=0$. Therefore no point with $x=0$ is on the proper transform. Omitting the second exclusion would introduce false solutions with $y=0$ and $s\ne0$. Figure~\ref{fig:XA6-torsion} marks where the exclusions enter the calculation.
+
+\begin{figure}[htbp]
+ \centering\input{chapter-XIV.6/figures/torsion.tex}
+ \caption{The two proper transforms of the order-two Tate model. At $x=0$ the resulting equation requires one of two simultaneous vanishings excluded by the ambient toric geometry. The absent divisor gives the half-coroot relation.}
+ \label{fig:XA6-torsion}
+\end{figure}
+
+One can now locate $T$ in the resolved geometry. The composite blowdown to the original Tate coordinates is
+\begin{equation}
+ (x_{\rm old},y_{\rm old},z_{\rm old})=(st^2x,st y,z).
+ \label{eq:XA6-tate-map}
+\end{equation}
+The resolved exclusions include $yt$ and $tz$, so along $t=0$ one has $y,z\ne0$. In the chart $x=1$ the remaining two weights on $y,z$ are respectively $(2,1)$ and $(1,1)$, allowing $y=z=1$ there. The restriction of the proper transform at $t=0$ is $-s y^2+a_4z^4=0$, so it fixes $s=a_4$ in this patch. Its image under~\eqref{eq:XA6-tate-map} is the finite point $(0,0)$, as required for $T$. On the gauge divisor it lands on $s=0$. The zero section lies at $z=0$ and hence cannot meet $s=0$ by the exclusion of $sz$. These placements are consistent with the integral representative of the half-coroot that we will obtain from the class of the absent $x$ divisor.
+
+Since $x$ does not vanish, work in the chart $x=1$ to examine the fiber above $a_4=0$:
+\begin{equation}
+ P_T^{(2)}|_{x=1,\ a_4=0}
+   =s(-y^2-a_1yzt+st^4+a_2z^2t^2).
+ \label{eq:XA6-tate-fiber}
+\end{equation}
+Near a crossing of the two components one can take $z=t=1$. Indeed $s=0$ excludes $z=0$, and if also $t=0$ the second factor in~\eqref{eq:XA6-tate-fiber} would force $y=0$, which is excluded with $t=0$. In this patch the component intersections satisfy
+\begin{equation}
+ s=0,\qquad y^2+a_1y-a_2=0,\qquad
+ \delta_y=a_1^2+4a_2=4A_T .
+ \label{eq:XA6-tate-crossings}
+\end{equation}
+For $A_T\ne0$ the crossings are distinct. The second component is given by $s=y^2+a_1y-a_2$ in this patch. Its derivative with respect to $y$ is nonzero at each crossing, which recovers the ordinary transversality directly. The order of the Weierstrass discriminant and the resolved crossing calculation are therefore consistent.
+
+The sourced resolved topology identifies the Cartan divisor $E$ with the $s=0$ component over this gauge divisor. Let $X_{\rm div}$ denote the ambient class of $x=0$ restricted to the hypersurface. The coordinate classes of the resolution give $X_{\rm div}=2Z-E-2T+2\bar K$. The nowhere-vanishing coordinate on the hypersurface sets this class to zero. Rearranging gives
+\begin{equation}
+  T-Z-\bar K+\tfrac12 E=0
+       \qquad\text{in }H^2(Y,\mathbb Q).
+ \label{eq:XA6-torsion-relation}
+\end{equation}
+The first three terms are integral divisors. Thus the class of $E/2$ in rational cohomology has an integral representative, namely $Z+\bar K-T$. This is the vanishing torsion Shioda combination and it supplies no extra vector. It does not assert that there is a nonzero order-two element of $H^2(Y,\mathbb Z)$: the order-two period arises relative to the coroot lattice.
+
+In the Cartan normalization where a root has weight $-2$, a weight $n$ has pairing $n/2$ against the pure half-coroot. Intersecting~\eqref{eq:XA6-torsion-relation} with any integral fibral curve forces $n/2$ to be integral. The root is allowed and the doublet weight $1$ is not. The coroot-lattice extension is dual to this even weight lattice:
+\begin{equation}
+ \Lambda_{\rm char}=2\mathbb Z,\qquad
+ \Lambda_{\rm cochar}=\tfrac12\mathbb Z.
+ \label{eq:XA6-even}
+\end{equation}
+As a local control, take $a_1=0$, $a_2=1$ and let $a_4=\rho$ vary near $\rho=0$. Then
+\begin{equation}
+ f=\rho-\tfrac13,\quad
+ g=\tfrac{2}{27}-\tfrac{\rho}{3},\quad
+ \Delta_{\rm book}=-\rho^2+4\rho^3 .
+ \label{eq:XA6-torsion-control}
+\end{equation}
+For $\rho\ne0,1/4$ the cubic is smooth and the finite point still has order two. At $\rho=0$, the crossings of the two resolved components are $y=+1$ and $y=-1$ in the chart $z=t=1$. The derivatives of the second component there are $+2$ and $-2$, so both crossings are transverse. The torsion section at $t=0$ lies on the Cartan component and away from these crossings. The double discriminant zero is thus associated here with a two-component root fiber, rather than with the torsion point disappearing from the family.
+
+The distinction between the two lattices can be measured directly with phases. The pure Cartan angle shifted by one half turn acts by $-1$ on weight one and by $+1$ on weight two. The former would distinguish the two lifts of a group element to $SU(2)$, while the latter descends. In the covering Cartan, a full turn is already a coroot period, so the additional half turn has order two only modulo that original period. This reproduces the meaning of the integral representative in~\eqref{eq:XA6-torsion-relation} without treating the divisor itself as a torsion element.
+
+The ordinary resolved gauge dictionary therefore gives $SU(2)/\mathbb Z_2\simeq SO(3)$ for this connected sector. In the mixed top the doublet prevented a pure half-coroot and allowed a correlated half period involving the photon. Here the half-coroot occurs without a photon. Both effects change the global form of a connected gauge group. We now return to MP-Q2, where the primitive abelian charge makes a different operation possible.
+
+\section{The charge-two field to be Higgsed}
+\label{sec:XA6-handoff}
+
+Which electric charges can a charge-two condensate still distinguish? The distinction only makes sense once the unit of charge is fixed. Section~\ref{sec:XA6-charges} found a curve of unit intersection, so the charge-two curve carries twice the primitive charge. There is also a corresponding geometric question: what happens to the two section points on the quartic if we deform the blowdown that contracted the charge-two curve?
+
+Keep $B=\mathbb P^3$ and $\beta=5H$. The map in~\eqref{eq:XA6-blowdown} gives
+\begin{equation}
+ [u']=U+S,\quad [v']=U+S+H,\quad [w']=2(U+S)+5H .
+ \label{eq:XA6-prime-classes}
+\end{equation}
+Thus $P_0$ has class $4(U+S)+10H$, and we can add the missing term in the quartic as
+\begin{equation}
+ P_2=P_0+c_4v'^4,\qquad [c_4]=6H .
+ \label{eq:XA6-deformed}
+\end{equation}
+At the selected point $p$ of $C_1$, this perturbation adds a constant in the chart $v'=1$ when $c_4(p)\ne0$. Equivalently, in a family with parameter $\epsilon$ multiplying $c_4$, the derivative of the equation with respect to $\epsilon$ is $c_4(p)$ at the node. This is the transverse deformation parameter of the local conifold equation~\eqref{eq:XA6-conifold}.
+
+Restrict to the displayed divisor $u'=0$; the vertex $u'=v'=0$ is off the hypersurface because $w'^2$ does not vanish there. In $v'=1$ the two points are determined by
+\begin{align}
+ W^2+b_2W+c_4&=0,\qquad W=w'/v'^2,\\
+ W_\pm&=\tfrac12(-b_2\pm\sqrt{\Delta_{\rm br}}),\qquad
+ \Delta_{\rm br}=b_2^2-4c_4 .
+ \label{eq:XA6-bisection}
+\end{align}
+Here $\Delta_{\rm br}$ is the branch discriminant of this quadratic, not the Weierstrass discriminant of the whole elliptic fiber. Both summands in $\Delta_{\rm br}$ have class $6H$, so the square test can be carried out after choosing a trivialization at the generic point. A different trivialization rescales by a square and gives the same test.
+
+For the tuple in~\eqref{eq:XA6-witness}, consider two choices:
+\begin{align}
+ c_4^{\rm ns}&=\frac{b_2^2-X_0^5(X_0+X_1)}4,&
+ c_4^{\rm sp}&=\frac{b_2^2-(X_0^3+X_1^3)^2}4 .
+ \label{eq:XA6-c4-choices}
+\end{align}
+Both are nonzero homogeneous degree-six sections. At $p$ the first choice gives $c_4^{\rm ns}(p)=-1/4$ in the $X_0=1$ chart. On $X_1=1$, its branch discriminant is $X_0^5(X_0+1)$, with valuation five at the prime $X_0=0$. A rational square has even valuation at every prime, so this quadratic is irreducible over $\mathbb C(B)$. The displayed divisor has degree two and its points are exchanged over the quadratic extension generated by $\sqrt{\Delta_{\rm br}}$. The second choice has $\Delta_{\rm br}=(X_0^3+X_1^3)^2$, so both points remain rational despite the nonzero deformation. Figure~\ref{fig:XA6-cover} distinguishes these outcomes. Neither test examines other points of the generic fiber. In particular, the nonsplit quadratic by itself does not prove absence of a rational section, a period or index assertion, or a discrete gauge interpretation.
+
+\begin{figure}[htbp]
+ \centering\input{chapter-XIV.6/figures/cover.tex}
+ \caption{The two roots on the displayed divisor $u'=0$. A square discriminant gives separate rational points over $\mathbb C(B)$. An odd valuation gives a conjugate pair on a quadratic extension; the diagram concerns this divisor only.}
+ \label{fig:XA6-cover}
+\end{figure}
+
+The difference between these two cases is visible in the way the points can be labeled. For the split choice the labels $W_+$ and $W_-$ are separately defined by rational functions on the base chart. For the nonsplit choice they become rational only after adjoining one square root. Over that extension they satisfy
+\begin{equation}
+ W_++W_-=-b_2,\qquad
+ W_+W_-=c_4,\qquad
+ (W_+-W_-)^2=\Delta_{\rm br} .
+ \label{eq:XA6-symmetric}
+\end{equation}
+The first two quantities descend even when $W_+-W_-$ does not. In the undeformed limit $c_4=0$, the product vanishes and the two labels can be assigned again by~\eqref{eq:XA6-images}. Neither the primitive charge nor the sign of a field-theory phase can be read off from a choice of which root to call $W_+$.
+
+The conditional field-theory calculation is independent of this square test. In the primitive $U(1)$ normalization the angle $\alpha$ is periodic modulo $2\pi$ and a charge $q$ transforms by $e^{iq\alpha}$. If a charge-two field actually acquires a nonzero expectation value, its stabilizer is
+\begin{equation}
+ e^{2i\alpha}=1
+   \quad\Longleftrightarrow\quad
+   \alpha=0,\pi \pmod{2\pi},\qquad
+ e^{i\pi}=-1 .
+ \label{eq:XA6-stabilizer}
+\end{equation}
+The last phase is the action on a unit-charge field. The surviving elements form a subgroup of the original $U(1)$ in this hypothetical Higgs background. This is different from the identifications by a center in the two connected group examples. Here the fiber calculation supplies charge two, and the quartic calculation supplies a test for the displayed pair of points. Neither shows that a suitable vacuum or flux exists. The next chapter takes up the additional geometry and physical input needed to connect a genus-one fibration to a discrete gauge sector. Axion gauging is a separate mechanism.
+
+\section{Exercises}
+\label{sec:XA6-exercises}
+
+Use \path{benchmark/tasks.json} for the JSON fields and \path{benchmark/PROTOCOL.md} for submission. The written explanations are human assessed.
+
+\begin{enumerate}
+\item \textbf{Change the twist.}\label{ex:XA6-degrees}
+With $\beta=4H$ on $\mathbb P^3$, give the degree row in the order $(b_0,b_1,b_2,c_0,c_1,c_2,c_3,c_4)$ and the powers of $(s,v)$ in $c_4v'^4$ after pullback. Explain why $c_4v^4$ fails as an extra term of $P_1$ even if its base degree is right.
+\item \textbf{Move the section to another root.}\label{ex:XA6-roots}
+In an ordinary split $A_2$ example take $\mathsf C=\left(\begin{smallmatrix}2&-1\\-1&2\end{smallmatrix}\right)$ and $a=(0,1)^{\mathsf T}$. Give both entries of $\ell$ and the signed coefficient of $W_B$ in $h-h_0$. Explain how you would detect a wrong sign before computing the height.
+\item \textbf{Test a square fiber for tangency.}\label{ex:XA6-nodes}
+Take $(A,B_1,D_1,E;b)=(2,-1,3,3;2)$ in~\eqref{eq:XA6-factors}. Compute the seven original coefficients, the discriminant of the node equation, and the signed degrees in order $(C_F,C_G)$. Repeat for $D_1=4$. Explain why both quartics pass the square test but the two graphs have different intersection multiplicities.
+\item \textbf{Change lattice generators.}\label{ex:XA6-lattice}
+Use mixed characters $(-1,1)$ and $(0,-2)$ as columns. Give their matrix, its inverse transpose and the phase exponents in turns for the shifts $(1/2,-1/2)$ and $(1/2,0)$ on both generators. Identify which shifts are periods. Explain why $(-1,3)$ and $(0,-4)$ fail to generate the full lattice.
+\item \textbf{Retest the Tate resolution.}\label{ex:XA6-torsion}
+Set $(a_1,a_2,a_4)=(2,2,1)$ in a local trivialization of the Tate model. Compute the inverse of $(0,0)$, its order, and $\Delta_{\rm book}$. After the two substitutions give $P_T^{(2)}|_{x=0}$ and the coefficient of $E$ in~\eqref{eq:XA6-torsion-relation} when the coefficient of $T$ is one. Explain why keeping only the exclusion of $sx$ is insufficient.
+\item \textbf{Separate the two kernels.}\label{ex:XA6-bisection}
+Take $b_2=X_1^3$ and $4c_4=b_2^2-X_0^3(X_0+X_1)^3$. Give the valuation at $X_0=0$ on $X_1=1$ and whether the displayed pair splits. In a separate $U(1)$ with primitive charge one, give the stabilizer angles in turns for a charge-three expectation value. Explain why the first answer does not prove the second is realized in a compactification.
+\end{enumerate}
+
+\section*{Status and sources}
+\label{sec:XA6-status}
+
+\noindent\textcolor{RoyalBlue}{\textbf{\S1. The family and its sections.}}
+The anticanonical class, general-member regularity, generic fiber, actual section charts and absence of a divisorial reducible fiber for general coefficients are \ec{MATH}. See \textcite{Mayrhofer:2014laa}, arXiv:1408.6831v4, \S2.1, eqs.~(2.1)--(2.6), Tables~2.1--2.2. The compact base and twist are specialized here. The displayed Sec1 of source eq.~(2.3) is the image of $Z$ by direct substitution, although the prose after that equation associates Sec1 with the exceptional section. The regularity proof is for general coefficients. The gauge-direction interpretation is \ec{GEO-E}, under the ordinary M/F description of Chapter~1 and with no gauge-breaking background. No full Mordell--Weil rank assertion is used.
+
+\medskip\noindent\textcolor{RoyalBlue}{\textbf{\S2. Projection and height.}}
+The vertical, height and root calculations are \ec{MATH}. See \textcite{Morrison:2012ei}, arXiv:1208.2695v2, \S3.1, eqs.~(3.2)--(3.11), for the Shioda construction and pushforward, and \textcite{Cvetic:2017epq}, arXiv:1706.08521v3, \S2.2, eqs.~(2.4)--(2.8), for the root correction and charges. The older Calabi--Yau threefold rank proof is not used for this fourfold. The Cartan height calculation assumes the stated ordinary pushforwards over the gauge divisor.
+
+\medskip\noindent\textcolor{RoyalBlue}{\textbf{\S3. Charged fibers.}}
+The conifold chart, section degrees, complete intersection, square locus and open occurrence of the two ordinary fibers are \ec{MATH}. See \textcite{Mayrhofer:2014laa}, \S2.1, eqs.~(2.5)--(2.11) and Figs.~2--3. The calculation here of $C_2$ assumes $b_2\ne0$ and does not use the saturated ideal on the remaining strata. The charge interpretation is \ec{GEO-E}; see \textcite{Morrison:2012ei}, eq.~(3.11), and \textcite{Cvetic:2017epq}, eq.~(2.8). It uses the ordinary wrapped-membrane and F-theory identification, and does not give zero-mode multiplicities.
+
+\medskip\noindent\textcolor{RoyalBlue}{\textbf{\S4. The two tops.}}
+The restrictions, section placement input and lattice deductions are \ec{MATH}. The connected group identification is \ec{GEO-E}. See \textcite{Cvetic:2017epq}, \S4.2, eqs.~(4.2),(4.5) and Fig.~1 for the two resolved top geometries and their matter representations, and \S3.1, eqs.~(3.1)--(3.4), for the group dictionary. The displayed restrictions do not replace the resolved topology. The conclusions concern the compact connected sector.
+
+\medskip\noindent\textcolor{RoyalBlue}{\textbf{\S5. The torsion Tate model.}}
+The exact torsion point, discriminant and half-coroot calculation are \ec{MATH}. The connected gauge interpretation is \ec{GEO-E}. See \textcite{Mayrhofer:2014opa}, arXiv:1405.3656v2, \S4.1, eqs.~(4.1)--(4.20), especially the exclusions (4.8), absent divisor (4.18), and quotient (4.19)--(4.20). Their eq.~(4.2) uses $\Delta_{\rm book}/16$; here $\Delta_{\rm book}=4f^3+27g^2$. Our Cartan divisor is $E$. The relation is rational with an integral representative of the half-coroot, without a claim about torsion in integral cohomology.
+
+\medskip\noindent\textcolor{RoyalBlue}{\textbf{\S6. Deformation and conditional stabilizer.}}
+The quartic blowdown, square tests and conditional field-theory stabilizer are \ec{MATH}. See \textcite{Mayrhofer:2014laa}, \S2.2, eqs.~(2.12)--(2.13) for the quartic and restriction. The stabilizer uses a primitive four-dimensional charge and an assumed expectation value. The circle-reduced combination in their \S2.4 and the existence of a physical Higgs vacuum are outside this argument.
+
+\printbibliography[heading=subbibliography]

@@ -1,0 +1,30 @@
+\begin{tikzpicture}[font=\small]
+\foreach \sx/\pair/\faces/\gen in {0/1/3/0,3.9/2/3/0,7.8/3/1/1}{
+ \begin{scope}[shift={(\sx,0)}]
+ \draw[gray] (0,0) circle (1.05);
+ \foreach \n/\ang in {1/135,2/-135,3/-45,4/45}{
+  \coordinate (h\n) at (\ang:1.05);
+  \node[fill=white,inner sep=1pt] at (\ang:1.3) {$\n$};
+ }
+ \ifnum\pair=1
+  \draw[blue!70!black,double=blue!12,double distance=3pt,line width=.5pt] (h1) to[bend right=15] (h2);
+  \draw[blue!70!black,double=blue!12,double distance=3pt,line width=.5pt] (h3) to[bend right=15] (h4);
+  \node at (0,-1.85) {$(12)(34)$};
+ \fi
+ \ifnum\pair=2
+  \draw[blue!70!black,double=blue!12,double distance=3pt,line width=.5pt] (h1) to[bend left=15] (h4);
+  \draw[blue!70!black,double=blue!12,double distance=3pt,line width=.5pt] (h2) to[bend right=15] (h3);
+  \node at (0,-1.85) {$(14)(23)$};
+ \fi
+ \ifnum\pair=3
+  \draw[blue!70!black,double=blue!12,double distance=3pt,line width=.5pt] (h1)--(h3);
+  \draw[blue!70!black,double=blue!12,double distance=3pt,line width=.5pt] (h2)--(h4);
+  \node[fill=white,inner sep=.7pt] at (0,0) {$\times$};
+  \node at (0,-1.85) {$(13)(24)$};
+ \fi
+ \draw[-{Stealth},gray] (155:1.65) arc (155:205:1.65);
+ \node at (0,-2.4) {$F=\faces,\quad g=\gen$};
+ \end{scope}
+}
+\node at (3.9,1.9) {$V=1,\ E=2,\quad V-E+F=2-2g$};
+\end{tikzpicture}

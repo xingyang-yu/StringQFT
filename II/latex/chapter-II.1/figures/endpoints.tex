@@ -1,0 +1,18 @@
+\begin{tikzpicture}[>=Stealth,scale=.84]
+\draw[->] (0,0)--(3.55,0) node[right] {$\sigma$};
+\draw[->] (0,-.95)--(0,1.2) node[above] {amplitude};
+\draw[blue,thick,domain=0:3.1416,samples=70] plot (\x,{.75*cos(2*\x r)});
+\node[below] at (0,0) {$0$};\node[below] at (3.14,0) {$\pi$};
+\node[blue] at (1.55,1.13) {NN $\cos2\sigma$};
+\begin{scope}[xshift=5.3cm]
+\draw[->] (-.36,-1.18)--(-.36,1.25) node[above] {$X$};
+\draw[->] (0,-1.18)--(3.55,-1.18) node[right] {$\sigma$};
+\draw[dashed] (0,-.35)--(3.14,.35);
+\draw[red,thick,domain=0:3.1416,samples=70]
+ plot (\x,{-.35+.7*\x/3.1416+.43*sin(3*\x r)});
+\node[below] at (0,-1.18) {$0$};\node[below] at (3.14,-1.18) {$\pi$};
+\node[red] at (1.55,1.05) {DD $y_{\rm cl}+\sin3\sigma$};
+\node[above left] at (0,-.35) {$y_0$};
+\node[above right] at (3.14,.35) {$y_\pi$};
+\end{scope}
+\end{tikzpicture}

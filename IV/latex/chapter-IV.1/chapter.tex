@@ -1,0 +1,448 @@
+\chapter{Complex and Kähler geometry: working toolkit}
+\label{FI-III-1-chapter}
+
+\section{A compact curve from two charged coordinates}
+\label{FI-III-1-opening}
+
+Consider two complex numbers $(z_0,z_1)$, neither simultaneously zero, and identify pairs that differ by a common nonzero complex factor. A ratio such as $w=z_1/z_0$ then looks like a coordinate, but it fails where $z_0=0$. At that point the other ratio $u=z_0/z_1$ works. The resulting compact curve is $\mathbb{CP}^{1}$. Its construction asks three questions that recur in string constructions. How do local coordinates describe one global space? Which local metric gives a well-defined area to the curve? When does a gauge quotient produce that same geometry?
+
+This chapter answers those questions for a fixed classical example. The quotient is the positive-level vacuum geometry of a $U(1)$ model with two charge-one fields and vanishing superpotential. The metric and its period are geometric statements. Identifying this quotient with a quantum moduli space, a brane separation, or a physical string-scale parameter requires extra input. In particular, the Kähler form $J$ and the complex structure $I$ have different jobs. We will keep them distinct while deriving the coordinate, area, curvature, and quotient descriptions of the same curve.
+
+The route supplies the geometric language used for exceptional curves in Chapter 3 and for the toric and gauged-linear-sigma-model quotients in Chapter 4. Chapter 2 develops Calabi--Yau holonomy and Hodge theory beyond the small amount needed here. The gauge dynamics of a sigma model belong to Volume 0.
+
+\section{Complex coordinates as a geometric atlas}
+\label{FI-III-1-atlas}
+
+The ratio $w=z_1/z_0$ has a domain. Making that domain explicit is the first step toward a global complex curve. On a real $2n$-manifold, an almost-complex structure is a smooth real endomorphism $I$ of the tangent bundle with $I^2=-1$. In a local chart with $z^a=x^a+i y^a$, the standard action is
+\begin{equation}\label{FI-III-1-eq-I}
+ I\frac{\partial}{\partial x^a}=\frac{\partial}{\partial y^a},\qquad
+ I\frac{\partial}{\partial y^a}=-\frac{\partial}{\partial x^a}.
+\end{equation}
+Thus complex dimension $n$ means real dimension $2n$. This geometric count does not specify a worldvolume spacetime dimension or a number of supercharges. An almost-complex tensor alone does not supply holomorphic coordinates. A complex manifold is given by an atlas whose transition maps are holomorphic, and those charts induce $I$. The converse for sufficiently smooth almost-complex structures is the Newlander--Nirenberg theorem. Its obstruction is the Nijenhuis tensor; the tensor test and proof are deferred, while the explicit holomorphic overlap below establishes the atlas used here.
+
+Projective coordinates give a complete example. Write $[Z_0:Z_1]$ for a nonzero pair under $(Z_0,Z_1)\sim(tZ_0,tZ_1)$ with $t\in\mathbb C^*$. The two open sets and their coordinates are
+\begin{equation}\label{FI-III-1-eq-charts}
+ U_0=\{Z_0\ne0\},\quad w=\frac{Z_1}{Z_0},\qquad
+ U_1=\{Z_1\ne0\},\quad u=\frac{Z_0}{Z_1}.
+\end{equation}
+Every projective point lies in at least one set. The point $[0:1]$ is missing from $U_0$ but is $u=0$ in $U_1$; $[1:0]$ is missing from $U_1$ but is $w=0$ in $U_0$. On their overlap, both ratios are nonzero, and
+\begin{equation}\label{FI-III-1-eq-transition}
+ u=\frac1w,\qquad \frac{du}{dw}=-\frac1{w^2},\qquad w\ne0.
+\end{equation}
+The transition and its inverse are holomorphic on $\mathbb C^*$. Figure~\ref{FI-III-1-fig-atlas} shows why neither affine picture alone contains the entire curve. There is no singularity at $w=\infty$; that notation names $u=0$ in the second chart.
+
+It is useful to derive the coordinate rule from the equivalence relation rather than memorize the two ratios. On $U_0$ divide the homogeneous pair by $Z_0$ to obtain the representative $(1,w)$. On $U_1$ divide it by $Z_1$ to obtain $(u,1)$. When both denominators are nonzero, the two representatives differ by the factor $w$:
+\begin{equation}\label{FI-III-1-eq-representatives}
+ (1,w)=w(u,1),\qquad u=w^{-1}.
+\end{equation}
+This equality is the complete gluing instruction on the overlap. It also shows why the homogeneous pair $(0,0)$ cannot be included: neither normalization exists there, and its complex-scaling orbit has a different stabilizer from every nonzero pair. The coordinate singularity of $w$ at $[0:1]$ and the singular orbit of the origin are different issues. The first is repaired by a second chart; the second is removed from the projective construction.
+
+The complex structure can be checked directly on the overlap. In the $w=x+iy$ frame, $I$ acts as in \eqref{FI-III-1-eq-I}. A holomorphic transition has a real differential commuting with that action. For $u=1/w$, the Cauchy--Riemann equations hold wherever $w\ne0$, so
+\begin{equation}\label{FI-III-1-eq-I-gluing}
+ du(Iv)=i\,du(v),\qquad d\bar u(Iv)=-i\,d\bar u(v).
+\end{equation}
+The same real tensor $I$ is therefore obtained from either chart. The global claim follows from the overlap rule, not from assigning the symbol $i$ to a single coordinate. This distinction matters in more complicated quotients where a convenient ratio may fail on a divisor or where the proposed transitions are not holomorphic.
+
+\begin{figure}[H]
+\centering
+\input{chapter-IV.1/figures/atlas.tex}
+\caption{The two charts of the same projective curve. The left chart uses $w=Z_1/Z_0$ and contains $[1:0]$; the right uses $u=Z_0/Z_1$ and contains $[0:1]$. The arrows identify their nonzero overlap by $u=1/w$. The arrows mark increasing radial coordinate in each chart, so $r_w\to\infty$ meets $r_u=0$ rather than a boundary of the curve.}
+\label{FI-III-1-fig-atlas}
+\end{figure}
+
+Differential forms inherit a type from this atlas. The complexified cotangent bundle is spanned locally by $dz^a$ and $d\bar z^{\bar a}$. A form with $p$ holomorphic and $q$ antiholomorphic factors has type $(p,q)$ and belongs to $\Omega^{p,q}$. On a complex manifold the exterior derivative separates as
+\begin{equation}\label{FI-III-1-eq-dsplit}
+ d=\partial+\bar\partial,\quad
+ \partial:\Omega^{p,q}\longrightarrow\Omega^{p+1,q},\quad
+ \bar\partial:\Omega^{p,q}\longrightarrow\Omega^{p,q+1}.
+\end{equation}
+The decomposition is useful because a metric compatible with $I$ has a naturally associated $(1,1)$ form. It also gives a local check on chart changes. For the overlap above, $du=-w^{-2}dw$ and $d\bar u=-\bar w^{-2}d\bar w$, so a $(1,1)$ form transforms with the product of both Jacobians, not with only the holomorphic factor.
+
+For a scalar $f(w,\bar w)$, the decomposition can be read in ordinary derivatives. The Wirtinger operators are
+\begin{equation}\label{FI-III-1-eq-wirtinger}
+ \partial_w=\frac12(\partial_x-i\partial_y),\qquad
+ \partial_{\bar w}=\frac12(\partial_x+i\partial_y),\qquad
+ df=(\partial_w f)dw+(\partial_{\bar w}f)d\bar w.
+\end{equation}
+Thus holomorphicity is the local condition $\partial_{\bar w}f=0$. The transition $1/w$ passes this test away from zero, while $1/\bar w$ would not. The distinction is visible without invoking a general integrability theorem. Later, the same operators differentiate the Fubini--Study potential, so the chart calculation is already preparing the area calculation rather than adding an independent list of definitions.
+
+As a numerical check, take $w=2$. Then $u=1/2$ and $du/dw=-1/4$. The point itself has not changed; only its coordinate and tangent-frame scale have. Exercise~\ref{FI-III-1-ex1} asks the reader to use that Jacobian on an actual metric. This is the same local-to-global move needed when an exceptional $\mathbb{CP}^{1}$ is described by different patches in Chapter 3. A single coordinate formula, even if smooth, cannot establish that a proposed space has a global holomorphic atlas.
+
+One can make the tangent-frame statement quantitative. A vector with $w$ component $v^w$ has $u$ component $v^u=(du/dw)v^w$. At $w=2$, a unit $w$ component becomes $v^u=-1/4$. Covectors transform in the opposite direction so that a pairing is unchanged. A metric coefficient must therefore absorb two inverse Jacobian factors. This is exactly the equality we will verify for the Fubini--Study metric. The chart does not change a physical length; it changes the numbers assigned to a tangent vector and to the metric in compensating ways.
+
+\subsection*{An affine singularity beside the smooth atlas}
+
+Local algebra can also reveal the shape of a space near a special point, though it does not determine its global metric. Take a trace-zero complex $2\times2$ matrix
+\begin{equation}\label{FI-III-1-eq-N}
+ N=\begin{pmatrix}a&b\\c&-a\end{pmatrix},\qquad
+ N^2=(a^2+bc)\mathbf1.
+\end{equation}
+Nilpotent means that some positive power of a matrix vanishes. For a trace-zero $2\times2$ matrix, the displayed identity makes $N^2=0$ equivalent to nilpotence. Thus the nilpotent matrices form the affine hypersurface $F(a,b,c)=a^2+bc=0$. Its gradient is
+\begin{equation}\label{FI-III-1-eq-cone-gradient}
+ \nabla F=(2a,c,b),\qquad
+ F=0,\ \nabla F=0\quad\Longleftrightarrow\quad(a,b,c)=(0,0,0).
+\end{equation}
+For example, $(a,b,c)=(1,1,-1)$ lies on the hypersurface and has nonzero gradient $(2,-1,1)$, so it is a smooth point. At a point of a complex hypersurface, a nonzero gradient makes its tangent space the kernel of one nonzero linear equation, of complex dimension two. Here the gradient vanishes only at the origin. Since $F$ is quadratic, every first-order direction at the origin satisfies the linearized equation, giving a three-dimensional Zariski tangent space for this two-dimensional hypersurface; the origin is its unique singular point. A reader of a later Nahm-moduli construction can recognize this equation as a local algebraic model, but the equation supplies neither Nahm boundary conditions nor a complete metric, global orbit classification, or field-theory branch identification. Boundary conditions and global moduli belong to IX.4, on boundary conditions and Nahm poles.
+
+
+\section{Hermitian data and the Kähler condition}
+\label{FI-III-1-hermitian}
+
+A complex chart can measure angles only after a metric is chosen. A Hermitian metric is a positive real metric compatible with $I$, meaning $g(Iv,Iw)=g(v,w)$. We write its local Hermitian components $g_{a\bar b}$ in the paired convention
+\begin{equation}\label{FI-III-1-eq-metric-form}
+ ds^2=2g_{a\bar b}\,dz^a d\bar z^{\bar b},\qquad
+ J=i g_{a\bar b}\,dz^a\wedge d\bar z^{\bar b}.
+\end{equation}
+The product in $ds^2$ denotes the symmetric real tensor. For $z=x+iy$ and $g_{z\bar z}=1$, it gives $ds^2=2(dx^2+dy^2)$ while $J=2dx\wedge dy$. The normalization keeps metric lengths and form areas paired. A different normalization can be used, but it must change both statements together.
+
+This pairing is easiest to see on one real tangent plane. Let $v=\partial_x$ and $Iv=\partial_y$ in the flat one-coordinate example. The real metric gives $g_{\mathbb R}(v,v)=2$, and the form evaluates to $J(v,Iv)=2$. Consequently a positive Hermitian metric determines a positive $(1,1)$ form, with the complex orientation fixed by $(v,Iv)$. Hermitian symmetry reads $g_{a\bar b}=\overline{g_{b\bar a}}$; positivity says $g_{a\bar b}v^a\bar v^{\bar b}>0$ for nonzero complex $v$. These are pointwise conditions. Closure compares the coefficients at neighboring points.
+
+The extra Kähler requirement is $dJ=0$. On an integrable complex manifold, a Kähler form has a local real potential $K$, with
+\begin{equation}\label{FI-III-1-eq-local-K}
+ g_{a\bar b}=\partial_a\partial_{\bar b}K,\qquad
+ J=i\partial\bar\partial K.
+\end{equation}
+The potential is local. If $K$ changes by $f(z)+\overline{f(z)}$ for holomorphic $f$, then $\partial\bar\partial K$ does not change. This is the gluing mechanism we will use on $\mathbb{CP}^{1}$. Conversely, the local-potential statement for closed positive $(1,1)$ forms is a standard local result in Kähler geometry; a potential on every chart need not be one global function.
+
+The difference between local and global potentials can be anticipated from Stokes' theorem. If a closed compact curve $C$ admitted one smooth global function $K$ with $J=i\partial\bar\partial K$, then $J=d(i\bar\partial K)$ on $C$ and
+\begin{equation}\label{FI-III-1-eq-no-global-potential}
+ \int_CJ=\int_Cd(i\bar\partial K)=0.
+\end{equation}
+A positive Kähler form has positive area on a nonempty compact curve. Its local potentials therefore cannot combine into one global potential. Their differences carry information about a nonzero cohomology class. The next section makes this obstruction concrete through a logarithmic shift on the $\mathbb{CP}^{1}$ overlap.
+
+Closure follows directly from the local expression. On an integrable chart, $\partial^2=\bar\partial^2=0$ and $\partial\bar\partial=-\bar\partial\partial$, hence
+\begin{equation}\label{FI-III-1-eq-K-closed}
+ dJ=i(\partial+\bar\partial)\partial\bar\partial K=0.
+\end{equation}
+Flat $\mathbb C^n$ is the immediate example. With $K=\sum_a|z^a|^2$, one obtains $g_{a\bar b}=\delta_{a\bar b}$ and $J=i\sum_a dz^a\wedge d\bar z^a=2\sum_a dx^a\wedge dy^a$. Its coefficients are constant, so $dJ=0$. Its noncompactness, however, makes a compact-cycle period a separate question.
+
+The flat potential is an explicit global function on $\mathbb C^n$. This does not mean every Kähler metric on a noncompact space has a global potential, but it gives a simple control case for signs. For $n=2$, the real four-form $J\wedge J$ has the positive orientation fixed by the ordered planes $(x^1,y^1)$ and $(x^2,y^2)$:
+\begin{equation}\label{FI-III-1-eq-flat-volume}
+ \frac{J^2}{2}=4\,dx^1\wedge dy^1\wedge dx^2\wedge dy^2.
+\end{equation}
+This is the volume form of the paired real metric in our units. It provides a control when a quotient removes one real level direction and one circle direction.
+
+Positivity alone is insufficient. On $\mathbb C^2$, use the diagonal Hermitian matrix
+\begin{equation}\label{FI-III-1-eq-nonk-metric}
+ (g_{a\bar b})=
+ \begin{pmatrix}1&0\\0&1+|z^1|^2\end{pmatrix},\qquad
+ J=i\,dz^1\wedge d\bar z^1+i(1+|z^1|^2)dz^2\wedge d\bar z^2.
+\end{equation}
+Both eigenvalues are positive everywhere. Yet the second coefficient varies in the first complex direction, and direct differentiation gives
+\begin{equation}\label{FI-III-1-eq-nonk-dJ}
+ dJ=i\bigl(\bar z^1 dz^1+z^1d\bar z^1\bigr)
+       \wedge dz^2\wedge d\bar z^2.
+\end{equation}
+At $z^1=1+i$, the coefficient of $dz^1\wedge dz^2\wedge d\bar z^2$ is $i(1-i)=1+i$, so closure fails. More generally it fails wherever $z^1\ne0$. The issue is not a loss of positive lengths; it is the absence of a closed form suitable for deformation-invariant cycle periods and symplectic reduction.
+
+The derivative in that component is a Wirtinger derivative, not an ordinary derivative in the two real coordinates at once. Explicitly,
+\begin{equation}\label{FI-III-1-eq-nonk-wirtinger}
+ \partial_{z^1}(1+|z^1|^2)=\bar z^1,
+ \qquad \partial_{\bar z^1}(1+|z^1|^2)=z^1.
+\end{equation}
+At the numerical point the first coefficient is $1-i$. With a factor of two in the metric perturbation, as in Exercise~\ref{FI-III-1-ex2}, it becomes $2-2i$. These checks distinguish genuine nonclosure from a mismatch of complex-derivative conventions. Both metrics remain positive at the point.
+
+One can see why no local Kähler potential produces this specific metric by inspecting mixed derivatives. A potential would require $\partial_1g_{2\bar2}=\partial_2g_{1\bar2}$, because the third derivatives of $K$ commute. Here the left side is $\bar z^1$ and the right side is zero:
+\begin{equation}\label{FI-III-1-eq-nonk-integrability}
+ \partial_1g_{2\bar2}=\bar z^1\ne0=\partial_2g_{1\bar2}
+ \quad (z^1\ne0).
+\end{equation}
+This local obstruction is a practical test before trying to call a Hermitian metric Kähler. In Chapter 2 a closed Kähler form also becomes part of the setting for Hodge and holonomy statements. Neither positivity nor a convenient choice of complex coordinates supplies that closure automatically.
+
+The factor-two variant in Exercise~\ref{FI-III-1-ex2} makes the point numerical. Put $g_{2\bar2}=1+2|z^1|^2$. At $z^1=1+i$ the matrix has diagonal entries $1$ and $5$, both positive, but
+\begin{equation}\label{FI-III-1-eq-nonk-exercise-fixture}
+ \partial_{z^1}g_{2\bar2}=2\bar z^1=2-2i,\qquad
+ (dJ)_{z^1z^2\bar z^2}=i(2-2i)=2+2i.
+\end{equation}
+Changing the coefficient rescales the obstruction without changing its cause. The statement that the form is nonclosed rests on the nonzero three-form component; the statement that the metric is positive rests on its eigenvalues. Keeping both computations visible prevents the common misconception that one property entails the other.
+
+\section{The Fubini–Study line from charts to area}
+\label{FI-III-1-area}
+
+The two affine charts become a compact metric curve when their local forms agree on the overlap. Let $\lambda>0$ and use the potentials
+\begin{equation}\label{FI-III-1-eq-FS-potentials}
+ K_0=\lambda\log(1+|w|^2),\qquad
+ K_1=\lambda\log(1+|u|^2).
+\end{equation}
+These potentials are regular at $w=0$ and $u=0$, respectively. On $u=1/w$, we have $1+|u|^2=(1+|w|^2)/|w|^2$, and therefore
+\begin{equation}\label{FI-III-1-eq-FS-shift}
+ K_1=K_0-\lambda\log|w|^2.
+\end{equation}
+On any simply connected piece of the overlap, $\log|w|^2=\log w+\overline{\log w}$. The difference is a local Kähler transformation, so $i\partial\bar\partial K_0=i\partial\bar\partial K_1$ there. The logarithm is only local; a single global potential on compact $\mathbb{CP}^{1}$ would contradict its positive period.
+
+The real function $\log|w|^2$ exists on the punctured overlap even though $\log w$ has no single-valued branch around zero. It is locally holomorphic plus antiholomorphic, so $\partial\bar\partial\log|w|^2=0$ there.
+
+Differentiation gives a concrete tensor in either chart:
+\begin{equation}\label{FI-III-1-eq-FS-metric}
+ g_{w\bar w}=\partial_w\partial_{\bar w}K_0
+ =\frac{\lambda}{(1+|w|^2)^2},\qquad
+ g_{u\bar u}=\frac{\lambda}{(1+|u|^2)^2}.
+\end{equation}
+For example, the first derivative is $\partial_wK_0=\lambda\bar w/(1+w\bar w)$ and the second reduces to $\lambda/(1+w\bar w)^2$. On the overlap, the tensor transformation explicitly reproduces the same metric:
+\begin{equation}\label{FI-III-1-eq-FS-pullback}
+ g_{u\bar u}\left|\frac{du}{dw}\right|^2
+ =\frac{\lambda}{(1+|w|^{-2})^2}|w|^{-4}
+ =\frac{\lambda}{(1+|w|^2)^2}.
+\end{equation}
+At $w=2$ and $\lambda=3/2$, one obtains $g_{w\bar w}=3/50$, while $u=1/2$ gives $g_{u\bar u}=24/25$. Multiplying the latter by $|du/dw|^2=1/16$ returns $3/50$. The unequal coefficients are precisely what one expects from unequal coordinate scales.
+
+The same check can be made directly at the level of the two-form. Using $du=-w^{-2}dw$ and its conjugate, one finds
+\begin{equation}\label{FI-III-1-eq-FS-form-glue}
+ i\frac{\lambda\,du\wedge d\bar u}{(1+|u|^2)^2}
+ =i\frac{\lambda |w|^{-4}\,dw\wedge d\bar w}
+              {(1+|w|^{-2})^2}
+ =i\frac{\lambda\,dw\wedge d\bar w}{(1+|w|^2)^2}.
+\end{equation}
+This confirms the overlap equality without appealing only to the potential shift. It also makes positivity manifest in each chart: the coefficient is positive for $\lambda>0$, and the holomorphic coordinate change preserves the chosen complex orientation. The scalar $\lambda$ multiplies the entire form; it does not change the complex atlas.
+
+\begin{figure}[H]
+\centering
+\input{chapter-IV.1/figures/area.tex}
+\caption{The positive complex orientation in the $w=x+iy$ plane is $dx\wedge dy=r\,dr\wedge d\theta$. The circle at radius $r$ approaches $[0:1]$ as $r\to\infty$, where the $u$ chart is regular. The radial weight $2\lambda r/(1+r^2)^2$ makes that omitted point carry zero area, while the two local forms agree across the annular overlap.}
+\label{FI-III-1-fig-area}
+\end{figure}
+
+The global form is $J=i\lambda\,dw\wedge d\bar w/(1+|w|^2)^2$ on $U_0$. To integrate it, write $w=re^{i\theta}$, with the complex orientation $dx\wedge dy=r\,dr\wedge d\theta$. Since $i\,dw\wedge d\bar w=2r\,dr\wedge d\theta$, the entire curve is covered by $0\le r<\infty$ except one point of zero area. Thus
+\begin{equation}\label{FI-III-1-eq-FS-polar}
+ J=\frac{2\lambda r}{(1+r^2)^2}\,dr\wedge d\theta,
+\qquad 0\le\theta<2\pi.
+\end{equation}
+\begin{equation}\label{FI-III-1-eq-FS-area}
+ \int_{\mathbb{CP}^{1}}J
+ =2\pi\lambda\int_0^\infty\frac{2r\,dr}{(1+r^2)^2}
+ =2\pi\lambda\left[-\frac1{1+r^2}\right]_{0}^{\infty}
+ =2\pi\lambda.
+\end{equation}
+The integral can be checked with a finite disk before taking the limit. On $|w|\le R$, the same antiderivative gives
+\begin{equation}\label{FI-III-1-eq-disk-area}
+ \int_{|w|\le R}J=2\pi\lambda\frac{R^2}{1+R^2}.
+\end{equation}
+At $R=1$ the disk has area $\pi\lambda$, exactly half the full area. Under $u=1/w$, the region $|w|\ge1$ is the disk $|u|\le1$ in the other chart. The halves meet along $|w|=|u|=1$. This finite-radius calculation checks that the point at infinity has no hidden area contribution and that the two chart descriptions cover the same compact surface. For $\lambda=3/2$, each half has area $3\pi/2$.
+Figure~\ref{FI-III-1-fig-area} keeps the orientation and the second chart visible while using this single-chart integral. For $\lambda=3/2$, the area is $3\pi$. Missing the factor two in $i\,dw\wedge d\bar w$ would produce the wrong area even though the potential differentiation was correct. Cannas da Silva's native Fubini--Study form has one half of our $\lambda=1$ form and hence area $\pi$. The discrepancy is a normalization translation, not a disagreement about the geometry.
+
+
+
+This period is a geometric size in the declared normalization. The class $[J/(2\pi)]$ is integral on $\mathbb{CP}^{1}$ precisely when $\lambda$ is an integer; positive noninteger $\lambda$ still defines a Kähler metric. The string-theoretic complexified parameter $t_C=\int(B+iJ)/(4\pi^2\alpha')$ needs a specified $B$ field and $\alpha'$ before the curve's area becomes a physical modulus. Chapter 3 uses such curves in resolution geometry, while Chapter 4 will use an FI chamber to produce them. Neither connection follows from the period alone.
+
+There is a direct regularity check at the point missed by the $w$ chart. Pulling the line element through $w=1/u$ gives
+\begin{equation}\label{FI-III-1-eq-FS-u-regular}
+ ds^2=\frac{2\lambda}{(1+|u|^2)^2}\,du\,d\bar u.
+\end{equation}
+Its coefficient approaches $2\lambda$ in the real line element as $u\to0$. The area form has the same finite limit in the $u$ frame. The apparent decay $g_{w\bar w}\sim\lambda|w|^{-4}$ as $|w|\to\infty$ is precisely compensated by the divergent coordinate Jacobian $|dw/du|^2=|u|^{-4}$. A vanishing coefficient in a bad coordinate need not signal a collapsing physical metric. This is why both the chart gluing and the tensor transformation were necessary before integrating across the apparent infinity.
+
+De Rham classes are closed differential forms modulo exact forms. The Kähler class is the class of $J$ in this sense. If $J$ is shifted by an exact two-form $d\eta$, then its period on this compact curve does not change:
+\begin{equation}\label{FI-III-1-eq-period-stable}
+ \int_{\mathbb{CP}^{1}}(J+d\eta)-\int_{\mathbb{CP}^{1}}J
+ =\int_{\mathbb{CP}^{1}}d\eta=0.
+\end{equation}
+This is the precise sense in which closure makes a period useful as a geometric label. The metric itself can vary, and pointwise curvature can vary, while the period stays fixed inside a class. Conversely, changing $\lambda$ changes the class because it changes the period. No such class-based statement follows for the nonclosed Hermitian form of the earlier counterexample.
+
+\section{Ricci form, first Chern class, and Hodge notation}
+\label{FI-III-1-ricci}
+
+The same metric also supplies a topological count. In local holomorphic coordinates on a Kähler manifold, define the Ricci form by
+\begin{equation}\label{FI-III-1-eq-ricci-def}
+ \rho=-i\partial\bar\partial\log\det(g_{a\bar b}).
+\end{equation}
+The determinant depends on the chart, but its change under a holomorphic coordinate transformation is a holomorphic plus antiholomorphic logarithm. The $\partial\bar\partial$ operation removes that change. Thus $\rho$ is a global closed real $(1,1)$ form. The Chern--Weil identification $[\rho/(2\pi)]=c_1(TX)$ is a theorem for the smooth complex tangent bundle, with equality understood in real de Rham cohomology. It does not follow merely from a local symbolic derivative; differential forms also cannot see torsion in integral cohomology.
+
+For $\mathbb{CP}^{1}$, the metric is a single component. Taking its logarithm makes the scale dependence explicit:
+\begin{equation}\label{FI-III-1-eq-ricci-log}
+ \log g_{w\bar w}=\log\lambda-2\log(1+|w|^2),\qquad
+ \partial_w\partial_{\bar w}\log g_{w\bar w}=-\frac2{(1+|w|^2)^2}.
+\end{equation}
+The constant $\log\lambda$ disappears on differentiation. Hence
+\begin{equation}\label{FI-III-1-eq-ricci-CP1}
+ \rho=\frac{2i\,dw\wedge d\bar w}{(1+|w|^2)^2}
+ =\frac2\lambda J.
+\end{equation}
+The form has the same positive orientation as $J$ in Figure~\ref{FI-III-1-fig-area}. Combining this result with the already evaluated area yields
+\begin{equation}\label{FI-III-1-eq-c1-CP1}
+ \int_{\mathbb{CP}^{1}}\frac{\rho}{2\pi}
+ =\frac1{2\pi}\frac2\lambda(2\pi\lambda)=2.
+\end{equation}
+The number is independent of the positive metric scale. At $w=1$ and $\lambda=5/3$, for example, $g_{w\bar w}=5/12$ and the coefficient of $i\,dw\wedge d\bar w$ in $\rho$ is $1/2$; its integrated Chern number is still two. The calculation identifies the tangent bundle's first Chern number only after the global chart gluing and the Chern--Weil theorem have been supplied.
+
+The global gluing of $\rho$ can be seen without treating the local determinant as a scalar. The metric components obey $g_{w\bar w}=g_{u\bar u}|du/dw|^2$, so their logarithms differ by
+\begin{equation}\label{FI-III-1-eq-ricci-gluing}
+ \log g_{w\bar w}-\log g_{u\bar u}
+ =\log\left|\frac{du}{dw}\right|^2
+ =-2\log|w|^2.
+\end{equation}
+The right side is locally holomorphic plus antiholomorphic. Applying $-i\partial\bar\partial$ removes it and gives the same Ricci form from either chart. This explains why a coordinate-dependent determinant yields a global curvature form. It does not replace the Chern--Weil theorem identifying its cohomology class.
+
+If $\lambda$ doubles, the line element and area double, while the Ricci-form coefficient in the fixed $w$ chart is unchanged. Its contraction with the inverse metric changes; its integrated first Chern number does not. A geometric size and a topological count can therefore respond differently to a deformation of the same curve. This is useful when a later exceptional curve carries both an area parameter and a characteristic class.
+
+Flat $\mathbb C^n$ gives a useful comparison. Its determinant is one in the standard global chart, so $\rho=0$ there. Yet its noncompactness means the compact-$\mathbb{CP}^{1}$ integral argument cannot simply be copied. Conversely, knowing $\rho=0$ in one small chart of another space says nothing by itself about the global first Chern class. Curvature coefficients, cohomology classes, and integrated characteristic numbers are related but distinct statements.
+
+The symbols $H^{p,q}$ will be needed in the next chapter. On any complex manifold one defines Dolbeault cohomology by the $\bar\partial$ complex,
+\begin{equation}\label{FI-III-1-eq-dolbeault}
+ H^{p,q}_{\bar\partial}(X)=
+ \frac{\ker(\bar\partial:\Omega^{p,q}\to\Omega^{p,q+1})}
+ {\operatorname{im}(\bar\partial:\Omega^{p,q-1}\to\Omega^{p,q})}.
+\end{equation}
+For a closed Kähler manifold, meaning compact without boundary, with the usual scalar de Rham complex, Hodge theory supplies the finite-dimensional decomposition
+\begin{equation}\label{FI-III-1-eq-hodge}
+ H^k_{\mathrm{dR}}(X;\mathbb C)
+ \cong\bigoplus_{p+q=k}H^{p,q}_{\bar\partial}(X).
+\end{equation}
+The compact, boundaryless Kähler hypothesis and trivial flat coefficient bundle are part of this cited statement. Defining $H^{p,q}$ needs a complex structure; identifying it with harmonic representatives and the de Rham decomposition needs the extra theorem and its hypotheses. In particular, this formula is not asserted for an arbitrary noncompact Hermitian space such as the preceding $\mathbb C^2$ example. For the compact $\mathbb{CP}^{1}$, the area form gives a nonzero class in $H^{1,1}$, and the degree-two de Rham class is one-dimensional. Chapter 2 will develop the wider Hodge and holonomy consequences.
+
+\section{Moment maps and the two faces of a quotient}
+\label{FI-III-1-quotient}
+
+The chart construction started with complex scaling. A second route starts with a real level condition and removes a circle orbit. This route is useful because such a level appears as a classical zero-energy condition in a charged model. We first do the geometry, then specialize the field-theory potential; they have different premises.
+
+On flat $\mathbb C^2$ take $K_{\rm amb}=|z_0|^2+|z_1|^2$ and $J_{\rm amb}=i\sum_{a=0}^{1}dz_a\wedge d\bar z_a$. Simultaneous unit-charge rotation $z_a\mapsto e^{i\theta}z_a$ has real fundamental vector field
+\begin{equation}\label{FI-III-1-eq-X}
+ X=\sum_{a=0}^{1}\left(-y_a\frac\partial{\partial x_a}
+          +x_a\frac\partial{\partial y_a}\right).
+\end{equation}
+Since $J_{\rm amb}=2\sum_a dx_a\wedge dy_a$, contraction gives
+\begin{equation}\label{FI-III-1-eq-moment}
+ -\iota_XJ_{\rm amb}
+ =2\sum_a(x_a\,dx_a+y_a\,dy_a)
+ =d\sum_a|z_a|^2,\qquad
+ \mu=|z_0|^2+|z_1|^2.
+\end{equation}
+This fixes the sign convention $d\mu=-\iota_XJ$. It is the opposite sign and twice the flat-form size used in Cannas da Silva's native convention, where $\omega_0=(i/2)\sum dz_a\wedge d\bar z_a$ and $\mu_C=(1-|z|^2)/2$. Explicitly $\mu=-2(\mu_C-1/2)$. The signs matter when identifying the positive chamber.
+
+Choose $\zeta>0$. The equation $\mu=\zeta$ is the sphere $S^3$ of radius $\sqrt\zeta$ in $\mathbb C^2$. It is a regular level because $d\mu\ne0$ there, and the circle acts freely because a nonzero pair cannot have a nontrivial common phase stabilizer. The compact-group symplectic reduction theorem then supplies a smooth quotient and a unique reduced form whose pullback is the restricted ambient form. Its real dimension is
+\begin{equation}\label{FI-III-1-eq-dimension}
+ \dim_{\mathbb R}(\mu^{-1}(\zeta)/U(1))=4-1-1=2.
+\end{equation}
+Each circle orbit has the projective ratio $[z_0:z_1]$. Conversely, every projective point has a representative on the positive sphere, unique up to phase. The quotient is therefore $\mathbb{CP}^{1}$ as a smooth complex curve. At $\zeta=0$ the level contains only the origin and the free-level argument fails; a negative level is empty for these charges. Neither is part of this smooth positive-level result.
+
+The chart correspondence can be proved directly. If $z_0\ne0$, the ratio $w=z_1/z_0$ is constant under the circle action. At fixed $w$, the level equation gives $|z_0|^2=\zeta/(1+|w|^2)$, so all remaining choices of $z_0$ differ only by a phase. If $z_1\ne0$, the same argument uses $u=z_0/z_1$. On the common region $u=1/w$, exactly as in the atlas construction. There is no residual multiplicity because both charges are one. This also explains why $\zeta>0$ is needed to represent every projective point on a nonzero sphere.
+
+The dimension count contains two distinct subtractions. The level equation is one independent real constraint at a regular point, taking $\mathbb C^2$ from four real dimensions to a three-dimensional sphere. The free circle orbit is another real direction inside that sphere, leaving a two-dimensional real quotient. Complex scaling by $\mathbb C^*$ removes two real directions from the stable locus at once. A count alone would not establish smoothness or chart gluing, which is why regularity and freeness were checked first.
+
+The reduced metric is worth deriving because merely restricting the flat potential gives the constant $\zeta$. On $U_0$, put $q=1+|w|^2$ and choose the level section
+\begin{equation}\label{FI-III-1-eq-level-section}
+ s(w)=\sqrt{\frac\zeta q}(1,w),\qquad
+ |s_0|^2=\frac\zeta q,\quad |s_1|^2=\frac{\zeta|w|^2}{q}.
+\end{equation}
+This section fixes a phase locally. Varying it in $w$ has both a horizontal displacement and a vertical component along the circle orbit. The vertical direction has length squared $2\zeta$ in our real-metric convention. Removing it from the induced real metric yields
+\begin{equation}\label{FI-III-1-eq-horizontal-metric}
+ ds^2_{\rm red}=\frac{2\zeta}{q^2}\,dw\,d\bar w,
+ \qquad g^{\rm red}_{w\bar w}=\frac\zeta{q^2}.
+\end{equation}
+There is a compact complex-coordinate way to check the result. Represent the projective line by $v=(1,w)$ and a tangent variation by $dv=(0,dw)$. Projection orthogonal to the complex line spanned by $v$ subtracts its component along $v$. The squared horizontal variation in the paired real metric is
+\begin{equation}\label{FI-III-1-eq-projector}
+ ds^2_{\rm red}=2\zeta\left(
+ \frac{dv^\dagger dv}{v^\dagger v}
+ -\frac{|v^\dagger dv|^2}{(v^\dagger v)^2}\right)
+ =2\zeta\left(\frac{dw\,d\bar w}{q}
+ -\frac{|w|^2dw\,d\bar w}{q^2}\right)
+ =\frac{2\zeta}{q^2}dw\,d\bar w.
+\end{equation}
+The first term measures a variation of the representative; the second removes motion along the representative, including the gauge phase after the level is fixed. Their difference is invariant under rescaling the representative. This is the same subtraction performed in real polar variables below. It also explains why replacing the horizontal quotient metric by the metric induced on a chosen slice generally gives an extra angular term.
+
+For clarity, one can see the subtraction directly in polar variables $w=re^{i\theta}$. The level section has real metric
+\begin{equation}\label{FI-III-1-eq-induced}
+ ds^2_{s}=2\zeta\left(\frac{dr^2}{q^2}
+              +\frac{r^2}{q}d\theta^2\right),
+ \qquad g_s(\partial_\theta,X)=\frac{2\zeta r^2}{q}.
+\end{equation}
+Subtracting $g_s(\partial_\theta,X)^2/g(X,X)=2\zeta r^4/q^2$ from the angular coefficient leaves $2\zeta r^2/q^2$, as required by \eqref{FI-III-1-eq-horizontal-metric}. The radial component was already horizontal. Equivalently, pulling back $J_{\rm amb}$ to the level section gives $2\zeta r\,dr\wedge d\theta/q^2$, which is the form paired with the horizontal metric. Figure~\ref{FI-III-1-fig-quotient} distinguishes the sphere, the phase orbit, and the resulting curve.
+
+For a direct reconstruction, write $A(r)=\sqrt{\zeta/(1+r^2)}$ and $s=(A,Ar e^{i\theta})$. Its radial derivative has squared Hermitian norm
+\begin{equation}\label{FI-III-1-eq-level-radial}
+ |\partial_r s|^2=(A')^2+(A+rA')^2=\frac\zeta{(1+r^2)^2}.
+\end{equation}
+The angular derivative has squared norm $|\partial_\theta s|^2=\zeta r^2/q$. The common-phase vector has Hermitian norm squared $\zeta$, and its Hermitian angular product is $\zeta r^2/q$. After the factor two in the real line element is included, these give \eqref{FI-III-1-eq-induced}. Subtracting the phase component leaves $2\zeta(dr^2+r^2d\theta^2)/q^2$, the polar form of \eqref{FI-III-1-eq-horizontal-metric}. The same factor two appeared in the area calculation; omitting it here would make the metric and reduced form inconsistent.
+
+\begin{figure}[H]
+\centering
+\input{chapter-IV.1/figures/quotient.tex}
+\caption{The same pair $(z_0,z_1)$ is constrained to $|z_0|^2+|z_1|^2=\zeta>0$. The circle arrow is the common unit-charge phase and stays within the level. Removing that orbit leaves $[z_0:z_1]\in\mathbb{CP}^{1}$, with the $w=z_1/z_0$ chart shown. The figure encodes the smooth geometric reduction; it does not infer a quantum vacuum branch.}
+\label{FI-III-1-fig-quotient}
+\end{figure}
+
+There is also a potential calculation. Along the complexified orbit of a representative $(1,w)$, let its squared scale be $e^\tau$. Subtract the level term and extremize
+\begin{equation}\label{FI-III-1-eq-K-extremize}
+ \Phi(\tau,w)=e^\tau q-\zeta\tau,\qquad
+ \frac{\partial\Phi}{\partial\tau}=e^\tau q-\zeta=0,\qquad
+ \tau=\log\frac\zeta q.
+\end{equation}
+At the stationary value, $\Phi=\zeta-\zeta\log\zeta+\zeta\log q$. The first two terms are constant, so the local reduced potential is
+\begin{equation}\label{FI-III-1-eq-Kred}
+ K_{\rm red}=\zeta\log(1+|w|^2)+\text{constant}.
+\end{equation}
+This reproduces the Fubini--Study result with $\lambda=\zeta$. The level restriction $K_{\rm amb}|_{\mu=\zeta}=\zeta$ alone would have missed the quotient's metric. On $U_1$ the potential changes by $-\zeta\log|w|^2$, exactly as before. Holomorphically, the stable locus is $\mathbb C^2\setminus\{0\}$ under common $\mathbb C^*$ scaling. Its two chart slices yield the same $w,u$ transition. Including the origin in a naive orbit set $\mathbb C^2/\mathbb C^*$ adds an exceptional orbit and does not give this positive-level smooth quotient.
+
+The extremization uses one positive real scale because the compact phase has already been divided out. Its second derivative is $e^\tau q>0$, so the stationary point is unique on every nonzero complex orbit. The remaining $w$ dependence is what restriction to the sphere conceals. The complexified-orbit and moment-level pictures agree here because every nonzero orbit reaches the positive level and its intersection is one circle orbit. The origin fails both properties. General gauged models require their own stable-locus and regularity checks; this example does not show that every complex orbit set is a smooth symplectic quotient.
+
+Now specify the field-theory premise: a two-dimensional $(2,2)$ supersymmetric classical $U(1)$ gauged linear sigma model with two charge-$+1$ chiral fields, no other charged fields, $W=0$, gauge coupling $e>0$, and positive FI parameter $r=\zeta$. The vector multiplet contains a complex scalar $\sigma$ and a real auxiliary field $D$; the chiral multiplets have auxiliary fields $F_i$. Their on-shell algebraic values appear below. The nonnegative function $U$ is the classical scalar potential, obtained after eliminating the auxiliary fields. Witten's scalar-potential convention specializes to
+\begin{equation}\label{FI-III-1-eq-GLSM-potential}
+ D=-e^2(\mu-\zeta),\qquad F_0=F_1=0,\qquad
+ U=\frac{e^2}{2}(\mu-\zeta)^2+2|\sigma|^2\mu.
+\end{equation}
+For zero energy each nonnegative term must vanish. The first sets $\mu=\zeta>0$; then the second forces $\sigma=0$. Dividing by gauge phase gives precisely the positive-level $\mathbb{CP}^{1}$ above. At $\zeta=3$ and $w=2$, the level section has $q=5$, $|z_0|^2=3/5$ and $|z_1|^2=12/5$; the reduced Hermitian coefficient is $g_{w\bar w}=3/25$. This is a classical vacuum geometry of the stated model, with the specified geometric normalization.
+
+The same numerical orbit can be described in the other chart. At $w=2$ one has $u=1/2$, and the reduced coefficient there is
+\begin{equation}\label{FI-III-1-eq-quotient-numeric-overlap}
+ g^{\rm red}_{u\bar u}=\frac{3}{(1+1/4)^2}=\frac{48}{25},\qquad
+ g^{\rm red}_{u\bar u}\left|\frac{du}{dw}\right|^2
+ =\frac{48}{25}\frac1{16}=\frac3{25}.
+\end{equation}
+This chart check matters because the section $s(w)$ stops being a good phase choice at $z_0=0$, while the quotient geometry itself remains smooth. The reduced form is the $\lambda=3$ Fubini--Study form, so its period is $6\pi$ in the declared geometric units. The value follows from the level that fixed the sphere radius, not from an independently specified string-scale area. A physical FI parameter in another convention must be translated with both the moment-map sign and the real-metric normalization.
+
+The distinction from Witten's full $pG$ construction is substantial. That model has $n$ charge-one fields $s_i$, a charge-$-n$ field $p$, and $W=pG(s)$ with $G$ homogeneous of degree $n$. The charges of $p$ and $G(s)$ cancel, so $W$ is gauge invariant and $G=0$ defines a projective hypersurface. Its positive-level $D$ quotient is the total space of $\mathcal O(-n)$ over $\mathbb{CP}^{n-1}$; setting $p=0$ selects its zero section. The $F$ equations further constrain the vacuum. For instance, at $n=2$, $G=s_0^2+s_1^2$, $r=1$, and $(s_0,s_1,p)=(1,0,0)$, the $D$ equation holds but $F_p=G=1$. Thus $D$-flatness is not enough to identify a vacuum of that full model. Nor does the equality $\lambda=\zeta$ in our chosen geometric units fix a physical distance or the coefficient in Witten's printed real metric, which uses a different overall real-metric convention. Quantum or infrared equivalence to any string construction requires separate evidence.
+
+The full model illustrates how quickly the answer changes when the field content changes. For charges $(1,\ldots,1,-n)$, the $D$ equation takes the form
+\begin{equation}\label{FI-III-1-eq-full-D}
+ \sum_{i=0}^{n-1}|s_i|^2-n|p|^2=r.
+\end{equation}
+At $r>0$, some $s_i$ must be nonzero. Under complexified scaling, $s_i$ have weight one and $p$ has weight $-n$. After the projective base coordinate $[s_0:\cdots:s_{n-1}]$ is chosen, the transition law of $p$ is that of a fiber of $\mathcal O(-n)$. This is why the positive-level $D$ quotient is larger than its projective zero section. The additional superpotential $W=pG(s)$ gives
+\begin{equation}\label{FI-III-1-eq-full-F}
+ F_p=G(s),\qquad F_{s_i}=p\,\partial_{s_i}G(s).
+\end{equation}
+At $p=0$ the second family vanishes, but the first still imposes $G(s)=0$. The $D$ quotient, the zero section, and the zero-energy vacuum are therefore three different sets in this model. The numerical $n=2$ point above makes the distinction visible without relying on a general phase theorem.
+
+The two-field $W=0$ example has no extra $F$ constraints. Witten's printed real metric omits our factor two, so its kinetic coefficient requires a translation before comparison with $\zeta$.
+
+\section{Exercises}
+\label{FI-III-1-exercises}
+
+Use \path{benchmark/tasks.json} for the public IDs and schemas, and submit through \path{benchmark/PROTOCOL.md}. The JSON payload is a direct object with the named fields in the chosen schema, without an answer envelope. E5 is written reasoning only. The checker evaluates the declared short-answer fields, not the written explanations.
+\begin{enumerate}
+\item\label{FI-III-1-ex1} For $\mathbb{CP}^{1}$ with $\lambda=3/2$, $w=Z_1/Z_0$ and $u=1/w$, calculate $du/dw$ at $w=2$, $g_{w\bar w}$ there, and $g_{u\bar u}$ at $u=1/2$. Verify the tensor transformation rather than copying one coefficient. Submit the three exact rational strings in task FI-III-1-E1.
+\item\label{FI-III-1-ex2} On $\mathbb C^2$ take $g_{1\bar1}=1$, $g_{2\bar2}=1+2|z^1|^2$, and zero off-diagonal entries. At $z^1=1+i$, calculate $g_{2\bar2}$ and the real and imaginary parts of $\partial_{z^1}g_{2\bar2}$. Decide whether the Hermitian form is Kähler and identify the obstructing component of $dJ$. Submit task FI-III-1-E2.
+\item For $K=(5/3)\log(1+|w|^2)$ on $\mathbb{CP}^{1}$, find $g_{w\bar w}$ and the coefficient $\rho_{w\bar w}$ of $i\,dw\wedge d\bar w$ at $w=1$. Integrate radially to obtain $\int J/\pi$ and $\int\rho/(2\pi)$. Explain why only the first depends on $\lambda$. Submit task FI-III-1-E3.
+\item In the separate classical $U(1)$ model with two charge-one fields and $W=0$, use $d\mu=-\iota_XJ$ and $J=i\sum_a dz_a\wedge d\bar z_a$. At $\mu=3$ and $w=z_1/z_0=2$, find $|z_0|^2$, $|z_1|^2$, $g_{w\bar w}$ and the real dimension of the smooth quotient. Derive $\sigma=0$ from the potential, explain the horizontal metric and level-subtracted potential, and distinguish this model from Witten's full $pG$ model and from the orbit set that includes the origin. Submit task FI-III-1-E4.
+\item Derive $N^2=(a^2+bc)\mathbf1$ for the trace-zero matrix in \eqref{FI-III-1-eq-N}. Locate the singular point of $a^2+bc=0$ from its gradient and explain in writing why this local equation does not classify Nahm moduli spaces. This is a written task, FI-III-1-E5.
+\end{enumerate}
+
+\section{Take-home message}
+\label{FI-III-1-takehome}
+
+\begin{keybox}{Take-home message}
+A complex curve needs holomorphic transitions, not just one ratio. A positive Hermitian metric becomes Kähler when its associated $(1,1)$ form is closed. For the two-chart Fubini--Study metric on $\mathbb{CP}^{1}$, $\int J=2\pi\lambda$ and $\int\rho/(2\pi)=2$. The separate two-charge-one classical model at $W=0$ and $\zeta>0$ has a smooth circle quotient with $K_{\rm red}=\zeta\log(1+|w|^2)$, so $\lambda=\zeta$ in the declared geometric units. These operations equip a compact curve with coordinates, area and curvature. They do not identify a quantum branch or a brane-distance parameter.
+\end{keybox}
+
+The reader should now be able to transform tensors across the $\mathbb{CP}^{1}$ overlap, test Kähler closure, compute a period and first Chern number in fixed units, derive a free regular circle quotient, and distinguish a local singular affine equation from a smooth chart. These are the prerequisites for the Calabi--Yau, ADE-resolution, and toric/GLSM constructions of Chapters 2--4.
+
+\section*{Status and sources}
+\addcontentsline{toc}{section}{Status and sources}
+\markboth{Status and sources}{Status and sources}
+
+\noindent\textbf{Complex coordinates as a geometric atlas.}
+Ballmann's complex-atlas and Newlander--Nirenberg statements are at \cite[PDF p.~23, eqs.~(2.4)--(2.5)]{FI_III_01_BallmannKahler}; the theorem is cited for sufficiently smooth almost-complex structures, with its tensor test deferred. The two $\mathbb{CP}^{1}$ charts, their overlap Jacobian, and the rank-two nilpotent cone's gradient and tangent-space test are explicit local calculations \ec{MATH}. The cone equation supplies no Nahm boundary conditions or global moduli statement.
+
+\noindent\textbf{Hermitian data and the Kähler condition.}
+Ballmann's Hermitian pairing and local-potential statement are at \cite[PDF pp.~48--55]{FI_III_01_BallmannKahler}. In the paired convention $ds^2=2g_{a\bar b}dz^a d\bar z^{\bar b}$ and $J=i g_{a\bar b}dz^a\wedge d\bar z^{\bar b}$, the displayed nonclosed positive metric and its nonzero $dJ$ component are calculated here \ec{MATH}. The general local-potential result is cited, not established by that example.
+
+\noindent\textbf{The Fubini--Study line from charts to area.}
+Ballmann's projective example appears at \cite[PDF pp.~49--50, eqs.~(4.12)--(4.13)]{FI_III_01_BallmannKahler}; Cannas da Silva's comparison appears at \cite[PDF pp.~104--106]{FI_III_01_CannasSymplectic}. Cannas's native form is half our $\lambda=1$ form, with area $\pi$. The chart gluing and $\int_{\mathbb{CP}^{1}}J=2\pi\lambda$ are derived in the displayed convention \ec{MATH}. This geometric period alone does not calibrate a string modulus.
+
+\noindent\textbf{Ricci form, first Chern class, and Hodge notation.}
+The Ricci/Chern--Weil identification is sourced to \cite[PDF pp.~62--63, eqs.~(4.64)--(4.66)]{FI_III_01_BallmannKahler}; the $\mathbb{CP}^{1}$ differentiation and integral giving two are explicit \ec{MATH}. The global Chern--Weil theorem remains cited for the smooth complex tangent bundle and equality in real de Rham cohomology; \cite[PDF p.~137, Remark~A.37]{FI_III_01_BallmannKahler} distinguishes real from integral Chern classes. The scalar, trivial-coefficient Hodge decomposition is cited from \cite[PDF p.~74, Theorem~5.32]{FI_III_01_BallmannKahler} only for compact Kähler manifolds without boundary; no Hodge theorem is proved here.
+
+\noindent\textbf{Moment maps and the two faces of a quotient.}
+The regular-level reduction theorem and projective examples are in \cite[PDF pp.~141--142, 149, 176]{FI_III_01_CannasSymplectic}. Her flat form is $i\sum dz_a\wedge d\bar z_a/2$ and her moment-map sign is opposite ours; thus $\mu=-2(\mu_C-1/2)$. The positive regular level, horizontal metric, extremized reduced potential, and numerical overlap are calculated here \ec{MATH}. Witten's two-dimensional $(2,2)$ scalar potential and full $pG$ model are in \cite[PDF pp.~16--18, 44--47, eqs.~(3.1)--(3.2)]{FI_III_01_WittenPhases}. The two-charge-one, $W=0$ classical model is a separately specified physical premise, not an independently derived equivalence to Witten's full model or to a brane construction. Conditional on that potential, its zero-energy equations give $\mu=\zeta>0$, $\sigma=0$, and the regular $\mathbb{CP}^{1}$ quotient \ec{MATH}. No quantum/infrared equivalence, brane-probe identity, or FI-to-distance calibration is supplied.
+
+\noindent\textbf{Exercises.}
+E1--E4 check the stated chart, closure, curvature, and classical-potential calculations; E5 asks for written reasoning about the rank-two cone. The short-answer checker grades the declared fields only.
+
+\printbibliography[heading=subbibliography]

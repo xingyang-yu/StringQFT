@@ -1,0 +1,736 @@
+\chapter{Contraction limits and six-dimensional SCFTs}
+\label{ch:XB5}
+
+A D3-brane wrapped on a compact base curve gives a string in six dimensions. What happens when several such curves shrink together? A negative intersection matrix tells us when a base surface can develop a point singularity. It does not tell us whether an elliptic Calabi--Yau exists over that base, or what remains in six dimensions when we approach the singularity. The difference matters even for a pair of rational curves with just one intersection.
+
+We will construct an elliptic model for this pair, resolve it, and compute the tensions of strings on the resulting curves. Then we compare two models with the same pairing but different gauge content, and an actual degeneration with a null charge that cannot contract to a point. We use the Weierstrass and Kodaira conventions of Chapter B.1, the D3 area law and tensor pairing of B.2, and the pure gauge anomaly calculation of B.3. The base point blowup and the blowups that resolve the elliptic total space are separate operations.
+
+\section{Resolving a non-minimal point}
+\label{sec:XB5-collision}
+
+Why can two curves with allowed generic fibers force a non-minimal point when they meet? Start with two smooth rational curves \(C_1,C_2\) of self-intersection \(-3\), meeting at exactly one transverse point. We call this the \(33\) chain. Take \(L=-K_B\), the anticanonical line of the smooth base, and write the affine Weierstrass equation and our discriminant as
+\begin{equation}
+ y^2=x^3+fx+g,\qquad f\in H^0(B,L^4),\quad
+ g\in H^0(B,L^6),\qquad \Delta=4f^3+27g^2 .
+ \label{eq:XB5-weierstrass}
+\end{equation}
+Thus \(-16\Delta\) is the usual discriminant of the elliptic equation. The question is local on the base, but the line bundles on the full compact curves force the generic vanishing orders.
+
+For a nonzero section of \(L^k\) remove its two curve components with multiplicities \(a_1,a_2\). The residual divisor \(R\) is effective and contains neither curve, so \(R\cdot C_i\geq0\). Adjunction gives \(K_B\cdot C_i=-2-C_i^2=1\). Applying this to both intersections gives
+\begin{equation}
+ R\sim-kK_B-a_1C_1-a_2C_2,\qquad
+ 3a_1-a_2\geq k,\qquad 3a_2-a_1\geq k .
+ \label{eq:XB5-residual}
+\end{equation}
+Each lower bound depends on the other multiplicity. Starting at zero gives a bound on both unknowns, which can be put back into the inequalities. Specifically, the map sends \((a,b)\) to \((\lceil(k+b)/3\rceil,\lceil(k+a)/3\rceil)\). It is monotone, and every admissible vector bounds the sequence term by term. Here it reaches
+\begin{equation}
+ k=4:\ (0,0)\to(2,2),\qquad
+ k=6:\ (0,0)\to(2,2)\to(3,3).
+ \label{eq:XB5-forced}
+\end{equation}
+The last vectors satisfy the respective inequalities. If a coefficient vanishes identically its order is infinite, so the same lower bound holds. At the transverse intersection we can use the two curve equations as coordinates \(u,v\). Then \(f\) is divisible by \(u^2v^2\) and \(g\) by \(u^3v^3\). Orders in the point ideal \((u,v)\) are at least \((4,6)\). Neither curve by itself needs generic orders \((4,6)\).
+
+A bound does not yet furnish a coefficient section. To construct one, use a smooth toric base with rays, in their order around the cone,
+\begin{equation}
+ v_0=(1,0),\quad v_1=(0,1),\quad
+ v_3=(-1,3),\quad v_4=(-3,8).
+ \label{eq:XB5-33fan}
+\end{equation}
+We reserve \(v_2\) for the ray to be inserted. Each adjacent determinant is \(1\), so the three adjacent pairs give affine planes. The compact curves are the divisors of \(v_1,v_3\). For a character with exponent \(m\), its divisor is \(\sum_i\langle m,v_i\rangle D_i\). Since \(-K_B=\sum_i D_i\), the section of \(L^k\) defined by this character has local exponents \(k+\langle m,v_i\rangle\). Choosing
+\begin{equation}
+ \begin{aligned}
+ m_f&=(-4,-2), &m_g&=(-6,-3),\\
+ a_f&=(0,2,2,0), &a_g&=(0,3,3,0).
+ \end{aligned}
+ \label{eq:XB5-characters}
+\end{equation}
+gives holomorphic sections on the whole toric base. The coordinates \((u,v)\) of each chart are dual to its ordered pair of rays. With unit coefficients the actual local equations therefore have the following coefficient and discriminant functions:
+\begin{equation}
+\begin{array}{c|ccc}
+ \text{ray pair}&f&g&\Delta\\ \hline
+ (0,1)&v^2&v^3&31v^6\\
+ (1,3)&u^2v^2&u^3v^3&31u^6v^6\\
+ (3,4)&u^2&u^3&31u^6
+\end{array}
+ \label{eq:XB5-33charts}
+\end{equation}
+One can obtain the middle coordinates without guessing a local monomial. The characters dual to \(v_1,v_3\) are \((3,1)\) and \((-1,0)\). On any adjacent pair \((i,j)\), let \(m_{\sigma}\) be the character with pairings \((-k,-k)\) on that pair. It generates the local frame of \(L^k\); the regular function representing our section is \(\chi^{m-m_\sigma}\). In the middle chart the two exponents of this difference are its pairings with \(v_1,v_3\). In particular
+\begin{equation}
+ m_{f,\sigma}=(-8,-4),\qquad
+ m_f-m_{f,\sigma}=(4,2)=2(3,1)+2(-1,0).
+ \label{eq:XB5-frame-example}
+\end{equation}
+The \(g\) section is obtained by the same calculation with \(k=6\). This construction also shows why the units on a toric overlap do not produce new discriminant zeros. Both coefficient monomials represent the same global sections in any two frames, and the discriminant, a section of \(L^{12}\), acquires just the twelfth power of the frame factor.
+
+For example, in the middle chart the \(f\)-term of the discriminant contributes \(4u^6v^6\), and the \(g\)-term contributes \(27u^6v^6\). There is no cancellation. Thus the middle origin is the unique \((4,6)\) point, with orders \((4,6,12)\). At other points of either compact curve the actual orders are \((2,3,6)\); off the curves the discriminant is nonzero.
+
+\begin{figure}[tbp]
+ \centering\input{chapter-XV.5/figures/base_blowup.tex}
+ \caption{Blowup of the middle toric chart. The new ray is the sum \(v_2=v_1+v_3\). The two affine charts on the exceptional curve have reciprocal coordinates on their overlap. Their origins mark two distinct meetings with the strict transforms.}
+ \label{fig:XB5-base-blowup}
+\end{figure}
+
+The blowup of the intersection replaces the point with its projective line of tangent directions. The chart maps, shown in Figure~\ref{fig:XB5-base-blowup}, are
+\begin{equation}
+ U_u:\ (u,v)=(e,et),\qquad
+ U_v:\ (u,v)=(et,e).
+ \label{eq:XB5-base-maps}
+\end{equation}
+To see which elliptic coefficients should be used, compare three-forms on the complement of the exceptional curve. The base form pulls back to \(\pm e\,de\wedge dt\). If \(x=e^2X,\ y=e^3Y\), then modulo base differentials \(dx/y=e^{-1}dX/Y\), so
+\begin{equation}
+ du\wedge dv\wedge\frac{dx}{y}
+ =\pm de\wedge dt\wedge\frac{dX}{Y}.
+ \label{eq:XB5-base-rescale}
+\end{equation}
+The line bundle statement fixes the rescaling: the new anticanonical line is \(\pi^*L\otimes\mathcal O(-E_0)\) since \(K_{\widetilde B}=\pi^*K_B+E_0\), where \(E_0\) is the exceptional base curve. Its fourth and sixth powers require division by \(e^4,e^6\), respectively. Merely pulling back \(f,g\) would give the old vanishing at every point of the exceptional curve and would not use the new anticanonical bundle. In the two charts we obtain
+\begin{equation}
+ \widetilde f=\pi^*f/e^4=t^2,\qquad
+ \widetilde g=\pi^*g/e^6=t^3,\qquad
+ \widetilde\Delta=\pi^*\Delta/e^{12}=31t^6.
+ \label{eq:XB5-proper}
+\end{equation}
+The strict transform of \(v=0\) is \(t=0\) in \(U_u\); the strict transform of \(u=0\) is \(t=0\) in \(U_v\). Along the exceptional curve these are the directions \([1:0]\) and \([0:1]\). At a generic point of \(E_0\) we have \(t\ne0\), so the elliptic fiber is smooth. We gained a compact area even though we did not gain a generic gauge degeneration on that curve.
+
+To match the blowup to the fan, work in the old character basis for the two coordinates. The weights of \(u,v\) on \(v_2=v_1+v_3\) are \((1,1)\). In \(U_u\) the characters \(e=u\) and \(t=v/u\) have valuations \(1,0\) on \(v_2\) and \(0,1\) on \(v_3\), respectively. Thus \((e,t)\) are the coordinates of the \((2,3)\) chart. In \(U_v\) the ordered coordinates are \((u/v,v)=(t,e)\) on \((1,2)\). In the intersection where both direction coordinates are nonzero, writing the second chart as \((\widehat e,\widehat t)\) gives
+\begin{equation}
+ \widehat e=et,\qquad \widehat t=t^{-1},\qquad
+ (\widehat f,\widehat g)=(t^{-4}\widetilde f,t^{-6}\widetilde g).
+ \label{eq:XB5-base-chart-glue}
+\end{equation}
+For example \(t^{-4}t^2=(1/t)^2\), so the proper coefficients agree after the frame change. The overlap excludes both marked direction origins. This is why the diagram has two distinct intersections with \(E_0\), rather than three curves meeting at one point.
+
+The two old outer charts are unchanged. Equivalently, insert \(v_2=(-1,4)\), for which \(k+\langle m,v_2\rangle=0\) for both choices in \eqref{eq:XB5-characters}. In the four new ordered toric charts, the full list of coefficients is
+\begin{equation}
+\begin{array}{c|ccc}
+ \text{ray pair}&\widetilde f&\widetilde g&\widetilde\Delta\\ \hline
+ (0,1)&v^2&v^3&31v^6\\
+ (1,2)&u^2&u^3&31u^6\\
+ (2,3)&v^2&v^3&31v^6\\
+ (3,4)&u^2&u^3&31u^6
+\end{array}
+ \label{eq:XB5-414charts}
+\end{equation}
+The base is smooth and every chart passes the point-order test, including the two strict-transform meetings with \(E_0\).
+
+There is one more test even at a generic point of a remaining discriminant curve. Write \(w=0\) for that curve, \(s\) for a parameter along it, and divide \(f,g\) by \(w^2,w^3\) in the cover polynomial. Over \(\mathbb C(s)\) the \(I_0^*\) test gives
+\begin{equation}
+ P(\psi)=\psi^3+\psi+1,\qquad \operatorname{disc}P=-31 .
+ \label{eq:XB5-cubic-cover}
+\end{equation}
+The roots are three distinct complex constants. Thus the cover is split; in the ordinary, unfrozen dictionary it gives \(\mathfrak{so}(8)\) on each end. There is no need for rational roots over \(\mathbb Q\).
+
+The cover of the end curve that tests permutation of these roots must be distinguished from the monodromy of the elliptic curve around that end. The transverse double cover \(w=\eta^2\) makes the smooth elliptic family away from \(w=0\) a product in coordinates \(x=\eta^2 X,\ y=\eta^3Y\). In these coordinates,
+\begin{equation}
+ Y^2=X^3+X+1,\qquad
+ (\eta,X,Y)\longmapsto(-\eta,X,-Y).
+ \label{eq:XB5-twist}
+\end{equation}
+The involution on the elliptic factor is inversion. In this equation the origin of the elliptic group law is the section at infinity, and negating \(Y\) fixes it. The normalized cubic invariant and the differential on the cover are
+\begin{equation}
+ j=1728\,\frac{4f^3}{4f^3+27g^2}=\frac{6912}{31},\qquad
+ \frac{dx}{y}\equiv\eta^{-1}\frac{dX}{Y}\pmod{d\eta}.
+ \label{eq:XB5-constant-invariant}
+\end{equation}
+Although the product differential \(dX/Y\) is odd under inversion, the finite-chart relative form has the compensating odd factor \(\eta^{-1}\). Thus gluing a relative form does not imply trivial transport of the individual elliptic cycles. In the product with \(\eta\ne0\), a loop around \(w=0\) lifts to a path from \(\eta\) to \(-\eta\) and closes only after the deck transformation. The \(j\) invariant is constant off the discriminant, but the two elliptic one-cycle periods transform by \(-1\) around the puncture. Constant \(j\) does not make the original family a product. We will compare it with a genuine product after computing the compact curve pairing.
+
+\section{The complete compact curve lattice}
+\label{sec:XB5-lattice}
+
+Which compact curves can carry strings on the blown-up base? The three visible toric curves give candidates. To see that there are no others, use the morphism from the subdivided fan to the affine toric surface \(B_0\) of the cone \(\sigma=\langle v_0,v_4\rangle\). The refinement has the same support, which gives properness. Along each boundary ray the fans coincide, and the torus is unchanged. Thus the map is an isomorphism off the cone vertex and its exceptional fiber consists of the interior-ray divisors. Every complete irreducible curve maps to a point in the affine surface, since its regular functions are constant. A curve cannot lie over a point where the map is an isomorphism. This proves completeness of the compact \emph{base} curve list; it does not count elliptic fibral components.
+
+A character whose pairings with two adjacent rays are \(1,0\) gives the first local coordinate. For three successive rays the relation is \(v_{i-1}+v_{i+1}=n_i v_i\), and the transition of the normal coordinate has power \(n_i\). The two adjacent charts show that the middle ray curve has normal bundle \(\mathcal O(-n_i)\). Consecutive curves meet at one origin with multiplicity one; separated ones do not meet. In the original fan the two relations have \(n_i=3\). In the refinement the three relations give
+\begin{equation}
+ v_0+v_2=4v_1,\qquad
+ v_1+v_3=v_2,\qquad
+ v_2+v_4=4v_3 .
+ \label{eq:XB5-relations}
+\end{equation}
+For clarity, use the central relation to read the degree directly. On \(\langle v_1,v_2\rangle\) write \((u,v)\); on \(\langle v_2,v_3\rangle\) the coordinates are \((uv,u^{-1})\). Along the middle curve the tangent parameter changes from \(u\) to \(1/u\), while its normal coordinate changes from \(v\) to \(uv\). A normal vector has coordinate coefficients with this same factor \(u\) on the overlap, as for the tautological line \(\mathcal O(-1)\). Replacing the middle relation by either end relation gives a factor \(u^4\). The degree is a statement about the normal bundle of a \emph{base} curve and does not use the type of the elliptic fiber above it.
+
+This is the \(414\) chain, ordered \((L,E_0,R)\) for the two strict transforms and exceptional curve. In the tensor convention \(\Omega_{ij}=-C_i\cdot C_j\), the two configurations give
+\begin{equation}
+ \begin{gathered}
+ \Omega_{33}=\begin{pmatrix}3&-1\\-1&3\end{pmatrix},\qquad
+ \Omega_{414}=\begin{pmatrix}4&-1&0\\-1&1&-1\\0&-1&4\end{pmatrix},\\
+ D_1=4,\qquad D_2=3,\qquad D_3=8 .
+ \end{gathered}
+ \label{eq:XB5-pairings}
+\end{equation}
+The leading minors \(D_i\) imply positive definiteness by Sylvester's criterion. Figure~\ref{fig:XB5-lattice} tracks what changed. In particular, removing the middle entry on account of its smooth generic elliptic fiber would lose a primitive base charge.
+
+\begin{figure}[tbp]
+ \centering\input{chapter-XV.5/figures/lattice.tex}
+ \caption{The base configurations over the same affine vertex. The strict transforms \(L,R\) are disjoint. A total pullback of either original curve includes \(E_0\); the two total pullbacks still have intersection number one.}
+ \label{fig:XB5-lattice}
+\end{figure}
+
+For a charge \(q=(q_L,q_E,q_R)^{\mathsf T}\), completing the square gives an integral version of the geometric basis change:
+\begin{equation}
+ q^{\mathsf T}\Omega_{414}q
+ =(q_E-q_L-q_R)^2+
+ 3q_L^2-2q_Lq_R+3q_R^2 .
+ \label{eq:XB5-square}
+\end{equation}
+The new coordinate of \(E_0\) in this expression is integral with integral inverse. Geometrically the basis is \((L+E_0,R+E_0,E_0)\). For instance \((L+E_0)\cdot E_0=1-1=0\), and \((L+E_0)\cdot(R+E_0)=0+1+1-1=1\). The matrix is therefore integrally congruent to \(\Omega_{33}\oplus[1]\). There are three different matrix operations one might have meant by looking only at the ends:
+\begin{equation}
+ \begin{aligned}
+ \Omega_{\text{end classes}}&=\operatorname{diag}(4,4),\\
+ \Omega_{\text{after blowing down }E_0}
+ &=\operatorname{diag}(4,4)-
+   \binom{-1}{-1}(-1,-1)=\Omega_{33},\\
+ \Omega_{414}^{-1}
+ &=\tfrac18\begin{pmatrix}3&4&1\\4&16&4\\1&4&3\end{pmatrix}.
+ \end{aligned}
+ \label{eq:XB5-schur}
+\end{equation}
+The first line is restriction to the actual end classes. To derive the second operation without guessing the off-diagonal correction, consider an end vector \(q_{\rm end}\) with fixed coordinates \((q_L,q_R)\) and an undetermined middle coefficient. The pairing with \(E_0\) vanishes exactly if \(q_E=q_L+q_R\), as is also apparent from \eqref{eq:XB5-square}. Thus the norm before restriction, the norm on end classes and the norm of their orthogonal lifts obey
+\begin{equation}
+ \begin{aligned}
+ q_{\rm strict}^{\mathsf T}\Omega_{414}q_{\rm strict}
+   &=4q_L^2+4q_R^2,\quad q_{\rm strict}=(q_L,0,q_R),\\
+ q_{\rm pull}^{\mathsf T}\Omega_{414}q_{\rm pull}
+   &=4q_L^2+4q_R^2-(q_L+q_R)^2,\quad
+       q_{\rm pull}=(q_L,q_L+q_R,q_R).
+ \end{aligned}
+ \label{eq:XB5-norm-comparison}
+\end{equation}
+For \(q_L=q_R=1\) the two norms are \(8\) and \(4\), although the end entries in the charge vector did not change. This is why one cannot replace restriction by orthogonal projection simply because one is only following two of the periods. The second is a Schur complement: it computes the pairing of the orthogonal total pullbacks under the actual blowdown of the \(-1\) curve. For the last line one can use the same basis change, invert the \(33\) block using its determinant \(8\), and return to the strict-transform basis. For example the middle column comes from writing \(L=(L+E_0)-E_0\) and \(R=(R+E_0)-E_0\) when returning to the strict basis. Its off-diagonal entries record that solving for an area-dual class can involve curves other than the one whose area is prescribed. As a simple tension check, at areas \((1,2,3)\) in common units, the effective charges \((1,0,1)\) and \((1,1,1)\) have tensions in ratio \(4:6\) by linearity of area. A smooth elliptic fiber over \(E_0\) does not remove its contribution.
+
+An area-dual class is another useful distinction. If \(D^E\) is dual to the period on \(E_0\), requiring \(D^E\cdot C_j=\delta_{Ej}\) gives the negative of the middle column of \(\Omega_{414}^{-1}\):
+\begin{equation}
+ D^E=-\tfrac12L-2E_0-\tfrac12R,\qquad
+ D^E\cdot(L,E_0,R)=(0,1,0).
+ \label{eq:XB5-middle-dual}
+\end{equation}
+To reproduce the dual class in the pullback basis, its required periods on \(L+E_0,R+E_0,E_0\) are \((1,1,1)\), not \((0,0,1)\). In that basis the two blocks invert separately:
+\begin{equation}
+ \binom{d_{L+E_0}}{d_{R+E_0}}
+ =-\frac18\begin{pmatrix}3&1\\1&3\end{pmatrix}\binom11
+ =-\binom{1/2}{1/2},\qquad d_{E_0}=-1 .
+ \label{eq:XB5-dual-pullback}
+\end{equation}
+Adding the two pullbacks' exceptional coefficients to \(d_{E_0}\) gives the \(-2\) in \eqref{eq:XB5-middle-dual}. For instance the middle intersection is \(-1/2+2-1/2=1\); each end intersection is \(2-2=0\). The unit \emph{charge} on \(E_0\), by contrast, is the integral curve \(E_0\), not this rational class. The period-dual basis solves a linear system in divisor space; a wrapped charge is specified before that system is solved.
+
+To identify the singular point, use \(v_0,v_4\) as a basis of the sublattice \(N'\subset\mathbb Z^2\) that they generate. It has index \(8\). The cone in \(N'\) is the ordinary quadrant. The vector \((0,1)\) in the original lattice has coordinates \((3/8,1/8)\) in this quadrant basis. Equivalently a monomial with exponents \((a,b)\) on the covering plane descends precisely if
+\begin{equation}
+ (3a+b)/8\in\mathbb Z,\qquad
+ B_0=\mathbb C^2/\tfrac18(1,3),\qquad
+ \frac{8}{3}=3-\frac13 .
+ \label{eq:XB5-quotient}
+\end{equation}
+The quotient notation interchanges the two covering coordinates. The cyclic action has determinant character of weight \(1+3=4\bmod 8\); it is not an \(SU(2)\) action. The negative continued fraction agrees with the original two self-intersections. Independently, the Smith group of the lattice is \(\mathbb Z/8\): the rank-two matrix \(\Omega_{33}\) has entries of greatest common divisor \(1\) and determinant \(8\); the orthogonal \([1]\) adds no discriminant group. One can track the generator without taking the Smith normal form. In the quotient by the image of the \(33\) pairing, the two column relations on the dual generators are \(3e_1-e_2=0\) and \(3e_2-e_1=0\). The first eliminates \(e_2\), and the second becomes \(8e_1=0\). The same computation can be performed on the strict basis by elementary integer row and column operations: use the middle diagonal \(1\) to eliminate both adjacent entries, giving the \(33\) block and a unit. Using an entry of magnitude one in that block leaves one last diagonal entry of magnitude \(8\):
+\begin{equation}
+ \operatorname{Smith}(\Omega_{414})=\operatorname{diag}(1,1,8),\qquad
+ \operatorname{coker}(\Omega_{414})=\mathbb Z/8 .
+ \label{eq:XB5-smith}
+\end{equation}
+The unit entries are why the discriminant group has only one generator despite the presence of three compact charges. These are relations on dual charges modulo integral curve charges; they do not identify the quotient action on coordinates of the base. The agreement of the two group orders is useful here, but it is the character congruence that identifies the actual quotient weights.
+
+The explicit toric morphism realizes an algebraic contraction. There is also a criterion that needs no fan: a reduced connected compact curve configuration on a smooth complex surface can be contracted analytically to one point, in a neighborhood of the curves, precisely if its intersection matrix is negative definite. Grauert's theorem concerns a proper analytic contraction that is an isomorphism off the curves. The configurations here are compact and connected, the toric charts give smoothness, and \eqref{eq:XB5-pairings} verifies the required sign. The matrix calculation has a useful local converse check. A nonzero vector in the kernel would have zero norm and prevent the inverse period calculation. A vector of zero norm by itself already rules out definiteness, even if the matrix is invertible. For this chain the normalized pivots of a leading elimination are
+\begin{equation}
+ (D_1,\ D_2/D_1,\ D_3/D_2)=(4,\ 3/4,\ 8/3)
+ .
+ \label{eq:XB5-positive-pivots}
+\end{equation}
+All are positive. The difference between a zero pivot and a nonzero negative one matters in other models, but neither supplies a negative-definite exceptional intersection. Even the original \(33\) configuration contracts on the base. Yet the elliptic coefficients before the base blowup do not describe an ordinary tensor branch near its intersection. The theorem tests neither Weierstrass minimality nor the existence of a limit of a six-dimensional field theory. Our next task is to realize a shrinking sequence of positive areas.
+
+\section{Contraction and gravity decoupling}
+\label{sec:XB5-scales}
+
+Can the string tensions go to zero without keeping the six-dimensional Einstein coefficient finite? First we construct a Kähler class path on the local \(414\) base. Then we use a different, compact base to compute the two scales independently. Compact volumes of that example are not volumes of the local base.
+
+Write \(a_i=J\cdot C_i\) for physical areas in a Kähler class \(J\). In the real compact divisor span the period equation and its solution are
+\begin{equation}
+ J_{\rm rel}=\sum_i d_i C_i,\qquad a=-\Omega_{414}d,\qquad
+ a=\varepsilon(1,1,1)^{\mathsf T}
+ \ \Longrightarrow\ d=-\varepsilon(1,3,1)^{\mathsf T}.
+ \label{eq:XB5-relative-areas}
+\end{equation}
+Solving a linear equation in cohomology alone does not show that a positive representative exists. Here we can test relative ampleness directly. For the integral divisor with ray coefficients \((0,-8,-24,-8,0)\), use the polyhedron \(\langle m,v_i\rangle\geq -d_i\) in the character lattice. The vertices for adjacent pairs are determined by taking equality at those two rays:
+\begin{equation}
+\begin{array}{c|c|c}
+ \text{pair}&m&(\langle m,v_i\rangle+d_i)_{i=0}^{4}\\ \hline
+ (0,1)&(0,8)&(0,0,8,16,64)\\
+ (1,2)&(8,8)&(8,0,0,8,40)\\
+ (2,3)&(40,16)&(40,8,0,0,8)\\
+ (3,4)&(64,24)&(64,16,8,0,0)
+\end{array}
+ \label{eq:XB5-support}
+\end{equation}
+For example the \((1,2)\) vertex solves \(m_y=8\) and \(-m_x+4m_y=24\). Strictness on all other rays gives strict convexity of the support data for this subdivision, hence an ample line relative to \(B_0\). Its compact areas are \((8,8,8)\). The numerical link between an edge of the support data and one area can be checked directly. At an interior ray \(v_i\), let \(m_-\) solve the equalities on its left adjacent cone. The excess on \(v_{i+1}\) is
+\begin{equation}
+ \langle m_-,v_{i+1}\rangle+d_{i+1}
+ =-n_i d_i+d_{i-1}+d_{i+1}=J_{\rm rel}\cdot C_i .
+ \label{eq:XB5-support-excess}
+\end{equation}
+The first equality uses \(v_{i+1}=n_i v_i-v_{i-1}\); the second uses the self-intersection and both adjacency numbers. Thus the strict wall inequalities encode precisely the periods of the compact curves. Showing positivity this way gives a geometric meaning to the matrix solution, and the full vertex test in \eqref{eq:XB5-support} verifies there is no other inequality to impose in this example. A relative projective embedding over the affine cone supplies a representative positive along the exceptional directions. Adding the pullback of an ambient affine Kähler form supplies positivity in the base directions. In this description the scaled relative class plus affine pullback is Kähler for each \(\varepsilon>0\) and has the periods in \eqref{eq:XB5-relative-areas}; the pullback has zero period on each exceptional curve. This constructs a path of Kähler classes, without constructing Ricci-flat metrics along it.
+
+To compare physical scales we use CHAIN45, the blowup of \(\mathbb F_2\) at two distinct points on one fiber, away from its negative section. In the total-pullback basis \(S,F,E_1,E_2\), \(S^2=-2,\ S\cdot F=1,\ F^2=0,\ E_i^2=-1\), and all other pairings with an \(E_i\) vanish. The retained pair is \(S,C=F-E_1-E_2\), with \(C^2=-2\) and \(S\cdot C=1\). The compact parent supplies the split \(I_4,I_5\) gauge pair on these curves.
+
+Why check the whole cone rather than the two retained curves? An irreducible curve other than \(S,C,E_i\) pushes forward to a curve of class \(dS+bF\), with nonnegative \(d\), and has multiplicities \(m_i\geq0\) at the centers. Its intersection with \(S\) implies \(b\geq2d\); intersection of its pushforward with the chosen fiber implies \(m_1+m_2\leq d\). Curves mapped to points are the \(E_i\), and the special fiber strict transform has already been listed. Using \(F=C+E_1+E_2\) gives
+\begin{equation}
+ dS+bF-m_1E_1-m_2E_2
+ =dS+bC+(b-m_1)E_1+(b-m_2)E_2 .
+ \label{eq:XB5-mori}
+\end{equation}
+All coefficients on the right are nonnegative. Each displayed generator is effective and the four are independent, so these are precisely the four rays of the closed cone of curves. Positivity on all four characterizes the ample chamber; using only \(S,C\) would miss both exceptional walls.
+
+Let \(\rho=J\cdot F,\ A=J\cdot S,\ B=J\cdot C\). Solve first for the coefficients of \(S,F\), then allocate the remaining fiber area \(\rho-B\) between the two exceptional curves with a fraction \(0<h<1\). The solution and the exact chamber in these coordinates are
+\begin{align}
+ J&=\rho S+(2\rho+A)F-e_1E_1-e_2E_2, \label{eq:XB5-compactJ}\\
+ e_1&=h(\rho-B),\qquad e_2=(1-h)(\rho-B), \notag\\
+ &\hspace{8mm} A>0,\qquad B>0,\qquad \rho>B,\qquad 0<h<1 .
+ \label{eq:XB5-chamber}
+\end{align}
+Here \(J\cdot E_i=e_i\); the minus sign in the class expression reflects \(E_i^2=-1\). Computing \(J^2/2\) in the total-pullback basis yields
+\begin{equation}
+ V=\rho^2+\rho A-\tfrac12\bigl[h^2+(1-h)^2\bigr](\rho-B)^2 .
+ \label{eq:XB5-volume}
+\end{equation}
+At \(h=1/2\), the subtracted coefficient is \(1/4\). At \(h=1/3\) and \((A,B)=(\varepsilon,2\varepsilon)\) it is \(5/18\), and the actual chamber is \(\rho>2\varepsilon>0\). The test value \(\rho=\varepsilon\) has positive volume \(31\varepsilon^2/18\) and positive retained areas but negative \(e_1,e_2\). It is outside the chamber.
+
+\begin{figure}[tbp]
+ \centering\input{chapter-XV.5/figures/paths.tex}
+ \caption{Three class paths on the CHAIN45 slice \(A=\varepsilon,\ B=2\varepsilon,\ h=1/3\). The shaded chamber is \(\rho>2\varepsilon>0\). A vertical path increases the bulk area at fixed string areas, a horizontal path shrinks strings at fixed \(\rho\), and the curved path does both. The crossed point at \(\rho=\varepsilon\) fails positivity on the exceptional curves.}
+ \label{fig:XB5-paths}
+\end{figure}
+
+Use ten-dimensional Einstein frame at fixed microscopic string scale \(\alpha'\), leading unwarped reduction, and a calibrated D3 with vanishing pulled-back DBI background combination. Integrating the Einstein term gives \(M_6^4\) as the coefficient in the convention \(M_6^4\int\sqrt{-g_6}R_6/2\). Wrapping the brane on an effective curve class of charge \(q\) gives the tension
+\begin{equation}
+ M_6^4=\frac{V}{\kappa_{10}^2},\qquad
+ \kappa_{10}^2=\frac{(2\pi)^7\alpha'^4}{2},\qquad
+ T(q)=\frac{q^{\mathsf T}a}{(2\pi)^3\alpha'^2}.
+ \label{eq:XB5-physical-scales}
+\end{equation}
+The units are useful: \([a]={\rm length}^2,\ [V]={\rm length}^4\), so \(T\) has mass dimension two and \(M_6^4\) dimension four. The normalized tensor coordinate \(j=J/\sqrt{2V}\) has dimensionless periods and
+\begin{equation}
+ (j\cdot S,j\cdot C)=\frac{(A,B)}{\sqrt{2V}},\qquad
+ (T_S,T_C)=\frac{(A,B)}{(2\pi)^3\alpha'^2}.
+ \label{eq:XB5-periods}
+\end{equation}
+They answer different physical questions. Figure~\ref{fig:XB5-paths} compares the three possibilities in a single chamber.
+
+First let \(\rho\to\infty\) with fixed positive \(A,B,h\). With \(c_h=1-\tfrac12[h^2+(1-h)^2]>0\) we find
+\begin{equation}
+ V=c_h\rho^2+O(\rho),\qquad
+ j\cdot(S,C)\longrightarrow(0,0),\qquad
+ (T_S,T_C)\ \text{fixed and nonzero}.
+ \label{eq:XB5-large}
+\end{equation}
+The Einstein coefficient diverges in microscopic units but the strings do not become tensionless. As an exact check use \(h=1/2\) and set the area unit so \(A=B=1\). At \(\rho=3\), \((e_1,e_2)=(1,1)\) and \(V=11\). At \(\rho=5\), \((e_1,e_2)=(2,2)\) and \(V=26\). Therefore
+\begin{equation}
+ \frac{M_6^4(\rho=5)}{M_6^4(\rho=3)}=\frac{26}{11},\qquad
+ \frac{j(\rho=5)\cdot S}{j(\rho=3)\cdot S}=\sqrt{\frac{11}{26}},\qquad
+ \frac{T_S(\rho=5)}{T_S(\rho=3)}=1 .
+ \label{eq:XB5-finite-scale-check}
+\end{equation}
+Both points satisfy the full chamber. The distinction is already visible at finite parameters; it does not rely on taking a singular limit before measuring tensions. Second, set \((A,B)=(\varepsilon,2\varepsilon)\) and send \(\varepsilon\) to zero at fixed \(\rho\). Then
+\begin{equation}
+ V\to c_h\rho^2>0,\qquad T_S,T_C\to0,\qquad
+ M_6^4\to c_h\rho^2/\kappa_{10}^2 .
+ \label{eq:XB5-fixed}
+\end{equation}
+The strings shrink with finite gravitational coupling. For a joint limit take a reference area \(\ell^2>0\) and use \(\rho=\ell^2\lambda,\ \varepsilon=\ell^2/\lambda,\ h=1/3\). Then \(\lambda>\sqrt2\) is in the chamber, and at large \(\lambda\)
+\begin{equation}
+ V\sim\frac{13}{18}\ell^4\lambda^2,\qquad
+ (T_S,T_C)=\frac{\ell^2}{(2\pi)^3\alpha'^2\lambda}(1,2),\qquad
+ j\cdot(S,C)=O(\lambda^{-2}).
+ \label{eq:XB5-joint}
+\end{equation}
+A dimensionless tension in Einstein units gives a quantitative check of the distinction. Taking the positive square root of the Einstein coefficient in \eqref{eq:XB5-physical-scales}, we obtain
+\begin{equation}
+ \frac{T_i}{M_6^2}=\frac{\kappa_{10}}{(2\pi)^3\alpha'^2}\,
+ \frac{a_i}{\sqrt V}
+ =\frac{\sqrt2\,\kappa_{10}}{(2\pi)^3\alpha'^2}\,j\cdot C_i .
+ \label{eq:XB5-einstein-ratio}
+\end{equation}
+On the first path this vanishes like \(\rho^{-1}\) because \(M_6^2\) grows, not because the physical tension drops. On the second it vanishes like \(\varepsilon\) while \(M_6^2\) stays finite. In the joint limit it vanishes like \(\lambda^{-2}\) because the two effects multiply. This is why one should state which quantities are fixed before using a normalized tensor coordinate as a test of a decoupling limit. Also \(e_i\) grow on the large-\(\rho\) paths; these are bulk curve areas, not extra light strings of the retained pair.
+
+All three are paths of classes. The divergence of \(M_6^4\) describes weakening of the gravitational zero mode in the leading reduction. Decompactification can also bring down bulk Kaluza--Klein energies. Equations \eqref{eq:XB5-physical-scales}--\eqref{eq:XB5-joint} do not establish suppression of the full bulk sector, finite-action normalizable local modes, or physical finite distance to a conformal endpoint. A rigid field theory requires those physical separation and background premises in addition to the geometric area test. To see why even the candidate local field content needs more than an area test, we now keep the \(2\)-curve pairing of \(S,C\) and change the elliptic geometry.
+
+\section{A gauge-free ADE configuration}
+\label{sec:XB5-ade}
+
+Why does the same base pairing allow a model with no six-dimensional gauge factors? We need a smooth surface with two \((-2)\)-curves and trivial canonical line. This will let us keep the elliptic fiber smooth and constant everywhere. The surface comes from a quotient in \(SU(2)\), unlike the \(33\) endpoint.
+
+Let a primitive third root of unity \(\zeta\) act on \((a,b)\in\mathbb C^2\) by \((a,b)\mapsto(\zeta a,\zeta^{-1}b)\). The invariant monomials satisfy \(i-j=0\bmod3\) for \(a^i b^j\). Remove the smaller of \(i,j\) in powers of \(ab\); the remaining pure power is a multiple of three. Thus the invariant ring has generators
+\begin{equation}
+ x=a^3,\qquad y=b^3,\qquad z=ab,\qquad
+ \mathbb C[a,b]^{\mathbb Z_3}=\mathbb C[x,y,z]/(xy-z^3).
+ \label{eq:XB5-invariants}
+\end{equation}
+The single relation suffices because any monomial can be reduced to one with \(x\) or \(y\) absent. The reduced monomials have distinct images in \(\mathbb C[a,b]\) if the pure \(z\) monomials are counted only once. This is a surface singularity, not yet an elliptic Weierstrass equation.
+
+Blow up the origin in the three ambient coordinates. If the pivot is \(x\), take \(x=r,\ y=rY_x,\ z=rt\), so the strict equation is \(Y_x=rt^3\). If the pivot is \(y\), take \(y=r',\ x=r'X_y,\ z=r't'\), with \(X_y=r't'^3\). For pivot \(z\) use \(X=x/z,\ Y=y/z\); then \(XY=z\). The resulting surface maps are
+\begin{equation}
+\begin{array}{c|c|c}
+ \text{pivot}&\text{surface coordinates}&(x,y,z)\\ \hline
+ x&(r,t)&(r,r^2t^3,rt)\\
+ z&(X,Y)&(X^2Y,XY^2,XY)\\
+ y&(r',t')&((r')^2(t')^3,r',r't')
+\end{array}
+ \label{eq:XB5-ade-charts}
+\end{equation}
+These are three smooth affine charts. In the middle chart the exceptional fiber is \(XY=0\), two reduced axes crossing transversely. The \(Y=0\) axis is closed by \(r=0\) in the \(x\) chart, with \(t=1/X\) on their common open. The \(X=0\) axis is closed by \(r'=0\) in the \(y\) chart, with \(t'=1/Y\). Each is a projective line. There are no further compact curves, by properness of the blowup and affineness of the quotient, as in the preceding cone argument.
+
+\begin{figure}[tbp]
+ \centering\input{chapter-XV.5/figures/ade.tex}
+ \caption{The two exceptional curves of \(xy=z^3\). The middle chart contains their unique meeting; the outer charts add one point to each affine axis. In the product construction every point of these curves, including the meeting, has the same smooth auxiliary elliptic fiber.}
+ \label{fig:XB5-ade}
+\end{figure}
+
+We can read each normal bundle directly. Along \(Y=0\) the normal coordinate is \(Y\) in the middle chart and \(r\) in the \(x\) chart. Along \(X=0\) it is \(X\) in the middle chart and \(r'\) in the \(y\) chart. Formula \eqref{eq:XB5-ade-charts} gives
+\begin{equation}
+ t=X^{-1},\quad r=X^2Y;\qquad
+ t'=Y^{-1},\quad r'=Y^2X .
+ \label{eq:XB5-normal}
+\end{equation}
+These are fiber-coordinate transitions for \(\mathcal O(-2)\). For instance, the tautological line \(\mathcal O(-1)\) has frames \((1,X)\) and \((t,1)\) in the two charts, with the first frame equal to \(X\) times the second. A section's normal-coordinate coefficients therefore transform with \(X^2\) for the square of the tautological line.
+
+We also need an actual global two-form. On \(x\ne0\), a residue generator of \(xy-z^3=0\), with a choice of overall sign, is \(dx\wedge dz/x\). The substitutions in \eqref{eq:XB5-ade-charts} give its expressions in the three charts:
+\begin{equation}
+ \frac{dx\wedge dz}{x}
+ =dr\wedge dt
+ =dX\wedge dY
+ =-dr'\wedge dt' .
+ \label{eq:XB5-ade-residue}
+\end{equation}
+On the original cover the same form pulls back to \(3\,da\wedge db\), since \(dx=3a^2da\) and \(dz=b\,da+a\,db\). This checks the \(SU(2)\) invariance and explains why the quotient form can extend crepantly. Direct chart calculations are still needed to rule out zeros or poles along the exceptional fiber. For the middle chart the numerator is \(X^2Y\,dX\wedge dY\). In the \(y\) chart one can first use \(dx\wedge dz/x=-dy\wedge dz/y\), which follows by differentiating the relation. The displayed forms extend without poles or zeros and agree on overlaps. Adjunction gives an independent check of the normal degree. For the smooth rational exceptional curve \(C_i\), the restriction of the canonical line of the surface is trivial, so
+\begin{equation}
+ -2=\deg K_{C_i}=(K_{S_{A_2}}+C_i)\cdot C_i=C_i^2,\qquad
+ C_1\cdot C_2=1 .
+ \label{eq:XB5-ade-adjunction}
+\end{equation}
+The intersection on the right is the single transverse point of the two axes in the \(z\)-pivot; neither outer chart introduces another meeting. The determinant of the positive pairing is \(3\), distinct from the determinant \(8\) of the earlier endpoint.
+
+Take the product of this resolved surface \(S_{A_2}\) with the smooth projective elliptic curve \(\mathcal E:\ y_{\mathcal E}^2=x_{\mathcal E}^3-x_{\mathcal E}\). The product has the nowhere vanishing three-form obtained by wedging \eqref{eq:XB5-ade-residue} with the regular elliptic differential. Its discriminant and string pairing are
+\begin{equation}
+ \Delta_{\mathcal E}=-4,\qquad
+ \Omega_{A_2}=\begin{pmatrix}2&-1\\-1&2\end{pmatrix}.
+ \label{eq:XB5-ade-product}
+\end{equation}
+In particular the elliptic family has no degeneration along either compact curve, and its period system is trivial on the base. There is no quadratic deck action of the kind in \eqref{eq:XB5-twist}.
+
+An unequal area ray can be realized, so this comparison does not depend on equal tensions. Solving \(a=-\Omega_{A_2}d\) for \(a=(\varepsilon,2\varepsilon)^{\mathsf T}\) gives \(d=(-4,-5)^{\mathsf T}\varepsilon/3\). To check positivity using the construction of Section~\ref{sec:XB5-scales}, use the quotient fan with rays \((1,0),(0,1),(-1,2),(-2,3)\), and coefficients \((0,-4,-5,0)\). The three support vertices are
+\begin{equation}
+ m_{01}=(0,4),\qquad m_{12}=(3,4),\qquad m_{23}=(15,10).
+ \label{eq:XB5-ade-support}
+\end{equation}
+Each has equality on its labeled pair and strict inequality on both other rays. For example the middle vertex solves \(m_y=4,\ -m_x+2m_y=5\), and its values on the outer rays are \(3\) and \(6\). The first and last vertices are also separated from their neighboring walls: at \((0,4)\) the third ray evaluates to \(8>5\), while at \((15,10)\) the second ray evaluates to \(10>4\). This verifies actual positive representatives rather than inferring their existence from \(\det\Omega_{A_2}>0\). This fan is the one in \eqref{eq:XB5-ade-charts}: the valuation vectors of \(x,y,z\) on the two compact rays are \((1,2,1)\) and \((2,1,1)\), read from the two coordinate axes in the middle chart. For example, with the displayed rays the characters \(m_x=(0,1),\ m_y=(3,2),\ m_z=(1,1)\) obey \(m_x+m_y=3m_z\). Their pairings on the middle pair give the exponents of \(X^2Y,XY^2,XY\) with \(Y=0\) corresponding to the first interior ray. On an outer pair they give the monomials of the corresponding outer blowup chart up to exchange of coordinates. Its boundary index is \(3\), with quotient weights \(1,-1\) modulo \(3\). The ample class, scaled and supplemented by affine pullback as before, yields the claimed area ray.
+
+In this pairing a positive geometric root is a nonnegative integral charge of squared norm two. Since
+\begin{equation}
+ \tfrac12 q^{\mathsf T}\Omega_{A_2}q
+ =q_1^2-q_1q_2+q_2^2
+ =(q_1-q_2)^2+q_1q_2 ,
+ \label{eq:XB5-root-length}
+\end{equation}
+the only possibilities are \(q=(1,0),(0,1),(1,1)\). The enumeration is short: if both coordinates are positive, their product is already at least one, with equality only when both equal one. If one coordinate vanishes, the other coordinate must square to one. Their areas and leading calibrated tensions on this ray are
+\begin{equation}
+ (a_{(1,0)},a_{(0,1)},a_{(1,1)})=\varepsilon(1,2,3),\qquad
+ (T_{(1,0)},T_{(0,1)},T_{(1,1)})=
+ \frac{\varepsilon}{(2\pi)^3\alpha'^2}(1,2,3).
+ \label{eq:XB5-ade-tensions}
+\end{equation}
+Changing the ratio of the two areas leaves the norm-two set fixed but changes the tension ratios. The charge lattice and its periods play different roles. This calculation identifies root charges and periods; it does not enumerate the spectrum of stable bound states.
+
+The quotient and residue calculations do not construct a metric. The physical dictionary uses ordinary Type IIB on the \(A_2\) asymptotically locally Euclidean (ALE) degeneration, in a rigid unshifted background with the relevant periods at the conformal locus. The elliptic curve is auxiliary and encodes the constant axiodilaton. It is not an extra physical two-torus. In this setting the singular limit is the type \(A_2\) \((2,0)\) theory, with two tensor multiplets on its resolved branch. Wrapped D3-branes give chiral strings in six dimensions. Compactifying a spatial direction and wrapping such a string can give a lower-dimensional particle; it does not make a six-dimensional massless gauge vector. In contrast, the two retained curves of CHAIN45 have the same matrix but carry split \(I_4\) and \(I_5\) fibers. The Cartan matrix does not predict the gauge content of a six-dimensional model.
+
+Collapsing the Kähler areas does not tune other background periods by itself. The role of the worldsheet theta angle in the IIB K3 example is a caution about such data, not a derivation of every tuning needed for a local ALE background. We now return to \(414\), where the Weierstrass fibers really are singular and their full resolution is needed before interpreting a tensor branch.
+
+\section{Tensor-branch theory and its UV interpretation}
+\label{sec:XB5-resolution}
+
+The base blowup passed the point-order test. Does its elliptic total space actually have a smooth crepant resolution? We will show this for the exact monomial model, including the gluing of the blowup centers. This is stronger than resolving one surface singularity transverse to a single generic fiber.
+
+Start with coordinates \((u,v)\) on the chart of two successive rays and \((u',v')\) on the next chart. For the relation \(v_{i-1}+v_{i+1}=n v_i\), the dual character of \(u'\) has coordinates \((n,1)\) in the old basis: it pairs to \(1,0\) with \(v_i,v_{i+1}\). The character of \(v'\) has coordinates \((-1,0)\). On the common open \(u\ne0\),
+\begin{equation}
+ (u',v')=(u^n v,u^{-1}),\qquad
+ du'\wedge dv'=\mathcal J\,du\wedge dv,\qquad
+ \mathcal J=u^{n-2},\qquad n=4,1,4 .
+ \label{eq:XB5-base-transition}
+\end{equation}
+The frame of \(L\) dual to the new base form is the old frame divided by \(\mathcal J\); hence a component of \(L^k\) scales by \(\mathcal J^k\). Use the smooth projective-plane bundle with transitions
+\begin{equation}
+ [x':y':z']=[\mathcal J^2 x:\mathcal J^3 y:z],\qquad
+ (f',g')=(\mathcal J^4 f,\mathcal J^6 g).
+ \label{eq:XB5-fiber-transition}
+\end{equation}
+The homogeneous cubic \(y^2z-x^3-fxz^2-gz^3=0\) changes by \(\mathcal J^6\), giving a Cartier hypersurface \(W\). Across either end use \((u,v)=(r,w)\) and \((u',v')=(w',r')\); then \(w'=r^4w,\ r'=1/r,\ x'=r^4x,\ y'=r^6y\) in the affine fiber chart. Across the middle overlap the end coordinates are units, so the discriminant is nonzero. Nonadjacent chart overlaps are in the torus; the same line-bundle law applies.
+
+The only point at \(z=0\) in each projective fiber is \([0:1:0]\). In the \(y=1\) chart let \(\xi=x/y,\ \zeta=z/y\); at infinity
+\begin{equation}
+ H=\zeta-\xi^3-f\xi\zeta^2-g\zeta^3=0,\qquad
+ \left.H_\zeta\right|_{\xi=\zeta=0}=1 .
+ \label{eq:XB5-infinity}
+\end{equation}
+It is smooth there. In the \(z=1\) chart, at \(w\ne0\) the discriminant \(31w^6\) does not vanish, so each such fiber, and the total space over it, is smooth. At \(w=0\) the \(x,y\) derivatives vanish simultaneously only at \(x=y=0\); there all derivatives vanish. Thus in the entire projective model the singular locus consists exactly of two disjoint curves, one over each end. The finite-chart equation is integral: the polynomial \(x^3+w^2x+w^3\) has odd degree in \(x\) and is not a square in the rational function field, so the quadratic in \(y\) is irreducible. There is no additional hypersurface component at infinity, which is only a section. The Cartier hypersurface satisfies Serre's \(S_2\) condition; its singular locus has codimension two in the threefold, so it is regular in codimension one. Thus \(W\) is normal.
+
+The ideal \((x,y,w)\) is multiplied generator by generator by units on the end overlap. It defines the first global center, the reduced disjoint union of the two curves, each mapping isomorphically onto the corresponding compact \(\mathbb P^1\). Blow it up in the ambient projective bundle. This is a projective morphism with a smooth new ambient space. The three affine pivot charts of each transverse blowup give
+\begin{equation}
+\begin{array}{c|c|c}
+ \text{pivot}&(x_{\rm old},y_{\rm old},w_{\rm old})
+ &\text{strict equation}\\ \hline
+ x&(x,xy,xw)&y^2-x(1+w^2+w^3)=0\\
+ y&(yx,y,yw)&1-y(x^3+w^2x+w^3)=0\\
+ w&(wX,wY,w)&Y^2-wP(X)=0
+\end{array}
+ \label{eq:XB5-first-pivots}
+\end{equation}
+Here \(P(X)=X^3+X+1\). At the center the old equation has multiplicity two, so the proper equations in the table come from division by the square of the pivot. This ordinary scaling of all three transverse ambient coordinates differs from the weighted scaling over the base point blowup.
+
+In the \(y\)-pivot the factor multiplying \(y\) is a unit on the hypersurface, so the \(y\) derivative cannot vanish. The \(x\)-pivot can be singular only if \(y=0\) and \(1+w^2+w^3=0\). This requires its ratio \(w\ne0\), so any such point is also in the \(w\)-pivot. The \(w\)-pivot gradient, in the variables \((X,Y,w)\), is
+\begin{equation}
+ \bigl(-wP'(X),\,2Y,\,-P(X)\bigr),\qquad
+ \operatorname{Sing}(W^{(1)})_{\rm end}:\quad
+ w=Y=0,\quad P(X)=0 .
+ \label{eq:XB5-first-sing}
+\end{equation}
+Indeed \(P\) has three simple roots, and at a root the first derivative forces \(w=0\). Conversely all three gradients vanish along each displayed curve. The transformations of the ratio coordinates, obtained by dividing the original transformations, are
+\begin{equation}
+ X'=X,\qquad Y'=r^2Y,\qquad w'=r^4w,\qquad
+ (Y')^2-w'P(X')=r^4\bigl(Y^2-wP(X)\bigr).
+ \label{eq:XB5-root-glue}
+\end{equation}
+In particular the residual \(Y\) does not glue as an unscaled scalar. The ideal \((w,Y,P(X))\) glues and each root labels one global curve mapping isomorphically to its end \(\mathbb P^1\). The roots are constant and do not permute. Together the two ends give six disjoint smooth curves, the full reduced singular locus of the first strict transform.
+
+\begin{figure}[tbp]
+ \centering\input{chapter-XV.5/figures/resolution.tex}
+ \caption{Transverse resolution over either compact \(I_0^*\) end. The first \(w\)-pivot exhibits three nodes labeled by the distinct roots of \(P\). Blowing up their reduced global curves produces the three outer exceptional arms. The fourth outer arm is the strict transform of the original cubic fiber; the central component comes from the first blowup.}
+ \label{fig:XB5-resolution}
+\end{figure}
+
+The second blowup uses this reduced union as ambient center. Near each root \(U=P(X)\) is an étale coordinate because \(P'\ne0\). This is a local assertion; no global polynomial inverse for \(P\) is needed. The equation is \(Y^2=wU\). With each nonpivot coordinate again denoting the ratio to the pivot, the three strict equations are
+\begin{equation}
+ \begin{array}{c|ccc}
+  \text{pivot}&U&Y&w\\ \hline
+  \text{strict equation}&Y^2-w=0&1-Uw=0&Y^2-U=0 .
+ \end{array}
+ \label{eq:XB5-second-pivots}
+\end{equation}
+In the middle equation \(U,w\) are units; the other two equations are linear in one coordinate. The three charts are smooth and cover the second blowup over the center, since smoothness can be tested étale locally. Elsewhere the morphism is an isomorphism. The two successive proper transforms are projective over \(W\), as restrictions of ambient blowups, and the final one is smooth everywhere including infinity.
+
+For crepancy, let \(G\) denote the ambient exceptional divisor at a given stage. A blowup of a smooth center of codimension \(c\) adds \((c-1)G\) to the pulled-back canonical class. The total transform of a hypersurface of multiplicity \(m\) is its proper transform plus \(mG\). Adjunction then gives
+\begin{equation}
+ K_{\mathrm{strict}}=\pi^*K_{\mathrm{old}}+(c-1-m)G|_{\mathrm{strict}},
+ \qquad c=3,\quad m=2,\quad c-1-m=0 .
+ \label{eq:XB5-discrepancy}
+\end{equation}
+At the first center \(y^2\) is quadratic and the remaining terms are cubic in \((x,y,w)\). At the second, \(Y^2-wU\) is quadratic. Thus this calculation applies at every point of both centers.
+
+Triviality of the original dualizing line also holds globally. In the finite chart use the hypersurface residue of
+\begin{equation}
+ \frac{du\wedge dv\wedge dx\wedge dy}{y^2-x^3-fx-g}.
+ \label{eq:XB5-three-residue}
+\end{equation}
+Under \eqref{eq:XB5-fiber-transition}, the base Jacobian and the two fiber scalings multiply to \(\mathcal J\mathcal J^2\mathcal J^3=\mathcal J^6\). Terms in fiber differentials involving base differentials drop out of the numerator. The denominator scales by the same power. This gives the dualizing generator even on the singular finite chart by Cartier adjunction. In the infinity chart use \(x=\xi/\zeta,\ y=1/\zeta\); the fiber Jacobian is \(-\zeta^{-3}\) and the finite equation becomes \(\zeta^{-3}H\). The residue therefore agrees up to the indicated sign with the infinity-chart generator, which is nonvanishing there by \eqref{eq:XB5-infinity}. The resolved threefold has trivial canonical line by \eqref{eq:XB5-discrepancy}. This is an existence result over the stated noncompact base.
+
+The pivot equations also locate the components of a resolved fiber. Away from the roots of \(P\), the first exceptional curve is the line \(Y=w=0\) with coordinate \(X\). Its generic multiplicity in the divisor \(w_{\rm old}=0\) is two, since \(w=Y^2/P(X)\). The \(x\)-pivot covers its point at \(X=\infty\) and also the meeting with the strict cubic: write the ratio to the \(x\) pivot as \(w_x\), so \(w_{\rm old}=xw_x\) and \(y^2=x(1+w_x^2+w_x^3)\). Near \(y=w_x=0\) this becomes
+\begin{equation}
+ w_{\rm old}=\frac{y^2w_x}{1+w_x^2+w_x^3}.
+ \label{eq:XB5-fiber-strict-meeting}
+\end{equation}
+The two component equations there are \(y=0\) and \(w_x=0\), meeting transversely with multiplicities two and one. At a root use the \(U\)-pivot of the second blowup. There \(w_{\rm old}=U w_{\rm ratio}=U Y_{\rm ratio}^{\,2}\). The new exceptional component \(U=0\) has multiplicity one and meets the first component \(Y_{\rm ratio}=0\) transversely. This occurs separately at all three roots, away from the strict cubic. Hence there is one central component of multiplicity two and four disjoint outer arms of multiplicity one, as in Figure~\ref{fig:XB5-resolution}.
+
+The four outer components around the central \(I_0^*\) component give the affine \(D_4\) fiber. The split cover identifies the ordinary end algebras; the middle \((-1)\)-curve has no generic seven-brane gauge factor. In the ordinary interpretation of this branch \parencite[\S4.1]{XB5HMV}, the unpaired tensor is associated with the rank-one E-string sector and the two end algebras gauge subalgebras of its \(E_8\) flavor symmetry. One necessary compatibility check is visible in the integer \(E_8\) roots. With \(e_i\) an orthonormal basis, take
+\begin{equation}
+ \{\pm e_i\pm e_j:1\leq i<j\leq4\}
+ \quad\text{and}\quad
+ \{\pm e_i\pm e_j:5\leq i<j\leq8\}.
+ \label{eq:XB5-D4-blocks}
+\end{equation}
+Each set has \(4\binom42=24\) roots and spans a \(D_4\) system; the two sets are orthogonal. This verifies the Lie-algebra embedding needed for that interpretation. It does not calculate the full \(414\) spectrum, anomaly polynomial or global gauge group.
+
+On a resolved gauged curve of area \(a_i\), dimensional reduction gives the parametric dependence \(g_{6,i}^{-2}\propto a_i\) at fixed microscopic normalization. In particular, for the \(414\) ends we only use this proportionality. At energy \(\mathcal E_{\rm p}\) the Yang--Mills expansion parameter scales as
+\begin{equation}
+ g_{6,i}^{\,2}\mathcal E_{\rm p}^{\,2}\ \propto\
+ \frac{\alpha'^2\mathcal E_{\rm p}^{\,2}}{a_i}.
+ \label{eq:XB5-YM-scale}
+\end{equation}
+At any fixed nonzero energy it grows as the curves shrink. The weakly coupled tensor-branch Lagrangian therefore cannot calculate the singular endpoint by perturbation theory. An exactly normalized example is the separate CHAIN45 pair: in its defining \(SU\) trace convention \(g_{6,i}^{-2}=a_i/[2(2\pi)^5\alpha'^2]\). There is no such Yang--Mills term from the smooth generic fiber of \(E_0\).
+
+For the CHAIN45 pure dynamical gauge slice we can see what anomaly cancellation does test. Put the other background curvatures to zero and set \(F_i=-iF_{{\rm phys},i}/(2\pi)\) and \(s_i=\operatorname{tr}_{\rm f}(F_i^2)\). The actual ordinary CHAIN45 matter recalled from Chapter B.3 consists of three defining hypers on \(SU(4)\), six on \(SU(5)\), and one shared full \((\mathbf4,\overline{\mathbf5})\) hyper. Put \(q_i=\operatorname{tr}_{\rm f}(F_i^4)\). The adjoint fourth trace is \(2N_i q_i+6s_i^2\). The shared hyper has fourth trace \(5q_1+4q_2+6s_1s_2\): terms with one odd single trace vanish by tracelessness, while the coefficient of the product of second traces is \(\binom42=6\). Applying the hyper minus vector chirality and the degree-eight index factor \(1/24\), the quartic coefficients and the mixed coefficient are
+\begin{equation}
+ [q_1]I_{\rm loop}=\frac{3+5-8}{24}=0,\qquad
+ [q_2]I_{\rm loop}=\frac{6+4-10}{24}=0,\qquad
+ [s_1s_2]I_{\rm loop}=\frac6{24}.
+ \label{eq:XB5-trace-check}
+\end{equation}
+Each adjoint contributes \(-6s_i^2/24\) and no other field contributes to the single-factor square. The remaining pure gauge index and tensor source are
+\begin{equation}
+ I_{\rm loop}=-\tfrac14 s_1^2+\tfrac14 s_1s_2-\tfrac14 s_2^2
+ =-\tfrac18 s^{\mathsf T}\Omega_{A_2}s,\qquad
+ X=s/2,\qquad Y=\Omega_{A_2}X .
+ \label{eq:XB5-loop}
+\end{equation}
+The Green--Schwarz term with this source sign convention is
+\begin{equation}
+ I_{\rm GS}=\tfrac12 Y^{\mathsf T}\Omega_{A_2}^{-1}Y
+ =+\tfrac18 s^{\mathsf T}\Omega_{A_2}s .
+ \label{eq:XB5-GS}
+\end{equation}
+The two terms cancel. Reversing the overall sign of the Green--Schwarz \emph{quadratic term} would double the nonzero polynomial, whereas reversing every source \(Y\) would leave the square unchanged. This test is for the stated pure gauge slice of CHAIN45. It does not supply an anomaly calculation for the \(414\) E-string gauging.
+
+In the ordinary rigid F-theory construction the simultaneous contraction of this \(414\) tensor branch is identified with a \((1,0)\) interacting endpoint. The geometric results specify which base periods collapse, which wrapped strings become light at leading calibrated order, and which elliptic model can be used. The endpoint interpretation additionally assumes an appropriate rigid background and an actual local physical limit with the relevant degrees of freedom retained. Neither the crepant resolution nor the anomaly calculation proves UV existence or bulk isolation. These distinctions give an order of operations in a new example. The negative lattice suggests a candidate point; the coefficient sections and their resolution test whether an ordinary elliptic model can be used over the positive-area branch; calibrated tensions tell us which wrapped strings to track along a proposed path. If the elliptic model fails in the interior there is no branch of the stated type from which to start. If the lattice has a null class, a projective model can exist but the joint point contraction fails. The next examples test these two separate failures.
+
+\section{A changed configuration that fails}
+\label{sec:XB5-controls}
+
+Which part of the construction fails if we change a coefficient or an incidence? First keep the \(414\) base and the same coefficient orders. Set \(f=-3w^2,\ g=2w^3\) in each of the four charts, using the same line transitions. Then
+\begin{equation}
+ 4(-3)^3+27(2)^2=0,\qquad
+ \Delta\equiv0,\qquad
+ P(\psi)=(\psi-1)^2(\psi+2).
+ \label{eq:XB5-zero-delta}
+\end{equation}
+The point-order test on \(f,g\) still passes after the base blowup. Nevertheless the generic cubic is singular: at \(w\ne0\), \((x,y)=(w,0)\) is a double-root point. This is not an elliptic fibration with smooth generic fiber. The original model depended on the coefficients as well as the fan.
+
+For the second test, change the base itself. We will find two \((-2)\)-curves, as in the \(A_2\) example, but with two meetings instead of one. To construct the base surface take the projective cubic family
+\begin{equation}
+ Y^2Z=X^3-3XZ^2+(2+t^2)Z^3,\qquad
+ |t|<\delta<2,\qquad \Delta(t)=27t^2(t^2+4).
+ \label{eq:XB5-i2-family}
+\end{equation}
+This family supplies the \emph{base} of our comparison, not its auxiliary elliptic fiber. The only singular cubic in the disk is at \(t=0\). At infinity the family is smooth by the derivative test of \eqref{eq:XB5-infinity}. The affine central cubic has its node at \(x=1,\ y=0\); with \(s=x-1\) the total surface equation is
+\begin{equation}
+ y^2-3s^2-t^2-s^3=0 .
+ \label{eq:XB5-i2-node}
+\end{equation}
+The quadratic term is nondegenerate. Blow up \((s,y,t)=(0,0,0)\) in the ambient smooth threefold. Write the ratios to the pivot with the same letters as the original coordinates. The three strict equations are
+\begin{equation}
+\begin{array}{c|l}
+ \text{pivot}&\text{strict equation}\\ \hline
+ s&y^2-3-t^2-s=0\\
+ y&1-3s^2-t^2-ys^3=0\\
+ t&y^2-3s^2-1-ts^3=0 .
+\end{array}
+ \label{eq:XB5-i2-pivots}
+\end{equation}
+The first is smooth by its \(s\) derivative. In the second, vanishing of the derivatives with respect to the pivot \(y\) and ratio \(t\) would force \(s=t=0\), contrary to the equation. In the third, the \(t,y\) derivatives would force \(s=y=0\), again contrary to the equation. Thus the proper transform is smooth. It remains proper over the disk, since the original cubic is closed in the projective family and the ambient blowup is projective over it.
+
+There are two compact rational curves in its central fiber. The exceptional component is a smooth conic in the direction plane, from the quadratic part of \eqref{eq:XB5-i2-node}. The other component is the strict transform of the central cubic. To check its global compact normalization, write \(p/q=y/(x-1)\) where \(x\ne1\); then \(x=(p/q)^2-2\) and \(y=(p/q)((p/q)^2-3)\). This gives the map
+\begin{equation}
+ [p:q]\longmapsto
+ [q(p^2-2q^2):p(p^2-3q^2):q^3].
+ \label{eq:XB5-i2-normalization}
+\end{equation}
+It satisfies the homogeneous cubic equation. At \(q\ne0\) the third entry is nonzero, and at \(q=0\) the middle entry is nonzero, giving the point at infinity. The morphism is proper and birational by its inverse on the dense smooth open, so it normalizes the irreducible cubic. Its two preimages of the node have \(p/q=\pm\sqrt3\). In the \(s\)-pivot these branches lift to points with ratio \(y=\pm\sqrt3\) and ratio \(t=0\), and the strict curve is smooth there. It is therefore the compact \(\mathbb P^1\) normalization.
+
+In the \(s\)-pivot the original base parameter is \(t_{\rm old}=s\,t\). The strict component has \(t=0\), and the conic has \(s=0\). They meet at \(y=\pm\sqrt3\); these are all meetings, since the two directions with original \(t\)-component zero both have nonzero \(s\)-component. The \(y\) derivative is nonzero at each meeting, so \((s,t)\) are coordinates and both intersections are transverse. Both components occur once in the principal divisor of \(t_{\rm old}\). Calling them \(C_{\rm str},C_{\rm exc}\), we get
+\begin{equation}
+ \begin{aligned}
+ F_0&=\operatorname{div}(t_{\rm old})=C_{\rm str}+C_{\rm exc},
+ &F_0\cdot C_{\rm str}&=F_0\cdot C_{\rm exc}=0,\\
+ \Omega_{I_2}&=\begin{pmatrix}2&-2\\-2&2\end{pmatrix},
+ &\Omega_{I_2}(1,1)^{\mathsf T}&=0 .
+ \end{aligned}
+ \label{eq:XB5-i2-null}
+\end{equation}
+The two meetings give \(C_{\rm str}\cdot C_{\rm exc}=2\); principality gives both self-intersections \(-2\). The kernel is generated by the primitive positive charge \((1,1)\). The class has area \(a_{\rm str}+a_{\rm exc}\); setting that sum to a fixed positive value does not allow both areas to shrink. By the negative-definiteness criterion the configuration cannot contract to one point. Using this smooth surface as a base and choosing a \emph{separate} constant smooth auxiliary elliptic curve does not change that conclusion. This constraint persists even though the two individual areas can change. For example at total fiber area \(6\) in fixed units, taking \((a_{\rm str},a_{\rm exc})=(b,6-b)\) with \(0<b<6\) varies the relative tension without altering the null-charge tension. In this example the normalizations of the two eigenvectors make the distinction transparent:
+\begin{equation}
+ q_-=(1,-1)^{\mathsf T},\quad
+ \Omega_{I_2}q_-=4q_-,\qquad
+ q_0=(1,1)^{\mathsf T},\quad q_0^{\mathsf T}a=6 .
+ \label{eq:XB5-null-example}
+\end{equation}
+Here \(q_-\) is an algebraic difference of curve classes, not an effective wrapped string. A zero norm for \(q_0\) is a statement about the pairing, not a zero value of its area. The null matrix alone neither selects an LST nor supplies its physical scale.
+
+\begin{figure}[tbp]
+ \centering\input{chapter-XV.5/figures/edges.tex}
+ \caption{In the actual \(I_2\) degeneration the strict and exceptional curves meet at both nodal directions \(y/s=\pm\sqrt3\). Their sum is a principal fiber. The \(A_2\) quotient resolution instead has one transverse meeting and a definite pairing.}
+ \label{fig:XB5-edges}
+\end{figure}
+
+A final transfer uses the same point-blowup method as the \(33\) example but produces a different chain. Take the pure \(E_6\) collision \(f=0,\ g=u^4v^4\) on the plane. The original axes are noncompact. Their discriminant orders away from the crossing are eight, with split cover since the residual \(g\) is a square there. At the crossing \(g\) has order eight, so blow up once. In the chart \((u,v)=(e,et)\) the transformed \(g=e^2t^4\); in the other chart the same formula holds with the axes interchanged. At each of the two new crossings the order is six, hence each requires another blowup. The ray sums and new orders show where the process stops:
+\begin{equation}
+ \begin{gathered}
+ (1,0),(2,1),(1,1),(1,2),(0,1),\qquad
+ \operatorname{ord}(g)=(4,0,2,0,4),\\
+ (1,1)=(1,0)+(0,1),\quad
+ (2,1)=(1,0)+(1,1),\quad (1,2)=(1,1)+(0,1).
+ \end{gathered}
+ \label{eq:XB5-e6-rays}
+\end{equation}
+For example, in the chart with \(g=e^2t^4\) the second blowup uses \((e,t)=(a,ab)\) and \((ab,a)\). Dividing the pulled-back coefficient by \(a^6\) gives \(b^4\) and \(b^2\), respectively. The other old chart gives the same two equations with the ends interchanged. Thus all four final charts have a genuine nonzero discriminant function, not merely admissible \(f,g\) orders. Their \(g\) exponents distinguish the proper transform of the first exceptional curve from the new ones. In particular the smooth generic fibers on the new exceptional curves do not remove their compact base charges.
+
+\begin{figure}[tbp]
+ \centering\input{chapter-XV.5/figures/e6_rays.tex}
+ \caption{Insertion order for the pure \(E_6\) collision. The first new ray has residual \(g\)-order two. The two remaining adjacent sums reach six and force the last insertions. The final compact chain has normal degrees \(-1,-3,-1\). The two boundary rays remain noncompact.}
+ \label{fig:XB5-e6-rays}
+\end{figure}
+
+For instance each of the two last exceptional orders is \(4+2-6=0\), and the four final adjacent sums are \(4,2,2,4\), below six. The two latter centers are disjoint once the first blowup has been performed. The original exceptional curve loses one unit of self-intersection at each of its two ends, so its strict transform is \(-3\); both new ones are \(-1\). The fan relations give the same \(131\) pairing:
+\begin{equation}
+ \Omega_{131}=
+ \begin{pmatrix}1&-1&0\\-1&3&-1\\0&-1&1\end{pmatrix},\qquad
+ a=(L,\varepsilon,R)^{\mathsf T},\qquad
+ d=-\begin{pmatrix}
+ 2L+\varepsilon+R\\ L+\varepsilon+R\\ L+\varepsilon+2R
+ \end{pmatrix}.
+ \label{eq:XB5-e6-periods}
+\end{equation}
+Here \(L,R>0\) are end areas. The last column vector is obtained by solving \(a=-\Omega_{131}d\). With coefficient zero on the boundary rays the positivity inequalities of the relative support function are just \(a_i>0\): the vertex for an adjacent cone has excess \(a_i=n_i(-d_i)+d_{i-1}+d_{i+1}\) on the next ray across \(v_i\). Positive excess at each interior wall gives strict convexity on the subdivided cone. Thus the ray \(\varepsilon\to0^+\) at finite \(L,R\) shrinks just the middle curve. The retained middle charge has norm \(3\). Blowing down the two \(-1\) curves would instead replace its class by its total pullback and give
+\begin{equation}
+ \Omega_{\rm restriction}=[3],\qquad
+ \Omega_{\rm after\ two\ blowdowns}=[3-1-1]=[1].
+ \label{eq:XB5-e6-restrict}
+\end{equation}
+There is a useful test charge for the difference. The middle strict class \(M\) has pairing \(\Omega_{131}(M,M)=3\) in the positive convention. The class orthogonal to both ends and projecting to the middle under blowdown is \(L_c+M+R_c\), where \(L_c,R_c\) denote the end \emph{curves}. Its norm and its period along the partial ray are
+\begin{equation}
+ (1,1,1)\Omega_{131}(1,1,1)^{\mathsf T}=1,\qquad
+ J\cdot(L_c+M+R_c)=L+\varepsilon+R.
+ \label{eq:XB5-e6-lift}
+\end{equation}
+Consequently the orthogonal lift is not becoming tensionless in this partial limit; it still includes the two finite end areas. The two answers correspond to different geometry. This collision supplies the bridge to conformal matter: the compact intermediate chain is forced by a collision of noncompact flavor divisors. The detailed conformal matter of that branch is the subject of Chapter B.6. The actual finite-scale construction for LSTs is separate and begins in Chapter B.8.
+
+\section*{Exercises}
+\label{sec:XB5-exercises}
+
+Use \path{benchmark/tasks.json} for the JSON fields and \path{benchmark/PROTOCOL.md} for submission. Written explanations, including the choice of hypotheses for physical interpretations, are human assessed.
+
+\begin{enumerate}
+\item \label{ex:XB5-blowup}
+For \(f=c u^2v^2,\ g=d u^3v^3\) with \((c,d)=(1,2)\), use the two ordered pivot charts in \eqref{eq:XB5-base-maps}. Give their coefficient and discriminant polynomials, the center orders and the generic exceptional orders. Compare \((-3,2)\), for which the order of the zero discriminant is infinite. Explain which line bundle fixes the exceptional powers.
+\item \label{ex:XB5-pairing}
+For \(414\) with areas \((1,2,3)\), compute \(d\) in the compact divisor span, and the period sums for charges \((1,0,1),(1,1,1)\). Give the end principal block and the pairing after blowing down \(E_0\), including the two determinants. Explain why a smooth generic elliptic fiber does not make \(E_0\) disappear from the string lattice.
+\item \label{ex:XB5-chamber}
+For CHAIN45 take \(h=1/4\) and \((\rho,A,B)=(5,1,2)\), then \((2,1,3)\). Compute \(e_1,e_2,V\), the chamber verdicts and the area ratios \(A:B\). On the three paths of Section~\ref{sec:XB5-scales}, give the leading powers of the small parameter in the \(j\)-periods, tensions and fourth-power Planck coefficient.
+\item \label{ex:XB5-roots}
+Use \(A_2\) with areas \((2,5)\) and auxiliary cubic \(y^2=x^3+x+1\). Compute the three positive root norms and area sums. Compare the discriminant, point-order data and elliptic monodromy with the transverse model \(f=w^2,\ g=w^3\). Explain why a Cartan pairing is insufficient to identify a vector multiplet sector.
+\item \label{ex:XB5-i3}
+Compare \eqref{eq:XB5-i2-family} with the actual projective cubic having \(2+t^3\) in place of \(2+t^2\) on the same disk restricted to \(|t|<1\). Near the node take \(u=y+s\sqrt{3+s},\ v=y-s\sqrt{3+s}\); the equation becomes \(uv=t^3\). In the \(u\)-pivot the strict equation is \(v'=u(t')^3\); the \(v\)-pivot is symmetric, and the \(t\)-pivot has \(u'v'=t\). Label the strict component first, then the two exceptional components. Use these charts to recover the meeting numbers and null vector. For fixed total area \(9\) and first two areas \(2,3\), find the remaining positive area, and compare with the two-component case at the same total and first area. Explain why the incidence does not identify a unique physical theory.
+\item \label{ex:XB5-e6}
+For the pure \(E_6\) collision take areas \((3,\varepsilon,5)\). Give the three ray insertions in their partial order, the period coefficients \(d\), and the norm of the retained middle charge. Compare the geometry where the two ends are actually blown down. Why would simply discarding the finite-area end strings leave the principal restriction instead?
+\end{enumerate}
+
+\section*{Status and sources}
+\label{sec:XB5-sources}
+
+\noindent\textbf{\S\ref{sec:XB5-collision} [MATH].}
+The residual-divisor method is in \cite[Appendix B, (B.1)--(B.3)]{XB5HMV}. The \(33\to414\) example is in \cite[\S4.1, (4.9)--(4.10), Fig.~1]{XB5HMV}; here the characters realize explicit coefficients. The generic-field \(I_0^*\) test is in \cite[\S6, (6.1)--(6.2)]{XB5KMSS}; root permutations and transverse elliptic inversion are computed separately above. The calculation uses the Weierstrass convention $\Delta_{\rm book}=4f^3+27g^2$.
+
+\smallskip
+\noindent\textbf{\S\ref{sec:XB5-lattice} [MATH].}
+The chart intersections, integral change of basis and quotient action are derived in the text. For the continued fraction see \cite[Appendix D, pp.~42--43]{XB5HMV}. Analytic contractibility is \cite[Defs.~11--13 and Satz~14, pp.~92,99]{XB5Grauert}; for the necessary intersection sign at a resolved normal point see also \cite[\S I, p.~6]{XB5Mumford}.
+
+\smallskip
+\noindent\textbf{\S\ref{sec:XB5-scales} [MATH] [SUGRA] [DEC].}
+Relative support data and the CHAIN45 chamber are worked above. The calibrated tensions and leading Einstein reduction use the assumptions of Chapter B.2. For the physical decoupling premise and finite-distance discussion see \cite[\S\S2.1,5.1]{XB5HR} and \cite[\S\S2--3]{XB5HMV}. The comparison constructs no metric or bulk mode analysis.
+
+\smallskip
+\noindent\textbf{\S\ref{sec:XB5-ade} [MATH] [GEO-E].}
+The quotient charts, residue, product and positive roots are computed above. The auxiliary elliptic dictionary is \cite[\S2]{XB5Vafa}; the ordinary local interpretation is \cite[\S3.1]{XB5HMV}, \cite[\S1, (1.4)--(1.5); \S2, p.~7]{XB5Witten} and \cite[\S2.1]{XB5HR}. The K3 theta-angle example warns of other background data.
+
+\smallskip
+\noindent\textbf{\S\ref{sec:XB5-resolution} [MATH] [GEO-X] [GEO-E] [ANOM].}
+The normal cubic, global centers and crepancy are established by the charts and adjunction. For the end algebras and conditional ordinary branch interpretation see \cite[\S6]{XB5KMSS} and \cite[\S4.1]{XB5HMV}, with its published erratum \cite{XB5HMVErr}. The selected pure gauge polynomial uses Chapter B.3 and its integral anomaly normalization; it is not a \(414\) anomaly computation.
+
+\smallskip
+\noindent\textbf{\S\ref{sec:XB5-controls} [MATH].}
+The zero-discriminant control and the compact \(I_2\) surface are derived above. For the definite versus semidefinite distinction under additional physical hypotheses see \cite[\S2.1, (2.3)--(2.5)]{XB5LST}. The pure \(E_6\) collision and \(131\) branch use \cite[\S2, (2.2),(2.5)]{XB5DZHTV}; the partial-period calculation is geometric.
+
+
+\smallskip
+\noindent The geometric examples and scaling comparisons test the stated assumptions in selected cases; some comparisons use different pairings rather than altered geometric models. They do not establish a general classification.
+
+\printbibliography[heading=subbibliography]

@@ -1,0 +1,1745 @@
+\chapter{\texorpdfstring{$4d$ $\mathcal{N}=1$}{4d N=1} supersymmetric field theories}
+\label{ch:V03}
+\noindent\textbf{The physical route.}\enspace
+In four-dimensional supersymmetric gauge theory, holomorphy turns ultraviolet couplings into
+information about strongly coupled vacua. A mass threshold changes the power of the dynamical scale;
+the same scale then enters gaugino condensation and the quantum constraints of SQCD. Global
+symmetries give a second route into the infrared. Their fermion anomalies fix admissible
+R-symmetries, determine conformal central charges, and supply necessary checks of Seiberg duality.
+We develop these connections from the multiplet and vacuum language of Chapters~1 and 2. The
+calculations progress from scale matching and the chiral ring to pure super Yang--Mills, exact
+R-charges, $a$-maximization, the SQCD phases, and a rank-condition example of metastable
+supersymmetry breaking. The given dP$_0$ quiver illustrates how the same field-theory calculations
+apply when a D-brane construction supplies the matter content.
+
+\begin{keybox}{What this chapter delivers}
+The holomorphic data of a $4d\ \mathcal{N}=1$ theory, the superpotential and the gauge coupling, and
+the dynamically generated scale $\Lambda$ with its threshold matching
+(\S\ref{sec:V03-multiplets}); the chiral ring and non-renormalization (\S\ref{sec:V03-chiralring});
+pure super Yang--Mills, gaugino condensation, and the Witten index (\S\ref{sec:V03-sym}); the
+$U(1)_R$ symmetry, the NSVZ beta function, and the superconformal R (\S\ref{sec:V03-rsymmetry});
+'t~Hooft anomaly matching and the Konishi anomaly as tools, with the SQCD traces run explicitly
+(\S\ref{sec:V03-anomaly}); $a$-maximization, the prototype of the extremization through-line, with
+SQCD, adjoint SQCD, and the dP$_0$ quiver worked (\S\ref{sec:V03-amax}); SQCD across the flavor
+window, the Affleck--Dine--Seiberg runaway, the quantum-deformed moduli space, s-confinement, and
+Seiberg duality with five explicit anomaly traces (\S\ref{sec:V03-seiberg}); and the Witten-index
+criterion for dynamical supersymmetry breaking with a worked rank-condition example
+(\S\ref{sec:V03-susybreaking}).
+\end{keybox}
+
+\section{Multiplets, holomorphy, and the dynamical scale}
+\label{sec:V03-multiplets}
+
+The number of supercharges explains which dimensional reductions can reuse this language. A
+$4d\ \mathcal{N}=1$ theory has four real supercharges, as do $3d\ \mathcal{N}=2$ after circle
+reduction and $2d\ \mathcal{N}=(2,2)$ after torus reduction. In four dimensions its
+R-symmetry is $U(1)_R$. The reduced theories retain four real supercharges, while their local
+terms, anomalies, and extremization principles take dimension-specific forms.
+
+A $4d\ \mathcal{N}=1$ theory is built from two multiplets fixed in Chapter~2. A chiral multiplet
+$\Phi$ carries a complex scalar, a Weyl fermion, and an auxiliary field $F$. A vector multiplet $V$
+carries a gauge field, a gaugino, and an auxiliary field $D$. The F-terms and gauge kinetic terms are specified by holomorphic functions. The
+superpotential $W$ depends on the chiral superfields, while the gauge coupling and theta angle
+combine into
+
+\begin{equation}
+\label{eq:V03-tau}
+  \tau \;=\; \frac{\theta}{2\pi} \;+\; \frac{4\pi i}{g^2}.
+\end{equation}
+The classical supersymmetric vacua solve the F-flat equations $F_i = \partial W/\partial\phi_i = 0$
+and the D-flat (moment-map) equation $D=0$ modulo gauge equivalence, as in Chapter~2. For SQCD
+below the gauge group is $SU(N_c)$. The D-brane quiver example starts with $\prod_i U(N_i)$;
+we isolate its interacting $SU(N)$ factors when computing central charges.
+
+Holomorphy makes the coupling's one-loop running especially useful. It produces a scale invariant
+under changes of renormalization point and relates the scales on opposite sides of a massive-flavor
+threshold. The vanishing of its one-loop coefficient will also mark the upper edge of the SQCD
+conformal window.
+
+\medskip\noindent\textbf{The one-loop coefficient and the dynamical scale.}\enspace
+A non-abelian gauge theory is not scale invariant at one loop. Its running coupling is set by the
+one-loop coefficient
+\begin{equation}
+\label{eq:V03-b0}
+  b_0 \;=\; 3\,T(\mathrm{adj}) \;-\; \sum_i T(r_i) \;=\; 3\,N_c \;-\; \sum_i T(r_i),
+\end{equation}
+the gauge contribution $3T(\mathrm{adj}) = 3N_c$ for $SU(N_c)$ (the adjoint Dynkin index is
+$T(\mathrm{adj}) = N_c$ in the normalization $T(\square)=\tfrac12$) minus the Dynkin indices $T(r_i)$
+of the matter chiral multiplets. For $SU(N_c)$ with $N_f$ fundamental \emph{flavors} the matter is
+$N_f$ quarks $Q$ in the fundamental plus $N_f$ antiquarks $\widetilde Q$ in the antifundamental, so
+$2N_f$ fundamental chiral fields, each of index $T(\square)=\tfrac12$. The matter contributes
+$2N_f\cdot\tfrac12 = N_f$, and
+\begin{equation}
+\label{eq:V03-b0sqcd}
+  b_0 \;=\; 3N_c - N_f.
+\end{equation}
+The count is $3N_c - N_f$, not $3N_c - 2N_f$: it is the sum of Dynkin \emph{indices} (a half each),
+not a count of fields. Getting this wrong by a factor of two on the matter is the most common
+arithmetic slip in the whole subject, and it moves the top of the conformal window. A few worked
+values fix the formula, each \eqref{eq:V03-b0} read with the right Dynkin indices,
+\begin{align}
+\label{eq:V03-b0values}
+  b_0\big|_{SU(3),\,N_f=0} &= 9, &
+  b_0\big|_{SU(3),\,N_f=6} &= 9-6 = 3, \notag\\[2pt]
+  b_0\big|_{SU(3),\,N_f=9} &= 0, &
+  b_0\big|_{\text{adj},\,N_f=0} &= 3N_c - N_c = 2N_c, \notag\\[2pt]
+  b_0\big|_{\mathcal{N}=4} &= 3N_c - 3N_c = 0. &&
+\end{align}
+The one-loop coefficient vanishes at $N_f=9$. It also vanishes for $\mathcal{N}=4$
+(three adjoint chirals), where no holomorphic one-loop scale is generated. The stronger statement that $\mathcal{N}=4$ super Yang--Mills
+is exactly conformal follows from the extended supersymmetry and is not derived here.
+
+Dimensional transmutation now trades the dimensionless coupling for a dimensionful,
+renormalization-group-invariant, holomorphic scale. The one-loop running of the holomorphic coupling
+is exact in the holomorphic scheme; the Wilsonian superpotential has no perturbative
+renormalization. With the coefficient $b_0$ defined above,
+\begin{equation}
+\label{eq:V03-taurun}
+  \tau(\mu) \;=\; \tau(\mu_0) \;+\; \frac{b_0}{2\pi i}\,\ln\!\frac{\mu_0}{\mu},
+\end{equation}
+whose imaginary part gives the one-loop coupling relation in this normalization,
+\begin{equation}
+\label{eq:V03-grun}
+  \frac{8\pi^2}{g^2(\mu)} \;=\; b_0\,\ln\!\frac{\mu}{\Lambda}.
+\end{equation}
+We package this running into a single dimensionful object, written in the form that avoids a branch
+ambiguity,
+\begin{equation}
+\label{eq:V03-lambda}
+  \Lambda^{b_0} \;=\; \mu^{\,b_0}\, e^{\,2\pi i\,\tau(\mu)},
+\end{equation}
+with $\mu$ the sliding scale. (The equivalent $\Lambda = \mu\, e^{2\pi i\tau/b_0}$ is the same object
+once a $b_0$-th root is chosen; we keep the power form \eqref{eq:V03-lambda} in the main text because
+it is single-valued.) The combination is built so that the explicit $\mu$ dependence cancels the
+running of $\tau$. Differentiating the logarithm of \eqref{eq:V03-lambda},
+\begin{equation}
+\label{eq:V03-lambdaRG}
+  b_0\,\frac{d\ln\Lambda}{d\ln\mu}
+  \;=\; b_0 \;+\; 2\pi i\,\frac{d\tau}{d\ln\mu}
+  \;=\; b_0 \;+\; 2\pi i\cdot\left(-\frac{b_0}{2\pi i}\right)
+  \;=\; 0,
+\end{equation}
+where the explicit $\mu^{b_0}$ contributes $+b_0$ and the running \eqref{eq:V03-taurun}, which has
+$d\tau/d\ln\mu=-b_0/2\pi i$, contributes $-b_0$. So $d\ln\Lambda/d\ln\mu =
+0$: along the one-loop trajectory $\Lambda$ does not move. This $\Lambda$ is the
+renormalization-group-invariant strong-coupling scale, the variable in which gaugino condensation, the
+Affleck--Dine--Seiberg superpotential, and Seiberg duality are all written. It is genuinely
+nonperturbative data: $\Lambda \sim \mu\, e^{-8\pi^2/(b_0 g^2)}$ is exponentially small in $1/g^2$ and
+invisible to any finite order of perturbation theory.
+
+At the upper edge $N_f = 3N_c$ the coefficient $b_0$ vanishes. The one-loop
+holomorphic scale construction \eqref{eq:V03-lambda} then degenerates ($\Lambda^0=1$ carries no
+scale). This marks the asymptotic-freedom boundary of \S\ref{sec:V03-seiberg}; it does not
+justify assigning a finite infrared confinement scale to that theory.
+
+\medskip\noindent\textbf{Threshold matching: integrating out one flavor.}\enspace
+The holomorphic scale obeys a simple matching rule when a heavy flavor is removed, and that rule is a
+clean first computation. Take $SU(N_c)$ with $N_f$ flavors and give the last flavor a mass by adding
+$\Delta W = m\, Q_{N_f}\widetilde Q_{N_f}$ to the superpotential. Below the mass $m$ the heavy quarks
+decouple and the theory is $SU(N_c)$ with $N_f-1$ light flavors, governed by its own scale
+$\Lambda_{N_f-1}$. Holomorphy of the gauge coupling, with the threshold at $\mu=m$, demands that the
+two holomorphic scales agree across the threshold:
+\begin{equation}
+\label{eq:V03-threshold}
+  \Lambda_{N_f-1}^{\,3N_c-(N_f-1)} \;=\; m\,\Lambda_{N_f}^{\,3N_c-N_f}.
+\end{equation}
+Read the exponents,
+\begin{equation}
+\label{eq:V03-threshold-exps}
+  b_0^{\mathrm{lo}} = 3N_c - (N_f-1) = b_0^{\mathrm{hi}} + 1, \qquad
+  b_0^{\mathrm{hi}} = 3N_c - N_f,
+\end{equation}
+so the exponent shifts up by exactly one, and that one is exactly $2T(\square) = 2\cdot\tfrac12 = 1$,
+the total Dynkin index of the removed pair $(Q_{N_f},\widetilde Q_{N_f})$. The factor of $m$ on the
+right carries the one extra
+power of mass dimension that the higher exponent on the left needs, so the equation is dimensionally
+homogeneous: $[\Lambda_{N_f-1}^{b_0^{\mathrm{hi}}+1}] = [\Lambda_{N_f-1}]^{b_0^{\mathrm{hi}}+1}$
+matches $[m][\Lambda_{N_f}]^{b_0^{\mathrm{hi}}}$. The relation \eqref{eq:V03-threshold} is what makes
+$\Lambda$ a scale relation one can carry through the entire flavor window: removing a flavor
+raises the exponent by the removed index and inserts a factor of the mass.
+
+\emph{Worked numbers.} Take $N_c=3$. The $N_f=6$ theory has $b_0^{\mathrm{hi}} = 9-6 = 3$, and after
+integrating out one flavor the $N_f=5$ theory has $b_0^{\mathrm{lo}} = 9-5 = 4$. The matching
+\eqref{eq:V03-threshold} reads
+\begin{equation}
+\label{eq:V03-threshold-num}
+  \Lambda_5^{4} \;=\; m\,\Lambda_6^{3}
+  \quad\Longrightarrow\quad
+  \Lambda_5 \;=\; \big(m\,\Lambda_6^{3}\big)^{1/4},
+\end{equation}
+a clean fourth root. As the mass $m$ is raised toward the ultraviolet, $\Lambda_5\to\infty$ relative to
+$\Lambda_6$, the statement that removing matter makes a theory more strongly coupled at a fixed scale.
+Iterating down to $N_f=0$ (all flavors massive) recovers pure $SU(3)$ super Yang--Mills with $b_0 = 9$,
+\begin{equation}
+\label{eq:V03-threshold-iter}
+  \Lambda_{\mathrm{SYM}}^{9} \;=\; m_1\cdots m_6\,\Lambda_6^{3},
+\end{equation}
+the matching that will tie the SQCD scale to the gaugino condensate of \S\ref{sec:V03-sym}.
+
+If one assumes equal scales $\Lambda_{N_f-1}=\Lambda_{N_f}\equiv\Lambda$
+without matching at the massive threshold, \eqref{eq:V03-threshold} would require
+\begin{equation}
+\label{eq:V03-threshold-fail}
+  \Lambda^{\,3N_c-(N_f-1)} \;=\; m\,\Lambda^{\,3N_c-N_f}
+  \quad\Longleftrightarrow\quad m=\Lambda.
+\end{equation}
+Both sides have the same mass dimension. The equal-scale assumption fails for generic $m\ne\Lambda$,
+although it happens to satisfy the matching equation at $m=\Lambda$. The threshold mass
+cannot be omitted from the general relation. This threshold rule is the $4d\
+\mathcal{N}=1$ analog of the scale-matching the $4d\ \mathcal{N}=2$ chapter performs for its own (different) scale,
+and the two should never be conflated: that chapter's scale runs with an $\mathcal{N}=2$ one-loop
+coefficient and is matched to this one only across an $\mathcal{N}=1$ mass deformation, as
+\S\ref{sec:V03-sym} explains.
+
+\begin{keybox}{Common misconception: the gauge algebra fixes the theory}
+The Lagrangian fixes only the gauge \emph{algebra}. The global form of the gauge \emph{group} is
+extra data. The algebra $\mathfrak{su}(2)$ is realized by $SU(2)$ and by $SO(3) = SU(2)/\mathbb{Z}_2$,
+and these are \emph{different} quantum theories: they admit different spectra of genuine line
+operators (which Wilson and 't~Hooft lines are present), equivalently a different discrete one-form
+symmetry and different allowed 't~Hooft fluxes. Two theories with the same algebra and the same local
+action can be globally distinct. The classification of global forms by genuine line operators is developed in Part~III.
+The Lagrangian, by itself, does not fix the theory.
+\end{keybox}
+
+\section{The chiral ring and non-renormalization}
+\label{sec:V03-chiralring}
+
+The protected backbone of a $4d\ \mathcal{N}=1$ theory is its chiral ring. A chiral operator is one
+annihilated by all the $\bar Q$ supercharges. Two chiral operators that differ by a $\bar Q$-exact
+piece have the same correlators in any supersymmetric configuration, so the chiral operators are
+counted modulo $\bar Q$-exact terms. The product of two chiral operators is again chiral, and the
+product is commutative in the ring (the operators can be separated and their ordering is
+$\bar Q$-exact). The chiral ring is therefore a commutative ring of protected operators, graded by
+the abelian charges. Classically, in a tree-level Lagrangian frame its F-term
+quotient is the ring of
+gauge-invariant chiral words modulo the ideal generated by $\partial W = 0$, exactly the schematic
+$\mathcal R = \mathbb{C}[\text{chiral words}]/(\partial W)$ of Chapter~2.
+Quantum dynamics can deform these relations, as at $N_f=N_c$ below.
+
+\medskip\noindent\textbf{Generators: mesons and baryons.}\enspace
+For $SU(N_c)$ SQCD with $N_f$ flavors the gauge-invariant chiral generators are built by contracting
+color indices. The meson is the simplest,
+\begin{equation}
+\label{eq:V03-meson}
+  M^i_{\ j} \;=\; Q^i_{\ a}\,\widetilde Q^a_{\ j},
+\end{equation}
+an $N_f\times N_f$ matrix in flavor indices $i,j$ with the color index $a$ contracted. When the ranks
+allow it ($N_f\ge N_c$) one can also antisymmetrize $N_c$ quarks on their color indices with an
+epsilon tensor to form baryons,
+\begin{equation}
+\label{eq:V03-baryon}
+  B^{i_1\cdots i_{N_c}} \;=\; \epsilon^{a_1\cdots a_{N_c}}\,Q^{i_1}_{\ a_1}\cdots Q^{i_{N_c}}_{\ a_{N_c}},
+\end{equation}
+and an analogous $\widetilde B$ from the antiquarks. These generators are graded by the global charges;
+with $B(Q)=+1$, $B(\widetilde Q)=-1$ and the R-charges adding from the constituents,
+\begin{align}
+\label{eq:V03-gengrading}
+  &B(M)=0,\quad B(B)=N_c,\quad B(\widetilde B)=-N_c, \notag\\[2pt]
+  &R(M)=2R(Q)=2\big(1-\tfrac{N_c}{N_f}\big),\quad R(B)=N_c R(Q).
+\end{align}
+The classical chiral
+ring is the polynomial ring in $M,B,\widetilde B$ modulo the relations forced by the epsilon
+identities. These relations are not optional: they encode the geometry of the classical moduli space.
+A clean example is $N_f = N_c$, where the single baryon and antibaryon and the $N_c\times N_c$ meson
+obey
+\begin{equation}
+\label{eq:V03-classring}
+  \det M - B\widetilde B \;=\; 0,
+\end{equation}
+the statement that the meson, baryon, and antibaryon are not independent: a single holomorphic
+relation cuts the chiral ring down to the moduli space of a rank-$N_c$ matrix with its baryonic
+completion. We will see this relation deform quantum-mechanically in \S\ref{sec:V03-seiberg}.
+
+A dimension count makes the chiral ring concrete. Consider $SU(N_c)$ with $N_f\ge N_c$ flavors on its
+classical Higgs branch. The scalars are $2N_fN_c$ complex quark components; the D-flat condition and
+the gauge quotient remove $\dim SU(N_c) = N_c^2-1$ complex directions (the broken generators), so the
+generic Higgs branch has complex dimension
+\begin{equation}
+\label{eq:V03-higgsdim}
+  \dim_{\mathbb{C}}\mathcal{M}_{\mathrm{Higgs}} \;=\; 2N_fN_c - (N_c^2-1),
+\end{equation}
+and the gauge-invariant generators (the mesons, with the baryons when $N_f\ge N_c$) coordinatize
+exactly this space modulo their classical relations. At $N_f=N_c$, for instance, the two counts agree,
+\begin{equation}
+\label{eq:V03-higgscount}
+  \underbrace{2N_c^2 - (N_c^2-1)}_{\text{moduli-space dim}} = N_c^2+1
+  = \underbrace{N_c^2 + 2 - 1}_{\text{$M$ + $B,\widetilde B$ $-$ relation}},
+\end{equation}
+the $N_f^2 = N_c^2$ meson components plus the two baryons minus the one relation
+\eqref{eq:V03-classring}. The chiral ring and the moduli-space dimension agree, the cross-check the
+later quiver calculations use. For the $\mathbb{C}^3/\mathbb{Z}_3$ quiver of \S\ref{sec:V03-amax} the chiral generators are
+instead the gauge-invariant closed loops of bifundamentals, $\mathrm{Tr}\,(X_{01}^a X_{12}^b X_{20}^c)$,
+the cubic mesonic operators whose ring is the coordinate ring of the singular cone the D-brane probes.
+
+\medskip\noindent\textbf{Non-renormalization.}\enspace
+Holomorphy plus the broken flavor symmetries give the non-renormalization theorems. The Wilsonian superpotential
+receives no perturbative corrections: treating each coupling as a background chiral spurion and
+demanding holomorphy in those spurions, together with the flavor and R-symmetries and the weak-coupling
+limit, forbids any perturbative shift of $W$. The holomorphic gauge coupling runs only at one loop in a
+holomorphic scheme. The physical, canonically normalized coupling does run to all orders, but its
+running is fixed exactly by the NSVZ formula of \S\ref{sec:V03-rsymmetry}, not by an independent
+series. These are statements we use throughout; their proofs are developed in Part~III with the rest of
+the SQCD dynamics. The lesson to carry forward is that the holomorphic data, $W$ and $\tau$, are rigid.
+The resulting F-term relations make the chiral ring a computable description of protected
+holomorphic operators.
+
+\section[Pure super Yang--Mills and the index]{Pure super Yang--Mills: gaugino condensation and the index}
+\label{sec:V03-sym}
+
+The simplest $4d\ \mathcal{N}=1$ dynamics has no matter at all: pure $SU(N_c)$ super Yang--Mills, just
+the vector multiplet. It is the cleanest place to see $\Lambda$, the R-symmetry, and the index work
+together, and it is the worked instance the breaking criterion of \S\ref{sec:V03-susybreaking} rests
+on.
+
+\medskip\noindent\textbf{The classical R-symmetry and its anomaly.}\enspace
+Classically pure SYM has a $U(1)_R$ acting on the gaugino $\lambda$, which has R-charge one (the
+field-strength superfield $W_\alpha$ has R-charge one, the gauge-kinetic chiral superfield
+$\mathrm{Tr}\,W_\alpha W^\alpha$ has R-charge two). The Adler--Bell--Jackiw (ABJ) anomaly breaks this
+continuous $U(1)_R$ to a discrete subgroup. The anomalous divergence of the R-current is proportional
+to $2T(\mathrm{adj}) = 2N_c$ times the instanton density, so a $U(1)_R$ rotation by $\alpha$ shifts the
+theta angle by $2N_c\,\alpha$. Rotations that shift $\theta$ by a multiple of $2\pi$ are unbroken,
+which leaves
+\begin{equation}
+\label{eq:V03-Z2Nc}
+  U(1)_R \;\longrightarrow\; \mathbb{Z}_{2N_c}.
+\end{equation}
+This $\mathbb{Z}_{2N_c}$ is an exact symmetry of the quantum theory.
+
+\medskip\noindent\textbf{Gaugino condensation and the $N_c$ vacua.}\enspace
+The strong dynamics forms a gaugino condensate, a nonzero vacuum expectation value of the lowest
+component of the gauge-kinetic chiral operator,
+\begin{equation}
+\label{eq:V03-gaugino}
+  \langle\, \lambda\lambda \,\rangle_k \;\sim\; \Lambda^3\, e^{\,2\pi i k/N_c},
+  \qquad k = 0,1,\dots,N_c-1.
+\end{equation}
+The operator $\lambda\lambda$ has R-charge two, so a $\mathbb{Z}_{2N_c}$ generator acts on it by
+\begin{equation}
+\label{eq:V03-Z2Ncphase}
+  \lambda\lambda \;\longmapsto\; e^{\,2\pi i\cdot 2/(2N_c)}\,\lambda\lambda \;=\; e^{\,2\pi i/N_c}\,\lambda\lambda,
+\end{equation}
+which fixes the condensate only for the subgroup $\mathbb{Z}_2\subset\mathbb{Z}_{2N_c}$ (the elements
+that fix a charge-two operator), so $\mathbb{Z}_{2N_c}$ is spontaneously broken down to $\mathbb{Z}_2$.
+The broken discrete symmetry relates
+\begin{equation}
+\label{eq:V03-vaccount}
+  \frac{|\mathbb{Z}_{2N_c}|}{|\mathbb{Z}_2|} \;=\; \frac{2N_c}{2} \;=\; N_c
+\end{equation}
+inequivalent vacua, the $N_c$ distinct roots of $\Lambda^{3N_c}$ displayed in
+\eqref{eq:V03-gaugino}.
+
+None of these vacua breaks supersymmetry. The condensate is \emph{not} a supersymmetry-breaking order
+parameter: $\lambda\lambda$ is the lowest component of a chiral operator, its vacuum expectation value
+is consistent with a zero-energy state, and supersymmetry is unbroken in each of the $N_c$ vacua. The
+condensate labels the distinct vacua produced by the discrete R-symmetry breaking; it does not
+indicate broken supersymmetry. (Phrasing this as ``an F-flat configuration that breaks an R-symmetry''
+is the careful statement; calling the condensate itself a supersymmetry-breaking order parameter is
+the trap.)
+
+\medskip\noindent\textbf{The Witten index.}\enspace
+The count of supersymmetric vacua is the Witten index,
+\begin{equation}
+\label{eq:V03-witten}
+  \mathrm{Tr}\,(-1)^F \;=\; N_c \;\ne\; 0,
+\end{equation}
+consistent with the $|\mathbb{Z}_{2N_c}|/|\mathbb{Z}_2| = N_c$ condensate vacua. The index is a deformation invariant, so
+the same number must emerge from a completely different (and weakly coupled) computation. Compactify
+the theory on a spatial three-torus of small volume. The gauge field then has flat connections
+labelled by commuting holonomies around the three cycles, and for $SU(N_c)$ quantization of the flat-connection zero modes gives index $N_c$ (the dual Coxeter number, which
+for $SU(N_c)$ equals $N_c$). The weak-coupling count and the strong-coupling gaugino-condensate count
+agree, as the deformation invariance of the index demands. A nonzero Witten index forbids dynamical
+supersymmetry breaking, so pure super Yang--Mills confines with $N_c$ gaugino-condensate vacua and
+unbroken supersymmetry.
+
+\medskip\noindent\textbf{Optional: the glueball superpotential.}\enspace
+The same $N_c$ vacua follow from the Veneziano--Yankielowicz effective superpotential for the glueball
+chiral superfield $S = -\tfrac{1}{32\pi^2}\,\mathrm{Tr}\,W_\alpha W^\alpha$ (whose lowest component is
+$\sim\lambda\lambda$),
+\begin{equation}
+\label{eq:V03-VY}
+  W_{\mathrm{VY}}(S) \;=\; S\left[\,N_c - \ln\!\frac{S^{N_c}}{\Lambda^{3N_c}}\,\right].
+\end{equation}
+Its F-term equation locates the vacua,
+\begin{equation}
+\label{eq:V03-VYF}
+  \frac{\partial W_{\mathrm{VY}}}{\partial S} = -\ln\!\frac{S^{N_c}}{\Lambda^{3N_c}} = 0
+  \;\Longrightarrow\; S^{N_c} = \Lambda^{3N_c}
+  \;\Longrightarrow\; \langle S\rangle = \Lambda^3\,e^{2\pi i k/N_c},
+\end{equation}
+the $N_c$ roots recovering \eqref{eq:V03-gaugino}. Substituting back,
+\begin{equation}
+\label{eq:V03-VYvalue}
+  W_{\mathrm{VY}}(\langle S\rangle) = N_c\langle S\rangle = N_c\,\Lambda^3\,e^{2\pi i k/N_c},
+\end{equation}
+so the different values of the effective superpotential distinguish the $N_c$ vacua and agree with
+the discrete-symmetry count. We use it only to locate the vacua; the full
+glueball effective action and its derivation are developed in Part~III.
+
+\medskip\noindent\textbf{Tying the SYM scale to SQCD.}\enspace
+The pure-SYM scale is not an independent input: it is the result of successively removing the SQCD flavors.
+Iterating \eqref{eq:V03-threshold} from $N_f$ flavors down to zero, giving each flavor a mass $m_a$,
+\begin{equation}
+\label{eq:V03-symscale}
+  \Lambda_{\mathrm{SYM}}^{3N_c} \;=\; \Big(\textstyle\prod_{a=1}^{N_f} m_a\Big)\,\Lambda_{N_f}^{3N_c-N_f},
+\end{equation}
+the exponent on the left being $b_0|_{N_f=0} = 3N_c$. The gaugino condensate of the resulting pure SYM
+is proportional to the $N_c$-th root of \eqref{eq:V03-symscale},
+\begin{equation}
+\label{eq:V03-symcondensate}
+  \langle\lambda\lambda\rangle \;\sim\; \Lambda_{\mathrm{SYM}}^3
+  \;=\; \Big(\textstyle\prod_a m_a\Big)^{1/N_c}\,\Lambda_{N_f}^{(3N_c-N_f)/N_c},
+\end{equation}
+expressed entirely in the SQCD data and the masses. This is the
+$\mathcal{N}=1$ holomorphic-scale relation that the next section's R-symmetry and the duality of
+\S\ref{sec:V03-seiberg} both rely on, and it is the construction the scale-matching pointer below
+contrasts with the $\mathcal{N}=2$ case.
+
+\medskip\noindent\textbf{A scale-matching pointer, stated carefully.}\enspace
+It is tempting to read the $\mathcal{N}=2$ Seiberg--Witten scale of the $4d\ \mathcal{N}=2$ chapter as this same
+$\mathcal{N}=1$ condensate. It is not. The $\mathcal{N}=2$ scale is generated by $\mathcal{N}=2$
+dimensional transmutation, the running of the $\mathcal{N}=2$ gauge theory, with its own one-loop
+coefficient. The two scales are related only after an $\mathcal{N}=1$ mass deformation: giving the
+$\mathcal{N}=2$ adjoint chiral a mass and integrating it out (a threshold matching of the type
+\eqref{eq:V03-threshold}, but across the $\mathcal{N}=2\to\mathcal{N}=1$ decoupling) leaves pure
+$\mathcal{N}=1$ super Yang--Mills, and the holomorphic matching of scales across that decoupling ties
+the two together. The $4d\ \mathcal{N}=2$ chapter develops the $\mathcal{N}=2$ side. Here we only flag the seam: do
+not equate the $\mathcal{N}=2$ transmutation scale with the $\mathcal{N}=1$ condensate before the mass
+deformation is performed.
+
+\section{R-symmetry, NSVZ, and the superconformal R}
+\label{sec:V03-rsymmetry}
+
+A $U(1)_R$ R-symmetry is part of the superconformal algebra at a fixed point, as Chapter~1 showed. The relevant convention is the fermion R-shift of Chapter~2. The gauge-kinetic superfield has R-charge two, so the
+gaugino fermion has $R=1$. A chiral multiplet whose scalar carries R-charge $R_s$ has its fermion at
+\begin{equation}
+\label{eq:V03-rshift}
+  R_\psi \;=\; R_s - 1.
+\end{equation}
+Anomaly traces are fermion traces, and forgetting this shift is the most common way to get the wrong
+answer. We will use it on every trace in this chapter.
+
+\medskip\noindent\textbf{The NSVZ beta function.}\enspace
+The exact running of the physical (canonically normalized) coupling is the NSVZ beta function,
+\begin{equation}
+\label{eq:V03-nsvz}
+  \beta(g) \;=\; -\frac{g^3}{16\pi^2}\,
+  \frac{3\,T(\mathrm{adj}) \;-\; \sum_i T(r_i)\,(1-\gamma_i)}
+       {1 \;-\; \dfrac{g^2\,T(\mathrm{adj})}{8\pi^2}},
+\end{equation}
+with $\gamma_i$ the anomalous dimension of the chiral field in representation $r_i$. The numerator
+generalizes $b_0$ of \eqref{eq:V03-b0} by the matter anomalous dimensions; the denominator is the
+all-orders correction from the holomorphic-versus-physical rescaling. Its origin is one computation: the
+holomorphic coupling runs only at one loop, but passing to the canonically normalized coupling requires
+a field rescaling whose Jacobian is anomalous (a Konishi-type anomaly), and that anomaly is exactly the
+geometric series $1/(1 - g^2 T(\mathrm{adj})/8\pi^2)$. The one-loop running plus the rescaling anomaly
+is the full physical beta function, with no independent higher-loop input. At a fixed point the beta
+function vanishes, and since the denominator is finite the numerator vanishes:
+\begin{equation}
+\label{eq:V03-nsvznum}
+  3\,T(\mathrm{adj}) \;=\; \sum_i T(r_i)\,(1-\gamma_i).
+\end{equation}
+This fixes the $\gamma_i$ at the fixed point, and the fixed-point R-charge of a chiral field follows
+from the superconformal relation
+\begin{equation}
+\label{eq:V03-Rgamma}
+  R_i \;=\; \frac{2}{3}\Big(1 + \tfrac12\gamma_i\Big),
+\end{equation}
+which encodes a chiral primary of dimension
+\begin{equation}
+\label{eq:V03-Delta}
+  \Delta_i \;=\; 1 + \tfrac12\gamma_i \;=\; \tfrac32 R_i \quad\text{at the fixed point.}
+\end{equation}
+A free field has $\gamma_i = 0$ and $R_i = \tfrac23$; an interacting fixed point shifts $\gamma_i$ away
+from zero and $R_i$ away from $\tfrac23$, and \eqref{eq:V03-Rgamma} is the dictionary between the two. Reading \eqref{eq:V03-nsvznum} and
+\eqref{eq:V03-Rgamma} together: the NSVZ condition is one equation in the anomalous dimensions, the
+$R$-dictionary turns it into one equation in the $R$-charges, and for SQCD it is the same condition as
+gauge-R anomaly freedom.
+
+\medskip\noindent\textbf{The SQCD quark R-charge, derived.}\enspace
+For $SU(N_c)$ SQCD with $N_f$ flavors the flavor symmetry forces all the quarks to share one R-charge,
+$R(Q) = R(\widetilde Q) \equiv R_Q$. The NSVZ condition \eqref{eq:V03-nsvznum} is then equivalent to the
+freedom of the mixed gauge-R (ABJ) anomaly, $SU(N_c)^2\,U(1)_R = 0$. That anomaly receives the gaugino
+contribution $T(\mathrm{adj})$ at $R_\psi = 1$ and, from each of the $2N_f$ fundamental quark fermions,
+$T(\square)$ at $R_\psi = R_Q - 1$:
+\begin{equation}
+\label{eq:V03-abj}
+  T(\mathrm{adj}) \;+\; N_f\,T(\square)\,(R_Q-1) \;+\; N_f\,T(\square)\,(R_{\widetilde Q}-1) \;=\; 0.
+\end{equation}
+With $T(\mathrm{adj})=N_c$, $T(\square)=\tfrac12$, and $R_Q = R_{\widetilde Q}$, this collapses to
+\begin{equation}
+\label{eq:V03-abjcollapse}
+  N_c \;+\; N_f\,(R_Q-1) \;=\; 0,
+\end{equation}
+so
+\begin{equation}
+\label{eq:V03-sqcdR}
+  R(Q) \;=\; 1 - \frac{N_c}{N_f},
+\end{equation}
+the symmetry-determined superconformal R-charge of the SQCD quark, and the quark \emph{fermion} carries
+$R_\psi = R(Q)-1 = -N_c/N_f$. This is the data the 't~Hooft anomalies of \S\ref{sec:V03-anomaly} and
+the central charges of \S\ref{sec:V03-amax} are built from.
+
+The naive guess $R(Q)=\tfrac12$ does \emph{not} solve \eqref{eq:V03-abj} except at
+the special point $N_f = 2N_c$,
+\begin{equation}
+\label{eq:V03-Rqcheck}
+  R(Q)\big|_{N_f=2N_c} = 1 - \tfrac{N_c}{2N_c} = \tfrac12, \qquad
+  R(Q)\big|_{N_c=3,\,N_f=5} = 1 - \tfrac35 = \tfrac25 \ne \tfrac12.
+\end{equation}
+And $R(Q)=0$ (a ``free massless quark, no R-charge'') leaves the gaugino's $+N_c$ uncancelled in
+\eqref{eq:V03-abjcollapse}. The superconformal R is forced; it is not whatever value looks symmetric.
+
+\medskip\noindent\textbf{What the superconformal R is.}\enspace
+The superconformal R is a specific object, not a free choice: it is the one linear combination of the
+classical R-symmetry and the abelian flavor symmetries that sits inside the superconformal multiplet.
+The naive ultraviolet assignment ($R=\tfrac23$ or equal R-charges) is generally \emph{not} it unless a
+symmetry forces it. On a chiral primary the dimension is locked to this R by $\Delta = \tfrac32 R$, the
+saturated unitarity bound of Chapter~1, computed with the superconformal R, never the ultraviolet one.
+Symmetry does the work when the candidate R is unique up to constraints, as in SQCD (one flavor
+symmetry and one anomaly condition) or a quiver (a discrete symmetry forcing a symmetric assignment).
+When the candidate R has a free parameter, as in adjoint SQCD, the selection is the extremization of
+\S\ref{sec:V03-amax}, and the answer is generally not a naive guess.
+
+\section{'t~Hooft anomalies and the Konishi anomaly}
+\label{sec:V03-anomaly}
+
+The 't~Hooft anomalies of the continuous global symmetries are renormalization-group invariants. They
+are computed from the ultraviolet fermion content, they cannot change along the flow, and they must
+equal the value computed in any infrared description. Matching them between a proposed ultraviolet and
+infrared (or electric and magnetic) frame is therefore a necessary consistency test. It is necessary,
+not sufficient: two theories can share every 't~Hooft anomaly and still be different, so anomaly
+matching is \emph{evidence} for an identification, never a proof of it. This is the gauge-versus-'t~Hooft
+distinction of Chapter~2 turned into a working tool.
+
+\medskip\noindent\textbf{The SQCD global symmetry and its conventions.}\enspace
+For $SU(N_c)$ SQCD with $N_f$ flavors the continuous global symmetry is
+\begin{equation}
+\label{eq:V03-sqcdsym}
+  SU(N_f)_L \;\times\; SU(N_f)_R \;\times\; U(1)_B \;\times\; U(1)_R.
+\end{equation}
+We declare the representation convention once and keep it for the whole chapter. The quarks $Q$ are a
+fundamental of $SU(N_f)_L$ and a singlet of $SU(N_f)_R$; the antiquarks $\widetilde Q$ are an
+antifundamental of $SU(N_f)_R$ and a singlet of $SU(N_f)_L$. Under $U(1)_B$, $Q$ has charge $+1$ and
+$\widetilde Q$ has charge $-1$. The R-charges are $R(Q)=R(\widetilde Q)=1-N_c/N_f$, so the quark
+fermions carry $R_\psi = -N_c/N_f$ (\eqref{eq:V03-sqcdR}, \eqref{eq:V03-rshift}); the gaugino is at
+$R_\psi=1$. The full assignment is collected in Table~\ref{tab:V03-electric}.
+
+\begin{table}[ht]
+\centering
+\small
+\setlength{\tabcolsep}{6pt}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+field & $SU(N_c)$ gauge & $SU(N_f)_L$ & $SU(N_f)_R$ & $U(1)_B$ & $U(1)_R$ \\
+\midrule
+$Q$ & $\square$ & $\square$ & $\mathbf{1}$ & $+1$ & $1-N_c/N_f$ \\
+\midrule
+$\widetilde Q$ & $\overline\square$ & $\mathbf{1}$ & $\overline\square$ & $-1$ & $1-N_c/N_f$ \\
+\midrule
+$\lambda$ (gaugino) & $\mathrm{adj}$ & $\mathbf{1}$ & $\mathbf{1}$ & $0$ & $+1$ \\
+\bottomrule
+\end{tabular}
+\caption{The electric $SU(N_c)$ SQCD matter content and global charges. The quark and antiquark
+fermions carry $R_\psi = R(Q)-1 = -N_c/N_f$; the gaugino fermion carries $R_\psi = +1$. The
+$SU(N_f)_R$ acts on $\widetilde Q$ as an antifundamental, which fixes the sign of its cubic anomaly.}
+\label{tab:V03-electric}
+\end{table}
+
+\medskip\noindent\textbf{The cubic flavor anomalies, with the L/R split.}\enspace
+Only the $N_c$ colors of a quark are charged under a flavor group, so a cubic flavor anomaly counts
+colors. Because $Q$ is a fundamental of $SU(N_f)_L$ and $\widetilde Q$ is an \emph{antifundamental} of
+$SU(N_f)_R$, the two cubic anomalies have opposite signs:
+\begin{equation}
+\label{eq:V03-cubicLR}
+  SU(N_f)_L^3 \;=\; +N_c, \qquad SU(N_f)_R^3 \;=\; -N_c,
+\end{equation}
+each from the $N_c$ colors of the corresponding quark multiplied by the cubic index of a (anti)fundamental
+($\pm1$). (Had one conjugated $\widetilde Q$ into a fundamental of $SU(N_f)_R$ instead, both signs would
+be $+N_c$; we use the antifundamental convention of Table~\ref{tab:V03-electric} throughout.) Splitting
+the two flavor groups is not cosmetic: the sign is exactly what the Seiberg dual must reproduce, and a
+single ``$SU(N_f)^3 = N_c$'' obscures which group is which.
+
+\medskip\noindent\textbf{The R-traces, run explicitly.}\enspace
+The gravitational and cubic R-anomalies are pure fermion traces over $R_\psi$ and $R_\psi^3$. The
+gravitational trace $\mathrm{Tr}\,R$ sums the $N_c^2-1$ gaugino components at $R_\psi=1$ and the $2N_fN_c$
+quark fermions at $R_\psi=-N_c/N_f$:
+\begin{equation}
+\label{eq:V03-TrR}
+  \mathrm{Tr}\,R \;=\; (N_c^2-1)\cdot 1 \;+\; 2N_fN_c\left(-\frac{N_c}{N_f}\right)
+  \;=\; (N_c^2-1) - 2N_c^2 \;=\; -(N_c^2+1).
+\end{equation}
+The cubic trace $\mathrm{Tr}\,R^3$ uses the same fermions at the cube of their R-charge:
+\begin{equation}
+\label{eq:V03-TrR3}
+  \mathrm{Tr}\,R^3 \;=\; (N_c^2-1)\cdot 1^3 \;+\; 2N_fN_c\left(-\frac{N_c}{N_f}\right)^3
+  \;=\; (N_c^2-1) - \frac{2N_c^4}{N_f^2}.
+\end{equation}
+The mixed flavor-R trace counts only the quark charged under the flavor group, with the fundamental
+index $T(\square)=\tfrac12$:
+\begin{equation}
+\label{eq:V03-SUNfR}
+  SU(N_f)_L^2\,U(1)_R \;=\; N_c\cdot\tfrac12\cdot\left(-\frac{N_c}{N_f}\right)
+  \;=\; -\frac{N_c^2}{2N_f},
+\end{equation}
+and the same value (with the antifundamental of $\widetilde Q$) for $SU(N_f)_R^2\,U(1)_R$. Two more
+mixed traces complete the list the duality will test. The flavor-baryon trace counts the colors with
+the baryon charge $\pm1$,
+\begin{equation}
+\label{eq:V03-SUNfB}
+  SU(N_f)_L^2\,U(1)_B \;=\; N_c\cdot\tfrac12\cdot(+1) \;=\; \frac{N_c}{2},
+\end{equation}
+and the cubic-baryon-R trace is
+\begin{equation}
+\label{eq:V03-B2R}
+  U(1)_B^2\,U(1)_R \;=\; 2N_fN_c\cdot(+1)^2\cdot\left(-\frac{N_c}{N_f}\right) \;=\; -2N_c^2,
+\end{equation}
+summing both quark species (the gaugino is $U(1)_B$-neutral). These are the anomalies the Seiberg dual
+of \S\ref{sec:V03-seiberg} must reproduce trace by trace, and the central charges of
+\S\ref{sec:V03-amax} are built from \eqref{eq:V03-TrR} and \eqref{eq:V03-TrR3} directly.
+
+\emph{Worked numbers.} At $N_c=3,N_f=6$ the quark fermion R-charge is $-N_c/N_f = -\tfrac12$, so
+\begin{align}
+\label{eq:V03-TrR-num}
+  \mathrm{Tr}\,R\big|_{3,6} &= (9-1) - 2\cdot6\cdot3\cdot\tfrac12 = 8 - 18 = -10 = -(N_c^2+1), \notag\\[2pt]
+  \mathrm{Tr}\,R^3\big|_{3,6} &= 8 - 36\cdot\tfrac18 = 8 - \tfrac92 = \tfrac72,
+\end{align}
+confirming \eqref{eq:V03-TrR} and \eqref{eq:V03-TrR3}. These two numbers feed directly into the central
+charges of the next section.
+
+\medskip\noindent\textbf{The Konishi anomaly.}\enspace
+The Konishi anomaly is the operator equation that ties the matter sector to the gauge field strength.
+Classically the Konishi current $\bar\Phi e^V \Phi$ is conserved up to the superpotential; quantum
+mechanically it acquires a gauge-anomaly divergence,
+\begin{equation}
+\label{eq:V03-konishi}
+  \bar D^2\big(\bar\Phi e^V \Phi\big)
+  \;=\; \Phi\,\frac{\partial W}{\partial\Phi}
+  \;+\; \frac{T(r)}{8\pi^2}\,\mathrm{Tr}\,W_\alpha W^\alpha.
+\end{equation}
+We normalize $\bar D^2$ so that the classical piece reads $\Phi\,\partial W/\partial\Phi$; its
+coefficient is convention-dependent, while the load-bearing \emph{anomaly} coefficient $T(r)/8\pi^2$ is
+not. That anomaly coefficient multiplying $\mathrm{Tr}\,W_\alpha W^\alpha$ is the \emph{same} gauge
+Dynkin index $T(r)$ that enters the mixed gauge-R (ABJ) anomaly fixing $R(Q)$ above. That shared index is what
+makes the Konishi equation consistent with the R-charge calculation: the per-flavor matter contribution
+to the gauge-R anomaly is $T(\square)$ times the quark fermion R-charge, with $T(\square)=\tfrac12$, not
+$1$. To see the consistency as arithmetic, sum the Konishi equation over the $2N_f$ fundamentals. The
+matter contribution to the divergence of the R-current, plus the gaugino's $T(\mathrm{adj})=+N_c$, gives
+\begin{equation}
+\label{eq:V03-konishisum}
+  \underbrace{2N_f\,T(\square)\,R_\psi(Q)}_{\text{matter}} + \underbrace{T(\mathrm{adj})}_{\text{gaugino}}
+  \;=\; 2N_f\cdot\tfrac12\cdot\!\left(-\tfrac{N_c}{N_f}\right) + N_c
+  \;=\; -N_c + N_c \;=\; 0,
+\end{equation}
+exactly \eqref{eq:V03-abj}. The Konishi and gauge-R Ward identities are distinct. Their gauge-anomaly terms involve the
+same representation index $T(\square)=\tfrac12$, which makes the displayed coefficients
+consistent. The Konishi anomaly feeds
+the matter anomalous dimensions and the chiral-ring relations. We state it as the operator equation and
+give its derivation in Part~III.
+
+\begin{keybox}{Common misconception: anomaly matching is necessary, not a proof}
+Equal 't~Hooft anomalies are a \emph{necessary} condition for two theories to flow to the same infrared
+physics, never a sufficient one. Two distinct theories can carry identical anomaly polynomials. When a
+proposed duality passes the anomaly match, that is real evidence, weighed together with the chiral-ring
+and flavor-symmetry matches, but it does not by itself prove the duality. The proof, where one exists,
+is a separate argument taken up in Part~III.
+\end{keybox}
+
+\section{a-maximization: the extremization prototype}
+\label{sec:V03-amax}
+
+The two conformal central charges of a $4d\ \mathcal{N}=1$ fixed point are built from the same fermion
+traces over a trial R-symmetry,
+\begin{equation}
+\label{eq:V03-ac}
+  a(R) = \frac{3}{32}\big(3\,\mathrm{Tr}\,R^3 - \mathrm{Tr}\,R\big), \qquad
+  c(R) = \frac{1}{32}\big(9\,\mathrm{Tr}\,R^3 - 5\,\mathrm{Tr}\,R\big),
+\end{equation}
+with the gaugino at $R=1$ and a chiral fermion at $R_s-1$, the prescription of Chapter~2. The exact
+superconformal R is the trial R that \emph{locally maximizes} $a$. It is $a$ that is extremized, not
+$c$, and the extremum is a maximum, not a minimum. This is the prototype of the extremization
+through-line of Volume~0: the $2d$ chapter does $c$-extremization as the two-dimensional analog of this
+section, and the $3d$ chapter does $F$-maximization as the three-dimensional analog. Both point back
+here.
+
+These central charges are not arbitrary combinations: $a$ and $c$ are the coefficients of the Euler and
+Weyl-squared terms in the trace anomaly of the stress tensor on a curved background, and supersymmetry
+ties them to the 't~Hooft anomalies of the R-current through \eqref{eq:V03-ac}. A single free chiral
+multiplet has its fermion at $R = -\tfrac13$, and a free vector multiplet has its gaugino at $R=1$,
+giving the standard free-field values
+\begin{align}
+\label{eq:V03-freebench}
+  \text{chiral:}\quad &\mathrm{Tr}\,R = -\tfrac13,\ \ \mathrm{Tr}\,R^3 = -\tfrac{1}{27}
+  \;\Longrightarrow\; a = \tfrac{1}{48},\ c = \tfrac{1}{24}, \notag\\[2pt]
+  \text{vector:}\quad &\mathrm{Tr}\,R = 1,\ \ \mathrm{Tr}\,R^3 = 1
+  \;\Longrightarrow\; a = \tfrac{3}{16},\ c = \tfrac{1}{8}.
+\end{align}
+These free-field values check the sign and normalization of any trace. They also exhibit
+$a\ne c$ already at free-field level, so the inequality is the rule, not a pathology.
+
+The maximization is constrained, not free. A trial R ranges over the abelian symmetries that respect
+gauge-anomaly freedom (the mixed gauge-R, or ABJ, condition $SU(N_c)^2$-$U(1)_R = 0$) and that assign
+R-charge two to every superpotential term, together with any flavor symmetry one chooses to impose.
+Parametrize the trial R as $R_t = R_0 + \sum_I s_I\,F_I$, with $R_0$ a reference R-charge, $F_I$ the
+abelian flavor charges, and $s_I$ the free mixing parameters; the constrained extremization is
+\begin{equation}
+\label{eq:V03-amaxgen}
+  \frac{\partial a}{\partial s_I} \;=\; 0, \qquad
+  \frac{\partial^2 a}{\partial s_I\,\partial s_J} \;<\; 0 \ \text{(negative definite)},
+\end{equation}
+a stationarity equation in the mixing parameters with the Hessian condition selecting the maximum. The
+cubic and gravitational 't~Hooft anomalies $\mathrm{Tr}\,R^3$ and $\mathrm{Tr}\,R$ are the \emph{data}
+that build $a$ and $c$; they are not constraints that must vanish. One further condition matters. An
+operator whose dimension would fall below the unitarity bound decouples as a free field, and the
+maximization must be redone without it. The accidental-symmetry correction is developed in Part~III.
+
+\subsection*{Worked instance: SQCD}
+
+Take $SU(N_c)$ SQCD in the conformal window. Here symmetry already fixes the trial R: one quark
+R-charge, one anomaly condition, giving $R(Q) = 1 - N_c/N_f$ as in \eqref{eq:V03-sqcdR}, so the quark
+fermion carries $R_\psi = -N_c/N_f$. The two traces are already computed, \eqref{eq:V03-TrR} and
+\eqref{eq:V03-TrR3},
+\begin{equation}
+\label{eq:V03-sqcd-traces}
+  \mathrm{Tr}\,R = -(N_c^2+1), \qquad
+  \mathrm{Tr}\,R^3 = (N_c^2-1) - \frac{2N_c^4}{N_f^2},
+\end{equation}
+and \eqref{eq:V03-ac} then gives $a$ and $c$ as explicit rational functions of $(N_c,N_f)$. Substituting
+\eqref{eq:V03-sqcd-traces},
+\begin{align}
+\label{eq:V03-sqcd-ac}
+  a(N_c,N_f) &= \frac{3}{32}\!\left[\,3(N_c^2-1) - \frac{6N_c^4}{N_f^2} + (N_c^2+1)\right]
+  = \frac{3}{32}\!\left[\,4N_c^2 - 2 - \frac{6N_c^4}{N_f^2}\right]\!, \notag\\[2pt]
+  c(N_c,N_f) &= \frac{1}{32}\!\left[\,9(N_c^2-1) - \frac{18N_c^4}{N_f^2} + 5(N_c^2+1)\right]
+  = \frac{1}{32}\!\left[\,14N_c^2 - 4 - \frac{18N_c^4}{N_f^2}\right]\!.
+\end{align}
+These are distinct rational functions: $a\ne c$ in general. Subtracting the two formulas of
+\eqref{eq:V03-ac} gives
+\begin{equation}
+\label{eq:V03-amc}
+  a - c \;=\; \tfrac{1}{16}\,\mathrm{Tr}\,R,
+\end{equation}
+so the central charges coincide precisely when $\mathrm{Tr}\,R=0$ (for example
+$\mathcal{N}=4$ super Yang--Mills), a special property, not a generic feature. For
+the explicit case $N_c=3,N_f=6$, with $\mathrm{Tr}\,R = -10$ and $\mathrm{Tr}\,R^3 = \tfrac72$ from
+\eqref{eq:V03-TrR-num},
+\begin{align}
+\label{eq:V03-sqcd-numeric}
+  a(3,6) &= \frac{3}{32}\!\left(3\cdot\tfrac72 + 10\right) = \frac{3}{32}\cdot\frac{41}{2} = \frac{123}{64}, \notag\\[2pt]
+  c(3,6) &= \frac{1}{32}\!\left(9\cdot\tfrac72 + 50\right) = \frac{1}{32}\cdot\frac{163}{2} = \frac{163}{64}.
+\end{align}
+Both are finite, positive, and unitary, and $\tfrac{123}{64}\ne\tfrac{163}{64}$ exhibits $a\ne c$ on a
+concrete case. Running the same arithmetic across the $N_c=3$ conformal window
+($\tfrac92 < N_f < 9$) gives Table~\ref{tab:V03-sqcdac}: $a<c$ in every entry (consistent with
+$\tfrac12 \le a/c \le \tfrac32$), and $a/c$ drifts from $0.686$ at the bottom toward $0.798$ at the top,
+approaching the free-field ratio as the dynamics weakens. Each number is \eqref{eq:V03-sqcd-ac}
+evaluated at the listed $(N_c,N_f)$, computed not quoted.
+
+\begin{table}[ht]
+\centering
+\small
+\setlength{\tabcolsep}{8pt}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{@{}cccccc@{}}
+\toprule
+$N_f$ & $\mathrm{Tr}\,R$ & $\mathrm{Tr}\,R^3$ & $a$ & $c$ & $a/c$ \\
+\midrule
+$5$ & $-10$ & $38/25$ & $273/200 \approx 1.365$ & $199/100 \approx 1.990$ & $0.686$ \\
+\midrule
+$6$ & $-10$ & $7/2$ & $123/64 \approx 1.922$ & $163/64 \approx 2.547$ & $0.755$ \\
+\midrule
+$7$ & $-10$ & $230/49$ & $885/392 \approx 2.258$ & $565/196 \approx 2.883$ & $0.783$ \\
+\midrule
+$8$ & $-10$ & $175/32$ & $2535/1024 \approx 2.476$ & $3175/1024 \approx 3.101$ & $0.798$ \\
+\bottomrule
+\end{tabular}
+\caption{The SQCD central charges $a,c$ across the $N_c=3$ conformal window, computed from
+\eqref{eq:V03-sqcd-ac}. The gravitational trace $\mathrm{Tr}\,R = -(N_c^2+1) = -10$ is $N_f$-independent;
+$\mathrm{Tr}\,R^3 = 8 - 2\cdot81/N_f^2$ carries the $N_f$ dependence. In every entry $a<c$ and $a/c$
+rises toward the free-field value as the window edge is approached.}
+\label{tab:V03-sqcdac}
+\end{table}
+
+Because the trial R has no free parameter here, there is nothing left to maximize: the
+symmetric assignment already is the superconformal R. SQCD shows the machinery on a case where the
+answer is rational and symmetry-forced.
+
+\subsection*{Worked instance: adjoint SQCD, the genuine extremization}
+
+Now add one adjoint chiral field $X$ to $SU(N_c)$ with $N_f$ fundamentals (with no superpotential, so
+$R_X$ is free; turning on $W=\mathrm{Tr}\,X^{k+1}$ instead fixes $R_X = 2/(k+1)$ by the superpotential
+constraint and removes the free parameter, a different problem). The trial R now has a free parameter:
+the adjoint R-charge $R_X$ is not fixed by symmetry alone. Only the ABJ condition relates the quark
+R-charge to it. The mixed gauge-R anomaly now receives the gaugino, the adjoint chiral $X$ (also index
+$T(\mathrm{adj})=N_c$, at $R_\psi = R_X-1$), and the $2N_f$ fundamentals:
+\begin{equation}
+\label{eq:V03-adjabj}
+  N_c \;+\; N_c\,(R_X-1) \;+\; N_f\,(R_Q-1) \;=\; 0
+  \quad\Longrightarrow\quad
+  R_Q \;=\; 1 - \frac{N_c}{N_f}\,R_X.
+\end{equation}
+With $R_Q$ slaved to $R_X$, one builds the constrained $a(R_X)$ from the fermion traces. Write
+$r_X \equiv R_X - 1$ for the adjoint fermion R-charge and $r_Q \equiv R_Q - 1 = -\tfrac{N_c}{N_f}R_X$
+for the quark fermion R-charge, from \eqref{eq:V03-adjabj}. The gravitational trace is
+\begin{equation}
+\label{eq:V03-adjTrR}
+  \mathrm{Tr}\,R \;=\; \underbrace{(N_c^2-1)}_{\text{gaugino}}
+  \;+\; \underbrace{(N_c^2-1)\,r_X}_{\text{adjoint }X}
+  \;+\; \underbrace{2N_fN_c\,r_Q}_{\text{quarks}},
+\end{equation}
+and the cubic trace uses the cubes of the same fermion R-charges,
+\begin{equation}
+\label{eq:V03-adjTrR3}
+  \mathrm{Tr}\,R^3 \;=\; (N_c^2-1) \;+\; (N_c^2-1)\,r_X^3 \;+\; 2N_fN_c\,r_Q^3.
+\end{equation}
+Because $r_Q = -\tfrac{N_c}{N_f}R_X$ is linear in $R_X$ and $r_X = R_X - 1$ is linear in $R_X$, the
+trace $\mathrm{Tr}\,R^3$ is a \emph{cubic} polynomial in $R_X$, and so is the trial central charge
+\begin{equation}
+\label{eq:V03-adja}
+  a(R_X) \;=\; \frac{3}{32}\big(3\,\mathrm{Tr}\,R^3 - \mathrm{Tr}\,R\big).
+\end{equation}
+The stationarity equation
+\begin{equation}
+\label{eq:V03-adjstationary}
+  \frac{da}{dR_X} \;=\; 0
+\end{equation}
+is therefore a \emph{quadratic} in $R_X$. The trial $a$ is cubic, but its derivative is quadratic. Thus the stationary R-charge solves
+a quadratic equation, not a cubic one.
+(Calling it ``a root of a cubic'' double-counts a degree; the cubic object is $a$ itself, the equation
+to solve is quadratic.) A quadratic with real coefficients has two real roots when its discriminant is
+positive; the physical superconformal R is the one with $d^2a/dR_X^2 < 0$ (a local maximum) that
+respects the unitarity bounds. A quadratic root can be irrational when its discriminant is not a rational square. The example
+below has this property. Run
+it at $N_c=3,N_f=4$. The gauge-anomaly constraint gives $r_Q = -\tfrac34 R_X$, and assembling
+\eqref{eq:V03-adjTrR} and \eqref{eq:V03-adjTrR3} the trial central charge is
+\begin{equation}
+\label{eq:V03-adjacubic}
+  a(R_X) \;=\; -\frac{153}{256}\,R_X^3 \;-\; \frac{27}{4}\,R_X^2 \;+\; \frac{123}{16}\,R_X,
+\end{equation}
+a genuine cubic. Its derivative is the quadratic
+\begin{equation}
+\label{eq:V03-adjquad}
+  \frac{da}{dR_X} \;=\; -\frac{459}{256}\,R_X^2 \;-\; \frac{27}{2}\,R_X \;+\; \frac{123}{16} \;=\; 0,
+\end{equation}
+whose two roots are $R_X = -\tfrac{64}{17} \pm \tfrac{4}{51}\sqrt{3001}$. The physical one is
+\begin{equation}
+\label{eq:V03-adjroot}
+  R_X^\star \;=\; -\frac{64}{17} + \frac{4}{51}\sqrt{3001} \;\approx\; 0.5319,
+\end{equation}
+manifestly irrational (it carries the surd $\sqrt{3001}$), in contrast to the symmetry-forced SQCD
+value. The other root, $R_X \approx -8.06$, is unphysical. The second derivative
+\begin{equation}
+\label{eq:V03-adjhessian}
+  a''(R_X^\star) \;=\; -\tfrac{459}{128}\,R_X^\star \;-\; \tfrac{27}{2} \;<\; 0
+\end{equation}
+confirms it is a maximum, and perturbing $R_X$ either way lowers $a$. The same
+$R_X$ does \emph{not} extremize $c(R_X) = \tfrac{1}{32}(9\,\mathrm{Tr}\,R^3 - 5\,\mathrm{Tr}\,R)$ (also
+cubic in $R_X$): $dc/dR_X|_{R_X^\star}\ne 0$, the $c$-maximizing root sits at a different value, and
+the value of $c$ at the $a$-maximum lies strictly below the $c$-maximum. This is the sharpest
+illustration that one maximizes $a$ and not $c$. It is the case where the extremization earns its
+name: the answer is selected by the maximum of $a$, not read off a symmetry.
+
+\subsection*{Worked instance: the dP$_0$ quiver}
+
+The $\mathbb{C}^3/\mathbb{Z}_3$ (local $\mathbb{P}^2$, or dP$_0$) daughter that Volume~V builds is a
+three-node $\prod_i U(N_i)$ quiver with nine chiral bifundamentals $X_{i,i+1}^a$ ($a=1,2,3$) and the
+cubic superpotential $W = \epsilon_{abc}\,\mathrm{Tr}\,X_{01}^a X_{12}^b X_{20}^c$. Its R-symmetry is
+forced two independent ways. The superpotential carries R-charge two, and a cubic word in the
+bifundamentals carries R-charge $3R(X)$, so
+\begin{equation}
+\label{eq:V03-dp0W}
+  R(W) = 3\,R(X) = 2 \quad\Longrightarrow\quad R(X) = \tfrac{2}{3}.
+\end{equation}
+Independently, the per-node mixed gauge-R anomaly cancels at the symmetric assignment. At node $i$ the
+fields charged under that gauge factor are its gaugino (index $N$ at $R_\psi=1$) and the six
+bifundamentals touching it (three incoming, three outgoing, each contributing $N\cdot\tfrac12$ at
+$R_\psi = R(X)-1$):
+\begin{equation}
+\label{eq:V03-dp0node}
+  N \;+\; 6\cdot N\cdot\tfrac12\,(R(X)-1) \;=\; N\big[\,1 + 3(R(X)-1)\,\big] \;=\; 0
+  \quad\Longrightarrow\quad R(X) = \tfrac23,
+\end{equation}
+independent of $N$. In the symmetric sector the superpotential constraint already fixes $R(X)=\tfrac23$; there is
+no remaining common-$R$ direction along which to maximize. The anomaly condition checks the same
+assignment independently. A variation that changes all nine charges together violates $R(W)=2$,
+so its Hessian is not a physical $a$-maximization test. With the R-charge fixed, the central charge is a fermion
+trace over the three nodes. Take $N\ge2$ and the gauge group $\prod_{i=0}^{2} SU(N)$ (the interacting factor, the
+overall diagonal $U(1)$ decoupled). Each node contributes a gaugino at $R=1$ (dimension $N^2-1$), and
+each of the nine bifundamentals contributes a fermion at $R_\psi = R(X)-1 = -\tfrac13$ (dimension
+$N^2$):
+\begin{equation}
+\label{eq:V03-dp0traces}
+  \mathrm{Tr}\,R = 3(N^2-1)\cdot 1 + 9N^2\!\left(-\tfrac13\right) = -3, \qquad
+  \mathrm{Tr}\,R^3 = 3(N^2-1) + 9N^2\!\left(-\tfrac13\right)^{\!3} = \tfrac83 N^2 - 3,
+\end{equation}
+and assembling \eqref{eq:V03-ac} the central charges of the dP$_0$ quiver as functions of the rank are
+\begin{equation}
+\label{eq:V03-dp0ac}
+  a \;=\; \tfrac{3}{32}\big(3(\tfrac83 N^2-3) + 3\big) \;=\; \tfrac34 N^2 - \tfrac{9}{16}, \qquad
+  c \;=\; \tfrac34 N^2 - \tfrac38,
+\end{equation}
+with $a\ne c$. (At large $N$ both grow as $\tfrac34 N^2$, the leading planar inheritance from the
+$\mathcal{N}=4$ parent; the subleading constants distinguish the daughter.) The numbers displayed here
+are the \emph{interacting} central charges with the decoupled diagonal $U(1)$ removed; one must state
+which it is, because including the free diagonal $U(1)$ shifts $a$ by the free-vector value
+$\tfrac{3}{16}$.
+This example joins the field-theory calculation to the brane construction. Volume~V constructs the $\prod_i U(N_i)$ quiver from a D-brane probe. Its symmetric R-charge
+and the interacting-sector central charges then follow from the displayed field content. The
+orbifold projection supplies that content; the anomaly calculation begins with it.
+
+\subsection*{Worked entry point: the Banks--Zaks fixed point}
+
+The cleanest place to see that the conformal window contains genuine fixed points is its upper edge,
+where the dynamics is weakly coupled and the fixed point is perturbatively accessible. Take large
+$N_c$ and $N_f$ just below the asymptotic-freedom bound,
+\begin{equation}
+\label{eq:V03-bzNf}
+  N_f \;=\; 3N_c - \epsilon\,N_c, \qquad 0 < \epsilon \ll 1,
+\end{equation}
+so $b_0 = 3N_c - N_f = \epsilon N_c$ is positive but small. The two-loop beta function
+\begin{equation}
+\label{eq:V03-bztwoloop}
+  \beta \;=\; -\frac{g^3}{16\pi^2}\,b_0 \;-\; \frac{g^5}{(16\pi^2)^2}\,b_1 \;+\; \cdots,
+\end{equation}
+with the two-loop coefficient $b_1$ negative in this regime, has its two contributions cancel at
+\begin{equation}
+\label{eq:V03-bzgstar}
+  g_*^2 \;=\; -\frac{16\pi^2\,b_0}{b_1} \;\sim\; \frac{\epsilon}{N_c},
+\end{equation}
+a zero of $\beta$ that is positive and parametrically small. This is the Banks--Zaks fixed point: a
+weakly coupled, controllably computable $4d\ \mathcal{N}=1$ superconformal field theory at the top of
+the window. The fixed point is found by solving the two-loop beta-function zero, not asserted; at
+$N_f$ outside the window the would-be zero \eqref{eq:V03-bzgstar} sits at strong or negative coupling
+and is not a controlled fixed point. Because the coupling is small, perturbation theory controls the
+anomalous dimensions and correlation functions. The exact infrared R-charge is still the
+anomaly/$a$-maximization value
+\begin{equation}
+\label{eq:V03-bzRexpand}
+ R(Q) \;=\; 1-\frac{N_c}{N_f}
+ \;=\; \frac23-\frac{\epsilon}{9}+O(\epsilon^2),
+\end{equation}
+so it approaches the free value $R=\tfrac23$ as $\epsilon\to0$; the weak-coupling expansion is the
+controlled realization of that exact R-symmetry, not a separate definition of it. The Banks--Zaks point
+is therefore the controlled entry point to the conformal window: it is where $a$-maximization, the NSVZ
+condition, and the central charges are all computable in a small parameter, and it anchors the rest of
+the window by continuity.
+
+\begin{keybox}{Common misconception: $a$-maximization maximizes $a$, with constraints}
+The extremized quantity is $a$, not $c$, and the extremum is a local \emph{maximum}, not a minimum or
+an unconstrained extremum. The maximization runs over trial R-symmetries constrained by gauge-anomaly
+freedom (the ABJ condition $SU(N_c)^2$-$U(1)_R=0$) and by every superpotential term carrying R-charge
+two; the cubic and gravitational 't~Hooft anomalies are the \emph{data} that build the central charges,
+not constraints that must vanish. The superconformal R is generally not the naive ultraviolet
+assignment: it equals it only when symmetry leaves no free parameter (SQCD, the dP$_0$ quiver), and is
+selected by the maximum otherwise (adjoint SQCD, where it is irrational). Operators that hit the
+unitarity bound must be decoupled and the maximization redone.
+\end{keybox}
+
+\subsection*{The window edges and meson unitarity}
+
+The two edges of the conformal window are not arbitrary. They are fixed by the unitarity bound on
+chiral operators that Chapter~1 established: a gauge-invariant chiral primary obeys
+$\Delta \ge 1$, with $\Delta = 1$ exactly for a free field, and a chiral primary saturates
+$\Delta = \tfrac32 R$. At the interacting fixed point the quark superfield carries the
+anomaly-fixed R-charge
+\begin{equation}
+\label{eq:V03-RQ}
+R(Q)\ =\ 1-\frac{N_c}{N_f},
+\end{equation}
+so the meson $M = Q\widetilde Q$, a product of two quark superfields, has
+\begin{equation}
+\label{eq:V03-RM}
+R(M)\ =\ 2R(Q)\ =\ 2\Bigl(1-\frac{N_c}{N_f}\Bigr),
+\qquad
+\Delta(M)\ =\ \frac32\,R(M)\ =\ 3\Bigl(1-\frac{N_c}{N_f}\Bigr).
+\end{equation}
+Now read off the edges,
+\begin{equation}
+\label{eq:V03-edges}
+  \Delta(M)\big|_{N_f=\frac32 N_c} = 3\big(1-\tfrac23\big) = 1, \qquad
+  R(Q)\big|_{N_f=3N_c} = 1 - \tfrac{N_c}{3N_c} = \tfrac23.
+\end{equation}
+At the lower edge $N_f = \tfrac32 N_c$ the meson has reached the free-field value $\Delta(M)=1$, and
+below this edge it would violate the unitarity bound as an interacting operator. Unitarity thus
+diagnoses the end of the interacting electric continuation: near and below the lower edge the composite
+meson is becoming a free field, and the magnetic dual, where $M$ is an elementary field with its own
+kinetic term, is the weakly coupled or infrared-free description that takes over. At the upper edge
+$N_f = 3N_c$ the quark reaches its free value $R(Q) = \tfrac23$, matching the weakly coupled ultraviolet
+picture where asymptotic freedom is marginal. Both endpoint values \eqref{eq:V03-edges} follow by substitution. The lower one connects the
+Chapter~1 unitarity bound to the SQCD window.
+
+\begin{keybox}{Exactly marginal deformations: not every conformal manifold is $\mathcal{N}=2$}
+A fixed point can sit on a continuous family of fixed points, a \emph{conformal manifold}, reached by
+adding an exactly marginal operator. In $4d\ \mathcal{N}=1$ the classically marginal operators are the
+superpotential terms of R-charge two and the gauge-kinetic term, and a combination of their couplings
+is exactly marginal when the corresponding beta function vanishes. The Leigh--Strassler analysis shows,
+in the standard examples, that this happens along a subspace cut out by the vanishing of a combination
+of anomalous dimensions, so the conformal manifold has dimension equal to the number of marginal
+couplings minus the number of independent broken global symmetries. This is genuinely $\mathcal{N}=1$ data: it is
+not the special geometry of an $\mathcal{N}=2$ Coulomb branch (Chapter~5), and it has its own marginality
+and anomaly constraints. The canonical example is $\mathcal{N}=4$ super Yang--Mills viewed as
+$\mathcal{N}=1$, whose three-coupling exactly marginal family contains the $\beta$-deformation. The
+proof that the codimension condition is exact, and the structure of these manifolds, are developed in
+Part~III; here we only record that $\mathcal{N}=1$ fixed points come in families.
+\end{keybox}
+
+\section{Seiberg duality and the conformal window}
+\label{sec:V03-seiberg}
+
+Seiberg duality relates distinct ultraviolet gauge theories that flow to the
+same infrared physics. The electric theory is $SU(N_c)$ with $N_f$ fundamental flavors. The magnetic
+dual is $SU(N_f - N_c)$ with dual quarks $q,\widetilde q$, a gauge-singlet meson $M$ (the electric
+composite $Q\widetilde Q$, now an elementary field on the magnetic side), and the cubic superpotential
+\begin{equation}
+\label{eq:V03-seibergW}
+  W \;=\; M\, q\, \widetilde q.
+\end{equation}
+These are different ultraviolet theories (different gauge groups, different matter, an extra gauge
+singlet), not two copies of one theory. The claim is an infrared equivalence, supported by four checks.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=1.0]
+  % == electric theory ==
+  \begin{scope}[shift={(0,0)}]
+    \node[gaugenode] (eg) at (0,0) {$N_c$};
+    \node[flavnode] (elf) at (-2,0) {$N_f$};
+    \node[flavnode] (erf) at (2,0) {$N_f$};
+    \draw[-,thick] (elf) -- node[above,font=\scriptsize] {$Q$} (eg);
+    \draw[-,thick] (eg) -- node[above,font=\scriptsize] {$\widetilde Q$} (erf);
+    \node[font=\scriptsize] at (-2,-0.75) {$SU(N_f)_L$};
+    \node[font=\scriptsize] at (2,-0.75) {$SU(N_f)_R$};
+    \node[font=\scriptsize] at (0,-0.75) {$SU(N_c)$};
+    \node[font=\footnotesize] at (0,1.4) {electric};
+  \end{scope}
+  % == duality arrow ==
+  \draw[<->,thick,RoyalBlue] (3.1,0) -- node[above,font=\scriptsize,RoyalBlue] {Seiberg} node[below,font=\scriptsize,RoyalBlue] {duality} (4.5,0);
+  % == magnetic theory ==
+  \begin{scope}[shift={(7.6,0)}]
+    \node[gaugenode] (mg) at (0,0) {$\widetilde N_c$};
+    \node[flavnode] (mlf) at (-2,0) {$N_f$};
+    \node[flavnode] (mrf) at (2,0) {$N_f$};
+    % reversed quark arrows
+    \draw[bifund] (mg) -- node[above,font=\scriptsize] {$q$} (mlf);
+    \draw[bifund] (mrf) -- node[above,font=\scriptsize] {$\widetilde q$} (mg);
+    % the gauge-singlet meson line, drawn above
+    \draw[bifund] (mlf) to[bend left=32] node[above,font=\scriptsize] {$M$} (mrf);
+    \node[font=\scriptsize] at (-2,-0.75) {$SU(N_f)_L$};
+    \node[font=\scriptsize] at (2,-0.75) {$SU(N_f)_R$};
+    \node[font=\scriptsize] at (0,-0.75) {$SU(N_f{-}N_c)$};
+    \node[font=\footnotesize] at (0,1.4) {magnetic};
+    \node[font=\scriptsize] at (0,2.05) {$W = M\,q\,\widetilde q$};
+  \end{scope}
+\end{tikzpicture}
+\caption{Seiberg duality as a quiver move. Circles are gauge groups, squares are flavor groups, and
+arrows on the magnetic side denote a fundamental at the tail and an antifundamental at the head. The electric flavor legs are unoriented;
+Tables~\ref{tab:V03-electric} and \ref{tab:V03-magnetic} fix their gauge and flavor
+representations. The electric $SU(N_c)$ theory has quarks $Q,\widetilde Q$
+running through the gauge node. The magnetic dual has gauge group $SU(N_f-N_c)$, the dual quarks
+$q,\widetilde q$ in the representations listed in the magnetic table, an added gauge-singlet meson $M$ (the elementary image of
+$Q\widetilde Q$, drawn as the arc joining the two flavor nodes), and the cubic superpotential
+$W=Mq\widetilde q$ \eqref{eq:V03-seibergW}.}
+\label{fig:V03-seiberg}
+\end{figure}
+
+\medskip\noindent\textbf{Check one: the continuous global symmetries match.}\enspace
+Both frames carry $SU(N_f)_L \times SU(N_f)_R \times U(1)_B \times U(1)_R$. On the magnetic side the
+dual quarks sit at $R(q) = R(\widetilde q) = N_c/N_f$ and the meson at $R_M = 2(1 - N_c/N_f)$, so the
+magnetic superpotential $W = Mq\widetilde q$ carries R-charge
+\begin{equation}
+\label{eq:V03-magWR}
+  R_M + R(q) + R(\widetilde q) \;=\; 2\big(1-\tfrac{N_c}{N_f}\big) + 2\tfrac{N_c}{N_f} \;=\; 2,
+\end{equation}
+as a superpotential must. The dual quark $q$ is an antifundamental of $SU(N_f)_L$ and the meson $M$
+carries one $SU(N_f)_L$ fundamental and one $SU(N_f)_R$ antifundamental index.
+
+\medskip\noindent\textbf{Check two: the gauge-invariant chiral operators match.}\enspace
+The electric meson $Q\widetilde Q$ maps to the elementary magnetic singlet $M$, and the electric baryons
+map to the dual baryons. This is not only a slogan; the conserved charges match by computation. The
+electric baryon $B_{\mathrm{el}} \sim Q^{N_c}$ uses $N_c$ electric quarks of baryon number $B(Q)=1$, so
+$B(B_{\mathrm{el}}) = N_c$. The dual baryon $b_{\mathrm{mag}} \sim q^{N_f-N_c}$ uses $N_f-N_c$ dual
+quarks, whose baryon number is rescaled to $B(q) = N_c/(N_f-N_c)$ precisely so that
+\begin{equation}
+\label{eq:V03-baryonmap}
+B(b_{\mathrm{mag}})\ =\ (N_f-N_c)\,\frac{N_c}{N_f-N_c}\ =\ N_c\ =\ B(B_{\mathrm{el}}).
+\end{equation}
+The R-charges match by an independent computation. The electric baryon carries
+$R(B_{\mathrm{el}}) = N_c\,R(Q) = N_c\bigl(1-N_c/N_f\bigr)$, while the dual quark sits at
+$R(q) = 1 - (N_f-N_c)/N_f = N_c/N_f$, so
+\begin{equation}
+\label{eq:V03-baryonR}
+R(b_{\mathrm{mag}})\ =\ (N_f-N_c)\,\frac{N_c}{N_f}\ =\ N_c\Bigl(1-\frac{N_c}{N_f}\Bigr)\ =\ R(B_{\mathrm{el}}).
+\end{equation}
+Both the baryon number and the R-charge match, each built from independent magnetic charges (the
+rescaled $B(q)$ and the dual-quark $R(q)$). The displayed generators have matching charges; the full
+identification of their chiral-ring relations is part of the duality statement.
+
+\medskip\noindent\textbf{Check three: the 't~Hooft anomalies match, trace by trace.}\enspace
+The magnetic matter content and global charges are collected in Table~\ref{tab:V03-magnetic}, the
+companion to the electric Table~\ref{tab:V03-electric}. The magnetic fermion content is the dual
+gaugino (the adjoint of $SU(N_f-N_c)$, dimension $(N_f-N_c)^2-1$, at $R_\psi=1$), the $2N_f$ dual quark
+fermions (dimension $N_f-N_c$ each, at $R_\psi = N_c/N_f - 1$), and the $N_f^2$ meson fermions
+(at $R_\psi = R_M - 1 = 1 - 2N_c/N_f$). Run the first flavor anomaly.
+
+\begin{table}[ht]
+\centering
+\small
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+field & $\widetilde N$ gauge & $SU(N_f)_L$ & $SU(N_f)_R$ & $U(1)_B$ & $U(1)_R$ \\
+\midrule
+$q$ & $\square$ & $\overline\square$ & $\mathbf{1}$ & $+N_c/\widetilde N$ & $N_c/N_f$ \\
+\midrule
+$\widetilde q$ & $\overline\square$ & $\mathbf{1}$ & $\square$ & $-N_c/\widetilde N$ & $N_c/N_f$ \\
+\midrule
+$M$ & $\mathbf{1}$ & $\square$ & $\overline\square$ & $0$ & $2(1-N_c/N_f)$ \\
+\midrule
+$\widetilde\lambda$ (dual gaugino) & $\mathrm{adj}$ & $\mathbf{1}$ & $\mathbf{1}$ & $0$ & $+1$ \\
+\bottomrule
+\end{tabular}
+\caption{The magnetic dual matter content and global charges (writing $\widetilde N \equiv N_f - N_c$
+for the dual gauge rank), with superpotential $W = Mq\widetilde q$. The meson $M$ carries one
+$SU(N_f)_L$ fundamental and one $SU(N_f)_R$ antifundamental index and is gauge-singlet. The baryon
+charge of the dual quark is rescaled so that the dual baryon matches the electric baryon. The meson
+fermion ($R_\psi = 1-2N_c/N_f$) is the field that closes every flavor and R anomaly match below.}
+\label{tab:V03-magnetic}
+\end{table}
+
+Under $SU(N_f)_L$, the dual quark $q$ is an antifundamental (it carries
+$-1$ in the cubic index) with $N_f-N_c$ colors, and the meson $M$ is a fundamental with $N_f$ ``colors''
+(its $SU(N_f)_R$ index runs over $N_f$ values):
+\begin{equation}
+\label{eq:V03-magSUNfL3}
+  SU(N_f)_L^3\big|_{\mathrm{mag}}
+  \;=\; \underbrace{-(N_f-N_c)}_{\text{dual }q}
+  \;+\; \underbrace{N_f}_{\text{meson }M}
+  \;=\; N_c \;=\; SU(N_f)_L^3\big|_{\mathrm{el}}.
+\end{equation}
+The meson contribution is what closes the match: drop $M$ and the magnetic side gives $-(N_f-N_c)\ne N_c$.
+The meson is essential. The opposite flavor group works the same way with the conjugate
+representations,
+\begin{equation}
+\label{eq:V03-magSUNfR3}
+  SU(N_f)_R^3\big|_{\mathrm{mag}}
+  \;=\; \underbrace{+(N_f-N_c)}_{\text{dual }\widetilde q}
+  \;-\; \underbrace{N_f}_{\text{meson }M}
+  \;=\; -N_c \;=\; SU(N_f)_R^3\big|_{\mathrm{el}},
+\end{equation}
+the sign flipped because $\widetilde q$ is a fundamental and $M$ an antifundamental of $SU(N_f)_R$. The
+cubic and gravitational R-traces match as exact identities in $(N_c,N_f)$. Summing the three magnetic
+fermion species in Table~\ref{tab:V03-magnetic} (dual gaugino, $2N_f$ dual quarks, $N_f^2$ meson
+components) gives
+\begin{align}
+\label{eq:V03-magTrR}
+  \mathrm{Tr}\,R\big|_{\mathrm{mag}}
+  &= \big[\widetilde N^2-1\big] + 2N_f\widetilde N\!\left(\tfrac{N_c}{N_f}-1\right)
+     + N_f^2\!\left(1-\tfrac{2N_c}{N_f}\right) = -(N_c^2+1), \\[2pt]
+\label{eq:V03-magTrR3}
+  \mathrm{Tr}\,R^3\big|_{\mathrm{mag}}
+  &= \big[\widetilde N^2-1\big] + 2N_f\widetilde N\!\left(\tfrac{N_c}{N_f}-1\right)^{\!3}
+     + N_f^2\!\left(1-\tfrac{2N_c}{N_f}\right)^{\!3} = (N_c^2-1) - \frac{2N_c^4}{N_f^2},
+\end{align}
+with $\widetilde N \equiv N_f - N_c$ the dual rank of Table~\ref{tab:V03-magnetic}. Both sums equal the
+electric \eqref{eq:V03-TrR} and \eqref{eq:V03-TrR3} (the algebra is a short exercise in expanding the
+cubes, and the meson's $N_f^2$ term is indispensable in \eqref{eq:V03-magTrR3}). The mixed trace matches
+as well,
+\begin{equation}
+\label{eq:V03-magmixed}
+  SU(N_f)_L^2\,U(1)_R\big|_{\mathrm{mag}}
+  \;=\; (N_f{-}N_c)\cdot\tfrac12\!\left(\tfrac{N_c}{N_f}-1\right)
+     + N_f\cdot\tfrac12\!\left(1-\tfrac{2N_c}{N_f}\right)
+  \;=\; -\frac{N_c^2}{2N_f},
+\end{equation}
+the electric value \eqref{eq:V03-SUNfR}, again with the meson's contribution included. We have now run
+five explicit traces ($SU(N_f)_L^3$, $SU(N_f)_R^3$, $\mathrm{Tr}\,R$, $\mathrm{Tr}\,R^3$, and
+$SU(N_f)_L^2 U(1)_R$), each matching electric to magnetic. The meson is necessary for
+the flavor traces. Its fermion has $R_\psi=1-2N_c/N_f$, so at the self-dual
+$N_f=2N_c$ point its contribution to the two pure R traces vanishes. The
+explicit $N_c=3,N_f=5$ example shows the nondegenerate contributions:
+$N_f^2R_\psi=-5$ and $N_f^2R_\psi^3=-1/5$.
+
+\medskip\noindent\textbf{Check four: dualization returns the rank.}\enspace
+Giving one electric quark a mass, $\Delta W = m\,Q_{N_f}\widetilde Q_{N_f}$, removes a flavor,
+$N_f\to N_f-1$, with the holomorphic scales matched by \eqref{eq:V03-threshold}. On the magnetic side
+the mass maps (under $M = Q\widetilde Q$) to a linear meson term $\Delta W = m\,M_{N_fN_f}$. Its F-term
+$\partial W/\partial M_{N_fN_f} = q_{N_f}\widetilde q_{N_f} + m = 0$ forces a nonzero dual-quark vacuum
+expectation value, which Higgses the dual gauge group: $SU(N_f-N_c)\to SU(N_f-1-N_c)$, lowering the
+dual rank by one. The magnetic theory after Higgsing is the dual of the $N_f-1$ electric theory, so
+dualizing it back returns
+\begin{equation}
+\label{eq:V03-involution}
+  N_f - (N_f - N_c) \;=\; N_c,
+\end{equation}
+the original electric rank when the flavor number is held fixed. Mass decoupling provides a separate
+compatibility test, since Higgsing lowers the magnetic rank to $N_f-1-N_c$, the dual rank of the
+electric theory with one flavor removed. Dualizing twice without removing a flavor returns
+$SU(N_f - (N_f-N_c)) = SU(N_c)$, with the meson-of-the-meson identified back as $Q\widetilde Q$.
+
+\medskip\noindent\textbf{The conformal window and the phases.}\enspace
+The window of behaviors as $N_f$ varies is the map every later chapter cites. It is collected in
+Table~\ref{tab:V03-window}. The conformal window, where both the electric and magnetic frames flow to
+the same interacting fixed point, is
+\begin{equation}
+\label{eq:V03-window}
+  \tfrac{3}{2}\,N_c \;<\; N_f \;<\; 3\,N_c,
+\end{equation}
+with the upper edge $N_f = 3N_c$ the asymptotic-freedom boundary ($b_0 = 0$) and the lower edge
+$N_f = \tfrac32 N_c$ where the magnetic theory loses asymptotic freedom and the dual becomes free
+(below it, the magnetic $SU(N_f-N_c)$ is infrared-free with the meson, the ``free magnetic'' phase). The
+upper edge is $3N_c$, not $2N_c$: at $N_c=3$ the window is $4.5 < N_f < 9$, so $N_f=5,6,7,8$ are all
+conformal. Below the window the behaviors are sharper, and three of them are worth working explicitly:
+the runaway, the quantum deformation, and s-confinement.
+
+\subsection*{The Affleck--Dine--Seiberg runaway: $0 < N_f < N_c$}
+
+For $0<N_f<N_c$ there is too little matter to lift the runaway, and a nonperturbative superpotential is
+generated on the meson moduli space,
+\begin{equation}
+\label{eq:V03-ads}
+  W_{\mathrm{ADS}} \;=\; (N_c-N_f)\left(\frac{\Lambda^{\,3N_c-N_f}}{\det M}\right)^{1/(N_c-N_f)},
+\end{equation}
+where $M = Q\widetilde Q$ is the $N_f\times N_f$ meson and the overall coefficient is fixed by the
+symmetries up to a convention-dependent constant. The exponent is forced by holomorphy and the
+R-symmetry, and that determination is worth doing. The superpotential must carry R-charge two. The
+quark fermion R-charge here is $R_\psi(Q) = -N_c/N_f$ (the same formula \eqref{eq:V03-sqcdR}), so the
+meson scalar and its determinant carry
+\begin{equation}
+\label{eq:V03-adsRdetM}
+  R(M) = 2\big(1 - \tfrac{N_c}{N_f}\big), \qquad
+  R(\det M) = N_f\,R(M) = 2(N_f - N_c),
+\end{equation}
+$\det M$ being a product of $N_f$ eigenvalues. A power $(\det M)^p$ then has R-charge $2p(N_f-N_c)$,
+and combining with $\Lambda$ (R-neutral in the anomaly-free symmetry and of mass dimension one) the unique holomorphic,
+R-charge-two, dimension-three combination is
+\begin{equation}
+\label{eq:V03-adspower}
+  W_{\mathrm{ADS}} \;\propto\; \Lambda^{(3N_c-N_f)/(N_c-N_f)}\,(\det M)^{-1/(N_c-N_f)},
+\end{equation}
+which is \eqref{eq:V03-ads} up to the constant: the power $1/(N_c-N_f)$ is the unique exponent that
+makes $R(W)=2$ and gives $W$ mass dimension three. Take the F-term. On the diagonal slice $M =
+v\,\mathds{1}_{N_f}$, $\det M = v^{N_f}$, so
+\begin{equation}
+\label{eq:V03-adsF}
+  \frac{\partial W_{\mathrm{ADS}}}{\partial v}
+  \;\propto\; \frac{\partial}{\partial v}\,v^{-N_f/(N_c-N_f)}
+  \;\propto\; v^{-N_f/(N_c-N_f)-1}.
+\end{equation}
+This is a fixed-sign power of $v$: it never vanishes at finite $v$, and it decreases monotonically as
+$v\to\infty$. There is no finite stationary point; the F-term is solved only as $v\to\infty$, that is
+$\det M\to\infty$. The correct statement is therefore not ``no supersymmetric vacuum survives'' but
+\begin{equation}
+\label{eq:V03-adsrunaway}
+  \text{no \emph{finite} supersymmetric vacuum; the meson runs away to } \det M \to \infty.
+\end{equation}
+
+Contrast a Wess--Zumino mass term, whose F-term has a genuine finite zero,
+\begin{equation}
+\label{eq:V03-wzvacuum}
+  W = \tfrac12 m v^2 - cv \;\Longrightarrow\; \frac{\partial W}{\partial v} = mv - c = 0
+  \;\Longrightarrow\; v = \frac{c}{m}.
+\end{equation}
+The ADS F-term \eqref{eq:V03-adsF} has no such zero; its monotone fall-off to zero at infinity is the
+runaway. A finite zero versus a monotone approach to zero at infinity is exactly the difference between
+a vacuum and a runaway.
+
+\emph{Worked case: $SU(3)$ with $N_f = 2$.} Here $3N_c - N_f = 7$ and $N_c - N_f = 1$, so the exponent
+$1/(N_c-N_f) = 1$ and the ADS superpotential is a clean simple pole,
+\begin{equation}
+\label{eq:V03-adsSU3}
+  W_{\mathrm{ADS}} \;=\; (N_c-N_f)\,\frac{\Lambda^{7}}{\det M}\ =\ \frac{\Lambda^{7}}{\det M},
+\end{equation}
+with $M$ the $2\times2$ meson. On the diagonal slice $M = v\,\mathds{1}_2$, $\det M = v^2$, so
+\begin{equation}
+\label{eq:V03-adsSU3F}
+  W_{\mathrm{ADS}} \;\propto\; \Lambda^7 v^{-2}, \qquad
+  \frac{\partial W_{\mathrm{ADS}}}{\partial v} \;\propto\; -2\,\Lambda^7 v^{-3}.
+\end{equation}
+The F-term has no zero at finite $v$ and falls to zero only as $v\to\infty$: the meson runs away,
+exactly the general pattern made concrete. (The
+negative exponent persists throughout $0<N_f<N_c$, so the same finite-$v$ obstruction applies.)
+
+\subsection*{The quantum-deformed moduli space: $N_f = N_c$}
+
+At $N_f = N_c$ the matter is just enough to support a moduli space but not a runaway. Classically the
+mesons and baryons satisfy
+\begin{equation}
+\label{eq:V03-classicalconstraint}
+  \det M - B\widetilde B \;=\; 0,
+\end{equation}
+an identity that follows from the epsilon contractions ($M$ is $N_c\times N_c$ here, and $B,\widetilde B$
+are the single baryon and antibaryon). Quantum mechanically the constraint is \emph{deformed},
+\begin{equation}
+\label{eq:V03-quantumconstraint}
+  \det M - B\widetilde B \;=\; \Lambda^{2N_c}.
+\end{equation}
+Read the right-hand side. The exponent is $2N_c = b_0|_{N_f=N_c}$ (with $b_0 = 3N_c - N_f = 2N_c$), the
+power associated with the holomorphic instanton factor. This scaling alone does not derive the
+quantum deformation. The symmetry check is immediate.
+The anomaly-free R-charge here is $R(Q) = 1 - N_c/N_c = 0$, so $\det M$ and $B\widetilde B$ are both
+R-neutral, and $\Lambda^{2N_c}$ (a pure power of the holomorphic scale) is a singlet of
+$SU(N_f)_L\times SU(N_f)_R\times U(1)_B\times U(1)_R$: every term in \eqref{eq:V03-quantumconstraint}
+carries the same (trivial) global charges, so the deformation is allowed. The physical consequence is
+that the \emph{origin is removed}: at $M = B = \widetilde B = 0$ the left side of
+\eqref{eq:V03-quantumconstraint} is zero but the right side is $\Lambda^{2N_c}\ne 0$, so the classically
+singular origin is not part of the quantum moduli space. Different regions of the quantum moduli
+space realize different symmetry-breaking patterns: mesonic regions break the chiral flavor
+symmetry, while the baryonic region keeps the nonabelian flavor symmetry but breaks $U(1)_B$. What
+the deformation forbids is a single vacuum at $M = B = \widetilde B = 0$ that preserves all the
+classical global symmetries at once.
+
+The smallest case is fully explicit. At $N_c=N_f=2$ the meson $M$ is a $2\times2$ matrix and there is
+one baryon $B$ and one antibaryon $\widetilde B$, so the constraint reads
+\begin{equation}
+\label{eq:V03-Nc2constraint}
+  M_{11}M_{22} - M_{12}M_{21} - B\widetilde B \;=\; \Lambda^4.
+\end{equation}
+The relative sign can be traced directly to the antisymmetric meson of the
+four doublets. Fix the color tensor and the converted antiquarks by
+\[
+ E=\begin{pmatrix}0&1\\-1&0\end{pmatrix},\qquad
+ P_i=E^{-1}\widetilde Q_i=-E\widetilde Q_i,\qquad
+ X=(Q_1,Q_2,P_1,P_2),\qquad V=X^t E X.
+\]
+Here $Q_i$ is a color column and $\widetilde Q_i$ is the column of
+antifundamental components, so $M_{ij}=Q_i^t\widetilde Q_j=Q_i^t E P_j$.
+Choose $B=Q_1^t E Q_2$ and
+$\widetilde B=\widetilde Q_1^t E\widetilde Q_2=P_1^t E P_2$.
+In this ordering the independent infrared coordinates assemble as
+\begin{equation}
+\label{eq:V03-su2-pf4}
+ V=\begin{pmatrix}
+ 0&B&M_{11}&M_{12}\\
+ -B&0&M_{21}&M_{22}\\
+ -M_{11}&-M_{21}&0&\widetilde B\\
+ -M_{12}&-M_{22}&-\widetilde B&0
+ \end{pmatrix},\qquad
+ \operatorname{Pf}V=B\widetilde B-\det M.
+\end{equation}
+Indeed, $\operatorname{Pf}V=V_{12}V_{34}-V_{13}V_{24}+V_{14}V_{23}$.
+The enhanced-flavor form of the quantum constraint is
+$\operatorname{Pf}V=\Lambda_{\mathrm P,2}^{4}$.
+For this doublet ordering and these baryon phases its relation to
+\eqref{eq:V03-Nc2constraint} is therefore
+\[
+ \Lambda_{\mathrm P,2}^{4}=-\Lambda_2^4,\qquad
+ \Lambda_2\equiv\Lambda\quad(N_f=2).
+\]
+The subscript $\mathrm P$ denotes the holomorphic scale normalized in the
+Pfaffian form. This is a phase of the instanton factor, not a change of its
+magnitude. At a common subtraction scale, writing both factors as
+$\mu^{b_0}e^{2\pi i\tau}$ identifies
+$\tau_{\mathrm P}=\tau+\tfrac12$ modulo integers. It is a translation
+between two holomorphic coupling conventions for the same theory, with the
+operator definitions fixed above; shifting the physical theta angle while
+holding one convention fixed would instead change the theory.
+The identity $V=X^t E X$ explains the classical constraint. In the quantum
+relation, $V$ denotes the independent composite coordinates, whose constraint
+is deformed; one must not also impose the classical rank-two identity.
+
+Two limiting branches illustrate the deformation,
+\begin{equation}
+\label{eq:V03-Nc2branches}
+  \underbrace{\det M = \Lambda^4}_{B=\widetilde B=0,\ \text{chiral symmetry broken}}, \qquad
+  \underbrace{B\widetilde B = -\Lambda^4}_{M=0,\ U(1)_B\ \text{broken}},
+\end{equation}
+the meson branch ($B=\widetilde B=0$) with the quarks condensed and the flavor symmetry broken to a
+maximal subgroup, the baryon branch ($M=0$) preserving the nonabelian flavor symmetry. Neither branch
+passes through
+$M=B=\widetilde B=0$: the quantum constraint physically separates the chiral-symmetry-breaking and
+baryon-number-breaking regions and forbids the symmetric origin. The explicit $2\times2$ determinant shows why the quantum constraint removes the origin.
+
+\subsection*{S-confinement: $N_f = N_c + 1$}
+
+At $N_f = N_c+1$ the theory confines without breaking chiral symmetry, and the infrared degrees of
+freedom are the smooth gauge invariants $M$ (an $(N_c+1)\times(N_c+1)$ meson), $B$, and $\widetilde B$
+(the baryon and antibaryon, now $N_c+1$-component flavor vectors). They are governed by a dynamically
+generated superpotential
+\begin{equation}
+\label{eq:V03-sconf}
+  W \;=\; \frac{1}{\Lambda^{2N_c-1}}\big(\,B\,M\,\widetilde B - \det M\,\big),
+\end{equation}
+where the prefactor exponent $2N_c-1 = b_0|_{N_f=N_c+1}$ (with $b_0 = 3N_c - (N_c+1) = 2N_c-1$) again
+carries the right instanton scaling. The F-terms of \eqref{eq:V03-sconf} reproduce the classical
+constraints. Differentiating with respect to the meson,
+\begin{equation}
+\label{eq:V03-sconfFM}
+  \frac{\partial W}{\partial M_{ij}} \;\propto\; B_i\widetilde B_j - (\mathrm{adj}\,M)_{ji} \;=\; 0,
+\end{equation}
+where $(\mathrm{adj}\,M)_{ji}$ is the cofactor (the derivative of $\det M$); this is the classical
+relation $B_i\widetilde B_j = \mathrm{cofactor}_{ij}(M)$. The baryon F-terms give
+\begin{equation}
+\label{eq:V03-sconfFB}
+  \frac{\partial W}{\partial B_i} \;\propto\; (M\widetilde B)_i = 0, \qquad
+  \frac{\partial W}{\partial \widetilde B_j} \;\propto\; (B M)_j = 0.
+\end{equation}
+The two terms in this superpotential have different jobs. The determinant supplies the cofactor
+in the meson F-term, while the baryon product supplies the other half of that relation. Dropping the
+$\det M$ term from \eqref{eq:V03-sconf} would leave
+\begin{equation}
+\label{eq:V03-sconfdrop}
+  \frac{\partial W}{\partial M_{ij}}\Big|_{\det M\ \mathrm{dropped}} \;\propto\; B_i\widetilde B_j \;\ne\; (\mathrm{adj}\,M)_{ji},
+\end{equation}
+which is \emph{not} the classical relation; both terms are required for the F-terms to reproduce the
+constraints. The two pieces $B M\widetilde B$ and $\det M$ are not independent decorations; together they
+are the smooth chiral-ring relation.
+
+
+For $SU(2)$ with $N_f=3$, the same ordering is
+$X=(Q_1,Q_2,Q_3,P_1,P_2,P_3)$ with $P_i=-E\widetilde Q_i$.
+Define the flavor-vector baryons by
+\[
+ B_i=\frac12\epsilon_{ijk}Q_j^t E Q_k,\qquad
+ \widetilde B_i=\frac12\epsilon_{ijk}\widetilde Q_j^t E\widetilde Q_k,
+ \qquad \epsilon_{123}=+1.
+\]
+Thus $B=(Q_2^t E Q_3,Q_3^t E Q_1,Q_1^t E Q_2)$, and similarly
+for $\widetilde B$. All fifteen entries of the antisymmetric meson are now fixed:
+\[
+ V=\begin{pmatrix}
+ 0&B_3&-B_2&M_{11}&M_{12}&M_{13}\\
+ -B_3&0&B_1&M_{21}&M_{22}&M_{23}\\
+ B_2&-B_1&0&M_{31}&M_{32}&M_{33}\\
+ -M_{11}&-M_{21}&-M_{31}&0&\widetilde B_3&-\widetilde B_2\\
+ -M_{12}&-M_{22}&-M_{32}&-\widetilde B_3&0&\widetilde B_1\\
+ -M_{13}&-M_{23}&-M_{33}&\widetilde B_2&-\widetilde B_1&0
+ \end{pmatrix}.
+\]
+Expanding the Pfaffian along its first row gives
+\begin{align}
+ \operatorname{Pf}V&=\sum_{i,j=1}^{3}B_i M_{ij}\widetilde B_j-\det M,
+ \nonumber\\
+\label{eq:V03-su2-pf6}
+ -\frac{\operatorname{Pf}V}{\Lambda_{\mathrm P,3}^{3}}
+ &=\frac{B M\widetilde B-\det M}{\Lambda_3^3},\qquad
+ \Lambda_{\mathrm P,3}^{3}=-\Lambda_3^3.
+\end{align}
+Here $\Lambda_3\equiv\Lambda$ in \eqref{eq:V03-sconf}. For example,
+the term $V_{12}V_{36}V_{45}$ is $B_3M_{33}\widetilde B_3$ with
+positive sign, while the three mixed entries give $-\det M$.
+The same phase choice works under decoupling. Add $mM_{33}$ and set the
+mixed heavy-flavor mesons and $B_{1,2},\widetilde B_{1,2}$ to zero.
+The $M_{33}$ equation gives
+\[
+ 0=\frac{B_3\widetilde B_3-\det M_{2\times2}}{\Lambda_3^3}+m,
+ \qquad \det M_{2\times2}-B_3\widetilde B_3=m\Lambda_3^3=\Lambda_2^4.
+\]
+The Pfaffian scales obey the same matching,
+$\Lambda_{\mathrm P,2}^4=m\Lambda_{\mathrm P,3}^3$.
+Both worked examples therefore use one consistent phase translation.
+
+\begin{table}[ht]
+\centering
+\small
+\setlength{\tabcolsep}{6pt}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.7cm} >{\raggedright\arraybackslash}p{4.5cm} >{\raggedright\arraybackslash}p{4.7cm}@{}}
+\toprule
+flavor range & infrared behavior & signature \\
+\midrule
+$0 < N_f < N_c$ & runaway, no finite vacuum & ADS superpotential \eqref{eq:V03-ads}, $\det M\to\infty$\\
+\midrule
+$N_f = N_c$ & quantum-deformed moduli space & $\det M - B\widetilde B = \Lambda^{2N_c}$, origin removed\\
+\midrule
+$N_f = N_c + 1$ & s-confinement & smooth origin, dynamical $W$ \eqref{eq:V03-sconf}, F-terms = constraints\\
+\midrule
+$N_c + 1 < N_f \le \tfrac32 N_c$ & free magnetic & $SU(N_f - N_c)$ infrared-free with meson $M$\\
+\midrule
+$\tfrac32 N_c < N_f < 3N_c$ & conformal window & both frames flow to one fixed point\\
+\midrule
+$N_f \ge 3N_c$ & free electric / not asymptotically free & $b_0 \le 0$, no infrared confinement scale from asymptotic freedom\\
+\bottomrule
+\end{tabular}
+\caption{The Seiberg-duality map of $SU(N_c)$ SQCD as a function of the flavor number $N_f$. The upper
+edge of the conformal window is $3N_c$, the asymptotic-freedom boundary, not $2N_c$. The four checks of
+the text are run trace by trace in the magnetic frame for the conformal-window entries, and the three
+sub-window phases (runaway, quantum deformation, s-confinement) are worked above.}
+\label{tab:V03-window}
+\end{table}
+
+\begin{keybox}{Common misconception: Seiberg duality is not an identity of one theory}
+The electric $SU(N_c)$ SQCD and the magnetic $SU(N_f-N_c)$ theory with meson $M$ and $W=Mq\widetilde q$
+are \emph{different} ultraviolet theories: different gauge groups, different matter, an extra gauge
+singlet. They flow to the \emph{same} infrared fixed point in the conformal window. The shared 't~Hooft
+anomalies and chiral ring are evidence for that infrared equivalence, not a statement that the two
+theories are the same in the ultraviolet. Anomaly matching is necessary, not sufficient.
+\end{keybox}
+
+\section{Dynamical supersymmetry breaking and the index}
+\label{sec:V03-susybreaking}
+
+Supersymmetry can be broken by the dynamics, but only when the dynamics allows it, and the Witten index
+is the obstruction. If $\mathrm{Tr}\,(-1)^F \ne 0$, a nonzero index guarantees a zero-energy state that
+supersymmetry pairs nowhere, so it cannot be broken. Pure super Yang--Mills is the worked instance: its
+index $\mathrm{Tr}\,(-1)^F = N_c$ of \eqref{eq:V03-witten} is nonzero, so it confines without breaking
+supersymmetry. Dynamical breaking therefore requires the index to vanish or to be inapplicable, which
+the chiral, runaway, and metastable mechanisms arrange.
+
+\medskip\noindent\textbf{The $3$-$2$ model, at field-content level.}\enspace
+The canonical chiral example is the $3$-$2$ model: gauge group $SU(3)\times SU(2)$ with one quark
+$Q$ in the $(\mathbf{3},\mathbf{2})$, antiquarks $\bar U,\bar D$ in the $(\overline{\mathbf{3}},
+\mathbf{1})$, and a doublet $L$ in the $(\mathbf{1},\mathbf{2})$, with a tree-level superpotential
+$W_{\mathrm{tree}} = h\,Q\bar D L$. The matter is chiral (it does not come in vector-like pairs), so
+there is no gauge-invariant mass term and no continuous deformation back to a vector-like theory; the
+Witten-index argument does not apply, and the door to breaking is open. Without the tree coupling the
+model has classical flat directions. The tree superpotential lifts those directions, while the $SU(3)$
+dynamics (with $N_f=2 < N_c=3$) generates an ADS-type superpotential of the form \eqref{eq:V03-ads};
+the tree and dynamical terms then compete, and the combined F-term equations have no supersymmetric
+solution, producing a stable, supersymmetry-breaking vacuum at a calculable scale when $h\ll 1$. The
+structural point is that chiral matter evades the index obstruction and the result is genuine (not
+metastable) breaking. The detailed F-term solution is developed in Part~III.
+
+\medskip\noindent\textbf{The ISS rank condition.}\enspace
+The cleanest worked breaking is metastable, and it is a rank condition. Take $SU(N_c)$ SQCD with massive
+flavors in the free magnetic range, $N_c+1 < N_f < \tfrac32 N_c$. Its magnetic dual is an infrared-free
+$SU(N_f-N_c)$ theory with dual quarks $q,\widetilde q$ and a local meson $\Phi$, an
+$N_f\times N_f$ matrix. We take these local fields to have canonical leading K\"ahler metric.
+Their normalization relative to the electric composite $M$ is a separate matching input;
+it is not fixed by the deformation scale $\mu$. With equal masses the local superpotential is
+\begin{equation}
+\label{eq:V03-iss}
+  W \;=\; h\,\mathrm{Tr}\!\big[\Phi\,(q\widetilde q)^T\big] \;-\; h\,\mu^2\,\mathrm{Tr}\,\Phi.
+\end{equation}
+The transpose contracts the flavor representations in Table~\ref{tab:V03-magnetic}:
+the cubic term is $h\sum_{i,j,a}\Phi_{ij}q_{ia}\widetilde q_{aj}$.
+Under the surviving diagonal flavor group, $\Phi\mapsto U\Phi U^\dagger$,
+$q\mapsto U^*q$ and $\widetilde q\mapsto\widetilde q U^T$, so this contraction
+is invariant. Writing $(F_\Phi)_{ij}=\partial W/\partial\Phi_{ij}$, the meson equation is
+\begin{equation}
+\label{eq:V03-issF}
+  F_\Phi \;=\; h\,\big(q\,\widetilde q - \mu^2\,\mathds{1}_{N_f}\big) \;=\; 0,
+\end{equation}
+which would require the $N_f\times N_f$ bilinear $q\widetilde q$ to equal $\mu^2\mathds{1}_{N_f}$, a
+full-rank matrix. Write $\widetilde N_c=N_f-N_c$. With indices ordered as in $q\widetilde q$, take $q$ to be
+$N_f\times\widetilde N_c$ and $\widetilde q$ to be $\widetilde N_c\times N_f$. Their product
+is $N_f\times N_f$ but has rank at most $\widetilde N_c$, so
+\begin{equation}
+\label{eq:V03-issrank}
+  \mathrm{rank}(q\,\widetilde q) \;\le\; N_f-N_c \;<\; N_f.
+\end{equation}
+For nonzero $h$ and $\mu^2$, the product cannot reach the rank-$N_f$ matrix
+$\mu^2\mathds{1}_{N_f}$. Its kernel has dimension at least $N_c$; on each
+orthonormal kernel vector, $q\widetilde q-\mu^2\mathds{1}_{N_f}$ acts as
+$-\mu^2$. Thus its squared Frobenius norm is at least $N_c|\mu^2|^2$.
+With the canonical leading K\"ahler metric, this is a lower bound on the
+meson F-term energy. It is attained by
+\begin{equation}
+\label{eq:V03-issbest}
+  q\widetilde q = \mathrm{diag}(\underbrace{\mu^2,\dots,\mu^2}_{N_f-N_c},\underbrace{0,\dots,0}_{N_c})
+  \;\Longrightarrow\; F_\Phi = -h\mu^2 \ \text{on the last } N_c \text{ entries,}
+\end{equation}
+with $N_f-N_c$ satisfied entries. At $\Phi=0$, the quark F-terms vanish;
+choosing $q=\mu(\mathds{1}_{\widetilde N_c},0)^T$ and
+$\widetilde q=\mu(\mathds{1}_{\widetilde N_c},0)$ also sets the gauge D-terms
+to zero. The leading local minimum is therefore
+\begin{equation}
+\label{eq:V03-issV}
+  V_{\min} \;=\; \sum_{\text{unsatisfied}} |F_\Phi|^2 \;=\; N_c\,|h\,\mu^2|^2 \;>\; 0,
+\end{equation}
+strictly positive in this local description, establishing supersymmetry breaking at the ISS
+metastable vacuum. Supersymmetric vacua elsewhere in field space are discussed below. This is the rank-condition mechanism: a full-rank F-term equation cannot be solved by a
+lower-rank bilinear, and the rank deficit $N_c$ counts the unsatisfied F-terms, each
+contributing $|h\mu^2|^2$ to the vacuum energy. (The would-be Goldstino sits in the
+$\mathrm{Tr}\,\Phi$ direction whose F-term \eqref{eq:V03-issF} is the one that cannot be cancelled.)
+
+The breaking here is metastable, not absolute. Supersymmetric vacua do reappear elsewhere in field
+space, restored nonperturbatively where the meson runs out to large values, but they are separated from
+the rank-condition vacuum by a barrier and it is parametrically long-lived. The rank condition explains the local breaking, while the index criterion shows why a nonzero
+index would have forbidden supersymmetry breaking everywhere.
+
+At full rank the obstruction disappears,
+\begin{equation}
+\label{eq:V03-issfullrank}
+  N_c = 0 \;\Longrightarrow\; N_f - N_c = N_f \;\Longrightarrow\; \text{rank deficit } = N_f-(N_f-N_c) = 0,
+\end{equation}
+so the F-term \eqref{eq:V03-issF} \emph{is} solvable and supersymmetry is unbroken (no gauge group).
+Were the bilinear allowed full rank, there would be no breaking; it is the geometry of rectangular
+matrices, the rank deficit $N_c>0$, that forces the breaking.
+
+\medskip\noindent\textbf{The supersymmetric index, named.}\enspace
+The Witten index has a refined cousin, the supersymmetric (or superconformal) index on
+$S^3 \times S^1$. It is a protected counting partition function $\mathrm{Tr}\,(-1)^F x^{\cdots}$ over
+states annihilated by a chosen supercharge: it counts short multiplets with signs, is invariant under
+continuous deformations, and matches across Seiberg duals, a refinement of the 't~Hooft anomalies. We name its role here; Part~III develops the elliptic-gamma-function integral and the
+duality-invariance analysis. No index is computed here beyond the Witten count.
+
+\section*{Exit checklist}
+\addcontentsline{toc}{section}{Exit checklist}
+\markboth{Exit checklist}{Exit checklist}
+
+After this chapter the reader can
+\begin{enumerate}
+\item identify the multiplets and chiral ring of a $4d\ \mathcal{N}=1$ theory, read the dynamical scale
+off $b_0 = 3N_c - \sum_i T(r_i)$, and match scales across a threshold by
+$\Lambda_{N_f-1}^{3N_c-(N_f-1)} = m\,\Lambda_{N_f}^{3N_c-N_f}$;
+\item compute pure-SYM gaugino condensation, the $\mathbb{Z}_{2N_c}\to\mathbb{Z}_2$ breaking, the $N_c$
+vacua, and the Witten index $\mathrm{Tr}\,(-1)^F = N_c$;
+\item assign a trial R-symmetry, apply the fermion shift $R_\psi = R_s - 1$, derive $R(Q) = 1-N_c/N_f$
+from gauge-R anomaly freedom, and compute the 't~Hooft traces $\mathrm{Tr}\,R = -(N_c^2+1)$,
+$\mathrm{Tr}\,R^3 = (N_c^2-1) - 2N_c^4/N_f^2$, $SU(N_f)_L^3 = +N_c$, $SU(N_f)_R^3 = -N_c$;
+\item run $a$-maximization to the superconformal R, getting $a(3,6)=123/64$, $c(3,6)=163/64$ for SQCD,
+the irrational extremum for adjoint SQCD (a root of the \emph{quadratic} $da/dR_X=0$), and the
+symmetry-forced $R(X)=\tfrac23$ for the dP$_0$ quiver, and remember that it is $a$, not $c$, that is
+maximized;
+\item write the Seiberg dual of SQCD, verify the four checks (including the magnetic $SU(N_f)_L^3 =
+-(N_f-N_c)+N_f = N_c$ with the meson essential), work the ADS runaway, the quantum-deformed constraint
+$\det M - B\widetilde B = \Lambda^{2N_c}$, and the s-confining superpotential, and place a theory in the
+window map of Table~\ref{tab:V03-window};
+\item apply the Witten-index criterion for dynamical supersymmetry breaking, work the ISS rank
+condition $\mathrm{rank}(q\widetilde q)\le N_f-N_c < N_f$, and state which deep theorems
+($a$-maximization, Seiberg duality, the superconformal index) are stated here and developed elsewhere.
+\end{enumerate}
+
+\bigskip
+\section*{Status and sources}
+\addcontentsline{toc}{section}{Status and sources}
+\markboth{Status and sources}{Status and sources}
+{\small
+
+The chapter uses its stated superpotential and $a$-maximization conventions and the gauge-group and quiver conventions of the dP$_0$ example. Line operators can distinguish gauge groups with the same Lie algebra.
+
+The index sum \eqref{eq:V03-b0sqcd}, electric trace sums \eqref{eq:V03-TrR}--\eqref{eq:V03-TrR3}, conditional magnetic trace match \eqref{eq:V03-magTrR}--\eqref{eq:V03-magTrR3}, and local ISS rank energy \eqref{eq:V03-issV} are mathematical deductions \ec{MATH} under the stated field-theory inputs. Such calculations do not prove holomorphic decoupling, condensation, duality, phase existence, ISS stabilization, or index identities.
+
+\medskip\noindent\textsf{\textcolor{RoyalBlue}{\textbf{\S\ref{sec:V03-multiplets}\enspace Multiplets, holomorphy, scale, threshold.}}}\enspace
+The chiral/vector multiplets, the holomorphic $\tau$ \eqref{eq:V03-tau}, the one-loop coefficient
+$b_0 = 3N_c - \sum_i T(r_i)$ \eqref{eq:V03-b0} ($=3N_c-N_f$ for SQCD, \eqref{eq:V03-b0sqcd}), the
+RG-invariant scale $\Lambda^{b_0} = \mu^{b_0}e^{2\pi i\tau}$ \eqref{eq:V03-lambda}, and the threshold
+matching $\Lambda_{N_f-1}^{3N_c-(N_f-1)} = m\,\Lambda_{N_f}^{3N_c-N_f}$ \eqref{eq:V03-threshold} (the
+exponent shifts by the removed Dynkin index $2T(\square)=1$); the gauge-group-versus-algebra aside.
+\textbf{Sources:} (\textcite{Tachikawa:2018sae} the holomorphy/$\Lambda$ spine). Additional calculations include $b_0$ as a
+Dynkin-index sum, the $b_0 = 0$ edge at $N_f = 3N_c$, the RG-invariance of $\Lambda$, and the
+threshold-matching exponent/identity. 
+
+\medskip\noindent\textsf{\textcolor{RoyalBlue}{\textbf{\S\ref{sec:V03-chiralring}\enspace The chiral ring and non-renormalization.}}}\enspace
+The chiral ring as gauge-invariant chiral words modulo $\partial W = 0$, the meson \eqref{eq:V03-meson}
+and baryon \eqref{eq:V03-baryon} generators and their gradings; the non-renormalization of $W$ and the
+one-loop-exact holomorphic gauge coupling. \textbf{Sources:} (\textcite{Intriligator:1995au} the SQCD
+chiral-ring and non-renormalization review). Additional calculations include the chiral-ring grading and the meson
+generator on SQCD and on the dP$_0$ quiver.
+
+\medskip\noindent\textsf{\textcolor{RoyalBlue}{\textbf{\S\ref{sec:V03-sym}\enspace Pure super Yang--Mills.}}}\enspace
+The anomalous $U(1)_R\to\mathbb{Z}_{2N_c}$ \eqref{eq:V03-Z2Nc}, gaugino condensation
+$\langle\lambda\lambda\rangle_k \sim \Lambda^3 e^{2\pi ik/N_c}$ \eqref{eq:V03-gaugino} breaking
+$\mathbb{Z}_{2N_c}\to\mathbb{Z}_2$, the $N_c$ vacua, the Witten index $\mathrm{Tr}\,(-1)^F = N_c$
+\eqref{eq:V03-witten}, and the optional Veneziano--Yankielowicz $W_{\mathrm{VY}}$ \eqref{eq:V03-VY}
+recovering $S^{N_c}\sim\Lambda^{3N_c}$; the condensate is unbroken-SUSY zero-energy vacua, not a
+SUSY-breaking order parameter; the carefully stated scale-matching pointer to the $4d\ \mathcal{N}=2$ chapter (the
+$\mathcal{N}=2$ Seiberg--Witten scale is $\mathcal{N}=2$ transmutation, related to this condensate only
+after an $\mathcal{N}=1$ mass deformation). \textbf{Sources:} (\textcite{Witten:1982df} the index;
+\textcite{Tachikawa:2018sae} the condensate / vacuum count). Additional calculations include $\mathrm{Tr}\,(-1)^F = N_c$
+from the assumed gaugino-condensate vacuum count; this is no independent index computation.
+The VY stationary equation and root count are derived from the assumed effective superpotential. The counting argument for the index supplies neither the potential nor its stationary polynomial.
+The assumed effective superpotential is sourced to \textcite{Veneziano:1982ah}.
+
+\medskip\noindent\textsf{\textcolor{RoyalBlue}{\textbf{\S\ref{sec:V03-rsymmetry}\enspace R-symmetry, NSVZ, the superconformal R.}}}\enspace
+The fermion R-rule $R_\psi = R_s - 1$ \eqref{eq:V03-rshift} (gaugino $R=1$), the full NSVZ beta function
+\eqref{eq:V03-nsvz} and its numerator condition \eqref{eq:V03-nsvznum}, the ABJ
+$SU(N_c)^2$-$U(1)_R = 0$ condition \eqref{eq:V03-abj} solving $R(Q) = 1 - N_c/N_f$ \eqref{eq:V03-sqcdR},
+and the superconformal R as the constrained abelian combination with $\Delta = \tfrac32 R$ (back to
+Chapter~1). \textbf{Sources:} the fermion shift appears in \eqref{eq:V02-fermion-R}.
+For both the chiral fermion shift and gaugino assignment,
+\textcite[\S4.11, eqs.~(4.11.1), (4.11.5), (4.11.6), Table~4.1]{Martin:1997ns}
+fixes $R(\theta)=1$, $R_\psi=R_\phi-1$ and $R_\lambda=1$.
+\textcite{Novikov:1983uc} gives the NSVZ beta function. Under the fermion R shift and field charges, the arithmetic gives the trace inputs
+and the ABJ condition solving $R(Q) = 1 - N_c/N_f$. 
+
+\medskip\noindent\textsf{\textcolor{RoyalBlue}{\textbf{\S\ref{sec:V03-anomaly}\enspace 't~Hooft matching and the Konishi anomaly.}}}\enspace
+'t~Hooft anomalies as renormalization-group invariants (necessary, not sufficient, for a duality,
+a necessary condition), the electric SQCD table (Table~\ref{tab:V03-electric}) with the declared $SU(N_f)_R$
+antifundamental convention, the L/R-split cubic traces $SU(N_f)_L^3 = +N_c$, $SU(N_f)_R^3 = -N_c$
+\eqref{eq:V03-cubicLR}, the explicitly run $\mathrm{Tr}\,R = -(N_c^2+1)$ \eqref{eq:V03-TrR},
+$\mathrm{Tr}\,R^3 = (N_c^2-1) - 2N_c^4/N_f^2$ \eqref{eq:V03-TrR3}, $SU(N_f)_L^2 U(1)_R = -N_c^2/(2N_f)$
+\eqref{eq:V03-SUNfR}, and the Konishi anomaly \eqref{eq:V03-konishi} with its coefficient equal to the
+gauge index feeding the ABJ trace. \textbf{Sources:} (\textcite{tHooft:1979rat} anomaly matching;
+\textcite{Konishi:1983hf} the Konishi anomaly). Under the representations, R assignment and index normalization, the arithmetic gives the SQCD trace arithmetic with the L/R
+split and the common Konishi/ABJ index coefficient ($T(\square) = \tfrac12$), and the $\mathrm{Tr}\,R^3$ calculation.
+
+\medskip\noindent\textsf{\textcolor{RoyalBlue}{\textbf{\S\ref{sec:V03-amax}\enspace a-maximization.}}}\enspace
+The central charges $a,c$ \eqref{eq:V03-ac} as fermion traces over a trial R, the local-maximum
+selection of the superconformal R (it is $a$, not $c$; the constraints are gauge-anomaly freedom and
+$R(W)=2$, the 't~Hooft anomalies being the data, not vanishing constraints); the SQCD rational functions
+\eqref{eq:V03-sqcd-ac} and the numeric $a(3,6)=123/64$, $c(3,6)=163/64$ \eqref{eq:V03-sqcd-numeric} with
+$a\ne c$; the genuine adjoint-SQCD extremum (the trial $a(R_X)$ cubic so $da/dR_X=0$ is \emph{quadratic};
+the maximizing root irrational, Hessian $<0$, $c$ not maximized); and the dP$_0$ symmetric
+$R(X)=\tfrac23$ \eqref{eq:V03-dp0W}--\eqref{eq:V03-dp0node}; the Banks--Zaks fixed point (the weakly
+coupled entry to the conformal window at $N_f = 3N_c - \epsilon N_c$) is the point where perturbation
+theory controls the fixed point and checks the exact anomaly/$a$-maximization R. \textbf{Sources:} (\textcite{Intriligator:2003jj} $a$-maximization; \textcite{Banks:1981nn}
+the fixed point; \textcite{Lawrence:1998ja} the orbifold-daughter quiver). Additional calculations include the SQCD
+$a,c$ reassembled from the traces with $a\ne c$ and the numeric $123/64,163/64$; the adjoint-SQCD
+maximization (interior, irrational, $a''<0$, anomaly-free, $a$-max $\ne$ $c$-max with $c(a\text{-max}) <
+c(c\text{-max})$, and $a$ cubic / $da$ quadratic, N1-9); the dP$_0$ common charge fixed at $R(X)=\tfrac23$ by
+$R(W)=2$; and the Banks--Zaks two-loop zero positive and $O(\epsilon)$ inside the window. The Hessian-sign discriminator
+($a''<0$ is a maximum) is the anti-vacuousness check. 
+
+\medskip\noindent\textsf{\textcolor{RoyalBlue}{\textbf{\S\ref{sec:V03-seiberg}\enspace Seiberg duality and the conformal window.}}}\enspace
+The magnetic dual $SU(N_f - N_c)$ with meson $M$ and $W = Mq\widetilde q$ \eqref{eq:V03-seibergW}; the
+four checks (global symmetries, chiral operators, 't~Hooft anomalies with the explicit magnetic
+$SU(N_f)_L^3 = -(N_f-N_c)+N_f = N_c$ \eqref{eq:V03-magSUNfL3} and the matched R-traces
+\eqref{eq:V03-magTrR}, the meson essential, fixed-$N_f$ rank involution \eqref{eq:V03-involution}, and separate mass-decoupling compatibility); the
+conformal window $\tfrac32 N_c < N_f < 3N_c$ \eqref{eq:V03-window}; the worked sub-window phases, the ADS
+runaway \eqref{eq:V03-ads}--\eqref{eq:V03-adsrunaway} (no finite vacuum, $\det M\to\infty$, F-term
+\eqref{eq:V03-adsF}), the quantum-deformed constraint \eqref{eq:V03-quantumconstraint} (origin removed),
+the s-confining superpotential \eqref{eq:V03-sconf} and its F-terms \eqref{eq:V03-sconfFM}--\eqref{eq:V03-sconfFB};
+and the full flavor map (Table~\ref{tab:V03-window}). \textbf{Sources:} (\textcite{Seiberg:1994pq} the duality +
+window; \textcite{Affleck:1983mk} the ADS superpotential). Under the proposed magnetic field content, the arithmetic gives the electric$\leftrightarrow$magnetic
+'t~Hooft match trace by trace with the L/R split and the meson essential, the re-dualization
+involution back to $N_c$, the window bounds $(\tfrac32 N_c, 3N_c)$ for the stated conformal window, the
+ADS F-term runaway conditional on the ADS superpotential with no finite zero, the quantum-deformed origin removal, and the
+s-confinement F-terms reproducing the classical constraints. 
+
+\medskip\noindent\textsf{\textcolor{RoyalBlue}{\textbf{\S\ref{sec:V03-susybreaking}\enspace Dynamical SUSY breaking and the index.}}}\enspace
+The Witten-index obstruction ($\mathrm{Tr}\,(-1)^F \ne 0 \Rightarrow$ unbroken), worked on pure SYM; the
+ISS rank-condition fixture \eqref{eq:V03-iss}--\eqref{eq:V03-issrank} (the F-term
+$F_\Phi = h(q\widetilde q - \mu^2\mathds{1}_{N_f})$ unsolvable because
+$\mathrm{rank}(q\widetilde q)\le N_f-N_c < N_f$, metastable breaking, SUSY vacua restored
+nonperturbatively); the $3$-$2$ model named at statement level; the superconformal index named and
+routed to Part~III. \textbf{Sources:} (\textcite{Affleck:1984xz} the $3$-$2$ model;
+\textcite{Intriligator:2006dd}, \S2, equations (2.3)--(2.5), the canonical local
+potential; its quantum stabilization and distant vacua are separate dynamical inputs).
+The flavor contraction follows \textcite{Seiberg:1994pq}, \S3,
+equations (3.1)--(3.3), translated to the matrix shapes above.
+The example with real rational matrices and $N_c=5,N_f=7,h=2,\mu^2=4$ illustrates why the energy alone cannot distinguish a transposed contraction. In the local ISS rank condition, $F_\Phi=0$ would require rank $N_f$. The rank deficit leaves $N_c$ unsatisfied F-terms and gives positive vacuum energy.
+
+\medskip\noindent\textbf{Routed (stated, not proved).}\enspace
+The $a$-maximization / $a$-theorem / superconformal-R theorem and the accidental-symmetry correction; the Seiberg-duality theorem and the full quantum moduli spaces; the superconformal
+index computation, the elliptic-gamma integral, and its duality invariance; and the gauge
+global-form / line-operator classification. All are stated and cited here; their proofs live in
+Part~III.
+
+
+}
+
+\subsection*{Further reading}
+\addcontentsline{toc}{subsection}{Further reading}
+The quantum-moduli constraint at $N_f=N_c$ is given in
+\textcite[\S4, eq.~(4.1)]{Seiberg:1994moduli}; the $N_f=N_c+1$
+s-confining superpotential and its classical constraints are in
+\textcite[\S5, eq.~(5.4); \S2, eq.~(2.9)]{Seiberg:1994moduli}.
+For $SU(2)$ those source formulas are specifically
+$\operatorname{Pf}V=\Lambda_{\mathrm P,2}^4$ and
+$W=-\operatorname{Pf}V/\Lambda_{\mathrm P,3}^3$.
+Equations~\eqref{eq:V03-su2-pf4} and \eqref{eq:V03-su2-pf6}
+derive their component signs from the declared ordering and baryon definitions;
+the local phase bridge is $\Lambda_{\mathrm P,N_f}^{6-N_f}=-\Lambda_{N_f}^{6-N_f}$
+for $N_f=2,3$. The component assembly and Pfaffian expansions establish the normalization translation and its mass-decoupling consequence under the cited nonperturbative premises.
+The general $SU(N_c)$ electric/magnetic superconformal-index identity is
+treated in \textcite[\S6]{Dolan:2008qi}; \textcite{Romelsberger:2005eg}
+gives the earlier $SU(2)$, three-flavor comparison.
+The exact holomorphic structure of $4d\ \mathcal{N}=1$ gauge theories is developed in the lectures
+\textcite{Intriligator:1995au}; exactly marginal deformations and superconformal manifolds in
+\textcite{Leigh:1995ep}; the glueball effective superpotential in \textcite{Veneziano:1982ah}. The
+central charges $a,c$ and $a$-maximization are treated in \textcite{Anselmi:1997am}. Dynamical
+supersymmetry breaking, including the metastable-vacua mechanism, is reviewed in
+\textcite{Intriligator:2007cp}. The superconformal index that counts protected operators is introduced
+in \textcite{Romelsberger:2005eg,Kinney:2005ej} and developed in \textcite{Dolan:2008qi}.
+
+For modern entry points, \textcite{Gadde:2020yah} gives a graduate-level introduction to the
+superconformal index, \textcite{Smilga:2023dlp} reviews Witten-index calculations across
+four-dimensional supersymmetric gauge theories, and \textcite{Bajeot:2023gyl} illustrates how
+the classical s-confinement and duality toolkit continues to generate new $\mathcal{N}=1$ dynamics.
+
+\section*{References}
+\addcontentsline{toc}{section}{References}
+\markboth{References}{References}
+\printbibliography[heading=none]

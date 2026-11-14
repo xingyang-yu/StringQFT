@@ -1,0 +1,456 @@
+\chapter{Two-dimensional Yang--Mills and the Gross--Taylor expansion}
+\label{ch:gt}
+
+A gauge theory can produce a string expansion even when the gauge theory was defined first. Two-dimensional Yang--Mills gives a particularly concrete example. Gauss' law removes local gluon oscillators, but a spatial circle retains its holonomy and a spectrum of electric fluxes. The exact partition function is a sum over representations. At large rank, the same representation data can be reorganized into permutations of sheets, branch points and powers of the Euler characteristic of a covering surface.
+
+The useful question is how much geometry this reorganization determines. We shall derive an exact identity at fixed polynomial degree, then read its ordinary-cover terms geometrically. Degree two already exposes the branch sign, the covering symmetry factor and the subtraction of disconnected surfaces. It also shows why twist insertions cannot be discarded. Two further examples locate the limits of a naive extrapolation: an inverse twist element becomes singular at forbidden rank, and opposite orientations in $SU(N)$ fail to factorize. The sphere density bound finally separates this coefficientwise dictionary from a statement about the entire large-$N$ theory.
+
+\begin{keybox}{Reader contract and direction of construction}
+We use elementary compact-group representation theory and canonical gauge quantization. Covering monodromy and the required symmetric-group algebra are developed here. The QFT is the independently defined heat-kernel theory on a closed connected oriented surface $M_G$ of genus $G$ and area $A>0$, with normalized Haar measure and zero theta angle. Unlike the direction in Chapter XVIII.1, this chapter starts from QFT data and constructs a string counting dictionary. The fixed-degree polynomial $U(N)$ sector is a selected part of the full theory.
+\end{keybox}
+
+\section{Electric flux and sewing}
+\label{sec:gt-heat}
+
+The surviving coordinate on a spatial circle of circumference $L$ is its holonomy $U$. A gauge transformation changes $U$ by conjugation, so physical wave functions are class functions. With Haar measure of total mass one, irreducible characters form an orthonormal basis,
+\begin{equation}
+ \langle\chi_R,\chi_S\rangle=\int dU\,\overline{\chi_R(U)}\chi_S(U)=\delta_{RS}.
+\end{equation}
+The representation $R$ labels an electric state rather than a local particle. This makes the spectral calculation possible without a tower of gluon modes.
+
+We first fix the normalization, since a factor of two here would change every branch coefficient. For Hermitian generators with $\Tr_f(T^aT^b)=\delta^{ab}/2$, the book and Gross--Taylor actions are
+\begin{align}
+ S_E&=\frac{1}{4g_{\rm YM}^2}\int F^a_{\mu\nu}F^a_{\mu\nu}
+     =\frac{1}{2g_{\rm YM}^2}\int\Tr_f F_{\mu\nu}F_{\mu\nu},\\
+ S_{\rm GT}&=\frac{1}{4g_{\rm GT}^2}\int\Tr_f F_{\mu\nu}F_{\mu\nu}.
+\end{align}
+Here the two formulas use the same matrix-valued curvature. Equating their coefficients gives
+\begin{equation}\label{eq:gt-normalization}
+ g_{\rm YM}^2=2g_{\rm GT}^2,\qquad C_{\rm GT}(R)=2C_{\rm book}(R),\qquad
+ a=g_{\rm GT}^2NA=\frac{g_{\rm YM}^2NA}{2}.
+\end{equation}
+The squared couplings have mass dimension two, and $a$ is dimensionless. For $U(N)$ we include $T^0=I/\sqrt{2N}$ with this same kinetic coefficient. An independent abelian coupling would define a different problem.
+
+To recover the energy, use temporal gauge and the constant spatial mode. Its Lorentzian electric kinetic term is $L\dot A_1^a\dot A_1^a/(2g_{\rm YM}^2)$. Momentum differentiation with respect to the holonomy gives the invariant group Laplacian, whose eigenvalue is $C_{\rm book}(R)$. Consequently
+\begin{equation}
+ H_R=\frac{g_{\rm YM}^2L}{2}C_{\rm book}(R),\qquad
+ e^{-\beta H_R}=e^{-g_{\rm YM}^2A C_{\rm book}(R)/2}
+               =e^{-aC_{\rm GT}(R)/(2N)},\quad A=L\beta.
+\end{equation}
+The group heat kernel with identity initial holonomy therefore has character expansion
+\begin{equation}\label{eq:gt-disk}
+ K_a(U)=\sum_R D_R\chi_R(U)e^{-aC_{\rm GT}(R)/(2N)},\qquad D_R=\dim R.
+\end{equation}
+At zero area this is the group delta function in the distributional sense. We use positive area for the partition functions below.
+
+Sewing turns this spectral answer into the answer on an arbitrary target. The relevant identity is
+\begin{equation}\label{eq:gt-sewing}
+ \int dU\,\chi_R(XU)\chi_S(U^{-1}Y)
+     =\frac{\delta_{RS}}{D_R}\chi_R(XY).
+\end{equation}
+Integration identifies the electric labels on the two sides and removes one dimension factor. A disk has coefficient $D_R$, a cylinder has coefficient one, and a pair of pants has coefficient $D_R^{-1}$. More generally an oriented piece with $b$ boundaries has coefficient $D_R^{2-2G-b}$ multiplying its boundary characters and its area exponential. Gluing adds areas and Euler characteristics; the boundary Haar integrals identify labels. Closing every boundary gives
+\begin{equation}\label{eq:gt-exact}
+ Z_G(a)=\sum_{R\in\widehat{\mathcal G}} D_R^{2-2G}
+                      e^{-aC_{\rm GT}(R)/(2N)}.
+\end{equation}
+The vacuum has zero energy and we add no Euler or area counterterm. Those choices fix otherwise possible overall factors. The heat-kernel quantization is the QFT input; finite representation calculations do not derive its continuum identification.
+
+\begin{figure}[tb]
+\centering
+\begin{tikzpicture}[>=Stealth,scale=.9]
+\draw[thick] (-4,0) ellipse (.7 and .35); \node at (-4,.8) {circle holonomy $U$};
+\node at (-4,-.8) {$\chi_R(U),\ H_R\propto C_R$};
+\draw[->,thick] (-2.8,0)--(-1.5,0);
+\draw[thick] (-1,0) ellipse (.3 and .55);\draw[thick] (-1,.55)--(1,.55);\draw[thick] (-1,-.55)--(1,-.55);\draw[thick] (1,0) ellipse (.3 and .55);
+\node at (0,.95) {cylinder: $D_R^0$};
+\draw[->,thick] (1.6,0)--(2.5,0);
+\draw[thick] (2.8,-.2)--(3.6,.8)--(4.3,.8);\draw[thick] (2.8,.2)--(3.6,-.8)--(4.3,-.8);
+\draw[thick] (3.3,0)--(4.3,0);\node at (3.7,1.3) {pants: $D_R^{-1}$};
+\node[align=center] at (.4,-1.6) {Haar sewing identifies $R$\ and divides by $D_R$};
+\end{tikzpicture}
+\caption{Electric-state and sewing dictionary. The circle, cylinder and schematic three-boundary piece depict holonomy data and character coefficients, derived from \eqref{eq:gt-sewing}. The lines on the right mark boundaries schematically; this is not a covering worldsheet or a local gluon diagram.}
+\label{fig:gt-sewing}
+\end{figure}
+
+The group choice matters before any large-$N$ expansion. Full $U(N)$ has integral highest weights $m_1\geq\cdots\geq m_N$, including negative values. A polynomial representation has nonnegative row lengths. For $U(1)$, $C_{\rm GT}(m)=m^2$ and
+\begin{equation}\label{eq:gt-u1}
+ Z_{U(1)}(a)=\sum_{m\in\mathbb Z}e^{-am^2/2}
+ =1+2\sum_{m=1}^{\infty}e^{-am^2/2},\qquad
+ Z_{U(1)}^{+}(a)=1+\sum_{m=1}^{\infty}e^{-am^2/2}.
+\end{equation}
+Keeping only Young diagrams loses one copy of every nonzero signed charge already at rank one. We now deliberately select that polynomial sector to construct the fixed-degree dictionary.
+
+\section{A Young diagram separates area from branching}
+\label{sec:gt-young}
+
+Let $r=(r_1,r_2,\ldots)$ be a polynomial $U(N)$ diagram with $n=\sum_i r_i$ boxes and at most $N$ rows. The box number will become the number of covering sheets. Define the content sum
+\begin{equation}
+ \kappa_r=\sum_i r_i(r_i-2i+1)=2\sum_{(i,j)\in r}(j-i).
+\end{equation}
+The quadratic Casimir and dimension are
+\begin{equation}\label{eq:gt-rep}
+ C_{{\rm GT},U}(r)=Nn+\kappa_r,\qquad
+ D_r(N)=\prod_{(i,j)\in r}\frac{N+j-i}{h_r(i,j)},\qquad
+ d_r=\frac{n!}{\prod_{(i,j)\in r}h_r(i,j)}.
+\end{equation}
+Here $h_r(i,j)$ counts the box itself and the boxes to its right and below; $d_r$ is the dimension of the corresponding $S_n$ representation. The highest-weight Casimir splits into the uniform term $N\sum r_i$ and its content correction. The hook formula is the polynomial form of Weyl's dimension formula. For two boxes the hooks are $2,1$, while the contents are $0,1$ for a row and $0,-1$ for a column. Thus
+\begin{equation}\label{eq:gt-twobox}
+\begin{array}{c|c|c|c}
+ r &D_r&\kappa_r&C_{{\rm GT},U}\\\hline
+ {[1]}&N&0&N\\
+ {[2]}&N(N+1)/2&2&2N+2\\
+ {[1,1]}&N(N-1)/2&-2&2N-2
+\end{array}
+\end{equation}
+The energy of a symmetric pair is higher than that of an antisymmetric pair. Transposing any diagram changes the sign of $\kappa_r$; it exchanges these two corrections while preserving $n$.
+
+\begin{figure}[tb]
+\centering
+\begin{tikzpicture}
+\draw[thick] (-3,0) rectangle (-2,1);\draw[thick] (-2,0) rectangle (-1,1);
+\node at (-2.5,.5) {$0$};\node at (-1.5,.5) {$1$};\node at (-2,-.5) {$[2]:\ \kappa=2,\ C_{\rm GT}=2N+2$};
+\draw[thick] (1,0) rectangle (2,1);\draw[thick] (1,-1) rectangle (2,0);
+\node at (1.5,.5) {$0$};\node at (1.5,-.5) {$-1$};\node at (2,-1.5) {$[1,1]:\ \kappa=-2,\ C_{\rm GT}=2N-2$};
+\end{tikzpicture}
+\caption{Contents of the two-box diagrams. The labels inside the boxes are $j-i$; twice their sum supplies the correction to $Nn$. This original diagram illustrates \eqref{eq:gt-rep}; its boxes label electric representations rather than spatial cells. The column requires $N\geq2$.}
+\label{fig:gt-young}
+\end{figure}
+
+The same diagram restricted to $SU(N)$ loses its central electric energy. Its $U(1)$ generator acts with charge $n/\sqrt{2N}$, so
+\begin{equation}\label{eq:gt-su}
+ C_{{\rm book},SU}=C_{{\rm book},U}-\frac{n^2}{2N},\qquad
+ C_{{\rm GT},SU}=Nn+\kappa_r-\frac{n^2}{N}.
+\end{equation}
+For example the fundamental gives $C_{{\rm GT},SU}=N-1/N$ and $C_{{\rm book},SU}=(N^2-1)/(2N)$. The central subtraction grows as $n^2$, not as $n$: the two-box charge is twice the one-box charge, so its squared charge is four times as large. For $SU(N)$ determinant columns are equivalent. A stable chiral degree convention uses a chosen lift with $N>n$; it does not count arbitrary determinant-shifted diagrams as distinct irreducibles.
+
+Finally split the Boltzmann factor:
+\begin{equation}\label{eq:gt-area}
+ e^{-aC_{{\rm GT},U}/(2N)}=e^{-na/2}e^{-a\kappa_r/(2N)}.
+\end{equation}
+The first term assigns area $nA$ to $n$ sheets, with tension $g_{\rm GT}^2N/2$ in our conventions. The second will create branch insertions. This tension is a parameter of the counting dictionary; no relation to a critical-string $\alpha'$ is being made.
+
+\section{From electric representations to sheet permutations}
+\label{sec:gt-algebra}
+
+A covering can be studied by cutting the target along loops and recording how its sheets are permuted when the cuts are crossed. We first derive why those permutations appear in the QFT answer. Fix $n$ and $N\geq n$. This stable-rank condition includes every partition of $n$ and makes the twist element below invertible.
+
+Schur--Weyl duality decomposes the tensor space into commuting $U(N)$ and $S_n$ actions,
+\begin{equation}
+ (\mathbb C^N)^{\otimes n}=\bigoplus_{r\vdash n}V_r^{U(N)}\otimes V_r^{S_n}.
+\end{equation}
+The trace of a permutation $\sigma$ on the tensor space is $N^{K_\sigma}$: each of its $K_\sigma$ cycles forces equal tensor indices and leaves one independent index sum. Taking its trace in the decomposition, then using character orthogonality, gives
+\begin{equation}\label{eq:gt-frobenius}
+ N^{K_\sigma}=\sum_{r\vdash n}D_r(N)\chi_r(\sigma),\qquad
+ D_r(N)=\frac1{n!}\sum_{\sigma\in S_n}\chi_r(\sigma)N^{K_\sigma}.
+\end{equation}
+Thus the dimension in the electric sum already counts cycles of sheet permutations.
+
+Let the linear functional $\delta$ extract the identity coefficient in the group algebra, and compose $pq$ by acting with $q$ first. Introduce three central elements,
+\begin{equation}\label{eq:gt-central}
+ \Omega_n=\sum_{\sigma\in S_n}N^{K_\sigma-n}\sigma,\qquad
+ T_n=\sum_{i<j}(ij),\qquad
+ H_n=\sum_{s,t\in S_n}sts^{-1}t^{-1}.
+\end{equation}
+Centrality follows by relabeling every permutation in the sums. On $r$ their scalar eigenvalues are
+\begin{equation}\label{eq:gt-eigen}
+ \omega_r=\frac{n!D_r}{N^n d_r},\qquad t_r=\frac{\kappa_r}{2},\qquad
+ h_r=\left(\frac{n!}{d_r}\right)^2.
+\end{equation}
+The first follows by tracing $\Omega_n$ and using \eqref{eq:gt-frobenius}. For the second, the sum of the Jucys--Murphy operators $\sum_{j}\sum_{i<j}(ij)$ acts by the sum of all box contents, $\kappa_r/2$. The factor one-half is essential for the branch weight.
+
+For completeness the handle eigenvalue follows directly from matrix orthogonality. For a fixed $t$, averaging $\rho_r(s)\rho_r(t)\rho_r(s)^{-1}$ over $s$ gives $(n!/d_r)\chi_r(t)I$. Multiplication by $\rho_r(t)^{-1}$ and summation over $t$ uses
+\begin{equation}
+ \sum_t\chi_r(t)\rho_r(t^{-1})=\frac{n!}{d_r}I,
+\end{equation}
+so $\rho_r(H_n)=(n!/d_r)^2I$. The regular representation gives one more useful identity: for any central $X$ with eigenvalues $x_r$,
+\begin{equation}\label{eq:gt-delta}
+ n!\,\delta(X)=\Tr_{\rm reg}X=\sum_{r\vdash n}d_r^2x_r.
+\end{equation}
+These are finite-dimensional algebra statements, before any geometric interpretation.
+
+Set $\chi=2-2G$. The fixed-degree polynomial contribution therefore equals
+\begin{align}
+ Z^+_{G,n}(a)&=\sum_{r\vdash n}D_r(N)^\chi
+                 e^{-a(Nn+\kappa_r)/(2N)}\nonumber\\
+ &=\frac{e^{-na/2}N^{n\chi}}{n!}
+       \delta\left[\Omega_n^\chi e^{-aT_n/N}H_n^G\right].
+ \label{eq:gt-dictionary}
+\end{align}
+To check every normalization, substitute the eigenvalues in the second line. The coefficient multiplying $e^{-a\kappa_r/(2N)}$ is
+\begin{align}
+ \frac{N^{n\chi}d_r^2}{(n!)^2}
+ \left(\frac{n!D_r}{N^nd_r}\right)^\chi
+ \left(\frac{n!}{d_r}\right)^{2G}
+ &=D_r^\chi
+ (n!)^{\chi+2G-2}d_r^{2-\chi-2G}
+ =D_r^\chi.
+\end{align}
+Both residual powers vanish because $\chi+2G=2$. This proves the identity for all $G\geq0$ at fixed $n$, $N\geq n$. The exponential can be treated as a finite-dimensional matrix exponential or expanded in $a$. A negative power of $\Omega$ is rational in $N$ and has a formal expansion near $1/N=0$. This proof makes no exchange of an infinite degree sum and a large-$N$ limit.
+
+The exponential gives the elementary branch insertion:
+\begin{equation}\label{eq:gt-branches}
+ e^{-aT_n/N}=\sum_{i=0}^{\infty}\frac{(-a)^i}{i!N^i}
+           \sum_{\tau_1,\ldots,\tau_i\ {\rm transpositions}}\tau_1\cdots\tau_i.
+\end{equation}
+A transposition interchanges two sheets around a simple ramification point, locally $w=z^2$. The negative sign follows from the positive electric energy in Euclidean evolution. These are signed coefficients, not probabilities. The $i!$ accounts for indistinguishable area-integrated branch positions, whereas the separate $n!$ in \eqref{eq:gt-dictionary} removes sheet labels.
+
+\begin{figure}[tb]
+\centering
+\begin{tikzpicture}[>=Stealth]
+\draw[thick] (-3,0) circle (.8);\fill (-3,0) circle (2pt);
+\draw[->,thick] (-3.8,0) arc (180:430:.8);\node at (-3,-1.35) {target loop around $w=0$};
+\draw[->] (-1.7,0)--(-.4,0);\node at (-1.1,.4) {$w=z^2$};
+\draw[blue,thick] (0,.6).. controls (1,.6) and (1,-.6)..(2,-.6);
+\draw[red,thick] (0,-.6).. controls (1,-.6) and (1,.6)..(2,.6);
+\node at (2.7,.6) {sheet 2};\node at (2.7,-.6) {sheet 1};
+\node at (1,-1.35) {$\tau=(12),\quad -a/N$};
+\end{tikzpicture}
+\caption{Local simple-branch monodromy. Lifting one circuit about $w=0$ exchanges the two sheets; the colored lines record that exchange rather than embedded physical strings. The local map gives a ramification deficit of one, and the algebraic weight $-a/N$ follows from \eqref{eq:gt-branches}.}
+\label{fig:gt-branch}
+\end{figure}
+
+The identity coefficient in \eqref{eq:gt-dictionary} enforces the target's monodromy relation: branch permutations, fixed twist permutations and the $G$ handle commutators multiply to the identity. Simultaneous conjugation relabels sheets. A relabeling orbit has $n!/|\Aut|$ elements, so division by $n!$ produces $1/|\Aut|$. For ordinary covers with $i$ simple branch points, Riemann--Hurwitz gives
+\begin{equation}\label{eq:gt-rh}
+ \chi(\Sigma)=n(2-2G)-i.
+\end{equation}
+A resolved twist $\sigma$ contributes a further deficit $n-K_\sigma$. Its factor in $\Omega_n$ reduces the power of $N$ by exactly that amount. The algebra has therefore supplied area, branching, symmetry and Euler weights separately.
+
+\section{Connected surfaces at degree two}
+\label{sec:gt-connected}
+
+The representation sum includes disconnected coverings. To separate them, remove the elementary area factor and write $z_n=e^{na/2}Z^+_{G,n}$ and
+\begin{equation}
+ \mathcal Z(Q)=1+Qz_1+Q^2z_2+\cdots,\qquad
+ [Q^2]\log\mathcal Z=z_2-\frac12z_1^2.
+\end{equation}
+For multiplicative ordinary-cover weights, a disconnected surface is an unordered collection of connected components. Expanding the exponential of their weighted sum counts those collections with their permutation symmetries. This exponential formula makes the formal logarithm select connected surfaces. The area dependence is restored by replacing $Q$ with $Qe^{-a/2}$ after extracting coefficients.
+
+On the sphere, $\chi=2$. The two diagrams in \eqref{eq:gt-twobox} give
+\begin{align}
+ z_1&=N^2,\\
+ z_2&=\frac{N^2(N+1)^2}{4}e^{-a/N}
+      +\frac{N^2(N-1)^2}{4}e^{a/N}\nonumber\\
+ &=\frac{N^2(N^2+1)}2\cosh(a/N)-N^3\sinh(a/N).
+ \label{eq:gt-sphere}
+\end{align}
+The disconnected contribution $N^4/2$ is precisely the leading zero-branch term. Expanding at fixed degree after its removal yields
+\begin{equation}\label{eq:gt-planar}
+ [Q^2]\log\mathcal Z
+   =N^2\left(\frac12-a+\frac{a^2}{4}\right)+O(N^0).
+\end{equation}
+The linear term detects the branch sign; the constant and linear terms will detect the fixed twist points. This polynomial is the leading large-$N$ coefficient at degree two, not the entire sphere planar free energy.
+
+The torus has $\chi=0$, so no dimension or $\Omega$ factors remain. Hence
+\begin{equation}\label{eq:gt-torus}
+ z_1=1,\qquad z_2=e^{-a/N}+e^{a/N}=2\cosh(a/N),\qquad
+ [Q^2]\log\mathcal Z=2\cosh(a/N)-\frac12.
+\end{equation}
+We can now recover its connected coefficient without the representation formula. Put $S_2=\{e,s\}$ with $s=(12)$. Every pair $(u,v)$ commutes; the four pairs are $(e,e),(e,s),(s,e),(s,s)$. At zero branch order the total weight is $4/2!=2$. Only $(e,e)$ fails to act transitively on the two sheets. The other three give connected weight $3/2$, in agreement with $2-1/2$ from the logarithm.
+
+\begin{figure}[tb]
+\centering
+\begin{tikzpicture}
+\draw[rounded corners] (-.85,-.55) rectangle (.85,.55);\node at (0,.17) {$(e,e)$};
+\draw[rounded corners] (2.15,-.55) rectangle (3.85,.55);\node at (3,.17) {$(e,s)$};
+\draw[rounded corners] (-.85,-2.25) rectangle (.85,-1.15);\node at (0,-1.53) {$(s,e)$};
+\draw[rounded corners] (2.15,-2.25) rectangle (3.85,-1.15);\node at (3,-1.53) {$(s,s)$};
+\node at (0,-.28) {two orbits};\node at (3,-.28) {one orbit};
+\node at (0,-1.98) {one orbit};\node at (3,-1.98) {one orbit};
+\node[align=left] at (6,-.8) {$4/2!=2$ total\\$3/2!=3/2$ connected};
+\end{tikzpicture}
+\caption{The four degree-two unbranched torus monodromies. Each box represents a pair of commuting permutations assigned to the two target cycles. Orbit count determines ordinary-cover connectedness: only $(e,e)$ is disconnected. The weights are an explicit enumeration, not four distinct embedded surface shapes.}
+\label{fig:gt-pairs}
+\end{figure}
+
+With two simple branches, the only possible ordered transposition tuple is $(s,s)$. Its product is the identity, and each of the four handle pairs satisfies the relation. The branches themselves act transitively, so all these covers are connected. Including both factorials gives
+\begin{equation}
+ \frac{4}{2!}\frac{a^2}{2!N^2}=\frac{a^2}{N^2}.
+\end{equation}
+Riemann--Hurwitz gives $\chi(\Sigma)=2\cdot0-2=-2$ and covering genus $h=2$. At zero branch order the connected degree-two covers instead have $h=1$. The same target thus receives covering surfaces of different genera as branching is added.
+
+Degree three tests the method beyond $S_2$. There are $6\times3=18$ commuting pairs in $S_3$: summing centralizer sizes over elements gives $6+3\cdot2+2\cdot3=18$. Division by $3!$ gives total unbranched weight three. Exactly eight pairs act transitively. They are the pairs in the cyclic subgroup $A_3=\{e,c,c^2\}$ except $(e,e)$: any nonidentity three-cycle generates a transitive subgroup, whereas a commuting pair involving a transposition preserves its fixed sheet. Their connected weight is $8/6=4/3$. From the representation side $z_n(0)=p(n)$ on a torus, where $p(n)$ is the number of integer partitions of $n$. Thus
+\begin{equation}
+ [Q^3]\log\mathcal Z=3-(1)(2)+\frac{1^3}{3}=\frac43.
+\end{equation}
+The commuting-pair count and the logarithm compute the same ordinary-cover quantity by different routes.
+
+\section{Fixed twist points and the information in an inverse}
+\label{sec:gt-omega}
+
+Why did the sphere have terms absent from the branch-only torus calculation? Its $\Omega_n^2$ supplies two fixed twist insertions. These points are distinguished on the target and have no area integration. Each sums over arbitrary sheet permutations with their cycle deficits. They are different from the area-integrated simple branch points generated by $T_n$.
+
+For two sheets the entire distinction is visible in a two-dimensional algebra. Since $s^2=e$,
+\begin{equation}
+ \Omega_2=e+\frac{s}{N},\qquad T_2=s,\qquad H_2=4e,
+ \qquad e^{-as/N}=e\cosh(a/N)-s\sinh(a/N).
+\end{equation}
+Squaring $\Omega_2$ gives $(1+N^{-2})e+2s/N$. Therefore
+\begin{align}
+ z_2^{\rm sphere}
+ &=\frac{N^4}{2}\delta\left[\left((1+N^{-2})e+\frac{2s}{N}\right)
+                   \left(e\cosh(a/N)-s\sinh(a/N)\right)\right]\\
+ &=\frac{N^4}{2}\left[(1+N^{-2})\cosh(a/N)-\frac2N\sinh(a/N)\right].
+\end{align}
+This independently recovers \eqref{eq:gt-sphere}. At zero branch order, the two nontrivial fixed twists can multiply to $e$ and give the extra $N^2/2$. With one branch, either fixed point can contribute $s$, giving the $-aN^2$ term. With two branches, trivial fixed twists give $a^2N^2/4$ at leading order. Replacing $\Omega_2$ by $e$ erases the first two of these three connected contributions.
+
+\begin{figure}[tb]
+\centering
+\begin{tikzpicture}
+\draw[thick] (-2,0) circle (1.15);\fill[blue] (-2,.8) circle (3pt);\fill[blue] (-2,-.8) circle (3pt);
+\node[left] at (-2.2,.8) {$\Omega_n$};\node[left] at (-2.2,-.8) {$\Omega_n$};
+\fill[red] (-1.5,.1) circle (2pt);\node[right] at (-1.4,.1) {$T_n$};\node at (-2,-1.55) {sphere: two fixed twists};
+\draw[thick] (3,0) ellipse (1.3 and .8);\draw[thick] (2.4,.12).. controls (2.8,-.4) and (3.2,-.4)..(3.6,.12);
+\fill[red] (3.8,.1) circle (2pt);\node at (3,-1.55) {torus: no $\Omega$ points};
+\end{tikzpicture}
+\caption{Target surfaces and their insertions. Blue points are fixed twists from the Euler-characteristic factor, while red points stand for area-integrated simple branches. The torus drawing is schematic. These target-space pictures explain the factors $\Omega_n^2$ and $\Omega_n^0$ in the exact algebraic identity; they do not specify all covering maps.}
+\label{fig:gt-twists}
+\end{figure}
+
+For $G>1$, the power $2-2G$ is negative. At two sheets inversion gives
+\begin{equation}\label{eq:gt-inverse}
+ \Omega_2^{-1}=\frac{e-s/N}{1-N^{-2}}
+ =e-\frac{s}{N}+\frac{e}{N^2}-\frac{s}{N^3}+O(N^{-4}).
+\end{equation}
+Its eigenvalues before inversion are $1+1/N$ and $1-1/N$. At $N=1$ the antisymmetric eigenvalue vanishes, matching $D_{[1,1]}(1)=0$. The unrestricted $S_2$ inverse cannot be evaluated there. Positive-area $U(1)$ theory in \eqref{eq:gt-u1} is finite: it never contained the forbidden two-row representation. Projecting a finite-rank representation sum and inverting the unrestricted algebra element are different operations.
+
+An inverse also changes the geometric information that must be retained. In the formal expansion
+\begin{equation}\label{eq:gt-internal}
+ \Omega_n^{-1}=\sum_{k=0}^{\infty}(-1)^k(\Omega_n-e)^k,
+\end{equation}
+each factor retains an internal nonidentity permutation. Two internal twists $(s,s)$ have net product $e$, yet together connect the two sheets and carry total deficit two. Replacing this internal pair by its net identity would declare two orbits and zero deficit if no other monodromy were present. Thus neither connectedness nor genus can be inferred from the compressed net permutation of an inverse point.
+
+For higher genus, \eqref{eq:gt-dictionary} remains an exact fixed-degree algebraic identity with signed formal generalized twist weights. The formal logarithm remains algebraically defined. A geometric connected-cover interpretation there requires the expanded singularity information; this chapter supplies no generalized high-genus connectivity algorithm. Our explicit connected enumeration used the ordinary torus, where this inverse-point complication is absent.
+
+\section{Opposite orientations interact in \texorpdfstring{$SU(N)$}{SU(N)}}
+\label{sec:gt-coupling}
+
+The central subtraction in \eqref{eq:gt-su} changes the fixed-lift chiral answer by
+\begin{equation}
+ \exp\left(\frac{an^2}{2N^2}\right)
+ =\exp\left(\frac{an}{2N^2}+\frac{an(n-1)}{2N^2}\right).
+\end{equation}
+The two pieces have the Gross--Taylor interpretation of a collapsed handle and an orientation-preserving tube. Their pointlike nature matters: they are generalized singularities, beyond smooth ordinary covers with simple branch points. The algebraic correction follows from removing the central energy; the full singularity interpretation uses additional geometric input.
+
+A second issue arises when both orientations are included. For finite diagrams $R,S$ of sizes $n,m$, sufficiently large $N$ admits a composite $R\bar S$. The sourced highest-weight formula is
+\begin{equation}\label{eq:gt-composite}
+ C_{{\rm GT},SU}(R\bar S)
+   =C_{{\rm GT},SU}(R)+C_{{\rm GT},SU}(S)+\frac{2nm}{N}.
+\end{equation}
+It produces the extra factor $e^{-anm/N^2}$, so independent multiplication of the two chiral Boltzmann factors misses a coupling. We use this general formula as an imported representation result and independently reconstruct its smallest example.
+
+Take $R=S=[1]$. The tensor product of a fundamental and antifundamental consists of a singlet and the adjoint, so $D_{\rm adj}=N^2-1$. The adjoint action on traceless matrices is $X\mapsto[T^a,X]$. Generator completeness gives
+\begin{equation}
+ \sum_aT^aXT^a=\frac12\left(\Tr X\,I-\frac XN\right),\qquad
+ \sum_a[T^a,[T^a,X]]=
+ 2\frac{N^2-1}{2N}X+\frac XN=NX.
+\end{equation}
+Thus $C_{{\rm book},\rm adj}=N$ and $C_{{\rm GT},\rm adj}=2N$. The fundamental and antifundamental each have $C_{{\rm GT},f}=N-1/N$. Their difference is
+\begin{equation}
+ C_{{\rm GT},\rm adj}-2C_{{\rm GT},f}=\frac2N.
+\end{equation}
+The actual adjoint contribution and the product of separate contributions are consequently
+\begin{align}
+ W_{\rm adj}&=(N^2-1)^\chi e^{-a},\\
+ W_fW_{\bar f}&=N^{2\chi}e^{-a(1-N^{-2})},\\
+ \frac{W_{\rm adj}}{W_fW_{\bar f}}
+   &=(1-N^{-2})^\chi e^{-a/N^2}.
+ \label{eq:gt-adjoint}
+\end{align}
+On a torus the dimension ratio is one but the Casimir ratio remains $e^{-a/N^2}$. On a sphere the dimension ratio is $(1-N^{-2})^2$ as well. This separates the energy coupling from the multiplicity coupling; a torus test alone would miss the latter. It is a representation-by-representation witness, rather than an assertion that the entire tensor product is only the adjoint.
+
+\begin{figure}[tb]
+\centering
+\begin{tikzpicture}[>=Stealth]
+\draw[thick,blue] (-3,.7)--(3,.7);\draw[thick,red] (-3,-.7)--(3,-.7);
+\draw[->,blue,thick] (-2,.7)--(-.6,.7);\draw[<-,red,thick] (-2,-.7)--(-.6,-.7);
+\draw[thick] (0,.7).. controls (-.5,.2) and (-.5,-.2)..(0,-.7);
+\draw[thick] (.25,.7).. controls (.75,.2) and (.75,-.2)..(.25,-.7);
+\node[right] at (3,.7) {$R$};\node[right] at (3,-.7) {$\bar S$};
+\node at (0,1.35) {opposite orientations};\node at (0,-1.4) {$e^{-anm/N^2}=1-anm/N^2+\cdots$};
+\end{tikzpicture}
+\caption{Pointlike coupling of opposite orientations. The joining neck is a schematic singular tube, with leading signed coupling $-anm/N^2$ from \eqref{eq:gt-composite}; it is not a smooth simple-branch covering. For the adjoint witness the additional dimension ratio is $(1-N^{-2})^\chi$. This illustration does not construct the general coupled-$\Omega$ theory.}
+\label{fig:gt-coupling}
+\end{figure}
+
+Neither the chiral $SU(N)$ factor nor the adjoint witness completes the full theory by itself. The simply connected global form of $SU(N)$ has determinant-column identifications, and its two orientations interact. The full $U(N)$ theory also contains nonpolynomial highest weights. These facts prevent identifying a pair of independent polynomial sums with the unrestricted compact-group answer.
+
+\section{The density cap and the direction of the dictionary}
+\label{sec:gt-domain}
+
+The fixed-degree identity is exact on its stated finite-rank domain. Summing every degree before taking large $N$ asks a different question. The full $U(N)$ theory on a sphere gives a controlled way to see why the distinction matters. We use the Douglas--Kazakov variational description as input and examine the admissibility of its weak saddle.
+
+Ordered integral weights imply a density cap. For example define shifted weights $h_i=(m_i+N-i)/N$, up to an irrelevant uniform translation of their center. Then
+\begin{equation}
+ h_i-h_{i+1}=\frac{m_i-m_{i+1}+1}{N}\geq\frac1N.
+\end{equation}
+A small interval $dh$ can contain at most $N\,dh$ weights. The normalized continuum density therefore obeys
+\begin{equation}\label{eq:gt-cap}
+ 0\leq\rho(h)\leq1,\qquad\int\rho(h)\,dh=1.
+\end{equation}
+The upper bound is a remnant of integral representation data, not a restriction invented for the continuum approximation.
+
+Ignoring the cap in the Gaussian variational problem gives the centered semicircle
+\begin{equation}\label{eq:gt-semicircle}
+ \rho_{\rm weak}(h)=\frac{a}{2\pi}\sqrt{\frac4a-h^2},\qquad
+ |h|\leq\frac2{\sqrt a}.
+\end{equation}
+To normalize it, set $R=2/\sqrt a$. The integral of $\sqrt{R^2-h^2}$ from $-R$ to $R$ is the area of a half-disk, $\pi R^2/2$. Hence
+\begin{equation}
+ \int\rho_{\rm weak}\,dh=\frac{a}{2\pi}\frac{\pi}{2}\frac4a=1,
+ \qquad \rho_{\rm weak}(0)=\frac{\sqrt a}{\pi}.
+\end{equation}
+Its maximum first reaches one at $a=\pi^2$. At $a=4\pi^2$ the same unconstrained expression has peak two and cannot describe allowed weights. This calculation derives the admissibility boundary of the weak saddle. The saturated solution and its free-energy comparison are additional work; the third-order Douglas--Kazakov transition at $a=\pi^2$ is a sourced result, not a consequence of the peak calculation alone.
+
+\begin{figure}[tb]
+\centering
+\begin{tikzpicture}[x=2cm,y=1.5cm,>=Stealth]
+\draw[->] (-1.7,0)--(1.8,0) node[right] {$h$};\draw[->] (0,0)--(0,1.7) node[above] {$\rho$};
+\draw[dashed] (-1.6,1)--(1.6,1) node[right] {cap $1$};
+\draw[blue,thick,domain=-1.414:1.414,samples=70] plot (\x,{.7071*sqrt(max(0,1-\x*\x/2))});
+\draw[teal,thick,domain=-1:1,samples=70] plot (\x,{sqrt(max(0,1-\x*\x))});
+\draw[red,thick,domain=-.707:.707,samples=70] plot (\x,{1.4142*sqrt(max(0,1-2*\x*\x))});
+\node[blue] at (-1.1,1.5) {$a=\pi^2/2$};\node[teal] at (1.1,.75) {$a=\pi^2$};\node[red] at (.9,1.5) {$a=2\pi^2$};
+\end{tikzpicture}
+\caption{The unsaturated semicircle and the integer-weight cap. Horizontal coordinates are in units $2/\pi$, so the critical support ends at $h=\pm2/\pi$ in physical units. Curves are \eqref{eq:gt-semicircle} at the three indicated areas; the red continuation violates the cap and is not the strong-phase density. No saturated saddle is drawn.}
+\label{fig:gt-cap}
+\end{figure}
+
+The same distinction organizes the entire chapter. At fixed $n$ the electric sum and the finite group-algebra expression are equal. Expanding at fixed degree and branch order gives powers of $1/N$ with geometric meanings where the resolved monodromy data suffice. The unrestricted degree sum, a uniform all-area large-$N$ limit and a nonperturbative string definition each require further control. The forbidden-rank inverse and the inadmissible semicircle defeat particular naive extrapolations; they do not exclude every possible resummation or completion.
+
+Returning to Chapter XVIII.1, the direction of explanation has changed. There a controlled worldsheet sector supplied target fields and interactions. Here electric energies and representation multiplicities supplied sheets, branch points and symmetry weights. The result is an explicit reverse dictionary for selected QFT data. It teaches which structures a string description must reproduce, while keeping the independent definition of the QFT visible.
+
+\input{reading_guide.tex}
+
+\section*{Written exercises}
+\label{nav:unified:022}
+\addcontentsline{toc}{section}{Written exercises}
+The separate worked solutions use the same trace convention and global groups. In Questions 3--4, $Q$ records degree after extracting $e^{-na/2}$.
+\begin{enumerate}
+\item Derive the cylinder energy at circumference $L$ from the electric kinetic term and compare the two actions to obtain the coupling conversion. For $U(1)$, identify the terms lost by retaining only nonnegative highest weights.
+\item Compute $D$, $C_{\rm book}$ and $C_{\rm GT}$ for the fundamental, $\operatorname{Sym}^2$ and $\wedge^2$ of $U(N)$ and their $SU(N)$ restrictions. Evaluate $N=3$, explain the central charge subtraction, and give the minimum rank of existence, including determinant representations.
+\item In $\mathbb Q(N)[S_2]$ form $\Omega_2,T_2,H_2$. Derive the degree-two sphere and torus expressions by extracting the identity coefficient, tracking both factorials and the branch sign. Find the first sphere error if $\Omega_2$ is replaced by $e$.
+\item Enumerate the commuting $S_2$ pairs and their transitive subset. Recover the zero-branch total and connected weights. Add two simple branch points, include the branch factorial, and determine the connected covering genus.
+\item Invert $\Omega_2$ through order $N^{-3}$. Explain its positive-rank singularity using the absent $U(1)$ wedge representation. Why does the full positive-area $U(1)$ heat kernel remain finite? Show with two equal transpositions what a net inverse-point permutation can forget.
+\item In simply connected $SU(N)$ compare the actual adjoint term with the product of fundamental and antifundamental terms, on torus and sphere. Reconstruct the adjoint dimension and Casimir. Separate the missing energy and dimension factors, and state what remains beyond this witness.
+\item Normalize \eqref{eq:gt-semicircle}, determine its maximum and cap threshold, and derive the cap from ordered integral weights. Explain why the fixed-degree identity survives an inadmissible global saddle. Does this calculation determine the order of the transition?
+\end{enumerate}
+
+\section*{Sources and scope}
+\label{nav:unified:023}
+\addcontentsline{toc}{section}{Sources and scope}
+\noindent\textcolor{RoyalBlue}{\S\ref{sec:gt-heat}.}
+The compact-group heat-kernel formula, action conversion and signed-weight distinction are mathematical statements under heat-kernel quantization, normalized Haar measure, zero theta angle and the stated counterterms. \textcite{GrossTaylor1993QCD}, equations (1.1)--(1.2), supplies the selected QFT input; sewing and the action comparison are displayed above. Full $U(N)$ integral weights appear in \textcite{DouglasKazakov1993}, equations (4)--(8). These are not physical-worldsheet derivations. \ec{MATH}
+
+\noindent\textcolor{RoyalBlue}{\S\ref{sec:gt-young}--\ref{sec:gt-algebra}.}
+Dimension, Casimir and central-algebra identities hold on the specified polynomial and stable-rank domains. Sources are \textcite{GrossTaylor1993QCD}, equations (2.1)--(2.3) and appendix, and \textcite{GrossTaylor1993Twists}, equations (2.1)--(2.4), (2.13)--(2.24). The eigenvalue calculation proves the fixed-degree identity with the $U(N)$ Casimir; the full infinite representation sum is a distinct object. Orbit--stabilizer and Riemann--Hurwitz establish the weights of resolved ordinary covers, with the counting interpretation in the first paper, section 3, and the second, equations (2.25)--(2.27). \ec{MATH}
+
+\noindent\textcolor{RoyalBlue}{\S\ref{sec:gt-connected}--\ref{sec:gt-omega}.}
+The sphere and torus examples are direct two-diagram and group-algebra calculations. Connectedness is derived for multiplicative ordinary-cover weights and explicitly enumerated on the torus. Formal inverse-$\Omega$ points require internal twist and singularity data; see \textcite{GrossTaylor1993Twists}, equations (2.18)--(2.28). The fixed-degree higher-genus identity does not supply a generalized connected-cover algorithm. \ec{MATH}
+
+\noindent\textcolor{RoyalBlue}{\S\ref{sec:gt-coupling}.}
+The central $SU(N)$ correction is derived at a fixed Young lift with $N>n$. The collapsed-handle/tube reading uses \textcite{GrossTaylor1993Twists}, equations (2.11), (2.24), (2.27). The general composite Casimir is imported from \textcite{GrossTaylor1993QCD}, equations (2.6)--(2.10); the adjoint obstruction is separately reconstructed. General coupled-$\Omega$ calculus, discussed in the second paper, section 3, is not derived here. \ec{MATH}
+
+\noindent\textcolor{RoyalBlue}{\S\ref{sec:gt-domain}.}
+The full $U(N)$ sphere variational framework and weak saddle are imported from \textcite{DouglasKazakov1993}, equations (7)--(25). The normalization, density cap and admissibility threshold are derived above. The third-order transition uses that paper's saturated-phase analysis, equations (38)--(40), and is source-bound rather than independently computed. \ec{MATH}
+
+The finite examples compare Weyl and hook dimensions, normalized-generator tensor Casimirs, representation and permutation coefficients, and torus transitivity. Aggregate coefficients alone leave the topology of individual monodromy words undetermined. A physical-string action, all-rank or all-area equivalence and a nonperturbative completion require additional arguments.

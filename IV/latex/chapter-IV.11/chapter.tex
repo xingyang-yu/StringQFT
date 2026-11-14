@@ -1,0 +1,673 @@
+\chapter{Mirror symmetry}
+\label{FI-III-11-chapter}
+
+\section{Which mirror dictionary}
+\label{FI-III-11-opening}
+
+A closed string on a circle has two ways to carry an integral charge. It can move around the circle, or it can wind around it. Exchanging these charges turns a small circle into a large one. Once the circle belongs to a supersymmetric torus, the same operation changes which target-space variables appear complex to one chirality of the worldsheet theory. A transformation that began as radius inversion can therefore exchange complex structure with K\"ahler structure. This is the most direct physical entry into mirror symmetry.
+
+The word mirror also appears in calculations that compare much less, or demand much more. An equality of protected rings compares selected observables after a topological twist. A categorical statement compares boundary objects, morphisms and their compositions. A full quantum-string equivalence would compare the complete theories, including the nonperturbative objects needed to interpret their branes. These comparisons have different hypotheses. Knowing one ring does not reconstruct the operator products of an untwisted theory, and knowing the topology of a torus does not supply a metric with three Killing vectors.
+
+We will follow two concrete routes. The first starts with a free supersymmetric torus. We keep the string length explicit, map its local operators, and interpret a flat connection on a smooth fiber as a point on its dual torus. A constant positive matrix then gives a complete local model in which the complex structure, K\"ahler form, normalized holomorphic volume form and fiberwise duality can all be calculated. The second route starts with the quantum twisted superpotential of a specified gauged linear sigma model. Its charge constraint produces a Laurent polynomial whose coefficient invariant and singular points we can determine exactly. The result of this second calculation is a curve in an algebraic torus.
+
+These routes meet at the geometric idea that a mirror can exchange position with flat-connection data, while quantum information changes the classical geometry. The original Strominger--Yau--Zaslow proposal gives this idea a global setting. Its global premise will be stated where we use it. The constant local model supplies a calculation of the smooth part; the Laurent example supplies an algebraic dictionary useful for later toric constructions. Neither calculation alone constructs a general quantum mirror.
+
+Chapter~2 supplies the Calabi--Yau geometry, Chapter~4 the toric charge relation and Chapter~6 the calibration condition. Volume~II, Chapter~3 supplies physical T-duality. The preceding chapter, Chapter~10, \emph{Fluxes and warping}, explains why a geometric background and a dynamical solution carry different information. That distinction remains useful here. Volume~V develops topological twists, periods, mirror computations and categories in their own domains.
+
+By the end of this chapter the reader should be able to distinguish the principal mirror statements, follow the free-field mirror map including its fermions and operators, construct the character torus with physical units, calculate and dualize a constant special-Lagrangian product, and recover the invariant and node condition of the conifold Laurent curve. The common misconception to avoid is that any one of these successful comparisons establishes every other version of mirror symmetry.
+
+\section{Free fields and chiral reflection}
+\label{FI-III-11-free}
+
+How can a radius inversion change the supersymmetric meaning of a complex coordinate? We first determine what the transformation does to the complete free fields. Let $X$ be a physical coordinate of period $2\pi R$, with $R>0$, and write $X=R\theta$, where $\theta$ has period $2\pi$. The string parameter $\alpha'>0$ has units of length squared. The Euclidean bosonic action, before including worldsheet fermions, is
+\begin{equation}\label{FI-III-11-action}
+ S_\theta=\frac{R^2}{4\pi\alpha'}\int_\Sigma d\theta\wedge *d\theta.
+\end{equation}
+The coefficient is dimensionless. In particular, replacing $R$ by its numerical value in string units without saying so would obscure the dual radius.
+
+A first-order form introduces a real one-form $b$ with the normalized action
+\begin{equation}\label{FI-III-11-first-order}
+ S_1=\frac{\alpha'}{4\pi R^2}\int_\Sigma b\wedge*b
+       +\frac{i}{2\pi}\int_\Sigma b\wedge d\theta.
+\end{equation}
+Gaussian elimination of $b$ gives \eqref{FI-III-11-action}. In the opposite order, integrating over the single-valued part of $\theta$ makes $b$ closed. The winding sectors of $\theta$ do more than impose closedness: their integral sum restricts the periods of $b$ to $2\pi\mathbb Z$. Thus $b=d\widetilde\theta$ locally, with $\widetilde\theta$ again an angle of period $2\pi$. Substitution yields
+\begin{equation}\label{FI-III-11-dual-action}
+ S_{\widetilde\theta}=\frac{\alpha'}{4\pi R^2}
+       \int_\Sigma d\widetilde\theta\wedge*d\widetilde\theta,
+ \qquad R'=\frac{\alpha'}{R}.
+\end{equation}
+The integral-period step is essential. A noncompact Lagrange multiplier would not reconstruct the compact dual theory. This is the global ingredient of the periodic Gaussian argument; its measure and string interpretation are the physical T-duality input from Volume~II, Chapter~3.
+
+For the positive momentum--winding exchange used here, the physical left- and right-moving momenta are
+\begin{equation}\label{FI-III-11-momenta}
+ p_L=\frac nR+\frac{wR}{\alpha'},\qquad
+ p_R=\frac nR-\frac{wR}{\alpha'},\qquad (n,w)\in\mathbb Z^2.
+\end{equation}
+Inserting $R'=\alpha'/R$, $n'=w$ and $w'=n$ gives
+\begin{equation}\label{FI-III-11-chiral-map}
+ p'_L=\frac{wR}{\alpha'}+\frac nR=p_L,\qquad
+ p'_R=\frac{wR}{\alpha'}-\frac nR=-p_R.
+\end{equation}
+The sum and difference of the chiral squares expose the two roles of the charges,
+\begin{equation}\label{FI-III-11-norms}
+ p_L^2+p_R^2=2\left(\frac{n^2}{R^2}+\frac{w^2R^2}{\alpha'^2}\right),
+ \qquad \frac{\alpha'}4(p_L^2-p_R^2)=nw.
+\end{equation}
+The first combination enters the energy; the signed second one enters level matching. Both survive the exchange. Equality of these two numbers is a useful check, but to identify a free conformal field theory we also need the map of local operators.
+
+Write $X=X_L+X_R$ after continuation to the usual chiral description. The field transformation is $X'_L=X_L$ and $X'_R=-X_R$ in the dualized direction. It preserves the chiral Gaussian contractions. A general lattice vertex has the form
+\begin{equation}\label{FI-III-11-vertex}
+ V_k=c_k:\!\exp\bigl(i p_L(k)X_L+i p_R(k)X_R\bigr)\!:\ ,
+ \qquad k=(n,w).
+\end{equation}
+Here $c_k$ is a lattice cocycle: its multiplication phases ensure the required mutual locality of the vertex operators. For a product of circles, the contraction part of an operator product is
+\begin{equation}\label{FI-III-11-ope}
+ V_k(z,\bar z)V_\ell(0)\sim
+ \epsilon(k,\ell)\,
+ z^{\alpha'p_L(k)\cdot p_L(\ell)/2}
+ \bar z^{\alpha'p_R(k)\cdot p_R(\ell)/2}V_{k+\ell}(0).
+\end{equation}
+Let $T$ exchange $n_1,w_1$ and leave the other charges fixed. Choose the dual cocycle by pullback,
+\begin{equation}\label{FI-III-11-cocycle}
+ \epsilon'(Tk,T\ell)=\epsilon(k,\ell),\qquad
+ \frac{\alpha'}2\bigl(p_L(k)\cdot p_L(\ell)-p_R(k)\cdot p_R(\ell)\bigr)
+ =n\cdot w_\ell+w\cdot n_\ell.
+\end{equation}
+Both contraction exponents and the integral locality pairing are preserved by the simultaneous reflection. Pullback also preserves the cocycle associativity condition. A different cocycle representative can introduce rephasing of individual operators; it does not change the operator algebra. Oscillator descendants follow by the same reflection of every right-moving derivative. Charge-conserving Gaussian multipoint functions then have the same pairwise factors. This explains why the free map is stronger than an accidental match of conformal weights.
+
+Supersymmetry forces the same transformation on the fermion in that real direction. For a flat complex torus with orthonormal real tangent labels $1,2$, choose the usual complex combinations. Then
+\begin{equation}\label{FI-III-11-fermions}
+ \begin{aligned}
+ &\psi_L^{\prime1}=\psi_L^1,\quad \psi_L^{\prime2}=\psi_L^2,\qquad \psi_R^{\prime1}=-\psi_R^1,\quad \psi_R^{\prime2}=\psi_R^2,\\
+ &\Psi_R'= -\overline{\Psi_R},\qquad \Psi_R=\psi_R^1+i\psi_R^2.
+ \end{aligned}
+\end{equation}
+Reflecting the boson without its fermion would fail to map the supercurrent. The real right-moving stress tensor and $\mathcal N=1$ supercurrent contain paired quadratic factors and remain invariant. The right-moving complex fermion number changes sign. Accordingly the two right-moving $\mathcal N=2$ supercurrents exchange, up to constant phases, while the left-moving pair remains fixed. Figure~\ref{FI-III-11-fig-reflection} displays this map before any geometric interpretation.
+
+\begin{figure}[H]\centering
+\input{chapter-IV.11/figures/chiral_reflection.tex}
+\caption{First-circle duality acts on the same state and its free fields. The right-moving first real boson and fermion both reflect, preserving their real supercurrent and reversing the complex right-moving charge. The second real direction is a spectator. The charge map is integral and the cocycle is pulled back along it.}
+\label{FI-III-11-fig-reflection}
+\end{figure}
+
+In supersymmetry language this is the mirror automorphism: it conjugates one chiral set of supercharges and exchanges vector and axial R-symmetries. A chiral multiplet becomes twisted chiral under this identification. There is a useful independent Gaussian derivation on a cylinder. In the source normalization where the radius is dimensionless, let $r=R/\sqrt{\alpha'}$. Introduce a real superfield $B_{\rm s}$ and a twisted chiral field $\Theta$ with D-term
+\begin{equation}\label{FI-III-11-superspace}
+ \mathcal L_1=\int d^4\vartheta\left[
+ \frac{r^2}{4}B_{\rm s}^2-\frac12(\Theta+\overline\Theta)B_{\rm s}\right].
+\end{equation}
+The symbol $B_{\rm s}$ here is an auxiliary superfield, not the target two-form. Integrating out $\Theta$ imposes the superspace constraints solved locally by $B_{\rm s}=\Phi+\overline\Phi$ for a chiral $\Phi$. Up to D-terms integrating to zero, this gives
+\begin{equation}\label{FI-III-11-chiral-D}
+ \mathcal L=\int d^4\vartheta\,\frac{r^2}{2}\Phi\overline\Phi.
+\end{equation}
+Eliminating $B_{\rm s}$ first instead gives $B_{\rm s}=(\Theta+\overline\Theta)/r^2$ and
+\begin{equation}\label{FI-III-11-twisted-D}
+ \widetilde{\mathcal L}
+ =\int d^4\vartheta\left[-\frac{(\Theta+\overline\Theta)^2}{4r^2}\right]
+ =\int d^4\vartheta\left[-\frac{\Theta\overline\Theta}{2r^2}\right].
+\end{equation}
+The sign is the source superspace convention for a twisted chiral kinetic term, not a negative physical target metric. Writing $\Phi|=u+i\theta$ and $\Theta|=\eta+i\widetilde\theta$, the real-field relation reads $\eta=r^2u$. The physical target metric, with units restored, is
+\begin{equation}\label{FI-III-11-spectator}
+ d\widetilde s^2=\alpha' r^{-2}(d\eta^2+d\widetilde\theta^2)
+ =R^2du^2+\frac{\alpha'^2}{R^2}d\widetilde\theta^2.
+\end{equation}
+Angular duality leaves the spectator radial coefficient unchanged. We use this superspace derivation rather than infer a component identity from an ambiguous printed line; the precise source discrepancy is recorded in Status and sources.
+
+For a numerical state that will also test the geometric dictionary, fix a length unit and take $\alpha'=6$, radii $(R_1,R_2)=(4,3)$ and charges $n=(2,-1)$, $w=(-3,2)$. Applying \eqref{FI-III-11-momenta} separately to both circles gives
+\begin{equation}\label{FI-III-11-state-original}
+ p_L=\left(\frac24-\frac{3\cdot4}{6},-\frac13+\frac{2\cdot3}{6}\right)
+ =\left(-\frac32,\frac23\right),\qquad
+ p_R=\left(\frac52,-\frac43\right).
+\end{equation}
+First-circle duality sends the full state to
+\begin{equation}\label{FI-III-11-state-dual}
+ R'=\left(\frac32,3\right),\quad n'=(-3,-1),\quad w'=(2,2),
+ \quad p_L'=\left(-\frac32,\frac23\right),\quad
+ p_R'=\left(-\frac52,-\frac43\right).
+\end{equation}
+For instance $p'_{R,1}=(-3)/(3/2)-2(3/2)/6=-5/2$. The second component has not reflected. The zero-mode contributions to the two conformal weights are
+\begin{equation}\label{FI-III-11-weights}
+ h_0=\frac64\left(\frac94+\frac49\right)=\frac{97}{24},\qquad
+ \bar h_0=\frac64\left(\frac{25}{4}+\frac{16}{9}\right)=\frac{289}{24},
+ \qquad h_0-\bar h_0=-8=n\cdot w.
+\end{equation}
+Oscillator levels and the relevant sector complete the physical-state condition; this example need not be a level-matched oscillator ground state. A second application restores the radii, charges, reflected oscillators and fermions. With the cocycle choices transported consistently, it restores the free operator algebra as well. The sourced spin-structure and GSO map is still needed to embed this free statement into a chosen string theory.
+
+The physical conclusion is now precise. The free supersymmetric torus realizes a mirror automorphism through a field transformation, with the global winding sum supplying the compact dual coordinate. The important pitfall is to replace that argument by weight matching alone. Volume~V, Chapter~1 will retain selected observables under a twist; here we have first identified the untwisted free fields whose complex supersymmetry is exchanged.
+
+\section{Complex structure and dual positions}
+\label{FI-III-11-moduli}
+
+What geometric quantities are exchanged by the first-circle map, and where does a flat connection go? Begin with a rectangular two-torus, vanishing target $B$ field and positive radii. With the first period chosen to be real, its complex coordinate and periods are
+\begin{equation}\label{FI-III-11-periods}
+ z=R_1\theta_1+iR_2\theta_2,\qquad
+ z\sim z+2\pi R_1\sim z+2\pi iR_2.
+\end{equation}
+Dividing the second period by the first defines its complex structure. The K\"ahler coordinate on this slice follows from the dimensionless area in the book normalization,
+\begin{equation}\label{FI-III-11-tau-rho}
+ \tau=i\frac{R_2}{R_1},\qquad
+ J=R_1R_2\,d\theta_1\wedge d\theta_2,\qquad
+ \rho=\frac{i}{4\pi^2\alpha'}\int_{T^2}J
+ =i\frac{R_1R_2}{\alpha'}.
+\end{equation}
+Thus $\rho$ is the book complexified K\"ahler period for this $B=0$ torus. The factor $4\pi^2$ comes from integrating both angles. A radius has units of length whereas both $\tau$ and $\rho$ are dimensionless.
+
+Dualize the first circle and retain the same positive angular periods in the dual geometry. Then
+\begin{equation}\label{FI-III-11-exchange}
+ \tau'=i\frac{R_2}{\alpha'/R_1}=i\frac{R_1R_2}{\alpha'}=\rho,
+ \qquad
+ \rho'=i\frac{(\alpha'/R_1)R_2}{\alpha'}=i\frac{R_2}{R_1}=\tau.
+\end{equation}
+This is the geometric meaning of the supersymmetry conjugation in the preceding section. It compares a shape parameter with an area parameter in different sigma models. It does not identify the two metrics on the same target. The declared first period matters: a commonly used source chart divides by the second period and implements the analogous exchange by dualizing the second circle. Its denominator cannot be copied into \eqref{FI-III-11-exchange} while keeping our first-circle map.
+
+In the nonunit example above the calculation becomes
+\begin{equation}\label{FI-III-11-moduli-example}
+ (\tau,\rho)=\left(\frac{3i}{4},2i\right),\qquad
+ (\tau',\rho')=\left(2i,\frac{3i}{4}\right),\qquad
+ \int J=48\pi^2,\quad \int J'=18\pi^2.
+\end{equation}
+The areas differ, but after dividing by $4\pi^2\alpha'=24\pi^2$ they give $2$ and $3/4$, exactly the imaginary parts of $\rho$ and $\rho'$. This is also a check on the units and period convention. We have derived the exchange only for the rectangular $B=0$ slice. A tilted metric or a nonzero two-form needs the more general torus dictionary of Volume~II, Chapter~3.
+
+The next geometric question concerns the degrees of freedom that become positions. Let $L$ be an actually realized smooth $T^3$, with fixed oriented cycles $\gamma_i$ and angular coordinates $\theta_i$ of period $2\pi$. On a trivial line bundle take a flat unitary connection in the real-potential convention
+\begin{equation}\label{FI-III-11-connection}
+ A=\sum_{i=1}^3 a_i\,d\theta_i,\qquad
+ F=dA=0,\qquad
+ \operatorname{Hol}_{\gamma_i}(A)=\exp(2\pi i a_i).
+\end{equation}
+A large gauge transformation generated by an integral character changes $a_i$ by an integer. For a general integral cycle $k_1\gamma_1+k_2\gamma_2+k_3\gamma_3$, multiplicativity of holonomy gives
+\begin{equation}\label{FI-III-11-character}
+ \chi_a(k)=\exp(2\pi i\, k\cdot a),\qquad
+ a\in\mathbb R^3/\mathbb Z^3,\qquad
+ \widehat L=\operatorname{Hom}(H_1(L,\mathbb Z),U(1))\simeq T^3.
+\end{equation}
+This construction is the character torus. The group $H_1(L,\mathbb Z)=\mathbb Z^3$, its generator basis and the flat unitary hypothesis are doing the work. A statement that $b_1=3$ alone would retain only the rank of the free part; it would not prove that an arbitrary three-cycle is a torus or eliminate torsion sectors. In this example the trivial-bundle assumption and the topology of $T^3$ keep those extra questions absent.
+
+The mathematical classification \eqref{FI-III-11-character} gives a torus without fixing its physical radii. To supply those, use the local isometric T-duality identification and choose positive dual angles. For a product fiber with physical radii $R_i$, it reads
+\begin{equation}\label{FI-III-11-position}
+ R_i'=\frac{\alpha'}{R_i},\qquad
+ \frac{\widetilde\theta_i}{2\pi}=a_i\pmod{\mathbb Z},\qquad
+ \widetilde X_i=R_i'\widetilde\theta_i
+ =2\pi R_i'(a_i\bmod1)\pmod{2\pi R_i'}.
+\end{equation}
+The source boundary-coordinate comparison can be checked in physical coordinates: $A_{X_i}=a_i/R_i$ and the positive endpoint map is $\widetilde X_i=2\pi\alpha' A_{X_i}$. It gives exactly \eqref{FI-III-11-position}. A negative-potential convention reverses the corresponding angle. Once the potential sign and circle orientation have been fixed, that reversal is a translation of conventions rather than a missing physical minus sign.
+
+For $\alpha'=6$ and original radii $(4,3,5)$, take $a=(1/3,-2/5,7/6)$. Reducing each entry modulo the integral lattice gives
+\begin{equation}\label{FI-III-11-hol-example}
+ a\bmod1=\left(\frac13,\frac35,\frac16\right),\qquad
+ R'=\left(\frac32,2,\frac65\right),\qquad
+ \frac{\widetilde X}{2\pi}=\left(\frac12,\frac65,\frac15\right).
+\end{equation}
+For example $-2/5+1=3/5$, so the second physical position divided by $2\pi$ is $2(3/5)=6/5$. The third is $(6/5)(1/6)=1/5$. All three are in their fundamental physical intervals $[0,R_i')$. The positions are positive in the chosen orientation even when the initial representative of a holonomy parameter was negative.
+
+One can check the same point without any radius. A cycle with $k=(2,-1,3)$ measures
+\begin{equation}\label{FI-III-11-character-example}
+ k\cdot a=\frac23+\frac25+\frac72=\frac{137}{30},\qquad
+ k\cdot(a\bmod1)=\frac23-\frac35+\frac12=\frac{17}{30}.
+\end{equation}
+The difference is $4$, and the two holonomies are identical. This calculation explains why one must reduce angles modulo integers rather than regard $a_i$ as unrestricted physical positions. It also checks all three components of the character simultaneously. Figure~\ref{FI-III-11-fig-characters} places the reduced fractions alongside their circumferences.
+
+\begin{figure}[H]\centering
+\input{chapter-IV.11/figures/dual_characters.tex}
+\caption{Three factors of the character torus in the nonunit example. Each circle is parametrized counterclockwise from the marked origin by $\widetilde\theta_i/(2\pi)$. Blue points represent the reduced fractions. The physical circumference is $2\pi R_i'$, so equal angular fractions on unequal circles would still represent unequal physical distances. The circles are shown at a common drawing radius to keep the fractional coordinates legible.}
+\label{FI-III-11-fig-characters}
+\end{figure}
+
+A flat connection therefore supplies precisely the extra angular coordinates needed to accompany deformations of a smooth fiber. The geometric group calculation and the physical position map are separate statements: the first classifies flat line systems, while the second uses T-duality. This is the local ingredient of the SYZ picture. Chapter~6 supplies the condition selecting special-Lagrangian fibers, which we now realize in a metric. Volume~V, Chapter~6 will ask for the additional boundary operations required for a categorical comparison; a point of $\widehat L$ by itself does not give that category or a brane spectrum.
+
+\section{A special Lagrangian product}
+\label{FI-III-11-geometry}
+
+What must a smooth fiber satisfy before its flat connections can be used in the mirror picture? The fiber must first be Lagrangian, and its holomorphic volume form must have a constant phase relative to its metric volume. We can build a local geometry in which both assertions can be derived in full. This will also fix the normalization needed to speak about a calibration rather than just a complex period.
+
+Let $U\subset\mathbb R^3$ be an open base patch. Its coordinates $x_i$ and the fiber angles $\theta_i\in\mathbb R/(2\pi\mathbb Z)$ are dimensionless. Choose a constant real symmetric positive-definite matrix $H$. The product metric is
+\begin{equation}\label{FI-III-11-product-metric}
+ ds^2=\alpha'\left(dx^T H\,dx+d\theta^T H^{-1}d\theta\right),
+ \qquad B=0.
+\end{equation}
+Constancy makes this a flat local metric with genuine fiber isometries. Positive definiteness gives a positive length for every nonzero real tangent vector and permits the inverse and positive square root of $H$. No metric equation or global existence assertion is hidden in the choice: we are constructing this particular local product.
+
+The complex coordinates and Hermitian coefficient in the book convention are
+\begin{equation}\label{FI-III-11-complex}
+ z=x+iH^{-1}\theta,\qquad
+ g_{a\bar b}=\frac{\alpha'}2H_{ab},\qquad
+ ds^2=2g_{a\bar b}\,dz^a d\bar z^b.
+\end{equation}
+To verify this directly, expand $dz=dx+iH^{-1}d\theta$. Symmetry of $H$ cancels the imaginary cross terms in the metric, leaving $\alpha'H$ on the base and $\alpha'H^{-1}$ on the fiber. The same expansion for the K\"ahler form gives
+\begin{equation}\label{FI-III-11-kahler}
+ J=i\frac{\alpha'}2H_{ab}\,dz^a\wedge d\bar z^b
+   =\alpha'\sum_{i=1}^3dx_i\wedge d\theta_i,\qquad dJ=0.
+\end{equation}
+The factor $1/2$ in $g$ matters. Doubling $g$ would double both the metric and $J$ and spoil the volume normalization below. On a fiber $L_{x_0}$ with $x=x_0$, every $dx_i$ pulls back to zero; hence $J|_{L_{x_0}}=0$.
+
+The metric volume also fixes the magnitude of the holomorphic three-form. Introduce orthonormal real coframes
+\begin{equation}\label{FI-III-11-coframe}
+ e=\sqrt{\alpha'}\,H^{1/2}dx,\qquad
+ f=\sqrt{\alpha'}\,H^{-1/2}d\theta,\qquad
+ ds^2=e^Te+f^Tf.
+\end{equation}
+Since $e+if=\sqrt{\alpha'}H^{1/2}dz$, the unit-normalized form is
+\begin{equation}\label{FI-III-11-omega}
+ \Omega_{\rm unit}=\bigwedge_{i=1}^3(e^i+if^i)
+   =\alpha'^{3/2}\sqrt{\det H}\,dz^1\wedge dz^2\wedge dz^3.
+\end{equation}
+For this constant geometry the form is closed. Its normalization can also be checked against the oriented ambient volume,
+\begin{equation}\label{FI-III-11-omega-norm}
+ \frac{i}{8}\Omega_{\rm unit}\wedge\overline{\Omega}_{\rm unit}
+ =\frac{J^3}{3!}.
+\end{equation}
+This identity uses the orientation determined by $J^3$. It is a statement about the metric normalization of a differential form, not about the arbitrary holomorphic scale of a period vector.
+
+Orient the fiber by $d\theta_1\wedge d\theta_2\wedge d\theta_3>0$. Its tangent Gram matrix and positive volume form are
+\begin{equation}\label{FI-III-11-gram}
+ K_{ij}=\langle\partial_{\theta_i},\partial_{\theta_j}\rangle
+ =\alpha'(H^{-1})_{ij},\qquad
+ \operatorname{vol}_L=\frac{\alpha'^{3/2}}{\sqrt{\det H}}\,d\theta_1\wedge d\theta_2\wedge d\theta_3.
+\end{equation}
+On this fiber, $dz=iH^{-1}d\theta$. Taking its determinant gives
+\begin{equation}\label{FI-III-11-fiber-phase}
+ \Omega_{\rm unit}|_L
+ =\alpha'^{3/2}\sqrt{\det H}\,i^3\det(H^{-1})\,d\theta_1\wedge d\theta_2\wedge d\theta_3
+ =-i\,\operatorname{vol}_L.
+\end{equation}
+Thus the phase of this positively oriented fiber is $-\pi/2$, and
+\begin{equation}\label{FI-III-11-calibration}
+ \phi_{-\pi/2}=\operatorname{Re}(i\Omega_{\rm unit}),\qquad
+ \phi_{-\pi/2}|_L=\operatorname{vol}_L.
+\end{equation}
+A real rescaling of $\Omega$ would leave the Lagrangian condition unchanged but would alter this equality. The phase and the normalization have different jobs.
+
+For completeness, the flat local comass bound follows directly in the coframe \eqref{FI-III-11-coframe}. For an oriented orthonormal real three-frame $v_j$, form the complex matrix $Z_{ij}=(e^i+if^i)(v_j)$. Each column has complex norm one. Hadamard's determinant inequality then gives $|\det Z|\leq1$, so $\operatorname{Re}(i\Omega_{\rm unit})$ evaluates to at most one on that frame. Together with closedness, this proves that the displayed form is a calibration on the patch. Chapter~6 states the geometric minimization theorem: an existing compact calibrated cycle minimizes ordinary volume in its real homology class, under the stated metric and closedness hypotheses. We are not constructing every representative of that class or deriving its quantum BPS spectrum.
+
+Now choose the genuinely mixed example
+\begin{equation}\label{FI-III-11-H}
+ H=\begin{pmatrix}4&1&0\\1&3&1\\0&1&2\end{pmatrix},\qquad
+ \alpha'=6.
+\end{equation}
+The leading principal minors are $4$, $4\cdot3-1=11$ and
+\begin{equation}\label{FI-III-11-determinant}
+ \det H=4(3\cdot2-1)-1(1\cdot2-0)=20-2=18.
+\end{equation}
+All are positive, so Sylvester's criterion establishes positive definiteness. The cofactor matrix is
+\begin{equation}\label{FI-III-11-cofactors}
+ \operatorname{cof}(H)=
+ \begin{pmatrix}5&-2&1\\-2&8&-4\\1&-4&11\end{pmatrix},\qquad
+ H^{-1}=\frac1{18}\begin{pmatrix}5&-2&1\\-2&8&-4\\1&-4&11\end{pmatrix}.
+\end{equation}
+For example the $(1,3)$ cofactor comes from $\det\left(\begin{smallmatrix}1&3\\0&1\end{smallmatrix}\right)=1$; the $(2,3)$ cofactor carries the minus sign and gives $-4$. These are the offdiagonal terms that a diagonal-radius intuition would miss.
+
+Multiplication verifies the inverse without relying on a list of entries. The first row of $H\operatorname{cof}(H)$ is $(20-2,-8+8,4-4)=(18,0,0)$. The remaining rows are
+\begin{equation}\label{FI-III-11-inverse-check}
+ (5-6+1,-2+24-4,1-12+11)=(0,18,0),\qquad
+ (-2+2,8-8,-4+22)=(0,0,18).
+\end{equation}
+Dividing by $18$ gives the identity. All entries of the fiber metric are therefore constrained by one geometric inverse relation, rather than chosen independently.
+
+The physical base and fiber blocks, and the Hermitian coefficient, are
+\begin{equation}\label{FI-III-11-blocks-original}
+ G_B=\begin{pmatrix}24&6&0\\6&18&6\\0&6&12\end{pmatrix},\qquad
+ G_F=\begin{pmatrix}5/3&-2/3&1/3\\-2/3&8/3&-4/3\\1/3&-4/3&11/3\end{pmatrix},
+ \qquad g=3H.
+\end{equation}
+As a direct tangent-vector check, $v=(1,2,-1)$ satisfies $\operatorname{cof}(H)v=(0,18,-18)$, and hence
+\begin{equation}\label{FI-III-11-mixed-length}
+ v^T G_Fv=\frac13(0+36+18)=18.
+\end{equation}
+Keeping only diagonal entries would instead give $5/3+4(8/3)+11/3=16$. The mixed terms affect a measurable length, not just the appearance of the matrix. The same issue will matter when we invert the fiber metric.
+
+The complex coordinates in this example display the mixing explicitly,
+\begin{equation}\label{FI-III-11-z-example}
+ \begin{aligned}
+ z^1&=x_1+\frac{i}{18}(5\theta_1-2\theta_2+\theta_3),\\
+ z^2&=x_2+\frac{i}{18}(-2\theta_1+8\theta_2-4\theta_3),\\
+ z^3&=x_3+\frac{i}{18}(\theta_1-4\theta_2+11\theta_3).
+ \end{aligned}
+\end{equation}
+Finally $\det G_F=6^3/18=12$, so $\sqrt{\det G_F}=2\sqrt3$ and $\operatorname{Vol}(L)=(2\pi)^3\,2\sqrt3$. Meanwhile the coefficient of $dz^1\wedge dz^2\wedge dz^3$ in $\Omega_{\rm unit}$ is $6^{3/2}\sqrt{18}=36\sqrt3$. On the fiber its determinant factor is $-i/18$, giving $-2i\sqrt3$ times the angular volume form, exactly as in \eqref{FI-III-11-fiber-phase}. Figure~\ref{FI-III-11-fig-phase} shows the corresponding normalized tangent plane.
+
+\begin{figure}[H]\centering
+\input{chapter-IV.11/figures/fiber_phase.tex}
+\caption{In the normalized coframes the fiber has $e=0$ and positive ordered tangent directions $f_1,f_2,f_3$. Each complex one-form restricts to $if_i$, so their product has phase $i^3=-i$. The three displayed planes are tangent-space factors after orthonormalization, not a claim that the integral fiber lattice diagonalizes in that frame. The actual angular Gram matrix remains $6H^{-1}$.}
+\label{FI-III-11-fig-phase}
+\end{figure}
+
+The calculation makes the special-Lagrangian condition concrete: vanishing $J$ selects the tangent type, while the normalized $\Omega$ fixes the signed phase relative to positive volume. A varying or arbitrarily rescaled form would require fresh closure and normalization checks. The pitfall is to read a complex determinant as an energy or a calibration before comparing it with the full Gram volume. With that comparison completed, we can ask what isometric fiberwise duality does to this same geometry.
+
+\section{Inverting the fibers}
+\label{FI-III-11-inversion}
+
+Does the dual metric exchange the base and fiber automatically? Buscher duality inverts the fiber block in fixed base coordinates. A separate Legendre change of base coordinates is what puts the answer into the same geometric form as the original metric. Keeping these two steps apart explains the inverse matrices and the factors of $\alpha'$.
+
+We remain on the constant patch of the preceding section, with $B=0$, vanishing mixed base--fiber block and an initial constant physical dilaton $\Phi$. All three angle translations are commuting Killing symmetries. Define the dimensionless fiber coefficient $E_F=G_F/\alpha'=H^{-1}$. Simultaneous dualization of these free angles yields
+\begin{equation}\label{FI-III-11-buscher}
+ E_F'=E_F^{-1}=H,\qquad
+ G_F'=\alpha'^2G_F^{-1}=\alpha'H,\qquad G_B'=\alpha'H.
+\end{equation}
+For a single physical circle the same equation says $R'^2=\alpha'^2/R^2$. Inserting just $G_F^{-1}$ as a physical metric would have the wrong length units. Offdiagonal entries do not permit independent reciprocal operations on entries: the inverse is the full matrix inverse. The physical dual metric in the original base coordinates is
+\begin{equation}\label{FI-III-11-dual-fixed-base}
+ ds'^2=\alpha'\left(dx^TH\,dx+d\widetilde\theta^TH\,d\widetilde\theta\right),
+ \qquad \widetilde\theta_i\sim\widetilde\theta_i+2\pi.
+\end{equation}
+The base has not yet changed. The dual angular coordinates can be identified with $2\pi a_i$ of the character torus in the preceding section, using the sourced physical dictionary.
+
+The Gaussian measure gives the accompanying physical dilaton transformation
+\begin{equation}\label{FI-III-11-dilaton}
+ \Phi'=\Phi-\frac12\log\det(G_F/\alpha')
+       =\Phi+\frac12\log\det H.
+\end{equation}
+It is constant because $H$ is constant. As a consistency check on the toroidal measure, the fiber density is unchanged,
+\begin{equation}\label{FI-III-11-measure}
+ e^{-2\Phi'}\sqrt{\det G_F'}
+ =\frac{e^{-2\Phi}}{\det H}\,\alpha'^{3/2}\sqrt{\det H}
+ =e^{-2\Phi}\sqrt{\det G_F}.
+\end{equation}
+This check uses the physical dilaton of the sigma model. It does not identify that field with every scalar carrying the same letter in a geometric discussion. For variable coefficients the shift is generally variable and the simplifying statement here would no longer hold.
+
+To recognize the block exchange, let $K(x)=x^THx/2$ be the strictly convex quadratic potential. Its Hessian is $H$. The Legendre coordinate and transform are
+\begin{equation}\label{FI-III-11-legendre}
+ x'=\frac{\partial K}{\partial x}=Hx,\qquad
+ K^*(x')=x'^Tx-K(x)=\frac12x'^TH^{-1}x',\qquad dx=H^{-1}dx'.
+\end{equation}
+The base block then transforms by pullback,
+\begin{equation}\label{FI-III-11-legendre-pullback}
+ dx^THdx=dx'^TH^{-1}dx',\qquad
+ ds'^2=\alpha'\left(dx'^TH^{-1}dx'+d\widetilde\theta^THd\widetilde\theta\right).
+\end{equation}
+This is the original form with $H$ replaced by $H^{-1}$. The Legendre map is a local coordinate change on the base, not an integral change of the angular lattice. It acts on an open patch where $H$ is invertible. Figure~\ref{FI-III-11-fig-inversion} separates the physical inversion from this coordinate change.
+
+\begin{figure}[H]\centering
+\input{chapter-IV.11/figures/base_fiber_inversion.tex}
+\caption{All matrices are dimensionless coefficients of $ds^2/\alpha'$. Triple Buscher duality inverts the full fiber matrix while the original base coordinate $x$ remains fixed. Pullback under $x'=Hx$ then rewrites the base with coefficient $H^{-1}$. Dashed boundaries indicate the edge of the chosen smooth patch; no singular fiber or global gluing is supplied by this diagram.}
+\label{FI-III-11-fig-inversion}
+\end{figure}
+
+The geometric structures in the dual chart follow without a new ansatz. With the same book normalization they are
+\begin{equation}\label{FI-III-11-dual-geometry}
+ z'=x'+iH\widetilde\theta,\qquad
+ J'=\alpha'\sum_i dx_i'\wedge d\widetilde\theta_i,\qquad
+ \Omega'_{\rm unit}=\frac{\alpha'^{3/2}}{\sqrt{\det H}}\,dz'^1\wedge dz'^2\wedge dz'^3.
+\end{equation}
+They are closed in this constant model. The same positive dual angular orientation gives phase $-\pi/2$. This statement follows by replacing $H$ with $H^{-1}$ in the normalized-coframe computation, so it again compares the actual dual Gram volume with $\Omega'_{\rm unit}$.
+
+For the matrix \eqref{FI-III-11-H} at $\alpha'=6$, the complete dual fiber and Legendre-base blocks are
+\begin{equation}\label{FI-III-11-blocks-dual}
+ G_F'=\begin{pmatrix}24&6&0\\6&18&6\\0&6&12\end{pmatrix},\qquad
+ G_{B,x'}'=\begin{pmatrix}5/3&-2/3&1/3\\-2/3&8/3&-4/3\\1/3&-4/3&11/3\end{pmatrix}.
+\end{equation}
+The two products giving these blocks are
+\begin{equation}\label{FI-III-11-block-products}
+ 36(6H^{-1})^{-1}=6H,\qquad (H^{-1})^T(6H)H^{-1}=6H^{-1}.
+\end{equation} These products explain every component, including the zero $(1,3)$ entry of $G_F'$ and the nonzero $(1,3)$ entry of the transformed base. They are not obtained by taking reciprocals of the individual fractions.
+
+The coordinate map in this example is
+\begin{equation}\label{FI-III-11-legendre-example}
+ x_1'=4x_1+x_2,\qquad
+ x_2'=x_1+3x_2+x_3,\qquad
+ x_3'=x_2+2x_3.
+\end{equation}
+For a base displacement $dx=(1,0,0)^T$, the original squared length is $24$. Its image is $dx'=(4,1,0)^T$, and $G_{B,x'}'dx'=(6,0,0)^T$, again giving $24$. This verifies the pullback on a displacement with nonzero image components. The fiber volume and coupling change are
+\begin{equation}\label{FI-III-11-volume-dual}
+ \sqrt{\det G_F'}=\sqrt{6^3\cdot18}=36\sqrt3,\qquad
+ \Phi'-\Phi=\frac12\log18,\qquad
+ \frac{e^{\Phi'}}{e^\Phi}=\sqrt{18}.
+\end{equation}
+The ratio of dual to original fiber volumes is $18$, and the squared coupling ratio is also $18$, consistent with \eqref{FI-III-11-measure}. The local coordinate periods and the dimensionful metric must both be retained to see this relation.
+
+A simple degenerating family locates the algebraic obstruction. For $H_\varepsilon=\operatorname{diag}(\varepsilon,2,3)$ with $\varepsilon>0$,
+\begin{equation}\label{FI-III-11-epsilon}
+ (G_F)_{11}=\frac{\alpha'}\varepsilon,\qquad
+ (G_F')_{11}=\alpha'\varepsilon,\qquad
+ x_1'=\varepsilon x_1,\qquad
+ \Phi'-\Phi=\frac12\log(6\varepsilon).
+\end{equation}
+At $\varepsilon=0$, $H_\varepsilon^{-1}$ and the invertible Legendre chart cease to exist. The original first fiber coefficient diverges while the dual one tends to zero. This family diagnoses failure of inversion; it is not a metric model of a singular Calabi--Yau fiber. In particular it gives no estimate of a disk correction or identification of the physical singular locus.
+
+The original SYZ local calculation compares a tree-level brane-moduli metric with an isometric fiberwise dual metric. Our constant product realizes the relevant inverse blocks in a controlled example, with normalized special-Lagrangian fibers and flat-connection coordinates. An actual global construction must also determine how these patches glue and what happens where the smooth-fiber hypotheses fail. The pitfall is to replace the Killing-vector condition by the existence of a topological torus fibration. Chapter~10, \emph{Fluxes and warping}, supplies further reasons to distinguish a formal geometric operation from a full background solution. Volume~V, Chapters~3 and~4 will use mirror data to compute periods while preserving that distinction.
+
+\section{From a gauge theory to a Laurent curve}
+\label{FI-III-11-laurent}
+
+How can a charge relation become the coefficient of a mirror polynomial? For a toric example we must first say which quantum field theory supplies the polynomial. The starting point is the Hori--Vafa result for a specified $U(1)$ gauged linear sigma model, with its periodic dual fields and exact twisted superpotential. The exponential terms in that result contain quantum information. The algebra that follows will use this result as a physical premise; it will not derive the quantum potential from a Newton polygon.
+
+Use the source order of the four charged chiral fields, whose charges are $Q=(-1,-1,+1,+1)$. Dualizing their phases produces neutral twisted chiral variables $Y_i$ with imaginary period $2\pi i$. These are different fields from the original charged chirals. With $\Sigma$ the twisted chiral gauge field strength, the source result is
+\begin{equation}\label{FI-III-11-HV-potential}
+ \widetilde W=\Sigma\left(\sum_{i=1}^4Q_iY_i-t_{\rm HV}\right)
+              +\mu\sum_{i=1}^4e^{-Y_i},\qquad
+ Y_i\sim Y_i+2\pi i.
+\end{equation}
+The scale $\mu$ and the source complex FI parameter $t_{\rm HV}$ are kept with their source normalization. The linear coupling arises in phase dualization; the exponentials are the imported quantum contribution. The word twisted describes a supersymmetric F-term here and does not by itself establish a calculation in a topologically twisted worldsheet theory.
+
+For the indicated nonzero-$t$ geometric regime, eliminate $\Sigma$. Its equation imposes a constraint, and exponentiation turns it into a multiplicative one,
+\begin{equation}\label{FI-III-11-constraint}
+ -Y_1-Y_2+Y_3+Y_4=t_{\rm HV},\qquad
+ X_i=e^{-Y_i}\ne0,\qquad
+ \frac{X_3X_4}{X_1X_2}=e^{-t_{\rm HV}}.
+\end{equation}
+Imaginary periods make each $X_i$ single-valued and nonzero. If $\lambda=e^{t_{\rm HV}}$, solving for $X_1$ gives
+\begin{equation}\label{FI-III-11-eliminate}
+ X_1=\lambda\frac{X_3X_4}{X_2},\qquad
+ \widetilde W=\mu\left(X_2+X_3+X_4+\lambda\frac{X_3X_4}{X_2}\right).
+\end{equation}
+The ratios $x=X_3/X_2$ and $y=X_4/X_2$ are valid because all $X_i$ are nonzero. They isolate a Laurent polynomial,
+\begin{equation}\label{FI-III-11-curve}
+ H_{\rm curve}(x,y)=\frac{\widetilde W}{\mu X_2}
+ =1+x+y+\lambda xy,\qquad
+ x,y\in\mathbb C^*,\qquad q_{\rm book}=e^{-t_{\rm HV}}=\lambda^{-1}.
+\end{equation}
+Here $H_{\rm curve}$ denotes a polynomial, whereas $H$ in the local metric denoted a real matrix. The displayed zero locus is a complex curve in $(\mathbb C^*)^2$. Dividing a potential by $\mu X_2$ isolates this zero-curve algebra; it does not eliminate a dynamical field from the entire Landau--Ginzburg theory. In particular this division does not construct a mirror threefold or determine a full sigma-model metric.
+
+The exact order of the four monomials records the original charge constraint. After division by $X_2$, their source-ordered exponents are
+\begin{equation}\label{FI-III-11-exponents}
+ \begin{array}{c|rrrr}
+  \text{source field}&X_1&X_2&X_3&X_4\\\hline
+  \text{monomial}&xy&1&x&y\\
+  v_i&(1,1)&(0,0)&(1,0)&(0,1)\\
+  Q_i&-1&-1&+1&+1
+ \end{array}.
+\end{equation}
+The four points form a unit square in the fixed exponent lattice. Adding a height coordinate gives the integral matrix
+\begin{equation}\label{FI-III-11-height}
+ A=\begin{pmatrix}1&1&1&1\\1&0&1&0\\1&0&0&1\end{pmatrix},
+ \qquad AQ^T=0.
+\end{equation}
+The first row says $\sum_iQ_i=0$; the other rows say $\sum_iQ_iv_i=0$. One can recover the entire kernel directly. If $Ar=0$, the last two equations give $r_3=r_4=-r_1$, and the first then gives $r_2=r_1$. Thus
+\begin{equation}\label{FI-III-11-kernel}
+ \ker_{\mathbb Z}A=\mathbb Z(1,1,-1,-1)=\mathbb ZQ.
+\end{equation}
+The two opposite sign choices generate the same lattice. A change of sign in only one entry would not. For instance changing $Q_1$ to $+1$ makes both the height sum and each coordinate sum equal to $2$. The affine relation, rather than merely the shape of an unlabelled square, fixes the invariant.
+
+For comparison with Chapter~4, put the fields in book toric order,
+\begin{equation}\label{FI-III-11-field-order}
+ (Z_1,Z_2,Z_3,Z_4)=(X_2,X_3,X_4,X_1).
+\end{equation}
+The source charge row becomes
+\begin{equation}\label{FI-III-11-FI-sign}
+ \begin{aligned}
+ Q_{\rm HV,reordered}&=(-1,+1,+1,-1)=-Q_{\rm book},\\
+ Q_{\rm book}&=(1,-1,-1,1),\qquad t_{\rm ordered}=-t_{\rm HV}.
+ \end{aligned}
+\end{equation}
+Indeed multiplying the reordered constraint by $-1$ changes its FI right-hand side as well. Flipping the generator while leaving $t$ unchanged would change the equation. The equality in \eqref{FI-III-11-FI-sign} concerns the source constraint normalization. It is not an identification of $t_{\rm HV}$ with the book's dimensionful K\"ahler integral on an arbitrary curve. The action-weight parameter $q_{\rm book}$ in \eqref{FI-III-11-curve} retains the declared source translation.
+
+At $\lambda=5/2$, the normalized example is
+\begin{equation}\label{FI-III-11-conifold-example}
+ H_{\rm curve}=1+x+y+\frac52xy,\qquad
+ (c_1,c_2,c_3,c_4)=\left(\frac52,1,1,1\right),\qquad
+ q_{\rm book}=\frac25.
+\end{equation}
+The coefficient order is $(xy,1,x,y)$, inherited from $(X_1,X_2,X_3,X_4)$, rather than the visual order of a polygon traversal. A scale and coordinate change give an equivalent coefficient description. For example take $H'_{\rm curve}=3H_{\rm curve}(2x,-y)$; then
+\begin{equation}\label{FI-III-11-rescale-example}
+ H'_{\rm curve}=3+6x-3y-15xy,\qquad
+ \frac{c'_3c'_4}{c'_1c'_2}=\frac{6(-3)}{(-15)3}=\frac25.
+\end{equation}
+The negative rational coefficients are legitimate complex torus-coordinate rescalings. They do not change the affine charge relation. The next section derives this invariance generally and asks when the zero curve itself becomes singular. Figure~\ref{FI-III-11-fig-square} keeps the charge labels and height relation visible.
+
+\begin{figure}[H]\centering
+\input{chapter-IV.11/figures/conifold_polygon.tex}
+\caption{The four exponent vectors are labelled in source order, with all height coordinates equal to one. Opposite diagonals obey $\widehat v_1+\widehat v_2=\widehat v_3+\widehat v_4$, where $\widehat v_i=(1,v_i)$. The source charges are $(-1,-1,+1,+1)$. The invariant uses all four coefficients and equals $1/\lambda$ for the normalized polynomial. This lattice relation supplies no five-brane dynamics.}
+\label{FI-III-11-fig-square}
+\end{figure}
+
+The useful output for later toric constructions is a precisely ordered Laurent curve with an invariant coefficient ratio. Volume~VII, Chapter~4 uses a Laurent curve and its Newton polygon in the NS5/D5 setting; that physical realization needs its own dictionary. Volume~V, Chapters~3 and~4 will explain how to extract period information from appropriate mirror geometry. The pitfall here is to make that later physics a consequence of the elementary division in \eqref{FI-III-11-curve}. Our derivation establishes the curve algebra conditional on the imported quantum potential.
+
+\section{Coefficients and singular points}
+\label{FI-III-11-singularities}
+
+Which part of the four coefficients is intrinsic, and how can a stationary point fail to be a curve singularity? Both questions can be answered within the Laurent chart. Keep all four coefficients nonzero and write the general polynomial in source order,
+\begin{equation}\label{FI-III-11-general-coeff}
+ P(x,y)=c_1xy+c_2+c_3x+c_4y
+       =a+bx+cy+dxy,\qquad
+ (a,b,c,d)=(c_2,c_3,c_4,c_1).
+\end{equation}
+The two notations serve different purposes. The $c_i$ preserve the charge order; $a,b,c,d$ make differentiation transparent. Confusing those orders would invert or scramble the parameter extracted from the curve.
+
+Let $C,s,t\in\mathbb C^*$ multiply the polynomial and rescale $x,y$. They act on the coefficients as
+\begin{equation}\label{FI-III-11-coeff-transform}
+ P'(x,y)=C P(sx,ty),\qquad
+ (c'_1,c'_2,c'_3,c'_4)=(Cst\,c_1,Cc_2,Cs\,c_3,Ct\,c_4).
+\end{equation}
+Consequently the product determined by the charge relation is invariant,
+\begin{equation}\label{FI-III-11-q-invariant}
+ q=\prod_{i=1}^4c_i^{Q_i}=\frac{c_3c_4}{c_1c_2},\qquad
+ q'=\frac{(Cs c_3)(Ct c_4)}{(Cst c_1)(Cc_2)}=q.
+\end{equation}
+The cancellation of $C$ is $\sum Q_i=0$; cancellation of $s,t$ is $\sum Q_iv_i=0$. A common Laurent multiplication $x^uy^v$ translates every exponent by $(u,v)$ and leaves those relations unchanged. It is invertible on $(\mathbb C^*)^2$, so it leaves the zero locus unchanged too. This is why the Newton polygon is meaningful up to a common lattice translation.
+
+Conversely the invariant parametrizes the four-nonzero-coefficient square chart after these rescalings. Set $C=1/a$, $s=a/b$ and $t=a/c$. Then
+\begin{equation}\label{FI-III-11-normalize}
+ \frac1aP\left(\frac abx,\frac acy\right)
+ =1+x+y+\frac{ad}{bc}xy,\qquad
+ \lambda=\frac{ad}{bc}=q^{-1}.
+\end{equation}
+This requires $a,b,c\ne0$. With $d\ne0$ the square retains all four monomials and $q\ne0$. It proves the completeness of the coefficient ratio within the specified rescaling freedom. It does not classify other Newton polygons or boundary charts with missing coefficients.
+
+For the two coefficient examples, the first has $(a,b,c,d)=(1,1,1,5/2)$ and $q=2/5$. The second has $(6,2,3,1)$ and $q=1$. The latter normalizes by $C=1/6$, $s=3$, $t=2$ to
+\begin{equation}\label{FI-III-11-normal-example}
+ \frac16P(3x,2y)=1+x+y+xy=(1+x)(1+y).
+\end{equation}
+The factorization suggests an intersection, but to identify a singularity in the torus we should check the gradient and zero value separately.
+
+For a hypersurface $P=0$ in $(\mathbb C^*)^2$, a singular point must have $P=0$ and both first derivatives zero. Logarithmic derivatives $x\partial_xP$, $y\partial_yP$ give the same condition because $x,y\ne0$. Ordinary differentiation gives
+\begin{equation}\label{FI-III-11-gradient}
+ \partial_xP=b+dy,\qquad \partial_yP=c+dx,\qquad
+ (x_*,y_*)=\left(-\frac cd,-\frac bd\right).
+\end{equation}
+With all four coefficients nonzero this point lies inside the torus. Substitution into the function, rather than just into its derivatives, gives
+\begin{equation}\label{FI-III-11-critical-value}
+ P(x_*,y_*)=a-\frac{bc}{d}=\frac{ad-bc}{d},\qquad
+ \Delta=ad-bc=c_1c_2(1-q).
+\end{equation}
+Thus $\Delta=0$, or $q=1$, is the singular-curve condition in this chart. The gradient equation alone identifies a stationary point of a function on the ambient torus. It need not select any point of its zero curve.
+
+The distinction is numerical in the $\lambda=5/2$ example. Its stationary point and value are
+\begin{equation}\label{FI-III-11-smooth-example}
+ (x_*,y_*)=\left(-\frac25,-\frac25\right),\qquad
+ P(x_*,y_*)=1-\frac25-\frac25+\frac52\frac4{25}=\frac35,
+ \qquad \Delta=\frac32.
+\end{equation}
+Both derivatives vanish, but $P\ne0$. The unique stationary point is off the zero level, so the zero curve has no singular point in this torus chart. In the second example the equations instead give
+\begin{equation}\label{FI-III-11-node-example}
+ (x_*,y_*)=(-3,-2),\qquad
+ P(x_*,y_*)=6-6-6+6=0,\qquad \Delta=6-2\cdot3=0.
+\end{equation}
+Now it is a curve singularity. Every coefficient participates in this difference; merely observing a nonzero Hessian determinant would not answer whether the critical point is on the chosen level set.
+
+The local form determines the type of the singularity. Translate to $u=x+c/d$, $v=y+b/d$. The linear terms cancel, and the polynomial becomes exactly
+\begin{equation}\label{FI-III-11-node-germ}
+ P=d\,uv+\frac{\Delta}{d},\qquad
+ \operatorname{Hess}P=\begin{pmatrix}0&d\\d&0\end{pmatrix},\qquad
+ \det(\operatorname{Hess}P)=-d^2\ne0.
+\end{equation}
+For $\Delta=0$ the branches $u=0$ and $v=0$ meet transversely. This is an ordinary node of the complex curve. In the second example no approximation is involved: $P=(x+3)(y+2)$. For $\Delta\ne0$ the nearby zero curve is $uv=-\Delta/d^2$ and is smooth. The real slice in Figure~\ref{FI-III-11-fig-node} makes the crossing and its smoothing visible; the complex statement follows from the displayed local equation.
+
+\begin{figure}[H]\centering
+\input{chapter-IV.11/figures/conifold_node.tex}
+\caption{Real slices of the exact translated zero-curve equation. For the normalized $\lambda=5/2$ example, $u=x+2/5$, $v=y+2/5$, and $uv=-6/25$; the origin is a stationary point of $P$ but is off the zero curve. At $\lambda=1$, $u=x+1$, $v=y+1$, and $uv=0$ gives two transverse complex branches, whose real traces are the axes. Colored open circles exclude $x=0$ or $y=0$: the left chart requires
+$u,v\ne2/5$, and the right requires $u,v\ne1$.
+The black open origin lies off the left curve; the filled origin is the right node.
+This is an algebraic curve, not a SYZ base discriminant.}
+\label{FI-III-11-fig-node}
+\end{figure}
+
+For the normalized polynomial the useful limiting statements can now be separated. At $\lambda=1$ the algebraic curve has the node $(x,y)=(-1,-1)$. This is a limit of the curve family, not a license to extend every nonzero-$t$ physical assumption used in eliminating the GLSM fields. At $\lambda=0$, by contrast, the $xy$ monomial disappears and the Newton polygon becomes a triangle. The original finite exponential $\lambda=e^{t_{\rm HV}}$ cannot vanish. Its limiting triangle is outside the four-nonzero-coefficient calculation. Finally $q=0$ means $\lambda\to\infty$, not $\lambda\to0$. Different coefficient charts are needed to analyze these boundaries without misleading normalizations.
+
+The zero-curve discriminant is therefore fully calculable, but it is a discriminant of this algebraic family. Identifying it with the degeneration locus of a chosen special-Lagrangian fibration would require a separate geometric construction. Volume~V, Chapters~3 and~4 use singularities together with periods and flat coordinates; the polynomial coefficients by themselves do not supply those identifications. The relevant pitfall is to confuse a stationary point, a singular zero curve and a physical singular fiber. Each has its own defining equations.
+
+\section{What a global mirror would require}
+\label{FI-III-11-global}
+
+The smooth-fiber calculations reveal why the SYZ picture is attractive. A fiber position supplies three real parameters, and its flat unitary connection supplies three more. In the constant model the latter parameters form the dual torus and carry exactly the inverse metric expected from T-duality. The special-Lagrangian condition supplies the geometric compatibility of those fibers with the ambient complex and symplectic structures.
+
+The original global SYZ argument begins with a stronger input than equality of one protected quantity. It assumes quantum mirror symmetry of the string theories. A pointlike brane has the original target as its moduli space; its proposed mirror is a brane wrapped on a special-Lagrangian three-cycle with a flat connection. Requiring these moduli spaces to describe the same physics motivates the fibration by three-tori. The dimension count uses deformation and flat-connection directions. It does not prove from $b_1=3$ that every individual three-cycle is topologically $T^3$, nor does it independently establish the initial quantum equivalence. The source presents the global picture as a proposal and computes a smooth local comparison within it.
+
+There are three distinct geometric tasks left after our calculation. One must establish the existence of the appropriate fibers and family. One must glue local charts consistently with their integral lattices and monodromy. One must replace the smooth local description near degenerations with the required quantum-corrected one. A torus fiber as a topological object does not guarantee continuous Killing fields of the physical metric, so ordinary Buscher formulas cannot simply be applied to an arbitrary fibration. The constant matrix model made the isometry hypothesis exact; the general global problem does not inherit that simplification.
+
+The original SYZ discussion identifies disk instantons as corrections to the brane-moduli geometry. Away from degenerating fibers at large radius, the source describes those corrections as exponentially suppressed. Near degenerations they can be important even when an overall radius is large. This is a qualitative physical mechanism in that argument. We have not derived a disk count, a universal numerical error bound or a corrected global metric. In particular the failure of $H_\varepsilon^{-1}$ at $\varepsilon=0$ does not compute the missing disk terms.
+
+The categorical question asks for different information again. In the original homological mirror proposal the symplectic manifold is closed with $c_1=0$; graded Lagrangian data and unitary local systems enter the proposed Fukaya construction. The differential and higher compositions count appropriate holomorphic disks with boundary conditions and holonomy factors. A list of objects or an isomorphism of vector spaces would miss those operations. The proposed comparison uses a derived Fukaya category, or a suitable enlargement, and a derived category of coherent sheaves on a dual complex algebraic space. The original statement also qualifies the expectation as a full triangulated subcategory embedding. We retain that qualification and those construction assumptions; we do not turn it into a universal equivalence theorem. Volume~V, Chapter~6 develops the categorical tools at their stated scope.
+
+These differences explain a common failed inference. Suppose two calculations produce the same protected ring. They have compared the multiplication of selected operators. They have not thereby identified all untwisted correlation functions, established existence of a torus fibration, or fixed every higher composition in a boundary category. Conversely our explicit free operator map has a broader free-theory scope, but its proof uses Gaussian fields and does not extend automatically to interacting targets.
+
+The downstream route follows the object needed. For a toric Laurent curve and its lattice invariant, Volume~VII, Chapter~4 can use the charge dictionary derived here while supplying its own brane interpretation. Volume~V, Chapters~3 and~4 add periods, flat coordinates and enumerative extraction; the curve algebra alone does not prove those identifications. Volume~V, Chapter~6 adds categorical boundary data. Later local mirror engineering and topological open-string constructions must preserve the same distinction between an explicit local calculation, an imported physical premise and a general proposal.
+
+\section{Exercises}
+\label{FI-III-11-exercises}
+
+The first five problems have bounded numerical or algebraic submissions and a separately written explanation. Rational quantities in those submissions are exact strings, while integral charges and exponents are JSON numbers. The companion lists the full submission structure for each task. The written explanations, including all of Problem~6, require a reader's assessment; a numerical answer does not establish them.
+
+\begin{enumerate}
+\item \textbf{A free state and its mirror (III11-E1).} Take a rectangular supersymmetric two-torus with $\alpha'=6$, radii $(4,3)$, $n=(2,-1)$, $w=(-3,2)$ and $B=0$. Both angles have period $2\pi$. Dualize the first circle by positive momentum--winding exchange. Submit both dual radii, both dual charge vectors, both chiral momenta and the imaginary parts of $(\tau',\rho')$ in the first-period chart. Show in writing why a second duality restores the full state, and distinguish a check of its weights from the operator argument in the text.
+
+\item \textbf{A character as a physical position (III11-E2).} Take a smooth product $T^3$ with radii $(4,3,5)$, $\alpha'=6$ and $A=\sum_i a_i d\theta_i$, where $a=(1/3,-2/5,7/6)$. Use the positive dual angles $\widetilde\theta_i/(2\pi)=a_i$ modulo integers. Submit the three dual radii, all representative fractions in $[0,1)$ and all physical positions divided by $2\pi$. Explain why a large gauge transformation changes the representative but not the dual point. State the flatness and topology assumptions; no spectrum identification is requested.
+
+\item \textbf{The affine relation and its invariant (III11-E3).} Use the Hori--Vafa order $X_i=e^{-Y_i}$, $Q=(-1,-1,+1,+1)$ and $\sum_iQ_iY_i=t_{\rm HV}$. Set $x=X_3/X_2$, $y=X_4/X_2$ and $e^{t_{\rm HV}}=5/2$. Submit the charge row, the four Laurent exponent pairs in source order, four nonzero rational coefficients and $q=e^{-t_{\rm HV}}$. Any nonzero overall rational scale and nonzero rational rescaling of the torus coordinates is allowed. Explain why all four coefficients enter the invariant and why the resulting curve is not by itself the full mirror target.
+
+\item \textbf{A critical point on the wrong level (III11-E4).} For $P=a+bx+cy+dxy$ on $(\mathbb C^*)^2$, derive the stationary point and evaluate the function there. Submit $(x_*,y_*,P(x_*,y_*),ad-bc)$ for $(a,b,c,d)=(1,1,1,5/2)$ and then $(6,2,3,1)$, in that order. Explain what changes if $d=0$. Distinguish the algebraic zero-curve singularity from the discriminant of a chosen SYZ fibration.
+
+\item \textbf{All metric components (III11-E5).} In the constant product \eqref{FI-III-11-product-metric}, take $\alpha'=6$ and $H$ as in \eqref{FI-III-11-H}. Dualize all three isometric angles and then use $x'=Hx$. Submit all entries of the original base, original fiber, dual fiber and Legendre-base physical metric blocks as rational strings. In writing, derive the matrix inverse and explain why entrywise reciprocals fail, why $\alpha'^2$ appears, and why invertibility and isometry are separate hypotheses.
+
+\item \textbf{Which mirror statement? (III11-E6, written).} Compare the free-torus $(2,2)$ mirror automorphism, equality of one protected A/B ring, a derived/Fukaya categorical comparison with specified enhancements, and full quantum-string equivalence. Read the original SYZ discussion, physical PDF page~2 footnote~1 and pages~5--6. Identify the premise of its initial argument. Explain why smooth-fiber dualization is local and what fails without Killing vectors or at degenerations. State the missing existence, gluing and disk-correction information, and explain why a protected match cannot provide a general global SYZ proof.
+\end{enumerate}
+
+\section{Take-home message}
+\label{FI-III-11-takehome}
+
+\begin{keybox}{Take-home message}
+A mirror dictionary must name the objects it compares. The free torus map reflects one right-moving boson and fermion, transports the lattice cocycle and exchanges $\tau$ with $\rho$ in the declared rectangular chart. A flat line system on an existing $T^3$ supplies a point of its character torus. In a constant positive-matrix model the normalized fiber phase is $-\pi/2$; triple isometric duality inverts the full physical fiber metric, and the Legendre base coordinate displays the exchanged blocks. Starting instead from the specified quantum GLSM potential gives the Laurent curve $1+x+y+\lambda xy=0$, whose invariant is $q=\lambda^{-1}$ and whose torus node occurs at $q=1$. Global quantum and categorical statements require the additional premises and constructions appropriate to their objects.
+\end{keybox}
+
+\section*{Status and sources}
+\label{FI-III-11-sources}
+
+\noindent\textcolor{RoyalBlue}{\textsf{\S11.1. Mirror statements.}}
+The supersymmetry automorphism is defined in \textcite{FI_III_11_Hori:2000kt}, v3, physical PDF page~15, (2.30). A protected A/B comparison, an untwisted physical equivalence, the original categorical proposal and full quantum-string equivalence have distinct domains. The original SYZ quantum premise is explicit in \textcite{FI_III_11_Strominger:1996it}, v2, physical PDF page~2 footnote~1; its initial argument is not proved here.
+
+\medskip\noindent\textcolor{RoyalBlue}{\textsf{\S11.2. Free operators and superspace.}}
+The operator calculation uses the free isometric physical-circle duality \ec{WS}. The integral winding sum and current identification are in \textcite{FI_III_11_Hori:2000kt}, physical PDF pages~15--17, (2.31)--(2.44). The oscillator reflection is also explained in \textcite{FI_III_11_Johnson:2000ch}, v3, physical PDF page~50, (127)--(129). Equations \eqref{FI-III-11-vertex}--\eqref{FI-III-11-cocycle} spell out the Gaussian contractions, integral lattice pairing and cocycle pullback; the right fermion reflection supplies the supersymmetric map. Global measure, winding and spin/GSO premises are physical source inputs, not consequences of finite state comparisons. The physical radii, $\alpha'$ and positive charge exchange are defined above. The numerical lattice and signed level difference are bounded exact checks.
+
+The independent superspace elimination uses \textcite{FI_III_11_Hori:2000kt}, physical PDF page~19, (2.52)--(2.57), rather than the component transformations (2.49)--(2.50). On physical PDF page~18, the literal printed (2.47), in the source's dimensionless radius $r$ and noncompact scalar $u$, reads
+\begin{equation*}
+ d\widetilde s^2=du^2+r^{-2}d\vartheta^2
+ =r^{-2}\bigl(r^4du^2+d\vartheta^2\bigr).
+\end{equation*}
+The first and last radial coefficients differ. The preceding source metric is $r^2(du^2+d\varphi^2)$; angular duality leaves its spectator term $r^2du^2$ unchanged. The last printed expression agrees with that calculation and with $\operatorname{Re}\Theta=r^2u$ from superspace. The missing $r^2$ in the first expression is an explicitly derived source discrepancy, not a silently corrected quotation or a claim of a published erratum. Our physical-unit formula is \eqref{FI-III-11-spectator}.
+
+\medskip\noindent\textcolor{RoyalBlue}{\textsf{\S11.3. Moduli and characters.}}
+The moduli and character calculations are restricted algebraic results \ec{MATH}. The K\"ahler-period and physical circle units are defined above. The comparison chart in \textcite{FI_III_11_Giveon:1994fu}, v1, physical PDF pages~30--31, (2.4.55)--(2.4.59), uses a second-period denominator and second-circle duality. The present first-period chart derives its own exchange directly. No arbitrary-$B$ statement is inferred. For characters, $H_1(T^3,\mathbb Z)=\mathbb Z^3$, a fixed basis, flat unitary connections and the trivial line-bundle sector are stated hypotheses. The physical flat-connection/dual-position identification is a cited physical premise. Its original local source is \textcite{FI_III_11_Strominger:1996it}, physical PDF page~4 (2.2) and pages~5--6 (2.10)--(2.13). The auxiliary sign and circumference comparison is \textcite{FI_III_11_Johnson:2000ch}, physical PDF pages~62--63, (165) and (172), with positive potential. Its Insert~6 on physical PDF page~64 instead chooses negative potential; that angle has the opposite sign.
+
+\medskip\noindent\textcolor{RoyalBlue}{\textsf{\S\S11.4--11.5. Constant local geometry.}}
+The constant-metric examples are conditional local geometric calculations \ec{MATH}, with the stated Hermitian metric and calibration normalizations. The normalized coframe, Gram determinant, explicit matrix inverse and Legendre pullback are derived here. The general closed-calibration minimization result is the cited theorem of Chapter~6, used only for an existing compact calibrated cycle with the stated metric and orientation. It is not an existence or spectrum theorem. The physical inversion uses the separate isometric free-duality premise. The smooth local comparison motivating it is \textcite{FI_III_11_Strominger:1996it}, physical PDF pages~4--6, (2.1)--(2.13). The physical dilaton shift is calculated from the dimensionless fiber determinant; the source scalar called $\Phi$ in its geometric (2.14) is not imported as that dilaton. The $\varepsilon$ family is an inversion boundary, not a constructed singular Calabi--Yau metric.
+
+\medskip\noindent\textcolor{RoyalBlue}{\textsf{\S11.6. Quantum potential and conditional algebra.}}
+The physical GLSM twisted superpotential is from \textcite{FI_III_11_Hori:2000kt}, physical PDF page~4 (1.2), and the conifold specialization on physical PDF page~56 (printed page~55). Its quantum exponential terms are a physical premise. The twisted form alone does not establish a twisted-worldsheet derivation. The constraint and Laurent algebra follow under the superpotential premise \ec{MATH}. The comparison uses the declared toric ray order; reversing the charge generator reverses the FI constraint parameter. The chapter uses $q_{\rm book}$ as an action weight. No equality with an arbitrary physical curve period is imposed. The zero curve is not promoted to a full mirror target, nor to an equivalence of every GLSM observable.
+
+\medskip\noindent\textcolor{RoyalBlue}{\textsf{\S11.7. Invariant and node.}}
+The invariant and node calculations are exact algebra in the four-nonzero-coefficient torus chart \ec{MATH}. All four coefficient factors, the height-one kernel, the singular-point value and the translated germ appear explicitly. The source polynomial is the same physical PDF page~56 of \textcite{FI_III_11_Hori:2000kt}. No identification of this curve discriminant with a chosen SYZ base discriminant is assumed. The $\lambda=1$ node is a conditional algebraic limit; $\lambda=0$ loses a monomial and lies outside the chart, and $q=0$ corresponds to $\lambda\to\infty$.
+
+\medskip\noindent\textcolor{RoyalBlue}{\textsf{\S11.8. Global and categorical boundaries.}}
+Disk corrections and their qualitative large-radius/singular-fiber behavior are discussed in \textcite{FI_III_11_Strominger:1996it}, physical PDF pages~5--6 after (2.10); the continuation proposal on physical PDF page~8 is not a global construction formula. \textcite{FI_III_11_Kontsevich:1994dn}, v1, physical PDF pages~16--18 states the original closed $c_1=0$ setting, grading lift, unitary local systems and expected category construction. The full-triangulated-subcategory qualification on page~18 is retained. There is no universal homological mirror theorem asserted here.
+
+\medskip\noindent\textcolor{RoyalBlue}{\textsf{Scope of the physical inputs.}}
+The cited mirror domains, global proposal, physical superpotential, correction mechanism, categorical proposal and local physical brane-coordinate identification remain physical inputs. The elementary calculations do not establish a stronger physical equivalence.
+
+Exercises~1--5 ask for bounded calculations and Exercise~6 asks for written interpretation. Volume~VII, Chapter~4 uses the Laurent and mirror-language calculations. Global SYZ constructions, general categorical equivalence, and the period and enumerative identifications require additional input.
+
+\printbibliography[heading=subbibliography,title={References}]

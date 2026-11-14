@@ -1,0 +1,1101 @@
+
+\chapter{Moduli spaces from dimers: perfect matchings and the Hilbert series}
+\label{ch:VI5-moduli}
+
+\section{From a tiling to a geometry}
+\label{sec:VI5-intro}
+
+The four chapters before this one have, between them, assembled a complete object. The conifold
+chapter showed that a D3-brane at a toric singularity carries a quiver gauge theory with a
+superpotential, and that the same data can be drawn as a bipartite graph on a torus, a brane
+tiling or dimer. The general toric chapter ran that correspondence backwards, reading a quiver off
+a lattice polygon. The tiling chapter built the dimer itself, its Kasteleyn matrix and its
+consistency conditions; and the brane-configuration chapter explained where the tiling comes from
+physically, as the projection of an NS5--D5 system obtained by two T-dualities. We now hold a
+dimer, and with it a quiver and a superpotential, and we have so far taken it on faith that this
+data reconstructs the transverse geometry. We compute the classical abelian quotient from those data. Its interpretation as the
+transverse D3-brane geometry still uses the physical correspondence established in the preceding
+chapters.
+
+The question is sharp. Given a dimer, with $E$ edges (the bifundamental fields), $G$ faces (the
+gauge nodes), and a superpotential read off its black and white vertices, what is the classical
+moduli space of vacua of the gauge theory, and how does one extract from it the toric Calabi--Yau
+threefold that the brane is probing? The answer is an algorithm, the \emph{forward algorithm}:
+from the dimer one enumerates its perfect matchings, packages them into a small number of integer
+charge matrices, and reads the toric diagram off the kernel of those matrices. It runs in the reverse
+direction to the general toric chapter, which went from the polygon to the quiver; here the gauge
+theory is the input and the geometry is the output.
+
+\begin{keybox}{Take-home message of this chapter}
+For a connected, nondegenerate, consistent toric tiling and one regular brane, the dimer
+encodes a quiver and a superpotential. Its \emph{perfect matchings} (the ways to cover every
+vertex of the bipartite graph by disjoint edges) are the natural homogeneous coordinates of the
+gauge linear sigma model. Expressing each field as a monomial in the perfect matchings collapses
+the F-terms and D-terms into integer charge matrices $P$, $Q_F$, $Q_D$, $Q_t$, and the kernel of
+$Q_t$ is the toric diagram. \emph{The geometry is computed from the gauge theory.} The map from
+perfect matchings to lattice points is many-to-one, so points carry multiplicities. The $Q_F$ quotient describes the coherent component of the F-flat master space,
+of dimension $G+2$; the additional $Q_D$ quotient gives the three-dimensional mesonic cone
+at zero Fayet--Iliopoulos parameters.
+\end{keybox}
+
+Two corrections to the naive picture must be flagged at the outset, because both are easy to get
+wrong and both are computed in full below. First: perfect matchings are \emph{not} in
+one-to-one correspondence with the lattice points of the toric diagram. Each matching maps to a
+lattice point, but several matchings can map to the same point, which then carries a
+\emph{multiplicity}. Equality of the two counts is the exception, not the rule, realized only in
+the simplest cases. Second: the two quotients describe different spaces. The $Q_F$ quotient
+retains the coherent F-flat component, including relative abelian gauge orbits; the full
+$Q_t$ quotient removes these orbits to give the mesonic threefold. The full F-flat variety
+can have further components. The count of non-anomalous baryonic global symmetries in the
+interacting nonabelian theory is a separate question. Both points have a precise
+statement and a worked example here.
+
+A word on scope, so the reader knows what to hold and what is deferred. This chapter consumes the
+dimer as built in the tiling chapter; it does not re-derive the bipartite graph, the Kasteleyn
+matrix, the sign rule, or the zig-zag consistency filters. It computes the \emph{classical}
+moduli space and its counting data, for one regular brane in the toric phase; it does not do the
+moduli-space dynamics. In particular the Hilbert series here is graded by a counting degree, not
+by the superconformal R-charge: the principle that fixes the physical R-charge, a-maximization, is
+the next chapter, and is only named here. The plan is: the perfect matchings and the P-matrix
+(\S\ref{sec:VI5-perfectmatchings}); the charge matrices $Q_F$, $Q_D$, $Q_t$ and the toric diagram
+as a kernel (\S\ref{sec:VI5-forward}); the conifold worked through (\S\ref{sec:VI5-conifold}); the
+perfect-matching multiplicities (\S\ref{sec:VI5-multiplicities}); the master space and its
+mesonic/baryonic anatomy (\S\ref{sec:VI5-master}); the Hilbert series and the plethystics
+(\S\ref{sec:VI5-hilbert}); the worked Volume~VI bridge $dP_0=\mathbb{C}^3/\mathbb{Z}_3$ end-to-end
+(\S\ref{sec:VI5-dp0}); and a closing map of what was computed and what is deferred
+(\S\ref{sec:VI5-gap}). The organizing thread is the one in the keybox: the dimer is the McKay
+quiver's successor, and this is the chapter that turns it into geometry.
+
+\section{Perfect matchings and the P-matrix}
+\label{sec:VI5-perfectmatchings}
+
+Fix a dimer: a bipartite graph on the two-torus, with white vertices $w$, black vertices $b$, and
+edges between them, each edge an oriented bifundamental field of the quiver. A \textbf{perfect
+matching} $p_\alpha$ is a subset of the edges such that every vertex, white and black, is the
+endpoint of exactly one chosen edge. Combinatorially the perfect matchings index the expanded terms
+of the permanent of the Kasteleyn matrix, equivalently the expanded terms of $\det K$ (before
+coefficients are collected) built in the tiling chapter; here we take them as given and count them.
+Write
+\begin{equation}
+\label{eq:VI5-counts}
+\begin{gathered}
+E=\#\{\text{edges}\}=\#\{\text{fields}\},\qquad
+G=\#\{\text{faces}\}=\#\{\text{gauge nodes}\},\\
+c=\#\{\text{perfect matchings}\}.
+\end{gathered}
+\end{equation}
+For the conifold, the four edges are themselves the four matchings ($c=4$); for the honeycomb of
+$\mathbb{C}^3$, $c=3$; for the $dP_0$ tiling computed in \S\ref{sec:VI5-dp0}, $c=6$.
+
+The reason perfect matchings are the right variables is that they are the homogeneous coordinates
+of the gauge linear sigma model whose vacuum moduli space is the brane's geometry. The dictionary
+between the original fields and the matchings is one matrix.
+
+\begin{principle}[The P-matrix]
+For a dimer with $E$ edges and $c$ perfect matchings, the \emph{perfect-matching matrix} $P$ is the
+$E\times c$ matrix of zeros and ones,
+\begin{equation}
+\label{eq:VI5-Pmatrix}
+P_{a\alpha}=
+\begin{cases}1,& \text{edge $a$ belongs to matching $p_\alpha$,}\\[2pt]
+0,& \text{otherwise,}\end{cases}
+\qquad
+X_a=\prod_{\alpha=1}^{c} p_\alpha^{\,P_{a\alpha}}.
+\end{equation}
+The rows are indexed by the quiver fields $X_a$, the columns by the perfect matchings $p_\alpha$,
+and the second equation expresses each field as the monomial in the matchings that contain its
+edge. The $p_\alpha$ are the gauge-linear-sigma-model fields; $P$ is the change of variables from
+the quiver fields to them.
+\end{principle}
+
+We assume a connected, nondegenerate, consistent toric brane tiling describing one regular
+brane, with the standard signed superpotential and its coherent toric component. These
+hypotheses exclude arbitrary bipartite graphs. Under them the matrix has rank
+\begin{equation}
+\label{eq:VI5-rankP}
+\operatorname{rank}P=G+2,
+\end{equation}
+a fact verified on every fixture below and central to the dimension counts: it says that, of the
+$c$ perfect matchings, only $G+2$ combinations are independent in expressing the original fields,
+and the remaining $c-G-2$ kernel directions are redundancies of these homogeneous coordinates.
+They are not a count of polynomial generators of the F-term ideal. And the map
+\eqref{eq:VI5-Pmatrix} is multiplicative: a product of fields is the product of the corresponding
+monomials, so products of fields become monomials in the matchings. For an edge $a$, the two
+terms in $\partial W/\partial X_a$ come from its two endpoints. Each matching covers each
+endpoint once. If it contains $a$, its exponent is zero on both differentiated terms; if
+it does not, its exponent is one on both. Thus the two monomials agree after substitution.
+This argument uses commuting fields for one regular brane; it is not a matrix F-term proof.
+
+For the two simplest fixtures the P-matrix is already explicit and trivial. Each matching is a
+single edge, so $P$ is an identity matrix,
+\begin{equation}
+\label{eq:VI5-Pidentity}
+P_{\mathbb{C}^3}=\mathds{1}_3\quad(E=c=3),\qquad
+P_{\text{conifold}}=\mathds{1}_4\quad(E=c=4),
+\end{equation}
+each field equal to its own matching, $X=p_X,Y=p_Y,Z=p_Z$ for $\mathbb{C}^3$ and
+$A_1=p_1,B_1=p_2,A_2=p_3,B_2=p_4$ for the conifold. Here $\operatorname{rank}P=c=G+2$ leaves no
+F-term relations, the degenerate case worked in \S\ref{sec:VI5-conifold}. The first nontrivial
+P-matrix, $9\times6$ of rank $5$ with a one-dimensional kernel, is $dP_0$'s in \S\ref{sec:VI5-dp0};
+it is where the change of variables does real work.
+
+We can see directly why \eqref{eq:VI5-Pmatrix} is a sensible change of variables and not a
+formal trick. The original fields $X_a$ are subject to the F-term relations $\partial W=0$, which
+are not independent and which a direct attack on the moduli space must impose by hand. The perfect
+matchings, by contrast, are unconstrained coordinates: every assignment of them gives fields satisfying the abelian F-terms by the endpoint argument
+above. The closure of this monomial image is the coherent component under the stated tiling
+hypotheses; additional components of the full F-flat variety need separate treatment. Passing to the $p_\alpha$ therefore trades a
+constrained problem in the $X_a$ for a free polynomial ring in the $p_\alpha$, quotiented by the
+linear charges of the next section. The work of solving $\partial W=0$ has been done once and for
+all by the combinatorics of the matchings.
+
+\section{The charge matrices and the toric diagram}
+\label{sec:VI5-forward}
+
+With the perfect matchings as coordinates, the moduli space is the space of the $p_\alpha$ modulo
+two sets of integer charges: the F-term charges, which record the relations among the matchings,
+and the D-term charges, which record the gauge action. We build them in turn, then stack them.
+
+\medskip\noindent\textbf{The F-term charges $Q_F$.}\enspace
+The original fields are not freely related to the matchings: the map \eqref{eq:VI5-Pmatrix} can be
+non-injective on the level of charges, and the kernel of $P$ records the torus action that leaves all original fields unchanged. An integer vector $q\in\mathbb{Z}^c$ assigns a charge
+$q_\alpha$ to each matching $p_\alpha$; under it a field $X_a$ acquires charge
+$\sum_\alpha P_{a\alpha}q_\alpha=(Pq)_a$. Demanding that every field be neutral, so that the change
+of variables is consistent, is the condition $Pq=0$. The F-term charge matrix is therefore a
+basis of the integer kernel of $P$ itself,
+\begin{equation}
+\label{eq:VI5-QF}
+Q_F=\ker_{\mathbb{Z}}(P)\subset\mathbb{Z}^c ,\qquad
+\text{shape}\ (c-\operatorname{rank}P)\times c=(c-G-2)\times c.
+\end{equation}
+This is the kernel of $P$, not of its transpose: with $P$ taken $E\times c$ as in
+\eqref{eq:VI5-Pmatrix}, the F-flatness relations are the integer combinations of \emph{columns}
+(matchings) that the fields cannot see, and those are the vectors $q$ with $Pq=0$. The number of
+such rows, $c-G-2$ by \eqref{eq:VI5-rankP}, is the rank of the redundant torus action on the
+matchings, rather than the number of defining equations in the original fields. For $\mathbb{C}^3$ and the conifold, $c=G+2$ exactly and $Q_F$ is empty; the first
+nonempty $Q_F$ appears at $dP_0$, with a single row.
+
+\medskip\noindent\textbf{The D-term charges $Q_D$.}\enspace
+The gauge group is $\prod_{i}U(N_i)$, one unitary factor per node, and the matchings carry charges
+under it. The overall diagonal $U(1)$, under which everything is neutral and which is the decoupled
+centre of mass, is removed, leaving $G-1$ independent abelian charges. The matching charges
+$Q_D$, of shape $(G-1)\times c$, are fixed by requiring them to reproduce, through the P-matrix,
+the known gauge charges of the original fields. Let $\delta$ be the reduced quiver incidence
+matrix, the $(G-1)\times E$ matrix whose entry is the charge of field $X_a$ under the $i$-th node
+$U(1)$, with the diagonal $U(1)$ dropped (each field has charge $+1$ at its tail node and $-1$ at
+its head node, and one of the $G$ node-rows is redundant). Then $Q_D$ is an integral lift satisfying
+\begin{equation}
+\label{eq:VI5-QD}
+\delta=Q_D\,P^{\mathsf T},\qquad \text{shape of }Q_D=(G-1)\times c,
+\end{equation}
+which says: the charge of the field $X_a$ (a column of $\delta$, equivalently a row of
+$\delta^{\mathsf T}$) must equal the charge $\sum_\alpha Q_{D,i\alpha}P_{a\alpha}$ that the matchings induce on
+it through $P$. This is a reproducible prescription, not a guess: given the dimer's incidence and
+its P-matrix, \eqref{eq:VI5-QD} is a linear system for $Q_D$, solved over the integers on the toric
+fixtures. For $\mathbb{C}^3$ there is a single node, $G=1$, and $Q_D$ is empty; for the conifold,
+$G=2$, $Q_D$ is one row, the baryonic charge $(A:+1,\,B:-1)$ of the conifold chapter.
+
+An integral basis matters. Clearing denominators in a rational nullspace gives integer
+vectors, but it need not give the whole integer kernel. For example, the primitive vectors
+$(-1,2,0)$ and $(-1,0,2)$ annihilate $(2,1,1)$, yet miss $(-1,1,1)$.
+For a full-row-rank integer matrix $B$ whose rows span the desired rational kernel, the gcd
+of its maximal minors is the index in its saturation. Requiring that gcd to be one
+certifies the full lattice: in Smith normal form the nonzero invariant factors multiply
+to this gcd, and an index-one sublattice equals its saturation. Integer row changes must be unimodular. For $Q_D$, adding an
+integer combination of $Q_F$ changes no field charge; changing the gauge-row basis by
+$U\in GL(G-1,\mathbb Z)$ requires changing $\delta$ to $U\delta$ as well. The total charges
+present an affine torus quotient at zero FI parameters; a nonzero FI chamber requires
+stability data in addition to the kernel polygon.
+\label{par:VI5-integral}
+
+\medskip\noindent\textbf{The total charge matrix and the kernel.}\enspace
+Stacking the two charge matrices gives the total gauge-linear-sigma-model charge matrix
+\begin{equation}
+\label{eq:VI5-Qt}
+Q_t=\begin{pmatrix}Q_F\\ Q_D\end{pmatrix},\qquad
+\text{shape}\ (c-3)\times c,
+\end{equation}
+of $(c-G-2)+(G-1)=c-3$ rows. The toric diagram is the integer kernel of $Q_t$,
+\begin{equation}
+\label{eq:VI5-toric}
+G_t=\ker_{\mathbb{Z}}(Q_t),\qquad \text{shape}\ 3\times c,
+\end{equation}
+a $3\times c$ matrix whose $c$ columns are the lattice points $G_\alpha\in\mathbb{Z}^3$ at which the
+matchings sit. That the kernel is three-dimensional, for any toric Calabi--Yau threefold, is the
+statement that $Q_t$ has rank $c-3$; the three rows of $G_t$ are read as one height row (constant,
+the Calabi--Yau condition) and a two-dimensional toric polygon, exactly the orientation convention
+of the toric chapters. The Newton polygon of $\det K$, computed independently from the Kasteleyn
+matrix, is the convex hull of these same points, and the two agree on every fixture: the forward
+algorithm and the dimer's characteristic polynomial are two routes to one polygon.
+
+\begin{keybox}{The forward algorithm, in six lines}
+\textbf{(1)} Enumerate the perfect matchings $p_1,\dots,p_c$ of the dimer.
+\textbf{(2)} Build $P$, the $E\times c$ matrix with $P_{a\alpha}=1$ iff edge $a\in p_\alpha$, so
+$X_a=\prod_\alpha p_\alpha^{P_{a\alpha}}$.
+\textbf{(3)} $Q_F=\ker_{\mathbb{Z}}(P)$, shape $(c-G-2)\times c$ (redundant homogeneous-coordinate charges).
+\textbf{(4)} $Q_D$ from $\delta=Q_D P^{\mathsf T}$, shape $(G-1)\times c$ (the gauge charges, the
+diagonal $U(1)$ removed).
+\textbf{(5)} $Q_t=(Q_F;\,Q_D)$, shape $(c-3)\times c$.
+\textbf{(6)} The toric diagram is $\ker_{\mathbb{Z}}(Q_t)$, a $3\times c$ matrix of lattice points;
+its convex hull is the polygon, equal to the Newton polygon of $\det K$.
+\end{keybox}
+
+The shapes are worth holding in mind as a running consistency check, since they are fixed entirely
+by $G$ and $c$: $P$ is $E\times c$ of rank $G+2$; $Q_F$ has $c-G-2$ rows, $Q_D$ has $G-1$ rows,
+$Q_t$ has $c-3$ rows, and the kernel of $Q_t$ has the three dimensions of the Calabi--Yau. We turn
+to the smallest nontrivial instance.
+
+\section{The conifold, worked through}
+\label{sec:VI5-conifold}
+
+\medskip\noindent\textbf{The trivial control example: $\mathbb{C}^3$.}\enspace
+Before the conifold, flat $\mathbb{C}^3$ is the zero-charge control example on which every matrix is empty.
+Its honeycomb has $E=3$ edges, $G=1$ face, and $c=3$ perfect matchings, one per edge, so the
+P-matrix is the $3\times3$ identity $P=\mathds{1}_3$. Then $\operatorname{rank}P=3=G+2$, the F-term
+matrix $Q_F=\ker_{\mathbb{Z}}(P)$ has $c-G-2=0$ rows, the D-term matrix $Q_D$ has $G-1=0$ rows, and
+the total $Q_t$ is empty: with no charges to impose, the three perfect matchings are themselves the
+three lattice points, the unit triangle, and the moduli space is $\mathbb{C}^3$ with no quotient.
+This is the control example against which the conifold's single $D$-term charge is the first nontrivial
+step.
+
+\medskip\noindent\textbf{The conifold.}\enspace
+The conifold is the cleanest first run of the algorithm with a genuine quotient: its dimer is the square lattice, with one
+white and one black vertex, four edges, and two faces, so $E=4$, $G=2$. Its four perfect matchings
+are the four edges themselves, each a single edge covering the one white and the one black vertex,
+\begin{equation}
+\label{eq:VI5-conpms}
+p_1=\{A_1\},\quad p_2=\{B_1\},\quad p_3=\{A_2\},\quad p_4=\{B_2\},\qquad c=4.
+\end{equation}
+Because each matching is a single edge, the P-matrix is the $4\times4$ identity,
+\begin{equation}
+\label{eq:VI5-conP}
+P=\begin{pmatrix}1&0&0&0\\0&1&0&0\\0&0&1&0\\0&0&0&1\end{pmatrix},
+\qquad \operatorname{rank}P=4=G+2,
+\end{equation}
+so each field equals its own matching, $A_1=p_1$, $B_1=p_2$, $A_2=p_3$, $B_2=p_4$. The rank is
+$G+2=4$, equal to $c$, so there are no F-term relations and $Q_F$ is empty; this is the statement
+that the conifold's F-terms, which vanished identically for one brane in the conifold chapter,
+impose nothing on the matchings either.
+
+The single D-term charge is the baryonic charge. The reduced incidence has one row, the
+node-$2$ charge of each field with the diagonal removed, and solving $\delta=Q_D P^{\mathsf T}$ with
+$P$ the identity returns $\delta$ itself,
+\begin{equation}
+\label{eq:VI5-conQD}
+Q_D=\begin{pmatrix}-1&\phantom{-}1&-1&\phantom{-}1\end{pmatrix},
+\end{equation}
+the charges $(A_1,B_1,A_2,B_2)=(-1,+1,-1,+1)$, that is $A:-1$, $B:+1$, the relative $U(1)$ of the
+conifold quotient up to an overall sign. With $Q_F$ empty, the total charge matrix is this single
+row,
+\begin{equation}
+\label{eq:VI5-conQt}
+Q_t=Q_D=\begin{pmatrix}-1&1&-1&1\end{pmatrix},\qquad \text{shape}\ 1\times4=(c-3)\times c.
+\end{equation}
+Its integer kernel is three-dimensional, with a row basis
+\begin{equation}
+\label{eq:VI5-conkernel}
+G_t=\begin{pmatrix}1&1&1&1\\ 0&1&1&0\\ 0&0&1&1\end{pmatrix},
+\end{equation}
+read as the height-one row on top and the two-dimensional polygon below: the four lattice points
+$(0,0),(1,0),(1,1),(0,1)$, the unit square, the conifold's toric diagram. In the signing of Chapter~3, the same square is the
+support of $\det K=1-z-w-zw$ of the conifold's $1\times1$ Kasteleyn matrix.
+The four edge signs have product $-1$, as required by the square-face rule;
+only the Newton support is compared here. The algorithm has reproduced the geometry: the four matchings
+are the four corners of the unit square, each of multiplicity one, and the invariant ring of the baryonic
+charge action is the conifold coordinate ring.
+
+The algorithm even reconstructs the coordinate \emph{ring}, not just the diagram. The mesonic
+moduli space is the GIT quotient of the four matchings by the single charge,
+\begin{equation}
+\label{eq:VI5-conquotient}
+\mathcal{M}^{\mathrm{mes}}=\operatorname{Spec}\!\left(\mathbb{C}[p_1,p_2,p_3,p_4]^{\mathbb{C}^\ast_{(-1,1,-1,1)}}\right),
+\end{equation}
+the ring of charge-zero monomials. With $p_1,p_3$ of charge $-1$ and $p_2,p_4$ of charge $+1$, the
+neutral monomials are generated by the four products
+\begin{equation}
+\label{eq:VI5-conmesons}
+x=p_1p_2,\quad y=p_3p_4,\quad z=p_1p_4,\quad w=p_3p_2,
+\end{equation}
+Indeed, charge neutrality equates the number of factors drawn from $p_1,p_3$ with the number
+drawn from $p_2,p_4$. Pair the factors across these two sets in any order. Every pair is one of
+$x,y,z,w$, so every neutral monomial is a product of the displayed four. These generators satisfy
+the relation
+\begin{equation}
+\label{eq:VI5-conrelation}
+xy=(p_1p_2)(p_3p_4)=p_1p_2p_3p_4=(p_1p_4)(p_3p_2)=zw.
+\end{equation}
+This is $xy=zw$: the forward algorithm has reproduced not only the conifold's toric diagram but its
+coordinate ring, now from the GLSM charge $Q_t$ rather than from the geometry of Chapter~1.
+
+\section{Perfect matchings carry multiplicities}
+\label{sec:VI5-multiplicities}
+
+The conifold and $\mathbb{C}^3$ are deceptively clean: their matchings are in one-to-one
+correspondence with the lattice points of their toric diagrams, three corners for $\mathbb{C}^3$
+and four for the conifold, each point hit once. This is the exception. In general the map sending a
+matching $p_\alpha$ to its lattice point $G_\alpha$ is \emph{many-to-one}: several matchings can
+land on the same point, which then carries a multiplicity equal to the number of matchings
+projecting to it.
+
+\begin{keybox}{Do not confuse: matchings versus lattice points}
+The perfect matchings of a dimer are \emph{not} in bijection with the lattice points of the toric
+diagram. The map (matching $\mapsto$ lattice point) is many-to-one, so
+\begin{equation}
+\label{eq:VI5-multineq}
+\#\{\text{perfect matchings}\}\ \ge\ \#\{\text{lattice points}\},
+\end{equation}
+with equality only in simple multiplicity-free fixtures such as $\mathbb{C}^3$ and the conifold. The number of matchings landing on a
+point is that point's \emph{multiplicity}. For the consistent (minimal) tilings used here, corner
+(vertex) points always have multiplicity one, while internal and some boundary points generically
+have multiplicity greater than one. The mesonic
+Hilbert series of the next section \emph{collapses} the multiplicities, seeing only the toric cone;
+a count retaining the homogeneous matching variables distinguishes their labels. A master-space
+Hilbert series can retain additional charge information, but need not reconstruct a unique
+perfect-matching presentation. Even flavour refinement of the mesonic ring does not recover
+arbitrary GLSM multiplicities.
+\end{keybox}
+
+The multiplicities are not chosen, they are computed, and computed two independent ways that must
+agree. The first is by enumeration: list the matchings, map each to its lattice point via the net
+winding it accumulates around the two cycles of the torus, and count how many land on each point.
+The multiplicity is \emph{defined} by that enumeration count. The second route is the Kasteleyn
+determinant: the support of $\det K$ is the toric diagram, and the \emph{integer coefficient} at each
+lattice point equals, up to sign, the multiplicity, provided the matchings over the point do not
+cancel in sign (as on every fixture here). A point of multiplicity $m$ then appears in $\det K$ with
+coefficient $\pm m$. The agreement of these two counts, the combinatorial enumeration and the
+polynomial coefficient, is a nontrivial consistency check on the dimer, and it holds on every fixture.
+
+The first example with a genuine multiplicity is $dP_0$, worked in full in \S\ref{sec:VI5-dp0}: it
+has six perfect matchings but only four lattice points, three corners of multiplicity one and a
+single interior point of multiplicity three. Its Kasteleyn determinant, anticipating the
+computation,
+\begin{equation}
+\label{eq:VI5-dp0detK}
+\det K=z^{-1}+w^{-1}-3\,z^{-1}w^{-1}+z^{-2}w^{-2},
+\end{equation}
+shows the interior coefficient $-3$ at once: three matchings sit at the interior point, and the
+coefficient of that monomial counts them. The three corners carry coefficient $+1$, multiplicity
+one each, and the total $3\times1+1\times3=6$ matches the matching count. This is the cleanest
+illustration of the multiplicity, and the reason a bijection is the wrong picture.
+Table~\ref{tab:VI5-mult} accumulates the six matchings onto the four lattice points, with the
+$\det K$ coefficient alongside the enumeration count, and Figure~\ref{fig:VI5-multiplicity} draws
+the same many-to-one map.
+
+\begin{table}[ht]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{8pt}
+\begin{tabular}{lllc}
+\hline
+lattice point & matchings landing there & multiplicity & $\det K$ coefficient\\
+\hline
+$(0,0)$ corner & $p_1$ & $1$ & $+1$\\
+$(1,2)$ corner & $p_4$ & $1$ & $+1$\\
+$(2,1)$ corner & $p_5$ & $1$ & $+1$\\
+$(1,1)$ interior & $p_2,p_3,p_6$ & $3$ & $-3$\\
+\hline
+\end{tabular}
+\caption{The $dP_0$ multiplicities, by enumeration and by determinant. The six perfect matchings
+\eqref{eq:VI5-dp0pms} accumulate onto four lattice points: the three corners once each, the interior
+point $(1,1)$ three times. The multiplicity (the enumeration count) equals the absolute value of the
+coefficient of that monomial in $\det K$ \eqref{eq:VI5-dp0detK}, the interior $-3$ counting the three
+matchings $p_2,p_3,p_6$. The two routes agree, $3\times1+1\times3=6$.}
+\label{tab:VI5-mult}
+\end{table}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=1.0]
+  \foreach \k/\y in {1/2.5, 2/2.0, 3/1.5, 4/1.0, 5/0.5, 6/0.0} {
+    \fill (0,\y) circle (1.5pt);
+    \node[font=\scriptsize,left=3pt] at (0,\y) {$p_{\k}$};
+  }
+  \node[font=\scriptsize] at (0,3.0) {matchings};
+  \fill (3.2,2.5) circle (1.5pt); \node[font=\scriptsize,right=3pt] at (3.2,2.5) {$(0,0),\ m{=}1$};
+  \fill (3.2,1.7) circle (1.5pt); \node[font=\scriptsize,right=3pt] at (3.2,1.7) {$(1,2),\ m{=}1$};
+  \fill (3.2,0.9) circle (1.5pt); \node[font=\scriptsize,right=3pt] at (3.2,0.9) {$(2,1),\ m{=}1$};
+  \fill (3.2,0.1) circle (1.5pt); \node[font=\scriptsize,right=3pt] at (3.2,0.1) {$(1,1),\ m{=}3$ (interior)};
+  \node[font=\scriptsize] at (3.8,3.0) {lattice points};
+  \draw[-{Stealth[length=1.6mm]},gray] (0.2,2.5)--(3.0,2.5);
+  \draw[-{Stealth[length=1.6mm]},gray] (0.2,1.0)--(3.0,1.7);
+  \draw[-{Stealth[length=1.6mm]},gray] (0.2,0.5)--(3.0,0.9);
+  \draw[-{Stealth[length=1.6mm]},gray] (0.2,2.0)--(3.0,0.1);
+  \draw[-{Stealth[length=1.6mm]},gray] (0.2,1.5)--(3.0,0.1);
+  \draw[-{Stealth[length=1.6mm]},gray] (0.2,0.0)--(3.0,0.1);
+\end{tikzpicture}
+\caption{The many-to-one matching-to-point map of $dP_0$, the source of the multiplicities. The six
+perfect matchings $p_1,\dots,p_6$ (left) map to the four lattice points of the toric diagram
+(right): $p_1,p_4,p_5$ land on the three corners, one each (multiplicity $m=1$), while $p_2,p_3,p_6$
+all land on the single interior point $(1,1)$, which therefore has multiplicity $m=3$, so
+$3\times1+1\times3=6$. The interior coefficient $-3$ of $\det K$ \eqref{eq:VI5-dp0detK} counts those
+three. The map is many-to-one; $\mathbb{C}^3$ and the conifold, with no interior point, are the
+bijective exceptions. (The lattice points are one $GL(2,\mathbb{Z})$ representative of the
+local-$\mathbb{P}^2$ diagram; the matchings $p_1,\dots,p_6$ and their points are worked in full in
+\S\ref{sec:VI5-dp0}.)}
+\label{fig:VI5-multiplicity}
+\end{figure}
+
+The general combinatorics of which points carry which multiplicities, for an arbitrary toric
+threefold, is catalogued for the families in the atlas chapter; here the principle and one worked
+instance suffice.
+
+\section{The master space and the mesonic--baryonic split}
+\label{sec:VI5-master}
+
+The forward algorithm contains two successive quotients. Their difference is already visible
+for the conifold: four unconstrained abelian fields form $\mathbb C^4$, while their gauge-invariant
+products describe a three-dimensional quadric.
+
+\begin{principle}[The master space and its coherent component]
+Write $I_F=\langle\partial W/\partial X_a\rangle\subset\mathbb C[X_1,\ldots,X_E]$.
+The full master space $\mathcal F^\flat=V(I_F)$ is the F-flat variety before the gauge quotient.
+Its coherent component $\mathcal F^\flat_{\rm coh}$ is the closure of the locus where all
+fields are nonzero. For the consistent toric phases considered here, perfect matchings
+parametrize this component, and
+\begin{equation}
+\label{eq:VI5-masterdim}
+\dim_{\mathbb C}\mathcal F^\flat_{\rm coh}=c-\operatorname{rank}Q_F=G+2.
+\end{equation}
+The full F-flat variety can be reducible. The dimension formula and matching quotient refer
+to the coherent component, not to each component of $V(I_F)$.
+\end{principle}
+
+The distinction has a direct algebraic test. Set $s=X_1\cdots X_E$. The closure of the
+F-flat locus in the algebraic torus is defined by
+\begin{equation}
+\label{eq:VI5-saturation}
+I_{\rm coh}=I_F:s^\infty
+ =\bigl(\langle I_F,1-us\rangle\cap\mathbb C[X_1,\ldots,X_E]\bigr).
+\end{equation}
+Here $u$ is an auxiliary variable eliminated after imposing $us=1$. The equality follows
+by localizing the ring at $s$ and contracting back. Calling this ideal the coherent
+component assumes the torus locus is irreducible and reduced, as in our toric phases.
+The alternative elimination of $X_a-\prod_\alpha p_\alpha^{P_{a\alpha}}$ computes the
+closure of the matching image. Agreement with the saturated F-term ideal is the precise
+comparison; a dimension count alone would not establish it.
+
+For one regular brane, the gauge group is $U(1)^G$. Its diagonal acts trivially. At zero FI
+parameters the affine mesonic quotient is
+\begin{equation}
+\label{eq:VI5-affinequotient}
+\mathcal M^{\rm mes}=\operatorname{Spec}
+ \mathbb C[\mathcal F^\flat_{\rm coh}]^{(\mathbb C^*)^{G-1}},
+\end{equation}
+and, on the dense locus where the effective torus acts with generic orbit dimension $G-1$,
+\begin{equation}
+\label{eq:VI5-mesonicdim}
+\dim_{\mathbb C}\mathcal M^{\rm mes}=c-\operatorname{rank}Q_t=3.
+\end{equation}
+Thus $G+2=3+(G-1)$ is a dimension difference under a quotient, not a canonical product or
+an embedding of the quotient as a branch of the master space. Nonzero FI parameters select
+GIT chambers and may resolve the cone. Higher-rank $\prod_iU(N_i)$ vacua require matrix
+F-terms and are not computed by this abelian construction.
+
+The two fixtures with a quotient make the
+counts concrete,
+\begin{equation}
+\label{eq:VI5-masterinstances}
+\begin{aligned}
+\text{conifold}\ (G=2):\ &\dim\mathcal{F}^{\flat}=4,\ \dim\mathcal{M}^{\mathrm{mes}}=3,\ G-1=1,\ d-3=1,\\
+dP_0\ (G=3):\ &\dim\mathcal{F}^{\flat}=5,\ \dim\mathcal{M}^{\mathrm{mes}}=3,\ G-1=2,\ d-3=0,
+\end{aligned}
+\end{equation}
+the conifold having one baryonic direction that is also a non-anomalous symmetry, $dP_0$ having two
+baryonic master-space directions but no non-anomalous baryonic symmetry, the distinction made
+sharp in the next keybox.
+
+\begin{keybox}{F-flat space and gauge quotient}
+The master space is an F-flat parent space. Its coherent component has dimension $G+2$;
+the effective abelian gauge quotient has dimension three. The $G-1$ relative gauge orbits
+are often called baryonic directions in the master-space description. Determinants of
+bifundamentals at $N>1$ are invariant under the special-unitary factors, but carry charges
+under relative $U(1)$ factors. They are not gauge-invariant baryons of the full
+$\prod_i U(N_i)$ theory without further qualifications. Conserved baryonic global symmetries
+refer to the interacting nonabelian theory after the abelian factors are treated separately.
+\end{keybox}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=1.0]
+  \draw[rounded corners,thick] (-3.3,-0.95) rectangle (3.3,0.95);
+  \node[font=\scriptsize] at (0,1.25) {coherent component $\mathcal{F}^{\flat}_{\rm coh}$, $\quad\dim_{\mathbb{C}}=G+2$};
+  \draw[thick,fill=gray!10,rounded corners] (-3.0,-0.65) rectangle (-0.3,0.65);
+  \node[font=\scriptsize,align=center] at (-1.65,0) {mesonic quotient\\ toric CY$_3$\\ $\dim 3$};
+  \draw[thick,fill=gray!10,rounded corners] (0.3,-0.65) rectangle (3.0,0.65);
+  \node[font=\scriptsize,align=center] at (1.65,0) {generic gauge\\ orbits\\ $\dim G-1$};
+\end{tikzpicture}
+\caption{Dimensions in the abelian quotient. The boxes record the dimension of the
+mesonic quotient and the generic relative gauge orbit inside the coherent F-flat component;
+they do not depict a product decomposition or a mesonic subvariety. At zero FI parameters
+the quotient is the toric cone. The separate $d-3$ count concerns non-anomalous baryonic
+global symmetries of the interacting nonabelian theory.}
+\label{fig:VI5-master}
+\end{figure}
+
+So far so symmetric: $G-1$ baryonic directions in the geometry, $G-1$ D-term charge rows in $Q_D$.
+But the count of physical, conserved baryonic symmetries of the interacting fixed point is a
+\emph{different} number, and this is the sharpest distinction of the chapter.
+
+\begin{keybox}{Do not confuse: $G-1$ versus $d-3$}
+The forward algorithm uses $G-1$ reduced D-term (baryonic) charge rows, where $G$ is the number of
+gauge nodes. These are the gauge-linear-sigma-model charges, and they enter $Q_D$ and the
+dimension count. But the number of physical, \emph{non-anomalous} baryonic global $U(1)$ symmetries
+of the superconformal theory is
+\begin{equation}
+\label{eq:VI5-dminus3}
+\#\{\text{non-anomalous }U(1)_B\}=d-3,
+\end{equation}
+For the isolated toric cones used here, $d$ counts the boundary lattice points, which
+are the primitive corners; equivalently
+the number of external legs of the $(p,q)$-web. Within this class $d-3\le G-1$, and the anomalous baryonic
+charges refine the gauge-linear-sigma-model count but are not conserved symmetries of the
+interacting theory. Conifold: $d=4$, so $d-3=1$, and $G-1=1$ too, they coincide. $\mathbb{C}^3$:
+$G=1$, no quotient and no baryonic charge. $dP_0$: $d=3$, so $d-3=0$, no continuous non-anomalous baryonic symmetry,
+even though $G-1=2$. Never read the baryonic count off the node number.
+\end{keybox}
+
+The conifold is the case where the two counts coincide, which is exactly why it can mislead. With
+$G=2$ nodes and $d=4$ boundary points, $G-1=d-3=1$, and the relative charge assignment becomes the baryonic global symmetry when the
+abelian gauge factors are separated from the interacting special-unitary theory. The first example separating the counts
+is $dP_0$: its triangular toric diagram has $d=3$ boundary points and no interior boundary
+structure, so $d-3=0$ and there is no continuous non-anomalous baryonic symmetry, while the node count would wrongly suggest
+$G-1=2$. The boundary-point count $d-3$ is the correct invariant, read off the geometry, and the
+$G-1$ D-term rows of the gauge-linear-sigma-model are an overcount of the physical symmetries
+whenever $d-3<G-1$. The baryonic-branch dynamics, the role of the baryon operators in confinement
+and the duality cascade, are the business of later chapters and of Part~III; here the directions
+are identified and counted, and the two counts kept apart.
+
+\section{The Hilbert series and the plethystics}
+\label{sec:VI5-hilbert}
+
+The toric diagram fixes the moduli space; the \textbf{Hilbert series} counts the operators on it. It
+is the generating function for the dimensions of the graded pieces of the coordinate ring,
+\begin{equation}
+\label{eq:VI5-hsdef}
+H(t)=\sum_{n\ge0}\dim(R_n)\,t^{n},
+\end{equation}
+where the grading is positive, $R_0=\mathbb C$, and each $R_n$ is finite-dimensional.
+For the mesonic ring, $R_n$ counts classical gauge-invariant chiral operators of degree $n$.
+For a finitely generated positively graded coordinate ring of a toric
+Calabi--Yau threefold $H$ is a rational function whose pole at $t=1$ has order equal to the complex
+dimension, three. The series can be mesonic, counting only the toric-cone operators, or refined by
+baryonic and flavour fugacities; the mesonic series is the main object here.
+
+\medskip\noindent\textbf{Declare the grading.}\enspace
+A Hilbert series is meaningless until one says what degree the variable $t$ counts, because the same
+ring admits more than one grading. The conifold coordinate ring
+$\mathbb{C}[x,y,z,w]/(xy-zw)$, with four generators and one relation at twice the generator degree,
+has the series
+\begin{equation}
+\label{eq:VI5-conhs1}
+H_{\mathcal{C}}(t)=\frac{1-t^{2}}{(1-t)^{4}}=\frac{1+t}{(1-t)^{3}}
+\qquad\text{(generators of degree $1$),}
+\end{equation}
+the four generators contributing $(1-t)^{-4}$ and the single quadratic relation the numerator
+$1-t^2$. If instead the four generators are taken to be the mesons $M_{ij}=A_iB_j$, which are
+degree two in the elementary $A,B$ fields, one sets $t\to t^2$ and obtains
+\begin{equation}
+\label{eq:VI5-conhs2}
+H_{\mathcal{C}}(t)=\frac{1-t^{4}}{(1-t^{2})^{4}}
+\qquad\text{(mesons of degree $2$).}
+\end{equation}
+These are the \emph{same ring}, the relation $xy=zw$ at twice the generator degree in both, and the
+two gradings differ only by $t\mapsto t^2$; the check passes or fails on which grading is declared,
+so the grading is stated, not assumed. (The physical grading, by the superconformal R-charge, is
+the one a-maximization fixes in the next chapter; here the degree is the elementary counting
+grade.) Expanding \eqref{eq:VI5-conhs2} in even powers,
+\begin{equation}
+\label{eq:VI5-conhscoeffs}
+H_{\mathcal{C}}(t)=\sum_{n\ge0}(n+1)^2\,t^{2n}=1+4t^2+9t^4+16t^6+\cdots,
+\end{equation}
+and the coefficient $(n+1)^2$ is the dimension of the spin-$(n/2,n/2)$ representation of
+$SU(2)\times SU(2)$: the mesonic operators of the conifold organize into the tensors symmetric separately in the $n$ $A$-indices and the $n$ $B$-indices, exactly the geometry's isometry seen on the operator spectrum.
+
+\medskip\noindent\textbf{The same series from the quotient.}\enspace
+The coefficients $(n+1)^2$ are not only recognized; they are computed directly from the
+gauge-linear-sigma-model quotient, as a Molien integral over the baryonic $U(1)$. The four matchings
+$p_1,p_3$ carry charge $-1$ and $p_2,p_4$ charge $+1$ under $Q_t=(-1,1,-1,1)$ of
+\eqref{eq:VI5-conQt}. Weighting each matching by $t$ and its charge by a fugacity $u$, and projecting
+onto the neutral (gauge-invariant) sector by integrating $u$ around the unit circle,
+\begin{equation}
+\label{eq:VI5-conmolien}
+H_{\mathcal{C}}(t)=\oint_{|u|=1}\frac{du}{2\pi i\,u}\,
+\frac{1}{(1-t\,u)^{2}\,(1-t\,u^{-1})^{2}}
+=\sum_{n\ge0}(n+1)^2\,t^{2n},
+\end{equation}
+the two charge-$(+1)$ matchings contributing $(1-tu)^{-2}$, the two charge-$(-1)$ matchings
+$(1-tu^{-1})^{-2}$, and the contour extracting the $u^0$ term. That term is the diagonal of the two
+squared geometric series, $\sum_{a,b}(a{+}1)(b{+}1)\,t^{a+b}\,u^{a-b}\big|_{a=b}=\sum_a(a{+}1)^2t^{2a}$,
+reproducing \eqref{eq:VI5-conhscoeffs} and hence \eqref{eq:VI5-conhs2}, now derived from the charge
+$Q_t$ rather than from counting generators. The Molien integral is the GLSM-side route to the same
+Hilbert series the ring-theoretic count gave.
+
+\medskip\noindent\textbf{The plethystic exponential and logarithm.}\enspace
+The Hilbert series of a freely generated ring is built from its generators by the
+\textbf{plethystic exponential}, and the generators and relations of a non-free ring are read back
+out by its inverse, the \textbf{plethystic logarithm}. For a formal series $f(t)$ with $f(0)=0$, including a generator series,
+\begin{equation}
+\label{eq:VI5-PE}
+\mathrm{PE}[f](t)=\exp\!\left(\sum_{k\ge1}\frac{f(t^k)}{k}\right)
+\end{equation}
+defines a formal series. When $f$ counts actual independent generators with nonnegative
+integer multiplicities, this is the Hilbert series of their symmetric algebra. Signed $f$
+also occur, for example to subtract a regular sequence of relations. Its inverse on
+series with $H(0)=1$ is the plethystic logarithm,
+\begin{equation}
+\label{eq:VI5-PL}
+\mathrm{PL}[H](t)=\sum_{k\ge1}\frac{\mu(k)}{k}\,\log H(t^k),
+\end{equation}
+with $\mu$ the M\"obius function. For a complete intersection with a homogeneous regular
+sequence, it records generator degrees minus relation degrees. More general rings require
+care: higher coefficients combine relations among relations and cannot be read term by term
+as minimal generators or syzygies. For the conifold, in the degree-one grading,
+\begin{equation}
+\label{eq:VI5-conPL}
+\mathrm{PL}\bigl[H_{\mathcal{C}}\bigr](t)=4t-t^{2},
+\end{equation}
+the four positive units the four generators $x,y,z,w$ of degree one, and the single negative term
+$-t^2$ the one quadratic relation $xy-zw$ at degree two. Applying the exponential to this finite
+expression reproduces the full series, $\mathrm{PE}[4t-t^2]=H_{\mathcal{C}}$, by the formal identity $\mathrm{PE}[a t^d]=(1-t^d)^{-a}$. This establishes the
+full rational identity; agreement of a finite Taylor expansion alone would not do so. The contrast with the free ring is instructive: $\mathbb{C}^3$ has the
+freely generated mesonic ring,
+\begin{equation}
+\label{eq:VI5-c3hs}
+H_{\mathbb{C}^3}(t)=\frac{1}{(1-t)^{3}},\qquad
+\mathrm{PL}\bigl[H_{\mathbb{C}^3}\bigr](t)=3t,
+\end{equation}
+three generators and \emph{no} negative term, the signature of a complete intersection with no
+relation. Here the polynomial-ring structure is already known from the quotient; it is not inferred
+from finitely many vanishing coefficients. For a
+complete intersection the plethystic logarithm terminates and is read literally as generators minus
+relations, as for $\mathbb{C}^3$ and the conifold here; for a non-complete-intersection ring (such
+as $dP_0$ below) later coefficients combine higher relation data and are not individually graded
+Betti numbers. A Hilbert series alone is not a presentation of the ring.
+
+\medskip\noindent\textbf{Three uses of the plethystic exponential, kept apart.}\enspace
+The plethystic exponential is used in three distinct ways in this subject, and conflating them is a
+common source of error. First, $H=\mathrm{PE}[\mathrm{PL}[H]]$ reconstructs the single-regular-brane
+coordinate-ring series. Second, exponentiating a positive generator series builds its
+symmetric algebra; relations require additional information. These are formal operations
+on graded rings. Third, it appears in multi-brane and multi-trace counting, where the
+single-trace operators are exponentiated to the full spectrum at large $N$; that use carries the
+symmetric-product and large-$N$ qualifications and is only named here, not developed. The first two
+are what this chapter uses; the third belongs with the dynamics.
+
+\section{The worked bridge: \texorpdfstring{$dP_0=\mathbb{C}^3/\mathbb{Z}_3$}{dP0 = C3/Z3} end-to-end}
+\label{sec:VI5-dp0}
+
+The chapters of Volume~VI built the quiver of $\mathbb{C}^3/\mathbb{Z}_3$ from the representation
+theory of the finite group $\mathbb{Z}_3$, by the McKay correspondence. The same singularity, the
+cone over $\mathbb{P}^2$ written as $dP_0$ (the zeroth del~Pezzo, the local $\mathbb{P}^2$), at its affine contraction is a
+toric Calabi--Yau threefold, and so its quiver and geometry can equally be computed from its dimer
+by the forward algorithm. Running both and matching them is the bridge between the two volumes: the
+McKay quiver and the dimer-computed quiver are the same quiver, and the toric diagram the dimer
+returns is the local-$\mathbb{P}^2$ polygon. This section does the dimer computation end-to-end and
+checks it against the corresponding Volume~VI data.
+
+\medskip\noindent\textbf{The dimer and the quiver.}\enspace
+The chosen embedded $dP_0$ tiling has three white and three black vertices, every white joined
+to every black, so nine edges. Its imported face-incidence data specify three gauge nodes and
+identify the nine edges as bifundamentals. With those data, the quiver arrows run cyclically,
+three from each node to the next,
+\begin{equation}
+\label{eq:VI5-dp0adj}
+a_{ij}=3\,\delta_{j,\,i+1}\pmod 3,\qquad
+\begin{pmatrix}0&3&0\\0&0&3\\3&0&0\end{pmatrix},
+\end{equation}
+the adjacency matrix with three arrows $0\to1$, three $1\to2$, three $2\to0$. This is exactly the
+$\mathbb{C}^3/\mathbb{Z}_3$ McKay quiver of Volume~VI, three nodes of equal rank with $3\,\delta$
+chiral arrows, recovered here from the chosen embedded tiling and its face incidence. The three
+black and three white trivalent vertices give six signed cubic monomials. With the imported
+black/white superpotential dictionary, these become the six trace terms of the determinantal
+cubic $W$ inherited from the $\mathcal{N}{=}4$ parent.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=1.0]
+  \node[gaugenode] (n0) at (90:1.7) {$0$};
+  \node[gaugenode] (n1) at (210:1.7) {$1$};
+  \node[gaugenode] (n2) at (330:1.7) {$2$};
+  \draw[bifund] (n0) to[bend left=14] node[midway,above left,font=\scriptsize]{$\times3$} (n1);
+  \draw[bifund] (n1) to[bend left=14] node[midway,below,font=\scriptsize]{$\times3$} (n2);
+  \draw[bifund] (n2) to[bend left=14] node[midway,above right,font=\scriptsize]{$\times3$} (n0);
+\end{tikzpicture}
+\caption{The $dP_0=\mathbb{C}^3/\mathbb{Z}_3$ quiver, read from the chosen embedded tiling and
+its imported face-incidence data. Three
+gauge nodes $\prod_iU(N_i)$ of equal rank; three chiral bifundamentals $0\to1$, three $1\to2$,
+three $2\to0$, the adjacency $a_{ij}=3\,\delta_{j,i+1}$ of \eqref{eq:VI5-dp0adj} (nodes indexed
+$0,1,2$ as in Volume~VI). Read it as the
+node interiors carrying the gauge factors and each labelled arrow as a triple of fields. This is
+the Volume~VI McKay quiver for this embedding.}
+\label{fig:VI5-dp0quiver}
+\end{figure}
+
+\medskip\noindent\textbf{The perfect matchings.}\enspace
+The complete bipartite graph on $3+3$ vertices has six perfect matchings, one for each way of
+pairing the three white vertices bijectively with the three black, that is the six permutations of
+the symmetric group $S_3$. Each is a triple of edges, one per white vertex, covering all three
+black vertices,
+\begin{equation}
+\label{eq:VI5-dp0pms}
+\begin{aligned}
+p_1&=\{e_{00},e_{11},e_{22}\}, & p_2&=\{e_{00},e_{12},e_{21}\}, & p_3&=\{e_{01},e_{10},e_{22}\},\\
+p_4&=\{e_{01},e_{12},e_{20}\}, & p_5&=\{e_{02},e_{10},e_{21}\}, & p_6&=\{e_{02},e_{11},e_{20}\},
+\end{aligned}
+\qquad c=6,
+\end{equation}
+where $e_{ij}$ is the edge from white vertex $i$ to black vertex $j$. With $E=9$ fields and $c=6$
+matchings, the P-matrix is $9\times6$,
+\begin{equation}
+\label{eq:VI5-dp0P}
+P=\begin{pmatrix}
+1&1&0&0&0&0\\
+0&0&1&1&0&0\\
+0&0&0&0&1&1\\
+0&0&1&0&1&0\\
+1&0&0&0&0&1\\
+0&1&0&1&0&0\\
+0&0&0&1&0&1\\
+0&1&0&0&1&0\\
+1&0&1&0&0&0
+\end{pmatrix},\qquad \operatorname{rank}P=5=G+2,
+\end{equation}
+its rows the nine fields $e_{00},e_{01},e_{02},e_{10},\dots$ and its columns the six matchings; its
+rank is $G+2=5$, as the algorithm requires.
+
+\medskip\noindent\textbf{The charge matrices.}\enspace
+The kernel of $P$ is one-dimensional, $c-G-2=6-5=1$, so $Q_F$ is a single row,
+\begin{equation}
+\label{eq:VI5-dp0QF}
+Q_F=\begin{pmatrix}-1&1&1&-1&-1&1\end{pmatrix},
+\end{equation}
+a primitive generator of the redundant charge lattice; one verifies $P\,Q_F^{\mathsf T}=0$
+and that its entries have gcd one. This checks the whole rank-one kernel, not a polynomial
+equation imposed on the six matchings. The reduced incidence has $G-1=2$ rows, and
+solving $\delta=Q_DP^{\mathsf T}$ returns the two D-term charge rows
+\begin{equation}
+\label{eq:VI5-dp0QD}
+Q_D=\begin{pmatrix}0&-1&1&0&0&0\\ 1&-1&-2&1&1&0\end{pmatrix}.
+\end{equation}
+This is one convenient integral representative: unimodular gauge-row operations (with the same change to $\delta$), sign flips, and integer shifts by the
+$Q_F$ row give equivalent $Q_D$'s presenting the same quotient, so a later computation that picks a
+different basis is not in conflict. Stacking gives the total charge matrix, of $c-3=3$ rows,
+\begin{equation}
+\label{eq:VI5-dp0Qt}
+Q_t=\begin{pmatrix}-1&1&1&-1&-1&1\\ 0&-1&1&0&0&0\\ 1&-1&-2&1&1&0\end{pmatrix},
+\end{equation}
+and its integer kernel is three-dimensional, the toric diagram. Reading off the kernel, the six
+matchings sit at the lattice points
+\begin{equation}
+\label{eq:VI5-dp0points}
+(0,0),\ (1,1),\ (1,1),\ (1,2),\ (2,1),\ (1,1),
+\end{equation}
+so that three of the matchings, $p_2,p_3,p_6$, land on the single interior point, which therefore
+carries multiplicity three, while the three corner points $(0,0),(1,2),(2,1)$ are each hit once.
+The distinct lattice points are
+\begin{equation}
+\label{eq:VI5-dp0diagram}
+\bigl\{(0,0),\ (1,2),\ (2,1)\bigr\}\ \text{corners},\qquad (1,1)\ \text{interior, multiplicity }3,
+\end{equation}
+four points in all, three corners and one interior, the local-$\mathbb{P}^2$ toric diagram.
+Assembling these six columns with a height-one row on top into the $3\times6$ matrix $G_t$, one
+verifies the kernel relation $Q_t\,G_t^{\mathsf T}=0$ directly: every charge row annihilates the
+lattice points. That one line is the payoff of the forward algorithm, the toric geometry read out
+of the gauge theory.
+
+\medskip\noindent\textbf{The toric diagram, and what it is not.}\enspace
+Up to a $GL(2,\mathbb{Z})$ transformation and a translation, \eqref{eq:VI5-dp0diagram} is the
+standard local-$\mathbb{P}^2$ polygon with vertices $(1,0),(0,1),(-1,-1)$ and the single interior
+point $(0,0)$,
+\begin{equation}
+\label{eq:VI5-dp0local}
+\Delta_{dP_0}=\mathrm{conv}\{(1,0),(0,1),(-1,-1)\},\qquad \text{interior point }(0,0),
+\end{equation}
+twice its area equal to three (so $2\,\mathrm{Area}=3=G$, the three nodes) and exactly four lattice
+points. It is emphatically \emph{not} the side-length-three standard triangle
+$\mathrm{conv}\{(0,0),(3,0),(0,3)\}$: that triangle has area $9/2$, hence $2\,\mathrm{Area}=9$, and
+ten lattice points (six extra boundary points), so it is not $GL(2,\mathbb{Z})$-equivalent to the
+local-$\mathbb{P}^2$ diagram, whose area is $3/2$ and whose $2\,\mathrm{Area}=3$ gives the three
+gauge nodes. The correct $dP_0$ diagram is the minimal one with three vertices and one interior point.
+The same polygon is the support of the Kasteleyn determinant \eqref{eq:VI5-dp0detK}, whose interior
+coefficient $-3$ records the multiplicity three of the interior point, the two independent
+computations agreeing.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=1.3]
+  \foreach \x in {-1,0,1} \foreach \y in {-1,0,1} \fill[gray!35] (\x,\y) circle (0.8pt);
+  \draw[thick] (1,0)--(0,1)--(-1,-1)--cycle;
+  \foreach \p in {(1,0),(0,1),(-1,-1)} \fill \p circle (1.9pt);
+  \fill[RoyalBlue] (0,0) circle (2.4pt);
+  \node[font=\scriptsize,anchor=west] at (1.12,0.02) {$(1,0)$};
+  \node[font=\scriptsize,anchor=south] at (0,1.12) {$(0,1)$};
+  \node[font=\scriptsize,anchor=north east] at (-1.06,-1.06) {$(-1,-1)$};
+  \draw[gray,thin] (0,0)--(0.82,-0.78);
+  \node[font=\scriptsize,anchor=west,RoyalBlue] at (0.82,-0.82) {interior $(0,0)$, mult.\ $3$};
+\end{tikzpicture}
+\caption{The $dP_0=\mathbb{C}^3/\mathbb{Z}_3$ toric diagram, the local-$\mathbb{P}^2$ polygon. Read
+the three filled vertices as the corner lattice points (each the image of one perfect matching) and
+the central point as the interior point, here marked $\times3$ because three of the six perfect
+matchings project to it (multiplicity three, equal to the absolute value of the interior
+coefficient $-3$ of $\det K$). Four
+lattice points, twice-area three. It is not the side-length-three triangle, which would carry six
+spurious boundary points.}
+\label{fig:VI5-dp0toric}
+\end{figure}
+
+\medskip\noindent\textbf{The baryonic count, and a warning.}\enspace
+The $dP_0$ run is also the cleanest illustration of the $d-3$ versus $G-1$ distinction. The toric
+diagram has $d=3$ external (boundary) lattice points, the three corners, with no boundary point
+between them, so
+\begin{equation}
+\label{eq:VI5-dp0bary}
+\#\{\text{non-anomalous }U(1)_B\}=d-3=0 ,\qquad\text{whereas}\qquad G-1=2.
+\end{equation}
+$dP_0$ has \emph{no continuous non-anomalous} baryonic global symmetry, despite having three gauge nodes and two D-term
+charge rows in $Q_D$. This is the difference from the conifold, where the two counts coincided at
+one; the bridge must not claim a baryonic $U(1)$ for $dP_0$. The master space is still
+five-dimensional, $G+2=5$, three mesonic plus two baryonic directions in the gauge-linear-sigma
+model, but the two baryonic directions are not conserved global symmetries of the fixed point.
+
+\medskip\noindent\textbf{The $dP_0$ Hilbert series.}\enspace
+The run is completed by counting the mesonic operators. Grading by the anticanonical degree of local
+$\mathbb{P}^2$ (the degree of $\mathcal{O}_{\mathbb{P}^2}(3)$, equivalently the
+$\mathbb{Z}_3$-invariant $\mathbb{C}^3$ monomials of degree $3n$), the mesonic Hilbert series is the
+rational function
+\begin{equation}
+\label{eq:VI5-dp0hilbert}
+H_{dP_0}(t)=\sum_{n\ge0}h^0\bigl(\mathbb{P}^2,\mathcal{O}(3n)\bigr)\,t^n
+=\sum_{n\ge0}\binom{3n+2}{2}t^n=\frac{1+7t+t^2}{(1-t)^3},
+\end{equation}
+whose plethystic logarithm
+\begin{equation}
+\label{eq:VI5-dp0PL}
+\mathrm{PL}\bigl[H_{dP_0}\bigr]=10\,t-27\,t^2+105\,t^3-\cdots
+\end{equation}
+reads off ten degree-one generators, the ten sections of $\mathcal{O}(3)$ (the
+$\mathbb{Z}_3$-invariant cubics $z_1^iz_2^jz_3^k$, $i+j+k=3$), and, from the $-27\,t^2$,
+twenty-seven independent quadratic relations among them. Indeed, there are
+$\binom{11}{2}=55$ quadratic products of the ten generators, whereas the degree-two
+piece has $\binom{8}{2}=28$ monomials. Their difference is $27$. Since there are no
+linear relations, these quadrics are minimal. The ring has codimension $10-3=7$, so it
+cannot be a complete intersection. This dimension argument identifies the first relations
+without treating the later PL coefficients as a minimal resolution. As for the conifold, the grading must be declared
+(here the anticanonical degree); grading instead by the elementary $\mathbb{C}^3$ coordinates keeps
+only the degrees divisible by three, the same ring counted with a rescaled fugacity.
+
+\medskip\noindent\textbf{What the bridge establishes.}\enspace
+The dimer of $dP_0$, run through the forward algorithm with no group theory, has reproduced the
+Volume~VI McKay quiver \eqref{eq:VI5-dp0adj} and the $\mathbb{C}^3/\mathbb{Z}_3$ toric diagram
+\eqref{eq:VI5-dp0local}, the same singularity reached in Volume~VI by the representation theory of
+$\mathbb{Z}_3$. For a finite diagonal abelian subgroup $\Gamma\subset SU(3)$, the quotient
+$\mathbb{C}^3/\Gamma$ is a toric Calabi--Yau threefold. In the present example, the McKay construction and the dimer
+construction are two computations of one geometry, and they agree. The matching is the bridge from
+the orbifold volume to the tiling volume, providing a common geometric description of the two constructions.
+
+\section{What has been computed, and what is deferred}
+\label{sec:VI5-gap}
+
+For the connected, nondegenerate, consistent toric phases and one regular brane considered
+here, the forward algorithm has produced the zero-FI abelian geometry. From a brane tiling with
+$E$ edges, $G$ faces, and $c$ perfect matchings, the perfect matchings were enumerated as the
+homogeneous coordinates of the gauge linear sigma model; the P-matrix
+\eqref{eq:VI5-Pmatrix} expressed the fields in them with rank $G+2$; the F-term charge matrix
+$Q_F=\ker_{\mathbb{Z}}(P)$ and the D-term charge matrix $Q_D$ fixed by $\delta=Q_DP^{\mathsf T}$
+were stacked into $Q_t$, and the toric diagram came out as the three-dimensional kernel
+$\ker_{\mathbb{Z}}(Q_t)$, agreeing with the Newton polygon of $\det K$. The map from matchings to
+lattice points was shown to be many-to-one, with multiplicities read both by enumeration and from
+the Kasteleyn coefficients. The $Q_F$ quotient described the coherent F-flat component of dimension
+$G+2$; the additional abelian quotient left three mesonic dimensions by removing generic
+gauge orbits of dimension $G-1$, with the physical non-anomalous baryonic symmetries counted by $d-3$ and not $G-1$. The
+Hilbert series was defined with its grading declared, the conifold and $\mathbb{C}^3$ series
+computed, and the plethystic exponential and logarithm used to read off generators and relations.
+Finally $dP_0=\mathbb{C}^3/\mathbb{Z}_3$ was run end-to-end and matched to the Volume~VI McKay
+quiver and the local-$\mathbb{P}^2$ toric diagram.
+
+A reader leaving the chapter should be able to do the following without looking ahead: enumerate the
+perfect matchings of a dimer and write its P-matrix; compute $Q_F$ as the integer kernel of $P$,
+$Q_D$ from the reduced incidence by $\delta=Q_DP^{\mathsf T}$, and $Q_t$ by stacking; read the toric
+diagram off $\ker_{\mathbb{Z}}(Q_t)$ and check it against the Newton polygon of $\det K$; explain
+why the matching-to-point map is many-to-one and read a point's multiplicity from the Kasteleyn
+coefficient; distinguish the full F-flat master space from its coherent component of dimension
+$G+2$, and form the latter's abelian mesonic quotient; count the non-anomalous baryonic symmetries
+as $d-3$ and not $G-1$; write the conifold Hilbert series in a declared grading and read its
+generators and relation from the plethystic logarithm; and run $dP_0$ from its dimer to its toric
+diagram, recovering the Volume~VI quiver.
+
+What has been deferred, and to where, is the map of the rest of the volume and of Part~I.
+\begin{itemize}
+\item The Hilbert series here is graded by an elementary counting degree, not by the physical
+superconformal R-charge. The principle that selects the R-charge, a-maximization, and with it the
+true R-graded Hilbert series and the central charge, is the next chapter; this chapter supplies the
+perfect-matching and global-symmetry data that the trial R-charges of that computation are
+parametrized by, and names the link.
+\item The inverse direction, from a toric diagram to a quiver, and the non-uniqueness of that
+inverse (toric duality), are the general toric chapter and the toric-duality chapter; this chapter
+establishes the invariants, the toric diagram and the mesonic Hilbert series, that the
+duality chapter matches across Seiberg-dual phases.
+\item Only the classical moduli space was computed. The baryonic-branch dynamics, the role of the
+baryon operators in confinement and in the duality cascade, route to the cascade chapter and to
+Part~III.
+\item The dimer itself, its Kasteleyn matrix, its sign rule, and its zig-zag consistency filters
+were consumed, not re-derived, from the tiling chapter; the physical NS5--D5 origin of the tiling is
+the brane-configuration chapter.
+\item The identification of the integral kernel data of $Q_t$ with a presentation of the toric variety, the
+gauge-linear-sigma-model as a symplectic or geometric-invariant-theory quotient equal to the toric
+variety from its fan, is cited to Part~I (toric geometry), not proved; this chapter constructs the
+diagram and dimension-checks the mesonic moduli space. The Hilbert-series and plethystic
+commutative algebra, the graded-ring theory, the Molien--Weyl integral, and the syzygy structure the
+plethystic logarithm reads off, are likewise used as tools and cited to Part~I (Hilbert-series methods).
+\item The leading identification of the mesonic moduli space with the toric threefold carries the
+$\alpha'$ and $g_s$ probe caveats of Volume~VI; the chapter dimension-checks the mesonic branch, it
+does not assert the metric. The forward algorithm here is for one regular brane in the toric phase;
+higher-rank and non-toric cases are named and routed.
+\end{itemize}
+The single lesson to carry forward is the one in the opening keybox: the dimer organizes the computation, and the forward algorithm turns it into geometry, the count of perfect
+matchings into a toric diagram with multiplicities, and the gauge theory's vacua into a master
+space whose coherent component has the threefold as its abelian mesonic quotient. The next chapter grades that data by
+the physical R-charge and extracts the central charge.
+
+\section*{Status and sources}
+\addcontentsline{toc}{section}{Status and sources}
+\markboth{Status and sources}{Status and sources}
+{\footnotesize
+\noindent The evidence-code tags (\ec{WS}
+controlled physical-worldsheet derivation in the untwisted string, \ec{MATH} mathematical
+statement with explicit hypotheses and proof basis), the
+convention pointers, and the source anchors are collected here, keyed by section.
+The chapter develops the forward algorithm and the moduli-space machinery of the brane tiling,
+after the dimer corpus of \textcite{Hanany:2005ve} and \textcite{Franco:2005rj}, the
+perfect-matching and amoeba treatment of \textcite{Feng:2005gw}, the Hilbert-series and plethystic
+counting of \textcite{Benvenuti:2006qr} and \textcite{Butti:2007jv}, and the master space of
+\textcite{Forcella:2008bb}; it reuses the orbifold quiver of \textcite{Hanany:1998sd} at the
+$dP_0$ bridge, the conifold gauge theory of \textcite{Klebanov:1998hh}, and the textbook and
+review treatments of \textcite{Johnson:2003gi} and \textcite{Yamazaki:2008bt}. It reuses the
+dimer/brane-tiling conventions (bipartite tiling conventions, the perfect-matching $\to$ lattice-point-with-multiplicity
+rule and the height orientation), the toric-data conventions (toric lattice orientation, the toric diagram as the
+kernel of the charge matrix), the gauge/rank data (quiver gauge groups and ranks, $\prod_i U(N_i)$, the diagonal $U(1)$
+removed), the Fayet--Iliopoulos/resolution chambers, the superpotential store
+(superpotential normalization, the F-terms $Q_F$ encodes), the McKay multiplicity (McKay multiplicities, only at the $dP_0$
+bridge), the arrow convention, and the supercharge count. The forward-algorithm
+matrix names ($P$, $Q_F$, $Q_D$, $Q_t$), the Hilbert-series grading, and the plethystic notation are
+local conventions; they are used here as
+the literature does. The finite calculations use the stated toric and dimer data.
+
+\medskip\noindent\textsf{\textcolor{RoyalBlue}{\textbf{\S\ref{sec:VI5-intro}\enspace From a tiling to a geometry.}}}\enspace
+Framing: the dimer as a quiver plus superpotential, the forward algorithm as the reverse of the
+general toric chapter, the two corrections (multiplicities, master space), and the reader contract.
+
+
+\medskip\noindent\textsf{\textcolor{RoyalBlue}{\textbf{\S\ref{sec:VI5-perfectmatchings}\enspace Perfect matchings and the P-matrix.}}}\enspace
+The perfect matchings as gauge-linear-sigma-model coordinates \eqref{eq:VI5-counts}, the P-matrix
+$X_a=\prod_\alpha p_\alpha^{P_{a\alpha}}$ \eqref{eq:VI5-Pmatrix}, and the rank
+$\operatorname{rank}P=G+2$ \eqref{eq:VI5-rankP}. physical classification unassigned (bipartite tiling conventions, superpotential normalization;
+\textcite{Franco:2005rj}, \textcite{Hanany:2005ve}). $P$ is $E\times c$ with
+$\operatorname{rank}P=G+2$ on all three fixtures.
+
+\medskip\noindent\textsf{\textcolor{RoyalBlue}{\textbf{\S\ref{sec:VI5-forward}\enspace The charge matrices and the toric diagram.}}}\enspace
+The F-term charges $Q_F=\ker_{\mathbb{Z}}(P)$ of shape $(c-G-2)\times c$ \eqref{eq:VI5-QF}, the
+D-term charges $Q_D$ of shape $(G-1)\times c$ fixed by $\delta=Q_DP^{\mathsf T}$ \eqref{eq:VI5-QD},
+the stacked $Q_t$ of shape $(c-3)\times c$ \eqref{eq:VI5-Qt}, and the toric diagram as the
+three-dimensional kernel $G_t=\ker_{\mathbb{Z}}(Q_t)$ \eqref{eq:VI5-toric}, with the six-line recipe.
+physical classification unassigned; bounded algebra and cited toric premise (toric lattice orientation, quiver gauge groups and ranks, resolution and discrete data, fundamental-at-tail arrows;
+\textcite{Franco:2005rj}, \textcite{Feng:2005gw}). The sourced toric interpretation of the integral kernel data
+is toric geometry (home Part~I), cited. The displayed calculations give kernel inclusion $PQ_F^{\mathsf T}=0$ and rational rank, not general integral saturation;
+$\delta=Q_DP^{\mathsf T}$; the shapes $(c-G-2)$, $(G-1)$, $(c-3)$; $Q_t$ annihilates the all-ones
+height row and the perfect-matching positions; $\dim\ker Q_t=3$.
+
+\medskip\noindent\textsf{\textcolor{RoyalBlue}{\textbf{\S\ref{sec:VI5-conifold}\enspace The conifold, worked through.}}}\enspace
+The four single-edge matchings \eqref{eq:VI5-conpms}, the identity P-matrix \eqref{eq:VI5-conP}, the
+empty $Q_F$, the single baryonic $Q_D=Q_t=(-1,1,-1,1)$ \eqref{eq:VI5-conQD}--\eqref{eq:VI5-conQt},
+and the kernel giving the unit-square toric diagram \eqref{eq:VI5-conkernel}. physical classification unassigned
+(toric lattice orientation, bipartite tiling conventions; \textcite{Klebanov:1998hh}, \textcite{Franco:2005rj}). the
+conifold forward run validates with $\operatorname{rank}P=4=G+2$, $Q_F$ empty, $Q_D$ one row,
+$\dim\ker Q_t=3$, and the kernel matches the entry-7 unit square up to $GL(2,\mathbb{Z})$.
+
+\medskip\noindent\textsf{\textcolor{RoyalBlue}{\textbf{\S\ref{sec:VI5-multiplicities}\enspace Perfect matchings carry multiplicities.}}}\enspace
+The many-to-one map and the inequality $\#\text{pm}\ge\#\text{points}$ \eqref{eq:VI5-multineq}, the
+two independent computations of the multiplicity (enumeration and the Kasteleyn coefficient), and the
+$dP_0$ example with the interior coefficient $-3$ \eqref{eq:VI5-dp0detK}. physical classification unassigned; finite combinatorics
+(bipartite tiling conventions; \textcite{Hanany:2005ve}, \textcite{Feng:2005gw}). Files (perfect
+matchings are not in bijection with lattice points; they map with multiplicities). $\mathbb{C}^3$ and the conifold are the clean case ($\#\text{pm}=\#\text{points}$, all multiplicity
+one); $dP_0$ has six matchings, four points, the interior point multiplicity three; the
+perfect-matching multiplicity multiset equals the Kasteleyn $|\det K|$ coefficient multiset on all
+three fixtures.
+
+\medskip\noindent\textsf{\textcolor{RoyalBlue}{\textbf{\S\ref{sec:VI5-master}\enspace The master space and the mesonic--baryonic split.}}}\enspace
+The full master space is F-flat before the gauge quotient; its coherent component has
+dimension $G+2=3+(G-1)$ in \eqref{eq:VI5-masterdim}; the abelian mesonic moduli space as
+the effective $(\mathbb C^*)^{G-1}$ quotient of dimension three \eqref{eq:VI5-mesonicdim}; and the $d-3$ versus $G-1$
+distinction \eqref{eq:VI5-dminus3} (conifold $d-3=G-1=1$; $dP_0$ $d-3=0\neq G-1=2$; $\mathbb{C}^3$
+none). physical classification unassigned (quiver gauge groups and ranks, resolution and discrete data; \textcite{Forcella:2008bb}, \textcite{Butti:2007jv}).
+Files (the gauge group is $\prod_iU(N_i)$ not bare $SU$, and the non-anomalous
+baryonic count is $d-3$, shared with the conifold chapter) and (the F-flat parent and its mesonic quotient must be distinguished); carries (the probe caveats). The baryonic-branch dynamics route to the
+cascade chapter and Part~III. master dimension
+$c-\operatorname{rank}Q_F=G+2$ ($\mathbb{C}^3$ 3, conifold 4, $dP_0$ 5); mesonic
+$c-\operatorname{rank}Q_t=3$, strictly smaller for $G>1$; the baryonic count
+$d-3$ (conifold $1=G-1$, $dP_0$ $0\neq G-1=2$, $\mathbb{C}^3$ none).
+
+\medskip\noindent\textsf{\textcolor{RoyalBlue}{\textbf{\S\ref{sec:VI5-hilbert}\enspace The Hilbert series and the plethystics.}}}\enspace
+The Hilbert series \eqref{eq:VI5-hsdef}; the declared conifold grading, $(1-t^2)/(1-t)^4$
+generators degree one and $(1-t^4)/(1-t^2)^4$ mesons degree two
+\eqref{eq:VI5-conhs1}--\eqref{eq:VI5-conhs2}, the same ring with coefficients $(n+1)^2$
+\eqref{eq:VI5-conhscoeffs}; the plethystic exponential and logarithm
+\eqref{eq:VI5-PE}--\eqref{eq:VI5-PL}, the conifold $\mathrm{PL}=4t-t^2$ \eqref{eq:VI5-conPL} and the
+free $\mathbb{C}^3$ $\mathrm{PL}=3t$ \eqref{eq:VI5-c3hs}; and the three uses of the plethystic
+exponential kept apart. exact graded-ring identities under the stated grading (superpotential normalization; \textcite{Benvenuti:2006qr},
+\textcite{Butti:2007jv}). The Hilbert-series/plethystic commutative algebra is Hilbert-series methods (home
+Part~I), cited; the grading and plethystic notation are local conventions. The a-maximization
+that fixes the physical R-grading is the next chapter. the two gradings agree
+under $t\to t^2$; the pole at $t=1$ has order three (Krull dimension three); the coefficients are
+$(n+1)^2$; $\mathrm{PL}[H_{\mathcal{C}}]=4t-t^2$ and $\mathrm{PE}[4t-t^2]$ round-trips; $\mathbb{C}^3$
+gives $\mathrm{PL}=3t$ with no relation.
+
+\medskip\noindent\textsf{\textcolor{RoyalBlue}{\textbf{\S\ref{sec:VI5-dp0}\enspace The worked bridge: $dP_0=\mathbb{C}^3/\mathbb{Z}_3$.}}}\enspace
+The complete bipartite dimer and the recovered McKay quiver $a_{ij}=3\,\delta_{j,i+1}$
+\eqref{eq:VI5-dp0adj}; the six $S_3$ perfect matchings \eqref{eq:VI5-dp0pms}, the $9\times6$ P-matrix
+\eqref{eq:VI5-dp0P}, the single-row $Q_F$ \eqref{eq:VI5-dp0QF}, the two-row $Q_D$
+\eqref{eq:VI5-dp0QD}, the stacked $Q_t$ \eqref{eq:VI5-dp0Qt}; the kernel points
+\eqref{eq:VI5-dp0points} with the interior multiplicity three, the local-$\mathbb{P}^2$ diagram
+\eqref{eq:VI5-dp0local} (not the side-three triangle), and the $d-3=0$ baryonic count
+\eqref{eq:VI5-dp0bary}. physical classification unassigned (McKay multiplicities, bipartite tiling conventions; \textcite{Hanany:1998sd},
+\textcite{Hanany:2005ve}). The target agrees with the Volume~VI McKay projection. the $dP_0$ dimer's quiver adjacency equals the frozen
+Volume~VI McKay quiver $a_{ij}=3\,\delta_{j,i+1}$ ($G=3$, nine fields); the forward algorithm
+reproduces the local-$\mathbb{P}^2$ toric data (four lattice points, twice-area three) up to
+$GL(2,\mathbb{Z})$ and translation, and not the side-three triangle. The dimer's perfect matchings and windings were selected jointly so that
+$\det K$ is the local $\mathbb{P}^2$ and $Q_t$ annihilates the matching positions (an imported algebraically consistent fixture; the search itself is not an independent physical derivation).
+
+\medskip\noindent\textsf{\textcolor{RoyalBlue}{\textbf{\S\ref{sec:VI5-gap}\enspace What is and is not given.}}}\enspace
+Scope and limitations. the
+chapter builds the forward algorithm, the charge matrices and the toric diagram as a kernel, the
+multiplicities, the master space and its mesonic/baryonic split with the $d-3$ count, the Hilbert
+series with declared grading and the plethystics, and the $dP_0$ bridge; it routes a-maximization
+and the physical R-grading to the next chapter, the inverse algorithm to the general toric chapter,
+toric duality to the toric-duality chapter, the baryonic-branch dynamics and the cascade to the
+cascade chapter and Part~III, the dimer machinery to the tiling and brane-configuration chapters,
+and the toric/Hilbert commutative algebra to Part~I (toric geometry, Hilbert-series methods).
+
+\medskip\noindent\textbf{Calculation scope and exercises.}\enspace
+The physical primary classifications remain unassigned where the physical derivation
+is absent. Worldvolume and polynomial algebra leave open \ec{WS}. The full master space,
+its coherent component and the zero-FI abelian quotient are distinguished throughout this
+candidate; the component and matching descriptions are sourced to
+\textcite{Forcella:2008bb}, Sections~2.1.3, 2.1.6 and 2.1.7, especially equations
+(2.27)--(2.28) and (2.34). Saturation in \eqref{eq:VI5-saturation} follows by localization
+and contraction; the component identification still uses the stated toric hypotheses.
+The companion has three exercise families: enumerate the fixed $dP_0$ graph's matchings
+and multiplicities; submit its $P,Q_F,Q_D,Q_t,G_t$ with integral basis choices; and compute
+the conifold quotient ideal and the exact conifold and $dP_0$ Hilbert series in named gradings.
+The conifold relation is recomputed by elimination, and rational functions are compared
+exactly. Finite expansions through orders 8 or 10 leave all-degree termination open. The general saturation
+calculation, full primary decomposition, nonabelian moduli and physical string derivation
+remain outside these exercises.
+
+\medskip\noindent\textbf{Related constructions.}\enspace
+The forward algorithm takes dimer, quiver and superpotential data to the linear sigma model matrices $P$, $Q_F$, $Q_D$ and $Q_t$, then obtains the toric diagram from perfect matchings. The master space, mesonic cone and $d-3$ nonanomalous baryonic directions have distinct roles in Hilbert-series counting. The worked $dP_0=\mathbb C^3/\mathbb Z_3$ example gives the same target as the McKay-projection construction in Volume~VI.
+}
+
+\section*{References}
+\addcontentsline{toc}{section}{References}
+\markboth{References}{References}
+\printbibliography[heading=none]

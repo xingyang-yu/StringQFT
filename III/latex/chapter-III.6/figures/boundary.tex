@@ -1,0 +1,25 @@
+\begin{tikzpicture}[x=2.25cm,y=2.25cm,>=Stealth,font=\small]
+ \draw[->,gray] (-.45,0)--(1.75,0) node[right] {$x$};
+ \draw[->,gray] (0,-.4)--(0,1.65) node[above] {$y$};
+ \draw[RoyalBlue,very thick] (-.35,0)--(1.5,0);
+ \node[RoyalBlue,below] at (1.45,-.06) {$a$};
+ \draw[BrickRed,very thick] (-.23,-.398)--(.91,1.576);
+ \node[BrickRed,right] at (.91,1.56) {$b$};
+ \draw[->] (.3,0) arc[start angle=0,end angle=60,radius=.3];
+ \node at (.44,.23) {$\theta$};
+ \draw[very thick,ForestGreen,postaction={decorate},
+ decoration={markings,mark=at position .5 with {\arrow{Stealth}}}]
+ plot[domain=0:60,samples=31] ({cos(\x)},{sin(\x)});
+ \fill (1,0) circle[radius=1.6pt];
+ \fill (.5,.8660254) circle[radius=1.6pt];
+ \node[below] at (1,-.1) {$P_a$};
+ \node[above left] at (.48,.91) {$P_b$};
+ \node[ForestGreen,right] at (1.02,.58) {$\sigma$};
+ \node[below left] at (0,0) {$0$};
+ \begin{scope}[shift={(2.55,.65)}]
+  \fill (0,0) circle[radius=1.3pt];
+  \draw[->,thick,BrickRed] (0,0)--(.4,.693) node[above right] {$t_b$};
+  \draw[->,thick] (0,0)--(-.693,.4) node[above left] {$n_b$};
+  \node[align=center] at (0,-.35) {second-end frame\\$t_b\cdot n_b=0$};
+ \end{scope}
+\end{tikzpicture}

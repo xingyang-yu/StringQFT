@@ -1,0 +1,18 @@
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small,>=latex,
+ panel/.style={draw,rounded corners=2pt,minimum width=46mm,align=center,inner sep=5pt}]
+ \node[panel,fill=RoyalBlue!6,anchor=north] (b) at (-2.72,0)
+ {Branch R and gravity rows\\[3pt]
+  \(E_6:(c-p/4,\,3c+p/4,\,c-p/4)\)\\[3pt]
+  \(E_7:(c-p/4,\,2c,\,5c+p/4,\)\\[-1pt]
+  \(\hphantom{E_7:(}2c,\,c-p/4)\)};
+ \node[panel,fill=BrickRed!6,anchor=north] (i) at (2.72,0)
+ {Inflow at one unit\\[3pt] Rank-one E-string\\ or ALE source};
+ \node[panel,below=6mm of b.south] (ba) {Add loop and GS;\\ cancel gauge terms};
+ \node[panel] (ia) at (i.center |- ba.center)
+ {Subtract free hyper or\\ tensor and difference square};
+ \node[panel,fill=black!6] (m) at ($(ba.south)!.5!(ia.south)+(0,-.62)$) {Compare background coefficients};
+ \draw[->] (b)--(ba);
+ \draw[->] (i)--(ia);
+ \draw[->] (ba.south)--(m.north west);
+ \draw[->] (ia.south)--(m.north east);
+\end{tikzpicture}

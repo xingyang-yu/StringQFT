@@ -1,0 +1,23 @@
+\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth,font=\small]
+\foreach \y/\name in {0/NN,-1.9/DD,-3.8/ND} {
+ \draw[->] (0,\y)--(7,\y) node[right] {$s$};
+ \draw (0,\y-0.08)--(0,\y+0.08) node[below=3pt] {$0$};
+ \draw (6,\y-0.08)--(6,\y+0.08) node[below=3pt] {$L$};
+ \node[left] at (-0.2,\y+0.55) {\name};
+}
+\draw[thick,RoyalBlue] (0,0.7)--(6,0.7);
+\fill (0,0.7) circle (1.4pt);\fill (6,0.7) circle (1.4pt);
+\draw[thick,RoyalBlue,domain=0:6,samples=50] plot (\x,{-1.9+0.9*sin(180*\x/6)});
+\fill (0,-1.9) circle (1.4pt);\fill (6,-1.9) circle (1.4pt);
+\draw[thick,RoyalBlue,domain=0:6,samples=50] plot (\x,{-3.8+0.9*cos(90*\x/6)});
+\fill (0,-2.9) circle (1.4pt);\fill (6,-3.8) circle (1.4pt);
+\draw[thick] (-0.15,-2.9)--(0.35,-2.9);
+\node[right] at (6.2,0.7) {$k=0$};
+\node[right] at (6.2,-1.1) {$k=\pi/L$};
+\node[right] at (6.2,-2.9) {$k=\pi/(2L)$};
+\draw[->] (0,-5.8)--(8,-5.8) node[right] {$s\to\infty$};
+\draw[thick,BrickRed,->] (0,-5.1)--(8,-5.1);
+\fill (0,-5.1) circle (1.4pt);
+\node[below] at (0,-5.8) {$0$};
+\node[above] at (4,-5.1) {half-line, $f=1$, $\int_0^\infty |f|^2ds=\infty$};
+\end{tikzpicture}

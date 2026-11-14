@@ -1,0 +1,30 @@
+\begin{tikzpicture}[x=16cm,y=13cm,>=Stealth,font=\small]
+  \begin{scope}
+    \clip (-.018,-.325) rectangle (.61,.10);
+    \foreach \a in {-4,-3,-2,-1}{
+      \draw[black!55,dashed,thick,domain=-.015:.61,samples=2]
+        plot (\x,{\x/\a+1/(4*\a*\a)});
+    }
+    \draw[RoyalBlue,very thick,domain=-.015:.58,samples=90]
+      plot (\x,{-\x*\x});
+  \end{scope}
+  \draw[->,black!70] (-.018,0) -- (.635,0) node[right] {$c=C/M^2$};
+  \draw[->,black!70] (0,-.33) -- (0,.11) node[above] {$u=U/M^2$};
+  \node[below left] at (0,0) {$0$};
+  \foreach \c in {.25,.5}{
+    \draw (\c,.003) -- (\c,-.003);
+    \node[above] at (\c,.003) {$\c$};
+  }
+  \draw (-.003,-.25) -- (.003,-.25);
+  \node[left] at (-.003,-.25) {$-1/4$};
+  \foreach \c/\u in {.125/-.015625,.16666667/-.02777778,.25/-.0625,.5/-.25}{
+    \fill (\c,\u) circle[radius=2.1pt];
+  }
+  \draw[->,thin] (.065,.055) node[above] {$i=1$} -- (.123,-.013);
+  \draw[->,thin] (.20,.075) node[above] {$i=2$} -- (.167,-.024);
+  \draw[->,thin] (.355,-.025) node[above] {$i=3$} -- (.254,-.061);
+  \draw[->,thin] (.575,-.245) node[right] {$i=4$} -- (.505,-.25);
+  \node[RoyalBlue,above,rotate=-15] at (.39,-.148) {$u=-c^2$};
+  \node[align=left,anchor=west] at (.315,.080)
+    {Dashed lines\quad $u=c/a_i+1/(4a_i^2)$};
+\end{tikzpicture}

@@ -1,0 +1,1184 @@
+
+\chapter{Moduli spaces: Higgs branches as resolved orbifolds and hyperkähler quotients}
+\label{ch:V4-moduli-ale}
+
+\section{The moduli space of vacua}
+\label{sec:V4-intro}
+
+A regular D-brane can move away from the orbifold point. Its position must therefore
+appear among the vacuum expectation values of the quiver fields. Chapter~3 supplied
+those fields for $\mathbb{C}^2/\Gamma$; we now recover the surface on which the brane
+moves by solving their vacuum equations. The active surface is the Higgs-branch
+factor. The spectator $\mathbb{C}_{z_3}$ lies in the vector-multiplet adjoints and is
+held fixed throughout this construction.
+
+The vacuum equations do more than count position coordinates. Gauge-invariant
+products of hypermultiplets reconstruct the singular surface at zero
+Fayet--Iliopoulos level. A real level changes which gauge orbits survive, replacing
+the singular point by compact curves. A complex level changes the holomorphic
+equations themselves. Keeping these operations distinct lets us recover both the
+orbifold and its smooth relatives from one gauge theory.
+
+With eight supercharges, the real $D$-term and complex adjoint $F$-term form the
+three moment-map conditions of a hyperkähler quotient. We first compute this
+quotient for one regular $\mathbb{Z}_2$ brane. Its mesons give $uv=w^2$, and its
+nonzero real level gives $T^*\mathbb{P}^1$. The general ADE construction then uses
+the same equations with matrix-valued fields. Identifying the resulting metric as
+an ALE metric requires the mathematical theorem stated below, beyond the
+vacuum equations or the dimension count alone.
+
+\begin{keybox}{The moduli space, in one line.}
+The Higgs branch at fixed vector-multiplet scalars is $\{\text{$D$-flat and $F$-flat}\}/\text{gauge}$. With
+$\mathcal{N}=2$ (eight supercharges) the real $D$-term and complex adjoint $F$-term assemble into a
+triplet of \emph{moment maps} $\vec\mu$, and the moduli space is the
+\emph{hyperkähler quotient} $\vec\mu^{-1}(\vec\zeta)/G$: solve $\vec\mu=\vec\zeta$,
+divide by $G$. The Fayet--Iliopoulos levels $\vec\zeta$ are the parameters that generically
+smooth the singularity (special levels on a wall may leave it partly singular; resolve or
+deform, separated in \S\ref{sec:V4-resdef}).
+\end{keybox}
+
+The plan is concrete-first. We set up the hyperkähler quotient for the quiver
+(\S\ref{sec:V4-hk}); then work the smallest case entirely by hand, the
+$\mathbb{Z}_2$ orbifold whose resolution is the Eguchi--Hanson space, so that every
+later abstraction has a worked instance behind it (\S\ref{sec:V4-A1}); then state
+Kronheimer's theorem, which says the same computation runs uniformly over the whole
+ADE list (\S\ref{sec:V4-kronheimer}); read off the exceptional curves and meet the
+geometric face of the McKay correspondence (\S\ref{sec:V4-geomckay}); separate the two
+ways of smoothing the singularity, resolution and deformation (\S\ref{sec:V4-resdef});
+and mark the boundary of what has and has not been built (\S\ref{sec:V4-honest}). The
+heavier differential geometry is named and routed to its home in Part~I; the
+vacuum equations supply the physical route into that geometry.
+
+\begin{keybox}{Geometry vocabulary (recalled from Part~I).}
+The construction below is elementary gauge theory; the geometry it produces is developed in
+Part~I (Volume~IV) and the ADE representation theory in Chapter~3. A first reading may take the
+following on faith and skip the asides marked \emph{optional}.
+\begin{itemize}\setlength{\itemsep}{1pt}
+\item \textbf{Orbifold $\mathbb{C}^2/\Gamma$:} $\mathbb{C}^2$ divided by a finite group; the
+active factor used here is smooth except for the singular origin (the fixed point).
+\item \textbf{Resolution:} a smooth space that replaces that one point by a finite-size
+compact piece and agrees with $\mathbb{C}^2/\Gamma$ everywhere else.
+\item \textbf{Exceptional curve, intersection form:} the inserted pieces are two-spheres
+$\mathbb{P}^1$; an integer matrix records how many there are and how they meet.
+\item \textbf{ALE space:} smooth in the interior, approaching flat $\mathbb{C}^2/\Gamma$ far
+away (``asymptotically locally Euclidean'').
+\item \textbf{Hyperkähler quotient:} the geometry eight supercharges give on a smooth Higgs branch (Ricci-flat, a
+triplet of complex structures); the \emph{quotient} is just ``solve the moment maps, divide
+by the gauge group'', the geometric name for $D$-flat $\cap$ $F$-flat $/$ gauge.
+\end{itemize}
+\end{keybox}
+
+\section{The moduli space is a hyperkähler quotient}
+\label{sec:V4-hk}
+
+Recall the data of the previous chapter. The affine ADE quiver has a gauge group
+$\prod_i U(N_i)$ over the irreducible representations $R_i$ of $\Gamma$, a
+hypermultiplet on every edge of the diagram, written as a conjugate pair of
+bifundamentals $(X_a,\widetilde X_a)$, and one adjoint chiral multiplet $\Phi_i$ per
+node, the scalar of the $\mathcal{N}=2$ vector multiplet, carrying the inert spectator
+direction $\mathbb{C}_{z_3}$ transverse to the active $\mathbb{C}^2/\Gamma$. The active
+surface is reconstructed by the hypermultiplets; the adjoints $\Phi_i$ carry the
+spectator line and are set to their common value, so they sit outside the quotient we
+are about to take. We work on the Higgs branch, $\Phi_i$ fixed. Chapter~3 already
+identified this branch, wrote it as a hyperkähler quotient, and counted its dimension;
+what was \emph{named} there is what we \emph{construct} here, so the quotient is recalled
+briefly below and the chapter is spent on the metric and the resolution geometry it was
+promised to carry.
+
+Eight supercharges organize the supersymmetric vacuum conditions into three real
+equations per node, a triplet under the $SU(2)_R$ R-symmetry. Reading the
+$\mathcal{N}=2$ theory in $\mathcal{N}=1$ language, one is the real $D$-term of the
+$\mathcal{N}=1$ vector multiplet, the other two the complex $F$-term of its adjoint partner
+$\Phi_i$; together they are the three components of a
+\emph{moment map} $\vec\mu_i=(\mu_i^{\mathbb{R}},\mu_i^{\mathbb{C}})$ valued in the
+adjoint of $U(N_i)$. Orient each edge once, $a\colon i\to j$, writing the hypermultiplet
+as $X_a\colon V_i\to V_j$ and $\widetilde X_a\colon V_j\to V_i$ with $V_i=\mathbb{C}^{N_i}$;
+the orientation only assigns names to the two maps, since the $\mathcal{N}=2$ hypermultiplet contains
+both directions. Collecting the edges incoming to ($h(a)=i$) and outgoing from
+($t(a)=i$) node $i$ with opposite signs, so that every term is an endomorphism of $V_i$,
+\begin{equation}
+\begin{aligned}
+  \mu_i^{\mathbb{C}}&=\sum_{h(a)=i}X_a\widetilde X_a-\sum_{t(a)=i}\widetilde X_a X_a,\\
+  \mu_i^{\mathbb{R}}&=\sum_{h(a)=i}\big(X_aX_a^{\dagger}-\widetilde X_a^{\dagger}\widetilde X_a\big)
+  +\sum_{t(a)=i}\big(\widetilde X_a\widetilde X_a^{\dagger}-X_a^{\dagger}X_a\big),
+\end{aligned}
+  \label{eq:V4-momentmaps}
+\end{equation}
+the complex one being the $F$-term $\partial W/\partial\Phi_i$ of the
+$\mathcal{N}=2$ superpotential $W=\sum_i\operatorname{Tr}\Phi_i\mu_i^{\mathbb{C}}$
+inherited from Chapter~3. For the abelian double edge of \S\ref{sec:V4-A1} these collapse
+to $\mu^{\mathbb{R}}=\sum_\alpha(|a_\alpha|^2-|b_\alpha|^2)$ and
+$\mu^{\mathbb{C}}=\sum_\alpha a_\alpha b_\alpha$. Why three, and why a triplet: eight supercharges make the target
+\emph{hyperkähler}, carrying three complex structures rotated into one another by the
+$SU(2)_R$ R-symmetry, and there is one moment map for each. The $D$-term is the moment map
+for one complex structure, the real and imaginary parts of the $F$-term the moment maps for
+the other two; together they transform as a vector of $SU(2)_R$, which is what the arrow on
+$\vec\mu_i$ records. There is a normalization to keep when rotating these equations. With the flat
+hypermultiplet metric $\sum_a(\lVert\mathrm dX_a\rVert^2+
+\lVert\mathrm d\widetilde X_a\rVert^2)$, the equally normalized real components
+are $(\mu^{\mathbb R},2\operatorname{Re}\mu^{\mathbb C},
+2\operatorname{Im}\mu^{\mathbb C})$, up to a common factor and an orientation choice.
+We retain the displayed $F$-term normalization, so $(\zeta_R,\zeta_{\mathbb C})$
+denotes one real and one complex level, with the same factor of two understood
+when forming a Euclidean triplet. For one charged hypermultiplet the identity
+$(|a|^2-|b|^2)^2+4|ab|^2=(|a|^2+|b|^2)^2$ makes this relative factor visible.
+The Higgs branch is the hyperkähler quotient: the level set of
+the moment maps, divided by the gauge group with its trivially-acting overall diagonal
+$U(1)$ removed,
+\begin{equation}
+  \mathcal{M}(\vec\zeta)
+  \;=\;\big\{\,\vec\mu_i=\vec\zeta_i\,\mathds{1}_{N_i}\ \text{for all}\ i\,\big\}\,\big/\,G,
+  \qquad
+  G=\Big(\textstyle\prod_i U(N_i)\Big)\big/U(1)_{\mathrm{diag}}.
+  \label{eq:V4-hk}
+\end{equation}
+The right-hand sides are the \emph{Fayet--Iliopoulos levels} $\vec\zeta_i$, one real
+triplet per node, set central (proportional to the identity $\mathds{1}_{N_i}$). They
+are the smoothing (Kronheimer) parameters: the real part resolves and the complex part
+deforms (\S\ref{sec:V4-resdef}). The overall diagonal $U(1)\subset\prod_i U(N_i)$ acts trivially
+on every bifundamental, since each $X_a$ carries opposite charges at its two endpoints, so
+its moment map is identically zero. Tracing the level conditions over each node and summing
+isolates exactly this combination,
+\begin{equation}
+  \sum_i \operatorname{Tr}_{N_i}\vec\mu_i \;=\; 0
+  \quad\Longrightarrow\quad
+  \sum_i \operatorname{Tr}\big(\vec\zeta_i\,\mathds{1}_{N_i}\big)
+  =\sum_i N_i\,\vec\zeta_i \;=\; 0,
+  \label{eq:V4-FIconstraint}
+\end{equation}
+one linear constraint on the levels, so that of the $\#\{\text{nodes}\}$ triplets only
+$\#\{\text{nodes}\}-1$ are independent. We will see in \S\ref{sec:V4-geomckay} that this is
+exactly the number of compact curves in the resolution.
+
+\begin{keybox}{Dictionary: gauge theory $\leftrightarrow$ geometry parameter.}
+The \emph{moment map} $\vec\mu$ is the $\mathcal{N}=2$ triplet of vacuum equations:
+$\mu^{\mathbb{R}}$ is the $D$-term, $\mu^{\mathbb{C}}$ the $F$-term. The
+\emph{hyperkähler quotient} is ``solve $\vec\mu=\vec\zeta$, divide by gauge''. The
+\emph{Fayet--Iliopoulos level} $\vec\zeta$ is the tunable parameter: $\vec\zeta=0$ leaves the
+singular orbifold, generic $\vec\zeta\neq 0$ smooths it (special levels on a wall leave a
+partial resolution, \S\ref{sec:V4-geomckay}).
+\end{keybox}
+
+\section{The smallest case: \texorpdfstring{$\mathbb{C}^2/\mathbb{Z}_2$}{C2/Z2} and the Eguchi--Hanson space}
+\label{sec:V4-A1}
+
+Everything in the general construction is visible in the smallest orbifold, so we do it
+by hand before saying anything general. Let $\Gamma=\mathbb{Z}_2=\{\pm\mathds{1}\}$ act
+on $\mathbb{C}^2$ by $(z_1,z_2)\mapsto(-z_1,-z_2)$. The McKay quiver, from the $A$ series
+of Chapter~3, is the affine $\hat{A}_1$ diagram: two nodes, the trivial and the sign
+representation, joined by a \emph{double} edge (Figure~\ref{fig:V4-A1quiver}). The
+regular brane has ranks $(1,1)$, gauge group $U(1)\times U(1)$, and the diagonal $U(1)$
+acts trivially, so the surviving gauge symmetry is a single $U(1)$.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[baseline]
+  \node[gaugenode,label={[font=\scriptsize]left:$U(N)$}] (n0) at (0,0) {$\mathbf{1}$};
+  \node[gaugenode,label={[font=\scriptsize]right:$U(N)$}] (n1) at (2.4,0) {$\mathbf{1}'$};
+  \draw[thick] (n0) to[bend left=22] (n1);
+  \draw[thick] (n0) to[bend right=22] (n1);
+  \node at (1.2,1.05) {\footnotesize $2$ hypermultiplets};
+  \node at (1.2,-1.1) {\footnotesize $(a_\alpha,b_\alpha),\ \alpha=1,2$};
+  \node[below=1pt of n0] {\footnotesize trivial (node $0$)};
+  \node[below=1pt of n1] {\footnotesize sign (node $1$)};
+\end{tikzpicture}
+\caption{The $\hat{A}_1$ McKay quiver of $\mathbb{Z}_2\subset SU(2)$: two nodes joined
+by a double edge, i.e.\ two hypermultiplets, each a conjugate pair $(a_\alpha,b_\alpha)$,
+$\alpha=1,2$. The edges are \emph{undirected}: an $\mathcal{N}=2$ hypermultiplet is a
+non-chiral pair, not a directed (chiral) bifundamental, so no arrow is drawn (Chapter~3).
+The single nontrivial node (the sign representation) will carry the single exceptional
+curve; the trivial node carries none.}
+\label{fig:V4-A1quiver}
+\end{figure}
+
+The double edge is two hypermultiplets $(a_\alpha,b_\alpha)$, $\alpha=1,2$, with
+$a_\alpha$ of charge $+1$ and $b_\alpha$ of charge $-1$ under the surviving $U(1)$. The
+moment maps~\eqref{eq:V4-momentmaps} collapse to the abelian
+\begin{equation}
+  \mu^{\mathbb{R}}=\sum_{\alpha=1,2}\big(|a_\alpha|^2-|b_\alpha|^2\big),
+  \qquad
+  \mu^{\mathbb{C}}=\sum_{\alpha=1,2} a_\alpha b_\alpha,
+  \label{eq:V4-A1moment}
+\end{equation}
+and the Higgs branch is their common level set divided by $U(1)$. The four complex
+hypermultiplet coordinates, eight real, lose three real moment-map conditions and one real
+gauge angle, $8-3-1=4$ real, quaternionic dimension one, as the general count will
+confirm.
+
+Take $\vec\zeta=0$ first. The gauge-invariant functions of charge zero are the
+\emph{mesons} $M_{\alpha\beta}=a_\alpha b_\beta$, a $2\times2$ matrix. Being an outer
+product it has rank at most one, so it obeys
+\begin{equation}
+  \det M = a_1b_1\,a_2b_2-a_1b_2\,a_2b_1 = 0,
+  \label{eq:V4-A1meson}
+\end{equation}
+and the complex moment-map condition $\mu^{\mathbb{C}}=\operatorname{Tr}M=0$ makes $M$
+traceless. Writing the independent invariants as $u=M_{12}$, $v=-M_{21}$, $w=M_{11}=-M_{22}$,
+the rank-at-most-one condition~\eqref{eq:V4-A1meson} reads $-w^2+uv=0$, i.e.\ the standard
+$A_1$ form
+\begin{equation}
+  uv = w^2.
+  \label{eq:V4-A1ring}
+\end{equation}
+This is precisely the orbifold. The $\mathbb{Z}_2$-invariant polynomials on
+$\mathbb{C}^2$ are generated by
+\begin{equation}
+  u=z_1^2,\qquad v=z_2^2,\qquad w=z_1 z_2,
+  \qquad\text{with the single relation}\qquad uv=w^2,
+  \label{eq:V4-A1invariants}
+\end{equation}
+since $z_1^2 z_2^2=(z_1 z_2)^2$. Every invariant monomial has even total
+degree, so its two exponents are either both even or both odd. It is therefore
+a product of $u,v$ times either $1$ or $w$. Reducing by $w^2=uv$ gives distinct
+monomials of these two types in $z_1,z_2$, so there is no further relation.
+The mesonic gauge invariants and the orbifold invariants
+satisfy the same equation: the gauge theory has rebuilt the geometry. The zero-level Higgs
+branch is the
+affine variety $\{uv=w^2\}$, the $A_1$ Kleinian (du~Val) surface singularity, with its
+node at the origin: the probe at $\vec\zeta=0$ sees the singular
+$\mathbb{C}^2/\mathbb{Z}_2$ itself.
+
+It is singular for one sharp reason. At $\vec\zeta=0$ the origin $a_\alpha=b_\alpha=0$
+solves the moment-map conditions and is fixed by the whole $U(1)$, an orbit of zero size
+where the quotient pinches: that fixed point is the tip of the cone, the orbifold's
+singularity. Turn on a generic level $\vec\zeta\neq0$ and the conditions
+$\mu_{\mathbb{R}}=\zeta_R$, $\mu_{\mathbb{C}}=\zeta_C$ forbid $a_\alpha=b_\alpha=0$, so no
+point of the level set is fixed by a phase, the $U(1)$ acts freely, and the quotient is a
+smooth four-manifold. It carries the unique ALE metric of type $A_1$, the
+\emph{Eguchi--Hanson} metric, whose standard closed form we quote,
+\begin{equation}
+  \mathrm{d}s^2=\Big(1-\tfrac{a^4}{r^4}\Big)^{-1}\mathrm{d}r^2
+  +\tfrac{r^2}{4}\Big(1-\tfrac{a^4}{r^4}\Big)\sigma_3^2
+  +\tfrac{r^2}{4}\big(\sigma_1^2+\sigma_2^2\big),
+  \label{eq:V4-EH}
+\end{equation}
+where the $\sigma_i$ are the left-invariant one-forms on $SU(2)$, with the angle
+conjugate to $\sigma_3$ given half its usual period so that the principal orbits are
+$SU(2)/\mathbb{Z}_2$; this half-period is what makes the bolt smooth and the boundary at
+infinity $S^3/\mathbb{Z}_2$. The \emph{bolt} radius is set by the level,
+$a^2\propto|\vec\zeta|$, matching the exceptional area below. At $r=a$ the circle
+generated by $\sigma_3$ shrinks and the surface caps off on a round
+$\mathbb{P}^1$ of area proportional to $a^2$, the \emph{exceptional curve}; as
+$r\to\infty$ the metric approaches flat $\mathbb{C}^2/\mathbb{Z}_2$, the orbifolded
+sphere $S^3/\mathbb{Z}_2$ at infinity, which is what ``asymptotically locally
+Euclidean'' (ALE) means. The metric is Ricci-flat, as a hyperkähler metric must be; one can
+check this directly from the displayed form. Deriving the metric \emph{from the quotient}
+is the hyperkähler-geometry computation routed to \S\ref{sec:V4-honest} and Part~I; here it
+is quoted. In the resolution frame $\zeta_{\mathbb{C}}=0$, $\zeta_R>0$ this space is
+holomorphically the cotangent bundle $T^*\mathbb{P}^1$, the minimal resolution carrying the
+exceptional $\mathbb{P}^1$; a general $\vec\zeta$ gives the same metric in a
+hyperkähler-rotated complex structure (\S\ref{sec:V4-resdef}).
+Figure~\ref{fig:V4-resolve} is the picture to keep: the singular
+cone has its tip replaced by a finite-size sphere.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[scale=0.95]
+  \begin{scope}[shift={(0,0)}]
+    \draw[thick] (-1,2) -- (0,0) -- (1,2);
+    \draw[thick] (0,2) ellipse (1 and 0.28);
+    \fill (0,0) circle (1.6pt);
+    \node[below] at (0,-0.05) {\footnotesize singular point};
+    \node at (0,-0.75) {\footnotesize $\mathbb{C}^2/\mathbb{Z}_2=\{uv=w^2\}$};
+    \node at (0,2.55) {\footnotesize $\vec\zeta=0$};
+  \end{scope}
+  \draw[-{Stealth[length=2.5mm]},thick] (1.6,1) -- (3.2,1)
+     node[midway,above]{\footnotesize resolve}
+     node[midway,below]{\footnotesize $\zeta_R>0$};
+  \begin{scope}[shift={(4.8,0)}]
+    \draw[thick] (-1,2) -- (-0.32,0.42);
+    \draw[thick] (1,2) -- (0.32,0.42);
+    \draw[thick] (0,2) ellipse (1 and 0.28);
+    \draw[thick,fill=RoyalBlue!12] (0,0.42) ellipse (0.34 and 0.13);
+    \node[below] at (0,0.05) {\footnotesize exceptional $\mathbb{P}^1$};
+    \node at (0,-0.75) {\footnotesize $\mathrm{vol}\propto\zeta_R$,\ \ $C\!\cdot\!C=-2$};
+    \node at (0,2.55) {\footnotesize Eguchi--Hanson $=T^*\mathbb{P}^1$};
+  \end{scope}
+\end{tikzpicture}
+\caption{Resolving the $A_1$ orbifold (schematic). At $\vec\zeta=0$ the Higgs branch is
+the singular cone $\mathbb{C}^2/\mathbb{Z}_2$; turning on $\zeta_R>0$ replaces the tip by
+a finite $\mathbb{P}^1$ of area $\propto\zeta_R$, giving the smooth Eguchi--Hanson space.
+The drawing collapses the four real dimensions to a cartoon; the one exceptional curve is
+the single nontrivial node of Figure~\ref{fig:V4-A1quiver}.}
+\label{fig:V4-resolve}
+\end{figure}
+
+The curve count matches the quiver. One regular $\mathbb{Z}_2$ brane gives one compact
+$\mathbb{P}^1$, dual to the one nontrivial node; the trivial node contributes no curve.
+The self-intersection of that curve is $C\cdot C=-2$, the hallmark of an $A_1$ resolution.
+Both numbers, the single curve and its $-2$, will reappear as the general rule.
+
+\emph{(Optional: how the quotient becomes $T^*\mathbb{P}^1$.)} The holomorphic identification
+asserted at~\eqref{eq:V4-EH}, that the resolved branch is $T^*\mathbb{P}^1$, can be read off the
+quotient directly, without the metric. In the chamber $\zeta_{\mathbb{C}}=0$, $\zeta_R>0$ the
+Higgs branch is the GIT quotient of the $(a_\alpha,b_\alpha)$ by the complexified
+$\mathbb{C}^\times$, with $\zeta_R$ the stability parameter. Here GIT means that the complex gauge
+orbits are restricted by stability before their quotient is taken. The complex moment map keeps
+\begin{equation}
+  \mu^{\mathbb{C}}=a_1 b_1+a_2 b_2=0,
+  \label{eq:V4-A1complex}
+\end{equation}
+and $\zeta_R>0$ forbids the charge-$(+1)$ fields from vanishing together, since
+$a_1=a_2=0$ would give $\mu^{\mathbb{R}}=-\sum_\alpha|b_\alpha|^2\le0<\zeta_R$. Dividing the
+nonzero pair $(a_1,a_2)$ by the $\mathbb{C}^\times$ scaling leaves
+\begin{equation}
+  [a_1:a_2]\in\mathbb{P}^1,
+  \label{eq:V4-A1base}
+\end{equation}
+the base of the cotangent bundle. Its zero section is the exceptional curve, of area
+$\propto\zeta_R$. Over each point the charge-$(-1)$ fields
+$b_\alpha$ are cut by~\eqref{eq:V4-A1complex} to the one-dimensional space
+$\{b:\ \sum_\alpha a_\alpha b_\alpha=0\}$ and carry the opposite $\mathbb{C}^\times$ weight,
+exactly a cotangent covector at $[a]$, so the branch is the total space
+\begin{equation}
+  \mathcal{M}_{\zeta_R>0}=T^*\mathbb{P}^1,
+  \label{eq:V4-A1TP1}
+\end{equation}
+with the zero section $b_\alpha=0$ the exceptional $\mathbb{P}^1$ and the fibres restoring the
+smooth cone away from it. Concretely, on the patch $a_1\neq0$ fix the gauge $a_1=1$, write
+$s=a_2$, and solve~\eqref{eq:V4-A1complex} for $b_1=-s\,b_2$; with $t=b_2$ the invariants
+$u=z_1^2,v=z_2^2,w=z_1z_2$ of~\eqref{eq:V4-A1ring} become
+\begin{equation}
+  (u,v,w)=\bigl(t,\ s^2 t,\ -s\,t\bigr),\qquad uv=w^2,
+  \label{eq:V4-A1chart}
+\end{equation}
+so $(s,t)$ are smooth coordinates on the resolution, the exceptional curve is $t=0$ (the whole
+$\mathbb{P}^1$ of $s$ collapsing to the origin $u=v=w=0$), and $t\neq0$ recovers the $u\neq0$
+part of the punctured cone, the complementary patch $a_2\neq0$ covering the rest. The
+Eguchi--Hanson metric~\eqref{eq:V4-EH} is the hyperkähler metric on this
+$T^*\mathbb{P}^1$; only its closed form, not this holomorphic identification, was quoted.
+The second patch has coordinate $s'=1/s$ and fibre coordinate $t'=-s^2t$.
+Indeed, after setting $a_2=1$ one has $b_1=t'$ and $b_2=-s't'$.
+Thus $t'\,\mathrm ds'=t\,\mathrm ds$, the cotangent transition law.
+The normal bundle of the zero section is consequently $T^*\mathbb{P}^1
+=\mathcal O(-2)$, giving its self-intersection $-2$.
+The distinction matters even though the global holomorphic functions still obey
+$uv=w^2$. That ring describes the affine surface obtained by contracting the zero
+section. It does not distinguish points along the exceptional curve; the stable
+quotient and its two coordinate patches do. The metric is further information
+on the smooth variety, not part of its affine coordinate ring.
+
+\section{Kronheimer's construction in general}
+\label{sec:V4-kronheimer}
+
+Nothing in \S\ref{sec:V4-A1} used that $\Gamma$ was $\mathbb{Z}_2$ beyond writing the
+$\hat{A}_1$ quiver. For any finite $\Gamma\subset SU(2)$ the recipe is the same: take
+the affine ADE quiver of Chapter~3, form the moment maps~\eqref{eq:V4-momentmaps}, and
+build the hyperkähler quotient~\eqref{eq:V4-hk}. This is Kronheimer's construction, read
+as the gauge theory on the regular brane.
+
+The dimension is the same for every type, and Chapter~3 already ran the count; we recall it
+in one line because Kronheimer's theorem now identifies the quotient that carries it as a
+complete ALE metric.
+The bifundamentals span a flat quaternionic
+vector space $\mathbb{V}_{\mathrm{hyp}}$, one $\operatorname{Hom}$ pair per edge, on which
+$G$ acts (we keep $\mathcal{M}$ for the quotient and write $\mathbb{V}_{\mathrm{hyp}}$ for the
+prequotient space),
+\begin{equation}
+  \dim_{\mathbb{H}}\mathbb{V}_{\mathrm{hyp}}=\sum_{\text{edges}}\delta_i\delta_j,
+  \qquad
+  \dim_{\mathbb{R}}G=\sum_i\delta_i^2-1,
+  \label{eq:V4-flatdim}
+\end{equation}
+and on a smooth locus where the effective gauge action is free, the hyperkähler
+quotient removes one quaternionic dimension per gauge generator (three real
+moment-map conditions and one gauge angle). With one regular brane the ranks are the
+Dynkin marks, $N_i=\delta_i=\dim R_i$, so the quaternionic dimension is the edge count
+minus the gauge count,
+\begin{equation}
+  \dim_{\mathbb{H}}\mathcal{M}
+  =\sum_{\text{edges}}\delta_i\delta_j-\Big(\sum_i\delta_i^2-1\Big).
+  \label{eq:V4-dim}
+\end{equation}
+The edge sum is fixed by the null-vector identity $\sum_j a_{ij}\delta_j=2\delta_i$ of
+Chapter~3, the relation that made the diagram affine,
+\begin{equation}
+  \sum_{\text{edges}}\delta_i\delta_j
+  =\tfrac12\sum_{i,j} a_{ij}\delta_i\delta_j
+  =\tfrac12\sum_i\delta_i(2\delta_i)
+  =\sum_i\delta_i^2,
+  \label{eq:V4-edgesum}
+\end{equation}
+so the two large sums in~\eqref{eq:V4-dim} cancel and
+$\dim_{\mathbb{H}}\mathcal{M}=1$, four real dimensions, for $A$, $D$, and $E$ alike. The
+same identity that made the McKay quiver affine fixes the smooth quotient dimension.
+It does not imply smoothness at zero level, where stabilizers remain. One regular brane sees one copy of the surface it probes.
+
+Kronheimer's theorem supplies what the gauge theory cannot prove on its own, that the
+quotient is a complete metric of the expected type and that it exhausts the possibilities.
+For generic $\vec\zeta$ the hyperkähler quotient~\eqref{eq:V4-hk} of the affine ADE quiver
+is a smooth, complete, hyperkähler four-manifold asymptotic to $\mathbb{C}^2/\Gamma$, an
+ALE gravitational instanton; as $\vec\zeta$ ranges over the level space it sweeps out the
+family of such metrics, with the minimal resolution of $\mathbb{C}^2/\Gamma$ appearing at
+generic real level and vanishing complex level; and every ALE hyperkähler four-manifold
+(ALE gravitational instanton) asymptotic to $\mathbb{C}^2/\Gamma$ arises this way, up to
+the Weyl identifications below. The resolution parameters are the levels themselves,
+a triplet per node modulo the constraint~\eqref{eq:V4-FIconstraint},
+\begin{equation}
+  \vec\zeta\ \in\ \mathbb{R}^3\otimes\mathfrak{h},
+  \qquad \dim\mathfrak{h}=r=\#\{\text{nodes}\}-1=\operatorname{rank},
+  \label{eq:V4-levelspace}
+\end{equation}
+with $\mathfrak{h}$ the Cartan subalgebra of the finite ADE algebra; the three copies are
+the $SU(2)_R$ triplet taken apart in \S\ref{sec:V4-resdef}, and the metric degenerates where
+a curve collapses, the chamber walls of \S\ref{sec:V4-geomckay}. \emph{(Optional: those walls
+on the real slice are the root hyperplanes in $\mathfrak{h}$. In the full triplet
+space a root must pair to zero with all three components for a degeneration.
+The levels are counted up to the Weyl group $W$.)} The
+construction is uniform across the ADE list,
+which is its point. The explicit closed-form metric, on the other hand, is elementary only
+for the $A$ series: $A_1$ is Eguchi--Hanson~\eqref{eq:V4-EH}, and the general $A_{n-1}$
+space is the multi-centred Gibbons--Hawking metric with $n$ centres. For the $D$ and $E$
+spaces the quotient still produces the metric, but no comparably elementary formula is
+written; we keep the uniform quotient statement and do not chase the $D,E$ metrics here.
+
+\section{The A series in closed form: multi-centre metrics}
+\label{sec:V4-Aseries}
+
+The $A$ series is worth seeing in full, because there the metric is as explicit as the
+algebra and the resolution is a picture one can draw. Let $\Gamma=\mathbb{Z}_n$ act on
+$\mathbb{C}^2$ by $(z_1,z_2)\mapsto(\omega z_1,\omega^{-1}z_2)$ with
+$\omega=e^{2\pi i/n}$, the cyclic subgroup of $SU(2)$ from Chapter~2. The invariant ring
+is generated by
+\begin{equation}
+  x=z_1^n,\qquad y=z_2^n,\qquad w=z_1 z_2,
+  \qquad\text{with}\qquad xy=w^n,
+  \label{eq:V4-Aring}
+\end{equation}
+the $A_{n-1}$ Kleinian singularity. The ring itself is not new: Chapter~2 already obtained
+$\{xy=w^n\}\times\mathbb{C}=(\mathbb{C}^2/\mathbb{Z}_n)\times\mathbb{C}$ as the mesonic
+branch of the necklace quiver, with $\mathbb{Z}_2$'s $uv=w^2$ the smallest case. What is new
+here is the \emph{metric} on the resolved space, and the chain of curves that carries it.
+The McKay quiver is the affine $\hat{A}_{n-1}$ cycle, $n$ nodes, all of mark one;
+the regular brane has gauge group $U(1)^n/U(1)_{\mathrm{diag}}=U(1)^{n-1}$, and the
+resolution carries $n-1$ exceptional curves, one per nontrivial node, in a chain.
+
+The explicit ALE metric is the Gibbons--Hawking form, which trades the four-dimensional
+problem for a harmonic function on $\mathbb{R}^3$. Write the metric as a circle of
+coordinate $\tau$ fibred over a flat base $\vec x\in\mathbb{R}^3$,
+\begin{equation}
+  \mathrm{d}s^2=V(\vec x)^{-1}\big(\mathrm{d}\tau+\vec\omega\cdot\mathrm{d}\vec x\big)^2
+  +V(\vec x)\,\mathrm{d}\vec x\cdot\mathrm{d}\vec x,
+  \qquad
+  \vec\nabla\times\vec\omega=\vec\nabla V,
+  \label{eq:V4-GH}
+\end{equation}
+where the curl condition forces $V$ to be harmonic, $\nabla^2 V=0$, and together with the circle fibration this
+condition makes the four-manifold hyperkähler, hence Ricci-flat, on regions where $V>0$, away from its sources. The
+ALE $A_{n-1}$ space is the choice with $n$ unit point sources and no
+constant term at infinity,
+\begin{equation}
+  V(\vec x)=\sum_{i=1}^{n}\frac{1}{\,|\vec x-\vec x_i|\,},
+  \label{eq:V4-GHcenters}
+\end{equation}
+at $n$ distinct centres $\vec x_i$, each of unit charge, so that with the period of $\tau$
+fixed to $4\pi$ (the value that makes a unit centre smooth for this normalization of $V$)
+the circle shrinks \emph{smoothly} at every centre: each centre is then an ordinary point of
+the smooth space, not a singularity, the apparent puncture a coordinate artefact of the
+fibration. Here the smooth extension and the asymptotic lens space are quoted
+geometric results for unit charges and this period.
+Between two consecutive centres the $\tau$-circle, fibred over the segment joining them and
+capping off at both ends, sweeps out a two-sphere. The $n$ centres give $n-1$ such
+independent spheres, the exceptional curves $C_1,\dots,C_{n-1}$ in a chain
+(Figure~\ref{fig:V4-Achain}); placing the centres on a line (the geometric chamber, the
+real slice of the levels) their areas are set by the separations,
+\begin{equation}
+  \operatorname{vol}(C_i)\ \propto\ |\vec x_{i+1}-\vec x_i|\ \propto\ \zeta_i^{\mathbb{R}},
+  \label{eq:V4-Avol}
+\end{equation}
+the geometric reading of the Fayet--Iliopoulos levels. More precisely the $n-1$ relative
+position three-vectors $\vec x_{i+1}-\vec x_i\in\mathbb{R}^3$ are proportional to the
+equally normalized $A_{n-1}$ FI triplets in the simple-root basis: collinear centres are the real slice $\zeta_i^{\mathbb{C}}=0$ of
+\S\ref{sec:V4-resdef}, and letting the centres move off the line in $\mathbb{R}^3$ restores
+the full $SU(2)_R$ triplet. Consecutive spheres share the one
+centre between them and so meet once, while non-consecutive spheres are disjoint, which is
+the $A_{n-1}$ chain: the intersection matrix is $C_i\cdot C_j=-2$ on the diagonal and $+1$
+on the off-diagonal of neighbours, the statement~\eqref{eq:V4-intersection} of the next
+section specialised to type $A$. Collapsing all centres to one point sends every area to
+zero and returns the singular $\{xy=w^n\}$.
+
+The smallest case closes the loop with the previous section: two centres, $n=2$, give the
+single sphere of the Eguchi--Hanson space, and the metric~\eqref{eq:V4-GH} is then
+\eqref{eq:V4-EH} in disguise, the bolt being the sphere over the one segment between the two centres.
+These normalizations can be compared without finding the coordinate transformation.
+On a segment of length $L$ choose a gauge in which the connection has no tangential
+component. The induced metric is $V\,\mathrm d\ell^2+V^{-1}\mathrm d\tau^2$,
+so its area element is $\mathrm d\ell\,\mathrm d\tau$ and its area is $4\pi L$.
+In~\eqref{eq:V4-EH}, use $\sigma_1^2+\sigma_2^2=
+\mathrm d\theta^2+\sin^2\theta\,\mathrm d\phi^2$ and
+$\sigma_3=\mathrm d\psi+\cos\theta\,\mathrm d\phi$, with $\psi$ of period $2\pi$.
+The bolt has radius $a/2$, area $\pi a^2$, and hence $a^2=4L$ in the two-centre
+normalization above. This fixes a metric comparison, not the conversion between
+field-theory scalar units and spacetime lengths. The
+displayed Eguchi--Hanson metric has vanishing Ricci tensor; the multi-centre
+family~\eqref{eq:V4-GH} is Ricci-flat by the same harmonic-function mechanism, which we
+quote rather than recompute for general $n$.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[scale=1.0]
+  \foreach \x in {0,1.3,2.6,3.9} {\fill (\x,0) circle (1.7pt);}
+  \node[below] at (0,-0.08) {\footnotesize $\vec x_1$};
+  \node[below] at (1.3,-0.08) {\footnotesize $\vec x_2$};
+  \node[below] at (2.6,-0.08) {\footnotesize $\vec x_3$};
+  \node[below] at (3.9,-0.08) {\footnotesize $\vec x_4$};
+  \draw[thick,RoyalBlue] (0,0) to[bend left=70] (1.3,0);
+  \draw[thick,RoyalBlue] (1.3,0) to[bend left=70] (2.6,0);
+  \draw[thick,RoyalBlue] (2.6,0) to[bend left=70] (3.9,0);
+  \node[RoyalBlue,above] at (0.65,0.55) {\footnotesize $C_1$};
+  \node[RoyalBlue,above] at (1.95,0.55) {\footnotesize $C_2$};
+  \node[RoyalBlue,above] at (3.25,0.55) {\footnotesize $C_3$};
+  \node at (1.95,-0.7) {\footnotesize $n=4$ centres $\Rightarrow$ $3$ curves in a chain $=A_3$};
+\end{tikzpicture}
+\caption{The $A_{n-1}$ resolution as a multi-centre Gibbons--Hawking space (schematic,
+$n=4$). Each $\tau$-circle caps off over a centre $\vec x_i$; the circle fibred over the
+segment between consecutive centres is an exceptional $\mathbb{P}^1$ (here $C_1,C_2,C_3$).
+Consecutive spheres share a centre and meet once, giving the $A_{n-1}$ chain; their areas
+$\propto|\vec x_{i+1}-\vec x_i|\propto\zeta_i^{\mathbb{R}}$. The three-dimensional base is
+drawn as a line.}
+\label{fig:V4-Achain}
+\end{figure}
+
+\section[Non-abelian examples: \texorpdfstring{$D_4$}{D4} and \texorpdfstring{$E_6$}{E6}]{Non-abelian examples: the \texorpdfstring{$D_4$}{D4} and \texorpdfstring{$E_6$}{E6} singularities}
+\label{sec:V4-DEexamples}
+
+Every explicit worked case so far has been abelian, the cyclic $\mathbb{Z}_n$ with its
+one-dimensional representations and its elementary multi-centre metric. The construction was
+built for any $\Gamma\subset SU(2)$, so we now take the two smallest non-abelian cases in
+parallel, the quaternion group $Q_8$ and the binary tetrahedral group $2T$, both to see the
+quotient turn genuinely non-abelian and to watch the invariant ring climb in degree. Their
+quivers are the $\hat{D}_4$ and $\hat{E}_6$ diagrams of Chapter~3, with central nodes of
+dimension two and (for $2T$) three; a $U(N_i)$ node with $N_i>1$ makes the hyperkähler
+quotient genuinely non-abelian, its moment map an $N_i\times N_i$ matrix set to
+$\vec\zeta_i\,\mathds{1}_{N_i}$. The quaternionic dimension is still one by the count of
+\S\ref{sec:V4-kronheimer} (for $Q_8$, $\sum_i\delta_i^2=1{+}1{+}1{+}1{+}4=8=|Q_8|$ and the
+edge sum $4\cdot(1\cdot2)=8$ give $\dim_{\mathbb{H}}=8-(8-1)=1$; likewise for $2T$): one
+regular brane, one copy of the surface. What is new is the non-abelian quotient. For $Q_8$
+we compute the Higgs branch from the quiver by hand, as \S\ref{sec:V4-A1} did for
+$\mathbb{Z}_2$, and recover the $D_4$ geometry directly; for $2T$ we exhibit the geometry and
+lean on Kronheimer's theorem, the $E_6$ quotient being heavier. In both, only the algebra is
+elementary, not the metric.
+
+Take first $\Gamma=Q_8$. Acting on $\mathbb{C}^2$ by the unit quaternions
+$a=\operatorname{diag}(i,-i)$ and
+$b=\big(\begin{smallmatrix}0&1\\-1&0\end{smallmatrix}\big)$, it leaves invariant
+\begin{equation}
+  x=z_1 z_2\,(z_1^4-z_2^4),\qquad y=z_1^2 z_2^2,\qquad z=z_1^4+z_2^4,
+  \label{eq:V4-Q8gens}
+\end{equation}
+of degrees six, four, and four, which obey the single relation
+\begin{equation}
+  x^2 = y\,z^2 - 4\,y^3
+  \qquad\Longleftrightarrow\qquad
+  x^2 = y\,(z-2y)(z+2y),
+  \label{eq:V4-D4ring}
+\end{equation}
+the $D_4$ du Val singularity. The cubic on the right factors into three lines through the
+origin, a mnemonic for the $D_4$ shape and the geometric echo of the central
+two-dimensional representation; the actual trivalent $D_4$ configuration of exceptional
+curves appears only after the resolution of \S\ref{sec:V4-geomckay}, not in this zero-level
+branch locus. Beside the abelian $uv=w^2$ this is the same
+kind of statement, one equation in three generators, but the generators now run to degree six
+and the surface is a $D_4$, not an $A$.
+
+That equation is the geometry; now we earn it from the gauge theory. We do for $Q_8$ what
+\S\ref{sec:V4-A1} did for $\mathbb{Z}_2$: build the Higgs branch from the $\hat{D}_4$ quiver
+and watch $\{x^2=yz^2-4y^3\}$ reappear as the ring of gauge invariants. Label the four edges
+$i=1,\dots,4$, each a hypermultiplet $(A_i,B_i)$ running from the central $U(2)$ node to outer
+node $i$ and back, $A_i\colon\mathbb{C}^2\to\mathbb{C}$ and $B_i\colon\mathbb{C}\to\mathbb{C}^2$.
+From each edge we can form a single $U(2)$-covariant matrix,
+\begin{equation}
+  C_i:=B_iA_i\in\operatorname{End}(\mathbb{C}^2),
+  \label{eq:V4-Ci}
+\end{equation}
+and the moment maps pin it down. The outer $F$-term sets its trace to zero,
+$\mu_i^{\mathbb{C}}=A_iB_i=\operatorname{Tr}C_i=0$, and as an outer product of a column and a
+row $C_i$ has rank at most one, hence vanishing determinant; a traceless $2\times2$ matrix of
+zero determinant is nilpotent,
+\begin{equation}
+  \operatorname{Tr}C_i=0,\qquad C_i^2=0,
+  \label{eq:V4-Cinilp}
+\end{equation}
+while the central $F$-term sets their sum to zero, $\mu_c^{\mathbb{C}}=\sum_i B_iA_i=\sum_i C_i=0$.
+At zero FI level the affine complex quotient is thus four nilpotent elements of
+$\mathfrak{sl}_2$ summing to zero, modulo complexified $GL(2,\mathbb C)$ conjugation
+in the affine invariant-ring sense (the node $U(1)$'s act trivially on $C_i$). Its coordinate ring
+is generated by the conjugation invariants, the traces of products; since
+$\operatorname{Tr}C_i=0$, the lowest of these are the \emph{two-loops} and the \emph{three-loop}
+\begin{equation}
+  p_{ij}=\operatorname{Tr}(C_iC_j),\qquad q=\operatorname{Tr}(C_1C_2C_3).
+  \label{eq:V4-loops}
+\end{equation}
+Writing each rank-at-most-one nilpotent in terms of a two-vector,
+$C_i=\big(\begin{smallmatrix}\alpha_i\beta_i&-\alpha_i^2\\[1pt]\beta_i^2&-\alpha_i\beta_i\end{smallmatrix}\big)$,
+every trace collapses to the bracket $\langle i,j\rangle=\alpha_i\beta_j-\alpha_j\beta_i$,
+\begin{equation}
+  p_{ij}=-\langle i,j\rangle^2,\qquad q=-\langle1,2\rangle\langle2,3\rangle\langle3,1\rangle
+  \quad\Longrightarrow\quad q^2=-\,p_{12}p_{13}p_{23},
+  \label{eq:V4-q2}
+\end{equation}
+an identity among the invariants. The remaining relation is the nilpotency of the fourth
+edge, $C_4=-(C_1+C_2+C_3)$: from $\det C_4=-(p_{12}+p_{13}+p_{23})$ its vanishing forces
+$p_{12}+p_{13}+p_{23}=0$. Eliminating $p_{23}$ and setting
+\begin{equation}
+  x=4q,\qquad y=p_{12},\qquad z=2p_{12}+4p_{13},
+  \label{eq:V4-Q8change}
+\end{equation}
+the two relations fuse into the single equation $x^2=yz^2-4y^3$, the $D_4$
+ring~\eqref{eq:V4-D4ring} again. The non-abelian quiver has rebuilt the orbifold exactly as
+the abelian $A_1$ quiver rebuilt $\{uv=w^2\}$: the two-loops and the three-loop of
+$\hat{D}_4$ are the degree-four invariants $y,z$ and the degree-six invariant $x$, and their
+one relation is the $D_4$ singularity. This is Kronheimer's theorem made explicit in the
+smallest non-abelian case. The $E_6$ case runs the same way: integrating out each arm of the
+$\hat{E}_6$ quiver leaves the central $U(3)$ carrying three nilpotents of $\mathfrak{sl}_3$
+summing to zero, $N_a^3=0$ and generically regular ($N_a^2\neq0$), whose conjugation
+invariants cut out the $E_6$ surface (the orbit closures include non-regular configurations). The arm relation $c=A B$, $c^2=0$ gives $N^3=Bc^2A=0$, while
+$N^2=BcA$ need not vanish. This proves the nilpotency implication, not a full
+presentation of the quotient ring. The exact elimination from these three central
+matrices to the $E_6$ generators is not carried out here. Below we instead compute
+the invariant polynomials in the original orbifold coordinates.
+
+Now $\Gamma=2T$, of order $24$, the $\hat{E}_6$ quiver with its trivalent mark-three node.
+Here the generators need not be guessed. The \emph{Reynolds operator}, the averaging
+projection of a polynomial onto its $\Gamma$-invariant part,
+\begin{equation}
+  R(f)(z)=\frac{1}{|\Gamma|}\sum_{g\in\Gamma}f(g^{-1}z),
+  \label{eq:V4-reynolds}
+\end{equation}
+applied to the monomials of each degree returns the invariants of that degree: a
+one-dimensional space at degree six, one at degree eight, and a new one at degree twelve
+(none at degree four),
+\begin{equation}
+  f_6=z_1 z_2(z_1^4-z_2^4),\quad
+  g_8=z_1^8+14z_1^4 z_2^4+z_2^8,\quad
+  H_{12}=z_1^{12}-33z_1^8 z_2^4-33z_1^4 z_2^8+z_2^{12},
+  \label{eq:V4-E6gens}
+\end{equation}
+Direct expansion of these polynomials gives the relation
+\begin{equation}
+  H_{12}^2 = g_8^3 - 108\,f_6^4
+  \qquad\Longleftrightarrow\qquad
+  x^2 = y^3 - 108\,z^4,
+  \label{eq:V4-E6ring}
+\end{equation}
+with $x=H_{12}$, $y=g_8$, $z=f_6$ of degrees twelve, eight, six. Rescaling $y\to-y$ and
+absorbing the $108$ into $z$ puts it in the standard form $x^2+y^3+z^4=0$: the $E_6$ du Val
+singularity. Every term has degree twenty-four, the order of $2T$, a consistency of the weighted relation. The averaging computation, rather than
+the group order alone, determines the first invariant degrees.
+
+The pattern across the worked cases is now plain. The invariant ring of $\mathbb{C}^2/\Gamma$
+is one weighted-homogeneous equation in three generators, an $A$, $D$, or $E$ surface, whose
+degrees are fixed by $\Gamma$ and climb across the examples: $uv=w^n$ for the cyclic
+$\mathbb{Z}_n$, $x^2=yz^2-4y^3$ for the quaternionic $Q_8$, $x^2=y^3-108z^4$ for the
+tetrahedral $2T$. At zero level each quotient is the singular $\mathbb{C}^2/\Gamma$; at
+generic level it is a smooth $D_4$ or $E_6$ ALE space. In the real resolution chamber
+it carries the four or six holomorphic exceptional $(-2)$-curves whose pattern the next section reads off. Unlike the $A$ series, the $D$ and
+$E$ metrics have no elementary closed form: the quotient produces them and Kronheimer's
+theorem guarantees them, but we write only the algebra, the invariant
+rings~\eqref{eq:V4-D4ring} and~\eqref{eq:V4-E6ring} that the probe reconstructs.
+
+\section[The geometric McKay correspondence]{The exceptional cycles and the geometric McKay correspondence}
+\label{sec:V4-geomckay}
+
+Set the complex level to zero and turn on a generic real level, $\zeta_i^{\mathbb{R}}>0$
+over the nontrivial nodes. This is the \emph{geometric} chamber: the quotient is the
+minimal resolution of $\mathbb{C}^2/\Gamma$, and it carries one compact exceptional curve
+$C_i\cong\mathbb{P}^1$ for each nontrivial node, of area proportional to the level,
+\begin{equation}
+  \operatorname{vol}(C_i)\ \propto\ \zeta_i^{\mathbb{R}}.
+  \label{eq:V4-vol}
+\end{equation}
+There are $r=\#\{\text{nodes}\}-1$ of them, exactly the number of independent levels left
+by the constraint~\eqref{eq:V4-FIconstraint}, and exactly the rank of the finite ADE
+algebra. The dictionary between nodes and curves is simple to state: one compact curve
+$C_i$ for each nontrivial representation $R_i$, the trivial representation contributing none.
+\emph{(Optional.)} The precise pairing is through the \emph{tautological bundle}
+$\mathcal{T}_j$ that the resolution attaches to $R_j$, a vector bundle on the resolved
+surface rather than the representation itself, whose first Chern class is dual to the
+exceptional curves,
+\begin{equation}
+  \int_{C_i}c_1(\mathcal{T}_j)=\delta_{ij},
+  \label{eq:V4-pairing}
+\end{equation}
+established in Part~I. Sending some
+$\zeta_i^{\mathbb{R}}\to0$ collapses the matching curves, a partial resolution we lay out
+below.
+
+How these curves sit against one another is fixed, and it is the geometric content of the
+McKay correspondence. Each is a rational curve of self-intersection $-2$, and two of them
+meet transversally exactly when their nodes are adjacent, so the matrix of intersection
+numbers is
+\begin{equation}
+  C_i\cdot C_j \;=\; -\,C^{\,\mathrm{fin}}_{ij},
+  \label{eq:V4-intersection}
+\end{equation}
+minus the \emph{finite} ADE Cartan matrix: diagonal $-2$, off-diagonal $+1$ for adjacent
+curves and $0$ otherwise. The dual graph of the exceptional divisor, a node per curve and
+an edge per intersection, is therefore the finite ADE Dynkin diagram. Compare this with the
+McKay quiver of Chapter~3, which was the \emph{affine} Dynkin diagram, $a_{ij}=2\delta_{ij}-\hat{C}_{ij}$
+with $\hat{C}$ the affine Cartan matrix. The two differ by exactly one node:
+\begin{equation}
+  C^{\,\mathrm{fin}} \;=\; \big(2\,\mathds{1}-a\big)\ \text{with the trivial-irrep row and column deleted}.
+  \label{eq:V4-cartanrel}
+\end{equation}
+The trivial representation is the affine node, and it has no exceptional curve. The McKay
+quiver is the intersection graph plus that one extra node (Figure~\ref{fig:V4-geomckay}).
+
+Return to the $Q_8$ example of the previous section and read off how its curves meet.
+Deleting the affine node, the trivial representation, from the five-node $\hat{D}_4$ leaves
+the four-node $D_4$: a central curve $C_c$ (the subscript $c$ for ``central'', not the
+deleted affine node $0$), dual to the two-dimensional representation, met
+by three outer curves $C_1,C_2,C_3$, dual to the three nontrivial one-dimensional
+representations. The four are $(-2)$-curves with the $D_4$ intersection form,
+\begin{equation}
+  C_i\cdot C_j=-C^{\,\mathrm{fin}}_{ij}(D_4),
+  \qquad
+  \det\big(-\,C_i\cdot C_j\big)=\det C^{\,\mathrm{fin}}(D_4)=4,
+  \label{eq:V4-D4det}
+\end{equation}
+so the resolution of $\mathbb{C}^2/Q_8$ has four spheres, three meeting a central one, dual to
+the four nontrivial representations of $Q_8$. The same deletion carries $\hat{E}_6$ to
+$E_6$, turning the six nontrivial representations of $2T$ into six curves, and runs the same
+way down the list; the determinant of the intersection form, $\det C^{\,\mathrm{fin}}$, the
+order of the discriminant group of the ADE root lattice (equally the centre of the
+simply-connected ADE group), is the ADE index, $n$ for $A_{n-1}$, $4$ for $D$, and $3,2,1$
+for $E_{6,7,8}$.
+
+The real levels carry a chamber structure that records how the resolution degenerates. For
+one regular brane the independent real levels are the $r$ numbers $\zeta_i^{\mathbb{R}}$,
+one per curve, and the \emph{geometric chamber} is the positive orthant
+\begin{equation}
+  \zeta_i^{\mathbb{R}}>0\ \ \text{for all}\ i,
+  \label{eq:V4-chamber}
+\end{equation}
+where every curve has positive area~\eqref{eq:V4-vol} and the resolution is the full
+minimal one. On a wall some $\zeta_i^{\mathbb{R}}$ vanish, the matching curves collapse to
+zero size while the rest stay finite, leaving a partial resolution with only the
+nonzero-level curves; the origin, all levels zero, is the unresolved orbifold. For $A_2$, two
+curves, the picture is the plane of Figure~\ref{fig:V4-chamber}: the open first quadrant is
+the smooth surface carrying both curves, each positive axis is a partial resolution with one
+curve left, and the origin is $\mathbb{C}^2/\mathbb{Z}_3$. Restoring the complex levels
+$\zeta_i^{\mathbb{C}}$ fattens each real ray into the full triplet of \S\ref{sec:V4-resdef},
+trading a collapsed curve for a deformation; the figure is the real slice.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[scale=1.15]
+  \fill[RoyalBlue!10] (0,0) -- (2.2,0) -- (2.2,2.2) -- (0,2.2) -- cycle;
+  \draw[-{Stealth[length=2mm]}] (-0.55,0) -- (2.7,0) node[right]{\footnotesize $\zeta_1^{\mathbb{R}}$};
+  \draw[-{Stealth[length=2mm]}] (0,-0.55) -- (0,2.7) node[above]{\footnotesize $\zeta_2^{\mathbb{R}}$};
+  \node[align=center] at (1.45,1.35) {\footnotesize smooth\\\footnotesize ($C_1,C_2$)};
+  \node[rotate=90,gray] at (-0.34,1.15) {\footnotesize $C_1$ collapsed};
+  \node[gray] at (1.2,-0.36) {\footnotesize $C_2$ collapsed};
+  \fill (0,0) circle (1.6pt);
+  \node[below left] at (-0.04,-0.04) {\footnotesize $\mathbb{C}^2/\mathbb{Z}_3$};
+\end{tikzpicture}
+\caption{The Fayet--Iliopoulos chamber for $A_2$ (real slice, schematic). The open first
+quadrant $\zeta_1^{\mathbb{R}},\zeta_2^{\mathbb{R}}>0$ is the full minimal resolution with
+both $(-2)$-curves; on each axis one level vanishes and the corresponding curve collapses, a
+partial resolution; the origin is the singular orbifold $\mathbb{C}^2/\mathbb{Z}_3$. The
+complex levels, suppressed here, complete each ray to the $SU(2)_R$ triplet of
+\S\ref{sec:V4-resdef}.}
+\label{fig:V4-chamber}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[scale=0.9]
+  \begin{scope}
+    \node[gaugenode] (c) at (0,0) {\footnotesize $2$};
+    \node[gaugenode,dashed,gray] (a) at (0,1.5) {};
+    \node[gaugenode] (b) at (0,-1.5) {};
+    \node[gaugenode] (l) at (-1.5,0) {};
+    \node[gaugenode] (r) at (1.5,0) {};
+    \draw[thick] (c)--(a); \draw[thick] (c)--(b); \draw[thick] (c)--(l); \draw[thick] (c)--(r);
+    \node[gray,right=1pt] at (a.east) {\footnotesize affine node (trivial irrep)};
+    \node at (0,-2.4) {\footnotesize McKay quiver $\hat{D}_4$ (affine, rep.\ theory)};
+  \end{scope}
+  \draw[-{Stealth[length=2.5mm]},thick] (2.5,0) -- (4.1,0)
+     node[midway,above,align=center]{\footnotesize delete the\\\footnotesize affine node};
+  \begin{scope}[shift={(6.4,0)}]
+    \node[gaugenode] (C) at (0,0) {\footnotesize $C_c$};
+    \node[gaugenode] (B) at (0,-1.5) {\footnotesize $C_1$};
+    \node[gaugenode] (L) at (-1.5,0) {\footnotesize $C_2$};
+    \node[gaugenode] (R) at (1.5,0) {\footnotesize $C_3$};
+    \draw[thick] (C)--(B); \draw[thick] (C)--(L); \draw[thick] (C)--(R);
+    \node at (0,-2.4) {\footnotesize exceptional curves $D_4$ (finite, geometry)};
+  \end{scope}
+\end{tikzpicture}
+\caption{The geometric McKay correspondence (schematic, drawn for
+$\Gamma=2D_2=Q_8$). Left: the affine $\hat{D}_4$ McKay quiver of Chapter~3, a node per
+irreducible representation. Right: the dual graph of the exceptional curves of the
+resolution, a node per $(-2)$-curve, with edges the intersections~\eqref{eq:V4-intersection};
+it is the finite $D_4$ Dynkin diagram. The two coincide once the affine node, the trivial
+representation that carries no curve, is removed. Node labels on the left are the Dynkin
+marks (here only the central $2$ is shown).}
+\label{fig:V4-geomckay}
+\end{figure}
+
+That the two graphs agree as ADE types is the geometric McKay correspondence, a theorem
+of the mathematics of surface singularities. We use its statement, the intersection matrix
+identity~\eqref{eq:V4-intersection}, and route the proof to its home in Part~I. What the
+gauge theory has shown directly is the dual fact, that the resolution computed as the
+quotient has the right number of curves with the right dimension; the precise intersection
+form is the geometric input we are matching to.
+
+\section{Resolution versus deformation}
+\label{sec:V4-resdef}
+
+The Fayet--Iliopoulos level is a triplet, $\vec\zeta=(\zeta_R,\zeta_{\mathbb{C}})$, one
+real component and one complex, three real parameters rotated into one another by the
+$SU(2)_R$ R-symmetry. The two pieces smooth the singularity in two different-looking ways,
+and keeping them apart is worth a moment.
+
+The split is, before it is geometric, a split in the $\mathcal{N}=2$ vacuum equations: the
+two components are the two faces of the Fayet--Iliopoulos coupling and enter different
+conditions (recall \S\ref{sec:V4-hk}). The real level $\zeta_R$ is the ordinary $D$-term FI
+parameter; it sits in the real moment map, deforming $D$-flatness to $\mu^{\mathbb{R}}=\zeta_R$.
+The complex level $\zeta_{\mathbb{C}}$ is the complex FI, which in $\mathcal{N}=1$ language is
+a \emph{linear} term added to the superpotential,
+\begin{equation}
+  W=\sum_i\operatorname{Tr}\Phi_i\,\mu_i^{\mathbb{C}}
+  \ \longrightarrow\
+  \sum_i\operatorname{Tr}\Phi_i\big(\mu_i^{\mathbb{C}}-\zeta_{\mathbb{C},i}\,\mathds{1}\big),
+  \label{eq:V4-linearW}
+\end{equation}
+so that its $F$-term $\partial W/\partial\Phi_i=\mu_i^{\mathbb{C}}-\zeta_{\mathbb{C},i}$
+deforms $F$-flatness to $\mu^{\mathbb{C}}=\zeta_{\mathbb{C}}$. Both are FI couplings of the
+node central $U(1)$'s, with no analogue for the trace-free $SU(N_i)$ parts (\S\ref{sec:V4-hk}),
+and the eight supercharges unite them into the one $SU(2)_R$ triplet. In case it is not
+obvious why a superpotential coupling should count as an FI parameter: the $\mathcal{N}=2$ FI
+parameter is an $SU(2)_R$ triplet, not a single real number. An $\mathcal{N}=1$ $U(1)$ admits
+one real FI, the $D$-term constant $\zeta_R$; $\mathcal{N}=2$ promotes it to a triplet whose
+extra complex component cannot sit in the $D$-term and surfaces instead as the linear coupling
+$\zeta_{\mathbb{C}}\operatorname{Tr}\Phi$, gauge-invariant precisely because
+$\operatorname{Tr}\Phi$ is. So the resolution is the
+$D$-term FI and the deformation is the $F$-term FI, two faces of one multiplet; the geometric
+statements below are these two field-theory deformations read off the moduli space.
+
+Turning on the real part $\zeta_R$, with $\zeta_{\mathbb{C}}=0$, is the \emph{resolution}.
+The holomorphic moment-map equation is unchanged, while stability and the
+Kähler class change. The singular point
+is blown up into the exceptional curves of \S\ref{sec:V4-geomckay}, of area
+$\propto\zeta_R$. Turning on the complex part $\zeta_{\mathbb{C}}$ instead is the
+\emph{deformation}. Now the defining equation itself changes; for $A_1$ it smooths from the
+cone to a nonsingular affine quadric,
+\begin{equation}
+  uv=w^2\ \longrightarrow\ uv=w^2+t,
+  \label{eq:V4-deform}
+\end{equation}
+which has no singular point for $t\neq0$. Its gradient,
+\begin{equation}
+  \nabla\big(uv-w^2-t\big)=(v,\,u,\,-2w),
+  \label{eq:V4-jacobian}
+\end{equation}
+vanishes only at $u=v=w=0$, where the equation reads $-t\neq0$, so the
+would-be singular point is off the surface. The parameter $t$ is not the raw complex level
+but a Weyl-invariant function of it: imposing $\mu^{\mathbb{C}}=\operatorname{Tr}M=
+\zeta_{\mathbb{C}}$ on the rank-at-most-one meson matrix gives $uv=w^2-\zeta_{\mathbb{C}}w$, and
+completing the square ($w'=w-\tfrac12\zeta_{\mathbb{C}}$) turns this into $uv=w'^2+t$ with
+$t=-\tfrac14\zeta_{\mathbb{C}}^2$, so $t\propto\zeta_{\mathbb{C}}^2$ here. This is the $A_1$
+Weyl group $\mathbb{Z}_2$ acting as $\zeta_{\mathbb{C}}\to-\zeta_{\mathbb{C}}$, with $t$ its
+invariant. The resolution keeps the affine holomorphic equation and changes its stable
+quotient, adding an exceptional curve and a Kähler class; the deformation changes the complex structure without switching on a
+Kähler resolution class in it. At fixed complex structure these are genuinely different
+operations.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[scale=0.9]
+  \draw[thick] (-0.8,1.6) -- (0,0) -- (0.8,1.6);
+  \draw[thick] (0,1.6) ellipse (0.8 and 0.22);
+  \fill (0,0) circle (1.4pt);
+  \node at (0,-0.55) {\footnotesize $\mathbb{C}^2/\Gamma$ (singular)};
+  \draw[-{Stealth[length=2.2mm]},thick] (-1.1,1.1) -- (-2.6,2.0)
+     node[midway,above,sloped]{\footnotesize resolve $\zeta_R$};
+  \begin{scope}[shift={(-4.0,1.4)}]
+    \draw[thick] (-0.7,1.4) -- (-0.22,0.36); \draw[thick] (0.7,1.4) -- (0.22,0.36);
+    \draw[thick] (0,1.4) ellipse (0.7 and 0.2);
+    \draw[thick,fill=RoyalBlue!12] (0,0.36) ellipse (0.24 and 0.1);
+    \node at (0,-0.3) {\footnotesize blow-up ($\mathbb{P}^1$)};
+  \end{scope}
+  \draw[-{Stealth[length=2.2mm]},thick] (1.1,1.1) -- (2.6,2.0)
+     node[midway,above,sloped]{\footnotesize deform $\zeta_{\mathbb{C}}$};
+  \begin{scope}[shift={(4.0,1.4)}]
+    \draw[thick] (-0.7,1.4) .. controls (-0.18,0.7) and (-0.18,0.7) .. (-0.5,0.0);
+    \draw[thick] (0.7,1.4) .. controls (0.18,0.7) and (0.18,0.7) .. (0.5,0.0);
+    \draw[thick] (0,1.4) ellipse (0.7 and 0.2);
+    \draw[thick] (0,0.0) ellipse (0.5 and 0.16);
+    \node at (0,-0.5) {\footnotesize smoothing ($uv=w^2{+}t$)};
+  \end{scope}
+  \node at (0,3.45) {\footnotesize same hyperkähler manifold ($SU(2)_R$ rotation)};
+\end{tikzpicture}
+\caption{Resolution and deformation in the $A_1$ model (schematic). The Kähler resolution ($\zeta_R$, left)
+blows the tip up into a $\mathbb{P}^1$; the complex deformation ($\zeta_{\mathbb{C}}$,
+right) smooths the defining equation to a quadric with a neck. For levels related by a common
+$SU(2)_R$ rotation the two are the same Riemannian four-manifold (for the single $A_1$
+triplet, equal $|\vec\zeta|$); the picture distinguishes operations at fixed complex
+structure, not spaces.}
+\label{fig:V4-resdef}
+\end{figure}
+
+They nevertheless give the same Riemannian manifold. The hyperkähler metric is unchanged
+when all the levels are rotated together by a common $SU(2)_R$ element. For a single
+triplet, the $A_1$ case with its one curve, that common rotation preserves only the length
+\begin{equation}
+  |\vec\zeta|^2=\zeta_R^2+4|\zeta_{\mathbb{C}}|^2,
+  \label{eq:V4-znorm}
+\end{equation}
+so there the metric depends on the level through $|\vec\zeta|$ alone, and a pure resolution
+($\zeta_{\mathbb{C}}=0$) and a pure deformation ($\zeta_R=0$) of equal $|\vec\zeta|$ are the
+same hyperkähler four-manifold in two frames, related by a hyperkähler rotation
+(Figure~\ref{fig:V4-resdef}); for higher rank the invariant is the common $SU(2)_R$ orbit of
+the whole set of triplets, not one scalar. For $A_1$ (a single triplet) this is why one space
+can be called the resolution of $\mathbb{C}^2/\Gamma$ or its smoothing with equal right: the
+names refer to which corner of the triplet is switched on, a choice of $SU(2)_R$ frame. For
+higher-rank ADE with non-collinear triplets the relative angles are genuine metric data, and
+resolution and deformation, while still two faces of one hyperkähler family, are not
+interchangeable descriptions of a single fixed space.
+
+\begin{keybox}{Resolution versus deformation: two frames of the $A_1$ metric.}
+\begin{center}\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+ & \textbf{resolution} & \textbf{deformation} \\
+\midrule
+FI part on        & $\zeta_R$ (real) & $\zeta_{\mathbb{C}}$ (complex) \\
+affine equation & kept, stability changed & deformed \\
+K\"ahler class    & turned on (curve gains volume) & unchanged \\
+$A_1$ model       & exceptional $\mathbb{P}^1$ (an $S^2$) & $uv=w^2{+}t$, $t\propto\zeta_{\mathbb{C}}^2$ ($T^*S^2$) \\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent These are genuinely different operations at \emph{fixed} complex structure, but
+they build the \emph{same} hyperkähler four-manifold: a common $SU(2)_R$ rotation exchanges
+$\zeta_R\leftrightarrow 2\operatorname{Re}\zeta_{\mathbb{C}}$ and leaves the metric fixed (for one $A_1$ triplet,
+the invariant is $|\vec\zeta|$). The exceptional $\mathbb{P}^1$ of the blow-up and the
+vanishing cycle of the smoothing are then the \emph{same} two-sphere $S^2$ in two frames.
+``Resolution'' and ``deformation'' name which corner of the triplet is on, not two
+different spaces. For higher-rank ADE this equivalence holds only for FI data in a common
+$SU(2)_R$ orbit; a set of non-collinear triplets has relative angles that are genuine metric
+data, not removable by one rotation.
+\end{keybox}
+
+\section{What the construction does and does not give}
+\label{sec:V4-honest}
+
+The construction delivers the Higgs branch of the regular-brane $\mathcal{N}=2$ quiver as a
+hyperkähler quotient, with the smallest case worked in closed form: the moment-map level
+set~\eqref{eq:V4-hk}, the quaternionic dimension one, the $\mathbb{Z}_2$ quotient yielding
+$\{uv=w^2\}$ at zero level and the Eguchi--Hanson metric at generic level, the exceptional
+curves and their intersection form, and the resolution/deformation split. It is worth
+marking where the elementary part stops.
+
+The existence and completeness of the metric, and the statement that the quotient exhausts
+the ALE hyperkähler spaces (the gravitational instantons of \S\ref{sec:V4-kronheimer}), are
+Kronheimer's theorem, quoted and not proved here; that mathematics, the
+hyperkähler quotient as differential geometry and the classification of ALE gravitational
+instantons, has its home in Part~I. No explicit metric beyond the $A$ series was written:
+the quotient is uniform across ADE, but only the $A$ series has an elementary closed form,
+the Gibbons--Hawking multi-centre family of \S\ref{sec:V4-Aseries}, and the $D,E$ metrics
+were left as the quotient defines them. The Eguchi--Hanson metric~\eqref{eq:V4-EH} we did write was presented and
+checked Ricci-flat, the consistency a hyperkähler metric demands; it was not re-derived from
+the quotient by a metric computation, which is Kronheimer's content, and the agreement of
+the two is the standard result we are using.
+
+The distinction between the field-theory metric and the closed-string metric of
+Chapter~1 remains. The hyperkähler metric of the field-theory
+Higgs branch is itself an $\mathcal{N}=2$-protected quantity, fixed by the quiver data and
+computed by the quotient in the rigid four-dimensional theory under discussion. The caveat is the
+identification of that branch with the geometry the closed strings see: the probe extracts
+the holomorphic data encoded in the chiral ring, while the identification
+with a closed-string target metric additionally requires the probe limit and a
+choice of string background. The quotient calculation alone does not determine
+finite-$\alpha'$ or finite-$g_s$ corrections. The count above was for one regular brane. For $N$ regular branes we assume the unframed quiver with ranks $N\delta_i$,
+the same canonical hypermultiplet metric and a common fixed spectator. On this
+branch the regular one-brane level is kept fixed. The branch
+of separated regular summands and its closure is $\operatorname{Sym}^N$ of the
+ALE surface, with quaternionic dimension $N$. The generic stabilizer inside
+$(\prod_iU(N\delta_i))/U(1)_{\mathrm{diag}}$ is $U(1)^{N-1}$.
+Blindly substituting $N\delta_i$ into~\eqref{eq:V4-dim} would still give one,
+because that subtraction assumed a free action. The stabilizer restores the
+missing $N-1$ dimensions. At coincident points the symmetric product is singular;
+this construction is not the Hilbert-scheme resolution, and does not describe all
+mixed or fractional-brane branches at a wall.
+
+Two threads are left open by design. The exceptional curves built here are the geometric
+support for the \emph{fractional} branes of the next chapter: after resolution a fractional
+brane admits a description as a brane (or brane complex) supported on the exceptional cycles,
+with flux and $B$-field data carrying the lower-dimensional charges, and at the orbifold
+point the cycles collapse and the object is pinned to the singular locus; Chapter~5 gives
+this geometric and derived-category reading. A second thread concerns $B$-type data, where
+two notions must not be merged. The \emph{continuous} $B$-field periods through the
+exceptional curves complexify the Kähler/Fayet--Iliopoulos parameters and return with the
+fractional-brane charges of Chapter~5. \emph{Discrete torsion} is a different choice: a
+projective phase in the orbifold/Chan--Paton action that can change the quiver projection
+itself, treated in Chapter~9. Here the geometry has been built; there it is populated and
+twisted.
+
+\section*{Status and sources}
+\addcontentsline{toc}{section}{Status and sources}
+\markboth{Status and sources}{Status and sources}
+{\footnotesize
+\noindent The mathematical tag (\ec{MATH}, with proof status stated) and the physical-input descriptions, the convention
+pointers, and the source anchors are collected here, keyed by section. The
+construction is the hyperkähler-quotient realization of the regular-brane Higgs branch,
+\textcite{Kronheimer:1989} read through the brane probe of \textcite{Douglas:1996sw}, with
+the graph correspondence of \textcite{McKay:1980} and the geometric bundle
+theorem of \textcite{GonzalezSprinbergVerdier:1983}; it continues the
+$\mathbb{C}^2/\Gamma$ thread of Chapter~3 and uses the resolution and Fayet--Iliopoulos data
+conventions at their first load-bearing chapter. Selected calculations in the dimension count, the
+finite-versus-affine Cartan identity, the $\mathbb{Z}_2$ invariant relation $uv=w^2$, the $U(1)$
+quotient charts and all ten components of the Eguchi--Hanson Ricci tensor are evaluated for the stated local metric.
+
+
+\medskip\noindent The finite calculations are not
+as a proof of every statement above. In particular, their orthogonality test
+uses an abstract Euclidean three-vector and does not fix the relative normalization
+of the displayed real and complex moment maps. Equation~\eqref{eq:V4-znorm}
+uses the normalization derived in \S\ref{sec:V4-hk}. The stated formula gives this
+identity directly, together with three bounded exercises. Stored supersymmetry
+labels and curve-area signs remain imported physical or geometric premises.
+The geometric McKay theorem, invariant-ring generation for $D_4,E_6$, ALE
+classification, and the metric/probe dictionary are not established by a finite
+set of matrix or polynomial evaluations. Source locators are specified below. Other imported
+claims retain explicit locator debt in the accompanying inventory. Physical
+dictionary statements have unresolved primary classification; none inherits
+\ec{MATH} from an adjacent algebraic result. Overview boxes and repeated
+section summaries retain these same premises. The outer-product determinant calculation also applies at the zero meson.
+No physical-worldsheet derivation is performed in this chapter.
+
+\medskip\noindent\textsf{\textcolor{RoyalBlue}{\textbf{\S\ref{sec:V4-intro}\enspace The moduli space of vacua.}}}\enspace
+Framing and the recipe box (moduli space $=$ $D$/$F$-flat $/$ gauge $=$ hyperkähler
+quotient), continuing Chapter~3's named Higgs branch. These repeat the
+physical assumptions of the action and fixed adjoints, with no new evidence class.
+
+\medskip\noindent\textsf{\textcolor{RoyalBlue}{\textbf{\S\ref{sec:V4-hk}\enspace The moduli space is a hyperkähler quotient.}}}\enspace
+The moment maps~\eqref{eq:V4-momentmaps}, the hyperkähler quotient~\eqref{eq:V4-hk}, and the
+Fayet--Iliopoulos constraint~\eqref{eq:V4-FIconstraint} are \textsf{physical input} (resolution and discrete data,
+the FI level/triplet and the full-$U$ quotient with $\sum_iN_i\zeta_i=0$; quiver gauge groups and ranks the gauge
+data; superpotential normalization the $F$-term moment map; spinor and supersymmetry counting the eight supercharges giving the
+$SU(2)_R$ triplet). The trivially-acting diagonal $U(1)$ and the resulting constraint are
+evaluated; the moment map is the $\mathcal{N}=2$ object inherited
+from Chapter~3.
+
+\medskip\noindent\textsf{\textcolor{RoyalBlue}{\textbf{\S\ref{sec:V4-A1}\enspace The smallest case: $\mathbb{C}^2/\mathbb{Z}_2$ and Eguchi--Hanson.}}}\enspace
+The $\hat{A}_1$ quiver (Figure~\ref{fig:V4-A1quiver}), the abelian moment
+maps~\eqref{eq:V4-A1moment}, the rank-at-most-one meson relation~\eqref{eq:V4-A1meson} and the
+invariant ring $uv=w^2$~\eqref{eq:V4-A1ring}, and the Eguchi--Hanson metric~\eqref{eq:V4-EH}
+with its bolt $\mathbb{P}^1$ (Figure~\ref{fig:V4-resolve}) are the worked instance, \textsf{physical input} for the brane spectrum and FI dictionary.
+The determinant and chart derivations are \ec{MATH}; the metric and smooth-bolt
+statement are quoted mathematics from \textcite{Eguchi:1978xp}. The
+$\mathbb{Z}_2$ invariant polynomials and relation, the local quotient charts,
+and local Ricci-flatness of~\eqref{eq:V4-EH} have algebraic checks;
+the two-patch bundle argument establishes the $(-2)$-curve. The checks are.
+
+\medskip\noindent\textsf{\textcolor{RoyalBlue}{\textbf{\S\ref{sec:V4-kronheimer}\enspace Kronheimer's construction in general.}}}\enspace
+The uniform quotient, the dimension count~\eqref{eq:V4-dim}--\eqref{eq:V4-edgesum} giving
+$\dim_{\mathbb{H}}=1$ via the Chapter~3 null vector, and Kronheimer's existence/completeness/
+classification have different roles. The brane interpretation /Q2 is
+\textsf{physical input}. The dimension identity is a conditional \ec{MATH}
+derivation. The existence/completeness construction is imported mathematics
+from \textcite{Kronheimer:1989}; exhaustive classification and period uniqueness
+use the separate \textcite{Kronheimer:1989Torelli} (resolution and discrete data; the ALE hyperkähler construction, home Vol.~IV).
+Their exact theorem locators remain unresolved here. The inspected
+\textcite[\S2.1 and \S8.1, eqs.~(8.11)--(8.12)]{Douglas:1996sw}
+distinguishes the period theorem and cyclic probe comparison and cites both works.
+For the ADE physical construction, \textcite[\S\S2.3--2.4 and 3.2--3.3]{JohnsonMyers:1996ALE}
+gives the regular representation, hypermultiplets and FI quotient for a D1 probe.
+Its extension to this chapter's prescribed D3 action remains a physical premise,
+with its D3 source support still unresolved. The dimension is
+obtained from both graph descriptions. The
+dimension count and the quotient formula are recalled from Chapter~3; the new
+content of this chapter is the metric and the resolution geometry.
+
+\medskip\noindent\textsf{\textcolor{RoyalBlue}{\textbf{\S\ref{sec:V4-Aseries}\enspace The $A$ series in closed form.}}}\enspace
+The $\mathbb{Z}_n$ invariant ring $xy=w^n$~\eqref{eq:V4-Aring} is recalled from VI.2 (the
+necklace mesonic branch); new here are the Gibbons--Hawking metric~\eqref{eq:V4-GH} with
+its $n$ centres~\eqref{eq:V4-GHcenters} and the $n-1$ chain of curves with
+$\operatorname{vol}\propto$ centre separation~\eqref{eq:V4-Avol},. The GH ansatz, smooth period and lens end are quoted
+\ec{MATH} geometry (\textcite{Gibbons:1978tef}; resolution and discrete data), with precise
+locator debt. The segment-area determinant and EH bolt-area comparison are
+conditional mathematical derivations. The FI-to-centre map remains physical
+input. The exercise computes the areas and bolt scale from that metric. The displayed cyclic invariant polynomials and their relation are checked for
+$n=2$--$5$; $A_1=$ two-centre $=$ Eguchi--Hanson, and the
+general-$n$ Ricci-flatness is the standard harmonic-function statement with the $A_1$ instance
+verified.
+
+\medskip\noindent\textsf{\textcolor{RoyalBlue}{\textbf{\S\ref{sec:V4-DEexamples}\enspace Non-abelian examples: $D_4$ and $E_6$.}}}\enspace
+The two non-abelian worked instances, \textsf{physical input} (McKay multiplicities, resolution and discrete data): the $Q_8$
+invariant ring $x^2=yz^2-4y^3$~\eqref{eq:V4-D4ring} (the $D_4$ du Val) with its
+generators~\eqref{eq:V4-Q8gens} and three-line factorization, the genuinely non-abelian
+matrix-node ($U(2)$, $U(3)$) quotient with $\dim_{\mathbb{H}}=1$; and the $2T$ ring
+$x^2=y^3-108z^4$~\eqref{eq:V4-E6ring} (the $E_6$ du Val) with generators
+$f_6,g_8,H_{12}$~\eqref{eq:V4-E6gens} of degrees $6,8,12$ obtained by Reynolds averaging over
+the twenty-four elements. For $Q_8$ the Higgs branch is computed \emph{from the quiver}
+(\eqref{eq:V4-Ci}--\eqref{eq:V4-Q8change}): the per-edge $C_i=B_iA_i$ are rank-at-most-one nilpotent
+$\mathfrak{sl}_2$ elements ($\operatorname{Tr}C_i=0$, $C_i^2=0$) summing to zero by the
+$F$-terms, and the two-loop/three-loop invariants $p_{ij}=\operatorname{Tr}(C_iC_j)$,
+$q=\operatorname{Tr}(C_1C_2C_3)$ obey $q^2=-p_{12}p_{13}p_{23}$ with $\sum p_{ij}=0$, which the
+change~\eqref{eq:V4-Q8change} turns into the same $D_4$ ring~\eqref{eq:V4-D4ring} (the
+non-abelian counterpart of the $A_1$ meson computation of \S\ref{sec:V4-A1}, resting on
+Kronheimer's theorem made explicit). The displayed ring relations and the generators' $\Gamma$-invariance
+(the $2T$ case built literally by averaging over the $24$ matrices, with closure and $SU(2)$
+membership guarded), and the displayed $Q_8$ matrix identities (each $C_i$ nilpotent, the loop
+identities, $\det C_4=-(\sum p_{ij})$, and the $x^2=yz^2-4y^3$ relation) are evaluated; the four / six $D_4$ / $E_6$ curves and intersection forms
+are the finite calculation. Full ring generation is imported, not established by those identities.
+For $E_6$ the arm nilpotency implications are verified symbolically
+( each arm integrated out gives a nilpotent
+$N_a=B_aA_a\in\mathfrak{sl}_3$ with $N_a^3=0$ and $N_a^2=B_acA_a$ generically nonzero (regular),
+summing to zero). The full central affine quotient and its orbit closures
+remain imported geometry. Compatibility with the $E_6$ surface
+$x^2=y^3-108z^4$ is tested on numerical samples (the numerical calculation: a fit of conjugation
+invariants on sampled regular configurations is compatible with an $E_6$-type relation, the $-108$ being
+the $f_6/g_8/H_{12}$ normalization); the exact-symbolic
+$\mathfrak{sl}_3$ invariant ring is left as the reader's exercise. The $D$ and $E$ metrics are
+not elementary (quotient plus Kronheimer); only the algebra is written there.
+
+\medskip\noindent\textsf{\textcolor{RoyalBlue}{\textbf{\S\ref{sec:V4-geomckay}\enspace The exceptional cycles and the geometric McKay correspondence.}}}\enspace
+The exceptional curves with $\operatorname{vol}(C_i)\propto\zeta_i^{\mathbb{R}}$ in the
+geometric chamber~\eqref{eq:V4-vol}, the count $r=\#\text{nodes}-1=\mathrm{rank}$, the
+node-curve pairing by the tautological-bundle Chern class~\eqref{eq:V4-pairing}, the
+intersection matrix $C_i\cdot C_j=-C^{\,\mathrm{fin}}_{ij}$~\eqref{eq:V4-intersection},
+and the finite-as-affine-minus-affine-node identity~\eqref{eq:V4-cartanrel} are \textsf{physical input} for the FI/area identification. The mathematical
+graph statement is in \textcite{McKay:1980}; the tautological-bundle theorem
+is \ec{MATH}, quoted from \textcite[Theorem~2.2(i), p.~415; \S2.7 and
+Corollary~2.9, pp.~417--418]{GonzalezSprinbergVerdier:1983}. Its bundle
+convention and the dual Picard basis give~\eqref{eq:V4-pairing} (
+McKay multiplicities, resolution and discrete data; the finite-group and geometric McKay correspondence, home Vol.~IV; the tautological bundle and its
+duality are the mathematical input, proof routed to Part~I). The intersection matrix computed two
+independent ways (finite Dynkin graph versus the affine McKay adjacency with the trivial
+node deleted), the determinant for the stated examples, and the trivial-node identification (via the all-ones character of
+the constructed $\Gamma$) are obtained directly from the character data.
+The geometric intersections and chamber signs are inputs to these comparisons;
+The finite determinant comparisons do not cover $E_7$ and $E_8$. The affine-McKay-versus-finite-intersection
+distinction is (refines the stated distinction); its keybox statement is in Chapter~3.
+
+\medskip\noindent\textsf{\textcolor{RoyalBlue}{\textbf{\S\ref{sec:V4-resdef}\enspace Resolution versus deformation.}}}\enspace
+The triplet split $\vec\zeta=(\zeta_R,\zeta_{\mathbb{C}})$, the resolution (blow-up,
+$\zeta_R$) against the deformation (smoothing $uv=w^2+t$ with the Weyl-invariant parameter
+$t\propto\zeta_{\mathbb{C}}^2$, \eqref{eq:V4-deform}), and their identification by hyperkähler
+rotation are \textsf{physical input}
+(resolution and discrete data, resolutions at $\zeta_{\mathbb{C}}=0$ and the $SU(2)_R$ frame). The deformation's
+smoothness for $t\neq0$, the $t=-\tfrac14\zeta_{\mathbb{C}}^2$ relation from the meson ring at
+$\mu^{\mathbb{C}}=\zeta_{\mathbb{C}}$, and the $A_1$ blow-up chart identities are machine/This files (the counterpart of the
+resolution and discrete data convention ``resolutions at $\zeta_{\mathbb{C}}=0$'').
+
+\medskip\noindent\textsf{\textcolor{RoyalBlue}{\textbf{\S\ref{sec:V4-honest}\enspace What the construction does and does not give.}}}\enspace
+The metric existence/completeness and separate Torelli/classification results are cited, not proved (Kronheimer,
+the ALE hyperkähler construction, Vol.~IV); the explicit $D,E$ metrics not written (uniform quotient only; the
+$A$-series Gibbons--Hawking named); the Eguchi--Hanson metric verified Ricci-flat but not
+re-derived from the quotient; the probe-limit $\alpha'/g_s$ caveat and the
+$\operatorname{Sym}^N$ branch for $N$ regular branes at ranks $N\delta_i$,
+conditional on separated regular summands and their geometric closure
+(the stated distinction, inherited from VI.1; primary physical classification unresolved); the
+Higgs-not-Coulomb naming. Forward references: fractional/wrapped branes on the
+exceptional cycles and their derived-category reading are Chapter~5; the continuous
+$B$-field/Kähler periods and the separate discrete-torsion (projective Chan--Paton) orbifold
+phase are Chapter~9.
+\par}
+
+\section*{References}
+\addcontentsline{toc}{section}{References}
+\markboth{References}{References}
+\printbibliography[heading=none]

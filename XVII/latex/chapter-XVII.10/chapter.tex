@@ -1,0 +1,480 @@
+\chapter{From tetrahedra to three-dimensional theories}
+\label{ch:XIB10}
+
+An ideal triangulation replaces a three-manifold by tetrahedra whose vertices lie at its ends. Each tetrahedron carries a complex shape. Gluing imposes equations on those shapes and leaves boundary holonomies as external data. The field-theory construction follows the same operations: assign a chiral multiplet to a tetrahedron, gauge selected flavor symmetries, and add ordinary superpotential interactions for the internal edges. This gives a concrete way to ask which three-dimensional theory a polarized triangulation proposes.
+
+We will carry out this construction for a six-tetrahedron chart of the figure-eight knot complement. The answer will include twelve abelian gauge factors, all contact terms, and six dressed monopole interactions. Eliminating the six shapes will recover its nonabelian boundary eigenvalue curve. A bipyramid will supply a smaller example in which the two-to-three move becomes the familiar SQED/XYZ mirror pair. Finally we will distinguish a formal quantum pentagon from a noncompact partition integral.
+
+The prerequisites are three-dimensional $\mathcal N=2$ chirals and vector multiplets, abelian Chern--Simons and BF couplings, and holomorphic symplectic reduction. We recall the conventions needed for monopoles and quantum products below. The connection to the type-$A_1$ six-dimensional $(2,0)$ compactification is the tetrahedron/gluing proposal of Dimofte, Gaiotto and Gukov. We use their mirror identifications to transport easy-edge operators between presentations. These are physical inputs. The computations here establish the specified local geometry, charge and contact consistency, and protected identities in their stated domains; they do not derive the compactification from a six-dimensional action.
+
+\section{A chiral multiplet for an ideal tetrahedron}
+\label{sec:XIB10-tetra}
+
+How can a shape become a field-theory mass? Begin with four distinct points on the Riemann sphere, and use a fractional linear transformation to put three at $0,1,\infty$. The fourth is a cross-ratio $z$. The three cyclic choices of opposite edges then carry
+\begin{equation}
+ z'=\frac1{1-z},\qquad z''=1-\frac1z,\qquad zz'z''=-1,
+ \qquad z\in\mathbb C\setminus\{0,1\}.
+\end{equation}
+The excluded values collapse the tetrahedron. A cyclic relabeling sends $z\to z'\to z''\to z$. It does not introduce three independent shape moduli. The first relation determines $z'$ and the second determines $z''$ from $z$.
+
+Choose local logarithms $Z=\log z$, $Z'=\log z'$, $Z''=\log z''$, and set $h=i\pi$. The affine lift retained throughout this chapter is
+\begin{equation}
+ Z+Z'+Z''=h,\qquad q=Z,\quad p=Z'',\qquad
+ \omega=\hbar^{-1}dp\wedge dq,\quad\{p,q\}=\hbar.
+\end{equation}
+Changing logarithm branches changes this lift by integral multiples of $2\pi i$. We keep the displayed choice fixed when composing transformations. In these variables, one cyclic change is
+\begin{equation}
+ \binom{q_{\rm new}}{p_{\rm new}}
+ =\begin{pmatrix}-1&-1\\1&0\end{pmatrix}\binom qp+\binom h0.
+ \label{eq:XIB10-cycle}
+\end{equation}
+The matrix has determinant one. The constant records the minus sign in $zz'z''=-1$; dropping it would preserve the symplectic form but change the actual logarithmic gluing conditions.
+
+\begin{figure}[htbp]\centering\input{chapter-XVII.10/figures/tetra.tex}
+\caption{An ideal tetrahedron with vertices normalized to $0,1,\infty,z$. Opposite edges share a shape label. The cyclic diagram at right records the three choices of position coordinate. In logarithms their sum is $h=i\pi$, which produces the affine term in the polarization change.}\label{fig:XIB10-tetra}\end{figure}
+
+The tetrahedron prescription assigns a single charge-one chiral multiplet $\Phi$ to the flavor symmetry whose complex mass is $q$. This is a regulated assignment: the chiral determinant comes together with a background Chern--Simons counterterm. Our convention for a symmetric level matrix is
+\begin{equation}
+ S_{\rm CS}=\frac1{4\pi}\int K_{AB}A_A\wedge dA_B,
+ \qquad K_{AB}=K_{BA}.
+ \label{eq:XIB10-CS}
+\end{equation}
+Thus an off-diagonal entry $k$ gives a BF coupling $k/(2\pi)\int A\wedge dB$, up to a boundary term. All electric charges and gauge fluxes used here are integral, and the three-dimensional spacetime is oriented and spin.
+
+A massive charge-$Q_e$ fermion shifts the level in the DGG convention by $Q_e^2\operatorname{sign}(M)/2$. The two massive chambers therefore have
+\begin{equation}
+ k_{\rm eff}(M)=k+\frac{Q_e^2}{2}\operatorname{sign}(M),\qquad
+ k+\frac{Q_e^2}{2}\in\mathbb Z.
+ \label{eq:XIB10-parity}
+\end{equation}
+For the tetrahedron choose $Q_e=1$ and $k=-1/2$. This gives
+\begin{equation}
+ k_{\rm eff}(M>0)=0,\qquad k_{\rm eff}(M<0)=-1.
+\end{equation}
+The regulator breaks parity while preserving gauge invariance. The half-level functional is not an arbitrary separately gauge-invariant ordinary CS action: its anomalous transformation cancels that of the determinant. Integer local counterterm shifts remain available on a spin manifold. In the contact convention of Closset et al., the effective coefficient is $\kappa=-k$; translating this sign is necessary before comparing massive chambers.
+
+Compactify the physical theory on a circle of circumference $\beta$. If $m_{\mathbb C}$ is the complexified flavor mass, its dimensionless logarithm is $q=\beta m_{\mathbb C}$. In the chosen polarization and regulator, summing the Kaluza--Klein tower gives the local twisted superpotential
+\begin{equation}
+ \widetilde W_\Delta(q)=\operatorname{Li}_2(e^{-q}),\qquad
+ \frac{d}{dq}\widetilde W_\Delta(q)=\log(1-e^{-q}).
+ \label{eq:XIB10-KK}
+\end{equation}
+One can verify the derivative directly from $d\operatorname{Li}_2(t)/dt=-\log(1-t)/t$. The circle response $p=\partial_q\widetilde W_\Delta$ thus obeys
+\begin{equation}
+ e^p=1-e^{-q},\qquad z''+z^{-1}=1.
+ \label{eq:XIB10-lag}
+\end{equation}
+The vacuum relation is exactly the shape Lagrangian. It is a local massive effective description: at $z=1$ the derivative is singular because a chiral mode becomes massless. That singularity does not establish that the original three-dimensional theory disappears.
+
+For an explicit change of shape, take $z=2$. Then $z'=-1$, $z''=1/2$. For $z=3$ the values become $-1/2$ and $2/3$. Both satisfy
+\begin{equation}
+ z'z''=-z^{-1},\qquad
+ \left.d\widetilde W_\Delta/dq\right|_{z=2}=\log\tfrac12,
+ \quad
+ \left.d\widetilde W_\Delta/dq\right|_{z=3}=\log\tfrac23.
+\end{equation}
+The logarithms require compatible branches, but the exponentiated equations are unambiguous on this open set. These examples also separate a shape from an external holonomy: the letter $z$ labels one building block, and it will not stand for the meridian eigenvalue of the glued manifold.
+
+An ordinary superpotential is a different object from $\widetilde W_\Delta$. An ordinary chiral operator inserted into $W$ must have vanishing real mass and R-charge two. A logarithmic internal-edge coordinate $C$ therefore receives the condition
+\begin{equation}
+ C=2\pi i=2h,\qquad e^C=1.
+ \label{eq:XIB10-edgecondition}
+\end{equation}
+The circle twisted superpotential instead generates a Lagrangian relation after massive fields have been integrated out. Confusing these two uses of superpotential would allow a vacuum equation to substitute for an ordinary local operator. The next section constructs the operators and contacts separately.
+
+\section{Gluing, gauging and edge interactions}
+\label{sec:XIB10-glue}
+
+The first gluing problem is a bipyramid. Take three tetrahedra with logarithmic positions $(Z,W,Y)$ and momenta $(Z'',W'',Y'')$. Let $X_1,X_2$ be two external positions and $C$ the internal edge. A polarization adapted to that edge is
+\begin{equation}
+ X_1=Z,\quad X_2=W,\quad C=Z+W+Y,\qquad
+ P_1=Z''+Y',\quad P_2=W''+Y',\quad\Gamma=-Y'.
+ \label{eq:XIB10-bipcoords}
+\end{equation}
+Because $Y'=h-Y-Y''$, the linear and affine parts are explicit:
+\begin{equation}
+ g_3=\begin{pmatrix}1&0&0&0&0&0\\0&1&0&0&0&0\\1&1&1&0&0&0\\0&0&-1&1&0&-1\\0&0&-1&0&1&-1\\0&0&1&0&0&1\end{pmatrix},
+ \qquad\delta_3=(0,0,0,h,h,-h)^t.
+ \label{eq:XIB10-g3}
+\end{equation}
+For $J_n=\left(\begin{smallmatrix}0&-I_n\\I_n&0\end{smallmatrix}\right)$, direct multiplication gives $g_3J_3g_3^t=J_3$. This checks the conjugate variables as well as the external positions. At $C=2h$, its exponential eliminates the third mass.
+
+Call the resulting chiral fields $X,Y,Z$ in the conventional name XYZ; these uppercase field symbols are separate from the logarithms in \eqref{eq:XIB10-bipcoords}.
+
+\begin{figure}[htbp]\centering\input{chapter-XVII.10/figures/bipyramid.tex}
+\caption{Three tetrahedra meeting along the central edge $C$. The equatorial sectors carry $Z,W,Y$ and the external positions are $X_1=Z,X_2=W$. Setting $C=2h$ fixes their sum. The resulting three chirals have the neutral product $XYZ$; the central edge is an ordinary-superpotential constraint.}\label{fig:XIB10-bip}\end{figure}
+
+In the flavor basis $(X_1,X_2)$ their charge rows and ordinary superpotential are
+\begin{equation}
+ Q_{XYZ}=\begin{pmatrix}1&0\\0&1\\-1&-1\end{pmatrix},\qquad
+ W_{XYZ}=XYZ,\qquad (1,1,1)Q_{XYZ}=0.
+ \label{eq:XIB10-XYZcharges}
+\end{equation}
+Before changing flavor basis, add $+1$ to the third tetrahedron's background level. The bare levels become $(-1/2,-1/2,+1/2)$, so the final contact response is
+\begin{equation}
+ K_{XYZ}=Q_{XYZ}^t\operatorname{diag}(-\tfrac12,-\tfrac12,\tfrac12)Q_{XYZ}
+ =\begin{pmatrix}0&1/2\\1/2&0\end{pmatrix}.
+ \label{eq:XIB10-XYZcontact}
+\end{equation}
+The added integer shift matters even though it does not change the matter charges. Omitting it subtracts the all-ones $2\times2$ matrix from $K_{XYZ}$. It changes the background response and its partition-function phase.
+
+For a larger example it is useful to realize the gauging without leaving an instruction to apply an unspecified symplectic transformation. Write a product polarization as $(\boldsymbol q,\boldsymbol p)$ and desired positions as
+\begin{equation}
+ \boldsymbol x=A\boldsymbol q+B\boldsymbol p+\boldsymbol c h,
+ \qquad N=A^{-1}B=N^t,\qquad A\in GL(n,\mathbb Z).
+ \label{eq:XIB10-linear}
+\end{equation}
+Here $\boldsymbol x$ is a vector of logarithmic backgrounds, distinct from any single lowercase shape. The operations usually denoted $S,T,GL$ have direct physical meanings: gauge a flavor and introduce its topological background, add an integral CS contact, and change the integral charge basis. A doubled BF presentation keeps both intermediate gauge fields. Introduce $a_i,b_i$ and a chiral $\phi_i$ of charge $+1$ under $a_i$. Its bare gauge and background matrices are
+\begin{equation}
+ Q_g=\binom{I_n}{0},\quad
+ K_{gg}=\begin{pmatrix}-I_n/2&I_n\\I_n&-N\end{pmatrix},\quad
+ K_{a x}=0,\quad K_{b x}=-A^{-1},\quad K_{xx}=H=H^t.
+ \label{eq:XIB10-BF}
+\end{equation}
+The sequence is $S$, the shear $-N$, inverse $S$, basis change $A$, and the background shear $H$. Positive Maxwell terms can regulate the abelian gauge fields in the ultraviolet. They do not supply new protected infrared parameters. The parity-corrected matrix is
+\begin{equation}
+ K_{gg}+\tfrac12Q_gQ_g^t
+ =\begin{pmatrix}0&I_n\\I_n&-N\end{pmatrix}\in\operatorname{Mat}_{2n}(\mathbb Z).
+ \label{eq:XIB10-paritymatrix}
+\end{equation}
+This integral matrix is an anomaly test, not a replacement for the bare half-level matrix in the monopole Gauss law.
+
+The signs and affine terms can be recovered from a generating function. Let $\boldsymbol\eta$ denote the complex scalars of the $b_i$ multiplets, reserving $b$ later for ellipsoid squashing. For an affine momentum shift $\boldsymbol d h$ use
+\begin{equation}
+ \begin{split}
+ F={}&\sum_i\operatorname{Li}_2(e^{-q_i})+\boldsymbol q^t\boldsymbol\eta
+ -\tfrac12\boldsymbol\eta^tN\boldsymbol\eta
+ -\boldsymbol\eta^tA^{-1}(\boldsymbol x-\boldsymbol c h)\\
+ &+\tfrac12\boldsymbol x^tH\boldsymbol x+\boldsymbol d^t\boldsymbol x h.
+ \end{split}
+ \label{eq:XIB10-generator}
+\end{equation}
+Stationarity with respect to $q_i,\eta_i$ gives
+\begin{equation}
+ \boldsymbol\eta=-\boldsymbol p,\qquad
+ \boldsymbol q-N\boldsymbol\eta=A^{-1}(\boldsymbol x-\boldsymbol c h),\qquad
+ \partial_{\boldsymbol x}F=A^{-t}\boldsymbol p+H\boldsymbol x+\boldsymbol d h.
+\end{equation}
+Thus \eqref{eq:XIB10-linear} follows with $B=AN$. This is a local massive generating function, not a prescribed convergent multiple integral.
+
+An easy internal edge uses at most one cyclic coordinate from each tetrahedron. A suitable mirror frame then represents it by a chiral operator. Different edges can require different frames; they need not all be elementary polynomials in one set of fields. To express their candidates in the doubled BF frame, write an edge as $C_i=\boldsymbol\alpha_i^t\boldsymbol q+\boldsymbol\beta_i^t\boldsymbol p+c_i h$. Use magnetic label $\boldsymbol m=(\boldsymbol\beta_i,\boldsymbol\alpha_i)$ and physical BCC flux $\mathcal H=-\boldsymbol m$. The imported monopole zero-mode formula gives
+\begin{equation}
+ Q_g(\mathcal M_{\boldsymbol m})=-K_{gg}\boldsymbol m
+ -\frac12\binom{|\boldsymbol\beta_i|}{0},\quad
+ \boldsymbol n_i=\boldsymbol\alpha_i+\frac{|\boldsymbol\beta_i|-\boldsymbol\beta_i}{2},\quad
+ \mathcal O_i=\mathcal M_{\boldsymbol m}\prod_j\phi_j^{n_{ij}}.
+ \label{eq:XIB10-monopole}
+\end{equation}
+Scalar dressing must have $n_{ij}\geq0$ and $n_{ij}\beta_{ij}=0$: a charged scalar in nonzero monopole flux has monopole harmonics rather than a spin-zero constant mode. Gauss-law neutrality alone therefore does not suffice. Nor does it prove that a candidate is a nonzero quantum chiral operator. In the application below that physical existence is conditional on the sourced easy-edge mirror transport, in addition to the displayed algebra.
+
+\section{The figure-eight complement in six tetrahedra}
+\label{sec:XIB10-knot}
+
+The six-tetrahedron chart resolves a concrete difficulty: the simpler two-tetrahedron presentation has hard edges for which its required ordinary chiral interactions are absent. We use the published six-edge rows, retaining multiplicities and logarithmic shifts. With tetrahedra $X,Y,Z,W,R,S$, they are
+\begin{equation}
+\begin{aligned}
+ C_1&=X+W+2(R'+S'+Z''),&C_2&=R+Y+2(Z'+W'+S''),\\
+ C_3&=S+W+2(R''+X''+Y'),&C_4&=R+Z+2(Y''+W''+X'),\\
+ C_5&=X+Y,&C_6&=S+Z.
+\end{aligned}\label{eq:XIB10-rows}
+\end{equation}
+The peripheral logarithms and their relation to eigenvalues are
+\begin{equation}
+ U=S'+R'-X''+Y''-W'+Z'',\quad v=X+R'-S-R'',\quad
+ a=e^U=m^2,\quad\ell=-e^v.
+ \label{eq:XIB10-peripheral}
+\end{equation}
+Here $m$ is the $SL(2)$ meridian eigenvalue, and $\ell$ is the unsquared preferred longitude eigenvalue. Neither $a=m$ nor $\ell=e^v$ is our convention. The edge coordinates commute, $\{v,U\}=\hbar$, and $\sum_iC_i=12h$; there are five independent constraints, but all six edge operators must be included.
+
+\begin{figure}[htbp]\centering\input{chapter-XVII.10/figures/edges.tex}
+\caption{Incidence diagram of the six published internal-edge rows. The six boxes denote tetrahedra; a list at an edge records its cyclic coordinates and multiplicities. The two simple rows are $C_5=X+Y$ and $C_6=S+Z$. This is a gluing-incidence diagram, not an additional face-pairing prescription; the peripheral paths are fixed by the explicit rows for $U,v$.}\label{fig:XIB10-edges}\end{figure}
+
+The product polarization and the new positions are
+\begin{equation}
+ \begin{gathered}\boldsymbol q=(X,Y,Z,W,R'',S'),\quad\boldsymbol p=(X'',Y'',Z'',W'',R',S),\\
+ \boldsymbol x=(U,C_1,\ldots,C_5).\end{gathered}
+\end{equation} Substituting $T'=h-T-T''$ for each tetrahedron $T$ gives \eqref{eq:XIB10-linear} with
+\begin{equation}
+\begin{gathered}
+ A=\begin{pmatrix}0&0&0&1&0&1\\1&0&0&1&0&2\\0&1&-2&-2&-1&-2\\0&-2&0&1&2&0\\-2&0&1&0&-1&0\\1&1&0&0&0&0\end{pmatrix},\quad
+ B=\begin{pmatrix}-1&1&1&1&1&0\\0&0&2&0&2&0\\0&0&-2&-2&-1&-2\\2&-2&0&0&0&1\\-2&2&0&2&-1&0\\0&0&0&0&0&0\end{pmatrix},\\
+ \boldsymbol c=(-1,0,7,2,3,0)^t.
+\end{gathered}\label{eq:XIB10-AB}
+\end{equation}
+$A$ is unimodular. The two symmetric matrices completing the polarization are
+\begin{equation}
+ N=\begin{pmatrix}0&0&0&-2&2&1\\0&0&0&2&-2&-1\\0&0&0&0&0&1\\-2&2&0&0&2&1\\2&-2&0&2&-3&-1\\1&-1&1&1&-1&-1\end{pmatrix},\quad
+ H=\begin{pmatrix}6&-8&-5&-8&-10&-11\\-8&0&0&0&0&0\\-5&0&0&0&0&0\\-8&0&0&0&0&0\\-10&0&0&0&0&0\\-11&0&0&0&0&0\end{pmatrix}.
+\end{equation}
+Specifically $N=A^{-1}B$ and the full new momenta are $A^{-t}\boldsymbol p+H\boldsymbol x+87h\boldsymbol e_0$. Their first component is precisely $v$. On $C_i=2h$ it becomes $(A^{-t}\boldsymbol p)_0+6U+3h$. The coefficient $87$ is a consequence of this completion, not an arbitrary discarded contact. Equations \eqref{eq:XIB10-BF} and \eqref{eq:XIB10-generator}, with $n=6$ and $\boldsymbol d=87\boldsymbol e_0$, now specify every gauge, background and affine coupling of a nonminimal $U(1)^{12}$ candidate.
+
+The six magnetic labels and scalar exponents in that presentation are
+\begin{equation}
+\begin{array}{c|r@{\,}rrrrr|r@{\,}rrrrr|rrrrrr}
+ &\multicolumn{6}{c|}{\boldsymbol m_a}&\multicolumn{6}{c|}{\boldsymbol m_b}&\multicolumn{6}{c}{\boldsymbol n}\\\hline
+1&0&0&2&0&2&0&1&0&0&1&0&2&1&0&0&1&0&2\\
+2&0&0&-2&-2&-1&-2&0&1&-2&-2&-1&-2&0&1&0&0&0&0\\
+3&2&-2&0&0&0&1&0&-2&0&1&2&0&0&0&0&1&2&0\\
+4&-2&2&0&2&-1&0&-2&0&1&0&-1&0&0&0&1&0&0&0\\
+5&0&0&0&0&0&0&1&1&0&0&0&0&1&1&0&0&0&0\\
+6&0&0&0&0&0&1&0&0&1&0&0&0&0&0&1&0&0&0
+\end{array}\label{eq:XIB10-optable}
+\end{equation}
+This table means six separate operators $\mathcal O_i$ defined by \eqref{eq:XIB10-monopole}, with $W=\sum_{i=1}^6\lambda_i\mathcal O_i$ and nonzero $\lambda_i$. It is not one elementary polynomial in six fields. For a full row calculation take $i=3$. Multiplying $N\boldsymbol m_b$ gives $(2,-2,0,0,0,1)^t=\boldsymbol m_a$, so
+\begin{equation}
+ Q_g(\mathcal M_3)=\binom{\boldsymbol m_a/2-\boldsymbol m_b-|\boldsymbol m_a|/2}{-\boldsymbol m_a+N\boldsymbol m_b}
+ =\binom{(0,0,0,-1,-2,0)^t}{0},\qquad
+ \mathcal O_3=\mathcal M_3\phi_4\phi_5^2.
+\end{equation}
+The dressing contributes $(0,0,0,1,2,0)$ to the first six charges. Both dressed fields have zero flux because $(m_a)_4=(m_a)_5=0$. Thus all twelve charges vanish without using nonzero-flux scalar modes. Its flavor is $A^{-t}\boldsymbol m_b=\boldsymbol e_3$. For rows $1$ through $5$ these flavors are $\boldsymbol e_i$, and row $6$ has flavor $(0,-1,-1,-1,-1,-1)$; every term is neutral under $U$.
+
+A compatible trial assignment has $R(\phi_j)=1/2$ and $K_{Ra_j}=1/4$. The remaining mixed contacts are $K_{Rb}=(-3,1,-3,-3,3,3)/2$. For row three,
+\begin{equation}
+ R(\mathcal O_3)=-\tfrac14\sum m_a-K_{Rb}\boldsymbol\cdot\boldsymbol m_b
+ +\tfrac14\sum|m_a|+\tfrac12\sum n
+ =-\tfrac14-\tfrac12+\tfrac54+\tfrac32=2.
+\end{equation}
+The same formula gives two for every row. This is a trial symmetry, not an exact infrared R-current. Nonvanishing of these chiral operators still uses the easy-edge mirror premise. In particular the simpler two-tetrahedron charge-$+1$ pair at level zero does not acquire missing hard-edge interactions by this charge test.
+
+For the geometric vacuum calculation use lowercase unprimed shapes $x,y,z,w,r,s$. The six original monomials are
+\begin{equation}
+\begin{gathered}
+ xw(r's'z'')^2=1,\quad ry(z'w's'')^2=1,\quad
+ sw(r''x''y')^2=1,\quad rz(y''w''x')^2=1,\\xy=1,\qquad sz=1.
+\end{gathered}\label{eq:XIB10-sixmon}
+\end{equation}
+Set $y=x^{-1},z=s^{-1}$ and substitute the cyclic shape functions. The first four reduce to
+\begin{equation}
+ wx=(r-1)^2,\quad r=x(w-1)^2,\quad sw(r-1)^2=r^2,\quad r(w-1)^2=sw^2.
+\end{equation}
+The last follows from the first three in the nonzero chart. The peripheral rows give $a=-x(w-1)/(r-1)$ and $\ell=rx/[s(r-1)^2]$. Hence
+\begin{equation}
+ a^2=r/w,\quad \ell=wx/r,\quad x=\ell a^2,\quad
+ r\ell=(r-1)^2,\quad a(r-1)+\ell(r-a^2)=0.
+\end{equation}
+Eliminating $r$, or using $r=(a+\ell a^2)/(a+\ell)$ when $a+\ell\ne0$, yields
+\begin{equation}
+ P(a,\ell)=\ell^2-(a^2-a-2-a^{-1}+a^{-2})\ell+1=0.
+ \label{eq:XIB10-A}
+\end{equation}
+The resultant of the two preceding $r$ equations is $\ell a^2P$. Nonzero monomial factors are removed only on the stated chart. At $a=2$ the roots are $(-1\pm i\sqrt{63})/8$; at $a=3$ they are $(17\pm4\sqrt{13})/9$. For each root recover $r$ above, $w=r/a^2$, $x=\ell a^2$, $s=a^2/\ell$, $y=1/x,z=1/s$. Substitution verifies all six original equations, providing four changed witnesses.
+
+At the complete cusp $a=1,\ell=-1$ the inverse has zero denominator. Directly choose $x=y=z=s=-1$ and $r=w=(1+i\sqrt3)/2$, or its conjugate. These satisfy \eqref{eq:XIB10-sixmon} and the peripheral equations. Thus the exceptional inverse chart does not remove the cusp. The curve is the closure of this nondegenerate chart; it does not classify the full character variety, reducible components or integration sectors.
+
+\section{A two-to-three move and SQED/XYZ}
+\label{sec:XIB10-move}
+
+The bipyramid can also be divided into two tetrahedra. To compare the decompositions, hold fixed the external positions and momenta, rather than matching only a count of fields. For positions $(R,S)$ and momenta $(R'',S'')$ choose
+\begin{equation}
+ X_1=R+S'',\quad X_2=R''+S,\quad P_1=R'',\quad P_2=S'',\qquad
+ g_2=\begin{pmatrix}1&0&0&1\\0&1&1&0\\0&0&1&0\\0&0&0&1\end{pmatrix}.
+ \label{eq:XIB10-g2}
+\end{equation}
+$g_2J_2g_2^t=J_2$, so these variables have the same canonical brackets as the three-tetrahedron variables of \eqref{eq:XIB10-g3}. Let $r=e^R,s=e^S$, and denote external positions by $\xi_i=e^{X_i}$ and momenta by $\pi_i=e^{P_i}$. The two-tetrahedron Lagrangian is
+\begin{equation}
+ \xi_1=r(1-s^{-1}),\quad\xi_2=s(1-r^{-1}),\qquad
+ \pi_1=1-r^{-1},\quad\pi_2=1-s^{-1}.
+\end{equation}
+In the other decomposition the external shapes are $z,w$, and the internal condition is $zwy=1$. This determines the forward map
+\begin{equation}
+ z=r(1-s^{-1}),\quad w=s(1-r^{-1}),\quad y=(zw)^{-1},\qquad
+ \pi_1=\frac{1-z^{-1}}{1-y},\quad\pi_2=\frac{1-w^{-1}}{1-y}.
+ \label{eq:XIB10-forward}
+\end{equation}
+Substitution reduces these last two fractions exactly to $1-r^{-1}$ and $1-s^{-1}$. No limit or semiclassical approximation enters this local rational calculation.
+
+\begin{figure}[htbp]\centering\input{chapter-XVII.10/figures/move.tex}
+\caption{Two decompositions of a bipyramid with the same external data $(\xi_1,\xi_2;\pi_1,\pi_2)$. The left decomposition uses two tetrahedra $r,s$ sharing a face. The right uses three $z,w,y$ meeting along an edge. The displayed rational map equates both positions and both momenta on the nondegenerate open set.}\label{fig:XIB10-move}\end{figure}
+
+The reverse map can be read directly from the common boundary coordinates:
+\begin{equation}
+ \pi_1=\frac{1-\xi_1^{-1}}{1-(\xi_1\xi_2)^{-1}},\quad
+ \pi_2=\frac{1-\xi_2^{-1}}{1-(\xi_1\xi_2)^{-1}},\qquad
+ r=\frac1{1-\pi_1},\quad s=\frac1{1-\pi_2}.
+ \label{eq:XIB10-inverse}
+\end{equation}
+Every denominator here must be nonzero, and all tetrahedron shapes must avoid zero and one. These restrictions are part of the birational statement. A boundary point outside this chart can require another triangulation; the local inverse does not establish that every such point is covered by some easy triangulation.
+
+For $r=2,s=3$, the two external shapes and the new internal shape are
+\begin{equation}
+ (z,w,y)=(4/3,3/2,1/2),\qquad(\pi_1,\pi_2)=(1/2,2/3).
+\end{equation}
+For $r=3,s=5$ the values change to
+\begin{equation}
+ (z,w,y)=(12/5,10/3,1/8),\qquad(\pi_1,\pi_2)=(2/3,4/5).
+\end{equation}
+For example, $(1-5/12)/(1-1/8)=2/3$ verifies the first momentum at the second point. The examples stay away from every excluded shape. Had $r=s=2$ been used, $z=w=y=1$ would have made the three-tetrahedron chart degenerate; agreement obtained by canceling its zero denominators would not be a valid witness.
+
+Now construct the two-tetrahedron field theory in an integral charge basis. Let $a_g$ denote the dynamical gauge field and retain $X_1,X_2$ as backgrounds. One-flavor SQED has chirals $q,\widetilde q$, no ordinary superpotential, and charge rows
+\begin{equation}
+ Q_{\rm SQED}=\begin{pmatrix}1&1&0\\-1&0&0\end{pmatrix}_{(a_g,X_1,X_2)},\qquad
+ W_{\rm SQED}=0.
+\end{equation}
+The first column gives gauge charges $+1,-1$. In this basis the full bare gauge/flavor matrix is
+\begin{equation}
+ K_{\rm SQED}=\begin{pmatrix}0&1/2&1\\1/2&1/2&1\\1&1&0\end{pmatrix},\qquad
+ K_{\rm SQED}+\tfrac12Q_{\rm SQED}^tQ_{\rm SQED}
+ =\begin{pmatrix}1&1&1\\1&1&1\\1&1&0\end{pmatrix}.
+ \label{eq:XIB10-SQEDcontact}
+\end{equation}
+The dynamical CS level is zero, but the mixed contacts are not. DGG's source variable is $V_{\rm source}=a_g+X_1/2$ at the level of the complex scalar. Undoing that optional fractional shift gives precisely this integral matter basis. A half-axial shorthand does not define a quotient gauge group here.
+
+The meson $M=q\widetilde q$ has flavor $(1,0)$. For a monopole of physical gauge flux $\mathcal H=\pm1$, the BCC formula is especially simple:
+\begin{equation}
+ Q(\mathfrak M_{\mathcal H})=K_{\rm SQED}(:,a_g)\,\mathcal H
+ -\tfrac12\bigl(Q_q+Q_{\widetilde q}\bigr)^t|\mathcal H|.
+\end{equation}
+The sum of the two charge rows is $(0,1,0)$. Consequently the full gauge/flavor charges are
+\begin{equation}
+ Q(\mathfrak M_+)=(0,0,1),\qquad
+ Q(\mathfrak M_-)=(0,-1,-1),\qquad Q(M)=(0,1,0).
+ \label{eq:XIB10-mirrorcharges}
+\end{equation}
+Both monopoles are gauge neutral without dressing. Their flavors match, in order, the three rows of $Q_{XYZ}$: $M\leftrightarrow X$, $\mathfrak M_+\leftrightarrow Y$, $\mathfrak M_-\leftrightarrow Z$. This comparison tests contacts as well as a classical charge assignment: changing the mixed CS levels changes the monopole charges.
+
+The identification as an infrared mirror pair is an imported physical result. It supplies the transport of chiral edge operators used earlier; matching the preceding charges is a consistency calculation, not its proof. On the XYZ side ordinary F-terms give
+\begin{equation}
+ \begin{gathered}\partial_XW=YZ=0,\quad\partial_YW=XZ=0,\quad\partial_ZW=XY=0,\\
+ \mathcal R_{XYZ}=\mathbb C[X,Y,Z]/(XY,XZ,YZ).\end{gathered}
+\end{equation}
+This ring is three coordinate axes meeting at the origin. Transporting it through the sourced mirror correspondence is a physical statement beyond deriving it from the elementary XYZ potential. It should also not be confused with counting isolated massive circle vacua, where parameters and integration out have changed the problem.
+
+The local move has therefore produced three different comparisons. The canonical maps identify an open holomorphic boundary Lagrangian. The matter and contact calculation realizes the prescribed SQED and XYZ pair. The sourced mirror statement supplies the quantum operator interpretation. Their roles remain distinct when composing local moves in a larger manifold: a finite calculation cannot supply a universal sequence of admissible triangulations or all global sectors.
+
+\section{Protected factors and their analytic domains}
+\label{sec:XIB10-quantum}
+
+The classical shape relation has a simple quantum version, but its domain must be specified. Let $q$ now denote a complex product parameter with $|q|<1$, unrelated to the logarithmic position $q=Z$ used in the first section. Define the compact quantum dilogarithm in the Faddeev--Kashaev convention by
+\begin{equation}
+ \Psi_q(t)=\prod_{n=1}^{\infty}(1-q^nt),\qquad
+ B_\Delta(z;q)=\Psi_q(z^{-1}).
+\end{equation}
+Away from zeros, shifting the product index gives
+\begin{equation}
+ B_\Delta(qz;q)=\prod_{n=0}^{\infty}(1-q^n/z)
+ =(1-z^{-1})B_\Delta(z;q).
+ \label{eq:XIB10-block}
+\end{equation}
+The factor $1-z^{-1}$ reproduces the exponentiated momentum in \eqref{eq:XIB10-lag}. This is a local tetrahedron block equation, not a computed partition function of the figure-eight complement.
+
+The finite product $B_M(z;q)=\prod_{n=1}^M(1-q^n/z)$ makes the truncation error explicit:
+\begin{equation}
+ \frac{B_M(qz;q)}{B_M(z;q)}=\frac{1-z^{-1}}{1-q^M/z},\qquad
+ B_M(qz)-(1-z^{-1})B_M(z)
+ =(1-z^{-1})B_M(z)\frac{q^M/z}{1-q^M/z}.
+ \label{eq:XIB10-defect}
+\end{equation}
+The denominator is essential. If $|q^M/z|<1$, an immediate bound is
+\begin{equation}
+ |\mathrm{defect}|\leq
+ |(1-z^{-1})B_M(z)|\frac{|q^M/z|}{1-|q^M/z|}.
+\end{equation}
+At $(q,z)=(0.4,2+0.3i)$ and $(0.7,3-0.2i)$, taking $M=240$ makes $|q^M|$ about $3.1\times10^{-96}$ and $6.6\times10^{-38}$ respectively. Sixty-digit arithmetic resolves the latter defect and bounds the former by the numerical precision floor. The changed inputs test both the algebraic index shift and its analytic approximation; they do not replace the infinite-product derivation.
+
+For the pentagon introduce formal generators $\mathsf U,\mathsf V$ satisfying $\mathsf U\mathsf V=q\mathsf V\mathsf U$. These are not the boundary logarithm $U$ in \eqref{eq:XIB10-peripheral}. In normal order $\mathsf U^i\mathsf V^j$, multiplication is
+\begin{equation}
+ (\mathsf U^i\mathsf V^j)(\mathsf U^k\mathsf V^l)
+ =q^{-jk}\mathsf U^{i+k}\mathsf V^{j+l}.
+\end{equation}
+The coefficients of $\Psi_q(t)=\sum_{n\geq0}c_nt^n$ obey
+\begin{equation}
+ c_n=\frac{(-1)^nq^{n(n+1)/2}}{(q;q)_n},\quad
+ (q;q)_n=\prod_{j=1}^n(1-q^j),\quad
+ c_1=-\frac q{1-q},\quad c_2=\frac{q^3}{(1-q)(1-q^2)}.
+\end{equation}
+The sourced quantum pentagon, in exactly this order and convention, is
+\begin{equation}
+ \Psi_q(\mathsf V)\Psi_q(\mathsf U)
+ =\Psi_q(\mathsf U)\Psi_q(-\mathsf U\mathsf V)\Psi_q(\mathsf V).
+ \label{eq:XIB10-pentagon}
+\end{equation}
+Its $\mathsf U\mathsf V$ coefficient on the left is $c_1^2/q$; on the right it is $c_1^2-c_1$. Both equal $q/(1-q)^2$. Changing the middle argument to $-q\mathsf U\mathsf V$ instead gives
+\begin{equation}
+ [\mathsf U\mathsf V]_{\rm changed}=c_1^2-qc_1,
+ \qquad [\mathsf U\mathsf V]_{\rm changed}-[\mathsf U\mathsf V]_{\rm left}=-q.
+\end{equation}
+At $q=2/3$, the correct coefficient is $6$ and the changed coefficient is $16/3$. Ordering is observable already at degree two.
+
+A higher check uses $\mathsf U^2\mathsf V$. On the left its coefficient is $c_2c_1q^{-2}$. On the right the two contributing choices of middle degree give
+\begin{equation}
+ [\mathsf U^2\mathsf V]_{\rm right}=c_2c_1-c_1^2
+ =c_2c_1q^{-2};\qquad
+ \left.[\mathsf U^2\mathsf V]\right|_{q=2/3}=-\frac{36}{5}.
+\end{equation}
+The full identity is mathematical source input; coefficient checks through total degree eight at $q=2/3,3/7$, and degree four symbolically, test our implementation and its convention. They are finite tests of an infinite formal statement.
+
+The noncompact mirror partition identity is a separate analytic object. Let $b>0$ be real ellipsoid squashing and $Q=b+b^{-1}$. The meromorphic double sine in DGG's convention is defined by the regularized product
+\begin{equation}
+ s_b(z)=\prod_{m,n\geq0}^{\mathrm{reg}}
+ \frac{A_{mn}-iz}{A_{mn}+iz},\qquad
+ A_{mn}=mb+n/b+Q/2.
+ \label{eq:XIB10-double-sine}
+\end{equation}
+The superscript denotes the source's regularized product, rather than an absolutely convergent unregulated double product. Its poles are at $z=iA_{mn}$ and its zeros at $z=-iA_{mn}$, with multiplicities when lattice points coincide. These signs fix which side of the contour each translated family occupies. In this normalization, with overall constants suppressed as in that source, the mirror identity reads
+\begin{equation}
+\begin{split}
+ &s_b(2y-iQ/2)s_b(iQ/2-x-y)s_b(iQ/2+x-y)\\
+ &\hspace{5mm}=\int_{\mathbb R}d\zeta\,e^{-2\pi i\zeta x}s_b(y-\zeta)s_b(y+\zeta).
+\end{split}\label{eq:XIB10-integral}
+\end{equation}
+Here $x$ is an external complex mass in this identity alone, not the earlier shape or vector $\boldsymbol x$. One safe initial strip takes $x$ real and
+\begin{equation}
+ y=y_{\mathbb R}+\frac{iQ}2r_y,\qquad 0<r_y<1.
+ \label{eq:XIB10-strip}
+\end{equation}
+The poles in the integration variable are
+\begin{equation}
+ \begin{aligned}
+ s_b(y+\zeta):\quad&\zeta=-\operatorname{Re}y+i(Q/2-\operatorname{Im}y+mb+n/b),\\
+ s_b(y-\zeta):\quad&\zeta=\operatorname{Re}y-i(Q/2-\operatorname{Im}y+mb+n/b),
+ \end{aligned}\qquad m,n\geq0.
+ \label{eq:XIB10-pole-lattice}
+\end{equation}
+Thus each family lies on a vertical line, with the displayed multiplicities, rather than on a horizontal row. The two pole families remain on opposite sides of the real contour, and the integrand decays as $\exp[-2\pi\operatorname{Im}(y)|\zeta|]$. More generally the decay condition is $|\operatorname{Im}x|<\operatorname{Im}y$ while the poles remain separated.
+
+\begin{figure}[htbp]\centering\input{chapter-XVII.10/figures/contour.tex}
+\caption{The initial real $\zeta$ contour lies between the pole families of $s_b(y-\zeta)$ and $s_b(y+\zeta)$. Shown for $\operatorname{Re}y>0$, the vertical families have real parts $-\operatorname{Re}y$ and $\operatorname{Re}y$; their nearest heights are $\pm(Q/2-\operatorname{Im}y)$. The drawing schematically separates their first distinct heights; coincident lattice points contribute multiplicity. Increasing $\operatorname{Im}y$ to $Q/2$ closes the initial strip. Continuing through a pole requires a contour deformation or a residue contribution.}\label{fig:XIB10-contour}\end{figure}
+
+The strip has a physical R-charge interpretation. The two SQED chirals have $R=1-r_y$, while the XYZ multiplets have
+\begin{equation}
+ R_{XYZ}=(2-2r_y,r_y,r_y),\quad \sum R_{XYZ}=2,\qquad
+ m_{XYZ}=(iQ-2y,x+y,-x+y).
+\end{equation}
+These parameters are compatible with the ordinary superpotential. They do not identify an exact infrared R-current. Contact phases must be retained when converting \eqref{eq:XIB10-integral} to the background scheme of \eqref{eq:XIB10-XYZcontact} and \eqref{eq:XIB10-SQEDcontact}; DGG's contact-adjusted bipyramid formula performs that conversion. Setting all quadratic phases to one would change the scheme being compared.
+
+For real $b$, the noncompact function is not certified by our absolutely convergent compact $|q|<1$ product. Its full integral identity is an imported localization and special-function statement with the stated initial contour. A physical integration cycle for all twelve fields of the six-tetrahedron presentation, its global continuation, and absolute normalization have not been specified. The local construction determines explicit gauge data, edge candidates and a geometric vacuum chart. Completing the full infrared and global-sector interpretation requires additional physical input beyond those results.
+
+\section{Exercises}
+\label{sec:XIB10-exercises}
+
+\begin{enumerate}
+\item \textbf{Parity and polarization.} Starting from \eqref{eq:XIB10-parity}, give one admissible bare $k$ and the pair $(k_{\rm eff}^{+},k_{\rm eff}^{-})$ for charges $Q_e=1,2$, choosing $k=-Q_e^2/2$. Check cancellation of the fractional parity anomaly. Apply \eqref{eq:XIB10-cycle} three times, retaining $h$, and determine the resulting affine transformation. Explain in writing why spin structure permits integer counterterm changes but does not make an isolated half-level ordinary CS functional arbitrary. Distinguish the determinant and its regulator.
+
+\item \textbf{The central edge.} Reconstruct $g_3$ and $\delta_3$ from \eqref{eq:XIB10-bipcoords}, and verify $g_3J_3g_3^t=J_3$. Starting with three tetrahedron contacts, add the third $+1$ shift and derive $Q_{XYZ}$ and $K_{XYZ}$. Give the changed contact matrix when that shift is deleted. Check $W=XYZ$ neutrality. Explain in writing why fixing $C=2h$ by an ordinary superpotential is different from extremizing a circle twisted superpotential.
+
+\item \textbf{A dressed monopole.} Using the bare $K_{gg}$, reconstruct the $C_3$ row in \eqref{eq:XIB10-optable}. Give its two six-component magnetic vectors, dressing, twelve bare gauge charges and final trial R-charge. Show every Gauss-law component, verify zero-flux dressing, and then change $n_4$ from one to zero and locate the nonvanishing gauge charge. Explain in writing why a scalar charged under nonzero magnetic flux cannot be silently used as spin-zero dressing. State the physical premise still required to interpret a neutral candidate as a nonzero chiral operator.
+
+\item \textbf{Eliminating the knot shapes.} Starting with \eqref{eq:XIB10-sixmon}, derive the four reduced shape equations and the two equations in $r,a,\ell$. Compute their resultant and give $P(a,\ell)$. At $a=2$, give both longitude roots and reconstruct all six shapes; verify all six original monomials. Supply the direct complete-cusp witness at $a=1,\ell=-1$. Explain in writing why the zero inverse denominator does not discard that point, and why this chart closure is not automatically the full character variety.
+
+\item \textbf{A changed local move.} For $(r,s)=(2,3)$ and $(3,5)$ compute $(z,w,y,\pi_1,\pi_2)$ using both descriptions, and reconstruct $r,s$ by the reverse map. Diagnose the choice $(r,s)=(2,2)$ before using it as a witness. Derive the full SQED monopole gauge/flavor charges at physical flux $+1,-1$ from \eqref{eq:XIB10-SQEDcontact}; compare the meson and the XYZ charge rows. Explain in writing which step uses sourced mirror symmetry and why the rational map and charge comparison alone do not establish a full infrared equivalence.
+
+\item \textbf{Quantum order and a contour.} Compute the $\mathsf U\mathsf V$ and $\mathsf U^2\mathsf V$ coefficients in \eqref{eq:XIB10-pentagon} at $q=2/3$. Replace $-\mathsf U\mathsf V$ by $-q\mathsf U\mathsf V$ and give the changed degree-two coefficient. Derive the exact finite-product defect \eqref{eq:XIB10-defect}, including its denominator. For $r_y=1/3$, give the SQED and XYZ R-charges and verify the XYZ sum. Explain in writing the pole separation, the inequality on $\operatorname{Im}x$, what must change on crossing a pole, and why the compact product checks do not certify the real-$b$ integral.
+\end{enumerate}
+
+\section*{Take-home result and exit check}
+
+A tetrahedron supplies a regulated chiral and a local dilogarithm response. Integral gauging and contact changes assemble the polarization. Easy edges supply ordinary chiral interactions under the mirror dictionary. In the explicit figure-eight chart this yields a nonminimal $U(1)^{12}$ candidate with six interactions and five independent edge constraints. Its nondegenerate shape equations give $P(m^2,\ell)=0$ with $\ell=-e^v$. The bipyramid exhibits the local canonical map and the contact-sensitive SQED/XYZ pair.
+
+Before using the construction, the reader should be able to recover the affine polarization, distinguish bare and parity-corrected levels, dress the $C_3$ monopole using only zero-flux scalars, and reconstruct a generic point and the exceptional cusp from the original monomials. A quantum calculation should specify its normal order and analytic domain. A claim about a full compactification requires more than those local consistency tests.
+
+\section*{Sources and scope}
+
+\noindent\textcolor{blue}{\S1.} The cross-ratio and affine symplectic relations are \textbf{MATH}. The tetrahedron assignment is \textbf{GEO-E}, used as a physical dictionary premise, and the half-level regulator is \textbf{ANOM}. Sources: \cite{Dimofte:2011ju}, inspected arXiv v1, (2.5)--(2.9), (4.1)--(4.3), (5.5)--(5.8), printed pp.\ 8--10, 29--30, 41--42; \cite{Closset:2012vp}, inspected v2, (1.5)--(1.7), (3.1)--(3.3), printed pp.\ 3, 9. The derivative in the local generating function is explicitly with respect to $Z$, the variable of the preceding potential; the derivative label in DGG (5.7) differs.
+
+\medskip\noindent\textcolor{blue}{\S2--3.} The edge/peripheral rows, symplectic presentation and six-shape elimination are \textbf{MATH}, based on \cite{Dimofte:2011ju}, inspected v1, (4.21)--(4.22), printed p.\ 39, and (2.27)--(2.32). The doubled BF matrices, magnetic table and trial-R calculation are explicit algebra in the present polarization, rather than tables attributed to that source. The six chiral candidates are \textbf{BPS:}$1/2|\mathrm{holo}$ under the sourced easy-edge mirror construction and the monopole zero-mode formula of \cite{Benini:2011cma}, inspected v2, (2.3)--(2.4), printed pp.\ 6--7. Physical flux is $\mathcal H=-\boldsymbol m$ in our table. Their gauge neutrality and trial $R=2$ do not prove nonvanishing in a quantum chiral ring. The interpretation of the abelian theory as the polarized type-$A_1$ compactification candidate is \textbf{CONJ+}, under DGG's construction and mirror premises, not an unconditional all-energy or global-sector identification.
+
+\medskip\noindent\textcolor{blue}{\S4.} The two-to-three canonical maps are \textbf{MATH}; the SQED/XYZ protected operator identification is \textbf{BPS:}$1/2|\mathrm{holo}$, imported from \cite{Dimofte:2011ju}, inspected v1, Table 2, (3.19), (4.7)--(4.14), printed pp.\ 25--26, 33--35. Its full infrared mirror statement is a physical premise at the operator-transport step, not derived by matching charges. No universal triangulation theorem is inferred. The protected fraction refers to the chiral subalgebra of the three-dimensional four-real-supercharge theory.
+
+\medskip\noindent\textcolor{blue}{\S5.} The compact product and pentagon are \textbf{MATH}: \cite{Faddeev:1993rs}, inspected v1, (1.4), (2.1), (2.4), (2.14), printed pp.\ 1--3. Finite coefficients and truncation tests have the explicit degree and numerical domains stated in the text. The noncompact mirror integral is \textbf{BPS:}$1/2|\mathrm{holo}$ under the localization and special-function input of \cite{Dimofte:2011ju}, inspected v1, (6.6)--(6.20), particularly (6.18), printed pp.\ 46--49. We rename its integration variable consistently. Its normalization suppresses overall constants as in the source; contact phases are retained. Global analytic continuation, a six-tetrahedron physical contour and absolute normalization remain open here.
+
+\printbibliography[heading=subbibliography]

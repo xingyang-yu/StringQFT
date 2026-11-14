@@ -1,0 +1,450 @@
+\chapter{4d Chern--Simons, twisted M-theory and integrability}
+\label{ch:xii11}
+
+\section{A position that becomes a spectral parameter}
+
+An integrable lattice model assigns a linear operator to the crossing of two lines. Each line carries a state space and a spectral parameter. The Yang--Baxter equation says that two sequences of three crossings define the same operator. Why should this algebraic consistency relation follow from a field theory? A useful answer makes the lines into gauge-theory defects. Their crossings can then be rearranged in a topological plane, while their spectral parameters become positions in an additional complex direction.
+
+The extra direction has a specific job. In ordinary three-dimensional Chern--Simons theory a line can move in all three directions, subject to framing. Here only two directions are topological. A line stays at a fixed complex coordinate $z$, and its interactions depend on the differences of these coordinates. The complex direction separates lines whose projections cross. It also supplies a continuous label without spoiling topological invariance of their planar arrangement. The rational example will give
+\begin{equation}
+ R_{V,W}(z_1-z_2)=1+\hbar\frac{C_{V,W}}{z_1-z_2}+O(\hbar^2),
+ \qquad z_1\ne z_2,
+ \label{eq:xii11:headline}
+\end{equation}
+where $C_{V,W}$ is the trace-dual quadratic invariant acting on the two line state spaces. We shall derive its coefficient by integrating an actual gauge propagator. The result will teach us both why the answer is holomorphic and why colliding spectral parameters are singular.
+
+This is a holomorphic-topological theory of a partial connection, not ordinary four-dimensional Yang--Mills theory. Its relation to the string constructions of this volume is a frontier interface. A distinct five-dimensional theory, with a Moyal product in two complex directions, has a proposed protected origin in twisted M-theory. We shall calculate its associative algebra explicitly and state which part of that origin is a supergravity construction and which part remains a conditional identification. The four-dimensional crossing calculation stands on its own; it does not establish that origin.
+
+The prerequisites are exterior calculus with matrix-valued forms, an invariant Lie-algebra pairing, tensor products, and formal perturbation theory. Our principal physical object is the line defect. Follow first how its allowed motion fixes the field content, then how exchanging a gauge field produces its crossing operator. The classical Yang--Baxter equation will emerge from color invariance and an elementary identity among spectral differences. An exact fundamental $GL_N$ example will then distinguish a classical consistency check from a full quantum relation.
+
+\begin{figure}[htbp]\centering
+\input{figures/partial_connection.tex}
+\caption{A line moves in the topological $(x,y)$ plane while its complex position stays fixed. The second plane records the holomorphic label, rather than an additional direction of ordinary parallel transport. The missing $A_z\,dz$ component is part of the definition of the theory.}
+\label{fig:xii11:partial}
+\end{figure}
+
+A repeated distinction will matter. A formal loop parameter is not an integer Chern--Simons level, and a complex gauge field does not by itself specify an integration contour. We work with source-local perturbative Feynman rules. The familiar topological and holomorphic vocabulary describes dependence on coordinates within that formal theory. It is not a statement that the full physical target theory loses all local degrees of freedom under an unrestricted limit.
+
+\section{Partial flatness and the role of the boundary}
+
+Take $\mathbb R^2_{x,y}\times\mathbb C_z$, write $z=u+iv$, and orient it by $dx\wedge dy\wedge du\wedge dv$. Let $\mathfrak g$ be a finite-dimensional complex Lie algebra with a nondegenerate invariant symmetric pairing $\kappa$. For the matrix examples we use $\kappa(X,Y)=\Tr_{\rm fund}(XY)$. This choice fixes the dual basis; it does not introduce the factor $1/2$ of an orthonormal Hermitian-generator convention. Define
+\begin{equation}
+ D=dx\,\partial_x+dy\,\partial_y+d\bar z\,\partial_{\bar z},\qquad
+ A=A_x\,dx+A_y\,dy+A_{\bar z}\,d\bar z,\qquad F=DA+A^2.
+ \label{eq:xii11:partial}
+\end{equation}
+All three coefficient fields may depend on all four real coordinates. There is no reality condition and no $A_z$. The missing component is what permits topological line transport in the plane and holomorphic dependence in $z$ to coexist. It would be incorrect to obtain this theory by silently setting one component of an arbitrary full Yang--Mills connection to zero.
+
+A holomorphic one-form $\omega$ completes the three-form Chern--Simons density to a top form. On the rational patch $\omega=dz$ the convention is
+\begin{equation}
+ S_4=\frac1{2\pi}\int\omega\wedge\Tr\left(A\,DA+\frac23 A^3\right),
+ \qquad \exp(iS_4/\hbar).
+ \label{eq:xii11:S4}
+\end{equation}
+The exponent is formal. Under a common rescaling $z\mapsto\lambda z$, $\hbar\mapsto\lambda\hbar$, it is unchanged. Thus the spectral coordinate and $\hbar$ have the same scaling weight. No integer quantization of $\hbar^{-1}$, large-gauge invariance, or oscillatory integration contour is assumed here.
+
+Let $B=\delta A$. The sign in the boundary term is worth deriving because the exterior factor $\omega$ reverses a familiar intermediate sign. Graded cyclicity gives
+\begin{align}
+ \delta\Tr(A\,DA)&=\Tr(B\,DA+A\,DB)
+ =2\Tr(B\,DA)-D\Tr(AB),\\
+ \delta\Tr(\tfrac23 A^3)&=2\Tr(BA^2),\\
+ \delta\CS(A)&=2\Tr(BF)-D\Tr(AB).
+ \label{eq:xii11:variation}
+\end{align}
+On a smooth patch with $d\omega=0$, holomorphic derivatives disappear after wedging with $\omega$. Since $d(\omega\wedge\beta)=-\omega\wedge d\beta$, the variation of the action is
+\begin{equation}
+ \delta S_4=\frac1\pi\int\omega\wedge\Tr(BF)
+ +\frac1{2\pi}\int_{\partial M}\omega\wedge\Tr(AB).
+ \label{eq:xii11:boundary}
+\end{equation}
+Compactly supported variations, or sufficient falloff and compatible boundary conditions, remove the last term. Varying the three independent components then yields
+\begin{equation}
+ F_{xy}=F_{x\bar z}=F_{y\bar z}=0.
+ \label{eq:xii11:flat}
+\end{equation}
+These equations describe flat transport in the topological plane varying holomorphically in the transverse coordinate. They say nothing about $F_{z\bar z}$ of a full connection, because such a curvature component is not part of the defined field content.
+
+For clarity, the curvature components in \eqref{eq:xii11:flat} are
+\begin{align}
+ F_{xy}&=\partial_x A_y-\partial_y A_x+[A_x,A_y],\\
+ F_{x\bar z}&=\partial_x A_{\bar z}-\partial_{\bar z}A_x+[A_x,A_{\bar z}],\\
+ F_{y\bar z}&=\partial_y A_{\bar z}-\partial_{\bar z}A_y+[A_y,A_{\bar z}].
+\end{align}
+The equation $F_{xy}=0$ says that infinitesimal transport around a planar rectangle is trivial. The other two equations compare this transport at nearby antiholomorphic positions. In a local gauge where $A_{\bar z}=0$, they reduce to $\partial_{\bar z}A_x=\partial_{\bar z}A_y=0$. Thus the phrase ``varying holomorphically'' has a concrete local meaning. It uses a local gauge choice; it does not remove possible bundle information on a compact spectral curve.
+
+A small Abelian example checks the boundary sign independently of noncommuting matrices. On the unit box in $(x,y,u,v)$ take $A=x\,dy$ and $B=u\,d\bar z$, with $\omega=dz$. Directly, $\delta\CS=B\,dA+A\,dB$. After wedging $dz$, its coefficient in the real volume form integrates to $-i$ before the overall factor $1/(2\pi)$. The bulk expression $2dz\wedge B\,dA$ integrates to $-2i$. The boundary integral $dz\wedge AB$ contributes $+i$, so bulk plus boundary reproduces the direct answer. The fields deliberately do not vanish at the boundary. Suppressing that contribution would change the variational problem, even in this elementary Abelian case.
+
+The infinitesimal gauge transformation is $B=D_A\epsilon=D\epsilon+[A,\epsilon]$. Associativity and the graded Leibniz rule give the Bianchi identity $D_AF=0$. Substituting into the variation produces
+\begin{equation}
+ \delta_\epsilon\CS(A)
+ =D\left[2\Tr(\epsilon F)-\Tr(A D_A\epsilon)\right].
+ \label{eq:xii11:gauge}
+\end{equation}
+Consequently gauge invariance uses the same closure of $\omega$ and boundary assumptions as the variational problem. Gauge transformations are $A^g=g^{-1}Ag+g^{-1}Dg$; their behavior at a pole or an outer boundary is physical information, not a harmless gauge-fixing choice.
+
+For example, the rational coordinate on the sphere has a double pole at infinity. The prescription used here requires $A=0$ and $g=1$ at a double pole. Simple poles need additional boundary information and cannot automatically use this prescription. A meromorphic one-form is closed away from its poles, but its distributional derivative can contribute at them. Omitting those contributions because a pole has measure zero loses exactly the term that an integration-by-parts argument must retain. Boundary conditions therefore enter before one concludes that the action is gauge invariant or that its only equations are the bulk partial-flatness equations.
+
+\section{The spectral curve selects possible families}
+
+Why is the rational kernel only one member of a larger collection? Replace the complex plane by a compact smooth curve $C$ and retain a nonzero meromorphic one-form $\omega$ with no zeros in the setup under consideration. The divisor of a meromorphic one-form has degree $2g-2$, so
+\begin{equation}
+ \deg\operatorname{div}(\omega)
+ =\sum_p\operatorname{ord}_p(\omega)=2g-2.
+ \label{eq:xii11:divisor}
+\end{equation}
+With no zeros, every nontrivial term on the left is a negative pole order. It follows that $g\leq1$. On a sphere the total pole order is two. There may be one double pole or two simple poles. On a torus the degree is zero, so a zero-free one-form has no poles. This is a geometric restriction on the admissible action, rather than a classification of every integrable model.
+
+\begin{figure}[htbp]\centering
+\input{figures/spectral_curves.tex}
+\caption{Zero-free meromorphic one-forms on compact curves give three basic geometric possibilities. The sphere carries one double pole for $dz$ or two simple poles for $dz/z$; a torus carries a nowhere-zero holomorphic one-form. Boundary and bundle choices are still needed before an $R$-matrix is determined.}
+\label{fig:xii11:curve}
+\end{figure}
+
+\begin{center}
+\begin{tabular}{p{.20\textwidth}p{.26\textwidth}p{.39\textwidth}}
+\toprule
+Curve & One-form and poles & Orientation toward an integrable family\\\midrule
+$\mathbb P^1$ & $dz$, double pole at infinity & Rational dependence on a local difference, with the double-pole prescription\\
+$\mathbb P^1$ & $dz/z$, simple poles at $0,\infty$ & Trigonometric behavior after the additional pole conditions\\
+Genus one & Holomorphic one-form & Elliptic behavior with the required bundle information\\\bottomrule
+\end{tabular}
+\end{center}
+
+There is a simple way to read the trigonometric coordinate without asserting a complete model. On $\mathbb C^\times$, a local logarithm $w=\log z$ gives $dw=dz/z$. The one-form is locally constant in $w$, while $w$ has a periodic identification. This explains why replacing an additive spectral coordinate by a multiplicative one changes the natural functional dependence. It does not determine the treatment of the two removed endpoints. Likewise a holomorphic one-form on a torus is locally $dw$, but its periods and the gauge bundle are global information. Local constancy of the differential therefore does not make these theories copies of the rational plane.
+
+The local coordinate at the double pole makes its order transparent. Setting $w=1/z$ gives $dz=-dw/w^2$. For $dz/z$ the same change gives $-dw/w$, so both $0$ and infinity are simple poles. The distinction is not just the number of marked points. The admissible boundary conditions change, and the field theory can consequently have different defect algebras. The genus alone does not choose a unique quantum $R$-matrix.
+
+There is also a reason to state the no-zero assumption explicitly. Where $\omega$ vanishes, the coefficient of the kinetic operator degenerates. The propagator and perturbative argument used below do not extend by simply dividing by that zero. Studying such points would require additional local information. We now restrict to the rational patch with $\omega=dz$, keeping its boundary prescription implicit only after having stated it.
+
+\section{A nonholomorphic propagator produces a holomorphic crossing}
+
+To calculate one exchange between two lines, introduce the flat auxiliary metric $ds^2=dx^2+dy^2+dz\,d\bar z$ and impose
+\begin{equation}
+ \partial_x A_x+\partial_y A_y+4\partial_z A_{\bar z}=0.
+ \label{eq:xii11:gaugefix}
+\end{equation}
+The metric is a gauge-fixing aid. It does not turn the planar directions into metric-dependent observables. Strip off the inverse pairing in color space and the factor $\hbar$ of a contraction. With $\rho^2=x^2+y^2+z\bar z$, the remaining two-form propagator is
+\begin{equation}
+ P=\frac{x\,dy\wedge d\bar z+y\,d\bar z\wedge dx
+             +2\bar z\,dx\wedge dy}{2\pi\rho^4}.
+ \label{eq:xii11:P}
+\end{equation}
+A useful way to reconstruct its numerator and denominator is
+\begin{equation}
+ P=-\frac1{4\pi}\left(dy\wedge d\bar z\,\partial_x
+ +d\bar z\wedge dx\,\partial_y
+ +4dx\wedge dy\,\partial_z\right)\frac1{\rho^2}.
+ \label{eq:xii11:Pderivative}
+\end{equation}
+In particular, $\partial_z\rho^{-2}=-\bar z\rho^{-4}$. This both fixes the bar on $z$ and identifies the fourth power in the denominator. The middle component equality in the source's equation (4.4) appears to omit a square; its derivative expression and two-form equation (4.5) give the consistent expression above. This is a local reading diagnosis, not a published erratum.
+
+The off-origin closure can also be seen in real coordinates. Set $Q=\rho^{-4}$ and let $N$ denote the numerator without $1/(2\pi)$. The three terms in $dN$ all contribute to the same top form after wedging $dz$, giving
+\[
+ dz\wedge dN=4\,dx\wedge dy\wedge dz\wedge d\bar z.
+\]
+Differentiating $Q$ supplies the opposite contribution. In $dz\wedge dQ\wedge N$, only derivatives along $x,y,\bar z$ survive, and their numerator is proportional to $x^2+y^2+z\bar z=\rho^2$. Consequently
+\[
+ dz\wedge dQ\wedge N=-4\rho^{-4}dx\wedge dy\wedge dz\wedge d\bar z,
+\]
+which cancels $Q\,dz\wedge dN$ whenever $\rho\ne0$. The cancellation shows why the radial denominator and complex numerator belong together. A merely holomorphic guess for $P$ would miss this kinetic inverse.
+
+Away from the origin, differentiating the displayed two-form gives $dz\wedge dP=0$. The gauge contraction also vanishes,
+\begin{equation}
+ (\partial_x\iota_x+\partial_y\iota_y+4\partial_z\iota_{\bar z})P=0,
+ \qquad \iota_{\bar z}=\tfrac12(\iota_u+i\iota_v).
+ \label{eq:xii11:Pclosed}
+\end{equation}
+These tests constrain the shape of the propagator but do not fix a multiplicative constant. The kinetic inverse must also have the correct contact term at the origin. A singular kernel can have zero derivative at every other point and still have a nonzero distributional derivative.
+
+To determine that contact term, restrict to the unit sphere and replace the singular kernel inside the unit ball by the smooth extension
+\begin{equation}
+ P_{\rm ext}=\frac1{2\pi}
+ (x\,dy\wedge d\bar z+y\,d\bar z\wedge dx+2\bar z\,dx\wedge dy).
+ \label{eq:xii11:extension}
+\end{equation}
+It agrees with $P$ on the sphere. Direct differentiation yields
+\begin{equation}
+ dz\wedge dP_{\rm ext}
+ =\frac4{2\pi}dx\wedge dy\wedge dz\wedge d\bar z
+ =\frac{-8i}{2\pi}dx\wedge dy\wedge du\wedge dv.
+\end{equation}
+The real volume of the unit four-ball is $\pi^2/2$. Stokes' theorem and the equality on its boundary therefore give
+\begin{equation}
+ \frac{i}{2\pi}\int_{B^4}dz\wedge dP
+ =\frac{i}{2\pi}\frac{-8i}{2\pi}\frac{\pi^2}{2}=1,
+ \qquad \frac{i}{2\pi}dz\wedge dP=\delta_0.
+ \label{eq:xii11:contact}
+\end{equation}
+The last equality is distributional. The smooth extension evaluates its flux, not a fictitious smooth derivative of the singular expression at the origin. Replacing $\bar z$ by $z$ spoils the derivative structure; rescaling $P$ preserves off-origin closure but spoils the unit contact term. Both parts of the calculation are necessary.
+
+Now place an $x$-directed line at $z_1$ and a $y$-directed line at $z_2$. Let $d=z_1-z_2\ne0$. In the crossing orientation used here their pullback contraction is
+\begin{equation}
+ I_1=\hbar C_{V,W}\int_{\mathbb R^2}
+ \frac{\bar d\,dx\,dy}{\pi(x^2+y^2+|d|^2)^2}.
+ \label{eq:xii11:integral}
+\end{equation}
+The factor of $\bar d$ looks nonholomorphic. Integration over the two topological directions will remove this dependence. Put $a_0^2=|d|^2>0$ to separate a positive real radial scale from the complex spectral difference. In polar coordinates,
+\begin{align}
+ \int_{\mathbb R^2}\frac{dx\,dy}{(x^2+y^2+a_0^2)^2}
+ &=2\pi\int_0^\infty\frac{r\,dr}{(r^2+a_0^2)^2}\\
+ &=\pi\int_{a_0^2}^\infty\frac{ds}{s^2}
+ =\frac\pi{a_0^2}.
+ \label{eq:xii11:polar}
+\end{align}
+Thus $I_1=\hbar C_{V,W}\bar d/|d|^2=\hbar C_{V,W}/d$.
+
+A second integration route makes the convergence assumption visible without rotational coordinates. For $b_0^2=x^2+a_0^2$, set $y=b_0\tan\theta$. Then
+\begin{align}
+ \int_{-\infty}^\infty\frac{dy}{(y^2+b_0^2)^2}
+ &=\frac1{b_0^3}\int_{-\pi/2}^{\pi/2}\cos^2\theta\,d\theta
+ =\frac\pi{2b_0^3},\\
+ \int_{-\infty}^\infty\frac{dx}{(x^2+a_0^2)^{3/2}}
+ &=\left[\frac{x}{a_0^2\sqrt{x^2+a_0^2}}\right]_{-\infty}^{\infty}
+ =\frac2{a_0^2}.
+ \label{eq:xii11:cartesian}
+\end{align}
+The product again gives $\pi/a_0^2$. Absolute convergence holds because $a_0>0$ and the denominator falls as the fourth power of distance. At $d=0$, the integral develops a short-distance singularity and these operations no longer define a finite crossing operator.
+
+\begin{figure}[htbp]\centering
+\input{figures/crossing.tex}
+\caption{Two oriented lines cross in their topological projection and sit at distinct complex positions. The kernel before integration depends on $d$ and $\bar d$; the integrated correction is $\hbar C/d$. Reversing the stated crossing orientation changes the associated sign convention. The coincident label $d=0$ is excluded.}
+\label{fig:xii11:crossing}
+\end{figure}
+
+The propagator is therefore allowed to depend on the auxiliary metric and on $\bar z$, while the integrated observable has the required holomorphic spectral dependence. The local crossing is extracted with framing fixed in the stretched-topological-metric limit. Orthogonal lines suffice for this first calculation. For $|d|\gg|\hbar|$ the correction is small, whereas the perturbative expansion is nonuniform near $d=0$. The pole is a feature of the operator product, not an invitation to replace $R(0)$ by a finite matrix.
+
+\section{Color invariance gives the classical Yang--Baxter equation}
+
+The color factor is defined by the pairing, not merely by the name of a gauge algebra. If $t_a,t^a$ are dual bases, let $C=\sum_a t_a\otimes t^a$. In the fundamental representation of $\mathfrak{gl}_N$, matrix units satisfy $\Tr(E_{ij}E_{kl})=\delta_{jk}\delta_{il}$. Hence
+\begin{equation}
+ C_{\mathfrak{gl}_N}=\sum_{i,j}E_{ij}\otimes E_{ji}=P,
+ \qquad P(v\otimes w)=w\otimes v.
+ \label{eq:xii11:casimir}
+\end{equation}
+For example, acting on $e_k\otimes e_l$, only $j=k$ and $i=l$ survive, giving $e_l\otimes e_k$. This proves the identity for every $N$, rather than inferring it from a few small matrices.
+
+The identity matrix has squared norm $\Tr I^2=N$. Splitting off this orthogonal central direction gives
+\begin{equation}
+ C_{\mathfrak{sl}_N}=P-\frac1N I\otimes I.
+ \label{eq:xii11:sl}
+\end{equation}
+On $\mathbb C^2\otimes\mathbb C^2$, the $GL_2$ tensor exchanges $e_1\otimes e_2$ and $e_2\otimes e_1$ and fixes $e_i\otimes e_i$. The $SL_2$ tensor also subtracts half of each original vector. The central term disappears inside commutators, but it changes the crossing operator itself. This distinction will become decisive in the exact quantum example.
+
+Consider three line labels and set
+\begin{equation}
+ a=z_1-z_2,\qquad b=z_2-z_3,\qquad z_1-z_3=a+b,
+ \qquad ab(a+b)\ne0.
+ \label{eq:xii11:differences}
+\end{equation}
+The spectral classical Yang--Baxter equation is
+\begin{equation}
+ [r_{12}(a),r_{13}(a+b)]+[r_{12}(a),r_{23}(b)]
+ +[r_{13}(a+b),r_{23}(b)]=0.
+ \label{eq:xii11:cybe}
+\end{equation}
+Its general proof separates color from geometry. Invariance of $\kappa$, equivalently $\kappa([X,Y],Z)=\kappa(X,[Y,Z])$, implies that the diagonal action on the two factors annihilates $C$. Applying that identity within three tensor factors gives
+\begin{equation}
+ [C_{12},C_{13}+C_{23}]=0,\qquad
+ [C_{12}+C_{13},C_{23}]=0.
+ \label{eq:xii11:invariance}
+\end{equation}
+To see what is used, expand the first commutator as sums of $[t_a,t_b]\otimes t^a\otimes t^b$ and $t_a\otimes[t^a,t_b]\otimes t^b$. Pair the first two slots with arbitrary $X,Y$. Their coefficients cancel by the displayed invariance of $\kappa$ and antisymmetry of the bracket. Nondegeneracy then gives the tensor identity. The argument applies to any finite-dimensional quadratic Lie algebra; semisimplicity is unnecessary.
+
+Let $X_0=[C_{12},C_{13}]$. The two identities imply $[C_{12},C_{23}]=-X_0$ and $[C_{13},C_{23}]=X_0$. Substitution of $r(d)=C/d$ reduces the whole equation to
+\begin{equation}
+ X_0\left[\frac1{a(a+b)}-\frac1{ab}+\frac1{(a+b)b}\right]
+ =X_0\frac{b-(a+b)+a}{ab(a+b)}=0.
+ \label{eq:xii11:scalarcybe}
+\end{equation}
+The additive relation among the three spectral differences is doing real work. Three arbitrary independent denominators would not cancel. Nor would replacing $1/d$ by $1/d^2$ preserve this identity. The result is a spectral equation, not a statement that a constant invariant tensor solves the nonspectral classical equation.
+
+\begin{figure}[htbp]\centering
+\input{figures/triple.tex}
+\caption{The two triple-crossing orderings use the same three pairs. Their labels are $a$, $b$, and $a+b$, not three independent numbers. The classical cancellation combines invariant color tensors with this additive relation. Quantum use of the picture also requires compatible line and framing prescriptions.}
+\label{fig:xii11:triple}
+\end{figure}
+
+One can check the color relation without naming a particular representation. Write $[t_a,t_b]=f_{ab}{}^c t_c$ and lower an index with $\kappa$. Invariance makes the resulting three-index tensor antisymmetric under exchanging any two adjacent arguments. The same trilinear tensor appears in all three commutators of \eqref{eq:xii11:invariance}, with signs fixed by which tensor slot contains the bracket. The cancellation is therefore an identity in the universal enveloping algebra tensored three times. Applying representations $V_1,V_2,V_3$ preserves it. What may fail quantum mechanically is the existence of the corresponding line after renormalization, not this classical tensor identity.
+
+It is useful to separate two limits. For fixed distinct labels, the formal expansion organizes the quantum correction by powers of $\hbar$. For fixed $\hbar$ and a shrinking spectral difference, the rational term grows without bound. The latter does not test a higher-order coefficient at an ordinary point; it probes a singular operator product. These limits cannot be exchanged by treating $\hbar/d$ as small uniformly on the whole spectral curve. The excluded divisors $a=0$, $b=0$ and $a+b=0$ in the classical equation express the same fact for three lines.
+
+To connect this calculation to quantum consistency, write $R_{ij}=1+\hbar r_{ij}+\hbar^2s_{ij}+\cdots$ in
+\begin{equation}
+ R_{12}(a)R_{13}(a+b)R_{23}(b)
+ =R_{23}(b)R_{13}(a+b)R_{12}(a).
+ \label{eq:xii11:qybe}
+\end{equation}
+The order-$\hbar$ sums coincide. At order $\hbar^2$, each $s_{ij}$ appears once on both sides and cancels. The remaining pairwise products differ precisely by the three commutators in \eqref{eq:xii11:cybe}. Thus the one-gluon crossing passes the first nontrivial quantum consistency condition. This deduction neither supplies the higher coefficients nor proves that an arbitrary classical representation defines an anomaly-free quantum line.
+
+\section{An exact fundamental matrix and the framing qualification}
+
+For fundamental $GL_N$ state spaces there is a complete algebraic example,
+\begin{equation}
+ R_0(a)=I+\frac{\hbar P}{a}.
+ \label{eq:xii11:R0}
+\end{equation}
+Substituting into \eqref{eq:xii11:qybe} gives a cubic polynomial in $\hbar$. Its constant and linear terms agree, and its quadratic terms vanish by the classical calculation. The cubic terms agree because
+\begin{equation}
+ P_{12}P_{13}P_{23}=P_{23}P_{13}P_{12}.
+ \label{eq:xii11:permutation}
+\end{equation}
+Both sides send $v_1\otimes v_2\otimes v_3$ to $v_3\otimes v_2\otimes v_1$. This proves the exact relation for every $N$. It is an algebraic result about the fundamental permutation operator; it is not a summation of all gauge-theory loop diagrams.
+
+For a concrete two-state example, choose the ordered basis $e_1\otimes e_1$, $e_1\otimes e_2$, $e_2\otimes e_1$, $e_2\otimes e_2$. Then
+\begin{equation}
+ R_0(a)=\begin{pmatrix}
+ 1+\hbar/a&0&0&0\\
+ 0&1&\hbar/a&0\\
+ 0&\hbar/a&1&0\\
+ 0&0&0&1+\hbar/a
+ \end{pmatrix}.
+\end{equation}
+The crossing mixes the two middle states by exchanging their colors. Their sum and difference diagonalize this block. The same exchange mechanism works in higher rank, where the symmetric and antisymmetric subspaces replace these two combinations. Thus diagonalizing $P$, rather than a large matrix entry by entry, is the natural way to understand the spectrum.
+
+On symmetric tensors $P=+1$, and on antisymmetric tensors $P=-1$. The two eigenvalues of $R_0$ are therefore $1+\hbar/a$ and $1-\hbar/a$. Since $P^2=I$,
+\begin{equation}
+ R_0(a)R_{0,21}(-a)=\left(1-\frac{\hbar^2}{a^2}\right)I.
+ \label{eq:xii11:bareunitarity}
+\end{equation}
+Multiplying an $R$-matrix by any scalar function preserves QYBE, because the same three scalar factors occur on each side. One useful normalization is
+\begin{equation}
+ \widehat R(a)=\frac{aI+\hbar P}{a+\hbar},\qquad
+ \lambda_{\rm sym}=1,\quad
+ \lambda_{\rm anti}=\frac{a-\hbar}{a+\hbar}.
+ \label{eq:xii11:Rhat}
+\end{equation}
+Where both factors are defined, $\widehat R(a)\widehat R_{21}(-a)=I$. The normalization changes the leading coefficient to $(P-I)/a$. It must therefore be declared before comparison with the gauge-normalized $C/a$. Strict algebraic unitarity in this example fixes a scalar convention; it does not prove a physical Hilbert-space unitarity statement for the complex gauge theory.
+
+Now try the apparently natural truncation $R_{\rm sl}(a)=I+\hbar(P-I/N)/a$. The central shift leaves CYBE unchanged, but QYBE at cubic order contains products rather than commutators. To exhibit the difference explicitly, put $Q_{ij}=P_{ij}-cI$ with $c=1/N$. Expanding gives
+\begin{align}
+ Q_{12}Q_{13}Q_{23}-Q_{23}Q_{13}Q_{12}
+ &=-c\bigl([P_{12},P_{13}]+[P_{12},P_{23}]
+                       +[P_{13},P_{23}]\bigr)\\
+ &=-c[P_{12},P_{13}],
+ \label{eq:xii11:slresidual}
+\end{align}
+where the cubic permutation terms cancel and the same invariant-tensor relations reduce the three commutators. For $N=2$ the last operator is nonzero. For instance, on $e_1\otimes e_1\otimes e_2$, the commutator gives $e_1\otimes e_2\otimes e_1-e_2\otimes e_1\otimes e_1$. At $a=2$, $b=3$, $\hbar=1$ the QYBE residual is therefore $-1/60$ times that vector. This excludes the displayed truncation as an exact solution. It does not exclude scalar and higher-order completed $SL_N$ quantum matrices.
+
+The planar picture also acquires a quantum geometric qualification. In the clockwise angle convention for a bent line, the source's framing result keeps
+\begin{equation}
+ z-\frac{\hbar h^\vee}{2\pi}\varphi
+ \quad\hbox{constant along the line},\qquad
+ h^\vee=N\ \hbox{for }\mathfrak{sl}_N
+ \label{eq:xii11:framing}
+\end{equation}
+with the trace convention used here. Thus fixed $z$ is the classical straight-line picture. After a full planar turn the tangent angle changes, so a simple closed planar fixed-$z$ line is obstructed within this prescription. The standard same-function QYBE uses the compatible framing and nearly parallel crossing limit. One should not import ordinary knot invariance into this setting.
+
+\begin{figure}[htbp]\centering
+\input{figures/framing.tex}
+\caption{A clockwise bend changes the tangent angle $\varphi$. The quoted quantum line prescription preserves the shifted combination $z-\hbar h^\vee\varphi/(2\pi)$ rather than fixed $z$ alone. The curve illustrates the local prescription, not an unrestricted knot observable.}
+\label{fig:xii11:framing}
+\end{figure}
+
+There are source-local normalization hazards worth retaining. The opening of the source's section 6 writes $\pi$ where its section 3.6, equation (6.4), and later derivation give $2\pi$; its printed (6.5) sign conflicts with the stated cancellation. A local sign check is possible without recomputing the loop diagram. Write $\kappa_0=\hbar h^\vee/(2\pi)$ and $z(x)=z_0-\kappa_0y'(x)$. Integration of a total derivative with vanishing endpoints gives
+\begin{equation}
+ \int dx\,\partial_x\epsilon(x,z(x))\big|_{z\ \rm fixed}
+ =-\int dx\,z'(x)\partial_z\epsilon
+ =\kappa_0\int dx\,y''(x)\partial_z\epsilon.
+\end{equation}
+With $\varphi\simeq-y'$, this agrees with \eqref{eq:xii11:framing} and the stated anomaly cancellation. We quote the loop result, retaining these local reading qualifications; no published erratum or new independent loop calculation is asserted.
+
+\section{A distinct five-dimensional noncommutative theory}
+
+The next theory shares the partial-connection mechanism but changes the geometry and the coefficient algebra. On $\mathbb R_t\times\mathbb C^2_{Z,W}$ define
+\begin{equation}
+ D_5=dt\,\partial_t+d\bar Z\,\partial_{\bar Z}+d\bar W\,\partial_{\bar W},
+ \quad A=A_tdt+A_{\bar Z}d\bar Z+A_{\bar W}d\bar W,
+ \quad \Omega_2=dZ\wedge dW.
+\end{equation}
+There is one topological direction and two holomorphic directions. The coefficients take values in the full associative matrix algebra $\mathfrak{gl}_N$, now with a Moyal product,
+\begin{equation}
+ f\star g=m\exp\left[\frac\epsilon2
+ (\partial_Z\otimes\partial_W-\partial_W\otimes\partial_Z)\right](f\otimes g).
+ \label{eq:xii11:moyal}
+\end{equation}
+Here $m$ multiplies the two factors after differentiation. This is a formal series, terminating on polynomials. The parameter $\epsilon$ measures noncommutativity. It is distinct from $\hbar$ of the four-dimensional theory.
+
+The simplest calculation gives $Z\star W=ZW+\epsilon/2$ and $W\star Z=ZW-\epsilon/2$, so $[Z,W]_\star=\epsilon$. Quadratic polynomials already see the second-order term,
+\begin{align}
+ Z^2\star W^2&=Z^2W^2+2\epsilon ZW+\frac{\epsilon^2}{2},\\
+ W^2\star Z^2&=Z^2W^2-2\epsilon ZW+\frac{\epsilon^2}{2},\\
+ [Z^2,W^2]_\star&=4\epsilon ZW.
+ \label{eq:xii11:quadratic}
+\end{align}
+The even-order contribution cancels in this commutator, but it remains necessary for associativity of the full product. It cannot be discarded just because these two brackets look first-order.
+
+To prove associativity, label three tensor factors and let $B_{ij}$ be the constant bidifferential operator between factors $i,j$. All coordinate derivatives commute, so $B_{12},B_{13},B_{23}$ commute. Leibniz' rule lets the outer product act on each factor of the inner product, giving in either order
+\begin{equation}
+ (f\star g)\star h=f\star(g\star h)
+ =m_3\exp\left[\frac\epsilon2(B_{12}+B_{13}+B_{23})\right]
+ (f\otimes g\otimes h).
+ \label{eq:xii11:associative}
+\end{equation}
+This is an all-order formal proof for the constant bivector, not an extrapolation from the displayed quadratic example. By contrast, $f\star_1g=fg+(\epsilon/2)\{f,g\}$ is generally only a first-order approximation. Taking $f=Z^2$, $g=W$, $h=W$ gives
+\begin{equation}
+ (Z^2\star_1 W)\star_1 W-Z^2\star_1(W\star_1 W)
+ =\frac{\epsilon^2}{2}.
+ \label{eq:xii11:truncation}
+\end{equation}
+The missing second-order term is precisely what the exponential product supplies.
+
+Matrix multiplication and the Moyal product are used together. Ordinary traceless matrices do not close under the resulting gauge bracket. With $T=\operatorname{diag}(1,-1)$,
+\begin{equation}
+ [ZT,WT]_\star=\epsilon T^2=\epsilon I.
+ \label{eq:xii11:closure}
+\end{equation}
+The result has a central component, so an ordinary $\mathfrak{sl}_2$ restriction is inconsistent with these gauge parameters. This is a different reason for retaining $\mathfrak{gl}_N$ from the scalar issue in the four-dimensional exact $R$ example.
+
+With compact support or sufficient falloff to justify integration by parts, the action is
+\begin{equation}
+ S_5=\frac1\delta\int\Omega_2\wedge\Tr\left(\frac12 A D_5A
+                          +\frac13 A\star A\star A\right).
+ \label{eq:xii11:S5}
+\end{equation}
+The loop parameter is $\delta$, distinct from both $\epsilon$ and $\hbar$. The integral of a star product is cyclic under the same support assumptions, because derivative terms can be integrated by parts. Since $D_5$ is a derivation,
+\begin{equation}
+ \delta S_5=\frac1\delta\int\Omega_2\wedge\Tr
+ \left(\delta A\star(D_5A+A\star A)\right)
+ +\hbox{boundary terms}.
+\end{equation}
+Gauge transformations use the star commutator. Even at rank one the equation is nonlinear because the scalar coefficient functions need not star commute. The common Chern--Simons form has thus survived a change of associative algebra; the physical dimensions and deformation parameters have changed with it.
+
+\section{What the twisted M-theory origin supplies}
+
+A proposed string or M-theory origin should identify the background, the protected operation, and the resulting field theory. In the source considered here these steps have different logical strength. First there is a complex supergravity construction. Given a $G_2$-holonomy seven-manifold with a circle isometry preserving its $G_2$ structure and a hyperk\"ahler four-manifold, the source constructs an $\Omega$ background whose generalized Killing spinor squares to $\epsilon V$. Its three-form includes $V^\flat\wedge\omega^{(0,2)}$. This is a supergravity result used as an input here; we do not reproduce its eleven-dimensional field-equation calculation.
+
+The protected identification on $TN_k\times\mathbb R^3\times\mathbb C^2$ is a further proposed step. In the source's convention it leads to the $\mathfrak{gl}_{k+1}$ version of \eqref{eq:xii11:S5}. The reasoning changes the Taub--NUT radius by a $Q$-exact deformation within a specified background family, including the normalization of the supercharge and $C$ field. At small radius it uses a type IIA description with D6-branes, a conjectural twisted type IIA supergravity input, the noncommutativity induced by a $B$ field, and $\Omega$ localization from seven to five dimensions. Each of these operations has a role in the proposed physical dictionary. The source also records that an explicit map of the classical solutions was not obtained. Thus the protected identification is a frontier proposal with concrete supporting arguments, rather than a definition of full M-theory.
+
+\begin{figure}[htbp]\centering
+\input{figures/frontier.tex}
+\caption{The upper path reports the source-conditioned twisted-M proposal, including its conjectural twisted IIA input. The lower comparison lists structural features of the two partial-connection theories. It is a comparison, with no derived arrow from the five-dimensional action to the four-dimensional crossing theory. The parameters $\delta$, $\epsilon$, and $\hbar$ remain distinct.}
+\label{fig:xii11:frontier}
+\end{figure}
+
+One supporting result is an obstruction and deformation calculation for quantizing the five-dimensional gauge theory. The precise statement concerns $\mathbb C^2$, uniformly in matrix rank. It requires $\mathbb C^\times$ compatibility, $\mathfrak{sl}_2$ invariance, and holomorphic translation invariance. Antiholomorphic translations are BRST or homotopically trivial, and scaling transforms the deformation parameters as well as the coordinates. Coefficients may contain $\epsilon^{-r}\delta^n$ only for $r\leq n$. The two deformation types are over $\mathbb C[N]$ in the uniform-rank treatment, with rank dependence allowed, and are absorbed into redefinitions of $\epsilon$ and $\delta$. This is not a statement that every fixed-rank quantization has exactly two rank-independent numerical choices.
+
+For example, a term proportional to $\delta\epsilon^{-1}$ is allowed by $r\leq n$, whereas $\delta\epsilon^{-2}$ at the same loop order is outside the stated coefficient class. At order $\delta^2$, the term $\delta^2\epsilon^{-2}$ is allowed. This hierarchy belongs to the formal coefficient ring, not to an estimate that bounds a convergent sum. It gives a concrete meaning to the restriction before any physical limit is considered. Rank dependence is also part of the assertion: a polynomial in $N$ may multiply a permitted deformation. Forgetting that coefficient space would change the quoted theorem.
+
+The two supporting directions answer different questions. The obstruction calculation asks whether a local formal gauge theory can be consistently quantized under specified symmetries. The defect comparison asks whether two constructions produce the same protected algebra in a stable tree-level regime. Neither calculation by itself reconstructs all spacetime observables. Together they make the protected proposal calculable in two ways, while leaving its stronger finite-rank and quantum identifications open.
+
+The coefficient restriction explains an important limit. A formal expansion in $\delta$ can involve negative powers of $\epsilon$, so putting $\epsilon=0$ at fixed nonzero $\delta$ is not an allowed specialization of the theorem. A heuristic hierarchy $|\delta|\ll|\epsilon|\ll1$ does not prove analytic convergence. The proof also leaves the modified infinity boundary condition on $S^1\times\mathbb P^1\times\mathbb C$ outside its scope. It cannot establish the nonzero-$\delta$ holographic conjecture that uses that boundary problem. We quote this quantization theorem with its hypotheses; we do not reproduce its BV cohomology calculation.
+
+A second quantitative comparison concerns protected M5-defect algebras at $\delta=0$. One side is the stable $GL(N+M|M)$-invariant free-field algebra as $M\to\infty$ at fixed super-rank $N$. The other is a tree-level boundary algebra. In the source both give the algebra denoted $W_{k+1+\infty}$ with central parameter $N$. This comparison checks a protected algebra in a stable, tree-level regime. It does not identify the finite-$N$, nonzero-$\delta$ theories. The proposed nonzero-$\delta$ Yangian identification remains conjectural. Nor do the quantization calculation and the defect comparison count as two independent constructions of full M-theory; they test different controlled consequences of the proposed sector.
+
+The relation to the first half of this chapter is therefore a precise structural comparison. Both theories use three partial-connection components, a holomorphic volume form that completes the Chern--Simons density, and an associative algebra governing operations on defects. The four-dimensional theory has two topological directions and one complex direction; the five-dimensional theory has one topological direction and two complex directions with a Moyal product. To assert an actual reduction between them would require a specified geometry, boundary conditions, parameter map, surviving field content, and a derivation of the reduced action and defect observables. Those ingredients have not been supplied by the comparison. The explicit rational crossing remains a useful calculation without that extra arrow.
+
+The chapter's output is a method for turning position into a spectral parameter and for testing the resulting algebra. Normalize the contact term before integrating the crossing, separate color identities from spectral identities, and distinguish exact fundamental examples from general quantum representation claims. The twisted-M proposal then shows how a related partial-connection theory can enter a protected string-theoretic construction, while leaving its genuinely stronger claims visible as future physical questions.
+
+\input{reading_guide.tex}
+
+\section*{Written exercises}
+
+The separate question sheet contains seven problems on variation and poles, propagator normalization, two crossing integrals, invariant tensors, quantum matrices, the Moyal product, and the twisted-M premises. Work the mathematical problems before consulting the separate worked solutions. The questions use the orientations, traces and formal parameters of this chapter. In particular, keep $\epsilon$, $\delta$ and $\hbar$ distinct.
+
+\section*{Sources and scope}
+
+The rational partial-connection action, boundary variation, normalized gauge kernel, two crossing integrations, invariant-tensor CYBE, exact fundamental $GL_N$ matrix, scalar normalization and explicit $SL_N$ truncation obstruction are bounded mathematical statements conditional on the specified formal gauge theory \ec{MATH}. The constant-bivector Moyal product and its gauge-action variation are mathematical statements with the stated support conditions \ec{MATH}. The complex $\Omega$ background is an imported supergravity result \ec{SUGRA}; the protected twisted-M identification remains source-bound \ec{CONJ+}. The quantization theorem and stable/tree-level algebra comparison are quoted in their stated domains \ec{MATH}.
+
+The four-dimensional source is \textcite{CostelloWittenYamazaki2017}, arXiv version 2. The action and pole geometry are in section 3.1--3.2, printed pages 11--16; the propagator and crossing are in (4.4)--(4.14), printed pages 31--32. Scalar ambiguity and framing are in sections 3.5--3.6 and 6, with line anomalies in section 8. The local denominator, factor-of-two and cancellation-sign hazards discussed above are reading diagnoses, not published errata. The five-dimensional source is \textcite{Costello2016Omega}, version 1. Its theorem 1.0.1 gives the complex background; proposition 1.2.1 reports the protected origin; theorem 9.0.3, printed page 41 and appendix, states the quantization result. Propositions 15.3.1 and 17.3.1, printed pages 74 and 89, supply the stable free-field and tree-level boundary comparisons. Section 18, printed pages 95--96, identifies the modified-boundary limitation.
+
+The four-dimensional calculation uses Euclidean coordinates, the fundamental trace and the partial connection specified above. The ordinary three-dimensional integer level plays no role. The all-rank identities follow from the displayed algebra. The four- and five-dimensional constructions use separate physical inputs, and no reduction from one to the other is derived here.

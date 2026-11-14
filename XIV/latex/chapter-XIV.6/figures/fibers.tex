@@ -1,0 +1,20 @@
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small,>=Stealth]
+ \node[font=\small\bfseries] at (2.1,1.65) {$C_1$: a wrapped component};
+ \node[font=\small\bfseries] at (7.65,1.65) {$C_2$: two point intersections};
+ \foreach \left/\right/\la/\lb in {.85/3.35/{C_s}/{C_r},6.4/8.9/{C_F}/{C_G}}{
+  \node[circle,draw,minimum size=.78cm] (a) at (\left,0) {$\la$};
+  \node[circle,draw,minimum size=.78cm] (b) at (\right,0) {$\lb$};
+  \draw (a) to[bend left=31] (b);
+  \draw (a) to[bend right=31] (b);
+ }
+ \draw[RoyalBlue,thick] (.85,0) circle (.49cm);
+ \fill (.85,.39) circle (1.8pt) node[above=5pt] {$Z$};
+ \node[below,text=RoyalBlue] at (.85,-.54) {$S$ contains $C_s$};
+ \node[below] at (3.35,-.5) {$\sigma\cdot C_r=+2$};
+ \node[below] at (.85,-.99) {$\sigma\cdot C_s=-2$};
+ \fill[RoyalBlue] (6.4,.39) circle (1.8pt) node[above=3pt] {$S$};
+ \fill (8.9,.39) circle (1.8pt) node[above=3pt] {$Z$};
+ \node[below] at (6.4,-.5) {$\sigma\cdot C_F=+1$};
+ \node[below] at (8.9,-.5) {$\sigma\cdot C_G=-1$};
+ \draw[gray!60] (4.85,-.99)--(4.85,1.42);
+\end{tikzpicture}

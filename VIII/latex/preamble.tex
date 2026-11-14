@@ -1,0 +1,53 @@
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{dsfont}   % \mathds{1}: identity element/matrix (distinct from \mathbf{n} irreps)
+\usepackage{mathtools}
+\usepackage{array}    % >{\raggedright\arraybackslash}p{} columns for wrapped table cells
+\usepackage{booktabs}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[hidelinks]{hyperref}
+\usepackage{microtype}
+
+\providecommand{\sqftbibbackend}{biber}
+\usepackage[backend=\sqftbibbackend,style=authoryear,maxcitenames=2,giveninits=true,
+  doi=true,eprint=true,isbn=false,url=false,dashed=false]{biblatex}
+\addbibresource{references.bib}
+
+\newcommand{\ec}[1]{%
+  \,\textcolor{RoyalBlue}{\textsf{\footnotesize[#1]}}}
+
+
+\theoremstyle{definition}
+\newtheorem{principle}{Principle}[chapter]
+
+\newenvironment{provenance}{%
+  \par\smallskip\noindent\textcolor{gray}{\rule{\linewidth}{0.4pt}}\par
+  \nopagebreak\footnotesize\textsf{\textcolor{RoyalBlue}{Status \& sources.}}\ }%
+  {\par\smallskip}
+
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,decorations.markings,calc}
+\tikzset{
+  gaugenode/.style={circle,draw,thick,minimum size=8mm,inner sep=1pt},
+  flavnode/.style={rectangle,draw,thick,minimum size=8mm,inner sep=1pt},
+  bifund/.style={-{Stealth[length=2mm]},thick},
+}
+
+\usepackage{framed}
+\newenvironment{keybox}[1]{%
+  \par\smallskip\noindent\begin{minipage}{\linewidth}%
+  \begin{framed}\small\noindent\textsf{\textbf{#1}}\par\nopagebreak\smallskip}%
+  {\end{framed}\end{minipage}\par\smallskip}
+
+\makeatletter
+\newif\if@sqftoptsec
+\newcommand{\optionalsection}[2][\@empty]{%
+  \@sqftoptsectrue
+  \ifx\@empty#1\section{#2}\else\section[#1]{#2}\fi
+  \@sqftoptsecfalse}
+\renewcommand{\@seccntformat}[1]{%
+  \if@sqftoptsec\textsuperscript{$\ast$}\fi\csname the#1\endcsname\quad}
+\makeatother
+
+\usepackage{fancyhdr}

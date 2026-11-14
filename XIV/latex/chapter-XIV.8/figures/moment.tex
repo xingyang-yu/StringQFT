@@ -1,0 +1,22 @@
+\begin{tikzpicture}[x=0.77cm,y=0.13cm,>=Latex]
+ \draw[->] (-2.35,0)--(2.55,0) node[right,font=\small] {$m$};
+ \draw[->] (0,-15)--(0,16) node[above,font=\small] {$t^2D/3$};
+ \draw[RoyalBlue,thick] (-2.1,-14.7)--(2.1,14.7);
+ \draw[BrickRed,thick,dashed] (-2.1,-12.6)--(2.1,12.6);
+ \foreach \m in {-2,-1,0,1,2}{
+   \fill[RoyalBlue] (\m,{7*\m}) circle[radius=1.35pt];
+   \draw[BrickRed] (\m,{6*\m}) circle[radius=1.35pt];
+ }
+ \node[font=\scriptsize,anchor=north west] at (1.1,-4) {solid: $14H$};
+ \node[font=\scriptsize,anchor=north west] at (1.1,-8) {dashed: $12H$};
+ \begin{scope}[xshift=5.7cm,yshift=-1.6cm]
+  \draw[->] (-2.35,0)--(2.55,0) node[right,font=\small] {$m$};
+  \draw[->] (0,0)--(0,32) node[above,font=\small] {$2t^6V_D/9$};
+  \draw[RoyalBlue,thick,domain=-2.05:2.05,samples=40] plot (\x,{7*\x*\x});
+  \draw[BrickRed,thick,dashed,domain=-2.05:2.05,samples=40] plot (\x,{6*\x*\x});
+  \foreach \m in {-2,-1,0,1,2}{
+   \fill[RoyalBlue] (\m,{7*\m*\m}) circle[radius=1.35pt];
+   \draw[BrickRed] (\m,{6*\m*\m}) circle[radius=1.35pt];
+  }
+ \end{scope}
+\end{tikzpicture}

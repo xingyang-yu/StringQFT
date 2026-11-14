@@ -1,0 +1,1133 @@
+\chapter{Duality cascades and conifold deformation}
+\label{ch:VI8-cascades}
+
+\section{From the static brane to its dynamics}
+\label{sec:VI8-intro}
+
+Every chapter of this volume so far has placed a \emph{regular} brane. A stack of $N$
+D3-branes at a toric Calabi--Yau singularity carries the same rank at every gauge node. That rank
+is $N_i = N\dim R_i$ for the orbifolds of Volume~VI, and $N_i = N$ at each face of a brane
+tiling here. The regular brane is the mobile one, the one whose mesonic moduli space
+reconstructs the transverse cone, and its equal-rank quiver satisfies the inherited nonabelian rank-balance
+equation for every $N$. The whole construction, geometry to quiver to dimer to moduli
+space, was built on it.
+
+This chapter turns the static construction into dynamics by relaxing exactly one
+assumption: the ranks need not be equal. An allowed \emph{unequal}-rank assignment of the same
+quiver records fractional-brane charge and can set the gauge theory in motion.
+The anomaly constraint and the physical brane dictionary determine which assignments
+can enter this description. The two gauge couplings of the conifold quiver, tied together at the
+symmetric Klebanov--Witten point of Chapter~1, come unstuck when the ranks differ; one
+node runs to strong coupling, and a useful description of the same infrared physics is obtained by
+trading it for its Seiberg dual. That is the square move of Chapter~7, the single
+combinatorial step that replaces one dimer of a toric singularity by another. Run once, it
+is a duality. Run again and again as the couplings flow, it is a \emph{duality cascade}: a
+staircase of Seiberg dualities whose ranks step down by a fixed amount at each landing.
+
+For the specified confining conifold branch with $N=kM$, $k\geq1$ and $M\geq2$,
+the cascade has a finite stopping stage.
+Its relation to the deformed geometry is the physical identification developed in this chapter. At the bottom the effective rank reaches the scale where the gauge
+theory confines, and the geometry responds: the conifold \emph{deforms}, its singular tip
+replaced by a three-sphere of finite size. Confinement and chiral-symmetry breaking are
+named by reading that deformed geometry, and the deformation parameter is fixed in scale by
+the gaugino condensate. This is the Klebanov--Strassler theory, and it is the destination of
+the forward references that the conifold chapter left open.
+
+The calculation begins with the anomaly-free rank lattice and the flavor count at a
+strongly coupled node. These determine candidate ranks, but they do not determine a vacuum.
+For the conifold we use the Klebanov--Strassler physical description to connect the repeated
+rank step to confinement and a deformed geometry. The fractional-brane types and the
+logarithmically running supergravity charge are additional physical inputs. We will separate
+these inputs from the finite calculations that make their consequences explicit. The warped
+metric, flux solution, and glueball, baryon, and Kaluza--Klein spectra belong to Part~III.
+
+\begin{keybox}{Take-home message of this chapter}
+A regular brane has equal node ranks $N_i=N$. The anomaly-free fractional-rank
+classes form $\ker_{\mathbb Z}(a-a^{\mathsf T})/\mathbb Z(1,\ldots,1)$.
+For the conifold, one primitive class gives ranks $(N+M,N)$. When the Seiberg description
+applies, the flavor count $N_f=2N$ yields $(N,M)\mapsto(N-M,M)$.
+For $N=kM$ with $k\geq1$ and $M\geq2$, this arithmetic stops at $(2M,M)$, where the physical quantum constraint
+and the choice of confining branch replace the ordinary rank step. The Klebanov--Strassler
+identification relates that branch to the deformed conifold and its finite $S^3$.
+
+\end{keybox}
+
+The plan: the fractional brane as an anomaly-free rank deformation, with the anomaly-free
+condition derived and counted (\S\ref{sec:VI8-fractional}); the three geometric types,
+deformation, $\mathcal{N}{=}2$, and dynamical-supersymmetry-breaking, classified by the
+wrapped cycle (\S\ref{sec:VI8-types}); the duality cascade as iterated Seiberg duality, with
+the conifold rank step computed and its leading-log running stated (\S\ref{sec:VI8-cascade}); the
+deformed-conifold infrared, confinement and chiral-symmetry breaking identified by the
+geometry, with the deformation set apart from the resolution (\S\ref{sec:VI8-deformed}); the
+cascade for a general toric singularity, named and given its dimer-move picture
+(\S\ref{sec:VI8-general}); and a closing map of what was computed and what is deferred
+(\S\ref{sec:VI8-gap}).
+
+\section[The fractional brane as a rank deformation]{The fractional brane as an anomaly-free rank deformation}
+\label{sec:VI8-fractional}
+
+A quiver gauge theory with gauge group $\prod_i U(N_i)$ is specified, beyond its arrows and
+superpotential, by its rank vector $N = (N_1,\dots,N_G)$. The construction outputs the
+regular brane, the equal ranks
+\begin{equation}
+\label{eq:VI8-regular}
+N_i = N \qquad (\text{all }i),
+\end{equation}
+for a tiling with $G$ faces. A \emph{fractional brane} is a different choice of rank vector,
+an integer deviation from \eqref{eq:VI8-regular}. Not every deviation is allowed: an unequal
+assignment generically suffers a gauge anomaly, and the consistency condition that survives
+is the nonabelian condition used in Volume~V.
+
+\medskip\noindent\textbf{The anomaly-free condition.}\enspace
+Record the quiver by its adjacency matrix, $a_{ij}$ the number of arrows from node $i$ to
+node $j$. A chiral bifundamental on the arrow $i\to j$ is a fundamental of $SU(N_i)$ and an
+antifundamental of $SU(N_j)$. The cubic gauge anomaly of the factor $SU(N_i)$ counts the
+chiral fermions in its fundamental against those in its antifundamental, each weighted by the
+rank of the node at the other end of the arrow,
+\begin{equation}
+\label{eq:VI8-anomaly}
+\mathcal{A}\bigl(SU(N_i)\bigr) \;\propto\;
+\sum_j a_{ij} N_j \;-\; \sum_j a_{ji} N_j
+\;=\; \bigl[(a - a^{\mathsf T})\,N\bigr]_i,
+\end{equation}
+the first sum the outgoing arrows (fundamentals of node $i$, multiplicity $N_j$) and the
+second the incoming arrows (antifundamentals). For occupied $SU(N_i)$ nodes with $N_i\geq3$, no fundamental flavor sectors, and only
+bifundamental or adjoint chiral matter, this perturbative cubic anomaly vanishes precisely when the rank vector lies in the kernel of the \emph{antisymmetric} part of the
+adjacency,
+\begin{equation}
+\label{eq:VI8-kernel}
+(a - a^{\mathsf T})\,N = 0.
+\end{equation}
+The regular brane \eqref{eq:VI8-regular} is the all-ones vector $N = (1,\dots,1)$ times $N$;
+it always solves \eqref{eq:VI8-kernel}, because $\sum_j (a_{ij}-a_{ji})$ is the net number of
+arrows at node $i$, which vanishes for the balanced quivers that the dimer construction
+produces (each node has equal incoming and outgoing arrows, the toric condition). The
+anomaly-free \emph{fractional} branes are the \emph{other} integer solutions of
+\eqref{eq:VI8-kernel}. Counting them is a kernel dimension:
+\begin{equation}
+\label{eq:VI8-count}
+\#\{\text{independent fractional-brane directions}\}
+= \dim\ker(a - a^{\mathsf T}) - 1,
+\end{equation}
+where the dimension is taken over $\mathbb Q$. More precisely, put
+$K=\ker_{\mathbb Z}(a-a^{\mathsf T})$ and $r=(1,\ldots,1)$. The fractional-rank lattice is
+$K/\mathbb Zr$. The vector $r$ is primitive in $K$: if $kv=nr$ for an integer vector $v$,
+then all components of $v$ are the same integer. Thus the quotient has no torsion and its
+rank is the right-hand side of \eqref{eq:VI8-count}. Physical ranks must also be nonnegative.
+This lattice condition alone does not enforce stability, the full string charge constraints,
+or the existence of a supersymmetric vacuum. For rank-one, rank-two, or absent nodes, we
+use it as the inherited rank constraint, rather than an equivalence with all gauge anomalies;
+abelian and global anomalies require separate analysis.
+
+Throughout this chapter \emph{fractional brane} means an anomaly-free rank deformation of the
+local four-dimensional quiver, a solution of \eqref{eq:VI8-kernel} other than the regular
+direction. This is narrower than the existence of a fractional-brane \emph{charge} in the
+stringy charge lattice, the orbifold / irrep sense of Volume~VI, in which $\mathbb{C}^3/\mathbb{Z}_3$
+certainly carries fractional-brane charges. A rank vector with $(a-a^{\mathsf T})N\neq0$ may still
+label a charge sector in a compact or flavour-completed setup; it is just not, by itself, a
+consistent isolated local gauge theory.
+
+The kernel of an antisymmetric integer matrix is computed by exact integer linear algebra,
+and the fractional-brane direction records part of a fractional D-brane charge in
+the local charge lattice of the singularity. In the ALE examples of Volume~VI that charge lattice
+was visible as $H_0\oplus H_2$, the point charge plus the wrapped two-cycles. The regular brane
+was the marks-weighted combination, carrying \emph{pure} $H_0$. For a toric Calabi--Yau threefold
+the charge lives more naturally in the local K-theory / even-cohomology data, and it may carry
+higher even-dimensional ($H_4$, i.e.\ D7) components. So it is \emph{not} simply $H_0\oplus H_2$ in
+general. The conifold is the clean case: its fractional brane is a D5-brane wrapping the
+vanishing two-sphere of the small resolution, the familiar $H_2$ charge. What the quiver anomaly
+calculation \eqref{eq:VI8-kernel} sees is the part of that charge data the rank vector records. The
+rank-deviation and the wrapped charge are the same object seen from the gauge theory and the
+geometry. But for a general toric cone the full charge is richer than the $H_0\oplus H_2$ of the
+ALE case.
+
+\medskip\noindent\textbf{The three fixtures.}\enspace
+Work the condition on the volume's three running examples. Table~\ref{tab:VI8-kernel}
+collects the adjacencies, their antisymmetric parts, and the resulting counts.
+
+\begin{table}[ht]
+\centering
+\small
+\setlength{\tabcolsep}{6pt}
+\renewcommand{\arraystretch}{1.5}
+\begin{tabular}{lccc}
+\toprule
+singularity & $G$ & $a - a^{\mathsf T}$ & fractional directions \\
+\midrule
+$\mathbb{C}^3$ & $1$ & $(0)$ & $0$ \\
+conifold & $2$ & $\begin{psmallmatrix} 0 & 0 \\ 0 & 0 \end{psmallmatrix}$ & $1$ \\
+$dP_0 = \mathbb{C}^3/\mathbb{Z}_3$ & $3$ &
+  $\begin{psmallmatrix} 0 & 3 & -3 \\ -3 & 0 & 3 \\ 3 & -3 & 0 \end{psmallmatrix}$ & $0$ \\
+\bottomrule
+\end{tabular}
+\caption{The anomaly-free fractional rank-deformation count for the three fixtures, from
+$\dim\ker(a-a^{\mathsf T})-1$. $\mathbb{C}^3$ has one node and no rank-deformation direction. The
+conifold has $a-a^{\mathsf T}=0$, so its kernel is all of $\mathbb{Z}^2$ and there is exactly
+one fractional direction beyond the regular one. $dP_0$ has a rank-two antisymmetric
+adjacency, so its kernel is the regular direction alone: \emph{no} anomaly-free rank-deformation
+direction.}
+\label{tab:VI8-kernel}
+\end{table}
+
+\emph{$\mathbb{C}^3$.} One gauge node, no arrows between distinct nodes, $a=a^{\mathsf T}=(0)$.
+The kernel is one-dimensional and is the regular direction; there is no fractional rank
+deformation, as there is no cycle to wrap.
+
+\emph{The conifold.} The Klebanov--Witten quiver has two nodes with $a_{12}=a_{21}=2$ (the
+two $A_i$ and the two $B_j$), so the adjacency is already symmetric and
+\begin{equation}
+\label{eq:VI8-conifoldkernel}
+a - a^{\mathsf T} = \begin{pmatrix} 0 & 0 \\ 0 & 0 \end{pmatrix},
+\qquad \ker(a - a^{\mathsf T}) = \mathbb{Z}^2,
+\end{equation}
+the full rank lattice. \emph{Every} rank assignment $(N_1,N_2)$ is anomaly-free: the conifold
+quiver satisfies the inherited nonabelian balance at any ranks. The regular direction is $(1,1)$; one independent
+fractional direction remains, the relative shift
+\begin{equation}
+\label{eq:VI8-conifoldfrac}
+(1,0)\pmod{\mathbb Z(1,1)}, \qquad\qquad (N_1,N_2) = (N+M,\,N),
+\end{equation}
+$M$ primitive fractional charges on top of $N$ regular ones. Indeed, the homomorphism
+$(a,b)\mapsto a-b$ has kernel $\mathbb Z(1,1)$ and maps $(1,0)$ to one. The allowed
+vector $(1,-1)$ maps to two, so it cannot replace $(1,0)$ as an integral quotient generator.
+This is the single fractional class of the
+conifold, and it is the brane that drives the Klebanov--Strassler cascade.
+
+\emph{$dP_0$.} The directed-McKay quiver of $\mathbb{C}^3/\mathbb{Z}_3$ has three nodes with
+$a_{ij} = 3\,\delta_{j,\,i+1}$ (three arrows from each node to the next, cyclically), the
+chiral, oriented quiver of Volume~V. Its antisymmetric adjacency is the circulant
+\begin{equation}
+\label{eq:VI8-dP0kernel}
+a - a^{\mathsf T} =
+\begin{pmatrix} 0 & 3 & -3 \\ -3 & 0 & 3 \\ 3 & -3 & 0 \end{pmatrix},
+\end{equation}
+whose rank is two, not three; the unique zero eigenvector is the all-ones direction
+$(1,1,1)$. The kernel is the regular brane \emph{alone}, one-dimensional, so by
+\eqref{eq:VI8-count} the number of independent fractional-brane directions is
+$\dim\ker(a-a^{\mathsf T})-1 = 1-1 = 0$. \emph{The $dP_0$ singularity admits no anomaly-free
+fractional-brane rank deformation of the isolated local four-dimensional quiver}, without adding
+extra sectors or tadpole cancellation. Any rank shift away from the regular vector violates the inherited balance equation;
+when all occupied nodes have rank at least three it turns on a perturbative cubic gauge anomaly.
+
+This last result is worth pausing on, because it is the sharpest illustration of what a
+fractional brane is. One might guess that any unequal-rank assignment of a quiver is a
+fractional brane, that fractional ranks are freely adjustable knobs. They are not. A
+fractional brane is a \emph{constrained} object, a vector in a geometry-determined kernel, and
+for $dP_0$ that kernel happens to contain only the regular brane. The reason is chirality: the
+strongly oriented $dP_0$ quiver has so much net arrow flow between nodes that no unequal
+assignment can balance the cubic anomaly. The conifold, with its symmetric two-way arrows, has
+no net flow, so it tolerates any ranks. $dP_0$, maximally chiral, tolerates none. The cascade
+worked examples of this chapter are therefore the conifold (one deformation-type fractional
+brane, the Klebanov--Strassler spine) and the other del Pezzo and
+Sasaki--Einstein cones of \S\ref{sec:VI8-general}, where a nonzero fractional direction does
+exist. $dP_0$ is the cautionary fixture, not a cascading one.
+
+\section{The three types of fractional brane}
+\label{sec:VI8-types}
+
+A nonzero anomaly-free fractional direction exists; the question is what the brane wrapping
+it \emph{does} in the infrared. The answer is not uniform. Following
+Franco--Hanany--Saad--Uranga, an anomaly-free fractional brane falls into one of three types,
+distinguished by the geometry of the cycle it wraps and by the dynamics that geometry
+triggers. The classification is the organizing statement of the chapter's middle, and the
+conifold realizes exactly one of the three; we work a concrete example of each, the suspended
+pinch point for the $\mathcal{N}{=}2$ type and the cone over $dP_1$ for the DSB type.
+
+\medskip\noindent\textbf{What there is to classify.}\enspace
+Before naming the types, fix how many fractional directions there are to classify, because
+the count is itself the kernel computation of \S\ref{sec:VI8-fractional}, read for the two
+fixtures that matter here. The conifold's symmetric two-way adjacency $a_{12}=a_{21}=2$ has
+\begin{equation}
+\label{eq:VI8-conikernel2}
+a - a^{\mathsf T} = \begin{pmatrix} 0 & 0 \\ 0 & 0 \end{pmatrix},
+\qquad
+\ker(a - a^{\mathsf T}) = \mathbb{Z}^2 = \langle (1,1),\,(1,0)\rangle_{\mathbb Z},
+\end{equation}
+so beyond the regular $(1,1)$ there is exactly one primitive fractional class, represented by $(1,0)$: \emph{one}
+brane to classify. The maximally chiral $dP_0$ has instead
+\begin{equation}
+\label{eq:VI8-dP0kernel2}
+a - a^{\mathsf T} =
+\begin{pmatrix} 0 & 3 & -3 \\ -3 & 0 & 3 \\ 3 & -3 & 0 \end{pmatrix},
+\qquad
+\operatorname{rank} = 2, \qquad
+\ker(a - a^{\mathsf T}) = \langle (1,1,1)\rangle,
+\end{equation}
+the regular direction alone: \emph{zero} branes to classify (the cautionary fixture, no
+anomaly-free rank shift exists). Table~\ref{tab:VI8-types} tabulates the count and, for the
+conifold's one direction, the type. The physical classification concerns specified brane configurations and their dynamics.
+It is not a linear labeling of a lattice basis: mixtures of supersymmetric fractional branes
+can have different dynamics. The conifold class supplies the deformation example.
+
+\begin{table}[ht]
+\centering
+\small
+\setlength{\tabcolsep}{7pt}
+\begin{tabular}{lccc}
+\toprule
+singularity & $\dim\ker(a-a^{\mathsf T})$ & fractional directions & type(s) \\
+\midrule
+conifold & $2$ & $1$ (the class $[(1,0)]$) & deformation \\
+$dP_0 = \mathbb{C}^3/\mathbb{Z}_3$ & $1$ & $0$ & none (no rank deformation) \\
+\bottomrule
+\end{tabular}
+\caption{The anomaly-free fractional directions to classify, from $\dim\ker(a-a^{\mathsf T})-1$
+\eqref{eq:VI8-conikernel2}--\eqref{eq:VI8-dP0kernel2}, and their geometric type. The conifold
+has one direction, of \emph{deformation} type (a smoothable $S^3$, confining); $dP_0$ has none,
+so there is nothing to classify. Other toric cones have further directions; their types require the geometry and superpotential.}
+\label{tab:VI8-types}
+\end{table}
+
+The three types, read from the geometry of the cycle each anomaly-free direction wraps, are
+the following.
+
+\begin{enumerate}
+\item \textbf{Deformation type.} The collapsed cycle the brane wraps is one the geometry can
+smooth by a \emph{complex-structure deformation}, opening a finite cycle of one real dimension
+higher (an $S^3$ for the conifold). The gauge theory \emph{confines}, and the deformation is
+the geometric face of confinement. The conifold's fractional brane is the standard example: the
+deformed conifold and the Klebanov--Strassler infrared of \S\ref{sec:VI8-deformed}.
+
+\item \textbf{$\mathcal{N}{=}2$ type.} The brane sits along a \emph{non-isolated} locus of the
+singularity, a line of $\mathbb{C}^2/\mathbb{Z}_n$ singularities rather than an isolated point.
+Along such a line the local geometry has eight supercharges, not four, and the fractional
+brane probes a local $\mathcal{N}{=}2$ sub-sector. Its dynamics opens an
+$\mathcal{N}{=}2$ Coulomb branch, a family of supersymmetric vacua along which the brane can move.
+A noncompact flat direction is not by itself a potential-driven runaway. The contrast that names this type is the supercharge count: $\mathcal{N}{=}1$
+generically, $\mathcal{N}{=}2$ along the non-isolated locus.
+
+\item \textbf{Dynamical-supersymmetry-breaking (DSB) type.} In the examples in this class, the tree superpotential and strong gauge dynamics
+are incompatible with a supersymmetric vacuum at finite field values. An
+Affleck--Dine--Seiberg term can cause a runaway once the relevant baryonic or FI directions
+are allowed to vary. Too few flavors alone does not prove this behavior; pure supersymmetric
+Yang--Mills is a counterexample to that inference. A runaway also does not establish a stable
+nonsupersymmetric ground state. This is the type
+Franco--Hanany--Saad--Uranga identified; the supersymmetry-breaking model-building that uses
+it is a pointer, out of this volume's scope.
+\end{enumerate}
+
+\medskip\noindent\textbf{A worked example of each type.}\enspace
+Each type has a concrete realization. The quiver and geometry identify the candidate
+configuration; its dynamical label uses the physical analysis of that configuration. The deformation type is the conifold itself
+(\S\ref{sec:VI8-cascade}--\S\ref{sec:VI8-deformed}); here are the other two.
+
+\emph{The $\mathcal{N}{=}2$ type: the suspended pinch point.} A toric Calabi--Yau \emph{two}-fold
+$\mathbb{C}^2/\mathbb{Z}_n = A_{n-1}$ has a \emph{one}-dimensional toric diagram, a segment of lattice
+length $n$. Its fingerprint inside a threefold is therefore an \emph{edge} of the toric polygon of
+lattice length greater than one: a boundary lattice point that is \emph{not} a corner marks a
+transverse $\mathbb{C}^2/\mathbb{Z}_n$ line, an embedded $A_{n-1}$ surface running along that edge.
+The conifold and $dP_0$ have none (every boundary point is a corner, the singularity isolated). When
+the \emph{whole} diagram is one thickened segment, $\operatorname{conv}\{(0,0),(n,0),(0,1)\}$, the
+geometry is $\mathbb{C}^2/\mathbb{Z}_n\times\mathbb{C}$, which is globally an $\mathcal{N}{=}2$ theory;
+the representative case is instead an $\mathcal{N}{=}1$ host with \emph{one} long edge. The standard
+example (Franco--Hanany--Saad--Uranga, Section~4) is the suspended pinch point $xy=zw^2$,
+\begin{equation}
+\label{eq:VI8-spptoric}
+\mathrm{SPP}:\quad \operatorname{conv}\{(0,0),(2,0),(1,1),(0,1)\},\qquad 2\,\mathrm{Area}=3\ \text{nodes},
+\end{equation}
+a genuine quadrilateral, not a thickened segment, hence globally $\mathcal{N}{=}1$; its non-corner
+boundary point $(1,0)$, interior to the length-two bottom edge, is one line of $\mathbb{C}^2/\mathbb{Z}_2
+= A_1$ singularities. Its three-node quiver, with the superpotential of Franco--Hanany--Saad--Uranga, has
+the adjacency
+\begin{equation}
+\label{eq:VI8-sppquiver}
+a=\begin{pmatrix}1&1&1\\1&0&1\\1&1&0\end{pmatrix},\qquad a-a^{\mathsf T}=0,
+\end{equation}
+the off-diagonal entries the three bifundamental pairs and the \emph{adjoint} $a_{11}=1$ at node~1.
+The quiver is non-chiral, $a-a^{\mathsf T}=0$, yet the theory is $\mathcal{N}{=}1$. The
+$\mathcal{N}{=}1$ versus $\mathcal{N}{=}2$ distinction is the toric one above, not chirality. Since
+$a-a^{\mathsf T}=0$, the whole rank lattice is anomaly-free, so $n_{\mathrm{frac}}=\dim\ker-1=3-1=2$.
+There are two fractional branes, $(1,0,0)$ and $(0,1,0)$. The $\mathcal{N}{=}2$ one is $(1,0,0)$,
+the node carrying the adjoint $X_{11}$; that adjoint is precisely the modulus that slides the brane
+along the curve of $A_1$ singularities, a supersymmetric $\mathcal{N}{=}2$ Coulomb branch. The other, $(0,1,0)$, is a deformation brane, so the SPP realizes two of the three types
+at once. What the $\mathcal{N}{=}2$ brane sees transversally is the eight-supercharge local model
+$\mathbb{C}^2/\mathbb{Z}_2\times\mathbb{C}=\mathbb{C}^3/\mathbb{Z}_2$, the $A_1$ sub-sector.
+
+The adjoint interpretation can be tested directly in the superpotential. In the arrow
+convention of \eqref{eq:VI8-sppquiver}, take
+\begin{equation}
+\label{eq:VI8-sppW}
+\begin{split}
+W_{\mathrm{SPP}}={}&\operatorname{Tr}(X_{21}X_{12}X_{23}X_{32}
+-X_{32}X_{23}X_{31}X_{13})\\
+&+\operatorname{Tr}(X_{13}X_{31}X_{11}-X_{12}X_{21}X_{11}).
+\end{split}
+\end{equation}
+Every monomial is a closed path. Differentiation with respect to the adjoint gives
+\begin{equation}
+\label{eq:VI8-sppF}
+\partial_{X_{11}}W=X_{13}X_{31}-X_{12}X_{21}=0.
+\end{equation}
+On the isolated rank sector $(M,0,0)$ all bifundamentals are absent and $W$ vanishes.
+The remaining vector and adjoint have the field content of pure $\mathcal N=2$ gauge
+ theory. Their identification with the moving fractional brane also uses its kinetic
+couplings and the local transverse geometry. Indeed, for $f=xy-zw^2$, the equations
+$f=\partial f=0$ give $x=y=w=0$ with $z$ free. Near $z\neq0$ a local rescaling of $w$
+puts the transverse surface in the form $xy=w'^2$, the $A_1$ surface. This distinguishes
+SPP from an arbitrary symmetric adjacency with an adjoint added to it.
+
+\emph{The DSB type: the cone over $dP_1$.} The first del Pezzo cone is isolated like the conifold
+(its toric diagram $\operatorname{conv}\{(1,0),(0,1),(-1,-1),(0,-1)\}$ is all-corner, $2\,\mathrm{Area}=4$
+nodes, and $GL(2,\mathbb{Z})$-distinct from $F_0$), but its complex-structure deformation is
+\emph{obstructed} (Franco--Hanany--Saad--Uranga): it is \emph{not} of deformation type. Its quiver
+(Figure~2 of Franco--Hanany--Saad--Uranga) has the adjacency
+\begin{equation}
+\label{eq:VI8-dp1quiver}
+a=\begin{pmatrix}0&1&1&0\\0&0&2&0\\0&0&0&3\\2&1&0&0\end{pmatrix},\qquad
+\ker(a-a^{\mathsf T})=\big\langle(1,1,1,1),\,(0,3,1,2)\big\rangle,
+\end{equation}
+so beyond the regular brane there is exactly one fractional direction (the $d-3=4-3=1$ count of
+\S\ref{sec:VI8-fractional}), the rank vector $(0,3,1,2)$. The anomaly-free cascade ranks are
+\begin{equation}
+\label{eq:VI8-dp1cascade}
+(N,\,N+3M,\,N+M,\,N+2M)=N\,(1,1,1,1)+M\,(0,3,1,2),
+\end{equation}
+and as the cascade lowers $N$ the smallest node (rank $N$) reaches zero first. To read the
+fractional sector, identify matrix rows and columns $0,1,2,3$ in
+\eqref{eq:VI8-dp1quiver} with source nodes $1,2,3,4$, respectively. At $N=0$ the
+source's cyclic potential (3.1) restricts to its (3.2),
+\begin{equation}
+\label{eq:VI8-dp1W}
+W_{dP_1}^{\mathrm{frac}}=\operatorname{Tr}\!\left[
+X_{42}\left(X_{23}^{1}X_{34}^{2}-X_{23}^{2}X_{34}^{1}\right)\right].
+\end{equation}
+Both terms follow the closed path $4\to2\to3\to4$. Node~$2$ has
+$N_c=3M$ and $N_f=2M$, counted either from the rank-$2M$ node~$4$ through $X_{42}$
+or from the two rank-$M$ arrows $X_{23}^{1,2}$. Thus $N_f<N_c$.
+The flavor inequality permits an ADS term; it does not prove supersymmetry breaking.
+The sourced analysis combines this tree potential with the nonperturbative term and
+finds no supersymmetric vacuum at finite fields in the stated model. With dynamical
+FI or baryonic directions the result is a runaway, rather than a stable
+nonsupersymmetric minimum. The detailed infrared analysis belongs to Part~III.
+
+Table~\ref{tab:VI8-typesdiag} collects the three types as a diagnostic: how each is read off the
+geometry and off the quiver / rank data, and what infrared it drives.
+
+\begin{table}[ht]
+\centering
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{>{\raggedright\arraybackslash}p{1.85cm}>{\raggedright\arraybackslash}p{2.55cm}>{\raggedright\arraybackslash}p{2.85cm}>{\raggedright\arraybackslash}p{1.9cm}c}
+\toprule
+type & geometric signal & dimer / quiver signal & infrared & here \\
+\midrule
+deformation & a complex-structure deformation (finite $S^3$) & rank vector compatible with confinement & confines ($S^3$) & conifold \\
+\midrule
+$\mathcal{N}{=}2$ & a non-isolated $\mathbb{C}^2/\mathbb{Z}_n$ line & the specified $\mathcal{N}{=}2$ sub-sector & Coulomb branch & SPP \\
+\midrule
+DSB & obstructed smoothing in the stated model & incompatible tree and dynamical potentials & runaway with dynamical moduli & $dP_1$ \\
+\bottomrule
+\end{tabular}
+\caption{The three types of anomaly-free fractional brane, read off the geometry of the wrapped
+cycle and off the quiver / rank data, with the infrared behavior of each specified configuration. Each is realized by a worked
+example whose physical label is supplied by the dynamics: the conifold (deformation), the suspended
+pinch point ($\mathcal{N}{=}2$), and the cone over $dP_1$ (DSB). The displayed deformation example
+confines; the $\mathcal{N}{=}2$ and DSB infrared dynamics route to Part~III
+(\S\ref{sec:VI8-gap}).}
+\label{tab:VI8-typesdiag}
+\end{table}
+
+\noindent
+In these examples the deformation type gives the confining branch, the pure
+$\mathcal{N}{=}2$ configuration gives a supersymmetric Coulomb branch, and the DSB
+configuration can run away when the stated moduli are dynamical. The slogan ``a fractional brane triggers
+confinement'' is the conifold special case, not the general rule, and the type must be read
+from the cycle.
+
+\medskip\noindent\textbf{The conifold has only the deformation type.}\enspace
+The conifold's single fractional direction \eqref{eq:VI8-conifoldfrac} is the deformation
+type, and one can see why from the geometry already in hand. The conifold is an
+\emph{isolated} singularity: its only singular point is the tip, and there is no line of
+$\mathbb{C}^2/\mathbb{Z}_n$ singularities for an $\mathcal{N}{=}2$ brane to live on. So the
+$\mathcal{N}{=}2$ type is absent. The collapsed cycle at the tip is the two-cycle of the
+small resolution, and the conifold admits a complex-structure deformation that replaces the
+tip by a three-sphere (the next section); the fractional brane wrapping the vanishing cycle is
+therefore of deformation type. And the resulting gauge theory has a supersymmetric, confining
+vacuum, so the DSB type is absent. The conifold realizes one type, the deformation type, and
+its infrared is confinement. Other toric cones can have several types of fractional brane, including mixtures whose
+dynamics differs from that of either constituent. The conifold is the simplest deformation example.
+
+\begin{keybox}{Three types, read from the cycle}
+\emph{Deformation}: the wrapped cycle smooths by a complex-structure deformation (a finite
+$S^3$); the theory \textbf{confines}. The conifold's brane. \emph{$\mathcal{N}{=}2$}: the
+brane lives on a non-isolated $\mathbb{C}^2/\mathbb{Z}_n$ line (eight supercharges locally);
+an $\mathcal{N}{=}2$ \textbf{Coulomb branch}. \emph{DSB}: a configuration with no finite supersymmetric vacuum in the stated dynamics;
+an Affleck--Dine--Seiberg \textbf{runaway} when the relevant moduli vary. Only the deformation type confines; the type uses both the wrapped geometry and the dynamics of the specified configuration.
+\end{keybox}
+
+\section{The duality cascade}
+\label{sec:VI8-cascade}
+
+Now set the fractional brane in motion. Take the conifold with $N$ regular and $M$ fractional
+branes, the rank vector \eqref{eq:VI8-conifoldfrac}, so the gauge group is
+\begin{equation}
+\label{eq:VI8-cascadegroup}
+U(N+M)_1 \times U(N)_2,
+\end{equation}
+with the four bifundamentals $A_i:1\to2$, $B_j:2\to1$ and the conifold quartic
+\begin{equation}
+\label{eq:VI8-W}
+W = \lambda\,\varepsilon^{ij}\varepsilon^{kl}\operatorname{Tr}\!\bigl(A_i B_k A_j B_l\bigr)
+\end{equation}
+of Chapter~1. Its physical presence is an imported input. Given that quartic and
+$\varepsilon^{12}=1$, expanding the epsilon contractions yields twice the difference
+of the two cyclic quartics. The two ranks differ, and that difference drives the dynamics.
+
+\medskip\noindent\textbf{Why the couplings run apart.}\enspace
+The two gauge couplings are no longer tied. For an $\mathcal{N}{=}1$ gauge factor $SU(N_c)$
+with $N_f$ flavours of anomalous dimension $\gamma$, the NSVZ numerator is
+\begin{equation}
+\label{eq:VI8-nsvz}
+\beta\bigl(SU(N_c)\bigr) \;\propto\; 3N_c - N_f(1-\gamma).
+\end{equation}
+At the symmetric conifold point $\gamma = -\tfrac12$ and $N_f = 2N_c$, and the numerator
+vanishes: both couplings are marginal, the Klebanov--Witten fixed point. Shift the ranks to
+\eqref{eq:VI8-cascadegroup}. Node~$1$, now $SU(N+M)$, still sees $N_f = 2N$ flavours from
+node~$2$, while node~$2$, $SU(N)$, sees $N_f = 2(N+M)$ from node~$1$. With $\gamma=-\tfrac12$
+held to leading order for $M/N\ll1$, the two numerators become
+\begin{equation}
+\label{eq:VI8-betasplit}
+\beta_1 \;\propto\; 3(N+M) - \tfrac32(2N) = 3M,
+\qquad
+\beta_2 \;\propto\; 3N - \tfrac32\,2(N+M) = -3M,
+\end{equation}
+equal and opposite, of order $M$. The inverse squared couplings run linearly in $\ln\mu$ with
+opposite slopes: one node strengthens as the other weakens. Run the theory down in energy and
+the larger-rank node, $SU(N+M)$, becomes strongly coupled first for the usual cascade trajectory. The description in terms of
+\eqref{eq:VI8-cascadegroup} breaks down there, and the theory must be continued.
+
+\medskip\noindent\textbf{The Seiberg step.}\enspace
+The continuation is the Chapter~7 move: Seiberg-dualize the strongly-coupled node. An
+$SU(N_c)$ gauge theory with $N_f$ fundamental flavours is dual to an $SU(N_f - N_c)$ theory
+with the same flavours plus mesons. Apply it to node~$1$, $SU(N+M)$ with $N_f = 2N$:
+\begin{equation}
+\label{eq:VI8-dualrank}
+N_c = N+M, \quad N_f = 2N
+\;\;\Longrightarrow\;\;
+N_f - N_c = 2N - (N+M) = N - M.
+\end{equation}
+Node~$1$ becomes $SU(N-M)$, and the gauge group is now
+\begin{equation}
+\label{eq:VI8-afterstep}
+U(N+M)_1 \times U(N)_2 \;\longrightarrow\; U(N)_2 \times U(N-M)_1,
+\end{equation}
+the same conifold quiver, with ranks $(N, N-M)$ in place of $(N+M, N)$: the higher rank has
+dropped from $N+M$ to $N$, and the lower from $N$ to $N-M$. On the dimer this is a single
+square move, exactly the operation of Chapter~7; the electric quartic becomes a nondegenerate quadratic term for the four magnetic
+mesons, while the magnetic superpotential couples those mesons cubically to dual quarks.
+For nonzero quartic coupling the mesons integrate out, returning the two-node conifold quiver with the same quartic. The net effect on the
+construction data is the rank step
+\begin{equation}
+\label{eq:VI8-rankstep}
+(N+M,\,N) \;\longrightarrow\; (N,\,N-M),
+\end{equation}
+the lower rank decreased by $M$. This ordinary step requires $N>M$; the positive
+magnetic rank condition alone does not determine the coupling trajectory. We use interacting
+$SU$ factors for the strong dynamics. The displayed $U$ groups record the brane ranks;
+abelian factors do not obey this SQCD duality rule unchanged.
+
+\medskip\noindent\textbf{The cascade.}\enspace
+After the step the roles swap: node~$2$ is now the larger and runs to strong coupling, and the
+same move applied to it drops the ranks again by $M$. Iterating, the ranks descend by $M$ at
+each duality step,
+\begin{equation}
+\label{eq:VI8-descent}
+(N+M,\,N) \;\to\; (N,\,N-M) \;\to\; (N-M,\,N-2M) \;\to\; \cdots,
+\end{equation}
+a \emph{duality cascade}: the same conifold theory at every step, with the ranks marching down
+the staircase by $M$ per landing. Figure~\ref{fig:VI8-cascade} draws the descent.
+Equivalently, the \emph{effective number of regular branes} decreases as the energy scale
+drops. The five-form flux that counts the regular D3-charge is not constant in the cascade
+background; it runs logarithmically, and the field-theory interpretation is the running of the
+effective rank,
+\begin{equation}
+\label{eq:VI8-Neff}
+N_{\mathrm{eff}}(\mu) \;\sim\; \frac{3}{2\pi}\,g_s M^2 \,\ln\!\frac{\mu}{\Lambda},
+\end{equation}
+with $g_s$ the string coupling and an additive constant suppressed. This is the
+Klebanov--Tseytlin asymptotic Maxwell D3 charge, with radial scale identified with $\mu$
+to leading logarithmic accuracy. It is not the integer Page charge, whose changes by $M$
+under large $B_2$ gauge transformations describe successive rank frames. The coefficient
+comes from the normalized flux solution, not from $N_f-N_c$. Its supergravity use requires
+small string coupling and small curvature (in particular $g_sM\gg1$ for the smooth throat),
+and the asymptotic logarithm is not an infrared formula at the tip. In this regime, each factor of $e$ in the
+scale changes the continuous charge by $\mathcal{O}(g_sM^2)$ in the effective rank, which is the cascade descent
+\eqref{eq:VI8-descent} read continuously. The number of steps from the ultraviolet down to the
+confinement scale is of order $N/M$, and the cascade is therefore \emph{finite}: it has a
+bottom, reached when the effective rank runs out.
+
+The quantum bottom is explicit for $N=kM$ with $k\geq1$, $M\geq2$, on the
+specified confining branch. The descent \eqref{eq:VI8-descent} then
+reaches the last nontrivial stage
+\begin{equation}
+\label{eq:VI8-bottom}
+SU(2M)\times SU(M),
+\end{equation}
+where the strongly-coupled $SU(2M)$ sees $N_f=2M$ flavours from the $SU(M)$ node, exactly
+$N_f=N_c$. At $N_f=N_c$ the ordinary rank recurrence stops. The SQCD quantum constraint
+is $\det\mathcal M-B\widetilde B=\Lambda_{2M}^{4M}$, not a new rank-zero magnetic
+gauge factor. On the baryonic branch, $\mathcal M=0$ and $B\widetilde B=-\Lambda_{2M}^{4M}$;
+the remaining $SU(M)$ sector confines. The complete branch includes baryonic moduli;
+the $M$ condensate phases below count the confining sector, not all its continuous vacua.
+This quantum constraint and the identification with the deformed geometry are physical
+inputs from the Klebanov--Strassler analysis. This is the gauge-theory origin of the finite $S^3$ of \S\ref{sec:VI8-deformed}. So
+``the rank runs out'' means the regular D3-charge has cascaded away and the remaining
+fractional-brane dynamics confines. It does not mean that all gauge dynamics disappears. The
+bottom is the subject of the next section.
+
+For $N=kM$ with $k\geq1$ and $M\geq2$, precisely $k-1$ ordinary steps reach $(2M,M)$.
+For $N=kM+p$ with $0<p<M$, the same subtraction instead reaches $(M+p,p)$;
+its larger node has $N_f=2p<N_c=M+p$, so the preceding ordinary step cannot be repeated.
+Residual probe sectors and the nonperturbative infrared must then be specified. At $M=0$
+there is no rank descent. At $k=0$ the starting $(M,0)$ is a pure fractional sector,
+not a passage through $(2M,M)$; at $M=1$ the residual $SU(1)$ is trivial. The
+ordinary subtraction applies to positive ranks where its flavor and magnetic-rank
+conditions hold, but this physical bottom requires the stated interacting factors.
+These stopping rules distinguish the exact integer recurrence
+from the large-rank approximation used to estimate the running couplings.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=1.0]
+  \draw[->,thick] (0,0)--(7.3,0) node[right,font=\scriptsize] {decreasing $\ln\mu$};
+  \draw[->,thick] (0,0)--(0,4.6) node[above,font=\scriptsize] {rank in successive frames};
+  \draw[thick,RoyalBlue]
+    (0.3,4.2)--(1.7,4.2)--(1.7,3.4)--(3.1,3.4)--(3.1,2.6)--(4.5,2.6)--(4.5,1.8)
+    --(5.9,1.8)--(5.9,1.0)--(6.6,1.0);
+  \node[font=\scriptsize] at (1.0,4.45) {$N+M$};
+  \node[font=\scriptsize] at (2.4,3.65) {$N$};
+  \node[font=\scriptsize] at (3.8,2.85) {$N-M$};
+  \node[font=\scriptsize] at (5.2,2.05) {$N-2M$};
+  \foreach \x in {1.7,3.1,4.5,5.9}
+    \node[font=\scriptsize,gray] at (\x+0.0,-0.32) {step};
+  \fill[RoyalBlue] (6.6,1.0) circle (1.6pt);
+  \node[font=\scriptsize,align=left] at (6.6,0.55) {deformation\\ ($S^3$)};
+\end{tikzpicture}
+\caption{The duality cascade as a schematic staircase of integer rank frames. Reading
+right (down in energy), each landing represents one permitted Seiberg duality and the
+relabeled larger rank drops by $M$: $N+M \to N \to N-M \to \cdots$
+\eqref{eq:VI8-descent}. Equal drawn widths do not specify the full RG intervals.
+The continuous logarithm \eqref{eq:VI8-Neff} is the asymptotic Maxwell charge,
+a distinct quantity from the Page charge associated with these rank frames. For
+$N=kM$, $k\geq1$, $M\geq2$, the specified confining branch ends at a finite
+$S^3$ (\S\ref{sec:VI8-deformed}).}
+\label{fig:VI8-cascade}
+\end{figure}
+
+The flavor count and the assumed Seiberg prescription give the rank step
+\eqref{eq:VI8-rankstep}. The leading-log charge \eqref{eq:VI8-Neff} additionally uses the
+supergravity flux normalization. These are separate calculations with different regimes. The precise matching of couplings across each Seiberg duality beyond the
+leading order, the scheme-dependence of the running, and the holographic $c$-function profile
+are the precision renormalization-group questions; this chapter carries the leading cascade and
+routes the precision matching to Part~III.
+
+\section{The deformed-conifold infrared}
+\label{sec:VI8-deformed}
+
+The cascade ends, and what it ends in is read off the geometry. As the effective rank runs to
+the bottom of \eqref{eq:VI8-descent}, the gauge theory reaches the scale where the
+strongly-coupled dynamics confines. The geometry's response is a \emph{deformation} of the
+conifold, and this section identifies the confining infrared by that deformation, sets it apart
+from the resolution it must not be confused with, and fixes the deformation parameter in scale.
+
+\medskip\noindent\textbf{Two smoothings of one cone.}\enspace
+The singular conifold $\mathcal{C} = \{xy - zw = 0\}$ has two distinct smooth neighbours, and
+the distinction is the heart of this section. Chapter~1 named them; here they are kept rigidly
+apart, because the cascade ends in one and not the other.
+
+The \emph{small resolution} blows the singular point up to a two-sphere. In the symplectic
+quotient of Chapter~1, turning on the Fayet--Iliopoulos parameter $\zeta>0$ of the relative
+gauge $U(1)$ forces $(A_1,A_2)\neq 0$, so the $A$'s parametrize a $\mathbb{P}^1$ and the tip is
+replaced by that $\mathbb{P}^1 = S^2$,
+\begin{equation}
+\label{eq:VI8-resolution}
+\text{small resolution:}\quad
+\text{tip}\;\to\;\mathbb{P}^1 = S^2 \ (\text{real dimension }2),
+\qquad \mathrm{vol}(S^2)\sim\zeta,
+\end{equation}
+a \emph{K\"ahler} deformation, controlled by the Fayet--Iliopoulos modulus $\zeta$,
+and toric (it is a chamber of the toric data). This is the branch the wrapped fractional branes
+of \S\ref{sec:VI8-fractional} live on.
+
+The \emph{deformation} is a different operation, on the complex structure rather than the
+K\"ahler class. Deform the defining equation,
+\begin{equation}
+\label{eq:VI8-deformed}
+xy - zw = \epsilon^2,
+\qquad\text{equivalently}\qquad
+\sum_{a=1}^{4} z_a^2 = \epsilon^2,
+\end{equation}
+after the linear change of coordinates $x=z_1+iz_2$, $y=z_1-iz_2$, $z=z_3+iz_4$, $w=-(z_3-iz_4)$
+that diagonalizes the quadric. Count the dimension first. The deformed variety is one polynomial
+relation in $\mathbb{C}^4$, so as a complex hypersurface it has
+\begin{equation}
+\label{eq:VI8-dimcount}
+\dim_{\mathbb{C}}\{\textstyle\sum_a z_a^2 = \epsilon^2\}
+= (\text{ambient})-(\text{relations}) = 4 - 1 = 3,
+\end{equation}
+a Calabi--Yau threefold, the same complex dimension as the singular cone. It is now
+\emph{smooth}: for $\epsilon\neq 0$ the gradient
+$\nabla(\sum z_a^2 - \epsilon^2) = 2(z_1,z_2,z_3,z_4)$ vanishes only at the origin, which is no
+longer on the variety ($\sum 0 = 0 \neq \epsilon^2$), so there is no singular point. The minimal
+compact cycle is now a \emph{three-sphere}. Intersect the variety with the real slice
+$\operatorname{Im} z_a = 0$: the real parts satisfy
+\begin{equation}
+\label{eq:VI8-S3eq}
+\sum_{a=1}^{4}(\operatorname{Re} z_a)^2 = \epsilon^2
+\quad(\epsilon\ \text{real}),
+\end{equation}
+a round $S^3$ of coordinate radius $|\epsilon|$ in $\mathbb{R}^4$, the vanishing cycle that shrinks to the
+singular tip as $\epsilon\to0$. So the deformation replaces the tip by a finite three-sphere,
+\begin{equation}
+\label{eq:VI8-S3}
+\text{deformation:}\quad
+\text{tip}\;\to\;S^3 \ (\text{real dimension }3),
+\qquad \text{coordinate radius}=|\epsilon|,
+\end{equation}
+This is a coordinate statement, not a proper radius in the Ricci-flat or warped metric.
+For a complex nonzero $\epsilon$, rotate the coordinates by its phase before taking the real slice.
+The small resolution \eqref{eq:VI8-resolution} instead put an $S^2$ of one real dimension lower:
+the two smoothings differ in the very dimension of the cycle they open, $3$ against $2$. The
+deformation is a \emph{complex-structure} deformation, controlled by the modulus $\epsilon$, and
+\emph{not} toric (a generic complex-structure deformation breaks the torus action that fixes the
+$S^2$ resolution chamber). Table~\ref{tab:VI8-defres} sets the two apart.
+
+\begin{table}[ht]
+\centering
+\small
+\setlength{\tabcolsep}{8pt}
+\begin{tabular}{lcc}
+\toprule
+ & small resolution & deformation \\
+\midrule
+operation & K\"ahler (blow-up) & complex structure \\
+\midrule
+local model & $xy=zw$, $\zeta>0$ & $xy - zw = \epsilon^2$ \\
+\midrule
+finite cycle & $\mathbb{P}^1 = S^2$ & $S^3$ \\
+\midrule
+real dimension & $2$ & $3$ \\
+\midrule
+modulus & Fayet--Iliopoulos $\zeta$ & complex structure $\epsilon$ \\
+\midrule
+toric? & yes (a toric chamber) & no \\
+\midrule
+the cascade IR? & no & \textbf{yes} (confinement) \\
+\bottomrule
+\end{tabular}
+\caption{The two smoothings of the conifold are distinct geometries with distinct infrareds.
+The cascade ends in the \emph{deformation} (the $S^3$, the confining / chiral-symmetry-breaking
+branch), not the resolution. The deformation parameter $\epsilon$ is a complex-structure
+modulus, not a Fayet--Iliopoulos parameter; the two have different real dimensions of the finite
+cycle ($3$ vs $2$) and different toric status.}
+\label{tab:VI8-defres}
+\end{table}
+
+Figure~\ref{fig:VI8-defres} draws the contrast. The two smoothings are exchanged by a
+geometric transition: the cascade does not resolve the singularity, it deforms it, and the
+chapter is careful with the word. The resolution is the FI/K\"ahler branch of the probe quotient; the
+\emph{deformation} is the confining infrared.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=0.95]
+  \begin{scope}[xshift=0cm]
+    \draw[thick] (-0.7,1.0)--(0,0)--(0.7,1.0);
+    \draw[thick] (-0.7,-1.0)--(0,0)--(0.7,-1.0);
+    \fill (0,0) circle (1.8pt);
+    \node[font=\scriptsize] at (0,-1.5) {singular tip};
+    \node[font=\scriptsize] at (0,1.4) {$xy=zw$};
+  \end{scope}
+  \begin{scope}[xshift=4cm]
+    \draw[thick] (-0.7,1.0)--(-0.15,0.15);
+    \draw[thick] (0.7,1.0)--(0.15,0.15);
+    \draw[thick] (-0.7,-1.0)--(-0.15,-0.15);
+    \draw[thick] (0.7,-1.0)--(0.15,-0.15);
+    \draw[thick,RoyalBlue] (0,0) ellipse (0.22 and 0.32);
+    \node[font=\scriptsize,RoyalBlue] at (0,0.7) {$S^2$};
+    \node[font=\scriptsize] at (0,-1.5) {small resolution};
+    \node[font=\scriptsize] at (0,1.4) {$\zeta>0$ (K\"ahler)};
+  \end{scope}
+  \begin{scope}[xshift=8cm]
+    \draw[thick] (-0.7,1.0)--(-0.32,0.30);
+    \draw[thick] (0.7,1.0)--(0.32,0.30);
+    \draw[thick] (-0.7,-1.0)--(-0.32,-0.30);
+    \draw[thick] (0.7,-1.0)--(0.32,-0.30);
+    \draw[thick,RoyalBlue] (0,0) circle (0.34);
+    \draw[thick,RoyalBlue,dashed] (0,0) ellipse (0.34 and 0.13);
+    \node[font=\scriptsize,RoyalBlue] at (0,0.72) {$S^3$};
+    \node[font=\scriptsize] at (0,-1.5) {deformation};
+    \node[font=\scriptsize] at (0,1.4) {$\epsilon\neq0$ (cx.\ str.)};
+  \end{scope}
+\end{tikzpicture}
+\caption{The singular conifold (left) and its two smoothings: the small resolution (middle), a
+K\"ahler blow-up replacing the tip with a two-sphere $S^2 = \mathbb{P}^1$ of area proportional to $\zeta$; and
+the deformation (right), a complex-structure smoothing replacing the tip with a three-sphere
+$S^3$ of coordinate radius $|\epsilon|$. The spheres are drawn schematically (an $S^3$ is suggested by a
+sphere with an equatorial circle); only the dimensions and moduli are exact. The cascade ends in
+the deformation, the confining branch.}
+\label{fig:VI8-defres}
+\end{figure}
+
+\medskip\noindent\textbf{The infrared, identified.}\enspace
+The deformation is the geometric input from which the chapter reads the infrared physics, and it
+reads three things. First, \emph{confinement}: the cascade has run the effective rank down to the
+deformation scale, the gauge theory has no further Seiberg step to take, and the strongly-coupled
+dynamics confines. Second, \emph{chiral-symmetry breaking}: the deformed conifold has a finite
+$S^3$ where the singular cone had none, and the deformation parameter $\epsilon$ is an order
+parameter; the geometric breaking of the would-be symmetry of the tip is the chiral-symmetry
+breaking of the confining gauge theory. Third, the \emph{scale}: the deformation parameter is
+set by the strong-coupling scale through the gaugino condensate,
+\begin{equation}
+\label{eq:VI8-epsLambda}
+\epsilon^2 \;\propto\; \langle\lambda\lambda\rangle
+\;\sim\; \Lambda_{\mathrm{IR}}^3,
+\end{equation}
+the dimension-three condensate of the residual confining sector, with proportionality
+factors depending on coordinate and holomorphic scale conventions. At the conformal
+Klebanov--Witten point the mesons have scaling dimension $3/2$, so the determinant has
+dimension three. Along the cascade that conformal assignment is not an exact running
+engineering dimension; it motivates the matching and does not derive it. The deformed conifold's $S^3$ is finite
+precisely because the gaugino has condensed; $\epsilon\to0$ returns the singular quadric as a geometric limit. At fixed nonzero
+$\Lambda_{\mathrm{IR}}$ this is not a vacuum on the confining branch.
+
+What chiral symmetry breaks can be named precisely. The classical conifold theory has a $U(1)_R$;
+with $M$ fractional branes it is anomalous, and only a discrete $\mathbb{Z}_{2M}$ survives the
+anomaly. The gaugino condensate $\langle\lambda\lambda\rangle$, of R-charge two, breaks this
+$\mathbb{Z}_{2M}$ further to $\mathbb{Z}_2$, leaving
+\begin{equation}
+\label{eq:VI8-Mvacua}
+\mathbb{Z}_{2M}\ \xrightarrow{\ \langle\lambda\lambda\rangle\neq0\ }\ \mathbb{Z}_2,
+\qquad \#\{\text{condensate phases}\}=M,
+\end{equation}
+$M$ inequivalent condensate phases in the confining sector, which geometrically are the phases of the deformation parameter
+$\epsilon^2\sim\Lambda^3$. This is the precise content of chiral-symmetry breaking in the
+deformed-conifold infrared: a discrete chiral $\mathbb{Z}_{2M}$ spontaneously broken to
+$\mathbb{Z}_2$ by the condensate. The discrete-anomaly analysis itself is the
+Klebanov--Strassler field theory, stated here and routed to Part~III.
+
+\begin{keybox}{What the geometry says about the IR}
+On the confining branch described above, the cascade ends at the \textbf{deformation}, $xy-zw=\epsilon^2$, a finite $S^3$. Reading this
+geometry: the gauge theory \textbf{confines}; chiral symmetry is \textbf{broken}, with $\epsilon$
+the order parameter; and the deformation scale is fixed by the gaugino condensate,
+$\epsilon^2\sim\Lambda^3\sim\langle\lambda\lambda\rangle$. The chapter \emph{names} these from
+the deformed geometry. It does \emph{not} construct the Klebanov--Strassler supergravity solution
+(the warped metric, the three- and five-form fluxes) or compute any glueball, baryon, or
+Kaluza--Klein spectrum; those are routed to Part~III (\S\ref{sec:VI8-gap}).
+\end{keybox}
+
+This is the dynamics boundary at its sharpest. The construction \emph{identifies} the infrared:
+it names confinement and chiral-symmetry breaking by reading the deformed geometry, and it fixes
+the deformation parameter's scale by the condensate \eqref{eq:VI8-epsLambda}. The
+Klebanov--Strassler \emph{supergravity solution}, the warped deformed-conifold metric that
+realizes this infrared as a smooth gravity dual, its three-form and five-form fluxes, and the dual
+glueball, baryon, and Kaluza--Klein spectrum, are not constructed here; they are the
+dual-gravity foundations, routed to Part~III. The chapter names the infrared and the deformation
+that produces it, and stops at the boundary of the construction data.
+
+A last point of language, to keep the gravity side honestly routed. In the singular cascade
+background, before the deformation, the running flux produces a naked singularity (the
+Klebanov--Tseytlin singularity). It is the deformation, the smoothing to the finite $S^3$, that
+\emph{removes} that naked singularity; the chapter says ``removed by the deformation'' and not
+``resolved'', reserving ``resolution'' for the K\"ahler $S^2$ branch that is a different geometry
+entirely. The supergravity statement that the warped deformed throat is smooth is the Part~III
+deliverable; here the deformation is named as what cures the singularity, and the gravity-side
+construction is routed.
+
+\section{The cascade for a general toric singularity}
+\label{sec:VI8-general}
+
+The cascade is not special to the conifold. Other toric quivers admit sequences of
+Seiberg descriptions with changing ranks. Existence of an anomaly-free fractional class
+does not by itself choose such a trajectory or its endpoint. Deformation-type branes can
+lead to confining endings; DSB configurations such as $dP_1$ can also have a cascade in
+the ultraviolet, with a different infrared. This
+section names the generalization, gives its dimer-move picture, and defers its richer dynamics.
+
+The structural statement is that a cascade uses successive toric dual descriptions.
+A permitted square move connects neighboring tilings; a sequence of such moves connects
+phases within a demonstrated reachable component of the phase graph. The $F_0$ pair
+below is one actual move. With unequal ranks, a cascade additionally requires a valid
+Seiberg-duality frame at each chosen node and a running-coupling trajectory that reaches
+it. Only then is the cascade a \emph{walk} on the phase graph, with a rank change set by
+the node's flavor count. The conifold is the simplest periodic example: its two-node
+quiver returns at each step while the ranks descend uniformly.
+
+A non-conifold example makes the walk concrete, and it is a worked kernel computation, the same
+one of \S\ref{sec:VI8-fractional} on a four-node quiver. Take $F_0 = \mathbb{P}^1\times\mathbb{P}^1$
+in its phase~I dimer: four nodes on a directed necklace, two arrows between each consecutive pair,
+$a_{01}=a_{12}=a_{23}=a_{30}=2$ (eight bifundamentals in all). Its adjacency and antisymmetric part
+are
+\begin{equation}
+\label{eq:VI8-F0adj}
+a =
+\begin{pmatrix} 0&2&0&0\\ 0&0&2&0\\ 0&0&0&2\\ 2&0&0&0 \end{pmatrix},
+\qquad
+a - a^{\mathsf T} =
+\begin{pmatrix} 0&2&0&-2\\ -2&0&2&0\\ 0&-2&0&2\\ 2&0&-2&0 \end{pmatrix}.
+\end{equation}
+Unlike the maximally chiral $dP_0$, this antisymmetric matrix has rank two, so its kernel is
+\emph{two}-dimensional,
+\begin{equation}
+\label{eq:VI8-F0kernel}
+\ker(a - a^{\mathsf T}) = \big\langle\,(1,0,1,0),\ (0,1,0,1)\,\big\rangle,
+\qquad
+n_{\mathrm{frac}} = \dim\ker - 1 = 2 - 1 = 1,
+\end{equation}
+the regular direction being the sum $(1,1,1,1) = (1,0,1,0)+(0,1,0,1)$ and a primitive fractional
+class represented by $(1,0,1,0)$. The alternating vector $(1,-1,1,-1)$ represents twice
+that class; together with the regular vector it spans an index-two sublattice. So $F_0$ \emph{does} admit one
+anomaly-free fractional brane where $dP_0$ admitted none. Here $F_0$ is used only to exhibit the
+anomaly-free rank direction and the dimer-walk mechanism; its detailed infrared type and cascade
+endpoint are not analyzed in this chapter (the dynamics route to Part~III).
+
+For a symmetric parametrization of an even relative-rank difference, take: the rank vector is
+\begin{equation}
+\label{eq:VI8-F0rank}
+N_{\mathrm{rank}}=N\,(1,1,1,1)+M\,(1,-1,1,-1)=(N+M,\,N-M,\,N+M,\,N-M),
+\end{equation}
+anomaly-free by construction. One Seiberg step makes the descent concrete. Choose couplings for which a higher-rank node becomes strongly coupled. Dualizing node~$0$, which sees $N_f=2(N-M)$ flavours (two outgoing
+arrows to node~$1$ and two incoming arrows from node~$3$, both at rank $N-M$) against $N_c=N+M$ colours, sends it to
+\begin{equation}
+\label{eq:VI8-F0step}
+N_f-N_c=2(N-M)-(N+M)=N-3M,
+\end{equation}
+for $N>3M$, the formal rank step $SU(N+M)\to SU(N-3M)$ at that node, with the square move carrying the quiver to
+phase~II when this duality frame applies. At $N=3M+1$ the magnetic $SU(1)$ is
+trivial, so the subtraction is rank arithmetic rather than a two-factor interacting
+cascade. The chosen $F_0$ node loses $4M$ colors. For comparison, the dualized conifold
+node loses $2M$ colors, although the relabeled lower rank decreases by $M$. Thus one must
+specify both the rank coordinate and the chosen node when comparing steps. A single
+subtraction establishes neither periodicity nor its absence. $F_0$ also has two distinct toric phases
+(the two dimers of Chapter~7), and the square move on the strongly-coupled node carries the
+eight-field phase~I to a twelve-field phase~II,
+\begin{equation}
+\label{eq:VI8-F0phases}
+\text{phase I: } 8 \text{ bifundamentals}
+\;\xrightarrow{\;\text{dimer move}\;}\;
+\text{phase II: } 12 \text{ bifundamentals},
+\end{equation}
+both toric phases of the same $F_0$. This single transition does not establish an alternating two-phase cascade for arbitrary
+couplings and ranks. Further steps require the new flavor counts, superpotential, and RG
+trajectory. The eight-to-twelve field transition is imported from the regular-brane toric
+phase construction; the unequal-rank theory uses its quiver and superpotential, not the
+regular-brane conformal-window equality $N_f=2N_c$. Here we compute only the kernel and
+one possible rank step. The detailed $F_0$ infrared remains outside the chapter.
+
+The general cascade can be richer than the conifold's clean periodic descent, and here the
+chapter names two phenomena and defers their dynamics. The rank steps can \emph{accumulate}: the
+energy intervals between successive Seiberg dualities can shrink geometrically, so that
+infinitely many steps pile up at a finite energy scale, a \emph{duality wall}. The $Y^{p,q}$ Sasaki--Einstein cones supply further cascading examples.
+In particular, the $Y^{p,p-1}$ and $Y^{p,1}$ families have self-similar rank sequences after
+node permutations in the trajectories studied by Herzog--Ejaz--Klebanov. This does not
+establish a universal slowly drifting or quasi-periodic sequence for every $Y^{p,q}$.
+The detailed beta functions, choice of trajectory and possible wall accumulation require
+additional dynamics and are routed to Part~III; the examples also appear in the Chapter~11 atlas. The point this section establishes is structural and not dynamical: when a suitable sequence of Seiberg descriptions exists, its rank changes can be
+computed node by node. The conifold supplies the explicit periodic example; a general
+anomaly-free lattice does not guarantee one.
+
+\section{What has been computed, and what is deferred}
+\label{sec:VI8-gap}
+
+The chapter has turned the static toric construction into dynamics by relaxing the equal-rank
+assumption, and has read the endpoint of that dynamics off the geometry. The finite calculations and their physical inputs fit together as follows. A fractional brane is an anomaly-free deviation from the
+regular rank vector, an integer solution of $(a-a^{\mathsf T})N = 0$
+\eqref{eq:VI8-kernel}, and the number of independent fractional directions is
+$\dim\ker(a-a^{\mathsf T})-1$ \eqref{eq:VI8-count}: one for the conifold, zero for $\mathbb{C}^3$,
+and, the honest result, zero for $dP_0$, whose maximal chirality leaves no room for an
+anomaly-free rank shift. The anomaly-free fractional branes fall into three geometric types,
+deformation, $\mathcal{N}{=}2$, and dynamical-supersymmetry-breaking, classified by the wrapped
+cycle, with only the deformation type confining and the conifold carrying that one type. The
+conifold cascade is the iterated Seiberg-duality move with $N_f = 2N$ at the dualized node, the
+rank step $(N+M,N)\to(N,N-M)$ \eqref{eq:VI8-rankstep}, the descent by $M$ per landing
+\eqref{eq:VI8-descent}, and the sourced asymptotic Maxwell charge $N_{\mathrm{eff}}\sim (3/2\pi)g_s M^2\ln\mu$
+\eqref{eq:VI8-Neff}. The cascade ends in the deformation, $xy-zw=\epsilon^2$, a finite $S^3$
+\eqref{eq:VI8-deformed}--\eqref{eq:VI8-S3}, distinct from the resolution's $S^2$, and from that
+deformed geometry the chapter identifies confinement and chiral-symmetry breaking and imports the holomorphic scale matching
+$\epsilon^2\propto\langle\lambda\lambda\rangle\sim\Lambda_{\mathrm{IR}}^3$ \eqref{eq:VI8-epsLambda}.
+
+A reader leaving the chapter should be able to do the following without looking ahead: write the
+cubic-anomaly condition $(a-a^{\mathsf T})N=0$ and compute the fractional-brane count for a given
+quiver; see that the conifold admits one fractional direction and $dP_0$ none; name the three
+fractional-brane types and say which confines; set up the conifold cascade
+$U(N+M)\times U(N)$, run the Seiberg step to $U(N)\times U(N-M)$ via $N_f=2N$, and iterate the
+descent; and distinguish the deformation ($S^3$, complex structure, $\epsilon$, the confining
+infrared) from the resolution ($S^2$, K\"ahler, $\zeta$).
+
+What has been deferred, and to where, completes the volume's deferral map.
+\begin{itemize}
+\item The Klebanov--Strassler \emph{supergravity solution}, the warped deformed-conifold metric,
+its three-form and five-form fluxes and the logarithmically running five-form flux, and the dual
+glueball, baryon, and Kaluza--Klein spectrum, are Part~III (Klebanov--Strassler dynamics and gravity). The chapter names the
+infrared and the deformation; the dual gravity solution and its spectrum are foundations. This is
+the chapter's primary deferral, the dynamics boundary at its sharpest.
+\item The gaugino-condensation \emph{dynamics} that fixes $\epsilon^2\sim\Lambda^3$, the
+nonperturbative gauge dynamics behind the deformation parameter, is Part~III (Klebanov--Strassler dynamics and gravity). The
+chapter states the scale and the order parameter; the dynamics that produces it is routed.
+\item The precise step-matching of the cascade beyond the leading log, the exact matching of
+couplings across each Seiberg duality, the scheme-dependence, and the holographic $c$-function
+profile, are Part~III. The chapter carries the leading-order cascade.
+\item The Seiberg-duality \emph{move} is Chapter~7's, used here and iterated; the field-theory
+proof of Seiberg duality is Chapter~7's deferral (Part~III), cited.
+\item The $\mathcal{N}{=}2$ and DSB fractional-brane types are named and read off the geometry;
+their detailed dynamics, the $\mathcal{N}{=}2$ Coulomb branch and the DSB
+Affleck--Dine--Seiberg runaway with its supersymmetry-breaking model-building, are routed
+(Part~III and a phenomenology pointer).
+\item The general toric cascade is named with its dimer-move picture; the duality-wall
+accumulation and the specific $Y^{p,q}$ trajectories are routed to Part~III (and revisited
+in the Chapter~11 atlas).
+\item The deformed-conifold and Sasaki--Einstein \emph{geometry} as differential and algebraic
+geometry, the deformation as a complex-structure smoothing and the metric on $T^{1,1}$, is
+conifold geometry (Part~I), cited not constructed.
+\item The leading beta-function estimate requires $M\ll N$; the exact rank subtraction and
+its stopping rule do not require that approximation, and reading
+its moduli as literal transverse geometry carries the $\alpha'$ and $g_s$ probe caveats inherited
+from Volume~VI ; the finite-$N$ and sub-leading questions are routed.
+\end{itemize}
+The lesson to carry out of the chapter is the one in the opening keybox: a sequence of
+permitted dimer moves can supply successive infrared descriptions when a valid duality
+frame and RG trajectory exist. On the specified conifold branch the deformation at
+the cascade bottom identifies confinement. The quiver computes allowed ranks and candidate steps. The physical duality and
+nonperturbative dynamics identify the trajectory and its confining branch. Their geometric
+description connects this construction to the gravity analysis in Part~III.
+
+\section*{Status and sources}
+\addcontentsline{toc}{section}{Status and sources}
+\markboth{Status and sources}{Status and sources}
+{\footnotesize
+\noindent The evidence-code tags (\ec{WS}
+physical-worldsheet derivation in the untwisted string, \ec{MATH} mathematical result with stated hypotheses and proof basis), the
+convention pointers, and the source anchors are collected here, keyed by section.
+The chapter closes Chapters~6--8 of Volume~VII by turning the static toric construction into
+dynamics: the fractional brane as an anomaly-free rank deformation
+(\textcite{Franco:2005zu}), the duality cascade as iterated Seiberg duality
+(\textcite{Klebanov:2000hb}, \textcite{Klebanov:1999rd}, \textcite{Klebanov:2000nc}), and the
+deformed-conifold infrared (\textcite{Klebanov:2000hb}, \textcite{Candelas:1989js}). It reuses
+the gauge/rank data (quiver gauge groups and ranks, $\prod_i U(N_i)$, the fractional brane as a deviation from the
+regular rank vector), the resolution/deformation chambers (resolution and discrete data, the
+Fayet--Iliopoulos $\zeta$ versus the complex-structure $\epsilon$), the adjacency and anomaly
+kernel (McKay multiplicities, fundamental-at-tail arrows, the Chapter~7 result $(a-a^{\mathsf T})N=0$), the conifold quartic
+(superpotential normalization), the dimer move (bipartite tiling conventions, Chapter~7's square move), the toric diagram,
+and the supercharge count (spinor and supersymmetry counting, the $\mathcal{N}{=}2$ type). No new convention is introduced.
+The finite calculations use the stated quiver and cascade data.
+
+\medskip\noindent\textsf{\textcolor{RoyalBlue}{\textbf{\S\ref{sec:VI8-intro}\enspace From the static brane to its dynamics.}}}\enspace
+Framing: the regular brane relaxed to unequal ranks, the cascade as the iterated Chapter~7 move,
+the deformed-conifold endpoint, and the dynamics boundary  drawn at its sharpest. No new
+claim-atom.
+
+\medskip\noindent\textsf{\textcolor{RoyalBlue}{\textbf{\S\ref{sec:VI8-fractional}\enspace The fractional brane as an anomaly-free rank deformation.}}}\enspace
+The cubic gauge anomaly as $[(a-a^{\mathsf T})N]_i$ \eqref{eq:VI8-anomaly}, the anomaly-free
+condition $(a-a^{\mathsf T})N=0$ \eqref{eq:VI8-kernel}, the fractional-direction count
+$\dim\ker(a-a^{\mathsf T})-1$ \eqref{eq:VI8-count}, the wrapped-cycle reading, and the three
+fixtures (Table~\ref{tab:VI8-kernel}): $\mathbb{C}^3$ zero, the conifold one (the primitive class
+$[(1,0)]$, ranks $(N+M,N)$ \eqref{eq:VI8-conifoldfrac}), and $dP_0$ \emph{zero} (the
+rank-two antisymmetric adjacency \eqref{eq:VI8-dP0kernel}; its maximal chirality leaves only the
+regular direction). (physical primary status unassigned here) (quiver gauge groups and ranks, McKay multiplicities, fundamental-at-tail arrows;
+\textcite{Franco:2005zu}, the Volume~VI anomaly result, the Volume~VI charge lattice). Records
+(a fractional brane is a \emph{constrained} anomaly-free rank deformation,
+not an arbitrary rank shift; the $dP_0$ zero-count sharpens it, the stated distinction). the
+fractional-direction counts $\mathbb{C}^3\to0$, conifold $\to1$, $dP_0\to0$; the conifold admits
+$(1,-1)$ as a nonprimitive quotient class and the regular brane is anomaly-free; the $dP_0$ kernel is the regular
+$(1,1,1)$ alone.
+
+\medskip\noindent\textsf{\textcolor{RoyalBlue}{\textbf{\S\ref{sec:VI8-types}\enspace The three types of fractional brane.}}}\enspace
+The classification deformation / $\mathcal{N}{=}2$ / DSB by the wrapped cycle, with a worked
+example of each: the conifold (deformation, isolated and supersymmetric, the chapter spine), the
+suspended pinch point ($\mathcal{N}{=}2$, the Franco--Hanany--Saad--Uranga SPP quiver with the
+fractional brane $(1,0,0)$ on the $A_1$ line and its adjoint Coulomb modulus), and the cone over
+$dP_1$ (DSB, the Franco--Hanany--Saad--Uranga fractional brane $(0,3,1,2)$ and its runaway). Only the deformation
+type confines. (physical primary status unassigned here) (spinor and supersymmetry counting; \textcite{Franco:2005zu}, \textcite{Cachazo:2001sg},
+\textcite{Bertolini:2000dk}). Records (not all fractional branes confine; the
+IR depends on the type). The $\mathcal{N}{=}2$ and DSB dynamics are routed (Part~III / a
+phenomenology pointer). The quiver gives the multiplicities and ranks. The physical types require the stated dynamics.
+
+\medskip\noindent\textsf{\textcolor{RoyalBlue}{\textbf{\S\ref{sec:VI8-cascade}\enspace The duality cascade.}}}\enspace
+The cascade theory $U(N+M)\times U(N)$ with the conifold quartic
+\eqref{eq:VI8-cascadegroup}--\eqref{eq:VI8-W}; the NSVZ split $\beta_1\propto3M$,
+$\beta_2\propto-3M$ \eqref{eq:VI8-nsvz}--\eqref{eq:VI8-betasplit}; the Seiberg dual rank
+$N_f-N_c=2N-(N+M)=N-M$ \eqref{eq:VI8-dualrank}, the rank step $(N+M,N)\to(N,N-M)$
+\eqref{eq:VI8-rankstep}, the descent by $M$ \eqref{eq:VI8-descent} (Figure~\ref{fig:VI8-cascade}),
+and the leading-log asymptotic Maxwell charge $N_{\mathrm{eff}}\sim(3/2\pi)g_s M^2\ln\mu$ \eqref{eq:VI8-Neff}. (physical primary status unassigned here) (quiver gauge groups and ranks, superpotential normalization, bipartite tiling conventions; \textcite{Klebanov:2000hb}, \textcite{Klebanov:1999rd},
+\textcite{Klebanov:2000nc}, the Chapter~7 move). Records (the specified $N=kM$,
+$k\geq1$, $M\geq2$ conifold branch has a finite cascade ending in confinement,
+not an infinite IR tower). The precise step-matching
+beyond the leading log is routed (Part~III). $N_f=2N$ at the dualized node, the
+dual rank $N-M$, the descent $(N+M,N)\to(N,N-M)\to(N-M,N-2M)$, and the leading-log coefficient
+$(3/2\pi)g_s M^2$.
+
+\medskip\noindent\textsf{\textcolor{RoyalBlue}{\textbf{\S\ref{sec:VI8-deformed}\enspace The deformed-conifold infrared.}}}\enspace
+The two smoothings: the small resolution $\mathbb{P}^1=S^2$, K\"ahler, FI $\zeta$, toric
+\eqref{eq:VI8-resolution}; and the deformation $xy-zw=\epsilon^2$, $S^3$, complex structure,
+non-toric \eqref{eq:VI8-deformed}--\eqref{eq:VI8-S3} (Table~\ref{tab:VI8-defres},
+Figure~\ref{fig:VI8-defres}); the infrared identified, confinement and chiral-symmetry breaking
+named via the geometry, the scale $\epsilon^2\sim\Lambda^3\sim\langle\lambda\lambda\rangle$
+\eqref{eq:VI8-epsLambda}; the deformation (not ``resolution'') removing the Klebanov--Tseytlin
+naked singularity. (physical primary status unassigned here) (resolution and discrete data;
+\textcite{Klebanov:2000hb}, \textcite{Candelas:1989js}). Records (the deformed
+and resolved conifold are different IRs; $\epsilon$ is not an FI parameter; refines the stated distinction). The
+KS supergravity solution, its spectrum, and the gaugino-condensation derivation are routed to
+Part~III (Klebanov--Strassler dynamics and gravity); the deformed-conifold geometry is conifold geometry (Part~I).
+Legacy supplied geometry records compare the deformed conifold's $S^3$ (real dim 3) versus the resolution's $S^2$ (real
+dim 2), $\epsilon$ a complex-structure modulus not FI, the deformation non-toric, the deformed
+threefold complex dimension 3, $\epsilon^2\sim\Lambda^3$ a (mass)$^3$. The supergravity
+spectrum is \emph{not} computed.
+
+\medskip\noindent\textsf{\textcolor{RoyalBlue}{\textbf{\S\ref{sec:VI8-general}\enspace The cascade for a general toric singularity.}}}\enspace
+The cascade as a walk through permitted neighboring toric phases within a demonstrated
+reachable component, conditional on duality frames and RG flow; the $F_0$ example (one
+fractional direction, the two phases with eight and twelve fields exchanged by the dimer move, the
+leading rank step); the duality wall and the self-similar $Y^{p,p-1}$ and $Y^{p,1}$ examples named, dynamics
+deferred. (physical primary status unassigned here) (bipartite tiling conventions; \textcite{Franco:2003ja}, \textcite{Herzog:2004tr}, the
+Chapter~7 move). The duality-wall accumulation and the detailed $Y^{p,q}$ trajectories are
+routed (Part~III; the $Y^{p,q}$ atlas is Chapter~11). $F_0$ admits a fractional
+brane (one direction) and the local rank subtraction. The imported regular-brane phase construction
+has one move between the eight- and twelve-field phases. The check does not
+establish that an unequal-rank RG trajectory traverses that edge.
+
+\medskip\noindent\textsf{\textcolor{RoyalBlue}{\textbf{\S\ref{sec:VI8-gap}\enspace What is and is not given.}}}\enspace
+Scope and limitations. the
+chapter builds the anomaly-free fractional-brane count, the three-type classification, the
+conifold cascade with its rank step and leading-log running, and the deformed-conifold infrared
+with confinement, chiral-symmetry breaking, and the deformation scale identified; it routes the
+Klebanov--Strassler supergravity solution and its spectrum to Part~III (Klebanov--Strassler dynamics and gravity), the
+gaugino-condensation dynamics to Part~III (Klebanov--Strassler dynamics and gravity), the precision step-matching to Part~III, the
+Seiberg-duality proof to Chapter~7 / Part~III, the $\mathcal{N}{=}2$ and DSB dynamics and the
+general-cascade duality wall to Part~III, the deformed-conifold geometry to Part~I (conifold geometry), and
+the finite-$N$ / sub-leading questions to Part~III.
+
+\medskip\noindent\textbf{Related constructions.}\enspace
+Anomaly-free fractional ranks lie in $\ker(a-a^{\mathsf T})$. Their cycle interpretations distinguish deformation, $\mathcal N=2$ and dynamical supersymmetry-breaking types. The repeated move of Chapter~7 reduces rank by $M$ per cascade step, with logarithmically running effective rank. In the Klebanov--Strassler example the confining infrared geometry is $xy-zw=\epsilon^2$, with an $S^3$ and $\epsilon^2\sim\Lambda^3$. Part~III discusses the supergravity solution and its spectrum. This toric charge problem extends the wrapped-brane picture developed for $H_0\oplus H_2$ in Volume~VI.
+\medskip\noindent\textbf{Evidence and assumptions.}\enspace
+No calculation in this chapter is a physical-worldsheet derivation in the untwisted string;
+worldvolume anomaly arithmetic does not supply the tag \ec{WS}. The physical primary
+classifications  remain source-based here. Their
+physical inputs are source-supported, while the integral quotient, rank recurrence and
+specified polynomial identities have separate mathematical statements and hypotheses.
+Franco--Hanany--Saad--Uranga \textcite{Franco:2005zu}, Sections~2, 3.1--3.2.3 and~4,
+supply the type distinctions, the $dP_1$ potential (3.1)--(3.2) and DSB analysis,
+the dynamical-modulus qualification of its runaway, and the SPP potential (4.1).
+Klebanov--Strassler \textcite{Klebanov:2000hb}, Section~3 and
+Appendix (114)--(116), supply the cascade and the quantum constraint and branch distinction.
+The coefficient of the asymptotic charge is imported from the normalized flux construction
+of \textcite{Klebanov:2000nc,Klebanov:1999rd,VI8Herzog2001}; no rank subtraction derives it.
+The distinction between Maxwell and Page charge follows \textcite{VI8Marolf2000},
+Sections~3--4; the normalized conifold flux and large $B_2$ transformations are discussed
+in \textcite{VI8Herzog2001}.
+The original calculation files remain unchanged. Their conifold $(1,-1)$ membership check
+does not test whether it generates the integral quotient; it does not. Their dimension and
+type comparisons also do not establish confinement, supersymmetry breaking, or a metric.
+The companion exercises test submitted integral bases, allowed finite cascade sequences,
+and the SPP potential, adjoint equation and singular locus. Remaining displayed formulas
+are tracked as text and retain the evidence and limitations stated here.
+The scale relation uses the confining sector and convention-dependent holomorphic matching;
+the $M$ phases do not count the full continuous baryonic branch. The $\mathcal N=2$ branch
+is a flat direction, not a compulsory runaway. All overview statements in this chapter use
+these same scopes.
+
+}
+
+\section*{References}
+\addcontentsline{toc}{section}{References}
+\markboth{References}{References}
+\printbibliography[heading=none]

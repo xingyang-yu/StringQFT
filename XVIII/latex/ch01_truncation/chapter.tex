@@ -1,0 +1,411 @@
+\chapter{Why topological string field theory truncates to QFT}
+\label{ch:XII1}
+
+A string field has infinitely many oscillator components. A gauge field on a three-manifold has only three local components, but each component is an arbitrary function of position. How can the first description reduce to the second? The distinction between oscillator excitations and spatial dependence is the starting point. Removing excited string oscillators can leave an entire field theory on a brane.
+
+We study open topological A-model strings ending on the zero section of $T^*M$. Here $M$ is a closed oriented Riemannian three-manifold. A flat unitary bundle $E$ supplies Chan--Paton coefficients. The twist and the boundary form complex were introduced in Chapters~V.1 and~V.6. We recall their physical identification, then derive the propagator that makes the reduction useful for interactions. The reader should be able to distinguish a field from its cohomology class, compute a Fourier-mode contraction, and explain why a worldsheet strip can contribute even when its integrand tends to zero at every fixed length.
+
+The construction has a special domain. It uses the open A-model on an exact cotangent target, together with its topological Ward identities and sewing prescription. The cubic algebra of string field theory provides a bridge to the field action. The bridge does not require a treatment of physical superstring field theory. Chapter~2 will develop the Chern--Simons normalization and its observables; here the task is to understand how the field variables, vertices and propagator survive the worldsheet limit.
+
+\section{What is actually being truncated?}
+\label{sec:XII1-spaces}
+
+In the large-$t$ topological limit, the low-lying string wavefunctions depend on bosonic zero modes $q\in M$ and fermionic zero modes $\chi$. Excited oscillators are in their vacuum. The fermionic variables anticommute, so their expansion terminates, while the coefficient functions retain arbitrary $q$ dependence. With the source-local identification $\chi=-dq$, this gives the form complex
+\begin{equation}
+ \mathcal H_{\mathrm{form}}=\Omega^\bullet(M,\operatorname{End}E),
+ \qquad Q=d,\qquad d^2=0.
+ \label{eq:XII1-complex}
+\end{equation}
+Here and below $d$ is the covariant exterior differential of the flat reference connection. Flatness is what makes it a differential. The equality $Q=d$ uses the stated identification of fermionic zero modes; nilpotence alone would not identify the string BRST operator with an exterior derivative.
+
+There are only four possible form degrees on $M$, from zero to three. There are still infinitely many functions in each degree. On the flat torus with coordinates of period $2\pi$ and trivial $E$, a one-form can be written as
+\begin{equation}
+ A(q)=\sum_{n\in\mathbb Z^3}\sum_{j=1}^3
+ A_{j,n}e^{i n\cdot q}\,dq^j,
+ \qquad A_{j,n}\in\operatorname{Mat}_N(\mathbb C).
+ \label{eq:XII1-field}
+\end{equation}
+The absence of oscillator creation operators in this expression has not removed any of the Fourier labels $n$. Smoothness constrains the decay of the coefficients as $|n|$ grows. It does not restrict the sum to $n=0$.
+
+BRST cohomology asks a different question. It identifies closed states modulo exact states. For the scalar trivial-bundle torus, its dimensions are
+\begin{equation}
+ \dim H^p(T^3,\mathbb C)=\binom3p,
+ \qquad p=0,1,2,3.
+ \label{eq:XII1-betti}
+\end{equation}
+For trivial rank-$N$ Chan--Paton coefficients, these dimensions become $N^2\binom3p$. This multiplicity uses the constant matrix basis of $\operatorname{End}E$. An arbitrary flat bundle need not have the same cohomology. Even in the trivial case, $H^1$ describes linearized physical classes rather than all one-forms entering the field action.
+
+Figure~\ref{fig:XII1-spaces} separates the two reductions. The first arrow removes string oscillator excitations using the A-model dynamics. The second passes from forms to harmonic representatives using a metric and Hodge theory. Interactions make this second operation more than a restriction of variables: nonharmonic fields can be internal lines even when external states are harmonic. We therefore need an inverse kinetic operator on the complement of the harmonic space.
+
+\input{figures/spaces.tex}
+
+For a fixed target Laplace eigenvalue $\lambda$, the low-lying worldsheet energy scales as $1/t$. This statement does not cover arbitrarily large $\lambda$ uniformly. Thus the limit is a statement about the sourced low-lying sector, with target modes held fixed during the comparison. Treating $t$ as a spacetime momentum cutoff would obscure precisely the spatial field dependence that remains in~\eqref{eq:XII1-field}.
+
+\section{The propagator remembers nonharmonic fields}
+\label{sec:XII1-hodge}
+
+A propagator must invert the kinetic operator where that inverse exists. On our compact positive Hodge complex, the obstruction is the harmonic subspace. Let $d^*$ be the adjoint of $d$ with respect to the positive $L^2$ inner product, and define
+\begin{equation}
+ \Delta=dd^*+d^*d,\qquad
+ (u,\Delta u)=\|du\|^2+\|d^*u\|^2.
+ \label{eq:XII1-positive}
+\end{equation}
+The inner product includes the Riemannian metric and the Hermitian metric on $\operatorname{End}E$. Unitarity of the flat connection is part of this setup. Both terms on the right are nonnegative. Hence a harmonic form is simultaneously closed and coclosed,
+\begin{equation}
+ \ker\Delta=\ker d\cap\ker d^*.
+ \label{eq:XII1-kernel}
+\end{equation}
+Conversely, a closed and coclosed form is annihilated by $\Delta$ directly from its definition. Positivity therefore gives both directions of the identification.
+
+Compact elliptic Hodge theory supplies the orthogonal projector $P$ onto this kernel and a canonical Green operator $G$. Normalize the latter to vanish on the kernel,
+\begin{equation}
+ G\Delta=\Delta G=1-P,\qquad GP=PG=0.
+ \label{eq:XII1-green}
+\end{equation}
+Writing $G=\Delta^{-1}$ without its domain would lose this normalization. An inverse eigenvalue $1/\lambda$ is meaningful for $\lambda>0$; it is not assigned to a harmonic mode. The existence of $P$ and $G$ is the mathematical input. We can now derive the relation needed for propagation.
+
+On smooth forms, $d$ and $d^*$ commute with $\Delta$ and with its Green operator. Define a degree-minus-one operator $h=d^*G$. Then
+\begin{equation}
+ dh+hd=(dd^*+d^*d)G=1-P.
+ \label{eq:XII1-homotopy}
+\end{equation}
+The same commutation and $(d^*)^2=0$ give
+\begin{equation}
+ h^2=(d^*)^2G^2=0,\qquad hP=Ph=0.
+ \label{eq:XII1-side}
+\end{equation}
+The projector is not a small correction. It says which variables remain as residual fields rather than receiving a propagator. Applying~\eqref{eq:XII1-homotopy} to a closed form makes the cohomological content explicit,
+\begin{equation}
+ du=0\quad\Longrightarrow\quad u=Pu+dhu.
+ \label{eq:XII1-representative}
+\end{equation}
+Thus $u$ and $Pu$ differ by an exact form. This establishes why harmonic representatives compute cohomology. It also displays the operator $h$ that is needed before internal nonharmonic fields can be removed from interactions.
+
+For a general smooth form, the decomposition instead retains both differential terms,
+\begin{equation}
+ u=Pu+dd^*Gu+d^*dGu.
+ \label{eq:XII1-decomposition}
+\end{equation}
+The second and third summands are respectively exact and coexact. Figure~\ref{fig:XII1-hodge} represents this splitting. Although it is convenient to use a metric to construct the splitting, no metric independence of a quantum amplitude follows from this algebra alone. The physical sewing prescription will tell us why this particular homotopy is the internal-edge operator.
+
+\input{figures/hodge.tex}
+
+We can see every sign and the harmonic exception explicitly on the flat torus. Write $\epsilon_j$ for left wedge by $dq^j$, and $\iota_j$ for contraction with its Euclidean dual vector. Their exterior-algebra relations are
+\begin{equation}
+ \{\epsilon_i,\epsilon_j\}=0,\qquad
+ \{\iota_i,\iota_j\}=0,\qquad
+ \{\epsilon_i,\iota_j\}=\delta_{ij}.
+ \label{eq:XII1-exterior}
+\end{equation}
+For example, contraction of $dq^i\wedge\alpha$ gives $\delta_{ij}\alpha-dq^i\wedge\iota_j\alpha$. Adding $dq^i\wedge\iota_j\alpha$ leaves $\delta_{ij}\alpha$, which proves the mixed relation on any form. Put $\epsilon_n=\sum_j n_j\epsilon_j$ and $\iota_n=\sum_j n_j\iota_j$. Multiplying the mixed relation by $n_i n_j$ gives
+\begin{equation}
+ \epsilon_n\iota_n+\iota_n\epsilon_n=|n|^2\,1.
+ \label{eq:XII1-norm}
+\end{equation}
+This relation holds on the entire exterior algebra, not only on scalar states.
+
+Differentiating $e^{i n\cdot q}$ fixes the Fourier sign. We include a positive auxiliary differential scale $s$ to keep that sign and its reciprocal in view; the physical torus differential has $s=1$. It is not a new radius or a change of the worldsheet dictionary. On a mode $n$ the operators are
+\begin{equation}
+ d_n=i s\epsilon_n,\qquad d_n^*=-i s\iota_n,
+ \qquad \Delta_n=s^2|n|^2\,1.
+ \label{eq:XII1-fourier}
+\end{equation}
+The adjoint has the opposite sign because complex conjugation sends $i$ to $-i$. For $n\ne0$, the Green operator and homotopy are therefore
+\begin{equation}
+ G_n=\frac{1}{s^2|n|^2}\,1,\qquad
+ h_n=-\frac{i\iota_n}{s|n|^2},\qquad P_n=0.
+ \label{eq:XII1-hn}
+\end{equation}
+Substitution reduces $d_nh_n+h_nd_n=1$ to~\eqref{eq:XII1-norm}. At $n=0$ every derivative vanishes, so the correct separate branch is
+\begin{equation}
+ d_0=d_0^*=h_0=G_0=0,\qquad P_0=1.
+ \label{eq:XII1-zero}
+\end{equation}
+A mode with one zero component is not on this branch. For instance, $(0,2,3)$ has $|n|^2=13$ and uses~\eqref{eq:XII1-hn}.
+
+Take $n=(1,2,-2)$ for a worked calculation. The contraction of $dq^1$ is one and the squared norm is nine. Hence
+\begin{equation}
+ h_n(dq^1)=-\frac{i}{9s},\qquad
+ d_n(1)=is(dq^1+2dq^2-2dq^3),\qquad
+ h_nd_n(1)=1.
+ \label{eq:XII1-witness}
+\end{equation}
+The last identity illustrates acyclicity on scalars. To see acyclicity in all degrees, choose a covector basis whose first member is parallel to $n$. Wedge by $n$ pairs each form lacking that covector with the corresponding form containing it. In three dimensions the degree-wise ranks are
+\begin{equation}
+ \bigl(\operatorname{rank}d_n|_{\Omega^0},
+ \operatorname{rank}d_n|_{\Omega^1},
+ \operatorname{rank}d_n|_{\Omega^2}\bigr)=(1,2,1),\qquad n\ne0.
+ \label{eq:XII1-ranks}
+\end{equation}
+These ranks refer to one scalar exterior factor. The matrix factor multiplies them by $N^2$ for trivial rank-$N$ $E$. At zero momentum all differentials vanish and the dimensions are $(1,3,3,1)$ per matrix component, reproducing~\eqref{eq:XII1-betti}.
+
+Finally, this mode argument extends to smooth fields. For fixed $s>0$, the norm of $h_n$ decays as $|n|^{-1}$. Multiplication by this factor preserves rapid Fourier decay. We may therefore apply the contraction mode by mode to a smooth form and obtain another smooth form. The calculation is not restricted to a finite Fourier sum. On a noncompact $M$, a manifold with boundary, or a nonunitary or nonflat reference bundle, the spectral and domain assumptions must be reconsidered before using the same inverse.
+
+\section{Where a disappearing strip keeps its weight}
+\label{sec:XII1-strip}
+
+The Hodge homotopy has a worldsheet origin. Sewing open strings introduces a strip of length $\ell$. Its evolution suppresses positive worldsheet energies, and integration over the strip modulus includes an antighost insertion $b$. To understand what this operation does, first keep the upper length cutoff $R$ finite. Suppose $Q^2=b^2=0$ and
+\begin{equation}
+ L=Qb+bQ,\qquad H_R=\int_0^R d\ell\,b\,e^{-\ell L}.
+ \label{eq:XII1-HR}
+\end{equation}
+We assume $L$ is nonnegative self-adjoint, $Q$ and $b$ commute with its spectral resolution on a common invariant domain, and both annihilate its kernel. These hypotheses hold for the compact Hodge realization used here. They are not being inferred for an arbitrary string state space.
+
+On the positive spectral subspace, integrate the exponential before taking any limit. With $P$ the kernel projector,
+\begin{equation}
+ H_R=bL^{-1}(1-e^{-RL})(1-P).
+ \label{eq:XII1-finite}
+\end{equation}
+There is no kernel term because $bP=0$. Anticommuting $Q$ through the integral gives a useful boundary expression,
+\begin{equation}
+ QH_R+H_RQ=\int_0^R d\ell\,L e^{-\ell L}
+ =1-e^{-RL}.
+ \label{eq:XII1-boundary}
+\end{equation}
+The last expression is also zero on the kernel. On its complement, a spectral gap lets $R$ tend to infinity. The result obeys
+\begin{equation}
+ H=bL^{-1}(1-P),\qquad QH+HQ=1-P.
+ \label{eq:XII1-long}
+\end{equation}
+The total derivative in strip length has left a boundary contribution. This is the elementary reason that a topological variation need not remove a degeneration region of moduli space.
+
+Now insert the low-lying A-model dictionary. In the source normalization, for fixed target eigenvalues at large $t$,
+\begin{equation}
+ Q=d,\qquad L_0\simeq a(t)\Delta,\qquad
+ b_0\simeq a(t)d^*,\qquad a(t)=\frac{\pi}{2t}.
+ \label{eq:XII1-source-limit}
+\end{equation}
+The parameter $t$ controls the sigma-model deformation. It is distinct from the strip length. The asymptotic signs indicate statements about the low-lying sector of the source theory. For the next calculation we use the limiting form model in which $L=a\Delta$ and $b=ad^*$ hold exactly. Cancelling the two factors of $a$ after integrating gives
+\begin{equation}
+ bL^{-1}(1-P)=ad^*(a\Delta)^{-1}(1-P)=d^*G=h.
+ \label{eq:XII1-cancel}
+\end{equation}
+This cancellation explains how a finite field propagator survives. Its physical identification with the gauge-fixed Chern--Simons propagator additionally uses the source's strip insertion and sewing measure.
+
+There is a tempting wrong order of operations. For a positive target eigenvalue $\lambda$, the scalar weight multiplying $d^*$ is
+\begin{equation}
+ K_t(\ell;\lambda)=\frac{\pi}{2t}
+ \exp\!\left(-\frac{\pi\lambda\ell}{2t}\right).
+ \label{eq:XII1-K}
+\end{equation}
+At each fixed $\ell$, this tends to zero as $t$ tends to infinity. The integration interval, however, is unbounded. Its exact accumulated weight is
+\begin{equation}
+ I_t(R;\lambda)=\int_0^R K_t(\ell;\lambda)d\ell
+ =\frac{1-e^{-\pi\lambda R/(2t)}}{\lambda}.
+ \label{eq:XII1-I}
+\end{equation}
+At fixed finite $R$, this also tends to zero. If we instead remove the length cutoff at fixed $t$, the integral is $1/\lambda$. Thus the iterated limits disagree,
+\begin{equation}
+ \lim_{t\to\infty}\lim_{R\to\infty}I_t(R;\lambda)=\frac1\lambda,
+ \qquad
+ \lim_{R\to\infty}\lim_{t\to\infty}I_t(R;\lambda)=0.
+ \label{eq:XII1-orders}
+\end{equation}
+There is no integrable bound, uniform in $t$, that would justify the attempted exchange on the half-line. Each kernel has the same area while spreading over larger strip lengths.
+
+The location of that area can be calculated rather than guessed. Change variables to $u=a(t)\ell$. Then
+\begin{equation}
+ \int_0^\infty K_t(\ell;\lambda)d\ell
+ =\int_0^\infty e^{-\lambda u}du=\frac1\lambda.
+ \label{eq:XII1-rescale}
+\end{equation}
+Lengths of order $t$ correspond to finite $u$. In particular a moving window $R=ct$, with $c>0$, captures the fraction
+\begin{equation}
+ \frac{I_t(ct;\lambda)}{I_t(\infty;\lambda)}
+ =1-e^{-\pi\lambda c/2}.
+ \label{eq:XII1-window}
+\end{equation}
+This fraction is independent of $t$. Figure~\ref{fig:XII1-kernel} shows the effect at $\lambda=1$: height decreases, the distribution broadens, and the accumulated weight still approaches one. The long strip retains the field-theory internal line.
+
+\input{figures/kernel.tex}
+
+The kernel branch remains essential throughout this argument. For a harmonic state the scalar formula $1/\lambda$ must not be used. In the Hodge model, $d^*P=0$, so the actual strip insertion annihilates that state. Harmonic variables remain outside the internal inverse. The scalar limit also says nothing by itself about oscillator corrections, loop regularization or contact terms. Those issues require the physical measure and sewing analysis. What has been derived is the precise long-strip mechanism in the limiting form sector.
+
+\section{From the cubic vertex to a field action}
+\label{sec:XII1-action}
+
+Propagation alone does not construct an interacting theory. We also need the open-string vertices. The relevant string-field template is a cyclic differential graded algebra: a degree-one field $A$, a degree-one differential $Q$, an associative product, and a cyclic integral of total degree minus three. In the A-model limit their physical identification is
+\begin{equation}
+ Q\longmapsto d,\qquad
+ A\cdot B\longmapsto A\wedge B,\qquad
+ \int\longmapsto\int_M\operatorname{Tr}.
+ \label{eq:XII1-vertex-map}
+\end{equation}
+The product on the right includes ordered matrix multiplication. For homogeneous matrix-valued forms, cyclicity includes the exterior sign,
+\begin{equation}
+ \int_M\operatorname{Tr}(\alpha\wedge\beta)
+ =(-1)^{|\alpha||\beta|}
+ \int_M\operatorname{Tr}(\beta\wedge\alpha),
+ \qquad |\alpha|+|\beta|=3.
+ \label{eq:XII1-cyclic}
+\end{equation}
+One cannot reorder Chan--Paton matrices independently of the form factors. Figure~\ref{fig:XII1-vertex} indicates the cyclic boundary order underlying the cubic interaction.
+
+\input{figures/vertex.tex}
+
+Using the quadratic and cubic disk identifications gives the classical form action. We now take $A$ to be the ordinary degree-one connection fluctuation about the flat reference, and suppress wedge symbols between forms,
+\begin{equation}
+ S[A]=\kappa\int_M\operatorname{Tr}
+ \left(\frac12 A\,dA+\frac13 A^3\right),
+ \qquad \kappa=\frac{k}{2\pi}.
+ \label{eq:XII1-action}
+\end{equation}
+The parameter $k$ here is bare. The action is the Chern--Simons expression $k\int\operatorname{Tr}(A\,dA+2A^3/3)/(4\pi)$ in the convention recalled from Chapter~V.6. Its quantum shift, reality and framing dictionary are tasks for Chapter~2. No extra factor of $i$ is supplied by the complex graded algebra alone.
+
+We can derive its variation without assuming the equation of motion. Since $M$ has no boundary, Stokes' theorem and $|A|=1$ give
+\begin{equation}
+ \int_M\operatorname{Tr}(A\,d\delta A)
+ =\int_M\operatorname{Tr}(dA\,\delta A)
+ =\int_M\operatorname{Tr}(\delta A\,dA).
+ \label{eq:XII1-ibp}
+\end{equation}
+The sign in the first equality follows from $d(A\delta A)=dA\delta A-A\,d\delta A$. Moving a degree-two form past a degree-one form gives positive sign in the second equality. The two quadratic variations therefore coincide,
+\begin{equation}
+ \delta\left[\frac12\int_M\operatorname{Tr}(A\,dA)\right]
+ =\int_M\operatorname{Tr}(\delta A\,dA).
+ \label{eq:XII1-kinetic-variation}
+\end{equation}
+For the cubic term, cyclically moving a degree-one factor past two degree-one factors also gives positive sign. Its three terms are equal,
+\begin{equation}
+ \delta\left[\frac13\int_M\operatorname{Tr}(A^3)\right]
+ =\int_M\operatorname{Tr}(\delta A\,A^2).
+ \label{eq:XII1-cubic-variation}
+\end{equation}
+Combining them identifies the curvature and the literal stationary equation,
+\begin{equation}
+ \delta S=\kappa\int_M\operatorname{Tr}(\delta A\,F),
+ \qquad F=dA+A^2,\qquad \kappa F=0.
+ \label{eq:XII1-flat}
+\end{equation}
+For $\kappa\ne0$ and nondegenerate trace pairing, arbitrary variations impose $F=0$. At $\kappa=0$ the action vanishes and imposes no equation. The latter case cannot be used as a perturbative expansion with the same kinetic inverse.
+
+Infinitesimal gauge invariance follows from the same graded algebra. For a degree-zero parameter $\varepsilon$, use
+\begin{equation}
+ \delta_\varepsilon A=d\varepsilon+A\varepsilon-\varepsilon A.
+ \label{eq:XII1-gauge}
+\end{equation}
+Expanding the derivative of $F$ gives $dF=dA\,A-A\,dA$. The commutator with $A$ cancels these two terms,
+\begin{equation}
+ dF+AF-FA=0.
+ \label{eq:XII1-bianchi}
+\end{equation}
+Integration by parts and cyclicity then yield
+\begin{equation}
+ \delta_\varepsilon S=-\kappa\int_M\operatorname{Tr}
+ \bigl[\varepsilon(dF+AF-FA)\bigr]=0.
+ \label{eq:XII1-invariance}
+\end{equation}
+This proves classical infinitesimal invariance. It does not determine a large-gauge phase or a quantum measure. Those require additional global and quantum information.
+
+Why is the cotangent example special enough to use these vertices without smooth nonconstant disk corrections? Write the symplectic form as $\omega=d\theta$, where $\theta$ is the canonical one-form. On the zero section, $\theta$ restricts to zero. For a smooth compact unpunctured pseudoholomorphic disk $u$ with boundary on that section, Stokes' theorem gives
+\begin{equation}
+ \operatorname{Area}(u)=\int_Du^*\omega
+ =\int_{\partial D}u^*\theta=0.
+ \label{eq:XII1-disk}
+\end{equation}
+For a compatible almost complex structure, the area is a positive multiple of the Dirichlet energy. A zero-energy map has vanishing derivative, so $u$ is constant. Exactness and the boundary restriction have done the work. Noncompactness of the ambient target alone would not imply this conclusion.
+
+A degeneration into constant pieces joined by long strips is not a smooth nonconstant disk of the type excluded by~\eqref{eq:XII1-disk}. Such configurations can still produce propagators and interactions. The topological Ward argument for $t$ independence and the measure at these degenerations are physical inputs of the A-model construction. Together with the source's sewing analysis they support the special perturbative open-sector reduction. The disk area calculation supplies one ingredient; it does not prove quantum decoupling of the closed sector or a nonperturbative string/field-theory equivalence.
+
+\section{Why retaining cohomology is a further operation}
+\label{sec:XII1-elimination}
+
+We have retained an off-shell field complex and an interacting action. Suppose the next goal is a theory only of residual harmonic variables. It is insufficient to set every complementary variable to zero. Solving for those variables, or integrating them out, can create interactions among the variables that remain. A small algebraic example isolates the issue without the complications of gauge fixing.
+
+Let $x$ be retained and $y$ eliminated in the action
+\begin{equation}
+ S(x,y)=\frac m2 y^2+g yx^2,\qquad m\ne0.
+ \label{eq:XII1-toy}
+\end{equation}
+Stationarity with respect to $y$ gives
+\begin{equation}
+ \frac{\partial S}{\partial y}=my+gx^2=0,
+ \qquad y_*(x)=-\frac g m x^2.
+ \label{eq:XII1-ystar}
+\end{equation}
+Substitute both terms of the action, keeping their relative sign,
+\begin{equation}
+ S(x,y_*)=\frac{g^2x^4}{2m}-\frac{g^2x^4}{m}
+ =-\frac{g^2x^4}{2m}.
+ \label{eq:XII1-effective}
+\end{equation}
+Setting $y=0$ at the beginning would instead give zero. The induced quartic is an exchange effect: two cubic couplings communicate through the eliminated variable with inverse coefficient $1/m$.
+
+Completing the square makes the same calculation transparent,
+\begin{equation}
+ S(x,y)=\frac m2\left(y+\frac g m x^2\right)^2
+ -\frac{g^2x^4}{2m}.
+ \label{eq:XII1-square}
+\end{equation}
+For real $m>0$ and fixed real $x$, the real Gaussian integral is convergent and gives
+\begin{equation}
+ \int_{\mathbb R}dy\,e^{-S(x,y)}
+ =\sqrt{\frac{2\pi}{m}}\,
+ e^{g^2x^4/(2m)}.
+ \label{eq:XII1-gaussian}
+\end{equation}
+Its $x$-dependent effective action is exactly~\eqref{eq:XII1-effective}; the determinant is independent of $x$. The negative quartic is not a stable potential for an unrestricted subsequent real $x$ integral. This is a local elimination example, not a string model or a proposed BRST doublet.
+
+The limiting cases explain the domain of the elimination. At $g=0$, the two variables decouple and the quartic vanishes. At fixed $g,x$ and $m\to\infty$, it also vanishes. At $m\to0$, the inverse coefficient is singular. The equation for $y$ then ceases to determine $y$ in terms of $x$. A variable with zero kinetic coefficient belongs among residual variables, exactly as a harmonic mode did in the Hodge discussion.
+
+In the actual form complex, $h$ is the operator on internal edges when nonharmonic variables are eliminated. The source's cyclic disk four-point construction has two channels for a fixed cyclic order. Each channel contains intermediate propagation, even though its external physical states can be represented by cohomology classes. Figure~\ref{fig:XII1-channels} puts this worldsheet structure beside the auxiliary exchange. The comparison explains why an internal inverse matters. It does not identify the amplitudes of the two systems or fix the signs of general higher products.
+
+\input{figures/channels.tex}
+
+The distinction can now be stated operationally. Cohomology classifies linearized external states. The action supplies interaction vertices on the full form complex. A residual effective theory additionally requires internal propagation and elimination. Knowing the dimensions $(1,3,3,1)$ does not supply those interactions. Chapter~V.6 introduces their higher-operation language; the cubic action and long-strip calculation here show why that language is needed.
+
+\section{Exit dictionary and limits}
+\label{sec:XII1-exit}
+
+The construction begins with a physical boundary condition: open A-model strings end on the exact zero section of $T^*M$. Its low-lying oscillator vacuum is a wavefunction on $M$, so its coefficients are fields. The source identifies its differential with $d$, its quadratic and cubic vertices with the cyclic form expressions, and its integrated strip with the nonharmonic propagator. We summarize the operations in the following dictionary,
+\begin{equation}
+ \begin{aligned}
+ \text{low-lying string states}&\longleftrightarrow\Omega^\bullet(M,\operatorname{End}E),\\
+ \text{BRST differential}&\longleftrightarrow d,\\
+ \text{ordered disk vertex}&\longleftrightarrow\int_M\operatorname{Tr}(A^3),\\
+ \text{integrated internal strip}&\longleftrightarrow d^*G,\\
+ \text{linearized physical states}&\longleftrightarrow H^\bullet(M,\operatorname{End}E).
+ \end{aligned}
+ \label{eq:XII1-exit}
+\end{equation}
+The first four lines construct ingredients of a field theory. The last line is a statement about physical classes. The distinction prevents a finite cohomology calculation from replacing the interacting field problem.
+
+Each ingredient also identifies a useful boundary of the example. For a general Lagrangian brane, the disk area need not vanish and disk corrections can change the interaction algebra. For noncompact $M$ or a boundary, the Green operator requires its own domain and boundary conditions. With a curved reference connection, nilpotence of the covariant differential requires a separate check; the flat-complex hypothesis used here no longer applies. Closed-string dynamics requires separate analysis even when the smooth compact disk argument holds.
+
+Chapter~2 starts from the resulting open Chern--Simons action and develops its coupling and framing data. The holomorphic Chern--Simons and BCOV constructions in Chapters~5--6 require their own worldsheet dictionaries; replacing the letter $d$ in this chapter would not derive them. The reverse Gross--Taylor expansion in Chapter~12 answers a different question, beginning with a field theory and organizing it as a string expansion. Here the direction has remained from worldsheet states and sewing to the field theory on the brane.
+
+\clearpage
+\input{reading_guide.tex}
+
+\section*{Exercises}
+\begin{enumerate}
+\item On the trivial rank-$N$ bundle over the period-$2\pi$ torus, compare the oscillator vacuum, $\Omega^1(T^3,\operatorname{End}E)$ and $H^1(T^3,\operatorname{End}E)$. Explain which space retains arbitrary Fourier coefficients and which has dimension $3N^2$. Does every one-form define a physical BRST class?
+\item Use $\epsilon_n$ and $\iota_n$ with the positive auxiliary scale $s$. For $n=(1,2,-2)$ derive $d_n,d_n^*,G_n,h_n$ and evaluate $h_n(dq^1)$ and $h_nd_n(1)$. Derive the ranks in degrees zero, one and two. Give the separate $n=0$ answer and explain the factor $N^2$ for trivial Chan--Paton coefficients. Check that $n=(0,2,3)$ uses the nonzero-mode branch.
+\item For $\lambda>0$, integrate $K_t(\ell;\lambda)$ up to $R$. Compute both iterated limits in $R$ and $t$, with their order written explicitly. Then set $R=ct$ and determine the fraction of the full integral captured by this window. Explain why pointwise convergence does not determine the half-line integral.
+\item Vary the cyclic form action on closed $M$, displaying the integration-by-parts and cubic cyclicity signs. State the literal field equation at arbitrary $\kappa$ and explain what changes at $\kappa=0$. Separately, prove constancy of a smooth compact unpunctured pseudoholomorphic disk on the exact zero section. Which boundary and positivity hypotheses are needed? Why does ambient noncompactness not suffice?
+\item Eliminate $y$ from~\eqref{eq:XII1-toy} by stationarity and by completing the square. For real $m>0$, evaluate the fixed-$x$ Gaussian integral. Explain the limits $g=0$, $m\to\infty$ and $m\to0$, and why the resulting quartic is not a stable standalone real potential.
+\item Assess the statement: ``BRST cohomology is finite, therefore every topological string is exactly a finite theory.'' Identify the confusions about fields and classes, the special role of exact disks, and the measure, boundary and quantum assumptions that an actual reduction needs.
+\end{enumerate}
+
+\section*{Sources and scope}
+\small
+The cotangent open A-model construction is perturbative. The limiting form-sector identification uses the topological twist and the bare Chern--Simons normalization stated above. The physical construction depends on the worldsheet assumptions described below.
+
+\medskip\noindent\textcolor{RoyalBlue}{\textbf{\S1.}}
+The worldsheet identification of low-lying states with End$(E)$-valued forms uses \textcite{XII1_Witten1992}, arXiv v2 pp.~21--22, (3.19)--(3.22) \ec{WS-T}. V.1 and V.6 provide the twist and boundary prerequisites. The torus comparison illustrates the distinction between cohomology and off-shell fields.
+
+\medskip\noindent\textcolor{RoyalBlue}{\textbf{\S2.}}
+\ec{MATH} Positivity identifies the harmonic kernel. \ec{MATH} The normalized Green operator gives the homotopy and side conditions. Hodge existence is imported from \textcite{XII1_Demailly2002}, Part I, Theorem 3.15 and proof, Corollary 3.16 (printed pp.~15--16; PDF pp.~27--28), and \S4.C, Theorems 4.16--4.17 (printed pp.~19--20; PDF pp.~31--32). Apply the flat Hermitian bundle statement to End$(E)$; the source's harmonic projector is our $P$. \ec{MATH} Exterior-algebra relations and the Fourier signs are derived locally. \ec{MATH} Smooth torus acyclicity and the scalar/per-component ranks, with the trivial-bundle $N^2$ qualifier, follow from the mode contraction and rapid decay. The source propagator anchor is Witten pp.~34--35, (4.10)--(4.14).
+
+\medskip\noindent\textcolor{RoyalBlue}{\textbf{\S3.}}
+\ec{MATH} The truncated spectral integral and its boundary identity hold under the stated domain assumptions. \ec{MATH} The scalar integral and noncommuting limits are derived explicitly. \ec{WS-T} The physical identification with the gauge-fixed CS propagator uses Witten pp.~34--35, (4.10)--(4.14), together with (3.21)--(3.22). The scalar calculation does not prove the worldsheet measure or convergence of the full moduli integral.
+
+\medskip\noindent\textcolor{RoyalBlue}{\textbf{\S4.}}
+\ec{MATH} Variation, Bianchi identity and infinitesimal invariance are local graded calculations; flatness requires nonzero $\kappa$. \ec{WS-T} Quadratic/cubic vertex identification uses Witten pp.~24--30, (4.1)--(4.2), (4.7)--(4.9). \ec{MATH} Exactness, the zero-section boundary condition and positivity prove constancy of the stated compact disks; Witten pp.~26--30, (4.3)--(4.4). \ec{WS-T} The perturbative reduction retains the source's Ward, anomaly, measure and sewing hypotheses, pp.~30--38. The explicit closed-sector caution on p.~36 remains outside the disk conclusion.
+
+\medskip\noindent\textcolor{RoyalBlue}{\textbf{\S5--6.}}
+\ec{MATH} Auxiliary elimination is a local algebraic example with $m\ne0$ and a real Gaussian interpretation only at $m>0$. \ec{WS-T} The two cyclic disk channels are sourced structurally to Witten pp.~36--38, (4.15)--(4.19). No new four-point amplitude or general signed transfer formula is computed.
+
+\medskip\noindent
+The physical Ward identities and Hodge existence remain inputs. The perturbative sewing retains degeneration contributions even at zero disk area, and the strip inverse leaves harmonic modes external.
+\normalsize

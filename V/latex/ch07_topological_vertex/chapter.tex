@@ -1,0 +1,696 @@
+\chapter{The topological vertex}
+\label{FI-IV-7-chapter}
+
+\section{A curve from two local patches}
+\label{FI-IV-7-opening}
+
+The resolved conifold has one compact curve, a $\mathbb P^1$, and two toric fixed points. Each fixed point has a neighborhood modeled on $\mathbb C^3$. This suggests a way to compute its topological string amplitudes: cut the geometry between the two fixed points, calculate a local contribution on each side, and sum over the data on the cut. The area of the curve should then appear only in the factor that joins the two sides. The question is what the cut remembers.
+
+An open topological string boundary can wind more than once. Several boundaries can also carry the same winding. A partition organizes this information into a representation basis in which the joining operation is diagonal. The topological vertex assigns a function to three such boundary labels at a local toric junction. For the conifold, all four external labels are empty and only the internal partition is summed. A local rule therefore turns the compact curve problem into a sum over Young diagrams.
+
+We will construct this sum in a fixed unrefined convention, compute its coefficients through curve degree four, and resum it using a symmetric-function identity. Taking its logarithm then extracts connected curves. Two mathematical statements enter at different points: a theorem about relative local vertices supplies the cut factors, while a closed local-curve theorem identifies the conifold series. Keeping these statements separate explains why a useful calculation needs less than a general physical interpretation of every three-leg amplitude.
+
+The prerequisites are the integral toric diagrams of Chapter IV.4, the resolved conifold of Chapter IV.5, the curve weight and local Gromov--Witten problem of Chapter 2, and the open boundaries of Chapter 6. By the end, the reader should be able to translate an oriented web into a partition sum, evaluate its small Young-diagram contributions, propagate a framing change through a cut, and recover connected curve coefficients after removing a declared vacuum factor. These operations are the vertex interface needed for the engineering constructions of Chapters XI.7 and XIII.8.
+
+\section{Toric vertices and boundary partitions}
+\label{FI-IV-7-boundaries}
+
+What must two local patches share to reconstruct the compact curve? We first identify the geometric edge and then the boundary label placed on it. The resolved conifold is the total space
+\begin{equation}
+ N=\operatorname{Tot}\!\left(\mathcal O_{\mathbb P^1}(-1)
+                 \oplus\mathcal O_{\mathbb P^1}(-1)\right).
+ \label{FI-IV-7-conifold}
+\end{equation}
+Its toric diagram can be drawn in the height-one lattice plane as the quadrilateral with vertices $(0,0),(1,0),(0,1),(-1,1)$. Choose the internal segment from $(0,0)$ to $(0,1)$. It separates two triangles of lattice area $1/2$. This triangulation is a smooth resolution phase; changing the triangulation is a geometric operation, not a relabeling of the same calculation.
+
+The degeneration web is dual to these triangles. It is not the fan itself: a triangle becomes a trivalent vertex, and its common edge with another triangle becomes a web segment. For lattice vectors define $v\wedge w=v_1w_2-v_2w_1$. Taking primitive outward normals to the left triangle in counterclockwise order, starting at the common edge, gives
+\begin{equation}
+ (v_1,v_2,v_3)=\bigl((1,0),(0,1),(-1,-1)\bigr),\qquad
+ v_1+v_2+v_3=0.
+ \label{FI-IV-7-left-web}
+\end{equation}
+For the right triangle the corresponding order is
+\begin{equation}
+ (v'_1,v'_2,v'_3)=\bigl((-1,0),(0,-1),(1,1)\bigr),\qquad
+ v'_1+v'_2+v'_3=0.
+ \label{FI-IV-7-right-web}
+\end{equation}
+Both triples have $v_i\wedge v_{i+1}=1$, with indices understood cyclically. For example, $(0,1)\wedge(-1,-1)=1$ and $(-1,-1)\wedge(1,0)=1$. Thus each adjacent pair is an integral basis, rather than merely a pair of independent real vectors. The dual triangles have determinants $1$ as well. Balance and unimodularity express the local smooth $\mathbb C^3$ geometry in this example.
+
+\begin{figure}[H]
+ \centering
+ \input{ch07_topological_vertex/figures/web.tex}
+ \caption{The triangulated integral diagram and its dual degeneration web in the chosen conifold phase. The common vertical lattice edge is dual to the horizontal compact web segment. All local web vectors point out of their junctions; the two internal directions are opposite. Blue dashed arrows show the canonical internal frames $f_L=(-1,-1)$ and $f_R=(1,1)$, not additional geometric legs. The length in the drawing is schematic; the complexified curve weight is $Q$.}
+ \label{FI-IV-7-fig-web}
+\end{figure}
+
+Figure~\ref{FI-IV-7-fig-web} fixes the orientation used below. The weight of the internal curve is inherited from Chapter 2. Write $Q_{\rm curve}$ at first and abbreviate it to $Q$ throughout this chapter:
+\begin{equation}
+ Q=Q_{\rm curve}=q_C=e^{2\pi i t_C}=e^{-T},\qquad
+ t_C=\frac{\int_C(B+iJ)}{4\pi^2\alpha'},\qquad T=-2\pi i t_C.
+ \label{FI-IV-7-area}
+\end{equation}
+The equality involving $T$ is understood modulo logarithm periods. The source variable $T$ is not the book's $t_C$. Positive area suppresses the magnitude of $Q$ at fixed $B$. The formal limit $Q=0$ removes positive curve degree, rather than setting the area to zero.
+
+A partition $\lambda=(\lambda_1\geq\lambda_2\geq\cdots>0)$ is a finite decreasing list of positive integers. Its Young diagram has $\lambda_i$ boxes in row $i$, with row index increasing downwards and column index increasing to the right. Define its size, transpose and two useful statistics by
+\begin{equation}
+ |\lambda|=\sum_i\lambda_i,\qquad
+ \lambda^t_j=\#\{i:\lambda_i\geq j\},\qquad
+ n(\lambda)=\sum_i(i-1)\lambda_i.
+ \label{FI-IV-7-partition}
+\end{equation}
+The empty partition $\varnothing$ has size zero. The content of a box $(i,j)$ is $j-i$, and the quantity entering framing is
+\begin{equation}
+ \kappa(\lambda)=\sum_i\lambda_i(\lambda_i-2i+1)
+                =2\sum_{(i,j)\in\lambda}(j-i).
+ \label{FI-IV-7-kappa}
+\end{equation}
+The second equality follows by summing $2j-2i$ across each row. It lets us compute $\kappa$ geometrically and will make the effect of transposition immediate.
+
+To understand the label on the cut, let $V$ be a boundary holonomy and let $k_j$ count boundaries winding $j$ times. Total winding and the number of boundaries are different:
+\begin{equation}
+ d=\sum_{j\geq1}j k_j,\qquad b=\sum_{j\geq1}k_j,\qquad
+ p_{\boldsymbol k}(V)=\prod_{j\geq1}(\operatorname{Tr}V^j)^{k_j},\qquad
+ z_{\boldsymbol k}=\prod_{j\geq1}j^{k_j}k_j!.
+ \label{FI-IV-7-windings}
+\end{equation}
+Only finitely many $k_j$ are nonzero at fixed $d$. The same sequence describes a cycle type in the symmetric group $S_d$. If $\chi_\lambda(\boldsymbol k)$ is its irreducible character, the Frobenius change of basis reads
+\begin{equation}
+ s_\lambda(V)=\sum_{\boldsymbol k:\,\sum j k_j=d}
+ \frac{\chi_\lambda(\boldsymbol k)}{z_{\boldsymbol k}}
+ p_{\boldsymbol k}(V),\qquad |\lambda|=d.
+ \label{FI-IV-7-frobenius}
+\end{equation}
+Here $s_\lambda(V)$ is the Schur character. This use of arbitrary partitions comes from the protected open A-model expansion with specified noncompact Lagrangian boundaries and its formal large-rank representation basis. It is not a statement about an arbitrary physical open-string spectrum.
+
+At winding two, the two possible boundary cycle types are $k_1=2$ and $k_2=1$. Their boundary counts are two and one, respectively. The trivial and sign characters of $S_2$ give the explicit basis change
+\begin{equation}
+ \begin{aligned}
+ s_{(2)}&=\tfrac12(p_1^2+p_2),&
+ s_{(1,1)}&=\tfrac12(p_1^2-p_2),\\
+ p_1^2&=s_{(2)}+s_{(1,1)},& p_2&=s_{(2)}-s_{(1,1)}.
+ \end{aligned}
+ \label{FI-IV-7-degree-two-basis}
+\end{equation}
+Thus the row and the column are different boundary states of the same total winding. Their contents are $(0,1)$ and $(0,-1)$, giving $\kappa((2))=2$ and $\kappa((1,1))=-2$. A single partition label does not specify a fixed number of boundary circles in the winding basis.
+
+For later enumeration the complete lists up to degree four are
+\begin{equation}
+ \begin{array}{c|l}
+ d&\lambda\vdash d\\\hline
+ 0&\varnothing\\
+ 1&(1)\\
+ 2&(2),\ (1,1)\\
+ 3&(3),\ (2,1),\ (1,1,1)\\
+ 4&(4),\ (3,1),\ (2,2),\ (2,1,1),\ (1,1,1,1)
+ \end{array}
+ \label{FI-IV-7-small-partitions}
+\end{equation}
+The notation $\lambda\vdash d$ in this table means a partition of $d$. Opposite cut orientations will carry $\lambda$ and $\lambda^t$. In particular, $(3,1)^t=(2,1,1)$, so transposition cannot be ignored merely because some small shapes are symmetric. An empty external label means that no external representation is prescribed; the external geometric leg still exists.
+
+This identifies the boundary information required by the compact curve. The web fixes a smooth geometric decomposition, while the protected boundary expansion provides a basis for the joining sum. Neither the web nor a balance equation is a quiver or a derivation of QFT dynamics. The next task is to turn each boundary partition into an explicit rational weight.
+
+\section{Schur functions and specializations}
+\label{FI-IV-7-schur}
+
+How does a Young diagram become a local amplitude? We need a specialization of its Schur function, and its parameter must remain distinct from the curve weight. Use the local variables
+\begin{equation}
+ q_v=r^2,\qquad u=q_v^{-1}=r^{-2},\qquad
+ \rho_i=-i+\tfrac12,\qquad x_i=q_v^{\rho_i}=r^{1-2i}\quad(i\geq1).
+ \label{FI-IV-7-alphabet}
+\end{equation}
+The coefficients of the curve series will be rational functions in $r$. We invert their denominators and exclude their poles, including the relevant roots of unity. For explicit numerical examples take real $r>1$, so $0<u<1$. This is a convergent principal alphabet. A later continuation to a genus parameter is a separate operation; neither $q_v$ nor $r$ is the area variable $Q$.
+
+The power sum $p_k(x)=\sum_i x_i^k$ is a geometric series. At real $r>1$ it gives
+\begin{equation}
+ p_k(x)=r^{-k}\sum_{j=0}^{\infty}r^{-2kj}
+       =\frac{r^{-k}}{1-r^{-2k}}
+       =\frac{r^k}{r^{2k}-1}.
+ \label{FI-IV-7-powers}
+\end{equation}
+The last rational expression also defines the formal specialization. To compute Schur functions without tableaux enumeration, define complete symmetric functions by
+\begin{equation}
+ H(z)=\sum_{m\geq0}h_m z^m=\prod_{i\geq1}(1-x_i z)^{-1}
+     =\exp\!\left(\sum_{k\geq1}\frac{p_k z^k}{k}\right),\qquad h_0=1.
+ \label{FI-IV-7-complete}
+\end{equation}
+Logarithmic differentiation compares the coefficient of $z^{m-1}$ on each side and yields
+\begin{equation}
+ m h_m=\sum_{k=1}^{m}p_k h_{m-k},\qquad
+ h_1=p_1,\quad h_2=\frac{p_1^2+p_2}{2},\quad
+ h_3=\frac{p_1^3+3p_1p_2+2p_3}{6}.
+ \label{FI-IV-7-complete-recursion}
+\end{equation}
+Each coefficient is finite algebra even though the alphabet is infinite. No truncation of the alphabet has been made.
+
+For $\eta\subseteq\lambda$, the skew Schur function removes the boxes of $\eta$ and is specified here by the Jacobi--Trudi identity
+\begin{equation}
+ s_{\lambda/\eta}(x)=
+ \det\!\bigl(h_{\lambda_i-\eta_j-i+j}(x)\bigr)_{1\leq i,j\leq\ell},
+ \qquad h_m=0\ (m<0).
+ \label{FI-IV-7-jacobi-trudi}
+\end{equation}
+Pad $\eta$ by zero parts to the row count $\ell$ of $\lambda$. The function vanishes if $\eta$ is not contained in $\lambda$, and $s_\lambda=s_{\lambda/\varnothing}$. These determinant and symmetric-function identities are used as mathematical identities; their general proofs are outside this chapter.
+
+The first examples already distinguish transposes. Substituting \eqref{FI-IV-7-powers} into \eqref{FI-IV-7-degree-two-basis} gives
+\begin{equation}
+ s_{(1)}=\frac{r}{r^2-1},\qquad
+ s_{(2)}=\frac{r^4}{(r^2-1)(r^4-1)},\qquad
+ s_{(1,1)}=\frac{r^2}{(r^2-1)(r^4-1)}.
+ \label{FI-IV-7-small-schur}
+\end{equation}
+For a skew example, take $\lambda=(2,1)$ and $\eta=(1)$. The removed corner leaves two boxes that impose no row or column ordering on one another. The determinant makes their independent contribution explicit:
+\begin{equation}
+ s_{(2,1)/(1)}=
+ \det\begin{pmatrix}h_1&h_3\\0&h_1\end{pmatrix}
+ =h_1^2=p_1^2.
+ \label{FI-IV-7-skew-example}
+\end{equation}
+At $r=2$ the three ordinary values are $2/3,16/45,4/45$ and the skew value is $4/9$. At $r=3/2$ they are $6/5,324/325,144/325$ and $36/25$. These examples use nonunit parameters, so a missing power of $r$ remains visible.
+
+For larger shapes a hook product is more efficient. The hook of a box consists of that box, the boxes to its right and those below it. Its length is
+\begin{equation}
+ h_{ij}=\lambda_i-j+\lambda_j^t-i+1,\qquad
+ s_\lambda(x)=\frac{r^{-|\lambda|-2n(\lambda)}}
+                    {\prod_{(i,j)\in\lambda}(1-r^{-2h_{ij}})}.
+ \label{FI-IV-7-principal-hook}
+\end{equation}
+This is the principal-specialization hook identity. Figure~\ref{FI-IV-7-fig-hooks} depicts a nonself-transpose pair. For $(3,1)$, the four hooks are $4,2,1,1$, $n=1$ and $\kappa=4$. For $(2,1,1)$ the hooks are the same, but $n=3$ and $\kappa=-4$. The corresponding numerator powers in \eqref{FI-IV-7-principal-hook} are $r^{-6}$ and $r^{-10}$. Thus their ratio is $r^4$.
+
+\begin{figure}[H]
+ \centering
+ \input{ch07_topological_vertex/figures/hooks.tex}
+ \caption{A nonself-transpose pair with row index increasing downwards and column index increasing rightwards. The upper diagrams label each box by its hook length; the lower diagrams label its content $j-i$. Transposition preserves the multiset of hooks and reverses every content, so $\kappa$ changes from $4$ to $-4$. This is the pair needed in the degree-four conifold coefficient.}
+ \label{FI-IV-7-fig-hooks}
+\end{figure}
+
+We will need an all-degree form of this cancellation, rather than just the example. Counting horizontal and vertical pairs of boxes gives
+\begin{equation}
+ \sum_{(i,j)\in\lambda}h_{ij}
+ =|\lambda|+n(\lambda)+n(\lambda^t),\qquad
+ \kappa(\lambda)=2\bigl(n(\lambda^t)-n(\lambda)\bigr).
+ \label{FI-IV-7-hook-sum}
+\end{equation}
+Indeed, summing the arms counts $\sum_i\binom{\lambda_i}{2}=n(\lambda^t)$, and summing the legs counts $n(\lambda)$. Define $[m]=r^m-r^{-m}$. Replacing $1-r^{-2h}$ by $r^{-h}[h]$ in the hook identity now yields
+\begin{equation}
+ s_\lambda(x)=\frac{r^{\kappa(\lambda)/2}}{\prod_{\square\in\lambda}[h_\square]},
+ \qquad
+ s_{\lambda^t}(x)=\frac{r^{-\kappa(\lambda)/2}}{\prod_{\square\in\lambda}[h_\square]}.
+ \label{FI-IV-7-symmetric-hooks}
+\end{equation}
+This also proves $s_\lambda(x)=q_v^{\kappa(\lambda)/2}s_{\lambda^t}(x)$ in the declared rational specialization. The sign of $\kappa$ and the location of the transpose are therefore linked to the direction of the alphabet.
+
+For three partitions $\lambda,\mu,\nu$, define the shifted alphabet $q_v^{\nu+\rho}$ to have entries $r^{2\nu_i-2i+1}$, with $\nu_i=0$ past its last row; define $q_v^{\nu^t+\rho}$ in the same way using the transpose. In this convention the supplied normalized vertex is the Schur expression
+\begin{equation}
+ C_{\lambda\mu\nu}(q_v)=
+ r^{\kappa(\lambda)}s_\nu(x)
+ \sum_\eta s_{\lambda^t/\eta}(q_v^{\nu+\rho})
+             s_{\mu/\eta}(q_v^{\nu^t+\rho}).
+ \label{FI-IV-7-vertex}
+\end{equation}
+Only partitions $\eta$ contained in both outer skew shapes contribute. The prefactor involves $\kappa(\lambda)$ in this convention. Moving it to another slot without converting the whole formula changes the expression. The alternative prefactor $q_v^{\kappa(\lambda)/2+\kappa(\nu)/2}s_{\nu^t}(x)$ gives the same rule by \eqref{FI-IV-7-symmetric-hooks}.
+
+Setting all labels empty or leaving only the third occupied immediately gives
+\begin{equation}
+ C_{\varnothing\varnothing\varnothing}=1,\qquad
+ C_{\varnothing\varnothing\lambda}=s_\lambda(x).
+ \label{FI-IV-7-one-leg}
+\end{equation}
+The one-leg relative quantity often written $W_\lambda$ has the hook form $q_v^{\kappa(\lambda)/4}/\prod_\square[h_\square]$. Equation~\eqref{FI-IV-7-symmetric-hooks} identifies it with this same specialization. We will state its relative-theorem domain separately before identifying a closed invariant.
+
+One occupied-three-leg example teaches how the shifted alphabet works. Put $\lambda=\mu=\nu=(1)$. The first alphabet entry changes from $r^{-1}$ to $r$, so its first power sum is $p_1+r-r^{-1}$. There are exactly two intermediate partitions:
+\begin{equation}
+ \eta=\varnothing:\ (p_1+r-r^{-1})^2,\qquad
+ \eta=(1):\ 1,\qquad
+ C_{(1)(1)(1)}=p_1\bigl((p_1+r-r^{-1})^2+1\bigr).
+ \label{FI-IV-7-three-box}
+\end{equation}
+At $r=2$, $p_1+r-r^{-1}=13/6$, giving $C_{(1)(1)(1)}=205/54$. At $r=3/2$, the shifted sum is $61/30$ and the vertex is $4621/750$. Both terms in the $\eta$ sum are necessary. This is an algebraic evaluation of the supplied formula, not a proof that a vertex with three occupied legs computes a general physical amplitude.
+
+The calculation has converted open-boundary labels from Chapter 6 into explicit local functions. Its most common errors are to identify $q_v$ with $Q$, reverse $\rho$ while retaining the same hook numerator, or drop a transpose in \eqref{FI-IV-7-vertex}. The conifold will use only the one-leg specialization, for which every needed factor is now explicit.
+
+\section{Gluing the conifold}
+\label{FI-IV-7-gluing}
+
+Why should opposite boundaries carry transposed partitions? The gluing rule joins boundary orientations as well as representations. In the chosen source convention a reversed cut uses $\lambda^t$, and its sign combines with the curve-area weight into $(-Q)^{|\lambda|}$. Framing specifies the remaining local choice at infinity. Before summing anything, we must check that the two frames match.
+
+A framing vector $f_i$ on a leg $v_i$ obeys $f_i\wedge v_i=1$. For a counterclockwise triple the canonical choice is $f_i=v_{i-1}$. The internal frames of \eqref{FI-IV-7-left-web} and \eqref{FI-IV-7-right-web} are therefore
+\begin{equation}
+ f_L=v_3=(-1,-1),\qquad f_R=v'_3=(1,1)=-f_L,
+ \qquad f_L\wedge v_1=f_R\wedge v'_1=1.
+ \label{FI-IV-7-matched-frames}
+\end{equation}
+The edge mismatch integer in the source gluing rule is $n=f_R\wedge f_L=0$. There is no additional Casimir factor in this conifold phase. With cyclic slots chosen so that the internal label is the third, the reduced candidate series is
+\begin{equation}
+ Z_{\rm red}(Q,r)=\sum_\lambda(-Q)^{|\lambda|}
+ C_{\varnothing\varnothing\lambda}
+ C_{\varnothing\varnothing\lambda^t}
+ =\sum_\lambda(-Q)^{|\lambda|}s_\lambda(x)s_{\lambda^t}(x).
+ \label{FI-IV-7-sum}
+\end{equation}
+The vacuum is the empty partition and equals one. Figure~\ref{FI-IV-7-fig-cut} shows where each factor belongs. We glue partition functions, which allow disconnected domains. Adding local connected free energies would not implement this sum over shared boundary states.
+
+\begin{figure}[H]
+ \centering
+ \input{ch07_topological_vertex/figures/cut_glue.tex}
+ \caption{Cutting and rejoining the same conifold web. The short blue transverse marks distinguish the cut boundaries; the local outgoing internal directions remain $(1,0)$ and $(-1,0)$. The left and right factors carry $\lambda$ and $\lambda^t$, with opposite canonical frames. Rejoining sums the common partition and inserts $(-Q)^{|\lambda|}$. All four external representations are empty. The drawings specify the factorization; the closed-invariant identification uses the separate theorem in the following section.}
+ \label{FI-IV-7-fig-cut}
+\end{figure}
+
+The product of one-leg factors simplifies at every degree. From \eqref{FI-IV-7-symmetric-hooks}, transposition preserves the hooks and cancels the numerator:
+\begin{equation}
+ s_\lambda(x)s_{\lambda^t}(x)
+ =\frac{1}{\prod_{\square\in\lambda}[h_\square]^2},\qquad
+ c_d=[Q^d]Z_{\rm red}=(-1)^d
+ \sum_{\lambda\vdash d}\prod_{\square\in\lambda}[h_\square]^{-2}.
+ \label{FI-IV-7-hook-cancellation}
+\end{equation}
+Here and below $\lambda\vdash d$ means that $\lambda$ partitions $d$. The following table lists all hook multisets needed through degree four, so that no coefficient requires an unstated enumeration:
+\begin{center}
+ \begin{tabular}{ccl}
+ \toprule
+ Degree & Shapes & Hook multiset for each shape\\
+ \midrule
+ $1$ & $(1)$ & $1$\\
+ $2$ & $(2),(1,1)$ & $2,1$\\
+ $3$ & $(3),(1,1,1)$ & $3,2,1$\\
+     & $(2,1)$ & $3,1,1$\\
+ $4$ & $(4),(1,1,1,1)$ & $4,3,2,1$\\
+     & $(3,1),(2,1,1)$ & $4,2,1,1$\\
+     & $(2,2)$ & $3,2,2,1$\\
+ \bottomrule
+ \end{tabular}
+\end{center}
+For $d=2$, both shapes have hooks $2,1$. Their Schur numerator powers cancel within each transposed pair, so
+\begin{equation}
+ c_2=s_{(2)}s_{(1,1)}+s_{(1,1)}s_{(2)}
+ =\frac{2}{[1]^2[2]^2}
+ =\frac{2r^6}{(r^2-1)^2(r^4-1)^2}.
+ \label{FI-IV-7-degree-two}
+\end{equation}
+For $d=3$, the row and column give the same hook product but the middle shape has two hooks of length one. The sign of the propagator is negative at this degree:
+\begin{equation}
+ c_3=-2s_{(3)}s_{(1,1,1)}-s_{(2,1)}^2
+ =-\frac{2}{[1]^2[2]^2[3]^2}-\frac{1}{[1]^4[3]^2}.
+ \label{FI-IV-7-degree-three}
+\end{equation}
+This is a genuinely different contribution from simply counting three-box partitions. Their hook lengths determine different rational weights. The complete coefficients, including the vacuum and the five four-box shapes, are
+\begin{equation}
+ \begin{aligned}
+ c_0&=1,\qquad c_1=-[1]^{-2},\qquad c_2=\frac{2}{[1]^2[2]^2},\\
+ c_3&=-\frac{2}{[1]^2[2]^2[3]^2}-\frac{1}{[1]^4[3]^2},\\
+ c_4&=\frac{2}{[1]^2[2]^2[3]^2[4]^2}
+       +\frac{2}{[1]^4[2]^2[4]^2}
+       +\frac{1}{[1]^2[2]^4[3]^2}.
+ \end{aligned}
+ \label{FI-IV-7-through-four}
+\end{equation}
+At $r=2$, $[1]=3/2$, $[2]=15/4$, $[3]=63/8$, so $c_1=-4/9$ and $c_2=128/2025$. Directly evaluating \eqref{FI-IV-7-degree-three} gives $-2(4096/8037225)-1024/321489=-33792/8037225$. This calculation illustrates how to reconstruct a coefficient from individual shapes before any resummation.
+
+To sum all degrees, use the dual Cauchy identity for symmetric functions,
+\begin{equation}
+ \sum_\lambda s_\lambda(a)s_{\lambda^t}(b)
+ =\prod_{i,j}(1+a_i b_j).
+ \label{FI-IV-7-dual-cauchy}
+\end{equation}
+It holds as a formal graded identity in independent alphabets. It may be specialized when the resulting coefficient sums are defined. Here one can first use finite alphabets, replace $b$ by $-Qx$, and take the convergent coefficientwise limit at real $r>1$. Equivalently, the product below is defined $u$-adically, where only finitely many factors contribute at a fixed power of $u$. Homogeneity gives $s_{\lambda^t}(-Qx)=(-Q)^{|\lambda|}s_{\lambda^t}(x)$, hence
+\begin{equation}
+ Z_{\rm red}=\prod_{i,j\geq1}(1-Q x_i x_j)
+ =\prod_{i,j\geq1}(1-Q u^{i+j-1})
+ =\prod_{m\geq1}(1-Q u^m)^m.
+ \label{FI-IV-7-product}
+\end{equation}
+There are $m$ positive pairs $(i,j)$ with $i+j-1=m$. That is the origin of the exponent $m$. It is not a degeneracy inferred from a brane spectrum. The product is first an element of $\mathbb Q[[u,Q]]$. Its fixed-$Q$ coefficients have the rational continuations already obtained from hooks, so it also gives the series in $\mathbb Q(r)[[Q]]$.
+
+A second coefficient route follows without enumerating partitions. Define $a_k=p_k(x)^2=r^{2k}/(r^{2k}-1)^2$. Differentiating the logarithm of the product gives
+\begin{equation}
+ Q\frac{\partial_Q Z_{\rm red}}{Z_{\rm red}}
+ =-\sum_{k\geq1}a_k Q^k,\qquad
+ n c_n=-\sum_{k=1}^{n}a_k c_{n-k}.
+ \label{FI-IV-7-coefficient-recursion}
+\end{equation}
+For instance $2c_2=-a_1c_1-a_2=a_1^2-a_2$ and $3c_3=-a_1c_2-a_2c_1-a_3$. Iterating yields the compact independent formulae
+\begin{equation}
+ \begin{aligned}
+ c_1&=-a_1,\qquad c_2=\tfrac12(a_1^2-a_2),\\
+ c_3&=\tfrac16(-a_1^3+3a_1a_2-2a_3),\\
+ c_4&=\tfrac1{24}(a_1^4-6a_1^2a_2+3a_2^2+8a_1a_3-6a_4).
+ \end{aligned}
+ \label{FI-IV-7-coefficient-polynomials}
+\end{equation}
+These expressions reproduce \eqref{FI-IV-7-through-four}; agreement through four checks finite arithmetic, while the all-degree equality follows from the cited Cauchy identity and the justified specialization.
+
+There is an informative wrong alternative. Omitting the transpose invokes ordinary Cauchy and gives $\prod_m(1+Qu^m)^{-m}$. It has the same coefficient $c_1$, but its second coefficient is $(a_1^2+a_2)/2$. At $r=2$ this is $272/2025$, rather than $128/2025$. Thus the first curve coefficient cannot detect the orientation error. The explicit degree-two calculation does. Before passing this series to Chapter 8, we still owe the reader the precise theorem that makes it a closed curve invariant.
+
+\section{Relative and closed curve invariants}
+\label{FI-IV-7-theorems}
+
+Which theorem identifies the cut factors, and which identifies the closed result? A formal relative vertex and an unmarked closed stable map have different domains. The symmetric-function calculation is useful because we can state both domains and translate the quantities explicitly, without assuming that erasing the relative boundaries preserves every hypothesis.
+
+Li--Liu--Liu--Zhou construct relative invariants of formal toric Calabi--Yau threefolds. Their graph specifies integral positions, orientation and framing, together with an effective degree and relative partitions. The relative moduli carry an equivariant perfect obstruction theory, and localization uses projective fixed loci; the full moduli need not be proper. In the version used here, every connected domain component contains at least one relative marked point. These are marks with contact multiplicities, not arbitrary spectator insertions.
+Here $v$ labels a univalent vertex, or external leg, and $D_v$ is its component
+of the relative divisor. A relative stable morphism $f$ maps a possibly
+disconnected nodal curve into the expanded relative target. Its marked points
+$q_j^v$ meet $D_v$ with positive contact orders $\mu_j^v$; these orders form
+the partition $\mu^v$, whose length $\ell(\mu^v)$ counts the marks there.
+Schematically the source domain includes
+\begin{equation}
+ \begin{gathered}
+ f^{-1}(D_v)=\sum_{j=1}^{\ell(\mu^v)}\mu_j^v q_j^v,\\
+ \text{each connected component of the domain contains a }q_j^v.
+ \end{gathered}
+ \label{FI-IV-7-relative-domain}
+\end{equation}
+The effective data must also match at the graph's vertices. If $e$ is the
+edge meeting the external vertex $v$, its nonnegative degree $d(e)$ equals
+$|\mu^v|=\sum_j\mu_j^v$. The two incident edges at a bivalent vertex have
+equal degrees. These conditions are part of the effective-class definition,
+not consequences of a later summation over arbitrary labels. The invariant
+also specifies evaluation conditions: at every relative mark, the evaluation
+lies in the chosen divisor $L_v\subset D_v$. Equivalently, one inserts the
+pullback of its divisor class at that mark. These insertions reduce the
+virtual dimension to zero before equivariant localization; the source
+normalizes by the partition-automorphism factors. Thus both contact and
+evaluation data are needed to name the relative invariant.
+
+The source's Theorem 7.5 concerns the effective-class gluing of the graph and its full smoothing and resolution. Its regular representation-basis form uses a graph without bivalent vertices. These formulations should not be interchanged with a graph after an unspecified partial operation. Also, the source's convention $p\wedge f=1$ has the opposite order to our $f\wedge v=1$; for the same oriented vector $p=v$, the comparison uses $f_{\rm relative}=-f$. Our numerical edge has zero mismatch, so no additional framed cross-source identification is needed.
+
+Their Corollary 8.8 identifies the formal relative vertex with the proposed vertex when at least one partition is empty, within the nonempty-triple domain of that statement. Each conifold cut vertex at positive internal degree has two empty external labels and one nonempty internal label. In our normalization its local factor is
+\begin{equation}
+ W_{\lambda,\varnothing,\varnothing}=W_\lambda,
+ \qquad W_\lambda=\frac{q_v^{\kappa(\lambda)/4}}{\prod_\square[h_\square]}
+ =s_\lambda(x),\qquad |\lambda|>0.
+ \label{FI-IV-7-relative-one-leg}
+\end{equation}
+The hook conversion was derived in \eqref{FI-IV-7-hook-sum}--\eqref{FI-IV-7-symmetric-hooks}. The all-empty vacuum is normalized to one separately. Thus this relative theorem supplies exactly the occupied one-leg factors we use. It does not allow us to assert that a closed unmarked conifold map satisfies \eqref{FI-IV-7-relative-domain}.
+
+For the closed identification use Bryan--Pandharipande's local-curve theory, sections 2.1--2.2 and Corollary 7.3. Their domain permits disconnected stable maps but requires positive degree on every connected component; connected degree-zero components are removed. The base is a smooth projective curve. Their residue construction requires compact torus-fixed stable-map loci for a smooth quasiprojective threefold. In the present specialization,
+\begin{equation}
+ \begin{aligned}
+ X&=\mathbb P^1,\quad g_{\rm base}=0,\quad
+ (L_1,L_2)=(\mathcal O(-1),\mathcal O(-1)),\\
+ (k_1,k_2)&=(-1,-1),\qquad (t_1,t_2)=(t,-t).
+ \end{aligned}
+ \label{FI-IV-7-BP-data}
+\end{equation}
+The last pair specifies the anti-diagonal fiber action, with equivariant parameter $t$. It is unrelated to $t_C$. The genus of a connected worldsheet, the genus of the base, and the total arithmetic genus of a disconnected domain must not be identified.
+
+For a nodal domain $C$ with $k$ connected components $C_a$ of arithmetic
+genera $h_a$, additivity of the sheaf Euler characteristic gives
+\begin{equation}
+ h(C)=1-\chi(\mathcal O_C)=1-k+\sum_{a=1}^k h_a,
+ \qquad 2h(C)-2=\sum_{a=1}^k(2h_a-2).
+ \label{FI-IV-7-disconnected-genus}
+\end{equation}
+In particular $h(C)$ can be negative. With $u_{\rm BP}$ denoting the source
+genus variable, the reduced fixed-degree series is
+\begin{equation}
+ Z'_d(N;u_{\rm BP})=\sum_{h\in\mathbb Z}
+ u_{\rm BP}^{2h-2}\,I^{\rm res}_{h,d}(N),\qquad d>0.
+ \label{FI-IV-7-residue-series}
+\end{equation}
+Here $I^{\rm res}_{h,d}$ is the equivariant residue invariant of maps of
+total degree $d$ and arithmetic genus $h$, with positive degree on every
+connected component. It is the virtual integral over the compact fixed
+locus, weighted by the inverse equivariant Euler class of its virtual
+normal bundle. The prime removes connected degree-zero contributions.
+The exponent identity shows why weights of disconnected components
+multiply: two connected genus-zero components have $h=-1$ and weight
+$u_{\rm BP}^{-4}$, the product of their two $u_{\rm BP}^{-2}$ weights.
+This is the genus bookkeeping needed when the logarithm later selects
+connected contributions. The localization construction itself is cited.
+
+Properness is especially transparent for this negative bundle. A map to its total space is a map $f$ to the base together with sections of $f^*L_1$ and $f^*L_2$. On any irreducible domain component of positive base degree $e$, either pulled-back line bundle has degree $-e<0$, hence has no nonzero section. On a contracted component a section is constant. Node matching forces this constant to vanish if it meets a component on which the section is zero. Every contracted component is connected by a chain to a positive-degree component, because the entire connected component has positive degree. Vanishing propagates along that chain. Thus both sections vanish everywhere:
+\begin{equation}
+ \begin{gathered}
+ H^0(C,f^*\mathcal O(-1))=0,\qquad f(C)\subset X,\\
+ \text{on each connected positive-degree domain}.
+ \end{gathered}
+ \label{FI-IV-7-negative-properness}
+\end{equation}
+At fixed genus and degree the reduced map moduli are consequently supported on the proper stable-map space of the projective base. The local obstruction theory still remembers the two normal bundles. In this geometry the residue definition agrees with the usual reduced local integral. The argument fails for an isolated connected degree-zero component, which could sit anywhere in the noncompact fiber. This is why the domain restriction cannot be dropped.
+
+To translate the source parameters, retain the genus variable $u_{\rm BP}$ just defined and call its quantum variable $Q_{\rm BP}$. Then
+\begin{equation}
+ \begin{aligned}
+ Q_{\rm BP}&=e^{i u_{\rm BP}}=q_v,\qquad d(2-0-1-1)=0,\\
+ \mathrm{GW}_d(g_{\rm base}\mid k_1,k_2)
+ &=u_{\rm BP}^{\,d(2-2g_{\rm base}+k_1+k_2)}Z'_d(N).
+ \end{aligned}
+ \label{FI-IV-7-zero-shift}
+\end{equation}
+There is no hidden genus-parameter shift for our bundle. In particular, $Q_{\rm BP}$ is not our curve variable $Q$, and $u_{\rm BP}$ is not our product variable $u=r^{-2}$.
+
+Let $D_\lambda=\dim_{Q_{\rm BP}}\lambda/d!$ denote the source quantum dimension divided by $d!$. Its exact factor places $i$ outside the inverse:
+\begin{equation}
+ D_\lambda=\prod_{\square\in\lambda}i\,[h_\square]^{-1},\qquad
+ i\bigl(e^{ih u_{\rm BP}/2}-e^{-ih u_{\rm BP}/2}\bigr)^{-1}
+ =\frac{1}{2\sin(h u_{\rm BP}/2)}.
+ \label{FI-IV-7-quantum-dimension}
+\end{equation}
+The two forms are consistent. In the balanced anti-diagonal case the cited Corollary 7.3, specialized to base genus zero, gives
+\begin{equation}
+ Z'_d(N)=\sum_{\lambda\vdash d}D_\lambda^2
+ =(-1)^d\sum_{\lambda\vdash d}\frac{1}{\prod_\square[h_\square]^2}
+ =[Q^d]Z_{\rm red},\qquad d>0.
+ \label{FI-IV-7-closed-identification}
+\end{equation}
+The last equality uses the all-degree hook cancellation, not a finite experiment. The empty disconnected vacuum is added as $1$. The source theorem establishes the invariant; our calculation translates its coefficient into the same boundary sum.
+
+For example, the degree-one quantum dimension is $i/[1]$, and its square gives $Z'_1=-[1]^{-2}$. At degree two the row and column both have $D_\lambda=i^2/([2][1])=-1/([2][1])$. Squaring and adding gives $Z'_2=2/([2]^2[1]^2)$. These are the coefficients computed before invoking the closed theorem, including their signs. At real $r>1$ the negative first coefficient is a rational-function value, not a negative count of physical states.
+
+This provides the closed local observable needed after the A-model construction in Chapter 2. The relative gluing theorem, the closed local-curve theorem, and the algebraic Cauchy resummation do different jobs. Their proofs are cited rather than supplied. In particular, the calculation with three occupied legs in the preceding Schur section has not acquired a general physical interpretation through this closed one-curve example.
+
+\section{Framing and orientation}
+\label{FI-IV-7-framing}
+
+Which frame changes merely re-express the cut, and which change the sum? A noncompact open boundary requires a framing choice. Its local transformation is part of the amplitude prescription. A closed geometry assembled from two boundaries must pair those choices consistently. We can see the distinction at the level of each partition.
+
+For a leg $v$ the integral solutions of $f\wedge v=1$ differ by integer multiples of $v$. Write a shift as $f\mapsto f-nv$. In the selected convention a slot carrying $\lambda$ acquires
+\begin{equation}
+ F_n(\lambda)=(-1)^{n|\lambda|}q_v^{n\kappa(\lambda)/2}
+            =(-1)^{n|\lambda|}r^{n\kappa(\lambda)}.
+ \label{FI-IV-7-slot-framing}
+\end{equation}
+This sign and exponent belong together. Transposing the diagram sends each content $j-i$ to its negative, so \eqref{FI-IV-7-kappa} implies
+\begin{equation}
+ |\lambda^t|=|\lambda|,\qquad \kappa(\lambda^t)=-\kappa(\lambda),
+ \qquad F_n(\lambda)F_n(\lambda^t)=1.
+ \label{FI-IV-7-passive-cancellation}
+\end{equation}
+If the two cut frames are changed by the same relative integer, they remain opposite: since $v'_1=-v_1$ and $f_R=-f_L$, one has $f_R-nv'_1=-(f_L-nv_1)$. Thus the cancellation is a passive matched change, partition by partition. It does not require performing the entire sum.
+
+For a nonzero edge mismatch $n$ in the source rule, the changed slot carries $\lambda^t$. Its factor is therefore $(-1)^{n|\lambda|}r^{-n\kappa(\lambda)}$. Including the original propagator gives
+\begin{equation}
+ Q^{|\lambda|}(-1)^{(n+1)|\lambda|}r^{-n\kappa(\lambda)}.
+ \label{FI-IV-7-edge-framing}
+\end{equation}
+The minus sign in the Casimir exponent follows from the right-hand representation, not from an independent change in the definition of $\kappa$. Our matched conifold has $n=0$.
+
+To isolate a genuine change of prescription, hold the right boundary fixed and multiply only the left slot by $F_f(\lambda)$. Call the resulting function $Z^{[f]}$. This notation names a deliberate altered sum; it assigns no new geometry:
+\begin{equation}
+ Z^{[f]}=\sum_\lambda(-Q)^{|\lambda|}
+ (-1)^{f|\lambda|}r^{f\kappa(\lambda)}
+ s_\lambda(x)s_{\lambda^t}(x).
+ \label{FI-IV-7-altered-sum}
+\end{equation}
+Figure~\ref{FI-IV-7-fig-framing} compares it with the passive operation. The vectors and starting representations are identical in both panels; only the declared frame operation differs.
+
+\begin{figure}[H]
+ \centering
+ \input{ch07_topological_vertex/figures/framing.tex}
+ \caption{The same cut labels under two operations. Above, a matched shift applies $F_f(\lambda)$ and $F_f(\lambda^t)$, whose product is one. Below, an insertion on the left alone changes the prescription to $Z^{[f]}$. Both start from $v_L=(1,0)$, $v_R=(-1,0)$ and the same opposite canonical frames. No identification with another toric geometry follows from the lower insertion without further web data.}
+ \label{FI-IV-7-fig-framing}
+\end{figure}
+
+The first three framing factors and curve coefficients can be derived directly from the small shapes:
+\begin{equation}
+ \bigl(F_f((1)),F_f((2)),F_f((1,1))\bigr)
+ =\bigl((-1)^f,r^{2f},r^{-2f}\bigr),
+ \label{FI-IV-7-small-frame-factors}
+\end{equation}
+\begin{equation}
+ c^{[f]}_0=1,\qquad c^{[f]}_1=-(-1)^f p_1^2,\qquad
+ c^{[f]}_2=s_{(2)}s_{(1,1)}(r^{2f}+r^{-2f}).
+ \label{FI-IV-7-framed-coefficients}
+\end{equation}
+At degree one $\kappa=0$, but the sign remains. At degree two both partitions have even size, so their signs are one; their opposite Casimirs produce the two powers of $r$. Omitting either power changes the answer even if degree one was correct.
+
+For $r=2$, $f=1$ gives factors $(-1,4,1/4)$. The ordinary sum had $c_1=-4/9$, $c_2=128/2025$; the changed one has
+\begin{equation}
+ c^{[1]}_1=\frac49,\qquad
+ c^{[1]}_2=\frac{16}{45}\frac4{45}\left(4+\frac14\right)
+          =\frac{272}{2025}.
+ \label{FI-IV-7-frame-example}
+\end{equation}
+The result $272/2025$ happened also to occur in the omitted-transpose example, but the first coefficients of those two altered prescriptions differ. A single coincident coefficient is not an identification of amplitudes. At $r=3/2$ the same shift gives $c^{[1]}_1=36/25$ and $c^{[1]}_2=(324/325)(144/325)(9/4+4/9)=125712/105625$. A matched shift instead leaves $c_1=-36/25$ and $c_2=93312/105625$ unchanged.
+
+Framing therefore records a choice at infinity for an open factor, while the pairing of cut frames removes a passive ambiguity in the closed sum. This distinction is needed before combining many vertices in Section XIII.8.3. It does not supply a refined vertex: a second equivariant parameter and a preferred direction require additional input, rather than a renaming of the single $q_v$ used here.
+
+\section{Connected curves and degree zero}
+\label{FI-IV-7-connected}
+
+How do we extract connected curve information without confusing it with a vacuum normalization? Two operations are needed. Dividing by the degree-zero term removes a declared curve-independent factor. Taking the formal logarithm then removes products of disconnected positive-degree contributions. They answer different questions, even though both simplify a partition function.
+
+Suppose a completion has been declared as $Z_{\rm declared}=A(u)Z_{\rm red}$, where $A$ is independent of $Q$ and invertible in the chosen coefficient ring. Since $Z_{\rm red}(0)=1$,
+\begin{equation}
+ \begin{aligned}
+ Z_{\rm declared}(0,u)&=A(u),\qquad
+ \frac{Z_{\rm declared}(Q,u)}{Z_{\rm declared}(0,u)}=Z_{\rm red}(Q,u),\\
+ F_{\rm red}&=\log Z_{\rm red}\in Q\mathbb Q(r)[[Q]].
+ \end{aligned}
+ \label{FI-IV-7-normalize}
+\end{equation}
+The logarithm uses its branch with $\log(1)=0$. We do not need to define a logarithm of the arbitrary invertible factor $A$ to perform the division. The resulting $F_{\rm red}$ has no constant curve term.
+
+For comparison with the crystal description, let
+\begin{equation}
+ M(u)=\prod_{m\geq1}(1-u^m)^{-m}
+     =1+u+3u^2+6u^3+13u^4+24u^5+48u^6+O(u^7).
+ \label{FI-IV-7-MacMahon}
+\end{equation}
+This MacMahon function is the raw empty crystal vacuum. The normalized vertex instead has $C_{\varnothing\varnothing\varnothing}=1$: the empty crystal contribution has been divided out. The raw and normalized quantities should not be inserted interchangeably into \eqref{FI-IV-7-sum}. In particular, assigning one raw $M$ to each local vertex would give $M^2$ before any normalization, which is not an argument for a specific closed degree-zero factor.
+
+An optional noncompact conifold completion can be declared using the constant-map convention $M(u)^{\chi/2}$ with $\chi=2$, after the source's stated lower-genus polynomial subtractions:
+\begin{equation}
+ Z_{\rm declared}=M(u)Z_{\rm red},\qquad
+ Z_{\rm declared}(Q,u)/Z_{\rm declared}(0,u)=Z_{\rm red}.
+ \label{FI-IV-7-optional-completion}
+\end{equation}
+This is a choice of noncompact completion, not an unrestricted virtual integral over degree-zero maps in a nonproper target. Positive-degree properness in \eqref{FI-IV-7-negative-properness} does not fix it. The curve coefficients below need only the reduced normalization.
+
+We can derive the connected answer directly from the product. In the formal $u,Q$ expansion, or analytically at real $r>1$ with $|Qu|<1$, expand each logarithm and sum the geometric derivative:
+\begin{equation}
+ \begin{aligned}
+ F_{\rm red}
+ &=\sum_{m\geq1}m\log(1-Qu^m)
+ =-\sum_{d\geq1}\frac{Q^d}{d}\sum_{m\geq1}m u^{md}\\
+ &=-\sum_{d\geq1}\frac{Q^d}{d}\frac{u^d}{(1-u^d)^2}
+ =-\sum_{d\geq1}\frac{Q^d}{d}\frac{r^{2d}}{(r^{2d}-1)^2}.
+ \end{aligned}
+ \label{FI-IV-7-log-product}
+\end{equation}
+At fixed $r>1$ the product itself converges normally for bounded $Q$, since $\sum_m m|Q|u^m$ converges. Its logarithmic Taylor expansion about $Q=0$ has the additional radius condition just stated. Continuing the fixed-degree rational functions is a third, separate operation.
+
+It is useful to recover the same connected coefficients from the finite partition sum, independently of expanding the infinite product. Write $F_{\rm red}=\sum_{d\geq1}f_dQ^d$ and $Z_{\rm red}=1+\sum_{d\geq1}c_dQ^d$. Expanding $\log(1+y)=y-y^2/2+y^3/3-\cdots$ gives
+\begin{equation}
+ f_1=c_1,\qquad f_2=c_2-\tfrac12c_1^2,\qquad
+ f_3=c_3-c_1c_2+\tfrac13c_1^3.
+ \label{FI-IV-7-connected-low}
+\end{equation}
+At degree four the products have several decompositions, with multiplicities fixed by the powers of $y$:
+\begin{equation}
+ f_4=c_4-c_1c_3-\tfrac12c_2^2+c_1^2c_2-\tfrac14c_1^4.
+ \label{FI-IV-7-connected-four}
+\end{equation}
+The factors $1/2,1/3,1/4$ are the logarithm's combinatorial weights. Figure~\ref{FI-IV-7-fig-connected} displays the inverse exponential decomposition at degree three. They remove disconnected combinations of curves of smaller degree, rather than removing the multiple covers already present in a connected contribution.
+
+\begin{figure}[H]
+ \centering
+ \input{ch07_topological_vertex/figures/connected.tex}
+ \caption{Normalization and connected decomposition are separate. The upper row divides a $Q$-independent factor $A$ from a declared partition function. The lower row depicts the exact degree-three coefficient of $\exp F$: one connected contribution of degree three, a pair of degrees one and two, and three degree-one components with factor $1/3!$. Circles indicate domain components and the numbers indicate curve degree, not genus or enumerative counts.}
+ \label{FI-IV-7-fig-connected}
+\end{figure}
+
+Substitute the $a_k$ polynomials in \eqref{FI-IV-7-coefficient-polynomials}. At degree two the $a_1^2$ terms cancel:
+\begin{equation}
+ f_2=\frac{a_1^2-a_2}{2}-\frac{a_1^2}{2}=-\frac{a_2}{2}.
+ \label{FI-IV-7-log-two}
+\end{equation}
+At degree three, use $c_1=-a_1$ and $c_1c_2=(-a_1^3+a_1a_2)/2$ to obtain
+\begin{equation}
+ f_3=\frac{-a_1^3+3a_1a_2-2a_3}{6}
+       +\frac{a_1^3-a_1a_2}{2}-\frac{a_1^3}{3}
+     =-\frac{a_3}{3}.
+ \label{FI-IV-7-log-three}
+\end{equation}
+Both the disconnected three-single-cover term and the mixed one-plus-two term have disappeared. At degree four, substitution in \eqref{FI-IV-7-connected-four} cancels $a_1^4,a_1^2a_2,a_2^2,a_1a_3$, leaving $-a_4/4$. The general answer and its inverse reconstruction are
+\begin{equation}
+ f_0=0,\qquad f_d=-\frac{a_d}{d}=-\frac{1}{d[d]^2},\qquad
+ n c_n=\sum_{k=1}^{n}k f_k c_{n-k}.
+ \label{FI-IV-7-log-reconstruct}
+\end{equation}
+The last equation follows from $\partial_Q Z=(\partial_Q F)Z$ and recovers each original coefficient. It checks every degree independently, including the highest one retained.
+
+For an exact numerical normalization example, choose $r=2$ and a declared factor $A=7/3$. Then $a_1=4/9$ and $a_2=16/225$. Through degree two the raw, normalized and connected lists are
+\begin{equation}
+ \begin{aligned}
+ [Q^{0,1,2}]Z_{\rm declared}&=(7/3,-28/27,896/6075),\\
+ [Q^{0,1,2}]Z_{\rm red}&=(1,-4/9,128/2025),\\
+ [Q^{0,1,2}]F_{\rm red}&=(0,-4/9,-8/225).
+ \end{aligned}
+ \label{FI-IV-7-normalization-example}
+\end{equation}
+For instance $128/2025-(4/9)^2/2=128/2025-200/2025=-8/225$. Conversely $f_2+f_1^2/2=128/2025$. Multiplication of the entire normalized list by $7/3$ restores the raw list, including its degree-zero entry. Nothing requires the declared factor to be one or positive; invertibility and independence of $Q$ are the relevant conditions. This example does not evaluate $M(1/4)$.
+
+A curve-dependent division changes the observable. Dividing by $e^Q$ would give $\log(Z_{\rm red}/e^Q)=F_{\rm red}-Q$, shifting $f_1$ by $-1$. Even though its value at $Q=0$ is one, this is not degree-zero normalization. The curve variable distinguishes the two operations immediately.
+
+Finally we translate to the usual topological genus expansion. Introduce a topological parameter $g_s$ by coefficientwise meromorphic continuation $q_v=e^{i g_s}$, or $r=e^{i g_s/2}$. This is not an identification with an unconverted ten-dimensional physical string coupling. Then
+\begin{equation}
+ r^d-r^{-d}=2i\sin(d g_s/2),\qquad
+ f_d=\frac{1}{d\,[2\sin(d g_s/2)]^2}.
+ \label{FI-IV-7-sine}
+\end{equation}
+The rational coefficient was negative on the real branch $r>1$, and the sine expression has a positive leading Laurent coefficient. The factor $i^2=-1$ explains the change. The convention $q_v=e^{g}$ instead would produce a hyperbolic denominator with the original negative sign. Source symbols called $g_s$ therefore require a conversion before comparison.
+
+Expanding about $g_s=0$ at fixed positive degree gives
+\begin{equation}
+ \begin{aligned}
+ f_d&=\frac{1}{d^3 g_s^2}+\frac{1}{12d}
+       +\frac{d g_s^2}{240}+O(g_s^4),\\
+ F_{\rm red}&=\frac{\operatorname{Li}_3(Q)}{g_s^2}
+                -\frac1{12}\log(1-Q)+O(g_s^2).
+ \end{aligned}
+ \label{FI-IV-7-genus-expansion}
+\end{equation}
+The leading degree-$d$ term agrees with the $1/d^3$ local genus-zero cover coefficient of Chapter 2 for the isolated $(-1,-1)$ curve. The genus-zero and genus-one functions above concern positive curve degree only. Lower-genus polynomial terms and noncompact degree-zero choices remain separate.
+
+At a fixed degree, poles occur where $r^{2d}=1$, equivalently where the sine denominator vanishes. In particular $r=1$ is a pole, not a numerical limit in the convergent crystal regime. The small-$g_s$ expression is a formal Laurent expansion and does not assert convergence of the genus sum or evaluation at roots of unity. The resulting free-energy interface is precisely what Chapter 8 needs before discussing Gopakumar--Vafa invariants. A BPS spectrum, its integrality and the physical F-term identification in Chapter 10 require their own physical input; they do not follow from the sign of a rational coefficient or a finite partition calculation.
+
+\section{Exercises}
+\label{FI-IV-7-exercises}
+
+The first four exercises accept exact numerical submissions in the companion. Choose any rational $1<r\leq4$. Supply $r$ and every scientific answer as rational strings such as \texttt{"3/2"}; integer parameters such as \texttt{order} and \texttt{framing} are JSON numbers. Arrays are ordered by increasing curve degree, including degree zero where specified. The companion's public question file gives the full schemas and resource bounds. Submit through \path{benchmark/PROTOCOL.md}; acceptance concerns only the submitted bounded calculation.
+
+\begin{enumerate}
+ \item \textbf{Schur and vertex weights.} Task \texttt{IV07-E1}. Compute $s_{(1)},s_{(2)},s_{(1,1)}$ from the power sums, the determinant for $s_{(2,1)/(1)}$, and the two intermediate-partition terms of $C_{(1)(1)(1)}$. Submit exactly the fields \texttt{r}, \texttt{schur}, \texttt{skew}, \texttt{vertex}, with the three ordinary Schur values in the stated order. Explain in your working why the row and column differ. The three occupied legs here are an algebraic exercise in the supplied rule.
+
+ \item \textbf{A compact curve through degree four.} Task \texttt{IV07-E2}. Choose an integer \texttt{order} from $1$ to $4$. Evaluate every coefficient of the matched conifold sum through that order using the hook table, and independently reproduce them by \eqref{FI-IV-7-coefficient-recursion}. Submit exactly \texttt{r}, \texttt{order}, \texttt{coefficients}, the last an array of length \texttt{order}$+1$. Use empty external labels, the transposed right internal label, no additional framing and vacuum one. In your working, identify the first degree that detects omission of the transpose.
+
+ \item \textbf{Change only one slot.} Task \texttt{IV07-E3}. Choose an integer \texttt{framing} $f$ between $-2$ and $2$. Insert $F_f(\lambda)$ on the left only. Submit exactly \texttt{r}, \texttt{framing}, \texttt{factors}, \texttt{coefficients}. The factor array has the three entries for $(1),(2),(1,1)$; the coefficient array contains degrees $0,1,2$ of $Z^{[f]}$. Derive the two-box result by summing both shapes. State in your working why this changed prescription is different from a matched passive shift.
+
+ \item \textbf{Remove a vacuum and extract connected curves.} Task \texttt{IV07-E4}. Choose integer \texttt{order} from $1$ to $4$ and a nonzero rational \texttt{degree\_zero} $A$ with $|A|\leq100$. Form $AZ_{\rm red}$, divide by its constant curve term, and take the logarithm of the result. Submit exactly \texttt{r}, \texttt{order}, \texttt{degree\_zero}, \texttt{raw}, \texttt{normalized}, \texttt{connected}; each array has length \texttt{order}$+1$. Include the zero connected constant term. Verify the exponential reconstruction at every retained degree. This task uses a declared rational factor; it does not ask for a rational evaluation of MacMahon's infinite product.
+
+ \item \textbf{Which theorem and which normalization?} Written task \texttt{IV07-E5}. Explain the distinction between the raw crystal vacuum $M(u)$ and $C_{\varnothing\varnothing\varnothing}=1$. For a declared $M(u)Z_{\rm red}$, justify division by its value at $Q=0$ and explain the different effect of dividing by $e^Q$. Distinguish a passive frame shift from the one-slot insertion and identify the extra information required for refinement. State the graph, effective-class, obstruction and fixed-locus hypotheses of the relative gluing theorem and the nonempty one-leg scope of its identification theorem, including the marked-component condition. Then explain why the unmarked closed conifold instead uses the separate closed local-curve theorem with base genus zero, levels $(-1,-1)$, anti-diagonal weights, positive degree on each connected component and zero genus shift. Track the source quantum-dimension factor with $i$ outside the inverse. Separate these cited results from the finite degree-four computation and from a physical BPS or general-vertex interpretation. This reasoning exercise requires written assessment; the numerical companion does not grade it.
+\end{enumerate}
+
+\section{Take-home message}
+\label{FI-IV-7-take-home}
+
+A cut toric curve carries a partition label. Its local normalized one-leg factors are Schur specializations; opposite orientation transposes the second label, and the matched propagator carries the signed area weight. For the resolved conifold this produces a sum whose hook factors, Cauchy product and connected logarithm can all be computed explicitly. Matched framing changes cancel before summation, while a one-sided insertion defines a different expression.
+
+The mathematical interpretation has two parts. Relative one-leg invariants identify the cut factors under their relative hypotheses. A separate closed local-curve theorem identifies the reduced conifold coefficients, and the hook calculation translates between its quantum dimensions and the vertex sum at all degrees. Vacuum normalization is a declared degree-zero choice. The next physical step, in Chapter 8, is to organize connected curve information as a protected BPS expansion; Chapter 10 addresses its relation to spacetime couplings. The ordinary vertex here supplies neither that physical argument nor the additional parameter and preferred direction of refinement.
+
+\section*{Status and sources}
+
+\noindent\textcolor{RoyalBlue}{\textsf{\S7.1--7.2: boundary and geometric input.}}
+The winding/representation expansion is protected open A-model input with specified noncompact Lagrangian boundaries and formal large-rank labels, \ec{WS-T}. The local primitive balanced web and the two unimodular triangles are geometric statements \ec{MATH}. Source anchors are \textcite{FI_IV_07_Aganagic:2003db}, v3, physical pp.~4 and 16--19, and \textcite{FI_IV_07_Iqbal:2004ne}, v2, physical pp.~6--7. Chapter IV.4 supplies the integral toric frame, Chapter IV.5 the geometry, and Chapter 2 the curve weight. Chapters~XI.7 and~XIII.8 use this construction.
+
+\medskip\noindent\textcolor{RoyalBlue}{\textsf{\S7.3: local algebra.}}
+Equations~\eqref{FI-IV-7-alphabet}--\eqref{FI-IV-7-three-box} use the alphabet and principal specialization stated above. The supplied normalized Schur rule and its bounded algebraic examples are \ec{MATH}. The exact frame is \textcite{FI_IV_07_Iqbal:2004ne}, physical p.~7, (7), and pp.~24--25, (63)--(67). The equivalent normalization is \textcite{FI_IV_07_Okounkov:2003sp}, v2, physical p.~14, (3.15); the one-leg expression is \textcite{FI_IV_07_Li:2004uf}, v3, physical pp.~4--5, (2.2), (2.6)--(2.7). The principal hook and Jacobi--Trudi identities are cited mathematical tools, not proved here in full generality. The occupied-three-leg calculation uses only the algebra of the supplied expression.
+
+\medskip\noindent\textcolor{RoyalBlue}{\textsf{\S7.4: joining and resummation.}}
+The conifold product and connected coefficients are mathematical consequences \ec{MATH} of the specified gluing and the cited dual Cauchy identity. The source gluing is \textcite{FI_IV_07_Iqbal:2004ne}, physical p.~8, (10)--(12), with the conifold product on physical p.~17, (41). Equation~\eqref{FI-IV-7-product} also matches the unrefined expression in \textcite{FI_IV_07_Iqbal:2007ii}, v2, physical p.~23, (63), after its variable conversion. The displayed hook table supplies every partition through degree four. These finite comparisons do not prove an all-degree identity; the latter uses dual Cauchy under its formal or convergent specialization hypotheses.
+
+\medskip\noindent\textcolor{RoyalBlue}{\textsf{\S7.5: two different theorem domains.}}
+The relative and closed constructions use distinct mathematical theorems \ec{MATH}. For the relative construction use \textcite{FI_IV_07_Li:2004uf}, v3, physical pp.~14--16, Definitions 4.1--4.4, pp.~19--21, Definition 4.6/Theorem 4.8, pp.~54--55, Proposition 7.4/Theorem 7.5, and p.~57, Corollary 8.8. The effective graph/class, relative obstruction theory, projective fixed loci and a relative mark on each connected component remain essential. The representation formula uses a regular graph; the gluing theorem uses full smoothing/resolution. Corollary 8.8 is used only for a nonempty triple with an empty partition. It is not applied directly to the closed unmarked domain.
+
+For that closed domain use \textcite{FI_IV_07_Bryan:2004iq}, arXiv v3, physical pp.~7--9, sections 2.1--2.2, and pp.~33--34, section 7/Corollary 7.3. The assumptions are the smooth projective base $\mathbb P^1$, bundle $\mathcal O(-1)\oplus\mathcal O(-1)$, anti-diagonal weights, compact fixed loci and nonconstant maps on every connected domain component. Equations~\eqref{FI-IV-7-negative-properness}--\eqref{FI-IV-7-closed-identification} give the negative-bundle properness argument, zero shift and all-degree hook translation of the squared quantum dimension. The unsquared source factor is $i[h]^{-1}$. The vacuum is separately added as one. General virtual localization and both theorem proofs are cited rather than reproduced.
+
+\medskip\noindent\textcolor{RoyalBlue}{\textsf{\S7.6--7.7: frame, vacuum and connected curves.}}
+The framing, vacuum and connected-curve formulas have the mathematical scope stated above \ec{MATH}. Framing uses \textcite{FI_IV_07_Iqbal:2004ne}, (9)--(10), and \textcite{FI_IV_07_Aganagic:2003db}, physical p.~19, (3.6)--(3.7). MacMahon versus normalized vacuum uses \textcite{FI_IV_07_Okounkov:2003sp}, physical p.~19, (3.20)--(3.23); its optional constant-map completion uses physical p.~4, section 2.1, with the stated lower-genus subtractions. No unrestricted noncompact degree-zero integral is inferred. The logarithm and sine conversion use \textcite{FI_IV_07_Iqbal:2004ne}, physical pp.~14 and 17, (29), (41); its $q=e^{ig_s}$ differs from the $q=e^{g_s}$ source choice in \textcite{FI_IV_07_Aganagic:2003db}, physical p.~47, (7.1). Here $g_s$ is a topological genus parameter; a physical dilaton identification requires another dictionary.
+
+\medskip\noindent\textcolor{RoyalBlue}{\textsf{Scope.}}
+The finite examples compare hook, determinant and one-leg formulas through size four, conifold and connected coefficients through $Q^4$, and the product modulo $u^9$. They also illustrate vacuum and occupied-one-box algebra, re-exponentiation, and nonunit framing and normalization. The refined vertex uses an additional parameter and a preferred direction, as described in \textcite{FI_IV_07_Iqbal:2007ii}, physical pp.~1 and 6. The general physical identification of occupied-three-leg amplitudes requires additional input. No new duality primitive, general BPS spectrum, integrality theorem or QFT construction is inferred. The historical theorem status printed in a source edition is not asserted to be the current status of the general subject.
+
+\printbibliography[heading=subbibliography,title={References}]

@@ -1,0 +1,15 @@
+\begin{tikzpicture}[>=stealth,every node/.style={font=\small},x=1.3cm,y=.7cm]
+\draw[->] (-4.2,0)--(1.5,0) node[right]{$g$};
+\draw[->] (0,-3.2)--(0,3.5) node[above]{$u$};
+\draw[thick,domain=-1.1:1.1,samples=100,smooth,variable=\r]
+ plot ({-3*\r*\r},{2*\r*\r*\r});
+\node[anchor=east] at (-2,-2.6){$\Delta=0$};
+\fill (-3,2) circle(2pt) node[left]{$(-3,2)$};
+\fill (-3,-2) circle(2pt) node[left]{$(-3,-2)$};
+\draw[->,very thick,RoyalBlue] (-3,.5)--(-3,1.85);
+\node[anchor=east,RoyalBlue] at (-3.1,.65){fixed $g$};
+\draw[->,very thick,orange] (0,2.8)--(0,.15);
+\foreach \yy in {.75,1.5,2.25} {\draw[orange,fill=white] (0,\yy) circle(2pt);}
+\node[orange,anchor=west] at (.2,2.5){$g=0$, $u\downarrow0$};
+\fill (0,0) circle(2pt) node[below right]{cusp};
+\end{tikzpicture}

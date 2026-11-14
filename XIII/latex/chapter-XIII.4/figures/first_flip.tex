@@ -1,0 +1,37 @@
+\begin{tikzpicture}[x=1.04cm,y=1.04cm,font=\footnotesize,
+ border/.style={draw=black!75,semithick},
+ support/.style={draw=RoyalBlue!80!black,semithick},
+ active/.style={draw=BrickRed,very thick},
+ pointlabel/.style={inner sep=1.5pt}]
+\foreach \x/\side/\heading in {0/1/{Middle chamber},4/2/{Nodal wall},8/3/{Phase $E$}}{
+ \begin{scope}[shift={(\x,0)}]
+ \coordinate (O) at (0,0);
+ \coordinate (L) at (1,0);
+ \coordinate (E) at (1,1);
+ \coordinate (R) at (0,1);
+ \coordinate (B) at (-1,0);
+ \coordinate (F) at (0,-1);
+ \fill[RoyalBlue!10] (L)--(F)--(B)--(R)--cycle;
+ \ifnum\side=1
+   \fill[RoyalBlue!10] (O)--(L)--(E)--(R)--cycle;
+   \draw[active] (O)--(E);
+ \fi
+ \ifnum\side=2
+   \fill[BrickRed!14] (O)--(L)--(E)--(R)--cycle;
+ \fi
+ \ifnum\side=3
+   \draw[active] (L)--(R);
+ \fi
+ \draw[border] (L)--(E)--(R)--(B)--(F)--cycle;
+ \foreach \v in {L,R,B,F}{\draw[support] (O)--(\v);}
+ \foreach \v/\labpos in {L/right,E/above right,R/above,B/left,F/below,O/below left}{
+   \fill[black] (\v) circle[radius=1.25pt] node[\labpos,pointlabel] {$\v$};}
+ \node[font=\footnotesize\bfseries] at (0,1.75) {\heading};
+ \ifnum\side=1 \node[text=BrickRed] at (0,-1.72) {$\operatorname{vol}(OE)=e$}; \fi
+ \ifnum\side=2 \node[text=BrickRed] at (0,-1.72) {$e=0$}; \fi
+ \ifnum\side=3 \node[text=BrickRed] at (0,-1.72) {$\operatorname{vol}(LR)=-e$}; \fi
+ \end{scope}
+}
+\draw[-{Stealth[length=2mm]},thick,black!65] (1.7,0.27)--(2.55,0.27);
+\draw[-{Stealth[length=2mm]},thick,black!65] (5.7,0.27)--(6.55,0.27);
+\end{tikzpicture}

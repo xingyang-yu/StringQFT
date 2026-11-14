@@ -1,0 +1,1142 @@
+
+\chapter{Brane tilings and dimer models}
+\label{ch:VI3-dimers}
+
+\section{One graph for the quiver and the superpotential}
+\label{sec:VI3-intro}
+
+The last two chapters built toric quiver gauge theories one at a time. For the conifold the
+quiver and its quartic superpotential were fixed by the geometry and its symmetry; for a
+general toric Calabi--Yau threefold the previous chapter organized the gauge-theory data using
+the toric diagram and its $(p,q)$-web, together with a choice of toric phase. In both cases the superpotential was a separate piece
+of work, written down by hand and then justified by marginality and the moduli-space check.
+The quiver said which fields existed; nothing in the quiver said how they coupled. For the
+conifold that gap was small, since the symmetry left only one quartic. For a del Pezzo cone or
+a $Y^{p,q}$ it is not small at all: there are many candidate gauge-invariant words, and getting
+the superpotential wrong gives the wrong moduli space and the wrong fixed point.
+
+This chapter introduces the single combinatorial object that closes the gap. A brane tiling, or
+dimer, is a bipartite graph drawn on a two-torus. Its faces are the gauge nodes, its edges are
+the bifundamentals, and its two-coloured graph nodes are the superpotential terms, with a sign
+rule fixed by the colouring. One planar object therefore carries the quiver \emph{and} the
+superpotential words and their relative signs at once, with the toric normalization of the couplings. This is the chapter's payoff,
+and it is exactly the role the McKay quiver played in Volume~VI, transposed from representation
+theory to combinatorial geometry. There the organizing object was the McKay quiver of a finite
+group $\Gamma$, and the cubic superpotential was a separate inheritance from the
+$\mathcal{N}{=}4$ parent. Here the organizing object is a graph on $T^2$, and the
+superpotential is read off the same graph.
+
+\begin{keybox}{Take-home message of this chapter}
+A brane tiling is a bipartite graph on $T^2$. \emph{Faces} are the gauge nodes
+$\prod_i U(N_i)$, \emph{edges} are the bifundamentals, and the black and white \emph{nodes} are
+the superpotential terms, combined by the sign rule $W=\sum_{\text{white}}\operatorname{Tr}(\text{cw
+cycle})-\sum_{\text{black}}\operatorname{Tr}(\text{ccw cycle})$. The one graph fixes the quiver
+and the superpotential together. For a consistent toric phase the Newton polygon of its Kasteleyn determinant
+recovers the toric diagram. Zig-zag paths test the embedding; their winding balance alone
+does not establish an interacting superconformal theory. \emph{The dimer is to this volume what the McKay quiver was to the last.}
+\end{keybox}
+
+The dimer is not only a bookkeeping device. Three computations come out of the same graph, and
+this chapter does each on worked examples. The dictionary itself, faces and edges and coloured
+nodes to gauge theory, is the first. The second is the route from the tiling back to the toric
+diagram: a determinant built from the graph, the Kasteleyn determinant, has a Newton polygon
+that, for a consistent toric phase, is the toric diagram of the singularity. The third
+is a consistency filter, because not every bipartite graph on $T^2$ is a physical gauge theory;
+the diagnostic is a family of closed paths on the graph, the zig-zag paths, whose winding
+classes must match the external legs of the $(p,q)$-web. Failure rules out the proposed identification with those web legs; passing the
+winding test still leaves the intersection conditions and the physical interpretation to check.
+
+A word on what the chapter assumes and what it merely names, so that a reader knows what to
+hold in mind and what may be deferred. The chapter assumes the four-dimensional
+$\mathcal{N}{=}1$ toric-quiver vocabulary of the previous chapters: gauge nodes
+$\prod_i U(N_i)$, bifundamental arrows, the superpotential with its $\pm1$ toric couplings, and
+the toric diagram with its $(p,q)$-web of external legs. It treats the dimer as a physical
+brane configuration and names its Type~IIB realization, but the derivation of that realization
+is the next chapter's, and the physical interpretation here uses it as an imported premise. The moduli-space construction, the forward
+construction that turns a tiling into the full toric data and the Hilbert series, is named and its
+inputs are prepared, but it is run in Chapter~5. The dimer moves that relate different tilings
+of one singularity are named and deferred to Chapter~7.
+
+The plan of the chapter is: the dimer dictionary and its sign rule (\S\ref{sec:VI3-dictionary});
+the periodic quiver as the planar dual (\S\ref{sec:VI3-periodic}); the C$^3$ honeycomb worked in
+full as the simplest fixture (\S\ref{sec:VI3-honeycomb}); the Kasteleyn matrix and the route to
+the toric diagram (\S\ref{sec:VI3-kasteleyn}); perfect matchings and the lattice points of the
+Newton polygon (\S\ref{sec:VI3-matchings}); the conifold square recalled and a third fixture,
+the $dP_0$ tiling, computed (\S\ref{sec:VI3-fixtures}); zig-zag paths and the consistency that
+tests the geometric consistency of the tiling (\S\ref{sec:VI3-zigzag}); and a closing map of what was
+computed and what is deferred (\S\ref{sec:VI3-gap}).
+
+\section{The dimer dictionary}
+\label{sec:VI3-dictionary}
+
+A \textbf{brane tiling}, or \textbf{dimer model}, is a bipartite graph drawn on the
+two-torus $T^2$, with a fixed orientation of the surface and disk faces.
+The disk-face assumption makes this a cellular embedding; a list of edge windings alone
+does not specify it. Cyclic orders at the vertices are also required. Bipartite means the graph nodes come
+in two colours, black and white, and every edge joins a black node to a white node. Drawn on
+$T^2$ the graph cuts the torus into faces, and the three kinds of cell, faces, edges, and
+nodes, are exactly the three kinds of data of an $\mathcal{N}{=}1$ quiver gauge theory.
+
+\begin{equation}
+\label{eq:VI3-dict}
+\underbrace{\text{faces}}_{\text{gauge nodes }U(N_i)}\quad
+\underbrace{\text{edges}}_{\text{bifundamentals }X_{ij}}\quad
+\underbrace{\text{black/white nodes}}_{\text{superpotential terms}}.
+\end{equation}
+
+Each piece of the dictionary is read as follows.
+
+\medskip\noindent\textbf{Faces are gauge nodes.}\enspace
+A fundamental domain of the tiling has some number $G$ of faces, and each face is a gauge factor
+$U(N_i)$, so the gauge group is the product over faces,
+\begin{equation}
+\label{eq:VI3-gauge}
+G_{\text{gauge}}=\prod_{i=1}^{G} U(N_i).
+\end{equation}
+For a single stack of regular D3-branes the ranks are equal, $N_i=N$, and the construction's
+output is the unitary product; the interacting non-abelian sector is $\prod_i SU(N_i)$, and of the
+$G-1$ relative central $U(1)$'s the non-anomalous ones (the $d-3$ counted in Chapter~5) survive as
+baryonic global symmetries. We never write the brane gauge group as a bare $SU$.
+
+\medskip\noindent\textbf{Edges are bifundamentals.}\enspace
+An edge of the tiling lies between two faces $i$ and $j$, and carries a chiral bifundamental
+$X_{ij}$ in the representation $(\mathbf{N}_i,\overline{\mathbf{N}}_j)$, a fundamental of the
+node on one side and an antifundamental of the node on the other. The orientation of the arrow
+$i\to j$ is fixed by the colouring through the rule below, so that the quiver, an oriented graph
+of nodes and arrows, is determined by the tiling.
+
+\medskip\noindent\textbf{Nodes are superpotential terms.}\enspace
+Each graph node, black or white, is a single-trace superpotential term. The edges meeting a
+node, read in cyclic order around it, spell a closed loop of bifundamentals, hence a
+gauge-invariant word $\operatorname{Tr}(X_{i_1 i_2}X_{i_2 i_3}\cdots)$. The colour of the node
+fixes the orientation of the reading and the sign of the term. This is the convention of the
+whole volume, used throughout:
+\begin{equation}
+\label{eq:VI3-Wsign}
+W=\sum_{\text{white nodes}}\operatorname{Tr}\bigl(\text{edges clockwise}\bigr)
+ -\sum_{\text{black nodes}}\operatorname{Tr}\bigl(\text{edges counterclockwise}\bigr),
+\end{equation}
+with the displayed couplings normalized to $\pm1$ in the toric presentation. The colour is the surface normal by the right-hand
+rule: a white node is read clockwise and enters $W$ with a plus sign, a black node is read
+counterclockwise and enters with a minus sign.
+
+The sign rule is not free decoration. It is fixed so that the F-term equations of $W$ reproduce
+the relations of the toric quiver, and the simplest tilings show it doing exactly that
+(\S\ref{sec:VI3-honeycomb}). Its single structural consequence is worth stating on its own,
+because the consistency conditions of \S\ref{sec:VI3-zigzag} lean on it. In a bipartite graph
+every edge joins one black node to one white node. Reading the dictionary backwards, every
+bifundamental therefore sits in exactly two superpotential terms, one from each colour, and
+because the two colours enter $W$ with opposite signs,
+\begin{equation}
+\label{eq:VI3-twoterms}
+\text{each field appears in exactly two $W$-terms, with opposite signs.}
+\end{equation}
+This is the dimer form of the toric-quiver fact that the McKay quivers of Volume~VI also obeyed:
+the abelian orbifold superpotentials had each field in two terms of opposite sign. The dimer
+makes it automatic, a property of the graph.
+
+\medskip\noindent\textbf{F-terms are path equalities.}\enspace
+The two-terms structure is what makes the sign rule more than bookkeeping: it turns each F-term
+into a geometric statement. Take any edge $X$. It bounds exactly one white node and one black
+node, so it sits in exactly two terms of $W$, the white one contributing $+\operatorname{Tr}(XP)$
+with $P$ the product of the other edges read around that node, the black one
+$-\operatorname{Tr}(XQ)$ with $Q$ the product around it. Cyclic differentiation gives the F-term
+\begin{equation}
+\label{eq:VI3-Fpath}
+\frac{\partial W}{\partial X}=P-Q=0,\qquad\text{equivalently}\qquad P=Q,
+\end{equation}
+the statement that the two quiver paths $P$ and $Q$, which run between the head and tail of $X$,
+are equal in the chiral ring. For this presentation every F-term is such an equality of two paths, one
+of each colour. These binomial relations are the starting point for the mesonic moduli
+construction, including its gauge quotient and choice of component. The two-occurrence
+condition alone is not a theorem that every bipartite graph has a Calabi--Yau threefold moduli space. The
+honeycomb of \S\ref{sec:VI3-honeycomb} is the smallest instance: there $P=YZ$ and $Q=ZY$, so
+$\partial_X W=[Y,Z]$.
+
+\medskip\noindent\textbf{The arrow-crossing rule.}\enspace
+The orientation of an arrow is fixed by demanding that \eqref{eq:VI3-Wsign} come out
+consistently when the same edge is read from its two nodes. The rule, stated for use, is that
+the quiver arrows circulate \emph{clockwise} around a white node and \emph{counterclockwise}
+around a black node, equivalently that an arrow keeps the white node on its right. With this
+rule every edge inherits a single consistent orientation, and the cyclic word at each node is a
+genuine closed oriented loop, so each term of \eqref{eq:VI3-Wsign} is gauge invariant. The
+arrow direction and the term sign are then two faces of the one colouring.
+
+\medskip\noindent\textbf{The Euler constraint.}\enspace
+A cellular graph on $T^2$ obeys the surface Euler relation, so the cell counts are not independent. Writing
+$V$ for the number of graph nodes, $E$ for the edges, and $F$ for the faces,
+\begin{equation}
+\label{eq:VI3-euler}
+V-E+F=\chi(T^2)=0.
+\end{equation}
+In gauge-theory terms $V$ is the number of superpotential terms, $E$ the number of fields, and
+$F$ the number of gauge nodes, so this cellular torus presentation has
+$\#\{\text{$W$ terms}\}+\#\{\text{gauge nodes}\}=\#\{\text{fields}\}$. This is a cheap but real
+check on any proposed tiling, and it is the first thing the worked examples below satisfy.
+
+\section{The periodic quiver}
+\label{sec:VI3-periodic}
+
+The dimer encodes the same data as the quiver-with-superpotential, but in a dual layout, and it
+is worth seeing the two side by side once. The bridge is the \textbf{periodic quiver}: the
+ordinary quiver, with its superpotential, drawn on the same torus $T^2$ (or on its universal
+cover, the plane $\mathbb{R}^2$, where the periodicity is manifest).
+
+The periodic quiver is the planar dual of the tiling, with one geometric exchange:
+\begin{equation}
+\label{eq:VI3-dual}
+\begin{aligned}
+\text{tiling face}&\ \longleftrightarrow\ \text{quiver node},\\
+\text{tiling edge}&\ \longleftrightarrow\ \text{quiver arrow},\\
+\text{tiling node}&\ \longleftrightarrow\ \text{quiver face (plaquette)}.
+\end{aligned}
+\end{equation}
+A node of the periodic quiver sits inside a face of the tiling; an arrow of the periodic quiver
+crosses a tiling edge, picking up its orientation from the arrow-crossing rule; and a minimal
+closed loop, a plaquette, of the periodic quiver surrounds a node of the tiling. Reading the
+plaquette as the product of the arrows around it gives a closed gauge-invariant word, which is
+precisely the superpotential term at the enclosed tiling node. The plaquettes of the periodic
+quiver are therefore the terms of $W$, with the plaquettes around white-encircling nodes
+entering with one sign and those around black with the other. Figure~\ref{fig:VI3-dual} shows
+the duality on the conifold square.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=1.0]
+  \begin{scope}[scale=0.62]
+    \foreach \i in {0,1,2} \foreach \j in {0,1} {
+      \pgfmathtruncatemacro{\g}{mod(\i+\j,2)==0 ? 1 : 2}
+      \node[font=\scriptsize,gray] at (\i+0.5,\j+0.5) {$\g$};
+    }
+    \foreach \j in {0,1,2} \draw[thick] (0,\j)--(3,\j);
+    \foreach \i in {0,1,2,3} \draw[thick] (\i,0)--(\i,2);
+    \foreach \i in {0,1,2,3} \foreach \j in {0,1,2} {
+      \pgfmathparse{mod(\i+\j,2)==0 ? "white" : "black"}\edef\col{\pgfmathresult}
+      \node[circle,draw,thick,fill=\col,minimum size=2.6mm,inner sep=0pt] at (\i,\j) {};
+    }
+    \draw[dashed,RoyalBlue,thick] (0,1)--(1,2)--(2,1)--(1,0)--cycle;
+    \node[font=\scriptsize] at (1.5,-0.55) {dimer on $T^2$};
+  \end{scope}
+  \begin{scope}[xshift=3.7cm,scale=0.9]
+    \fill[gray!16] (0,0) rectangle (1,1);
+    \fill[gray!16] (1,1) rectangle (2,2);
+    \foreach \i in {0,1,2} \foreach \j in {0,1,2} {
+      \pgfmathtruncatemacro{\c}{mod(\i+\j,2)==0 ? 1 : 2}
+      \node[gaugenode,fill=white,minimum size=4.4mm,inner sep=0pt] (n\i\j) at (\i,\j) {\scriptsize $\c$};
+    }
+    \draw[bifund] (n10)--(n00); \draw[bifund] (n10)--(n20);
+    \draw[bifund] (n01)--(n11); \draw[bifund] (n21)--(n11);
+    \draw[bifund] (n12)--(n02); \draw[bifund] (n12)--(n22);
+    \draw[bifund] (n00)--(n01); \draw[bifund] (n11)--(n10);
+    \draw[bifund] (n20)--(n21); \draw[bifund] (n02)--(n01);
+    \draw[bifund] (n11)--(n12); \draw[bifund] (n22)--(n21);
+    \node[font=\scriptsize] at (0.5,0.5) {$+$};
+    \node[font=\scriptsize] at (1.5,0.5) {$-$};
+    \draw[dashed,RoyalBlue,thick] (0,1)--(1,2)--(2,1)--(1,0)--cycle;
+    \node[font=\scriptsize] at (1,-0.55) {periodic quiver on $T^2$};
+  \end{scope}
+\end{tikzpicture}
+\caption{The tiling and its periodic quiver, on the conifold square, each drawn as a patch on the
+universal cover of $T^2$ with one fundamental domain dashed. The diamond has period
+vectors $(1,1)$ and $(1,-1)$; opposite sides are identified, preserving the checkerboard
+colors, gauge labels, and arrow pattern. Read the left panel as the dimer
+(faces $1,2$ are gauge nodes; the edges are the bifundamentals; the white and black vertices are
+the two superpotential terms); after boundary identification the dashed cell holds one white
+and one black vertex, four edges, and two faces. Read the right panel as its planar dual: the checkerboard nodes $1,2$ are the gauge groups (one per tiling face),
+the arrows are the bifundamentals (one per tiling edge, with the arrow-crossing orientation), and
+each square \emph{plaquette} is a closed four-cycle of arrows, a quartic $W$-term, surrounding a
+tiling node. Following the stated rule of \S\ref{sec:VI3-dictionary}: the plaquette surrounding a
+white tiling node is read clockwise and enters with the plus sign (the shaded plaquettes), the one
+around a black node counterclockwise with the minus sign (unshaded); each edge borders one of each,
+so every field sits in two $W$-terms of opposite sign. Both panels carry the quiver \emph{and} the
+superpotential, the whole theory.}
+\label{fig:VI3-dual}
+\end{figure}
+
+Reading one plaquette makes the duality concrete. Pick a dimer edge between faces $1$ and $2$; the
+quiver arrow crossing it is oriented with the white node on its right, by the arrow-crossing rule of
+\S\ref{sec:VI3-dictionary}. Follow the four arrows around the plaquette surrounding the adjacent
+white tiling node, read clockwise: their product is the plus quartic word
+$\operatorname{Tr}(A_1B_1A_2B_2)$. Follow the four arrows around the adjacent black-node plaquette,
+counterclockwise: their product is the minus word $\operatorname{Tr}(A_1B_2A_2B_1)$. The same edge
+borders both plaquettes, so each field enters two $W$-terms of opposite sign, the structural fact
+\eqref{eq:VI3-twoterms} read straight off the periodic quiver.
+
+Two remarks set up the rest of the volume. First, the universal cover $\mathbb{R}^2$, not the
+single fundamental domain, is the natural drawing surface, both for the periodic quiver and for
+the zig-zag paths of \S\ref{sec:VI3-zigzag}, because a closed loop on $T^2$ can wind around the
+torus and is seen as an open, periodically repeating path upstairs. Second, the periodic quiver
+is the object on which the dimer \emph{moves} act: a local rearrangement of the tiling that
+preserves the toric singularity but changes the quiver is the combinatorial face of Seiberg
+duality, and it is performed in Chapter~7. This chapter takes a tiling as given and reads its
+data; it does not move it.
+
+\section{The simplest fixture: the C$^3$ honeycomb}
+\label{sec:VI3-honeycomb}
+
+The smallest brane tiling is the hexagonal one, and it is worth doing entirely by hand before
+any machinery, because every later computation specializes to it. It is the dimer of flat space
+$\mathbb{C}^3$, equivalently of $\mathcal{N}{=}4$ super Yang--Mills viewed as the trivial
+``orbifold'' by $\Gamma=1$, the parent theory of all of Volume~V.
+
+The honeycomb tiling of $T^2$ has, in one fundamental domain,
+\begin{equation}
+\label{eq:VI3-honeycells}
+(V,E,F)=(2,3,1),\qquad V-E+F=2-3+1=0,
+\end{equation}
+one white node, one black node, three edges, and one face, satisfying the Euler constraint
+\eqref{eq:VI3-euler}. The dictionary reads off the gauge theory immediately. The single face is
+one gauge node,
+\begin{equation}
+\label{eq:VI3-honeygauge}
+G_{\text{gauge}}=U(N),
+\end{equation}
+and since both ends of every edge land on the same face, the three edges are three
+\emph{adjoint} chiral fields, which we call $X,Y,Z$. They are the three complex coordinates of
+$\mathbb{C}^3$, transverse to the D3-branes. There is one white and one black node, each
+meeting all three edges, so each is trivalent and each superpotential term is a cubic word.
+
+Apply the sign rule \eqref{eq:VI3-Wsign}. The white node, read clockwise, gives the cyclic word
+$\operatorname{Tr}(XYZ)$ with a plus sign; the black node, read counterclockwise, gives the
+opposite cyclic order $\operatorname{Tr}(XZY)$ with a minus sign, so
+\begin{equation}
+\label{eq:VI3-honeyW}
+W=\operatorname{Tr}(XYZ)-\operatorname{Tr}(XZY)=\operatorname{Tr}\,X[Y,Z].
+\end{equation}
+This is the $\mathcal{N}{=}4$ cubic superpotential, the corresponding parent of the whole volume,
+recovered from a graph with two nodes and three edges. Each of $X,Y,Z$ sits in both terms, with
+opposite signs, the structural fact \eqref{eq:VI3-twoterms}: the commutator $[Y,Z]$ is exactly
+the two terms of opposite sign sharing the edges $Y$ and $Z$. The honeycomb is the cleanest
+illustration that the colouring \emph{is} the sign rule: flipping the two colours would send
+$W\to-W$, and choosing the same colour for both nodes would give $\operatorname{Tr}(XYZ)+
+\operatorname{Tr}(XZY)$, not a commutator, and the wrong moduli space.
+
+That the moduli space is right is a one-line check. The F-terms are the cyclic derivatives of
+\eqref{eq:VI3-honeyW}; taking the $X$-derivative term by term,
+\begin{equation}
+\label{eq:VI3-honeyFstep}
+\frac{\partial}{\partial X}\operatorname{Tr}(XYZ)=YZ,\qquad
+\frac{\partial}{\partial X}\operatorname{Tr}(XZY)=ZY,
+\end{equation}
+so $\partial_X W=YZ-ZY=[Y,Z]$, and the same for the other two,
+\begin{equation}
+\label{eq:VI3-honeyF}
+\partial_X W=[Y,Z],\qquad \partial_Y W=[Z,X],\qquad \partial_Z W=[X,Y],
+\end{equation}
+so the supersymmetric vacua have $X,Y,Z$ commuting. For one brane ($N=1$) the fields are numbers,
+the commutators vanish identically, and the three unconstrained scalars are the position of the
+brane in $\mathbb{C}^3$: the moduli space is $\mathbb{C}^3$, as it must be. For $N$ branes the F-flat commuting triples must also satisfy the D-term equation
+$[X,X^\dagger]+[Y,Y^\dagger]+[Z,Z^\dagger]=0$ and be divided by $U(N)$.
+Commuting complex matrices alone need not be diagonalizable: a nonzero nilpotent
+Jordan block and two zero matrices give a counterexample. To see what the D-term adds,
+simultaneously triangularize a commuting triple by a unitary change of basis. The
+first diagonal entry of the D-term is a sum of squared magnitudes of the off-diagonal
+entries in the first row. It vanishes only when all those entries vanish. Repeating
+on the remaining block makes the triple diagonal. The remaining permutations identify
+the eigenvalue triples, giving $\mathrm{Sym}^N(\mathbb{C}^3)$ as the classical vacuum
+space at zero FI parameter, the branch of $N$ unordered D3-brane positions. The
+honeycomb is thus a fully worked dimer, not merely a named one.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=1.05]
+  \begin{scope}[xscale=-1]
+  \def\R{0.66}
+  \foreach \cx/\cy in {0/0, 1.143/0, 2.286/0, 0.5715/0.99, 1.7145/0.99, 0.5715/-0.99, 1.7145/-0.99} {
+    \draw[thick]
+      ($(\cx,\cy)+(90:\R)$)--($(\cx,\cy)+(150:\R)$)--($(\cx,\cy)+(210:\R)$)--($(\cx,\cy)+(270:\R)$)--($(\cx,\cy)+(330:\R)$)--($(\cx,\cy)+(30:\R)$)--cycle;
+  }
+  \foreach \cx/\cy in {0/0, 1.143/0, 2.286/0, 0.5715/0.99, 1.7145/0.99, 0.5715/-0.99, 1.7145/-0.99} {
+    \foreach \a in {90,210,330} \node[circle,draw,thick,fill=white,minimum size=2.4mm,inner sep=0pt] at ($(\cx,\cy)+(\a:\R)$) {};
+    \foreach \a in {30,150,270} \node[circle,draw,thick,fill=black,minimum size=2.4mm,inner sep=0pt] at ($(\cx,\cy)+(\a:\R)$) {};
+  }
+  \node[font=\scriptsize] at (1.143,0) {$U(N)$};
+  \node[fill=white,inner sep=0.8pt,font=\scriptsize] at (0.86,0.50) {$X$};
+  \node[fill=white,inner sep=0.8pt,font=\scriptsize] at (1.43,0.50) {$Y$};
+  \node[fill=white,inner sep=0.8pt,font=\scriptsize] at (1.143,0.99) {$Z$};
+  \draw[dashed,gray,thick] (0,-0.165)--(1.143,-0.165)--(1.714,0.825)--(0.571,0.825)--cycle;
+  \end{scope}
+\end{tikzpicture}
+\caption{The C$^3$ honeycomb tiling, drawn as a patch of the hexagonal lattice on the universal
+cover of $T^2$ so the periodicity is manifest; the dashed rhombus is one fundamental domain. How to
+read it: each hexagonal face is the single gauge node $U(N)$; the three edge directions $X,Y,Z$ are
+the three adjoint chiral fields; the white and black vertices are the two cubic superpotential
+terms of opposite sign, which combine into $\operatorname{Tr}\,X[Y,Z]$. One fundamental domain
+contains one white and one black vertex, the three edges, and one face; the windings $(0,0),(1,0),
+(0,1)$ of $X,Y,Z$ are the displacements between the cell's vertices and their copies in the
+neighbouring cells, measured in the reflected ordered period basis
+$a_1'=(-1.143,0)$, $a_2'=(-0.5715,0.99)$ (rounded drawing coordinates). This basis has
+opposite handedness to the page axes; the stated clockwise reading is clockwise on the page.}
+\label{fig:VI3-honeycomb}
+\end{figure}
+
+Figure~\ref{fig:VI3-honeycomb} draws the tiling. Two of its three edges wrap around the torus,
+and that winding is precisely the data the next section needs. The honeycomb is the case in
+which every count is one: one gauge node, one white and one black node, and, as
+\S\ref{sec:VI3-matchings} shows, one perfect matching per lattice point. Everything that grows
+in a general tiling is one here.
+
+\section{The Kasteleyn matrix and the toric diagram}
+\label{sec:VI3-kasteleyn}
+
+The dictionary turns a tiling into a gauge theory. The reverse direction, from the tiling to the
+geometry it probes, is computed by a single determinant. This is the route that makes the dimer
+a way to compute the geometry.
+
+\medskip\noindent\textbf{The Kasteleyn matrix.}\enspace
+Choose a fundamental domain and label the two cycles of $T^2$ by formal weights $z$ and $w$.
+The \textbf{Kasteleyn matrix} $K(z,w)$ of a tiling is the weighted, signed adjacency matrix
+between the white and the black nodes:
+\begin{equation}
+\label{eq:VI3-Kdef}
+K_{ab}(z,w)=\sum_{\text{edges }e:\,w_a\to b_b}\sigma_e\,z^{p_e}\,w^{q_e},
+\end{equation}
+the rows $a$ indexed by the white nodes, the columns $b$ by the black nodes, the sum running
+over the edges joining them. Each edge contributes its Kasteleyn sign $\sigma_e=\pm1$ and a
+monomial $z^{p_e}w^{q_e}$ recording how many times that edge crosses the two boundaries of the
+fundamental domain, that is, its translation $(p_e,q_e)\in\mathbb{Z}^2$ between chosen vertex lifts.
+An individual edge is open and has no intrinsic homology class. Closed paths and
+differences of perfect matchings have homology classes; changing vertex lifts changes
+the edge translations but only shifts the matching exponents together. An edge wholly
+inside the domain has winding $(0,0)$ and contributes a constant. For a balanced tiling the
+numbers of white and black nodes are equal, so $K$ is square and its determinant is defined.
+
+The signs $\sigma_e$ obey a face rule. For each disk face with $2m$ boundary
+edges, counted with repetitions,
+\begin{equation}
+\label{eq:VI3-Kface}
+\prod_{e\in\partial f}\sigma_e=(-1)^{m+1}.
+\end{equation}
+Thus a square needs an odd number of negative signs and a hexagon an even number.
+For a finite balanced bipartite cellular torus graph this signing exists. With
+positive edge weights, matchings in each fixed height sector contribute with one sign,
+although different sectors can have different signs. A single torus determinant is
+therefore a signed generating function, not the unsigned partition function. The
+existence and same-sector sign statements are mathematical results used here.
+
+\medskip\noindent\textbf{The characteristic polynomial and its Newton polygon.}\enspace
+The output of the construction is the determinant, a Laurent polynomial in $z$ and $w$,
+\begin{equation}
+\label{eq:VI3-charpoly}
+P(z,w)=\det K(z,w)=\sum_{(p,q)}c_{pq}\,z^{p}w^{q},
+\end{equation}
+called the characteristic polynomial of the tiling (in the mathematics literature, the equation
+$P=0$ cuts out the spectral curve). The geometry is read off its exponents. The \textbf{Newton
+polygon} of $P$ is the convex hull of the set of exponent vectors $(p,q)$ of its monomials,
+\begin{equation}
+\label{eq:VI3-newton}
+\operatorname{Newt}(P)=\operatorname{conv}\{(p,q):c_{pq}\neq0\}\subset\mathbb{R}^2,
+\end{equation}
+For a consistent brane tiling representing the mesonic branch, the physical identification
+is that this polygon is the toric
+diagram of the Calabi--Yau threefold the brane probes,
+\begin{equation}
+\label{eq:VI3-newtontoric}
+\operatorname{Newt}(\det K)\;=\;\Delta_{\text{toric}},
+\end{equation}
+up to the unimodular changes of basis $GL(2,\mathbb{Z})$ and the translations that the toric
+diagram is defined modulo. The tiling, through one determinant, computes the singularity.
+
+\medskip\noindent\textbf{The honeycomb, worked.}\enspace
+The honeycomb makes the route concrete with no determinant to expand, because with one white and
+one black node the matrix $K$ is $1\times1$ and $\det K=K$ itself. Its single entry sums the
+three edges $X,Y,Z$ with the windings of Figure~\ref{fig:VI3-honeycomb}, $(0,0)$, $(1,0)$, and
+$(0,1)$. A Kasteleyn orientation here is just a choice of three signs on the three edges; taking
+$(+,-,-)$ on $(X,Y,Z)$ gives
+\begin{equation}
+\label{eq:VI3-honeyK}
+K_{\mathrm{C}^3}(z,w)=1-z-w,\qquad P_{\mathrm{C}^3}(z,w)=1-z-w.
+\end{equation}
+Table~\ref{tab:VI3-honeyK} assembles this entry edge by edge, so the determinant is reproducible
+rather than quoted. The sign choice is not fitted to the answer: a different consistent choice, or
+multiplying $K$ by an overall monomial $z^aw^b$ or by $-1$, only translates the Newton polygon or
+flips the polynomial's sign, neither of which changes the toric diagram (which is the polygon up to
+$GL(2,\mathbb{Z})$ and translation).
+
+\begin{table}[ht]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{8pt}
+\begin{tabular}{cccc}
+\hline
+edge & winding $(p,q)$ & Kasteleyn sign & monomial $\sigma\,z^pw^q$\\
+\hline
+$X$ & $(0,0)$ & $+$ & $+1$\\
+$Y$ & $(1,0)$ & $-$ & $-z$\\
+$Z$ & $(0,1)$ & $-$ & $-w$\\
+\hline
+\end{tabular}
+\caption{The $1\times1$ Kasteleyn entry of the $\mathbb{C}^3$ honeycomb, edge by edge: each of the
+three edges contributes one signed, winding-weighted monomial, and their sum is
+$K_{\mathrm{C}^3}=1-z-w$ \eqref{eq:VI3-honeyK}. The signs are the Kasteleyn orientation; the
+windings are read off the fundamental domain of Figure~\ref{fig:VI3-honeycomb}.}
+\label{tab:VI3-honeyK}
+\end{table}
+
+The exponents of its three monomials are
+\begin{equation}
+\label{eq:VI3-honeysupport}
+\{(0,0),(1,0),(0,1)\},
+\end{equation}
+whose convex hull is the unit right triangle. This is the toric diagram of $\mathbb{C}^3$, the
+unit triangle with no interior point, recovered from the tiling. The honeycomb has done in one
+line what the toric construction of the earlier chapters did by hand: the brane reads its
+transverse $\mathbb{C}^3$ off the graph.
+
+\medskip\noindent\textbf{Twice the area is the number of gauge nodes.}\enspace
+One integer read off the Newton polygon links it back to the gauge theory and is a useful
+cross-check. For the consistent toric phases under discussion, the number of gauge nodes equals twice
+the Euclidean area (in lattice units) of the toric diagram,
+\begin{equation}
+\label{eq:VI3-area}
+G=\#\{\text{gauge nodes}\}=2\,\operatorname{Area}\bigl(\operatorname{Newt}(\det K)\bigr).
+\end{equation}
+The honeycomb triangle has area $\tfrac12$, so $G=1$, the single $U(N)$; the conifold square,
+recalled below, has area $1$, so $G=2$. The same count came from the faces of the tiling
+directly, so \eqref{eq:VI3-area} ties the two ends of the dictionary together.
+
+\section{Perfect matchings and the lattice points}
+\label{sec:VI3-matchings}
+
+The Newton polygon \eqref{eq:VI3-newton} records only the convex hull of the exponents. The
+finer object, the one the moduli-space construction of Chapter~5 runs on, is the full set of
+\emph{lattice points} of the toric diagram together with how many ways the tiling realizes each.
+That counting is done by the perfect matchings of the graph.
+
+A \textbf{perfect matching} of a dimer is a subset of its edges that covers every node, black
+and white, exactly once. Equivalently it is a way of pairing each white node with an adjacent
+black node, using each node once.
+
+\medskip\noindent\textbf{Why the determinant counts matchings.}\enspace
+The link to the Kasteleyn matrix is the permutation expansion of the determinant, and it is worth
+running once. With the white nodes indexing the rows and the black nodes the columns, an $n\times n$
+$K$ has
+\begin{equation}
+\label{eq:VI3-detperm}
+\det K(z,w)=\sum_{\sigma\in S_n}\operatorname{sgn}(\sigma)\prod_{a=1}^{n}K_{a,\sigma(a)},
+\end{equation}
+a sum over the $n!$ permutations. A term is nonzero only when every factor $K_{a,\sigma(a)}$ is a
+genuine edge, that is, when $\sigma$ pairs each white node $a$ with a black node $\sigma(a)$ it is
+actually joined to. When each entry $K_{a,\sigma(a)}$ is a single edge (as for $dP_0$ here)
+such a $\sigma$ \emph{is} a perfect matching; in general an entry can be a sum over several parallel
+edges, and one then expands each entry and chooses one edge per row, each choice a perfect matching
+weighted by $\operatorname{sgn}(\sigma)$ times the product of its edge Kasteleyn signs. Either way
+the product of the chosen edges carries
+$\operatorname{sgn}(\sigma)\prod_{e\in M}\sigma_e\,z^{p}w^{q}$ with $(p,q)$ the
+matching's net winding, so the determinant is exactly the signed generating function of the perfect
+matchings,
+\begin{equation}
+\label{eq:VI3-pmsum}
+\det K(z,w)=\sum_{\text{perfect matchings }M}\operatorname{sign}(M)\,z^{p(M)}w^{q(M)},
+\end{equation}
+which is \eqref{eq:VI3-detperm} read combinatorially. The $dP_0$ tiling makes this concrete: its
+Kasteleyn matrix is $3\times3$, so \eqref{eq:VI3-detperm} runs over the $|S_3|=6$ permutations, and
+all six give genuine edges of $K_{3,3}$, the six perfect matchings of \S\ref{sec:VI3-fixtures}. Three
+of them (the three transpositions) land on the interior point with sign $-$, giving its coefficient
+$-3$; the other three (identity and the two 3-cycles) land on the three corners with sign $+$. A
+perfect matching therefore carries a net winding $(p,q)\in\mathbb{Z}^2$, its position in the plane
+of exponents, and the determinant collects matchings by position.
+The multiplicity of a lattice point is \emph{defined} as the number of perfect matchings landing on
+it; the absolute coefficient $|c_{pq}|$ of \eqref{eq:VI3-charpoly} equals that count whenever the
+matchings over $(p,q)$ do not cancel in sign, which is the case for the corrected Kasteleyn signings used here. The unsigned count
+is instead obtained by the permanent of the adjacency matrix with positive edge
+weights. For example, the all-positive $dP_0$ adjacency matrix below has permanent
+$z^{-1}+w^{-1}+3z^{-1}w^{-1}+z^{-2}w^{-2}$ and determinant with interior coefficient
+$-3$. Both encode six matchings after signs are removed sector by sector. Merely
+matching the Newton support cannot test either the signs or the multiplicities. The map
+\begin{equation}
+\label{eq:VI3-pmmap}
+\{\text{perfect matchings}\}\ \longrightarrow\ \{\text{lattice points of }\Delta_{\text{toric}}\}
+\end{equation}
+is the object of the moduli-space construction, and the single fact this chapter needs about it
+is that \emph{it is not a bijection}. Several perfect matchings can land on the same lattice
+point, so a lattice point carries a \emph{multiplicity}, the number of matchings over it. This
+is the toric face of the statement that the perfect matchings are the homogeneous coordinates of
+a gauged linear sigma model whose vacuum moduli space is the singularity; assembling those
+coordinates and computing the moduli space and its Hilbert series is the forward construction of
+Chapter~5. Here the matchings are enumerated and tied to the lattice points, but the moduli space
+is not yet built.
+
+\medskip\noindent\textbf{The honeycomb and conifold are the bijective cases.}\enspace
+For the honeycomb, with one white and one black node, a perfect matching is a single edge: there
+are three matchings, $\{X\}$, $\{Y\}$, $\{Z\}$, landing at the three corners $(0,0)$, $(1,0)$,
+$(0,1)$ of the triangle, one each, all of multiplicity one. The map \eqref{eq:VI3-pmmap} is here
+a bijection. The same is true for the conifold square, with four matchings at the four corners of
+the unit square. Table~\ref{tab:VI3-matchings} lists these matchings with the exponents they land
+on, so the bijection is read off directly. These are the special cases in which there are no
+interior lattice points and no multiplicities, the ones for which the dimer is simplest; the next
+section exhibits the first case where the map is genuinely many-to-one.
+
+\begin{table}[ht]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{8pt}
+\begin{tabular}{llcc}
+\hline
+fixture & perfect matching & exponent $(p,q)$ & multiplicity\\
+\hline
+$\mathbb{C}^3$ & $\{X\}$ & $(0,0)$ & $1$\\
+\hline
+$\mathbb{C}^3$ & $\{Y\}$ & $(1,0)$ & $1$\\
+\hline
+$\mathbb{C}^3$ & $\{Z\}$ & $(0,1)$ & $1$\\
+\hline
+conifold & $\{A_1\}$ & $(0,0)$ & $1$\\
+\hline
+conifold & $\{B_1\}$ & $(1,0)$ & $1$\\
+\hline
+conifold & $\{A_2\}$ & $(1,1)$ & $1$\\
+\hline
+conifold & $\{B_2\}$ & $(0,1)$ & $1$\\
+\hline
+\end{tabular}
+\caption{The perfect matchings of the two bijective fixtures. With one white and one black node a
+matching is a single edge; the three honeycomb edges land at the three triangle corners and the
+four conifold edges at the four square corners, each lattice point hit exactly once. The map
+\eqref{eq:VI3-pmmap} is a bijection here; $dP_0$ breaks it, with the interior point hit three times
+(\S\ref{sec:VI3-fixtures}).}
+\label{tab:VI3-matchings}
+\end{table}
+
+\section{Worked fixtures: the conifold square and $dP_0$}
+\label{sec:VI3-fixtures}
+
+Two more tilings put the machinery through its paces. The first, the conifold square, was
+already met in Chapter~1, where its gauge theory was derived from the geometry; here it is
+recalled only as a dimer, to confirm that the dictionary reproduces it. The second, the dimer of
+$\mathbb{C}^3/\mathbb{Z}_3=dP_0$, is the first example with a genuine multiplicity, and it is the
+bridge back to the orbifold construction of Volume~V.
+
+\medskip\noindent\textbf{The conifold square (recalled).}\enspace
+The conifold tiling is the square lattice: one white node, one black node, four edges, two faces,
+\begin{equation}
+\label{eq:VI3-concells}
+(V,E,F)=(2,4,2),\qquad V-E+F=0.
+\end{equation}
+The two faces are the gauge nodes $U(N)_1\times U(N)_2$; the four edges are the bifundamentals
+$A_1,A_2$ from node~$1$ to node~$2$ and $B_1,B_2$ back. Both nodes are four-valent, so each
+superpotential term is a quartic word. The sign rule \eqref{eq:VI3-Wsign} reads the white node
+clockwise as $\operatorname{Tr}(A_1B_1A_2B_2)$ and the black node counterclockwise as
+$\operatorname{Tr}(A_1B_2A_2B_1)$, giving
+\begin{equation}
+\label{eq:VI3-conW}
+W=\operatorname{Tr}(A_1B_1A_2B_2)-\operatorname{Tr}(A_1B_2A_2B_1)
+=\tfrac12\varepsilon^{ij}\varepsilon^{kl}\operatorname{Tr}(A_iB_kA_jB_l),
+\end{equation}
+the Klebanov--Witten quartic, with $\varepsilon^{12}=1$. The factor $1/2$
+compensates for the two cyclic copies of each trace in the double epsilon sum. Each of the four fields again in two terms of
+opposite sign. The Kasteleyn matrix is $1\times1$, summing the four edges with windings
+$(0,0),(1,0),(1,1),(0,1)$,
+\begin{equation}
+\label{eq:VI3-conK}
+P_{\text{conifold}}(z,w)=1-z-w-zw,
+\end{equation}
+assembled edge by edge in Table~\ref{tab:VI3-conK}, whose four exponents are the corners of the unit
+square, the conifold toric diagram.
+
+\begin{table}[ht]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{8pt}
+\begin{tabular}{cccc}
+\hline
+edge & winding $(p,q)$ & Kasteleyn sign & monomial $\sigma\,z^pw^q$\\
+\hline
+$1$ & $(0,0)$ & $+$ & $+1$\\
+$2$ & $(1,0)$ & $-$ & $-z$\\
+$3$ & $(1,1)$ & $-$ & $-zw$\\
+$4$ & $(0,1)$ & $-$ & $-w$\\
+\hline
+\end{tabular}
+\caption{The $1\times1$ Kasteleyn entry of the conifold square, edge by edge: the four edges (the
+bifundamentals $A_1,A_2,B_1,B_2$) carry the windings $(0,0),(1,0),(1,1),(0,1)$ and signs
+$(+,-,-,-)$, summing to $P_{\text{conifold}}=1-z-w-zw$ \eqref{eq:VI3-conK}. The four exponents
+are the corners of the unit square. The sign product is $-1$, as required on each
+square face. The polynomial $1-z-w+zw$ has the same support but fails that face rule.}
+\label{tab:VI3-conK}
+\end{table} The four
+perfect matchings are the four single edges, one per corner, all of multiplicity one. The dimer
+reproduces the gauge group, matter, quartic words, and
+toric diagram discussed in Chapter~1. This is the point of the construction. For the conifold the geometry was a
+shortcut; the dimer needs no shortcut.
+
+\medskip\noindent\textbf{The $dP_0$ tiling and its first multiplicity.}\enspace
+The orbifold $\mathbb{C}^3/\mathbb{Z}_3$, the singular cone associated with $dP_0=\mathbb{P}^2$, whose crepant resolution
+is the total space of $\mathcal O_{\mathbb P^2}(-3)$,
+was built in Volume~VI from the McKay quiver of $\mathbb{Z}_3$: three gauge nodes, nine
+bifundamentals $\Phi^a_i$ ($a=1,2,3$) running $i\to i+1$ cyclically, and a cubic superpotential.
+The same theory is a brane tiling, and seeing it as one is the cleanest statement of the bridge
+``the abelian orbifold is the abelian-toric special case of the dimer.'' Its tiling is the
+hexagonal lattice with an enlarged fundamental domain holding three of the honeycomb's cells; as
+a bipartite graph it is the complete bipartite graph $K_{3,3}$, with
+\begin{equation}
+\label{eq:VI3-dp0cells}
+(V,E,F)=(6,9,3),\qquad V-E+F=6-9+3=0,
+\end{equation}
+three white and three black nodes (the six cubic $W$-terms), nine edges (the nine
+bifundamentals), and three faces (the three gauge nodes $U(N)^3$). Each node is trivalent, so
+every $W$-term is cubic, and the sign rule assembles the six trivalent nodes into the cubic
+superpotential of the $\mathbb{Z}_3$ daughter, the six $S_3$ orderings of one field from each
+arrow class with alternating signs.
+
+The cubic words can be recovered without guessing their order. Name the edge
+joining white vertex $i$ to black vertex $j$ by $P_{ij}$, with $i,j=0,1,2$.
+Clockwise orders at the white vertices are $(P_{i0},P_{i1},P_{i2})$; at black
+vertex $j$ use $(P_{0j},P_{2j},P_{1j})$. These orders give three hexagonal faces.
+With face labels chosen so that $P_{00}$ goes from $0$ to $1$, the three rows
+of arrow tails are $(0,1,2)$, $(1,2,0)$ and $(2,0,1)$, with each head one step
+forward modulo three. Reading the black cycles counterclockwise therefore gives
+\begin{equation}
+\label{eq:VI3-dp0W}
+W=\sum_{i=0}^2\operatorname{Tr}(P_{i0}P_{i1}P_{i2})
+ -\sum_{j=0}^2\operatorname{Tr}(P_{0j}P_{1j}P_{2j}).
+\end{equation}
+Each trace closes on the quiver, each field occurs once with either sign, and
+cyclic differentiation equates the two complementary length-two paths. The
+rotations specify which hexagonal embedding of $K_{3,3}$ is meant; the abstract
+graph alone would not determine these faces.
+
+The new feature is in the toric output. The Kasteleyn matrix is now $3\times3$, and its
+determinant has a Newton polygon that is the toric diagram of $dP_0$, the local-$\mathbb{P}^2$
+triangle (three times the area of the $\mathbb{C}^3$ one) with a single \emph{interior} lattice
+point,
+\begin{equation}
+\label{eq:VI3-dp0diagram}
+\Delta_{dP_0}\ \text{has}\ 3\ \text{boundary points and}\ 1\ \text{interior point},
+\end{equation}
+the interior point being the compact divisor $\mathbb{P}^2$ at the bottom of the resolution.
+Counting twice the area gives $2\cdot\tfrac32=3$ gauge nodes, matching the three faces. The
+perfect-matching map \eqref{eq:VI3-pmmap} is here genuinely many-to-one. Enumerating the perfect
+matchings of $K_{3,3}$ and reading their windings, the three boundary points each receive one
+matching, but the interior point receives
+\begin{equation}
+\label{eq:VI3-dp0mult}
+\text{multiplicity of the interior point}=3,
+\end{equation}
+three distinct perfect matchings landing on the same lattice point, equal to the absolute
+coefficient of the interior monomial in $\det K$ (the exponent of that monomial depends on the
+torus-coordinate choice, the value of the coefficient does not). It is worth expanding the
+determinant once rather than quoting it. With the three white nodes indexing the rows and the
+three black nodes the columns, and the windings recorded in the torus weights $z,w$, the
+Kasteleyn matrix of the $dP_0$ tiling is
+\begin{equation}
+\label{eq:VI3-dp0K}
+K_{dP_0}(z,w)=\begin{pmatrix}
+1 & 1 & 1\\[4pt]
+1 & \dfrac{1}{wz} & \dfrac{1}{z}\\[8pt]
+1 & \dfrac{1}{w} & \dfrac{1}{wz}
+\end{pmatrix},
+\end{equation}
+a $3\times3$ matrix because there are three nodes of each colour. Expanding along the first row,
+\begin{equation}
+\label{eq:VI3-dp0detK}
+\det K_{dP_0}=\Bigl(\tfrac{1}{w^2z^2}-\tfrac{1}{wz}\Bigr)
+-\Bigl(\tfrac{1}{wz}-\tfrac1z\Bigr)
++\Bigl(\tfrac1w-\tfrac{1}{wz}\Bigr)
+=z^{-1}+w^{-1}-3\,z^{-1}w^{-1}+z^{-2}w^{-2},
+\end{equation}
+whose four monomials are the four lattice points and whose interior coefficient has magnitude $3$, the
+multiplicity, now read off an explicit determinant rather than quoted. This is the first time the
+convex hull undercounts: the
+Newton polygon has four lattice points, but the dimer has more than four perfect matchings,
+because the interior point is hit three times. The multiplicity is exactly the data the moduli
+machine of Chapter~5 needs and the convex hull alone does not see, and it is why perfect
+matchings, not just the toric diagram, are the right variables for the moduli space.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=1.0]
+  \begin{scope}
+    \foreach \p in {(0,0),(1,0),(0,1)} \fill \p circle (1.6pt);
+    \draw[thick] (0,0)--(1,0)--(0,1)--cycle;
+    \node[font=\scriptsize] at (0.35,-0.4) {$\mathbb{C}^3$};
+  \end{scope}
+  \begin{scope}[xshift=3cm]
+    \foreach \x in {0,1} \foreach \y in {0,1} \fill (\x,\y) circle (1.6pt);
+    \draw[thick] (0,0)--(1,0)--(1,1)--(0,1)--cycle;
+    \node[font=\scriptsize] at (0.5,-0.4) {conifold};
+  \end{scope}
+  \begin{scope}[xshift=6cm]
+    \foreach \p in {(0,0),(2,1),(1,2)} \fill \p circle (1.6pt);
+    \fill[RoyalBlue] (1,1) circle (2.2pt);
+    \draw[thick] (0,0)--(2,1)--(1,2)--cycle;
+    \node[font=\scriptsize] at (1.0,-0.4) {$dP_0$};
+    \node[font=\scriptsize,RoyalBlue] at (1.62,1.12) {mult.\ 3};
+  \end{scope}
+\end{tikzpicture}
+\caption{The three fixture toric diagrams, each computed as the Newton polygon of $\det K$. Read
+each as the lattice points $(p,q)$ of the monomials of the Kasteleyn determinant. $\mathbb{C}^3$
+is the unit triangle (three boundary points, no interior); the conifold is the unit square (four
+boundary points); $dP_0$ is the local-$\mathbb{P}^2$ triangle whose single interior lattice point
+(blue) is hit by three perfect matchings, the first genuine multiplicity. Diagrams are compared up to
+$GL(2,\mathbb{Z})$ and translation, so the absolute placement is not significant.}
+\label{fig:VI3-diagrams}
+\end{figure}
+
+The three diagrams are collected in Figure~\ref{fig:VI3-diagrams}. The $dP_0$ tiling is the
+honest first test of the full machinery: a non-trivial Kasteleyn determinant, a Newton polygon
+with an interior point, and a perfect-matching count that the convex hull cannot reproduce. That
+its three independent computations agree, the determinant's Newton polygon, the perfect-matching
+positions, and (next section) the zig-zag classes, checks several parts of the same embedded example. Homology data alone would not
+check its universal-cover intersections or establish its D3-brane interpretation.
+
+\section{Zig-zag paths and consistency}
+\label{sec:VI3-zigzag}
+
+An embedded bipartite graph supplies a quiver with a superpotential. To identify it
+with a toric D3-brane theory requires more: the embedding must satisfy appropriate
+consistency conditions, and the gauge theory must have the intended mesonic branch
+and physical limit. Zig-zags expose information that the determinant forgets, because
+they use the cyclic orders as well as the edge translations.
+
+\begin{keybox}{Winding balance is a necessary test}
+For a consistent toric phase, zig-zag homology matches the external web legs.
+The matching does not by itself test intersections in the universal cover or prove
+the existence of a superconformal fixed point. A graph can define a quiver and fail
+the proposed toric interpretation.
+\end{keybox}
+
+\medskip\noindent\textbf{Zig-zag paths.}\enspace
+A \textbf{zig-zag path} is a closed path on the tiling that turns as sharply as it can, and
+alternately. Arriving at a node along an edge, leave by the next edge in the cyclic order around
+that node, turning maximally left at every white node and maximally right at every black node (or
+the mirror convention, applied consistently). Because the turn alternates between the colours,
+the path zig-zags, and because the graph is finite on $T^2$ the path closes up. Every directed
+edge lies on exactly one zig-zag path (here a \emph{directed} edge is one oriented traversal of an
+edge; each unoriented dimer edge is traversed by two zig-zags, one in each direction).
+
+A closed path on $T^2$ has a homology class, its net winding around the two cycles of the torus,
+\begin{equation}
+\label{eq:VI3-zzclass}
+[\,\eta\,]=(p,q)\in H_1(T^2)=\mathbb{Z}^2,
+\end{equation}
+and the slope $q/p$ is the direction the zig-zag travels on the torus. The zig-zag classes are
+computed from the graph alone, by tracing the alternating turns and adding up the edge windings,
+with no reference to the geometry. This gives a separate combinatorial comparison once the cyclic orders and translations
+are fixed. If those data were chosen to fit the expected slopes, agreement is a
+consistency check of that choice, not an independent derivation of the physical model.
+
+\medskip\noindent\textbf{Zig-zags are the $(p,q)$-web legs.}\enspace
+For a geometrically consistent toric phase the multiset of zig-zag homology classes
+agrees with the primitive outward normals to the boundary edges of the toric diagram,
+repeated according to each edge's lattice length,
+\begin{equation}
+\label{eq:VI3-zzweb}
+\{\text{zig-zag classes}\}\;=\;\{\text{outward normals of }\partial\Delta_{\text{toric}}\}\;=\;
+\{(p,q)\text{-web external legs}\},
+\end{equation}
+up to $GL(2,\mathbb{Z})$. The $(p,q)$-web is the graph dual to the toric diagram, with external
+legs perpendicular to the boundary edges, repeated with those lattice multiplicities; the zig-zag paths of
+the tiling are the combinatorial origin of those legs. Since the boundary edges of a polygon
+close up, their length-weighted primitive normals sum to zero. Zig-zag windings also
+sum to zero directly: the path permutation uses each directed edge once, so each
+translation occurs with both signs. Thus every such complete zig-zag decomposition,
+even an inconsistent one, obeys
+\begin{equation}
+\label{eq:VI3-zzsum}
+\sum_{\text{zig-zags}}[\,\eta\,]=(0,0).
+\end{equation}
+This correspondence is the precise sense in which the tiling and the geometry agree on the
+external structure of the singularity, the same external legs that count the baryonic symmetries
+($d-3$ of them for a diagram with $d$ boundary points) in Chapter~1.
+
+\medskip\noindent\textbf{The three fixtures.}\enspace
+On the honeycomb the three edges trace three zig-zag paths with classes
+\begin{equation}
+\label{eq:VI3-zzc3}
+\{(0,-1),(1,0),(-1,1)\},\qquad \text{sum}=(0,0),
+\end{equation}
+the three outward normals of the $\mathbb{C}^3$ triangle (up to $GL(2,\mathbb{Z})$), summing to
+zero: three legs, the trivalent $\mathbb{C}^3$ web. These classes are not quoted but traced: each
+honeycomb zig-zag alternates two of the three edges, traversing one forward and the next backward,
+so its homology class is the \emph{difference} of the two edge windings of
+Table~\ref{tab:VI3-honeyK}. Running the three alternations,
+\begin{equation}
+\label{eq:VI3-zztrace}
+\begin{aligned}
+Y\ \text{then}\ X:\ &(1,0)-(0,0)=(1,0),\\
+Z\ \text{then}\ Y:\ &(0,1)-(1,0)=(-1,1),\\
+X\ \text{then}\ Z:\ &(0,0)-(0,1)=(0,-1),
+\end{aligned}
+\end{equation}
+reproduces \eqref{eq:VI3-zzc3} edge by edge, and the three differences sum to zero because the
+three windings cancel in the cyclic sum. The conifold has four zig-zags,
+\begin{equation}
+\label{eq:VI3-zzcon}
+\{(0,-1),(1,0),(0,1),(-1,0)\},\qquad \text{sum}=(0,0),
+\end{equation}
+the four normals of the unit square, the four-legged conifold web. The $dP_0$ tiling has three
+zig-zags whose primitive classes match the three outward normals of its local-$\mathbb{P}^2$
+triangle, again summing to zero. In the translation basis of
+\eqref{eq:VI3-dp0K}, they are $(1,2)$, $(-2,-1)$ and $(1,-1)$.
+For example, one orbit reads
+$P_{00}^{-1}P_{01}P_{11}^{-1}P_{12}P_{22}^{-1}P_{20}$,
+where the exponent $-1$ denotes traversal from black to white, not an inverse field.
+Adding its signed translations gives $(1,2)$. The other two orbits use the remaining
+directed edges and give the other two vectors. In every case the classes are traced from the graph's turning data and the edge
+windings alone, then matched to the toric normals computed independently from the diagram; the
+agreement is the third leg of the self-consistency, alongside the Kasteleyn Newton polygon and
+the perfect-matching positions.
+
+\medskip\noindent\textbf{What consistency demands.}\enspace
+The signed algebraic intersection of classes $u=(p,q)$ and $v=(r,s)$ is
+$ps-qr$. Its absolute value is a lower bound on the number of transverse crossings,
+not the signed intersection itself. A strong geometric condition, appropriate to
+the three regular lattice examples here, asks that lifted zig-zags be simple and
+that any two distinct lifted paths meet at most once. In particular, primitive
+parallel paths then have no crossings, and torus crossings realize the minimum
+$|ps-qr|$. This strong condition must be distinguished from weaker dimer consistency
+conditions formulated as the absence of repeated intersections with the same orientation.
+We do not identify these criteria for arbitrary embeddings.
+
+A homology calculation cannot settle these questions. Two curves can acquire a pair
+of oppositely oriented crossings without changing either winding or the signed
+intersection. One must follow the actual lifted curves, including the translations
+at their shared edges. For the regular honeycomb and square drawings the paths can
+be drawn as non-self-intersecting train tracks with the stated minimal intersections;
+the enlarged honeycomb for $dP_0$ has the same local geometry. This geometric reading
+uses those regular embeddings, not just a list of winding vectors.
+
+There are useful failure tests that require less information. Two edges between one
+white and one black vertex with identical translations give zero-winding zig-zags;
+they cannot supply the legs of a two-dimensional toric fan. Doubling the translations
+of the honeycomb without enlarging the cell gives nonprimitive windings. It fails the
+primitive-leg test for that proposed cell; it does not disprove the existence of an
+orbifold tiling with a correctly enlarged fundamental domain.
+
+\medskip\noindent\textbf{A sequence of consistency tests.}\enspace
+First check that the graph is a cellular torus embedding and that the edge translations
+close around every face. The dictionary then gives the signed cyclic words and the
+quiver. At equal regular ranks, count incoming and outgoing bifundamentals at each
+node to test the non-abelian gauge anomaly. An adjoint contributes no cubic gauge
+anomaly. The two-occurrence property of $W$ follows separately from bipartiteness.
+Next trace the zig-zag permutation, retain zero windings if they occur, and compare
+raw winding vectors with the proposed primitive web legs. Finally examine intersections
+of lifted paths; this is an additional geometric test, not an output of winding balance.
+
+An isoradial realization gives angles from which candidate charges $0<R_e<1$ can be
+assigned, with $\sum_{e\ni v}R_e=2$ at each superpotential vertex and
+$\sum_{e\in\partial f}(1-R_e)=2$ at each gauge face. These are the marginality and
+vanishing gauge-beta-function constraints in this description. Establishing the
+physical superconformal theory and selecting its exact charges requires the additional
+dynamics discussed in Chapter~6. Neither positive trial charges nor the finite
+homology calculation is that dynamical argument.
+
+\section{What has been computed, and what is deferred}
+\label{sec:VI3-gap}
+
+The chapter has built the dimer as the organizing object of the volume and read three kinds of
+data off it, on three worked tilings, including the orbifold example $dP_0$. For a cellular embedding the dictionary supplies a
+quiver with superpotential; for the consistent D3-brane phases studied here it is
+the four-dimensional $\mathcal{N}{=}1$ toric quiver: faces are the
+gauge nodes $\prod_i U(N_i)$, edges are the bifundamentals, and the black and white nodes are the
+superpotential terms, combined by the surface-normal sign rule, so that one graph fixes the
+quiver and the superpotential at once and each field sits in exactly two terms of opposite sign.
+The periodic quiver is the planar dual of the tiling, with the $W$-terms as its plaquettes. For a consistent toric phase the
+Kasteleyn determinant $\det K(z,w)$ has a Newton polygon that is the toric diagram, so the tiling
+computes its own geometry; the perfect matchings are the lattice points of that diagram with
+multiplicities, the variables the moduli construction will run on. The zig-zag paths carry the
+homology classes that must equal the $(p,q)$-web legs, a necessary comparison whose success leaves the lifted intersection tests and the
+physical identification as separate obligations. The three fixtures, the C$^3$ honeycomb,
+the conifold square, and the $dP_0$ tiling, exhibit the whole route, the last with the first
+genuine perfect-matching multiplicity.
+
+A reader leaving the chapter should be able to do the following without looking ahead: read the
+gauge group, matter, and superpotential off a given brane tiling, including the $\pm$ signs from
+the colouring; check the Euler relation $V-E+F=0$ and the structural fact that each field is in
+two opposite-sign terms; write the Kasteleyn matrix of a tiling, take its determinant, and read
+the toric diagram off the Newton polygon; recover $\operatorname{Tr}\,X[Y,Z]$ from the honeycomb
+and the Klebanov--Witten quartic from the conifold square; enumerate the perfect matchings of a
+small dimer and see the $dP_0$ interior point hit three times; and trace the zig-zag paths,
+compute their homology classes, and test them against the length-weighted primitive toric normals, while distinguishing
+this necessary comparison from the lifted intersection and dynamical questions.
+
+What has been deferred, and to where, is the rest of cluster A and the volume.
+\begin{itemize}
+\item Why the dimer is a \emph{physical} object and not a convenient drawing is asserted here and
+derived in Chapter~4: the tiling is the Type~IIB NS5--D5 brane configuration obtained by two
+T-dualities of the D3-branes at the toric singularity, with the D5-branes filling the faces and a
+single NS5-brane wrapping a holomorphic curve. The bipartite graph is a limiting
+combinatorial description associated with the fivebrane system; a generic angular
+projection of the whole curve is not literally a one-dimensional graph.
+The zig-zag-to-web-leg correspondence is a brane statement there. The belief that the dimer is
+``just a drawing, and Type~IIA'' is corrected in Chapter~4.
+\item The moduli-space construction is named here and run in Chapter~5: the forward construction from a
+tiling to its gauged linear sigma model, the perfect matchings as homogeneous coordinates, the
+charge matrices and the master space, and the mesonic and baryonic Hilbert series. This chapter
+ties perfect matchings to Newton-polygon points with multiplicities, but it does not count the
+moduli space; the belief that perfect matchings are in bijection with lattice points is corrected
+there, the $dP_0$ interior point being the counterexample met above.
+\item The dimer \emph{moves} that relate different tilings of one singularity, the combinatorial
+form of Seiberg duality, are named here and performed in Chapter~7. One toric Calabi--Yau
+threefold can have several consistent tilings; this chapter notes the non-uniqueness and defers
+the move.
+\item The selection of R-charges by a-maximization, of which the isoradiality and
+positive trial-charge discussion supplies geometric constraints, is Chapter~6, with the matching
+to the Sasaki--Einstein volume minimization.
+\item The Kasteleyn theorem itself, that the signed determinant weights perfect
+matchings sector by sector, and the dimer-model and spectral-curve mathematics of Kenyon and collaborators, are
+self-contained mathematics, cited and used but not proved.
+\item The non-orbifold targets beyond the conifold and $dP_0$, the $Y^{p,q}$, the $L^{a,b,c}$,
+and the higher del Pezzo cones, are named as the singularities the machinery serves; they are
+worked in the atlas of Chapter~11.
+\end{itemize}
+The single lesson to carry forward is the one in the first keybox: the quiver and the
+superpotential of a toric gauge theory are one graph on a torus, and that graph also computes the
+geometry and exposes geometric consistency questions. The next chapter explains why the graph is physical;
+the chapter after that turns it into the moduli-space construction.
+
+\section*{Status and sources}
+\addcontentsline{toc}{section}{Status and sources}
+\markboth{Status and sources}{Status and sources}
+{\footnotesize
+\noindent The evidence-code tags (\ec{WS}
+physical-worldsheet derivation in the untwisted string, \ec{MATH} cited mathematical theorem), the
+convention pointers, and the source anchors are collected here, keyed by section.
+The chapter introduces the brane tiling / dimer as the combinatorial object that encodes a
+toric $\mathcal{N}{=}1$ quiver and its superpotential at once, after \textcite{Hanany:2005ve}
+and \textcite{Franco:2005rj} for the dictionary and the Kasteleyn route, \textcite{Hanany:2005ss}
+for the zig-zag paths and consistency, and \textcite{Franco:2006gc} for the moduli-space
+direction (run in Chapter~5); the dimer-model and Kasteleyn-theorem mathematics is
+\textcite{Kenyon:2003eyz} and \textcite{Kenyon:2003uj}. The conifold gauge theory
+recalled in \S\ref{sec:VI3-fixtures} is \textcite{Klebanov:1998hh} (owned by Chapter~1); the
+honeycomb / $\mathbb{C}^3$ orbifold bridge is \textcite{Douglas:1997de}; the closest textbook
+treatment is \textcite{Johnson:2003gi}. It reuses the dimer/brane-tiling conventions (bipartite tiling conventions,
+the surface-normal sign rule, the Kasteleyn matrix, and the two worked examples), the
+toric-diagram conventions (toric lattice orientation, the Newton polygon of $\det K$ as the toric diagram), the
+superpotential store (superpotential normalization, the $\pm1$ cyclic words), the gauge/rank data (quiver gauge groups and ranks,
+$\prod_i U(N_i)$), the arrow convention (fundamental-at-tail arrows, the arrow-crossing rule), and the
+supercharge count. No new convention is introduced. The finite calculations use the displayed tiling data and surface-normal signs.
+
+\medskip\noindent\textbf{Evidence and assumptions.}\enspace
+No physical claim in this chapter is assigned WS merely because a quiver calculation
+or computer algebra agrees. WS means a controlled physical-worldsheet derivation
+in the untwisted string. Such a derivation is not supplied here; the brane interpretation
+is source-backed and its primary classification remains unassigned pending the
+required payload. MATH applies only to the stated mathematical domains: cyclic
+words modulo trace rotation, finite Laurent determinant expansions, and the cited
+Kasteleyn theorem with a cellular embedding and its face signing.
+
+The companion contains three families of submitted exercises: the quiver and cyclic
+superpotential of fixed embedded graphs, exact signed determinants and unsigned
+matching counts, and zig-zag permutations with raw windings. It checks face closure,
+finite edge-sharing counts and primitivity as specified in its instructions. It does
+not prove universal-cover consistency, SCFT existence, or the physical brane dictionary.
+
+
+
+The conifold polynomial here is $1-z-w-zw$. The polynomial $1-z-w+zw=(z-1)(w-1)$ has the same Newton support but violates the square-face signing rule. The two equal epsilon contractions give the factor $1/2$ in \eqref{eq:VI3-conW}. Neither correction changes the quiver or Newton polygon.
+For the face rule and the sign in a fixed height sector, see
+\textcite{Kenyon:2003uj}, \S\S3.1.1--3.1.3 and Proposition~3.1.
+The dictionary and determinant construction in \textcite{Franco:2005rj}
+are \S\S2--3 (arXiv:hep-th/0504110, not hep-th/0505211).
+The geometric reading of zig-zags uses \textcite{Hanany:2005ss}, \S\S3--4.
+Its \S4.2 presents the web-leg correspondence as a conjecture; citing it is not
+a proof for arbitrary bipartite graphs. The legacy
+homology matcher does not implement those intersection conditions.
+
+\medskip\noindent\textsf{\textcolor{RoyalBlue}{\textbf{\S\ref{sec:VI3-intro}\enspace One graph for the quiver and the superpotential.}}}\enspace
+Framing: the quiver fixes matter; the dimer also fixes cyclic words and relative signs, the
+volume's analog of the McKay quiver; the three computations (dictionary, Kasteleyn, zig-zag) and
+the reader contract. The opening repeats the conditional dictionary, geometry and consistency statements.
+
+\medskip\noindent\textsf{\textcolor{RoyalBlue}{\textbf{\S\ref{sec:VI3-dictionary}\enspace The dimer dictionary.}}}\enspace
+The faces/edges/nodes dictionary \eqref{eq:VI3-dict}, the gauge group \eqref{eq:VI3-gauge}, the
+surface-normal sign rule $W=\sum_{\text{white}}\operatorname{Tr}(\text{cw})-\sum_{\text{black}}
+\operatorname{Tr}(\text{ccw})$ \eqref{eq:VI3-Wsign}, the structural fact that each field sits in
+two opposite-sign terms \eqref{eq:VI3-twoterms}, the arrow-crossing rule, and the Euler
+constraint $V-E+F=0$ on $T^2$ \eqref{eq:VI3-euler}. (physical primary classification unassigned) (bipartite tiling conventions, quiver gauge groups and ranks,
+superpotential normalization, fundamental-at-tail arrows, spinor and supersymmetry counting; \textcite{Hanany:2005ve}, \textcite{Franco:2005rj}). Carries
+(the quiver is read off the dimer, the combinatorial organizer, not the
+shape of the singular space directly; refined toward the tiling). $V-E+F=0$ on
+$T^2$ for all three fixtures, and each edge meets exactly one white and one black node so each
+field is in two $W$-terms; the honeycomb and
+conifold $W$-words equal the canonical entry-6 store with each edge in two opposite-sign terms.
+
+\medskip\noindent\textsf{\textcolor{RoyalBlue}{\textbf{\S\ref{sec:VI3-periodic}\enspace The periodic quiver.}}}\enspace
+The planar duality tiling$\leftrightarrow$periodic quiver \eqref{eq:VI3-dual} (faces$\to$nodes,
+edges$\to$arrows, nodes$\to$plaquettes$=$$W$-terms), drawn on $T^2$ / its universal cover
+$\mathbb{R}^2$ (Figure~\ref{fig:VI3-dual}), and the note that the dimer moves act on this object.
+(physical primary classification unassigned) (bipartite tiling conventions, fundamental-at-tail arrows; \textcite{Hanany:2005ve}, \textcite{Franco:2005rj}). The
+dimer moves / toric duality are routed to Chapter~7.
+
+\medskip\noindent\textsf{\textcolor{RoyalBlue}{\textbf{\S\ref{sec:VI3-honeycomb}\enspace The C$^3$ honeycomb.}}}\enspace
+The honeycomb cell counts $(V,E,F)=(2,3,1)$ \eqref{eq:VI3-honeycells}, the single $U(N)$
+\eqref{eq:VI3-honeygauge}, the three adjoints $X,Y,Z$, and the sign rule yielding $W=
+\operatorname{Tr}(XYZ)-\operatorname{Tr}(XZY)=\operatorname{Tr}\,X[Y,Z]$ \eqref{eq:VI3-honeyW},
+the parent cubic (Figure~\ref{fig:VI3-honeycomb}). (physical identification imported; algebra computed) (bipartite tiling conventions, the
+honeycomb fixture; superpotential normalization, the parent cubic; \textcite{Douglas:1997de}, \textcite{Hanany:2005ve}).
+$\operatorname{Tr}(XYZ)-\operatorname{Tr}(XZY)=\operatorname{Tr}\,X[Y,Z]$ exactly,
+the trivalent node valencies, and the canonical $W$-words.
+
+\medskip\noindent\textsf{\textcolor{RoyalBlue}{\textbf{\S\ref{sec:VI3-kasteleyn}\enspace The Kasteleyn matrix and the toric diagram.}}}\enspace
+The Kasteleyn matrix $K(z,w)$ with winding fugacities \eqref{eq:VI3-Kdef}, the characteristic
+polynomial $P=\det K$ \eqref{eq:VI3-charpoly}, its Newton polygon \eqref{eq:VI3-newton}, identified in the consistent mesonic
+phase with the toric diagram up to $GL(2,\mathbb{Z})$ + translation \eqref{eq:VI3-newtontoric}, the honeycomb
+$K_{\mathrm{C}^3}=1-z-w$ with support the unit triangle
+\eqref{eq:VI3-honeyK}--\eqref{eq:VI3-honeysupport}, and the area count $G=2\,\operatorname{Area}$
+\eqref{eq:VI3-area}. (mathematical and physical implications separated) (bipartite tiling conventions, toric lattice orientation; \textcite{Hanany:2005ve},
+\textcite{Franco:2006gc}; \textcite{Kenyon:2003eyz}). The Kasteleyn-signing existence theorem
+is dimer and Kasteleyn mathematics (self-contained mathematics; cited, not proved). $\det K$ for the honeycomb $=1-z-w$ with support $\{(0,0),(1,0),(0,1)\}$, the legacy conifold
+$=1-z-w+zw$ with the unit-square support (the corrected signing is tested separately), both Newton polygons equal to the entry-7 toric
+diagram up to $GL(2,\mathbb{Z})$, and $G=2\,\operatorname{Area}$ on all three fixtures.
+
+\medskip\noindent\textsf{\textcolor{RoyalBlue}{\textbf{\S\ref{sec:VI3-matchings}\enspace Perfect matchings and the lattice points.}}}\enspace
+The perfect matching as an edge subset covering each node once, the determinant expansion
+\eqref{eq:VI3-pmsum}, the map perfect matchings$\to$lattice points \eqref{eq:VI3-pmmap} and the
+load-bearing fact that it is not a bijection (multiplicities), with the honeycomb and conifold as
+the bijective cases. (mathematical and physical implications separated) (bipartite tiling conventions; \textcite{Franco:2006gc},
+\textcite{Kenyon:2003eyz}). The moduli machine (GLSM coordinates, charge matrices, master space,
+Hilbert series) and the multiplicity \emph{count} are routed to Chapter~5; the belief
+that perfect matchings biject with lattice points is corrected there (the stated distinction, owned by Chapter~5).
+the honeycomb / conifold are multiplicity-free, and the perfect-matching
+enumeration agrees with the $|\det K|$ coefficients on all three fixtures.
+
+\medskip\noindent\textsf{\textcolor{RoyalBlue}{\textbf{\S\ref{sec:VI3-fixtures}\enspace The conifold square and $dP_0$.}}}\enspace
+The conifold square recalled: $(V,E,F)=(2,4,2)$ \eqref{eq:VI3-concells}, gauge group
+$U(N)_1\times U(N)_2$, the Klebanov--Witten quartic from the sign rule \eqref{eq:VI3-conW}, and
+$\det K=1-z-w-zw$ with the unit-square diagram \eqref{eq:VI3-conK}; the $dP_0=\mathbb{C}^3/
+\mathbb{Z}_3$ tiling as $K_{3,3}$ with $(V,E,F)=(6,9,3)$ \eqref{eq:VI3-dp0cells}, the cubic
+$\mathbb{Z}_3$-daughter superpotential, the local-$\mathbb{P}^2$ Newton polygon with one interior
+point \eqref{eq:VI3-dp0diagram}, and the interior-point perfect-matching multiplicity $3$
+\eqref{eq:VI3-dp0mult} (Figure~\ref{fig:VI3-diagrams}). (physical identification imported; algebra computed) (bipartite tiling conventions, the two
+worked examples; superpotential normalization, toric lattice orientation; \textcite{Klebanov:1998hh}, \textcite{Hanany:2005ve},
+\textcite{Franco:2005rj}; the $\mathbb{C}^3/\mathbb{Z}_3$ bridge \textcite{Douglas:1997de}). The
+conifold gauge theory is owned by Chapter~1, recalled here as the fixture; the V$\to$VI bridge
+$\mathbb{C}^3/\mathbb{Z}_3=dP_0$ (McKay vs.\ dimer) is developed in Chapters~2 and~5. the conifold quartic from the sign rule, the legacy
+determinants and their Newton polygons (the candidate conifold signing is checked separately), the four-valent conifold versus the trivalent $dP_0$, and
+the $dP_0$ interior multiplicity $3$ matching the $|\det K|$ coefficient and the perfect-matching
+enumeration.
+
+\medskip\noindent\textsf{\textcolor{RoyalBlue}{\textbf{\S\ref{sec:VI3-zigzag}\enspace Zig-zag paths and consistency.}}}\enspace
+The zig-zag path (alternating maximal turns), its homology class $(p,q)\in H_1(T^2)$
+\eqref{eq:VI3-zzclass}, the central correspondence zig-zag classes$=$$(p,q)$-web external legs$=$
+primitive toric outward normals with lattice-length multiplicities in the geometrically
+consistent class \eqref{eq:VI3-zzweb}, with their vanishing sum \eqref{eq:VI3-zzsum}, the
+three fixtures' classes \eqref{eq:VI3-zzc3}--\eqref{eq:VI3-zzcon}, the consistency conditions
+(the strong geometric criterion for the regular embeddings, distinguished from weaker same-orientation criteria), and the sequence of necessary combinatorial tests and additional geometric and dynamical questions. (homology calculation only; physical classification unassigned) (bipartite tiling conventions, toric lattice orientation; \textcite{Hanany:2005ss}). Files
+(not every bipartite graph on $T^2$ represents a physical toric phase; the geometric
+and dynamical requirements are separate; refines the stated distinction). The R-charge selection by a-maximization is routed to
+Chapter~6. the zig-zag homology classes of all three fixtures, traced
+from the rotation system and windings alone, $GL(2,\mathbb{Z})$-match the toric outward normals
+and sum to zero, while an inconsistent (degenerate digon) tiling and a non-primitive
+(scaled-winding) tiling both fail the legacy homology test.
+
+\medskip\noindent\textsf{\textcolor{RoyalBlue}{\textbf{\S\ref{sec:VI3-gap}\enspace What is and is not given.}}}\enspace
+Scope and limitations. the
+chapter builds the dimer dictionary, the periodic quiver, the Kasteleyn route to the toric
+diagram, the perfect-matching/lattice-point map with multiplicities, and the zig-zag consistency
+filter, worked on the C$^3$ honeycomb, the conifold square, and $dP_0$; it routes the physical
+NS5--D5 origin of the tiling to Chapter~4 (the stated distinction, owned there), the moduli-space machine and the
+multiplicity count to Chapter~5 (the stated distinction, owned there), the dimer moves / toric duality to
+Chapter~7, the R-charge selection by a-maximization to Chapter~6, the Kasteleyn theorem as
+self-contained mathematics to dimer and Kasteleyn mathematics, and the non-orbifold atlas targets to Chapter~11.
+
+\medskip\noindent\textbf{Related constructions.}\enspace
+The bipartite graph on $T^2$ gives gauge faces, bifundamental edges and signed superpotential terms. The Newton polygon of $\det K$ gives the toric diagram for the consistent mesonic phase. Its comparison with zig-zag homology leaves the lifted-intersection condition separate. The $\mathbb C^3$ honeycomb gives $W=\operatorname{Tr}X[Y,Z]$ and the unit triangle. The conifold square gives the Klebanov--Witten quartic and the unit square. The $dP_0$ tiling illustrates multiplicity and gives the same target as the directed-McKay construction in Volume~VI.
+}
+
+\section*{References}
+\addcontentsline{toc}{section}{References}
+\markboth{References}{References}
+\printbibliography[heading=none]

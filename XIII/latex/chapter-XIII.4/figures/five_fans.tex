@@ -1,0 +1,34 @@
+\begin{tikzpicture}[x=1cm,y=1cm,font=\footnotesize,
+ hull/.style={black!65,semithick},
+ star/.style={RoyalBlue!85!black,semithick},
+ ext/.style={BrickRed,very thick},
+ transition/.style={-{Stealth[length=2.1mm]},thick,black!70},
+ pointlabel/.style={inner sep=1.05pt,font=\scriptsize}]
+\newcommand{\IXCFanPanel}[6]{%
+ \begin{scope}[shift={(#1,#2)},x=0.65cm,y=0.65cm]
+ \coordinate (O) at (0,0);
+ \coordinate (L) at (1,0);
+ \coordinate (E) at (1,1);
+ \coordinate (R) at (0,1);
+ \coordinate (B) at (-1,0);
+ \coordinate (F) at (0,-1);
+ \fill[RoyalBlue!10] #4--cycle;
+ \draw[hull] (L)--(E)--(R)--(B)--(F)--cycle;
+ \foreach \v in {#5}{\draw[star] (O)--(\v);}
+ #6
+ \foreach \v/\labpos in {L/right,E/above right,R/above,B/left,F/below,O/below left}{
+    \fill[black] (\v) circle[radius=1.05pt] node[\labpos,pointlabel] {$\v$};}
+ \node[font=\footnotesize\bfseries] at (0,-1.99) {#3};
+ \end{scope}%
+}
+\IXCFanPanel{0}{3.5}{Middle}{(L)--(E)--(R)--(B)--(F)}{L,E,R,B,F}{}
+\IXCFanPanel{-4}{3.5}{Phase $E$}{(L)--(R)--(B)--(F)}{L,R,B,F}{\draw[ext] (L)--(R);}
+\IXCFanPanel{-2.4}{0}{Phase $L$}{(E)--(R)--(B)--(F)}{E,R,B,F}{\draw[ext] (E)--(F);}
+\IXCFanPanel{2.4}{0}{Phase $R$}{(L)--(E)--(B)--(F)}{L,E,B,F}{\draw[ext] (B)--(E);}
+\IXCFanPanel{0}{-3.5}{Phase $LR$}{(E)--(B)--(F)}{E,B,F}{\draw[ext] (B)--(E)--(F);}
+\draw[transition] (-0.98,3.62)--node[above] {$e=0$} (-2.92,3.62);
+\draw[transition] (-0.94,2.75)--node[left=2pt] {$\ell=0$} (-2.04,1.13);
+\draw[transition] (0.94,2.75)--node[right=2pt] {$r=0$} (2.04,1.13);
+\draw[transition] (-1.84,-1.62)--node[left=2pt] {$r=0$} (-0.92,-2.61);
+\draw[transition] (1.84,-1.62)--node[right=2pt] {$\ell=0$} (0.92,-2.61);
+\end{tikzpicture}

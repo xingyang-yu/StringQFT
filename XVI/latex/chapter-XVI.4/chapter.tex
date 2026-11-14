@@ -1,0 +1,552 @@
+\chapter{Hitchin systems and Seiberg--Witten geometry}
+\label{ch:XIA4}
+
+A vacuum of a four-dimensional $\mathcal N=2$ theory can be described by an abelian low-energy gauge theory even when its microscopic construction is strongly coupled. In the class-S construction, the coefficients of that abelian theory are encoded by a differential on a covering surface. Chapter~3 exhibited its simplest example, a double cover of a four-punctured sphere. We now derive how the twisted gauge fields produce the cover, which of its coefficients can vary in a fixed theory, and how to integrate the differential.
+
+The central distinction is between a puncture and a vacuum. A puncture fixes a boundary condition, including mass parameters. A Coulomb-branch displacement changes the vacuum while keeping those boundary conditions fixed. The differential responds differently to these two operations. Its mass residues stay constant along a Coulomb direction, and its derivative becomes a holomorphic one-form on the smooth spectral cover. That fact is what makes period coordinates useful.
+
+We assume the circle reduction and twist of Chapters~1--2, elementary matrix invariants, and contour integration. We first derive the local Hitchin equations from reduced self-duality. We then compute their characteristic coefficients, impose fixed residues in both $A_1$ and $A_2$ examples, and evaluate actual cycles of the $A_1$ differential. A final comparison separates a weak-coupling degeneration of the punctured sphere from a nodal degeneration at fixed masses. The physical identification of the circle-reduced vacuum system with Hitchin geometry is an input from the class-S construction. The explicit work here determines spectral equations and their periods within that identification.
+
+\section{The BPS equations after the twist}
+\label{sec:XIA4-bps}
+
+The twist in Chapter~2 tells us that a complex adjoint scalar becomes a one-form on the compactification surface $C$. It does not by itself say which configurations are vacua. For that we need the BPS equations. Their local form can be understood through the dimensional reduction of four-dimensional self-duality, a calculation that also fixes the relative signs in the real and complex equations.
+
+Start with an anti-Hermitian connection on local Euclidean coordinates $x^1,\ldots,x^4$, oriented by $dx^1\wedge dx^2\wedge dx^3\wedge dx^4$. Assume translation invariance in $x^3,x^4$. The corresponding connection components become adjoint scalar fields.
+\begin{equation}
+ B_3=A_3,\qquad B_4=A_4,\qquad
+ \partial_3=\partial_4=0,\qquad B_i^\dagger=-B_i.
+ \label{eq:XIA4-reduction}
+\end{equation}
+The curvature contains both covariant derivatives and scalar commutators. In particular,
+\begin{equation}
+ F_{34}=[B_3,B_4],\quad F_{13}=D_1B_3,\quad F_{24}=D_2B_4,
+ \quad F_{14}=D_1B_4,\quad F_{23}=D_2B_3.
+ \label{eq:XIA4-components}
+\end{equation}
+Self-duality $F=*F$ therefore reduces to three equations on the remaining surface.
+\begin{equation}
+ F_{12}=[B_3,B_4],\qquad
+ D_1B_3=-D_2B_4,\qquad D_1B_4=D_2B_3.
+ \label{eq:XIA4-selfdual}
+\end{equation}
+The minus sign in the middle equation follows from $*(dx^1\wedge dx^3)=-dx^2\wedge dx^4$. It will be essential for holomorphy.
+
+Let $z=x^1+ix^2$ and package the two scalars into the coefficient of a $(1,0)$-form.
+\begin{equation}
+ D_{\bar z}=\frac12(D_1+iD_2),\qquad
+ \Psi=\psi\,dz,\qquad \psi=\frac12(B_3-iB_4),\qquad
+ \psi^\dagger=\frac12(-B_3-iB_4).
+ \label{eq:XIA4-complex-coordinates}
+\end{equation}
+The dagger conjugates both the matrix and the form, so $\Psi^\dagger=\psi^\dagger d\bar z$. Expanding the complex equation before using self-duality gives
+\begin{equation}
+ D_{\bar z}\psi=\frac14\bigl(D_1B_3+D_2B_4
+ +iD_2B_3-iD_1B_4\bigr)=0.
+ \label{eq:XIA4-holomorphic-reduction}
+\end{equation}
+Both real combinations vanish separately by \eqref{eq:XIA4-selfdual}. Thus the holomorphic structure comes from the BPS equation as well as the bundle type selected by the twist.
+
+To convert the remaining equation, use the orientation and the anti-Hermitian convention.
+\begin{equation}
+ dz\wedge d\bar z=-2i\,dx^1\wedge dx^2,\qquad
+ F_{z\bar z}=\frac{i}{2}F_{12},\qquad
+ [\psi,\psi^\dagger]=-\frac{i}{2}[B_3,B_4].
+ \label{eq:XIA4-real-conversion}
+\end{equation}
+The two coefficients cancel. In the circle-reduced physical system a positive radius $R$ multiplies the Higgs field. Writing $\Psi=R\Phi$, the equations take the form
+\begin{equation}
+ F_A+R^2[\Phi,\Phi^\dagger]=0,\qquad
+ \bar\partial_A\Phi=0,\qquad \Phi=\phi\,dz.
+ \label{eq:XIA4-hitchin}
+\end{equation}
+Here $[\Phi,\Phi^\dagger]=(\phi\phi^\dagger-\phi^\dagger\phi)dz\wedge d\bar z$. The first equation is often called the real or moment-map equation. The second is the complex equation. The sourced circle/BPS identification supplies their physical role; the reduction above explains their local algebra \cite{Hitchin:1987,Gaiotto:2009hg}.
+
+Why retain both equations? Take a constant upper triangular matrix in a local trivialization, with the flat connection and Hermitian metric.
+\begin{equation}
+ A=0,\qquad \phi=N=\begin{pmatrix}0&1\\0&0\end{pmatrix},\qquad
+ \bar\partial\phi=0,\qquad
+ [N,N^\dagger]=\begin{pmatrix}1&0\\0&-1\end{pmatrix}.
+ \label{eq:XIA4-nilpotent-moment}
+\end{equation}
+This is holomorphic, but it fails the real equation for every $R>0$ in that metric. The example concerns a chosen representative and metric. It does not settle a global existence problem after changing the metric and imposing boundary conditions.
+
+By contrast, a constant diagonal coefficient in the same local problem solves both equations.
+\begin{equation}
+ \phi=\begin{pmatrix}a&0\\0&-a\end{pmatrix},\qquad
+ [\phi,\phi^\dagger]=0,\qquad F_A=0.
+ \label{eq:XIA4-normal-example}
+\end{equation}
+Changing $a$ changes the eigenvalue differential. Changing $R$ at fixed $\Phi$ changes the coefficient of the real equation. Algebraically the substitution $\Psi=R\Phi$ removes the explicit $R^2$ because
+\begin{equation}
+ [R\Phi,(R\Phi)^\dagger]=R^2[\Phi,\Phi^\dagger],\qquad
+ \lambda_{\Psi}=R\lambda_{\Phi},\qquad
+ \oint\lambda_{\Psi}=R\oint\lambda_{\Phi}.
+ \label{eq:XIA4-radius}
+\end{equation}
+It also rescales the periods. It is therefore a change of field coordinates, not a reason to erase the compactification radius from the real metric of the vacuum space.
+
+\begin{figure}[tb]
+ \centering\input{chapter-XVI.4/figures/reduction.tex}
+ \caption{Reduced self-duality gives a complex equation and a real equation on $C$. The characteristic map retains invariant differentials from the holomorphic pair. Recovering a real solution also requires a Hermitian metric and appropriate global and boundary conditions. The arrows indicate the operations used in this chapter, rather than inverse maps established by the polynomial calculation.}
+ \label{fig:XIA4-reduction}
+\end{figure}
+
+There is a global mathematical issue behind this local distinction. The connection defines a holomorphic bundle $E$ through its $(0,1)$ part, and the complex equation says that $\Phi$ is a holomorphic section of $\operatorname{End}_0(E)\otimes K_C$ away from the punctures. Complex gauge transformations act on this pair. The real equation concerns a unitary representative and its Hermitian metric. Stability conditions control whether a suitable representative exists.
+
+For example, Hitchin's compact rank-two result on a compact surface of genus greater than one relates stability, with its determinant and degree hypotheses, to solutions of these equations. Its hypotheses do not include the punctured sphere used below. A punctured problem requires prescribed singular behavior and further real boundary information; generic higher rank is another extension. We use the punctured class-S/Hitchin correspondence as the physical construction described in \cite{Gaiotto:2009hg}, rather than deducing that analytic correspondence from our matrices. The next operation needs only the holomorphic pair, so we can proceed while keeping the real problem distinct.
+
+\section{From a Higgs field to its spectral cover}
+\label{sec:XIA4-cover}
+
+The low-energy differential is obtained by following an eigenvalue of the Higgs field. Eigenvalues are multivalued on $C$ because they exchange around branch points. The surface on which an eigenvalue becomes single-valued is the spectral cover. We will construct its equation and determine exactly which information the characteristic polynomial retains.
+
+In a coordinate $z$, write an eigenvalue as $x=x_z$. The tautological one-form on the cotangent bundle and the characteristic polynomial are
+\begin{equation}
+ \lambda=x_z\,dz,\qquad
+ \det(x_z I-\phi)=x_z^N+\sum_{k=2}^N c_k(z)x_z^{N-k}=0.
+ \label{eq:XIA4-characteristic}
+\end{equation}
+We impose $\operatorname{Tr}\phi=0$. Under a coordinate change $w=w(z)$, the one-form is invariant, so
+\begin{equation}
+ \phi_w=\phi_z\frac{dz}{dw},\qquad
+ x_w=x_z\frac{dz}{dw},\qquad
+ c_{k,w}=c_{k,z}\left(\frac{dz}{dw}\right)^k.
+ \label{eq:XIA4-transition}
+\end{equation}
+Consequently $c_k(z)dz^k$ is a meromorphic $k$-differential. A coefficient is not an ordinary scalar function globally. This is the cotangent transformation law already encountered in Chapter~3.
+
+To calculate the first coefficients, denote the eigenvalues by $r_i$ and their power sums by $p_j=\sum_i r_i^j=\operatorname{Tr}\phi^j$. The first elementary symmetric sums satisfy
+\begin{equation}
+ e_1=p_1=0,\qquad 2e_2=e_1p_1-p_2=-p_2,\qquad
+ 3e_3=e_2p_1-e_1p_2+p_3=p_3.
+ \label{eq:XIA4-newton}
+\end{equation}
+Since the characteristic polynomial has coefficients $(-1)^ke_k$, we obtain
+\begin{equation}
+ c_2=-\frac12\operatorname{Tr}\phi^2,\qquad
+ c_3=-\frac13\operatorname{Tr}\phi^3.
+ \label{eq:XIA4-traces}
+\end{equation}
+These polynomial identities hold even when the matrix is not diagonalizable. Diagonalization motivates them, while the identity on unrestricted matrices extends them through eigenvalue collisions.
+
+For rank two, this can be checked without eigenvalues. Put
+\begin{equation}
+ \phi=\begin{pmatrix}a&b\\c&-a\end{pmatrix},\qquad
+ \det(xI-\phi)=(x-a)(x+a)-bc=x^2-a^2-bc,
+ \qquad \frac12\operatorname{Tr}\phi^2=a^2+bc.
+ \label{eq:XIA4-ranktwo}
+\end{equation}
+We keep the positive quadratic differential of Chapter~3 by defining $\varphi_2=-c_2\,dz^2$. The rank-two curve is therefore $\lambda^2=\varphi_2$, rather than $\lambda^2=c_2dz^2$. A branch point occurs at a simple zero of $\varphi_2$.
+
+Rank three brings a second independent invariant. For the unrestricted traceless matrix
+\begin{equation}
+ \phi=\begin{pmatrix}a&b&c\\d&e&f\\g&h&-a-e\end{pmatrix},\qquad
+ \frac12\operatorname{Tr}\phi^2=a^2+ae+e^2+bd+cg+fh,
+ \label{eq:XIA4-rankthree-quadratic}
+\end{equation}
+expanding the determinant gives
+\begin{equation}
+ \det\phi=-ae(a+e)-afh+bd(a+e)+bfg+cdh-ceg,
+ \qquad \frac13\operatorname{Tr}\phi^3=\det\phi.
+ \label{eq:XIA4-rankthree-cubic}
+\end{equation}
+Thus $\varphi_3=-c_3dz^3$ and the coordinate form of the spectral equation is
+\begin{equation}
+ x^3-\varphi_{2,z}x-\varphi_{3,z}=0,\qquad
+ \lambda^3-\varphi_2\lambda-\varphi_3=0.
+ \label{eq:XIA4-cubic-cover}
+\end{equation}
+The products in the second equation all have type $K_C^3$. The sign convention matters for both the branch locus and residue eigenvalues.
+
+We can locate a repeated eigenvalue directly. If $r$ is a double root of $f(x)=x^3-\varphi_{2,z}x-\varphi_{3,z}$, then $f(r)=f'(r)=0$. These equations give
+\begin{equation}
+ \varphi_{2,z}=3r^2,\qquad \varphi_{3,z}=-2r^3,\qquad
+ 4\varphi_{2,z}^3-27\varphi_{3,z}^2=0.
+ \label{eq:XIA4-double-root}
+\end{equation}
+Eliminating $r$, or taking the resultant of $f$ and $f'$, yields the discriminant
+\begin{equation}
+ \Delta=\prod_{i<j}(r_i-r_j)^2
+ =-4c_2^3-27c_3^2=4\varphi_{2,z}^3-27\varphi_{3,z}^2.
+ \label{eq:XIA4-discriminant}
+\end{equation}
+For distinct eigenvalues $1,2,-3$, we have $\varphi_{2,z}=7$, $\varphi_{3,z}=-6$ and $\Delta=400$. The same answer follows from the squared gaps $1,16,25$. If instead the eigenvalues are $r,r,-2r$, the two terms in the discriminant cancel. At a generic simple zero of $\Delta$ on $C$, two sheets exchange while the third remains separate. When both invariants vanish, the local geometry needs a separate analysis.
+
+\begin{figure}[tb]
+ \centering\input{chapter-XVI.4/figures/sheets.tex}
+ \caption{Local sheet exchange. On the left, a simple zero of the quadratic differential interchanges the two $A_1$ eigenvalues. On the right, a generic discriminant zero of the cubic exchanges two $A_2$ eigenvalues and leaves a third sheet separate. The drawings concern local projection maps to $C$ and do not specify a global spectral line bundle.}
+ \label{fig:XIA4-sheets}
+\end{figure}
+
+The invariant differentials specify a point in the Hitchin base. They do not specify the full holomorphic pair. Already at one point there is a loss of information.
+\begin{equation}
+ \det(xI-0)=x^2=\det(xI-N),\qquad
+ \operatorname{rank}(0)=0,\qquad \operatorname{rank}(N)=1.
+ \label{eq:XIA4-spectral-loss}
+\end{equation}
+Zero and the nonzero nilpotent matrix are not conjugate. On a smooth spectral cover one also needs eigenline information, appropriate determinant conditions, and global gluing to reconstruct a Higgs pair. At singular fibers this is expressed using spectral sheaves. The real equation and metric add the analytic problem discussed in the previous section. Our next calculation determines the allowed invariant differentials before those additional steps.
+
+\section{Masses stay fixed while Coulomb parameters vary}
+\label{sec:XIA4-masses}
+
+A regular puncture permits a simple pole in the Higgs field. Its residue eigenvalues give mass parameters in the class-S dictionary. Varying those eigenvalues changes the boundary problem. To vary the vacuum of a fixed theory, we must instead vary the spectral equation while preserving its leading pole coefficients. We will solve these constraints explicitly, including the puncture at infinity.
+
+For $A_1$, take $C=\mathbb P^1$ with marked points $0,1,q,\infty$, where $q\neq0,1$. The quadratic differential and its square root can be written
+\begin{equation}
+ D(z)=z(z-1)(z-q),\qquad
+ \varphi_2=\frac{P_4(z)}{D(z)^2}dz^2,\qquad
+ \lambda=\frac{\sqrt{P_4(z)}}{D(z)}dz,\qquad \deg P_4\leq4.
+ \label{eq:XIA4-quartic}
+\end{equation}
+The degree bound follows from the allowed double pole at infinity. Near a finite puncture $p$, $D(z)=D'(p)(z-p)+O((z-p)^2)$, so
+\begin{equation}
+ \lambda=\frac{\sqrt{P_4(p)}}{D'(p)}\frac{dz}{z-p}+O(dz),\qquad
+ m_p^2=\frac{P_4(p)}{D'(p)^2}.
+ \label{eq:XIA4-finite-residue}
+\end{equation}
+The two sheets have opposite residues. Fixing $m_p^2$ fixes their unordered pair; a local choice of mass sign selects a mass sheet.
+
+At infinity use $w=1/z$. If $a_4$ is the coefficient of $z^4$, then $\sqrt{P_4}/D\sim\sqrt{a_4}/z$. The differential transforms as
+\begin{equation}
+ \lambda\sim\sqrt{a_4}\frac{dz}{z}=-\sqrt{a_4}\frac{dw}{w},\qquad
+ m_\infty^2=a_4.
+ \label{eq:XIA4-infinity-residue}
+\end{equation}
+The minus sign affects an unsquared residue, while its square gives the fourth independent constraint. Omitting infinity would retain a deformation that changes a mass.
+
+Write $v_p=m_p^2D'(p)^2$ for $p=0,1,q$. A particular solution is obtained by first fixing $a_4=m_\infty^2$ and interpolating the remaining three values with a quadratic polynomial.
+\begin{equation}
+ L_p(z)=\prod_{\substack{s\in\{0,1,q\}\\s\neq p}}\frac{z-s}{p-s},\qquad
+ P_*(z)=m_\infty^2z^4+\sum_{p\in\{0,1,q\}}
+ (v_p-m_\infty^2p^4)L_p(z).
+ \label{eq:XIA4-interpolation}
+\end{equation}
+Each $L_p$ is one at its own puncture and zero at the other two. Its degree is two, so it cannot change the leading coefficient. The general solution differs from $P_*$ by a polynomial of degree at most three vanishing at all three finite punctures. It must therefore be divisible by $D$.
+\begin{equation}
+ P_4=P_*+uD,\qquad
+ \delta P_4\big|_{q,m_p}=\delta u\,D,\qquad
+ \partial_u\lambda=\frac{dz}{2\sqrt{P_4}}.
+ \label{eq:XIA4-tangent}
+\end{equation}
+There is exactly one such direction, not just at most one. The five quartic coefficients obey four independent linear constraints, and $D$ is their nonzero common kernel. The parameter $u$ is a Coulomb coordinate; its additive origin depends on the chosen particular solution.
+
+For a numerical algebraic example, choose $q=2$ and the family
+\begin{equation}
+ P_t=(z-3)^2(z-4)(z-5)+t\,z(z-1)(z-2)
+ =z^4+(t-15)z^3+(83-3t)z^2+(2t-201)z+180.
+ \label{eq:XIA4-nodal-family}
+\end{equation}
+Using $D'(0)=2$, $D'(1)=-1$, $D'(2)=2$ gives
+\begin{equation}
+ \begin{aligned}
+ P_t(0)&=180,\quad P_t(1)=48,\quad P_t(2)=6,\quad a_4=1,\\
+ (m_0^2,m_1^2,m_2^2,m_\infty^2)&=(45,48,3/2,1).
+ \end{aligned}
+ \label{eq:XIA4-nodal-masses}
+\end{equation}
+All four masses remain fixed as $t$ changes. Conversely, a general quartic with these residues has $a_0=180$, $a_4=1$, $a_1+a_2+a_3=-133$, and $2a_1+4a_2+8a_3=-190$. Solving leaves the tangent $(\delta a_1,\delta a_2,\delta a_3)=(2,-3,1)\delta t$, precisely $\delta tD$. We have set a reference mass unit to one; restoring it multiplies the first term in $P_t$ by that unit squared. Both $t$ and $u$ have mass dimension two, while $z,q$ are dimensionless.
+
+\begin{figure}[tb]
+ \centering\input{chapter-XVI.4/figures/parameters.tex}
+ \caption{The four-punctured $A_1$ base carries the complex-structure parameter $q$ and four residue pairs $\pm m_p$. A displacement $\delta u$ changes the quartic by $\delta uD$ and leaves these boundary residues fixed. The three-punctured $A_2$ example has no complex-structure modulus but retains one cubic invariant after its three full residue conditions are fixed.}
+ \label{fig:XIA4-parameters}
+\end{figure}
+
+Now change the rank and number of punctures. Consider $A_2$ on a sphere with three full regular punctures at $0,1,\infty$. The full-puncture assignment, including generic traceless semisimple residue matrices before taking a massless limit, is physical source input \cite{Gaiotto:2009we}. Given it, the coefficient count is elementary. For $k=2,3$, write
+\begin{equation}
+ c_k\,dz^k=\frac{P_k(z)}{z^k(z-1)^k}dz^k,\qquad \deg P_k\leq k.
+ \label{eq:XIA4-a2-forms}
+\end{equation}
+The leading coefficients at the three punctures are $(-1)^kP_k(0)$, $P_k(1)$ and $(-1)^k\operatorname{lc}(P_k)$, respectively. The first sign comes from $(z-1)^{-k}$ near zero; the last comes from $dz^k=(-1)^kw^{-2k}dw^k$. Fixing them forces a homogeneous variation to satisfy
+\begin{equation}
+ \delta P_k(0)=\delta P_k(1)=0,\qquad
+ [z^k]\delta P_k=0,\qquad
+ \dim\{\delta P_k\}=(k+1)-3=k-2.
+ \label{eq:XIA4-a2-nullities}
+\end{equation}
+For $k=2$, these conditions kill every coefficient. For $k=3$, they leave $\delta P_3=vz(z-1)$. The trinion has no gauge-tube complex modulus, but its fixed-mass spectral base has a cubic Coulomb direction. These are different types of parameter.
+
+At zero masses, choose $v=-u_3$ to agree with $\varphi_3=-c_3dz^3$. Then
+\begin{equation}
+ \varphi_2=0,\qquad
+ \lambda^3=\frac{u_3}{z^2(z-1)^2}dz^3,\qquad [u_3]=3.
+ \label{eq:XIA4-a2-massless}
+\end{equation}
+For $u_3\neq0$ its normalized spectral cover is a cyclic triple cover of genus one. To see this, temporarily use the coefficient $x^3=u_3/[z^2(z-1)^2]$. Its rational right side has orders $-2,-2,4$ at $0,1,\infty$. Each is coprime to three, so each point has one preimage with ramification index three. The total ramification is six, and Riemann--Hurwitz gives
+\begin{equation}
+ 2g_\Sigma-2=3(2g_C-2)+\sum_P(e_P-1)=-6+3\cdot2=0,
+ \qquad g_\Sigma=1.
+ \label{eq:XIA4-a2-genus}
+\end{equation}
+Infinity contributes even though the rational coefficient has a zero there. In the cotangent chart $w=1/z$, the cubic differential is $-u_3dw^3/[w^2(1-w)^2]$, with a second-order pole. Changing trivialization changes that integer order by six and preserves its residue modulo three, hence preserves ramification. At $u_3=0$ the cover degenerates, so this smooth-genus calculation no longer applies. The example transfers the fixed-boundary method to higher rank without supplying a general classification of punctures, which is the subject of Chapter~5.
+
+\section{The differential and its actual periods}
+\label{sec:XIA4-periods}
+
+The spectral equation becomes a low-energy geometry through integrals of $\lambda$. Before computing them, we should establish why changing a Coulomb parameter produces the right kind of differential. In the massive quartic family, hold $q$ and the mass eigenvalues fixed and transport cycles continuously in a smooth region of the parameter space. Equation~\eqref{eq:XIA4-tangent} gives
+\begin{equation}
+ \omega_u=\partial_u\lambda=\frac{dz}{2\sqrt{P_4(z)}},\qquad
+ \partial_u\oint_{\gamma(u)}\lambda=\oint_{\gamma(u)}\omega_u.
+ \label{eq:XIA4-period-variation}
+\end{equation}
+The derivative uses locally transported homology cycles, rather than a fixed contour that is allowed to cross a moving branch point. Exact changes associated with a local choice of trivialization do not change a closed-cycle integral.
+
+This derivative is holomorphic on the smooth compact genus-one double cover. At a simple zero $b$ of $P_4$, use $z=b+s^2$ and $P_4=s^2H(s^2)$, with $H(0)\neq0$. Then
+\begin{equation}
+ \omega_u=\frac{2s\,ds}{2s\sqrt{H(s^2)}}=\frac{ds}{\sqrt{H(s^2)}}.
+ \label{eq:XIA4-branch-regular}
+\end{equation}
+The apparent singularity in the $z$ chart is removed by the cover coordinate. At a finite puncture with nonzero mass, $P_4(p)\neq0$, so $\omega_u$ is regular directly. At infinity, for nonzero leading coefficient,
+\begin{equation}
+ w=1/z,\qquad \widetilde P(w)=w^4P_4(1/w),\qquad
+ \omega_u=-\frac{dw}{2\sqrt{\widetilde P(w)}},\qquad
+ \widetilde P(0)=m_\infty^2\neq0.
+ \label{eq:XIA4-infinity-regular}
+\end{equation}
+The original $\lambda$ has mass poles, but its fixed-mass derivative has lost their principal parts. Smooth limits with zero masses can be studied on the normalized cover, as in the massless example below.
+
+A mass variation behaves differently. On a chosen mass sheet near a puncture,
+\begin{equation}
+ \lambda=\pm m_p\frac{dz}{z-p}+O(dz),\qquad
+ \partial_{m_p}\lambda=\pm\frac{dz}{z-p}+O(dz).
+ \label{eq:XIA4-mass-variation}
+\end{equation}
+It has simple poles on the two preimages with opposite residues. Such a variation gives a third-kind differential rather than a holomorphic differential. Holding the boundary condition fixed is therefore an analytic requirement for the Coulomb-period calculation, not just a parameter-counting convention.
+
+For actual integrals, return to Chapter~3's massless $A_1$ family in the real chart $0<q<1$, $u>0$.
+\begin{equation}
+ P_4=uD,\qquad y^2=z(z-1)(z-q),\qquad
+ \lambda=\sqrt u\,\frac{dz}{y}.
+ \label{eq:XIA4-legendre}
+\end{equation}
+The four branch points of the normalization are $0,q,1,\infty$. Choose the $A$ cycle by going from $0$ to $q$ on the sheet with $y>0$ and returning on the opposite sheet. The reversal of path and sign of $y$ cancel, so both halves contribute equally.
+\begin{equation}
+ a_{\mathrm{geom}}=\oint_A\lambda
+ =2\sqrt u\int_0^q\frac{dz}{\sqrt{z(q-z)(1-z)}}.
+ \label{eq:XIA4-a-contour}
+\end{equation}
+A path between branch points on one sheet alone is not closed. Omitting the return would lose a factor two.
+
+The substitution $z=q\sin^2\theta$, $0\leq\theta\leq\pi/2$, removes the endpoint square roots. Its numerator and denominator are
+\begin{equation}
+ dz=2q\sin\theta\cos\theta\,d\theta,\qquad
+ y=q\sin\theta\cos\theta\sqrt{1-q\sin^2\theta},\qquad
+ \frac{dz}{y}=\frac{2d\theta}{\sqrt{1-q\sin^2\theta}}.
+ \label{eq:XIA4-a-substitution}
+\end{equation}
+Define the complete elliptic integral with parameter $m$, not modulus $\sqrt m$, by
+\begin{equation}
+ K(m)=\int_0^{\pi/2}\frac{d\theta}{\sqrt{1-m\sin^2\theta}},\qquad
+ a_{\mathrm{geom}}=4\sqrt u\,K(q).
+ \label{eq:XIA4-a-period}
+\end{equation}
+This convention is needed to compare either numerical values or weak-limit expansions.
+
+Choose $B$ to go from $q$ to $1$ on the sheet $y=-i\sqrt{z(1-z)(z-q)}$, then return on the opposite sheet. We choose the intersection convention compatible with a positive imaginary period ratio. This gives
+\begin{equation}
+ a_{D,\mathrm{geom}}=2i\sqrt u\int_q^1\frac{dz}{\sqrt{z(1-z)(z-q)}}.
+ \label{eq:XIA4-b-contour}
+\end{equation}
+For the endpoint-regularizing substitution set $h=1-(1-q)\sin^2\theta$ and $z=q/h$. Then
+\begin{equation}
+ \begin{aligned}
+ dz&=\frac{2q(1-q)\sin\theta\cos\theta}{h^2}d\theta,\\
+ \sqrt{z(1-z)(z-q)}&=\frac{q(1-q)\sin\theta\cos\theta}{h^{3/2}},\\
+ \frac{dz}{\sqrt{z(1-z)(z-q)}}&=\frac{2d\theta}{\sqrt h}.
+ \end{aligned}
+ \label{eq:XIA4-b-substitution}
+\end{equation}
+It follows that
+\begin{equation}
+ a_{D,\mathrm{geom}}=4i\sqrt u\,K(1-q),\qquad
+ \tau_{\mathrm{geom}}=\frac{\partial_u a_{D,\mathrm{geom}}}{\partial_u a_{\mathrm{geom}}}
+ =i\frac{K(1-q)}{K(q)},\qquad \operatorname{Im}\tau_{\mathrm{geom}}>0.
+ \label{eq:XIA4-b-period}
+\end{equation}
+Here the ratio of periods equals the ratio of their derivatives because both periods are proportional to $\sqrt u$. That equality is special to this massless family. The derivative ratio is the relevant expression in the more general family.
+
+\begin{figure}[tb]
+ \centering\input{chapter-XVI.4/figures/cycles.tex}
+ \caption{Outgoing paths for the declared $A$ and $B$ cycles over the real $z$ axis. Each path is completed by a return on the opposite sheet. The $A$ outgoing sheet has $y>0$ on $(0,q)$; the $B$ outgoing sheet has $y=-i\sqrt{z(1-z)(z-q)}$ on $(q,1)$. These choices give a real positive $A$ period and an imaginary positive $B$ period.}
+ \label{fig:XIA4-cycles}
+\end{figure}
+
+For a concrete check, take $u=9/4$. At the symmetric value $q=1/2$, the two integrals coincide in magnitude.
+\begin{equation}
+ \begin{aligned}
+ K(1/2)&\simeq1.8540746773,\qquad \tau_{\mathrm{geom}}=i,\\
+ a_{\mathrm{geom}}&\simeq11.1244480638,\qquad
+ a_{D,\mathrm{geom}}\simeq11.1244480638i.
+ \end{aligned}
+ \label{eq:XIA4-square-example}
+\end{equation}
+At the same $u$ but $q=1/8$, the actual integrals give $a_{\mathrm{geom}}\simeq9.7420001557$ and $a_{D,\mathrm{geom}}\simeq14.8415770425i$, hence $\tau_{\mathrm{geom}}\simeq1.5234630266i$. The changed complex structure changes the ratio. At fixed $q$, changing $u$ from $9/4$ to $9$ doubles both periods and leaves the ratio fixed. Their derivatives are
+\begin{equation}
+ \partial_u a_{\mathrm{geom}}=\frac{2K(q)}{\sqrt u},\qquad
+ \partial_u a_{D,\mathrm{geom}}=\frac{2iK(1-q)}{\sqrt u}.
+ \label{eq:XIA4-period-derivatives}
+\end{equation}
+Thus $\partial_u a_{\mathrm{geom}}\simeq2.4720995697$ at $q=1/2,u=9/4$.
+
+The physical Seiberg--Witten identification uses a common normalization of the differential. In the conventions inherited here, it remains a fixed nonzero constant.
+\begin{equation}
+ a_{\mathrm{phys}}=c_{\mathrm{SW}}a_{\mathrm{geom}},\qquad
+ a_{D,\mathrm{phys}}=c_{\mathrm{SW}}a_{D,\mathrm{geom}},\qquad
+ \frac{\partial_u a_{D,\mathrm{phys}}}{\partial_u a_{\mathrm{phys}}}
+ =\tau_{\mathrm{geom}}.
+ \label{eq:XIA4-physical-normalization}
+\end{equation}
+The common constant cancels in the ratio, but matters for an absolute physical mass. It is not fixed by the polynomial or contour calculations. Neither is an integral physical charge lattice specified by calling the two geometric cycles $A,B$. These are distinct physical choices. As Chapter~3 emphasized, the cross-ratio $q$, the elliptic nome $e^{\pi i\tau_{\mathrm{geom}}}$, and a microscopic instanton coordinate also remain distinct.
+
+\section{A node and a weak-coupling cusp are different limits}
+\label{sec:XIA4-limits}
+
+A cycle can shrink in a family of surfaces without its chosen differential having a vanishing integral. The differential can become singular at the same time. We now compare two explicit paths through parameters. The first changes the ultraviolet punctured sphere at fixed $u$; the second changes a Coulomb coordinate at fixed punctures and masses. The period calculation identifies the difference.
+
+For the massless family, take $q\to0^+$ with $u>0$ fixed. Expanding the integrand of $K(q)$ by the binomial series and integrating gives
+\begin{equation}
+ K(q)=\frac\pi2\left(1+\frac q4+\frac{9q^2}{64}+O(q^3)\right),\qquad
+ a_{\mathrm{geom}}=2\pi\sqrt u\left(1+\frac q4+O(q^2)\right).
+ \label{eq:XIA4-cusp-a}
+\end{equation}
+The coefficients use $\int_0^{\pi/2}\sin^2\theta\,d\theta=\pi/4$ and $\int_0^{\pi/2}\sin^4\theta\,d\theta=3\pi/16$. The cycle over $[0,q]$ becomes small in the base, but its period tends to $2\pi\sqrt u$.
+
+The complementary integral has a logarithm from its endpoint near $\theta=\pi/2$. Put $s=\pi/2-\theta$ so the local denominator is $\sqrt{s^2+q}$. The constant in the logarithm matters for comparison with the nome. To find it, set $v=\tan\theta$ in the whole integral and split it at $T$, with $1\ll T\ll q^{-1/2}$. In the first region we can set $q=0$ to leading order. In the second region $\sqrt{1+v^2}$ can be replaced by $v$. Rescaling the second region by $s=\sqrt q\,v$ gives
+\begin{equation}
+ \begin{aligned}
+ K(1-q)&=\int_0^\infty\frac{dv}{\sqrt{(1+v^2)(1+qv^2)}},\\
+ \int_0^T\frac{dv}{\sqrt{1+v^2}}&=\operatorname{arsinh}T\sim\log(2T),\\
+ \int_{\sqrt qT}^\infty\frac{ds}{s\sqrt{1+s^2}}
+ &=\log\frac{1+\sqrt{1+qT^2}}{\sqrt qT}
+ \sim\log\frac{2}{\sqrt qT}.
+ \end{aligned}
+ \label{eq:XIA4-cusp-matching}
+\end{equation}
+The $T$ dependence cancels, leaving $\log(4/\sqrt q)$. Choosing, for example, $T=q^{-1/4}$ makes both neglected regions small in the limit. Retaining the next terms in the matched expansion gives, with $L=\log(4/\sqrt q)$,
+\begin{equation}
+ K(1-q)=L+\frac q4(L-1)+O(q^2\log(1/q)),\qquad
+ a_{D,\mathrm{geom}}=2i\sqrt u\log(16/q)+O(q\log(1/q)).
+ \label{eq:XIA4-cusp-b}
+\end{equation}
+The logarithm can also be checked against the exact contour substitution in the preceding section. Its coefficient gives
+\begin{equation}
+ \tau_{\mathrm{geom}}\sim\frac{i}{\pi}\log(16/q),\qquad
+ a_{\mathrm{geom}}\longrightarrow2\pi\sqrt u\neq0.
+ \label{eq:XIA4-cusp-ratio}
+\end{equation}
+This is the weak-coupling cusp of the ultraviolet surface discussed in Chapter~3, rather than a zero of the $A$ period at fixed $u$.
+
+To see the finite period locally, use the inner chart $z=q\xi$. Before taking the limit, the differential becomes
+\begin{equation}
+ \lambda=\sqrt u\frac{d\xi}{\sqrt{\xi(\xi-1)(q\xi-1)}}
+ \ \longrightarrow\ \sqrt u\frac{d\xi}{\sqrt{\xi(1-\xi)}}.
+ \label{eq:XIA4-cusp-inner}
+\end{equation}
+Its integral along $0<\xi<1$ and back is $2\pi\sqrt u$. In the outer chart at $q=0$ one instead finds $\lambda=\sqrt u\,dz/[z\sqrt{z-1}]$. A simple pole develops at the limiting node. The two-chart description explains why a small geometric neck need not give a small period of this differential.
+
+Now keep the base points fixed at $0,1,2,\infty$ and use $P_t$ from \eqref{eq:XIA4-nodal-family}. At $t=0$, two zeros of the numerator coincide at $z=3$, away from every puncture. With $Y^2=P_t(z)$ and $w=z-3$, the local equation is
+\begin{equation}
+ Y^2=w^2(2-3w+w^2)+tD(3+w),\qquad D(3)=6.
+ \label{eq:XIA4-node-local}
+\end{equation}
+The quadratic part at $t=0$ is $Y^2-2w^2$, a product of two distinct linear factors. This is an ordinary node. For small nonzero $t$ the nearby branch points satisfy $w^2\simeq-3t$, so the cut between them collapses as $t\to0$. All mass residues remain those of \eqref{eq:XIA4-nodal-masses}.
+
+The polynomial discriminant gives an independent measure of this singular fiber. Compute the resultant of $P_t$ and its $z$ derivative. Since $P_t$ is monic of degree four, the resultant has the discriminant sign $(-1)^6=1$.
+\begin{equation}
+ \operatorname{disc}_zP_t
+ =t\bigl(4t^5+780t^4-58727t^3+930972t^2-128t-192\bigr),\qquad
+ \left.\partial_t\operatorname{disc}_zP_t\right|_0=-192.
+ \label{eq:XIA4-node-discriminant}
+\end{equation}
+The zero in $t$ is simple, even though the two branch locations approach each other as $\sqrt t$. The discriminant measures their squared separation times nonzero gaps to the remaining roots. If the colliding roots are $r_+,r_-$, their leading squared gap is $-12t$. The other roots tend to $4,5$, so the product of gaps also determines the linear coefficient without expanding a degree-six polynomial.
+\begin{equation}
+ (r_+-r_-)^2\sim-12t,\qquad
+ \operatorname{disc}P_t\sim(-12t)(3-4)^4(3-5)^4(4-5)^2=-192t.
+ \label{eq:XIA4-node-gaps}
+\end{equation}
+
+Choose the local analytic sheet at $t=0$ by
+\begin{equation}
+ \sqrt{P_0}=w\sqrt{2-3w+w^2},\qquad \sqrt2>0.
+ \label{eq:XIA4-node-sheet}
+\end{equation}
+Take a counterclockwise contour $|w|=0.15$ on its continuation for sufficiently small $t$. It encloses the two nearby branch points and no puncture. It represents the cycle that collapses at the node. At $t=0$ the differential itself is regular and vanishes at $w=0$.
+\begin{equation}
+ \lambda_0=\frac{w\sqrt{2-3w+w^2}}{D(3+w)}dw,\qquad
+ \oint\lambda_0=0.
+ \label{eq:XIA4-node-zero}
+\end{equation}
+Its first variation is singular on the normalization of the nodal fiber. Differentiating at fixed masses gives
+\begin{equation}
+ \left.\partial_t\lambda_t\right|_0
+ =\frac{dw}{2w\sqrt{2-3w+w^2}},\qquad
+ \operatorname{Res}_{w=0}\left.\partial_t\lambda_t\right|_0
+ =\frac{1}{2\sqrt2}.
+ \label{eq:XIA4-node-residue}
+\end{equation}
+The residue theorem now evaluates the leading period, including its sign and factor of two.
+\begin{equation}
+ a_{\mathrm{van}}(t)=\oint\lambda_t
+ =\frac{\pi i}{\sqrt2}t+O(t^2),\qquad
+ a'_{\mathrm{van}}(0)=\frac{\pi i}{\sqrt2}.
+ \label{eq:XIA4-node-slope}
+\end{equation}
+The expansion is uniform on the fixed contour when $t$ is sufficiently small, allowing differentiation under the integral. Reversing the contour or the sheet reverses its sign. The vanishing statement is unchanged.
+
+For example, direct integration on that contour yields
+\begin{equation}
+ \begin{aligned}
+ \frac{a_{\mathrm{van}}(10^{-6})}{10^{-6}}&\simeq2.2214271516i,\\
+ \frac{a_{\mathrm{van}}(10^{-8})}{10^{-8}}&\simeq2.2214413259i,\qquad
+ \frac{\pi i}{\sqrt2}\simeq2.2214414691i.
+ \end{aligned}
+ \label{eq:XIA4-node-numerical}
+\end{equation}
+Reducing $t$ by a factor one hundred reduces the leading slope error by approximately the same factor, as expected from an $O(t)$ correction to $a_{\mathrm{van}}/t$.
+
+\begin{figure}[tb]
+ \centering\input{chapter-XVI.4/figures/limits.tex}
+ \caption{Different parameter paths to a singular cover. Left, the ultraviolet punctures $0,q$ collide while $u$ is fixed; the $A$ period tends to $2\pi\sqrt u$. Right, with ultraviolet points $0,1,2,\infty$ fixed, two spectral roots collide near $z=3$ as $t\to0$; the cycle computed in the text has period $\pi it/\sqrt2+O(t^2)$. The two moving points on the right are branch points, not new punctures.}
+ \label{fig:XIA4-limits}
+\end{figure}
+
+The two limits teach complementary lessons. The cusp changes the ultraviolet complex structure and develops a pole in the limiting differential. The node lies on a fixed-mass spectral family and has a differential whose collapsing-cycle period vanishes linearly. Neither conclusion alone determines a stable particle spectrum. To turn a vanishing geometric period into a physical central charge requires the Seiberg--Witten identification, the common normalization, and a physical charge assignment. Whether a BPS particle with that charge exists is a further stability question, taken up in Part~B.
+
+\section*{Take-home message}
+
+The Hitchin equations connect the twisted fields to a spectral cover through their characteristic invariants. Fixing puncture residues leaves the Coulomb directions, and varying along such a direction produces holomorphic differentials on a smooth cover. The $A_1$ example makes this sequence explicit from the quartic kernel to the two elliptic periods. The $A_2$ trinion changes the rank and coefficient count while retaining the same method. A period limit depends on both the path through parameters and the differential. The fixed-mass node has a vanishing period; the fixed-$u$ ultraviolet cusp does not. A reader should now be able to distinguish a boundary mass, a Coulomb parameter, a complex-structure parameter, a spectral invariant and a full Higgs-bundle solution before studying general punctures in Chapter~5.
+
+\section*{Exercises}
+\label{sec:XIA4-exercises}
+
+\begin{enumerate}
+ \item Use the orientation and anti-Hermitian fields of Section~\ref{sec:XIA4-bps}. Expand $D_{\bar z}\psi$ and $[\psi,\psi^\dagger]$ for $\psi=(B_3-iB_4)/2$. Determine the coefficients $\alpha,\beta$ in $F_{z\bar z}=\alpha F_{12}$ and $[\psi,\psi^\dagger]=\beta[B_3,B_4]$. For $N=\left(\begin{smallmatrix}0&2\\0&0\end{smallmatrix}\right)$ compute $[N,N^\dagger]$. Explain why holomorphy of this matrix does not solve the real equation in the flat metric, and what extra global question would remain after changing that metric.
+ \item For a rank-three Higgs coefficient with eigenvalues $1,2,-3$, compute $\operatorname{Tr}\phi^2$, $\operatorname{Tr}\phi^3$, $c_2,c_3$ and the discriminant. Recompute the discriminant as a product of squared eigenvalue gaps. Compare the zero rank-two matrix with a nonzero nilpotent matrix. State which information their common characteristic polynomial loses and which additional information a smooth spectral cover would need to recover a global Higgs pair.
+ \item Start with $P=\sum_{j=0}^4a_jz^j$ at $q=2$ and fix squared residues $(45,48,3/2,1)$. Derive the linear equations and the coefficients of the homogeneous tangent with its $z^3$ coefficient normalized to one. Compute the nullity if the infinity condition is dropped. Explain why the extra direction then changes the theory's boundary condition rather than adding a Coulomb modulus.
+ \item For the three-full-puncture $A_2$ sphere, compute the nullities of the fixed-leading-invariant constraints on $P_2,P_3$. For $u_3\neq0$ calculate the ramification contributions above $0,1,\infty$ in \eqref{eq:XIA4-a2-massless} and determine the genus. Explain why infinity contributes, why the full-puncture assignment is additional physical input, and why the answer cannot be extended to $u_3=0$ by the same smooth-cover argument.
+ \item Evaluate both closed-cycle periods at $q=1/2,u=9/4$ to eight significant figures, together with $\partial_u a_{\mathrm{geom}}$ and $\operatorname{Im}\tau_{\mathrm{geom}}$. Repeat the scaling argument when $u$ increases to $9$. Derive the two endpoint substitutions, explain the return-sheet factor, and show why one common nonzero $c_{\mathrm{SW}}$ cancels in the derivative ratio while leaving absolute periods unfixed.
+ \item For \eqref{eq:XIA4-nodal-family}, determine the coefficients of $\operatorname{disc}_zP_t$ in ascending powers of $t$, its derivative at zero, and the imaginary coefficient of $a'_{\mathrm{van}}(0)$ in the declared orientation. Compare the limiting $A$ period at $q\to0,u=9/4$. Explain which parameters stay fixed along each path, why their period limits differ, and why a zero geometric period alone does not establish a stable BPS particle.
+\end{enumerate}
+
+For benchmark submissions, see \texttt{benchmark/PROTOCOL.md}. Include the requested written derivations and explanations.
+
+\section*{Sources and scope}
+\label{sec:XIA4-sources}
+
+\noindent\textcolor{RoyalBlue}{\textbf{Section 4.1.}}
+The reduced self-duality coefficients, nonnormal counterexample and radius rescaling are explicit calculations, \ec{MATH}. The physical circle/BPS identification is \ec{GEO-E}, from \textcite[arXiv:0907.3987v2, \S3.1.6, eqs.~(51)--(54)]{Gaiotto:2009hg}. The local reduction is compared with \textcite[p.~64, eqs.~(1.1)--(1.3)]{Hitchin:1987}. The compact stability/existence discussion uses only its compact rank-two Theorem~4.3 on p.~80 with the original hypotheses. Its integrable-fibration comparison, Theorem~8.1 on p.~100, concerns rank two, odd degree, fixed determinant and simple-zero fibers. Neither theorem is promoted to a punctured higher-rank existence result. GMN's punctured boundary discussion remains a sourced physical/mathematical interface. The reduction uses anti-Hermitian gauge fields and the cotangent differential $\lambda=x\,dz$ of Chapters~2--3. The characteristic-coefficient and period conventions are specified in this chapter.
+
+\medskip\noindent\textcolor{RoyalBlue}{\textbf{Section 4.2.}}
+The unrestricted rank-two and rank-three trace identities, discriminant elimination and loss of Jordan information are \ec{MATH}. The characteristic-map construction is anchored to \textcite[arXiv v2, \S4.2.2, eq.~(166) and the following paragraph]{Gaiotto:2009hg}. The same source describes puncture boundary behavior in \S4.1, eqs.~(155)--(158). The sign convention retains $\varphi_2=-c_2dz^2$ from Chapter~3. Spectral-base coefficients, a holomorphic Higgs pair, and a real solution with metric are separate objects.
+
+\medskip\noindent\textcolor{RoyalBlue}{\textbf{Section 4.3.}}
+Interpolation, the fixed-residue kernel and the $A_2$ coefficient nullities and ramification count are \ec{MATH}. Mass/residue and full-puncture identifications are \ec{GEO-E}, using \textcite[arXiv v2, \S4.2.2, eqs.~(165)--(166)]{Gaiotto:2009hg} and \textcite[arXiv:0904.2715v1, pp.~33--35, eqs.~(3.16), (3.21)--(3.25), full-residue paragraph p.~35]{Gaiotto:2009we}. The latter's index typo in a counting formula is not used. The three full punctures are imposed explicitly. GMN's residue matrix $\rho/2$ is the matrix $r$ with eigenvalues $\pm m$ here. No general puncture classification or stable punctured bundle is constructed.
+
+\medskip\noindent\textcolor{RoyalBlue}{\textbf{Section 4.4.}}
+Holomorphy in local cover charts and the endpoint-substituted integrals are \ec{MATH}. Numerical values test finitely many parameters. The physical period interpretation is \ec{GEO-E}, using \textcite[arXiv v2, \S3.1.5, eqs.~(48)--(50), and \S4.1]{Gaiotto:2009hg}. Its physical period normalization is not imported. The inherited geometric chart is $0<q<1,u>0$ with the stated outgoing sheets and positive imaginary ratio. The common $c_{\mathrm{SW}}$ stays unspecified. No absolute physical period, global physical charge lattice or full hyperk\"ahler metric is determined.
+
+\medskip\noindent\textcolor{RoyalBlue}{\textbf{Section 4.5.}}
+The elliptic expansions, fixed-mass resultant, ordinary-node calculation and oriented residue slope are \ec{MATH}. The node at $q=2$ is a separate family from the real elliptic-period chart. The finite numerical contour samples support the explicitly derived slope, not a global continuation or particle-stability theorem. Characteristic coefficients and periods do not establish full QFT duality or a BPS spectrum. The physical inputs remain those cited above.
+
+\printbibliography[heading=subbibliography]

@@ -1,0 +1,992 @@
+\chapter{The boundary-state formalism}
+\label{FI-II-2-chapter}
+
+\section{A boundary viewed from the other channel}
+\label{FI-II-2-opening}
+
+Put an open string between two parallel D-branes and join its initial and
+final time slices. The resulting worldsheet is a cylinder. Its two rims are
+open-string endpoints if time runs around the cylinder. If time instead runs
+from one rim to the other, each rim prepares a closed-string state. The
+closed string then propagates between two brane sources. This change of time
+direction is the central move of this chapter.
+
+The boundary-state description answers two related questions. Which
+closed-string state imposes the same Neumann and Dirichlet data as the open
+endpoint? With what normalization does exchange between two such states
+reproduce an open-string loop? The oscillator equations answer the first
+question, but the full cylinder, including its zero modes, ghosts,
+measure and endpoint multiplicities, answers the second. Figure
+\ref{FI-II-2-fig-channels} displays the two readings of the same surface.
+
+We work first in the free critical bosonic source theory, where all
+normalization factors can be followed explicitly. We then use the sourced
+flat type-II completion and a local \(\mathbb C^2/\mathbb Z_2\) example.
+Time is a Neumann direction throughout. The bosonic cylinder has a
+tachyon, so its open/closed equality is an identity of formal integrands;
+it does not define a generally convergent static force.
+Chapter 1 supplied the endpoint data, and Volume II, Chapters 2 and 4
+supplied the cylinder oscillators and RNS sectors. The present construction
+will supply the boundary source needed for the brane actions of Chapter 3
+and for later fractional-brane and twisted-tadpole examples.
+
+\section{Boundary conditions as a closed-channel state}
+\label{FI-II-2-gluing}
+
+How does an endpoint condition become a condition on a closed-string
+state? On the open strip, a brane extends along coordinates \(X^a\),
+\(a=0,\ldots,p\), and sits at \(X^I=y^I\),
+\(I=p+1,\ldots,d-1\). The open boundary has
+\(\partial_\sigma X^a=0\) and \(X^I=y^I\). Rotate the cylinder so
+the boundary is at closed-channel time \(\tau=0\). With the orientation
+shown in Figure~\ref{FI-II-2-fig-channels}, its conditions are
+\begin{equation}\label{FI-II-2-eq-rotated}
+ \partial_\tau X^a(0,\sigma)|B_X\rangle=0,\qquad
+ \bigl(X^I(0,\sigma)-y^I\bigr)|B_X\rangle=0 .
+\end{equation}
+The derivative changes its worldsheet role under rotation. Reversing
+the normal to this homogeneous boundary condition multiplies
+\(\partial_\tau X^a=0\) by \(-1\) and leaves its solution space
+unchanged. The relative oscillator sign below is fixed by the mode
+expansion and the chosen ket convention, not by a choice of normal.
+
+Use the closed-string oscillators of Volume II with
+\([\alpha_m^\mu,\alpha_n^\nu]=m\eta^{\mu\nu}\delta_{m+n,0}\)
+and the analogous independent tilded algebra. The source's
+\(\alpha,\widetilde\alpha\) families are kept in that order. Define the
+mixed tensor \(S^\mu{}_\nu\) by \(+1\) on every Neumann direction,
+including time, and \(-1\) on every Dirichlet direction. Lower its
+first index with the Minkowski metric:
+\begin{equation}\label{FI-II-2-eq-S}
+ S^\mu{}_\nu=\operatorname{diag}
+ (\underbrace{+1,\ldots,+1}_{p+1\ {\rm NN}},
+  \underbrace{-1,\ldots,-1}_{d-p-1\ {\rm DD}}),
+ \qquad S_{\mu\nu}=\eta_{\mu\rho}S^\rho{}_\nu .
+\end{equation}
+In the source's closed mode expansion, the \(\alpha_n\) wave depends
+on \(\tau-\sigma\) and the \(\widetilde\alpha_n\) wave on
+\(\tau+\sigma\). At \(\tau=0\), the coefficient of
+\(e^{in\sigma}\) in \(\partial_\tau X^a\) pairs
+\(\alpha_n^a\) with \(\widetilde\alpha_{-n}^a\), giving their sum;
+the coefficient in \(X^I-y^I\) gives their difference. Thus the
+nonzero Fourier coefficients of (\ref{FI-II-2-eq-rotated}) become
+\begin{equation}\label{FI-II-2-eq-gluing}
+ \bigl(\alpha_n^\mu+S^\mu{}_\nu
+                 \widetilde\alpha_{-n}^{\nu}\bigr)
+ |B_X\rangle=0,\qquad n\in\mathbb Z\setminus\{0\}.
+\end{equation}
+For a positive \(n\), this relates an annihilator in one family to
+a creator in the other. The conjugate bra obeys
+\(\langle B_X|(\alpha_{-n}^\mu+S^\mu{}_\nu
+\widetilde\alpha_n^\nu)=0\): its mode indices change, but the
+relative sign does not. Changing the plus to a minus with the
+oscillator basis fixed would exchange NN and DD gluing. The state
+is a coherent pair source, not an ordinary one-oscillator eigenstate.
+
+Write the nonzero-mode exponent as
+\begin{equation}\label{FI-II-2-eq-A}
+ A=-\sum_{n=1}^{\infty}\frac1n\,
+   \alpha_{-n}^{\mu}S_{\mu\nu}
+   \widetilde\alpha_{-n}^{\nu},\qquad
+ |B_X\rangle_{\rm osc}=e^A|0\rangle .
+\end{equation}
+The algebra gives a short, complete check. Tilded creation operators
+commute with \(\alpha_n^\mu\), while the untilded commutator selects
+one term of the sum:
+\begin{equation}\label{FI-II-2-eq-BCH}
+ [\alpha_n^\mu,A]
+ =-\eta^{\mu\rho}S_{\rho\nu}\widetilde\alpha_{-n}^{\nu}
+ =-S^\mu{}_\nu\widetilde\alpha_{-n}^{\nu},
+ \qquad [[\alpha_n^\mu,A],A]=0 .
+\end{equation}
+Hence \(e^{-A}\alpha_n^\mu e^A=\alpha_n^\mu+
+[\alpha_n^\mu,A]\). Acting on the vacuum makes
+\((\alpha_n^\mu+S^\mu{}_\nu\widetilde\alpha_{-n}^\nu)e^A|0\rangle\)
+zero. The condition for \(n<0\) follows by the analogous tilded
+commutation. This calculation constructs only the matter oscillator
+factor; the ghost and physical-state completion enters below as
+additional input.
+
+A one-mode example exposes the signs. For a spacelike diagonal
+direction, set \(A_n=c\alpha_{-n}\widetilde\alpha_{-n}\).
+The residual of the gluing operator on \(e^{A_n}|0\rangle\) is
+\begin{equation}\label{FI-II-2-eq-scalar-residual}
+ (\alpha_n+S\widetilde\alpha_{-n})e^{A_n}|0\rangle
+  =(nc+S)\widetilde\alpha_{-n}e^{A_n}|0\rangle .
+\end{equation}
+At \(n=2\), a spacelike NN mode has \(c=-1/2\), while
+a spacelike DD mode has \(c=+1/2\). Swapping either sign leaves a
+nonzero residual of magnitude \(2\) in these units. Time is different
+because the metric enters twice. It remains NN, so \(S^0{}_0=+1\),
+but \(S_{00}=-1\), and the coefficient of
+\(\alpha_{-2}^{0}\widetilde\alpha_{-2}^{0}\) is \(+1/2\).
+Indeed its commutator residual is
+\(-2(+1/2)+1=0\). Treating the time component with the positive-metric
+scalar rule would give the wrong state.
+
+The pair \(\alpha_{-n}\widetilde\alpha_{-n}\) creates equal left
+and right levels, as required at a stationary boundary. A boundary
+state is distributional and not a normalizable one-particle state.
+Its normalization will be determined by the cylinder rather than by
+setting its norm to one. That distinction also explains why solving
+(\ref{FI-II-2-eq-gluing}) alone cannot fix the multiplicity of open
+strings between two branes.
+
+It is useful to see why the exponential, rather than just its first
+pair, is required. In one positive-metric direction with fixed \(n\),
+let \(a^\dagger=\alpha_{-n}\) and
+\(b^\dagger=\widetilde\alpha_{-n}\). Both creation operators
+have commutators of magnitude \(n\) with their annihilators.
+The proposed state has the series
+\begin{equation}\label{FI-II-2-eq-Fock-series}
+ e^{c a^\dagger b^\dagger}|0\rangle
+ =\sum_{k=0}^{\infty}\frac{c^k}{k!}
+ (a^\dagger)^k(b^\dagger)^k|0\rangle .
+\end{equation}
+Act with \(a+Sb^\dagger\) on its \(k\)-pair term.
+The annihilator lowers \(k\) to \(k-1\) and supplies \(nk\);
+the \(Sb^\dagger\) term raises the neighboring
+\((k-1)\)-pair term. At every \(k\geq1\), cancellation
+requires the same recurrence
+\begin{equation}\label{FI-II-2-eq-Fock-recurrence}
+ \frac{n k c^k}{k!}
+ +\frac{S c^{k-1}}{(k-1)!}=0
+ \quad\Longleftrightarrow\quad nc+S=0 .
+\end{equation}
+For \(n=2\) NN, the first three terms are
+\(|0\rangle-\frac12a^\dagger b^\dagger|0\rangle
++\frac18(a^\dagger b^\dagger)^2|0\rangle\).
+The coefficient of \(a^\dagger(b^\dagger)^2\) in the
+gluing residual receives \(+1/2\) from the annihilator
+acting on the two-pair term and \(-1/2\) from the
+gluing creator acting on the one-pair term. This
+neighboring-level cancellation is why a truncated state
+can pass at one pair number and fail at the next. The
+all-mode BCH statement above is stronger than checking
+a finite Fock truncation.
+
+The oscillator gluing also has a geometric interpretation.
+At the closed rim, left and right traveling waves are
+reflected into one another. A tangent displacement is
+allowed, so its reflected derivative carries the NN sign;
+a normal displacement is fixed, so its coordinate carries
+the DD sign. Lowering \(S\) in the exponent is essential
+because the oscillators there both have upper target indices.
+This distinction is the same one that prevented the time
+oscillator from being treated as a positive-metric NN scalar.
+
+\begin{figure}[H]
+\centering
+\input{chapter-III.2/figures/cylinder_channels.tex}
+\caption{One cylinder read in two directions. The open trace evolves
+around the loop with modulus \(\tau>0\); the closed state propagates
+between its two rims with modulus \(t=1/\tau\) for the periods used in
+this chapter. The arrows mark worldsheet time, and each closed rim
+imposes the rotated boundary conditions.}
+\label{FI-II-2-fig-channels}
+\end{figure}
+
+\section{Zero modes and localization}
+\label{FI-II-2-zero}
+
+What part of the boundary state tells the exchanged closed string
+where the brane sits? The \(n=0\) equations must be separated from
+(\ref{FI-II-2-eq-gluing}). Along the brane, the rotated Neumann
+condition kills the closed zero-mode momentum. In a normal direction,
+the fixed-position condition localizes the coordinate:
+\begin{equation}\label{FI-II-2-eq-zero-support}
+ p^a|B_X\rangle_0=0,\qquad
+ (q^I-y^I)|B_X\rangle_0=0 .
+\end{equation}
+Thus a convenient symbolic zero-mode state is
+\begin{equation}\label{FI-II-2-eq-zero-state}
+ |B_X(y)\rangle_0
+ =C_0\,\prod_{a=0}^{p}\delta(p^a)
+       \prod_{I=p+1}^{d-1}\delta(q^I-y^I) .
+\end{equation}
+Here \(C_0\) is absorbed into the eventual source normalization.
+The formula states support, not a finite Hilbert-space norm. The
+position delta function is equivalently a superposition of all
+normal momenta:
+\begin{equation}\label{FI-II-2-eq-fourier}
+ \delta^{d_\perp}(q-y)
+ =\int\frac{d^{d_\perp}Q}{(2\pi)^{d_\perp}}
+             e^{\,iQ\cdot(q-y)},\qquad d_\perp=d-p-1 .
+\end{equation}
+There is therefore no condition \(p^I=0\). Closed exchange between
+two localized sources carries normal momentum \(Q\).
+
+Let the two branes be separated by the normal vector
+\(\Delta y=y_1-y_2\). In the source cylinder, the normal zero-mode
+Hamiltonian contributes \(e^{-\pi\alpha't Q^2/2}\). The Fourier
+integral is elementary once its measure is retained:
+\begin{equation}\label{FI-II-2-eq-gaussian}
+ \int\frac{d^{d_\perp}Q}{(2\pi)^{d_\perp}}
+ e^{-\frac{\pi\alpha't}{2}Q^2+iQ\cdot\Delta y}
+ =(2\pi^2\alpha't)^{-d_\perp/2}
+ e^{-|\Delta y|^2/(2\pi\alpha't)} .
+\end{equation}
+For one normal coordinate this follows from
+\(\int dQ\,e^{-aQ^2+iQy}/(2\pi)
+ =(4\pi a)^{-1/2}e^{-y^2/(4a)}\)
+with \(a=\pi\alpha't/2\). Raising that factor to \(d_\perp\)
+gives the full result. The \(\delta(p^a)\) support instead produces
+the common longitudinal volume \(V_{p+1}\), which is suppressed when
+we quote an amplitude per worldvolume.
+
+For a concrete two-normal-coordinate slice, take
+\(\Delta y=(3/2,-5/3)\), with both entries measured in the same
+length units. Its squared length is
+\begin{equation}\label{FI-II-2-eq-distance-example}
+ |\Delta y|^2=(3/2)^2+(-5/3)^2
+ =\frac94+\frac{25}{9}=\frac{181}{36},
+ \qquad
+ e^{-|\Delta y|^2/(2\pi\alpha't)}
+ =e^{-181/(72\pi\alpha't)} .
+\end{equation}
+At coincidence the last factor is one. At fixed separation it
+suppresses short closed propagation \(t\to0^+\), just as a stretched
+open string acquires an energy cost. The normal oscillator modes
+remain present in either case; localization has altered the zero-mode
+integral, not deleted the normal coordinates. Figure
+\ref{FI-II-2-fig-support} keeps these two kinds of support apart.
+This is the factor we will carry into the complete cylinder, and
+twisted closed fields later use the same idea of a source tied to a
+fixed locus.
+
+One can carry the two-normal-coordinate example through the
+integral instead of substituting only its distance at the end.
+With \(a=\pi\alpha't/2\), the two integrals factor:
+\begin{equation}\label{FI-II-2-eq-two-Gaussians}
+ \prod_{J=1}^{2}\int\frac{dQ_J}{2\pi}
+    e^{-aQ_J^2+iQ_J\Delta y_J}
+ =\frac{1}{4\pi a}
+  e^{-[(3/2)^2+(-5/3)^2]/(4a)}.
+\end{equation}
+The prefactor equals
+\((2\pi^2\alpha't)^{-1}\), which is the
+\(d_\perp=2\) case of (\ref{FI-II-2-eq-gaussian}).
+Had we imposed normal momentum \(Q_J=0\), both the
+\(t^{-1}\) and the dependence on the separation would
+have disappeared. Neither loss is compatible with a
+localized pair of sources.
+
+The sign of the Fourier phase can be reversed by exchanging
+the two boundary labels; the final Gaussian depends only on
+\(|y_1-y_2|^2\). This is a useful orientation check, but
+it does not make the individual boundary states position
+independent. Each source still carries its own
+\(\delta(q-y_i)\). Translation of both branes together
+leaves their exchange invariant because only their
+difference enters the cylinder.
+
+\begin{figure}[H]
+\centering
+\input{chapter-III.2/figures/zero_mode_support.tex}
+\caption{The brane is homogeneous in a Neumann coordinate \(x^a\)
+and fixed at \(q^I=y^I\) in a normal coordinate. Closed exchange has
+\(p^a=0\) at each source but integrates over normal momentum \(Q_I\);
+the separation \(y_1-y_2\) supplies its Fourier phase.}
+\label{FI-II-2-fig-support}
+\end{figure}
+
+\section{The cylinder in two channels}
+\label{FI-II-2-cylinder}
+
+Which factors make the open loop equal to closed exchange, including
+its normalization? Use the critical bosonic theory with \(d=26\),
+\(d_\perp=25-p\), two parallel D\(p\)-branes, and the source's periods.
+The oscillator contraction of the matter state first yields
+\(\prod_{n\geq1}(1-e^{-2\pi tn})^{-26}\).
+The ghost contribution replaces the exponent \(26\) by \(24\).
+Define the source's function
+\begin{equation}\label{FI-II-2-eq-f1}
+ f_1(q)=q^{1/12}\prod_{n=1}^{\infty}(1-q^{2n}),
+ \qquad q=e^{-\pi t}.
+\end{equation}
+The \(q\) prefactor carries the bosonic zero-point energy, and
+\([f_1(e^{-\pi t})]^{-24}\) packages that factor with the 24
+effective oscillators. We need the zero-mode Gaussian
+(\ref{FI-II-2-eq-gaussian}) and the propagator measure as well.
+
+The single bosonic number-operator trace is a geometric
+series. If \(u=e^{-2\pi tn}\) for mode \(n\),
+then \(\operatorname{Tr}u^{N_n}=\sum_{m\geq0}u^m
+=(1-u)^{-1}\). Multiplying over modes and 24 effective
+coordinates gives
+\begin{equation}\label{FI-II-2-eq-boson-product}
+ \prod_{n=1}^\infty
+    \left(\sum_{m=0}^\infty e^{-2\pi tnm}\right)^{24}
+ =\prod_{n=1}^\infty(1-e^{-2\pi tn})^{-24}.
+\end{equation}
+The zero-point factor in \(f_1^{-24}\) is not generated by
+that geometric series; it comes from the normal-ordering
+constant. In the critical source its value is
+\(q^{-2}=e^{2\pi t}\), as the definition of \(f_1\)
+shows. Calling the product alone the entire annulus
+would therefore lose the intercept and its tachyonic
+large-\(t\) behavior.
+
+Write \(N_p\) for the normalization of the source's bosonic matter
+boundary state. Its propagator supplies \(\alpha'/(4\pi)\);
+the radial substitution \(|z|=e^{-\pi t}\) supplies \(\pi\);
+the angular integration supplies \(2\pi\). Their product is
+\begin{equation}\label{FI-II-2-eq-measure}
+ \frac{\alpha'}{4\pi}\,\pi\,(2\pi)
+       =\frac{\pi\alpha'}2 .
+\end{equation}
+After factoring out \(V_{p+1}\), the complete closed expression in
+this source frame is
+\begin{equation}\label{FI-II-2-eq-closed}
+ \frac{\mathcal A_{\rm cl}}{V_{p+1}}
+ =N_p^2\frac{\pi\alpha'}2
+ (2\pi^2\alpha')^{-d_\perp/2}
+ \int_0^\infty dt\,t^{-d_\perp/2}
+ e^{-y^2/(2\pi\alpha't)}
+ [f_1(e^{-\pi t})]^{-24}.
+\end{equation}
+Every piece has a different origin: \(N_p^2\) comes from the two
+boundaries, the power of \(t\) from normal momentum, and the product
+from oscillator and ghost contraction. Replacing any one of them by
+a convenient convention after the calculation would alter the open
+string multiplicity.
+
+In the open channel, a real-field one-loop trace starts with
+\(1/2\). For the oriented string stretched between the two branes,
+interchanging the two endpoint orderings contributes \(2\). The
+factors cancel. After Wick rotating loop energy and worldvolume time, let
+\(k_E^2\) be positive Euclidean momentum squared. We use the
+correspondingly continued \(V_{p+1}\) in this formal amplitude and
+may continue back after matching. The separation
+\(y^2=|\Delta y|^2\) is a transverse spatial norm. The longitudinal
+momentum trace is
+\begin{equation}\label{FI-II-2-eq-open-momentum}
+ \int\frac{d^{p+1}k_E}{(2\pi)^{p+1}}
+ e^{-2\pi\alpha'\tau k_E^2}
+ =(8\pi^2\alpha'\tau)^{-(p+1)/2}.
+\end{equation}
+The open stretch contributes
+\(\exp[-y^2\tau/(2\pi\alpha')]\).
+With the same 24 effective oscillator factors, the open result per
+worldvolume is
+\begin{equation}\label{FI-II-2-eq-open}
+ \frac{\mathcal A_{\rm op}}{V_{p+1}}
+ =(8\pi^2\alpha')^{-(p+1)/2}
+ \int_0^\infty\frac{d\tau}{\tau}\,
+ \tau^{-(p+1)/2}
+ e^{-y^2\tau/(2\pi\alpha')}
+ [f_1(e^{-\pi\tau})]^{-24}.
+\end{equation}
+The first coefficient already remembers the endpoint count.
+The change of channel must preserve it.
+
+The open expression can be reconstructed directly from
+its mass operator, which helps keep the stretch and loop
+momentum distinct. In these conventions,
+\begin{equation}\label{FI-II-2-eq-open-L0}
+ L_0=\alpha'k_E^2+
+        \frac{y^2}{(2\pi)^2\alpha'}+
+        \sum_{n\geq1}\alpha_{-n}\cdot\alpha_n .
+\end{equation}
+The trace contains \(\exp[-2\pi\tau(L_0-1)]\). Multiplying its
+three displayed terms by \(-2\pi\tau\) produces, in order, the momentum Gaussian of
+(\ref{FI-II-2-eq-open-momentum}), the stretch factor
+\(e^{-y^2\tau/(2\pi\alpha')}\), and the oscillator
+trace; the \(-1\) supplies \(e^{2\pi\tau}\), the intercept factor in
+\(f_1(e^{-\pi\tau})^{-24}\). The normal separation is an open-string
+classical energy, whereas the same variable is a
+Fourier phase in the closed zero-mode integral. Their
+equality after \(t=1/\tau\) is a concrete form of
+open/closed duality.
+
+For these periods the modular relation is
+\(f_1(e^{-\pi/t})=\sqrt t\,f_1(e^{-\pi t})\).
+Set \(t=1/\tau\). Reversing the integration bounds restores
+the positive measure \(d\tau/\tau=dt/t\). The longitudinal factor
+becomes \(t^{(p+1)/2}\), while the 24 oscillator factors yield
+\(t^{-12}\):
+\begin{equation}\label{FI-II-2-eq-modular-steps}
+ \tau^{-(p+1)/2}\longmapsto t^{(p+1)/2},
+ \quad
+ [f_1(e^{-\pi/t})]^{-24}
+ =t^{-12}[f_1(e^{-\pi t})]^{-24}.
+\end{equation}
+Thus the transformed open expression is
+\begin{equation}\label{FI-II-2-eq-transformed}
+ \frac{\mathcal A_{\rm op}}{V_{p+1}}
+ =(8\pi^2\alpha')^{-(p+1)/2}
+ \int_0^\infty\frac{dt}{t}\,
+ t^{(p+1)/2-12}
+ e^{-y^2/(2\pi\alpha't)}
+ [f_1(e^{-\pi t})]^{-24}.
+\end{equation}
+The two powers really match: since \(d_\perp=25-p\),
+\(t^{-d_\perp/2}dt=t^{(p+1)/2-12}dt/t\).
+This equality is the useful modular check, but it says nothing yet
+about the overall coefficient.
+
+The individual powers also diagnose common slips. If the modular
+square root were inverted, the oscillator factor would contribute
+\(t^{+12}\), missing the closed Gaussian power by \(24\).
+If the open integration measure were treated as \(d\tau\)
+without its \(1/\tau\), the exponent inside \(dt/t\)
+would shift by one. Figure~\ref{FI-II-2-fig-channels}
+uses the particular source periods that make
+\(t=1/\tau\); a cylinder with another circumference
+convention needs its own modular map. The equality
+we use is not a universal statement that every quantity
+called \(t\) is the reciprocal of every quantity called
+\(\tau\).
+
+Equating (\ref{FI-II-2-eq-closed}) with
+(\ref{FI-II-2-eq-transformed}) fixes
+\begin{equation}\label{FI-II-2-eq-N-square}
+ N_p^2\frac{\pi\alpha'}2
+ (2\pi^2\alpha')^{-(25-p)/2}
+ =(8\pi^2\alpha')^{-(p+1)/2}.
+\end{equation}
+Solving the positive-phase branch and using the source's
+critical-bosonic tension symbol gives
+\begin{equation}\label{FI-II-2-eq-source-tension}
+ T_p^{\rm bos,src}
+ =\frac{\sqrt\pi}{16}(2\pi\sqrt{\alpha'})^{11-p},
+ \qquad
+ N_p^{\rm bos,src}=\frac12T_p^{\rm bos,src}.
+\end{equation}
+The ratio is not an independent convention. Inserting the source
+\(T_p^{\rm bos,src}\) and \(N_p=T_p/2\) into the left side of
+(\ref{FI-II-2-eq-N-square}) gives the full coefficient check:
+\begin{equation}\label{FI-II-2-eq-prefactor-expanded}
+ N_p^2\frac{\pi\alpha'}2
+ (2\pi^2\alpha')^{-(25-p)/2}
+ =2^{-3(p+1)/2}\pi^{-(p+1)}
+       (\alpha')^{-(p+1)/2}
+ =(8\pi^2\alpha')^{-(p+1)/2}.
+\end{equation}
+The transverse count \(25-p\) and longitudinal count \(p+1\)
+sum to \(26\). The equality checks all powers of \(2\), \(\pi\)
+and \(\alpha'\). At \(p=25\), the closed prefactor still includes
+the propagator measure, while its transverse Gaussian is empty.
+
+At \(p=3\), the power inside \(dt/t\) is
+\((3+1)/2-12=-10\). If
+\(a=y^2/(2\pi\alpha')=3/2\), the separation factor in the
+closed channel is \(e^{-3/(2t)}\); this particular exponential is
+an interpretation exercise rather than a submitted numerical answer.
+At \(p=25\), \(d_\perp=0\), the Gaussian integral is absent and
+the inner power is \(+1\). These two limits test different ingredients.
+The source's \(T_p^{\rm bos,src}\) and \(N_p^{\rm bos,src}\) must
+remain distinct from the book's physical type-II tension \(\tau_p\).
+An absolute RR charge also depends on the normalization of the free
+RR kinetic term. Chapter 3 will need that spacetime convention before
+turning a source coefficient into a physical Wess--Zumino coupling.
+
+Matching modular weight alone fixes only the power of the modulus.
+The Gaussian, propagator measure and endpoint count determine the
+overall coefficient and hence the intended integral open-string
+multiplicity.
+
+\section{NSNS and RR sectors}
+\label{FI-II-2-sectors}
+
+How can two identical charged branes exchange closed strings without
+exerting a net force? The bosonic cylinder does not answer this question.
+For a flat type-II D\(p\)-brane, the closed source has matter fermions,
+reparametrization ghosts and superghosts as well as \(X^\mu\).
+The distinction between the NSNS and RR sectors changes both the
+oscillator product and its zero modes. The source frame fixes the
+fermionic gluing sign through a label \(\eta=\pm1\):
+\begin{equation}\label{FI-II-2-eq-fermion-gluing}
+ \bigl(\psi_r^\mu-i\eta S^\mu{}_\nu
+             \widetilde\psi_{-r}^{\nu}\bigr)
+             |B_\psi,\eta\rangle=0,\qquad
+ r\in\mathbb Z+\tfrac12\ ({\rm NSNS}),\
+ r\in\mathbb Z\ ({\rm RR}) .
+\end{equation}
+The source uses the same coordinate families for \(\psi\) and
+\(\widetilde\psi\) as for \(\alpha\) and
+\(\widetilde\alpha\). Here \(S\) is still the tensor defined in
+(\ref{FI-II-2-eq-S}), with time Neumann. The nonzero-mode fermion
+factor has exponent
+\begin{equation}\label{FI-II-2-eq-fermion-state}
+ A_\psi(\eta)
+ =i\eta\sum_{r>0}\psi_{-r}^{\mu}S_{\mu\nu}
+                    \widetilde\psi_{-r}^{\nu}.
+\end{equation}
+With the source's choice of vacuum phases the NSNS matter factor
+is \(-i e^{A_\psi}|0\rangle_{\rm NSNS}\), whereas the RR
+factor is \(-e^{A_\psi}|B_\psi,\eta\rangle_{\rm RR}^{(0)}\).
+These overall phases can disappear from a self-overlap but matter when
+one records the state itself. The RR zero-mode spinor must separately
+obey the \(r=0\) equation; the exponent in
+(\ref{FI-II-2-eq-fermion-state}) does not solve it.
+
+In NSNS the first pair has \(r=1/2\); in RR the integer-moded
+oscillators sit above a separate Clifford zero-mode state. The
+source phases above belong to these states and cannot be inferred
+from the nonzero-mode equation alone.
+
+The superghost state also has an ordered left/right picture.
+For NSNS, both ket and bra use \((-1,-1)\). With
+\((\beta,\gamma)\) and
+\((\widetilde\beta,\widetilde\gamma)\) denoting the two
+superghost families, its ket factor is
+\begin{equation}\label{FI-II-2-eq-NS-sgh}
+ |B_{\rm sgh},\eta\rangle_{\rm NS}
+ =\exp\!\left[
+ i\eta\sum_{r>0}
+ (\gamma_{-r}\widetilde\beta_{-r}
+   -\beta_{-r}\widetilde\gamma_{-r})
+ \right]|-1\rangle|\widetilde{-1}\rangle .
+\end{equation}
+The RR ket instead uses \((-1/2,-3/2)\). Its chosen vacuum is
+annihilated by \(\beta_0\) and \(\widetilde\gamma_0\);
+the zero-mode factor is \(e^{i\eta\gamma_0\widetilde\beta_0}\).
+The conjugate RR bra uses \((-3/2,-1/2)\) and has the
+zero-mode factor \(e^{-i\eta\beta_0\widetilde\gamma_0}\).
+Displaying their order matters because the overlap pairs these
+different pictures:
+\begin{equation}\label{FI-II-2-eq-RR-pictures}
+ \begin{gathered}
+ |B_{\rm sgh},\eta\rangle_{\rm RR}^{(0)}
+   =e^{i\eta\gamma_0\widetilde\beta_0}
+       |-\tfrac12\rangle|\widetilde{-\tfrac32}\rangle ,
+ \qquad
+ \beta_0|0\rangle=\widetilde\gamma_0|0\rangle=0,\\
+ {}_{\rm RR}^{(0)}\langle B_{\rm sgh},\eta|
+   =\langle-\tfrac32|\langle\widetilde{-\tfrac12}|
+       e^{-i\eta\beta_0\widetilde\gamma_0}.
+ \end{gathered}
+\end{equation}
+The vacuum symbols in the annihilation relation refer to the
+ordered RR ket vacuum in the first line. This is a stated source
+prescription for this cylinder, not a derivation of general picture
+changing.
+
+The flat type-II GSO-invariant source uses opposite combinations
+of the two \(\eta\) labels:
+\begin{equation}\label{FI-II-2-eq-GSO}
+ |B\rangle_{\rm NSNS}
+ =\frac12\bigl(|B,+\rangle_{\rm NSNS}
+              -|B,-\rangle_{\rm NSNS}\bigr),
+ \qquad
+ |B\rangle_{\rm RR}
+ =\frac12\bigl(|B,+\rangle_{\rm RR}
+              +|B,-\rangle_{\rm RR}\bigr).
+\end{equation}
+The sourced completion allows even \(p\) in type IIA and odd \(p\)
+in type IIB. BRST invariance and these GSO projections are physical
+inputs to the complete source. The free bosonic commutator calculation
+cannot derive them. In particular, the plus sign in the RR sum must
+not be changed simply to make a partial oscillator expression look
+symmetric. The source projector acts on total worldsheet parity
+\((-1)^{F+G}\), where \(F\) counts matter fermions and \(G\)
+superghosts. In NSNS its convention includes a \(-1\) vacuum shift
+in \(F\): \((-1)^F|B_\psi,\eta\rangle=-|B_\psi,-\eta\rangle\),
+while \((-1)^G|B_{\rm sgh},\eta\rangle
+=|B_{\rm sgh},-\eta\rangle\). These actions give the NSNS
+difference above; the RR vacuum and parity actions give the RR sum.
+The orbifold trace below uses its own source symbol \(F\) and vacuum
+convention. We do not identify those two operators.
+
+The effect of the GSO signs can be displayed before
+performing any spin-sector trace. In the ordered
+\((+,-)\) basis, the NSNS coefficient vector is
+\((1,-1)/2\), and the RR vector is \((1,1)/2\).
+If \(A_{\eta\eta'}\) and \(R_{\eta\eta'}\) denote
+the corresponding \emph{complete} overlaps, including
+ghosts, then the two quadratic forms are
+\begin{equation}\label{FI-II-2-eq-eta-bilinear}
+ \begin{split}
+ {\cal A}_{\rm NSNS}
+ &=\tfrac14(A_{++}+A_{--}-A_{+-}-A_{-+}),\\
+ {\cal A}_{\rm RR}
+ &=\tfrac14(R_{++}+R_{--}+R_{+-}+R_{-+}) .
+ \end{split}
+\end{equation}
+This expansion shows exactly where a changed
+\(\eta\) sign would enter the amplitude. It does
+not determine any of the \(A\) or \(R\) entries,
+and in particular it does not regularize RR
+zero modes. The sector combination and the
+sector overlap are separate operations.
+
+There is a further zero-mode qualification. For zero mixed ND
+directions, the regulated RR result belongs to the \emph{combined}
+matter and superghost zero-mode state
+\(|B,\eta\rangle_{\rm RR}^{(0)}
+=|B_\psi,\eta\rangle_{\rm RR}^{(0)}
+ |B_{\rm sgh},\eta\rangle_{\rm RR}^{(0)}\).
+The source prescription gives
+\begin{equation}\label{FI-II-2-eq-RR-zero-overlap}
+ {\cal Z}_{\rm RR}^{(0)}(\eta_1,\eta_2)
+ =-16\,\delta_{\eta_1\eta_2,\,1}
+ \qquad(\hbox{zero ND directions}) .
+\end{equation}
+Neither factor is assigned \(-16\) on its own. Trying to normalize
+the fermionic zero modes separately and multiplying by an independently
+regularized superghost result is not this prescription. The sign and
+factor in (\ref{FI-II-2-eq-RR-zero-overlap}) enter the sector
+comparison represented in Figure~\ref{FI-II-2-fig-sector}.
+
+For identical parallel branes there are no mixed ND directions.
+Specializing the sourced spin-sector amplitudes to this case, define
+the common measure and zero-mode factor by
+\begin{equation}\label{FI-II-2-eq-sector-K}
+ K(t)=V_{p+1}(8\pi^2\alpha')^{-(p+1)/2}
+ t^{-(9-p)/2}e^{-y^2/(2\pi\alpha't)},
+ \qquad q=e^{-\pi t},\quad y^2=|\Delta y|^2 .
+\end{equation}
+The \(dt\) integrands, including the common GSO factor \(1/2\)
+and oscillator denominator, are
+\begin{equation}\label{FI-II-2-eq-sector-integrands}
+ \frac{d\mathcal A_{\rm NSNS}}{dt}
+ =K(t)\frac{f_3(q)^8-f_4(q)^8}{2f_1(q)^8},
+ \qquad
+ \frac{d\mathcal A_{\rm RR}}{dt}
+ =-K(t)\frac{f_2(q)^8}{2f_1(q)^8}.
+\end{equation}
+The two NSNS numerator terms come from the uninserted and
+\((-1)^{F+G}\)-inserted source sectors. The regulated combined RR
+zero modes supply the displayed relative sign. These are the
+source's zero-ND integrands, not a book-unit RR charge.
+
+Define the source products before expanding them:
+\begin{equation}\label{FI-II-2-eq-f-products}
+ \begin{split}
+ f_3(q)&=q^{-1/24}\prod_{n\geq1}(1+q^{2n-1}),\\
+ f_4(q)&=q^{-1/24}\prod_{n\geq1}(1-q^{2n-1}),\\
+ f_2(q)&=\sqrt2\,q^{1/12}\prod_{n\geq1}(1+q^{2n}).
+ \end{split}
+\end{equation}
+
+The leading oscillator arithmetic can be seen without claiming the
+whole cancellation. Put \(q=e^{-\pi t}\). The standard products have
+small-\(q\) behavior
+\begin{align}\label{FI-II-2-eq-f-expand}
+ f_3(q)&=q^{-1/24}(1+q+O(q^3)),&
+ f_4(q)&=q^{-1/24}(1-q+O(q^3)),\\
+ f_2(q)&=\sqrt2\,q^{1/12}(1+O(q^2)).\notag
+\end{align}
+Expand the two eighth powers before subtracting. Their constant
+terms cancel; their linear terms add:
+\begin{equation}\label{FI-II-2-eq-leading}
+ f_3^8-f_4^8
+ =q^{-1/3}\bigl[(1+8q+\cdots)-(1-8q+\cdots)\bigr]
+ =16q^{2/3}+\cdots ,
+ \qquad f_2^8=16q^{2/3}+\cdots .
+\end{equation}
+These are numerator coefficients, not complete exchange amplitudes:
+both terms in (\ref{FI-II-2-eq-sector-integrands}) also contain
+\(K(t)/(2f_1^8)\). Their first signed difference is \(16-16=0\).
+For identical parallel BPS sources, the cited all-level Jacobi
+identity \(f_3^8-f_4^8-f_2^8=0\), together with the stated GSO,
+zero-mode and physical BPS premises, gives the full cancellation.
+The leading calculation is a useful control on relative signs, not
+a proof of the identity or of spacetime supersymmetry. Reversing the
+RR source orientation for a brane and an antibrane changes the relative
+exchange sign, so this particular cancellation no longer follows.
+
+\begin{figure}[H]
+\centering
+\input{chapter-III.2/figures/sector_exchange.tex}
+\caption{The identical-brane cylinder receives NSNS and RR closed
+exchange with opposite signed contributions. The two displayed numerator functions share \(K(t)/(2f_1^8)\);
+their equal leading coefficients \(16\) are oscillator arithmetic.
+The all-level cancellation uses the sourced GSO, combined RR zero-mode
+prescription and Jacobi identity. Reversing the RR source orientation
+changes this relative sign.}
+\label{FI-II-2-fig-sector}
+\end{figure}
+
+An absolute RR source coefficient is another question. A free
+spacetime kinetic action can contain a convention-dependent
+coefficient \(\alpha_p\), and factorization then fixes a combination
+such as \(\mu_p^2/\alpha_p\), not \(\mu_p\) without a field
+normalization. The source bosonic \(T_p\), its \(N_p\), the book's
+\(\tau_p\), and a source RR coefficient cannot be identified by
+renaming them. The comparison with a physical brane action in
+Chapter 3 begins after the dilaton and RR field normalizations are
+specified. This separation also matters for twisted fields, whose
+kinetic terms need their own normalization.
+
+\section{Orbifold boundary states}
+\label{FI-II-2-orbifold}
+
+How does a brane at an orbifold fixed locus source a twisted closed
+string? Consider \(\mathbb C^2/\mathbb Z_2\), with generator
+\(g:(z_1,z_2)\mapsto(-z_1,-z_2)\). A third complex coordinate, when
+present in a \(\mathbb C^3\) embedding, is a spectator. There are
+two one-dimensional Chan--Paton representations,
+\(\chi_+(g)=+1\) and \(\chi_-(g)=-1\), both with
+\(\chi_\pm(1)=1\). The brane lies at the fixed locus, so untwisted
+and twisted closed sectors can both couple to it.
+
+Call the source-defined sector states \(|T_1\rangle\) and
+\(|T_g\rangle\). These symbols are not unit-normalized vectors.
+Each is fixed through a separate NSNS and RR comparison to a
+\(g\)-inserted open trace. In the source's oriented convention the
+schematic equality, with the source factors displayed, is
+\begin{equation}\label{FI-II-2-eq-sector-overlap}
+ 2\int_0^\infty\frac{dt}{2t}\,
+ \operatorname{Tr}_{\rm NS-R}
+ \left[
+ \frac{g}{|\Gamma|}
+ \frac{1+(-1)^F}{2}\,
+ e^{-2\pi t H_o}
+ \right]
+ =\langle T_g|\Delta|T_g\rangle,
+ \qquad |\Gamma|=2 .
+\end{equation}
+Here \(H_o\) is the open Hamiltonian, \(F\) the open worldsheet
+fermion number, and the trace includes zero modes and oscillators.
+The displayed \(2\) counts oriented endpoint orderings; the
+\(|\Gamma|^{-1}\) is the orbifold average; the last \(1/2\)
+is GSO. The \({\rm NS-R}\) notation means a signed spin-sector
+combination, not a single unprojected trace. The source propagator
+and its closed modulus \(l\) are
+\begin{equation}\label{FI-II-2-eq-twisted-propagator}
+ \Delta=\pi\alpha'\int_0^\infty dl\,e^{-2\pi lH_c}.
+\end{equation}
+These periods differ from the bosonic calculation above. In the
+source's D0 illustration, the explicit Appendix matching uses
+\(t=1/(2l)\). We do not transfer that D0 absolute coefficient or
+modulus to a D3 example.
+
+The three factors outside the spin trace in
+(\ref{FI-II-2-eq-sector-overlap}) have separate
+origins. The orbifold average is \(1/2\), the
+oriented endpoint count is \(2\), and the GSO
+projector contributes \(1/2\). Their product
+is \(1/2\) before the remaining trace and
+propagator are evaluated. Dropping the
+orientation factor would halve a sector
+overlap even though its character signs
+would be unchanged. A vanishing supersymmetric
+sum would conceal precisely this normalization
+error. This is why the source compares
+NSNS and RR terms individually.
+
+Why keep the spin pieces separate if a supersymmetric total
+self-overlap can vanish? If
+\(\langle T_g|\Delta|T_g\rangle=0\), replacing
+\(|T_g\rangle\) by \(\lambda|T_g\rangle\) still gives zero
+for any \(\lambda\). The vanishing sum cannot fix a sector
+normalization. The source fixes the separate NSNS and RR pieces by
+their separate open/closed terms, including the factors in
+(\ref{FI-II-2-eq-sector-overlap}). In the source's \(\mathbb Z_N\) notation, \(N\) is the group order
+and \(k\) labels the twisted sector. Its special \(k=N/2\) sector
+uses an \(\eta\)-\emph{plus} NSNS combination. Here \(N=2\) and
+\(k=1\), so importing the flat NSNS
+minus sign of (\ref{FI-II-2-eq-GSO}) would change the source state.
+
+The open string from a brane of type \(a\) to one of type \(b\)
+has a Chan--Paton matrix \(\Lambda_{ab}\). The group acts on it by
+\(\gamma_a(g)\Lambda_{ab}\gamma_b(g)^{-1}\), while \(g\) also
+acts on its oscillators. Thus its physical projector is
+\begin{equation}\label{FI-II-2-eq-CP-projector}
+ P_{ab}
+ =\frac12\left(1+
+   \gamma_a(g)(\,\cdot\,)\gamma_b(g)^{-1}g_{\rm osc}\right).
+\end{equation}
+For \(a=+\), \(b=-\), the CP factor is \(-1\);
+on an oscillator eigenstate of parity \(\epsilon=\pm1\),
+\begin{equation}\label{FI-II-2-eq-mixed-count}
+ P_{+-}\big|_\epsilon
+ =\frac12(1-\epsilon),\qquad
+ \dim_{\rm projected}({\rm even})=0,\quad
+ \dim_{\rm projected}({\rm odd})=1
+\end{equation}
+per one-dimensional oscillator eigenspace. This integer test
+depends on the actual CP action, not merely on a diagram of two
+fractional sources. The reverse \(-+\) string has the same
+character product. For \(++\) or \(--\), the CP product is
+\(+1\), so even oscillator parity survives instead.
+
+The regular Chan--Paton representation gives
+an independent matrix check. In the ordered
+\((+,-)\) basis choose
+\(\gamma_{\rm reg}(g)=\operatorname{diag}(1,-1)\).
+Conjugation on its four matrix units gives
+\begin{equation}\label{FI-II-2-eq-regular-matrices}
+ g_{\rm CP}:
+ (E_{++},E_{+-},E_{-+},E_{--})
+ \longmapsto
+ (+E_{++},-E_{+-},-E_{-+},+E_{--}) .
+\end{equation}
+The endpoint representation has
+\(\operatorname{Tr}\gamma_{\rm reg}(1,g)=(2,0)\).
+The displayed conjugation action on \(\operatorname{End}(\mathbb C^2)\)
+instead has character \((4,0)\). Even oscillator parity
+keeps the two diagonal units, while odd
+parity keeps the two off-diagonal units.
+These are integer open multiplicities.
+The same regular character has no twisted
+closed component in
+(\ref{FI-II-2-eq-regular}), connecting the
+open matrix projection to the closed
+source sum.
+
+In the spin-resolved sector basis just defined, the character formula
+for fractional sources is
+\begin{equation}\label{FI-II-2-eq-character-state}
+ |B_a\rangle=\sum_{h\in\{1,g\}}\chi_a(h)|T_h\rangle,
+ \qquad
+ |B_+\rangle=|T_1\rangle+|T_g\rangle,\quad
+ |B_-\rangle=|T_1\rangle-|T_g\rangle .
+\end{equation}
+Their sum is the regular source,
+\begin{equation}\label{FI-II-2-eq-regular}
+ |B_{\rm reg}\rangle=|B_+\rangle+|B_-\rangle
+                    =2|T_1\rangle+0|T_g\rangle .
+\end{equation}
+The two fractional branes have opposite twisted components, so
+the regular representation has no twisted source in this basis.
+Figure~\ref{FI-II-2-fig-fractional} shows the cancellation.
+The numbers \(1,\pm1\) are relative character coefficients after
+the sector states have been normalized by their individual overlaps;
+they are not an extra \(1/\sqrt2\) convention and do not fix an
+absolute twisted RR charge or geometric tension.
+
+\begin{figure}[H]
+\centering
+\input{chapter-III.2/figures/fractional_sources.tex}
+\caption{The two \(\mathbb Z_2\) characters weight the same untwisted
+sector equally and the twisted sector with opposite signs. Adding the
+two sources gives the regular representation and removes its twisted
+component. Sector widths are schematic and imply no absolute charge
+normalization.}
+\label{FI-II-2-fig-fractional}
+\end{figure}
+
+This construction is the local source ingredient for twisted RR
+tadpoles and fractional-brane quivers in Volume V. It establishes
+relative sector components and the finite CP projector. A complete
+spacetime RR charge needs the twisted-field kinetic normalization,
+and a general boundary-CFT classification requires further
+hypotheses. The finite open/closed consistency condition here
+is the spin-resolved overlap
+(\ref{FI-II-2-eq-sector-overlap}) and the projector
+(\ref{FI-II-2-eq-CP-projector}).
+
+\section{Exercises}
+\label{FI-II-2-exercises}
+
+The five numbered tasks have submitted-answer fields in the
+companion question file. Work the algebra before submitting the
+fields. The explanations requested after each calculation are
+written exercises; they are not part of the exact-answer grade.
+
+\begin{enumerate}
+\item \textbf{E1, spacelike gluing.} At mode \(n=2\), solve for the
+coefficient of \(\alpha_{-2}\widetilde\alpha_{-2}\)
+separately for one positive-metric NN and one positive-metric DD
+direction. Use (\ref{FI-II-2-eq-scalar-residual}) and submit
+\texttt{nn\_coefficient} and \texttt{dd\_coefficient}.
+Explain in writing why the two-upper-index time coefficient is
+different although time remains NN.
+
+\item \textbf{E2, zero-mode support.} Take two NN coordinates and
+two DD coordinates with normal brane position
+\(y=(3/2,-5/3)\). Submit their ordered zero-mode support in the
+\texttt{neumann\_momentum} and \texttt{dirichlet\_position} fields of the
+public schema. Explain why the DD momenta are integrated in a
+closed exchange rather than set to zero.
+
+\item \textbf{E3, the bosonic cylinder.} For parallel bosonic
+D3-branes, transform the open expression with
+\(t=1/\tau\) and
+\(f_1(e^{-\pi/t})=\sqrt t f_1(e^{-\pi t})\).
+Submit the power inside \(dt/t\), the source ratio \(N_p/T_p\),
+and the oriented endpoint factor. Explain separately how the
+longitudinal Gaussian, oscillator modular weight and measure
+produce your power. If \(a=3/2\), write the transformed
+separation exponential and explain its short-\(t\) behavior;
+this exponential and explanation are not submitted fields.
+
+\item \textbf{E4, \(\mathbb Z_2\) sources and projector.} With
+\(\chi_+(g)=1\), \(\chi_-(g)=-1\), submit the ordered
+untwisted/twisted components of both fractional sources and their
+regular sum. For a \(+-\) open string, submit the surviving
+even and odd multiplicities per one-dimensional oscillator
+eigenspace. Explain why the zero total supersymmetric
+self-overlap would not have determined these normalizations.
+
+\item \textbf{E5, first no-force coefficient.} Expand
+\(f_3^8-f_4^8\) and \(f_2^8\) to their first
+\(q^{2/3}\) terms. Submit their coefficients and the
+signed difference. State in writing which physical and
+all-level inputs are still required to conclude no force.
+\end{enumerate}
+
+\begin{keybox}{Take-home message}
+A brane endpoint becomes a closed-string pair source when the cylinder
+is read across its rims. Oscillator gluing determines its form;
+zero-mode support localizes it; matching the complete two-channel
+amplitude fixes its normalization. In type II, the NSNS and RR
+pieces require their own GSO, picture and combined zero-mode
+prescriptions. At an orbifold fixed locus, characters weight
+spin-resolved untwisted and twisted sources, and the regular sum
+removes the twisted component. A reader should now be able to
+solve one-mode gluing, evaluate the transverse Gaussian, track
+the cylinder prefactor, check a leading NSNS/RR coefficient,
+and compute a \(\mathbb Z_2\) CP projection.
+\end{keybox}
+
+\section*{Status and sources}
+\addcontentsline{toc}{section}{Status and sources}
+\markboth{Status and sources}{Status and sources}
+
+The rotated boundary conditions, oscillator gluing and support in
+Sections~\ref{FI-II-2-gluing} and \ref{FI-II-2-zero} follow
+\textcite[physical PDF pp.~30--34, eqs.~(6.169)--(6.190)]{FI_II_02_DiVecchiaLiccardo1999}.
+The BCH residual, metric-lowered timelike example and Fourier
+Gaussian are algebraic \ec{MATH} calculations in that source frame.
+The ghost and BRST completion of the boundary state are sourced
+worldsheet inputs \ec{WS}, not consequences of the scalar commutator.
+The support equations are distributional.
+
+Section~\ref{FI-II-2-cylinder} uses
+\textcite[physical PDF pp.~34--37, eqs.~(6.190),
+(6.196), (6.202)--(6.205)]{FI_II_02_DiVecchiaLiccardo1999}.
+The transverse Gaussian, propagator/radial/angular factors,
+oriented endpoint \(2\), modular power and coefficient equality
+are displayed explicitly above \ec{MATH}. The source's
+\(N_p=T_p/2\) is a positive-phase critical-bosonic result.
+The bosonic tachyon limits the integrated-force interpretation.
+Neither that \(T_p\) nor its \(N_p\) is the book's type-II
+\(\tau_p\), with the physical tension normalized separately.
+
+The flat type-II fermion and superghost states, their phases,
+ordered pictures and GSO signs in Section~\ref{FI-II-2-sectors}
+follow \textcite[physical PDF p.~8, eqs.~(2.42)--(2.43);
+pp.~41, 44--46, eqs.~(7.230)--(7.265)]{FI_II_02_DiVecchiaLiccardo1999}.
+The regulated \emph{combined} RR zero-mode overlap and
+identical-brane cancellation follow
+\textcite[physical PDF pp.~49--50, eqs.~(9.282)--(9.290)]{FI_II_02_DiVecchiaLiccardo1999}.
+The leading \(16-16\) coefficient is a bounded algebraic
+\ec{MATH} check. GSO, BRST, the regulator, the full Jacobi
+identity and BPS interpretation remain sourced \ec{WS}
+and \ec{DEC} premises. The dependence of RR charge on its
+kinetic normalization, and the unresolved historical comparison,
+are explicit in
+\textcite[physical PDF pp.~6--7, eqs.~(12)--(16)]{FI_II_02_Polchinski1995Dirichlet}.
+No numerical book RR charge follows from this cylinder.
+
+The spin-resolved \(\mathbb C^2/\mathbb Z_2\) sector overlap,
+source propagator, character formula and CP projector in
+Section~\ref{FI-II-2-orbifold} follow
+\textcite[physical PDF pp.~4--5, eqs.~(3.1)--(3.7);
+pp.~15--18, eqs.~(A.10)--(A.20)]{FI_II_02_Takayanagi1999ALE}.
+Its \(k=N/2\) twisted NSNS sign is plus, including
+\(\mathbb Z_2\); the flat NSNS sign is not transferred.
+The Appendix's absolute D0 example and its
+\(t=1/(2l)\) map remain source-local. Character addition
+and the mixed CP projector are exact finite
+\ec{MATH} statements. Twisted-field kinetic normalization,
+general Cardy classification, orientifold amplitudes and full
+disk interactions are outside this chapter. The original
+Cardy article was identified bibliographically but was not
+read or used as a scientific anchor. The metric, tension, orbifold and gauge-group conventions are as stated in the chapter.
+
+\printbibliography[heading=subbibliography]

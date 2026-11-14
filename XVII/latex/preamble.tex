@@ -1,0 +1,65 @@
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{dsfont}   % \mathds{1}: identity element/matrix (distinct from \mathbf{n} irreps)
+\usepackage{mathtools}
+\usepackage{array}    % >{\raggedright\arraybackslash}p{} columns for wrapped table cells
+\usepackage{booktabs}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[hidelinks]{hyperref}
+\usepackage{microtype}
+
+\providecommand{\sqftbibbackend}{biber}
+\usepackage[backend=\sqftbibbackend,style=authoryear,maxcitenames=2,giveninits=true,
+  doi=true,eprint=true,isbn=false,url=false,dashed=false]{biblatex}
+\addbibresource{references.bib}
+
+% --- evidence-code tag -------------------------------------------------
+% Visible, lightweight: a small coloured bracketed marker after a claim.
+\newcommand{\ec}[1]{%
+  \,\textcolor{RoyalBlue}{\textsf{\footnotesize[#1]}}}
+
+% --- principle environment (physical principle with stated domain) -----
+\theoremstyle{definition}
+\newtheorem{principle}{Principle}[chapter]
+
+% --- quiver diagrams (TikZ) --------------------------------------------
+% Gauge nodes are circles and flavor nodes are squares. Arrows denote
+% bifundamentals, and self-loops denote adjoints.
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,decorations.markings,calc}
+\tikzset{
+  gaugenode/.style={circle,draw,thick,minimum size=8mm,inner sep=1pt},
+  flavnode/.style={rectangle,draw,thick,minimum size=8mm,inner sep=1pt},
+  bifund/.style={-{Stealth[length=2mm]},thick},
+}
+
+% --- pedagogy box (student-facing recipe / "do not confuse" summaries) --
+% A light framed box with a bold sans title. Used for the recipe and the
+% "do not confuse" summaries. The box is kept whole
+% on one page (wrapped in a minipage so the frame cannot be split across a page
+% break); a short keybox that does not fit moves to the next page intact.
+\usepackage{framed}
+\newenvironment{keybox}[1]{%
+  \par\smallskip\noindent\begin{minipage}{\linewidth}%
+  \begin{framed}\small\noindent\textsf{\textbf{#1}}\par\nopagebreak\smallskip}%
+  {\end{framed}\end{minipage}\par\smallskip}
+
+% --- optional-section marker ----------------------------------
+% A section that may be skipped on a first reading is flagged by a superscript
+% asterisk placed BEFORE its section number in the heading (e.g. *5.8). Used
+% book-wide (V.2/V.3 worldsheet capstones, V.5 derived-category section). The
+% body of such a section opens with an \emph{(Optional.)} note (matching the
+% inline optional-aside marker used in V.4). \optionalsection[short]{title}
+% behaves like \section[short]{title} but stars the number.
+\makeatletter
+\newif\if@sqftoptsec
+\newcommand{\optionalsection}[2][\@empty]{%
+  \@sqftoptsectrue
+  \ifx\@empty#1\section{#2}\else\section[#1]{#2}\fi
+  \@sqftoptsecfalse}
+\renewcommand{\@seccntformat}[1]{%
+  \if@sqftoptsec\textsuperscript{$\ast$}\fi\csname the#1\endcsname\quad}
+\makeatother
+
+\usepackage{fancyhdr}

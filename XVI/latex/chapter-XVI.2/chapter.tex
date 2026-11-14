@@ -1,0 +1,937 @@
+\chapter{Twisting on a curve and the first class S building block}
+\label{ch:XIA2}
+
+The circle and torus reductions of the previous chapter used flat compact
+directions. A curved surface introduces a new obstruction: a spinor transported
+around the surface generally returns rotated. To retain supersymmetry we must
+cancel that rotation with an R-symmetry background. This chapter performs the
+cancellation, follows the resulting scalar fields into differential forms, and
+works out the smallest punctured-sphere example.
+
+The reader needs the representation meaning of a supercharge, the four-dimensional
+\(\mathcal N=2\) hypermultiplet, and elementary complex coordinates. We recall the
+spinor branches and the symplectic description of a half-hypermultiplet when
+they enter. No knowledge of the Hitchin equations is required. We use only
+their holomorphicity equation to explain why protected spectral data contain
+meromorphic differentials. By the end, the reader should be able to count the
+surviving supercharges, reconstruct a quadratic differential from fixed
+puncture masses, and describe the fields and flavor moment maps of the
+three-punctured sphere.
+
+\section{Canceling the curve holonomy}
+\label{sec:XIA2-twist}
+
+What replaces a constant supersymmetry parameter when the compactification
+surface is curved? Locally, the spin connection on an oriented surface is an
+abelian connection. A field of spin \(s\) acquires a phase under a rotation of
+the tangent frame. A background connection for an abelian subgroup of the
+R-symmetry can supply a second phase. We choose the background so that the
+combined charge is zero for some of the supercharges. This is a partial
+topological twist: four-dimensional Lorentz transformations are unaffected.
+
+Let \(C\) be the oriented curve and let \(s\) denote its rotation weight.
+The complexification of a positive-chirality six-dimensional spinor branches
+under the four-dimensional Lorentz algebra and rotations of \(C\) as
+\begin{equation}
+ S_6^+ = (\mathbf2,\mathbf1)_{+1/2}
+             \oplus(\mathbf1,\mathbf2)_{-1/2}.
+ \label{eq:XIA2-spinbranch}
+\end{equation}
+The two entries in parentheses are the left and right Weyl representations
+in four dimensions. Each summand therefore has two complex components. The
+\((2,0)\) supercharges also transform in the four-dimensional spinor
+representation of \(\operatorname{Spin}(5)_R\). Choose an R-symmetry plane,
+with rotation weight \(t\). Its commuting \(\mathfrak{su}(2)\) acts on the
+doublets in
+\begin{equation}
+ \mathbf4_R=\mathbf2_{+1/2}\oplus\mathbf2_{-1/2},
+ \qquad Q_{\mathbb C}\in S_6^+\otimes\mathbf4_R.
+ \label{eq:XIA2-Rbranch}
+\end{equation}
+We have first complexified the supersymmetry representation; its reality
+condition will be imposed below. The tensor product has complex dimension
+sixteen. This number by itself is not the number of independent complex
+physical supercharges.
+
+Choose the R connection equal to the curve spin connection in the convention
+that the covariant derivative on a component reads
+\begin{equation}
+ D_C Q_{s,t}=\bigl(d+\mathrm i(s+t)\omega_C\bigr)Q_{s,t},
+ \qquad s'=s+t.
+ \label{eq:XIA2-twistconnection}
+\end{equation}
+The cancellation can now be done before solving any differential equation.
+The four tensor-product sectors give
+\begin{equation}
+\begin{array}{c|c|c|c}
+ s&t&s'&\text{complex multiplicity}\\ \hline
+ +\tfrac12&+\tfrac12&+1&4\\
+ +\tfrac12&-\tfrac12&0&4\\
+ -\tfrac12&+\tfrac12&0&4\\
+ -\tfrac12&-\tfrac12&-1&4
+\end{array}
+\qquad \dim_{\mathbb C}\ker s'=8.
+ \label{eq:XIA2-weighttable}
+\end{equation}
+Each neutral sector is a four-dimensional Weyl spinor tensored with the
+remaining R-symmetry doublet. Figure~\ref{fig:XIA2-weights} displays the
+cancellation as a diagonal in the two charge directions. Neutrality removes
+the local holonomy obstruction. We assume compatible global spin and R
+lifts, and later choose puncture conditions that preserve these parameters.
+
+\begin{figure}[htbp]
+ \centering\input{chapter-XVI.2/figures/twist_weights.tex}
+ \caption{The four spin/R sectors. Blue points lie on \(s+t=0\); each
+ point represents four complex components. The inherited reality condition
+ acts between the two neutral sectors and leaves eight real supercharges.}
+ \label{fig:XIA2-weights}
+\end{figure}
+
+It is useful to make that last reality statement explicit. Otherwise an
+eight-dimensional complex kernel can easily be mistaken for sixteen real
+supercharges. Order each of the spin and R bases with two positive weights
+followed by two negative weights. A representative of the inherited
+symplectic reality maps is supplied by
+\begin{equation}
+ E=\begin{pmatrix}0&1\\-1&0\end{pmatrix},\qquad
+ B_6=\begin{pmatrix}0&I_2\\-I_2&0\end{pmatrix},\qquad
+ B_R=\begin{pmatrix}0&E\\E&0\end{pmatrix}.
+ \label{eq:XIA2-realitymatrices}
+\end{equation}
+Here the map on the tensor product is antilinear. These matrices specify the
+real structure used in the calculation; constructing a six-dimensional
+Clifford representation is not needed for this weight computation. Their
+squares and their tensor product satisfy
+\begin{equation}
+ B_6\overline B_6=-I_4,\qquad B_R\overline B_R=-I_4,
+ \qquad \mathcal R(v)=(B_6\otimes B_R)\overline v,
+ \qquad \mathcal R^2=1.
+ \label{eq:XIA2-realitysquare}
+\end{equation}
+Each factor exchanges positive and negative weights, so their tensor product
+preserves the condition \(s+t=0\). Write the neutral vector as \((a,b)\),
+where \(a\) belongs to spin-positive/R-negative and \(b\) to
+spin-negative/R-positive. With \(L=I_2\otimes E\), the restricted real
+matrix multiplying complex conjugation is
+\begin{equation}
+ R_0=\begin{pmatrix}0&L\\-L&0\end{pmatrix},\qquad
+ L^2=-I_4,\qquad R_0^2=I_8.
+ \label{eq:XIA2-neutralreality}
+\end{equation}
+For example, its eigenvectors of sign \(\eta=\pm1\) obey
+\(b=-\eta La\); either sign permits arbitrary \(a\in\mathbb R^4\).
+Writing a neutral complex vector as \(v=x+\mathrm i y\), the fixed-point
+condition thus becomes
+\begin{equation}
+ \begin{gathered}
+ R_0x=x,\qquad R_0y=-y,\\
+ \dim_{\mathbb R}\operatorname{Fix}\mathcal R
+ =\dim\ker(R_0-I)+\dim\ker(R_0+I)=4+4=8.
+ \end{gathered}
+ \label{eq:XIA2-eightreal}
+\end{equation}
+The left and right neutral rows form conjugate parts of the physical
+supersymmetry algebra. The resulting four-dimensional theory has
+\(\mathcal N=2\), with R-symmetry Lie algebra
+\(\mathfrak{su}(2)_R\oplus\mathfrak u(1)_r\). The local branching calculation
+does not fix the central quotients of its global symmetry group.
+
+Two comparisons clarify what the cancellation achieves. If the background is
+multiplied by a coefficient \(k\), the four weights are
+\begin{equation}
+ s'_k\in\left\{\frac{1+k}{2},\frac{1-k}{2},
+                    \frac{-1+k}{2},\frac{-1-k}{2}\right\}.
+ \label{eq:XIA2-twistk}
+\end{equation}
+For \(k=0\) or \(k=2\), no row is neutral on a generic curved surface.
+For \(k=-1\), the other diagonal is neutral; this is an equally possible
+choice after reversing the R-plane convention. The sign choice is therefore
+different from omitting the required cancellation.
+
+A flat unpunctured torus provides a second comparison. With periodic spin
+structure and trivial background holonomy, the connection imposes no local
+or global rotation on any component. In that case
+\begin{equation}
+ \omega_{T^2}=0:\qquad
+ \dim_{\mathbb R}\operatorname{Fix}\mathcal R\big|_{Q_{\mathbb C}}=16,
+ \label{eq:XIA2-torus}
+\end{equation}
+consistent with the enhanced supersymmetry of the previous chapter. The
+eight-supercharge result concerns the generic twisted curved situation, with
+compatible defects. The class S construction further uses the interacting
+\((2,0)\) parent and an appropriate four-dimensional low-energy, small-area
+limit. Canceling the spin connection is the kinematic step that makes that
+physical compactification possible; it does not by itself determine its
+finite-area dynamics.
+
+\section{From transverse scalars to differentials}
+\label{sec:XIA2-bundles}
+
+The same twist changes the geometric meaning of the scalar fields. Which
+field can record positions in the chosen transverse R-symmetry plane once
+that plane is tied to the tangent frames of \(C\)? The answer follows from
+its rotation charge. We assign a holomorphic one-form \(dz\) curve spin
+\(+1\). The scalar in the transverse plane must have the same charge if it
+is to become a one-form after twisting.
+
+This charge is fixed by the vector representation of \(\operatorname{Spin}(5)\),
+not by the spinor weights alone. In a real basis for its defining
+five-dimensional vector representation, use the Hermitian plane-rotation
+generator
+\begin{equation}
+ H_R=\begin{pmatrix}
+ 0&-\mathrm i&0&0&0\\ \mathrm i&0&0&0&0\\
+ 0&0&0&0&0\\0&0&0&0&0\\0&0&0&0&0
+ \end{pmatrix},\qquad
+ \operatorname{spec}H_R=\{-1,0,0,0,+1\}.
+ \label{eq:XIA2-vectorgenerator}
+\end{equation}
+The eigenvectors in the selected plane have charges \(\pm1\); the three
+orthogonal components are neutral. Consequently
+\begin{equation}
+ \mathbf5_R=\mathbf3_0\oplus\mathbf1_{+1}\oplus\mathbf1_{-1},
+ \qquad s=0\ \Longrightarrow\ s'=t.
+ \label{eq:XIA2-scalarbranch}
+\end{equation}
+The positive component becomes a smooth section of the canonical line bundle
+\(K_C\), the bundle whose local sections are \(f(z,\bar z)\,dz\). The negative
+component is its complex conjugate, of smooth \((0,1)\) type. The triplet
+remains scalar on \(C\). Changing the vector charges to \(\pm2\) would
+instead assign a different tensor power of the canonical bundle and would
+contradict the explicit plane rotation above.
+
+At this stage ``section of \(K_C\)'' means a smooth section, not necessarily
+a holomorphic one. A change of frame constrains transformation laws, while a
+field equation constrains dependence on position. In a description obtained
+after an additional circle reduction, one has a connection \(A\) on \(C\)
+and an effective Higgs field \(\Phi\) valued in \(K_C\). Here \(P\) is the gauge bundle, and \(\operatorname{ad}P\) is its associated bundle of Lie algebras in the adjoint representation. The notation \(\Omega^{1,0}(C,\operatorname{ad}P)\) means smooth adjoint-valued one-forms of type \((1,0)\), while \(\bar\partial_A\) is the connection-corrected antiholomorphic derivative. The protected
+supersymmetric configurations obey, among other equations,
+\begin{equation}
+ \Phi\in\Omega^{1,0}(C,\operatorname{ad}P),\qquad
+ \bar\partial_A\Phi=0.
+ \label{eq:XIA2-holomorphicity}
+\end{equation}
+This separate equation supplies the holomorphicity away from defects. In
+particular, a smooth twisted configuration with a nonzero
+\(\bar\partial_A\Phi\) has the correct bundle type but is outside this
+protected locus. We use this effective description, or tensor-branch
+eigenvalues, without assuming a local interacting six-dimensional adjoint
+scalar Lagrangian.
+
+For type \(A_1\), the two eigenvalues are opposite. Introduce a local
+eigenvalue coefficient \(x_z\), its one-form \(\lambda\), and the quadratic
+invariant \(\phi_2\):
+\begin{equation}
+ \lambda=x_z\,dz,\qquad
+ \phi_2=f_z(z)\,(dz)^2,\qquad
+ \lambda^2=\phi_2\quad\Longleftrightarrow\quad x_z^2=f_z(z).
+ \label{eq:XIA2-spectral}
+\end{equation}
+The invariant is single-valued on the base even when the two eigenvalues
+exchange around a branch point. Equation~\eqref{eq:XIA2-spectral} defines
+a spectral cover \(\pi:\Sigma\to C\); \(\lambda\) is naturally a one-form on
+that cover. The marked surface \(C\) and the cover \(\Sigma\) have different
+jobs. Marked-point positions and the complex structure of \(C\) specify
+coupling data of the construction. Coefficients of \(\phi_2\), with its
+singular parts appropriately fixed, describe Coulomb data.
+
+We can see the bundle transformation directly, without a metric. On an
+overlap let \(z=z(w)\). Equality of the one-form and its square in the two
+coordinates requires
+\begin{equation}
+ x_w=x_z\bigl(z(w)\bigr)\frac{dz}{dw},\qquad
+ f_w=f_z\bigl(z(w)\bigr)\left(\frac{dz}{dw}\right)^2.
+ \label{eq:XIA2-pullback}
+\end{equation}
+For the second coordinate patch of a sphere, \(z=1/w\), these become
+\begin{equation}
+ x_w=-\frac{x_z(1/w)}{w^2},\qquad
+ f_w=\frac{f_z(1/w)}{w^4}.
+ \label{eq:XIA2-inversion}
+\end{equation}
+The fourth power is essential when checking the puncture at infinity. A
+rational function that appears to decrease at large \(z\) can still define
+a singular quadratic differential at \(w=0\).
+
+Consider a simple local example relevant to a massless regular puncture:
+\begin{equation}
+ \phi_2=\left(\frac{c}{z}+O(1)\right)(dz)^2,
+ \qquad c\ne0.
+ \label{eq:XIA2-simplepole}
+\end{equation}
+The eigenvalue coefficient behaves as \(x_z\sim\sqrt{c/z}\), which has a
+square-root branch. This is a statement about eigenvalues, not a fractional
+pole order for an ordinary meromorphic matrix \(\Phi_z\). Pass to the
+ramified coordinate \(z=t^2\). The symbol \(\pi^*\) denotes pullback along the covering map, which includes the coordinate Jacobian. Since \(dz=2t\,dt\),
+\begin{equation}
+ \pi^*\phi_2=\bigl(4c+O(t^2)\bigr)(dt)^2,
+ \qquad \lambda=\bigl(\pm2\sqrt c+O(t^2)\bigr)dt.
+ \label{eq:XIA2-localcover}
+\end{equation}
+The one-form is regular on the normalized cover near this point.
+Figure~\ref{fig:XIA2-cover} shows why a singular eigenvalue coefficient on
+the base need not mean a singular one-form on the cover. If \(c=0\), the
+leading local model changes and this ramification argument must be redone.
+
+\begin{figure}[htbp]
+ \centering\input{chapter-XVI.2/figures/cover.tex}
+ \caption{A real slice of the local map \(z=t^2\). The two branches of
+ \(t\) lie over the same positive \(z\). The sketch depicts the covering
+ coordinate, not the value of \(x_z\). A simple pole of \(\phi_2\) on the
+ base pulls back to a regular \(\lambda\) when \(c\ne0\).}
+ \label{fig:XIA2-cover}
+\end{figure}
+
+Finally, the twist should not be confused with a change of engineering
+dimension. A tensor-multiplet scalar in six dimensions has mass dimension
+two. Compactification and the choice of effective normalization enter before
+we interpret \(\lambda\) as the four-dimensional Seiberg--Witten
+differential. In the effective convention used here,
+\begin{equation}
+ [z]=0,\qquad [\lambda]=[x_z]=[m]=1,\qquad [\phi_2]=2,
+ \qquad [\varphi_{6d}]=2.
+ \label{eq:XIA2-dimensions}
+\end{equation}
+The equality of bundle types does not identify the dimensionful fields
+without the intervening compactification scales. This distinction will let
+us compare masses with residues consistently while using dimensionless
+coordinates for the punctures.
+
+\section{What a regular puncture fixes}
+\label{sec:XIA2-residues}
+
+How much of \(\phi_2\) is a choice of vacuum, and how much is already fixed
+by the punctures? We answer on a sphere, where every step reduces to rational
+functions. The physical input is the regular \(A_1\) puncture dictionary:
+a puncture has a flavor mass \(m_i\), with residue eigenvalues \(\pm m_i\),
+and its leading quadratic singularity is their square. In a local coordinate
+\(\zeta_i\) vanishing at the puncture,
+\begin{equation}
+ \phi_2=\left(\frac{m_i^2}{\zeta_i^2}
+                    +\frac{b_i}{\zeta_i}+O(1)\right)(d\zeta_i)^2.
+ \label{eq:XIA2-localresidue}
+\end{equation}
+We hold the masses fixed while varying Coulomb data. At zero mass the
+quadratic differential has at most a simple pole. The remaining simple-pole
+coefficient is not determined by specifying that the puncture is regular.
+The word ``regular'' here describes the allowed defect singularity, not a
+claim that every coefficient is nonsingular.
+
+Take \(n\geq3\) distinct marked points on \(\mathbb P^1\), put one at
+infinity, and call the finite ones \(p_1,\ldots,p_{n-1}\). Let \(D\) denote
+their reduced divisor: the sum of the distinct punctures, including infinity, each counted with multiplicity one. To represent every differential
+with at most double poles at these points, set
+\begin{equation}
+ d(z)=\prod_{i=1}^{n-1}(z-p_i),\qquad
+ \phi_2=\frac{P(z)}{d(z)^2}(dz)^2.
+ \label{eq:XIA2-polynomial}
+\end{equation}
+Multiplication by \(d^2\) removes all finite poles. The numerator is
+therefore a polynomial. Its allowed degree follows from infinity rather
+than from guesswork. If \(P(z)\sim a_k z^k\), then in \(w=1/z\)
+\begin{equation}
+ f_z(z)\sim a_k z^{k-2n+2},\qquad
+ f_w(w)\sim a_k w^{2n-6-k}.
+ \label{eq:XIA2-degreeinfinity}
+\end{equation}
+A double pole permits exponent no smaller than \(-2\). Thus
+\(k\leq2n-4\). The coefficient at that highest allowed power is precisely
+the double-pole coefficient at infinity. At a finite point, remove its
+vanishing factor from \(d\) and evaluate the rest. The mass constraints are
+\begin{equation}
+ P(p_i)=m_i^2\prod_{j\ne i}(p_i-p_j)^2,\qquad
+ [z^{2n-4}]P=m_\infty^2.
+ \label{eq:XIA2-residueconstraints}
+\end{equation}
+There are \(2n-3\) polynomial coefficients and \(n\) constraints. A
+subtraction alone would not establish the answer: the constraints must be
+independent and consistent. Both facts are easy to see constructively.
+First set the top coefficient equal to \(m_\infty^2\). Interpolate the
+remaining required values at the \(n-1\) finite points using a polynomial
+of degree at most \(n-2\). Since \(n-2<2n-4\) for \(n\geq3\), this does
+not disturb the chosen top coefficient. Every list of mass squares is
+therefore attained.
+
+Now subtract two solutions with the same masses. Their difference vanishes
+at every finite \(p_i\) and has no coefficient of degree \(2n-4\). Since
+the points are distinct, the factor theorem gives
+\begin{equation}
+ \delta P=d(z)R(z),\qquad
+ \deg\delta P\leq2n-5,\qquad \deg R\leq n-4.
+ \label{eq:XIA2-residuekernel}
+\end{equation}
+It follows that the fixed-mass fiber is an affine space with translation
+space
+\begin{equation}
+ \delta\phi_2=\frac{R(z)}{d(z)}(dz)^2,
+ \qquad \dim_{\mathbb C}\{R:\deg R\leq n-4\}=n-3.
+ \label{eq:XIA2-affinedimension}
+\end{equation}
+For \(n=3\), the degree bound is negative, meaning that \(R=0\).
+For comparison with bundle notation, \(K_{\mathbb P^1}\) has degree \(-2\)
+and the difference has at most simple poles. The bundle \(K^2(D)\) permits precisely those simple poles at \(D\). We write \(H^0\) for its global holomorphic sections, and \(\mathcal O(d)\) for the degree-\(d\) line bundle on the sphere. In this notation,
+\begin{equation}
+ \delta\phi_2\in H^0\bigl(\mathbb P^1,K^2(D)\bigr)
+ =H^0\bigl(\mathbb P^1,\mathcal O(n-4)\bigr).
+ \label{eq:XIA2-riemannroch}
+\end{equation}
+The elementary polynomial argument both proves the dimension here and
+identifies the actual differentials counted by the bundle formula.
+
+An independent way to expose the infinity conditions is to use partial
+fractions. Since the coefficient function must decrease at least as
+\(z^{-2}\), it has the form
+\begin{equation}
+ f_z(z)=\sum_{i=1}^{n-1}
+       \left(\frac{m_i^2}{(z-p_i)^2}+\frac{b_i}{z-p_i}\right).
+ \label{eq:XIA2-partialfractions}
+\end{equation}
+Expanding at large \(z\) gives the first two terms explicitly:
+\begin{equation}
+ f_z(z)=\frac{\sum_i b_i}{z}
+       +\frac{\sum_i(m_i^2+p_i b_i)}{z^2}+O(z^{-3}).
+ \label{eq:XIA2-partialexpansion}
+\end{equation}
+The first term would make a triple pole at infinity after multiplication
+by \(w^{-4}\). The second sets its prescribed double coefficient. Thus
+\begin{equation}
+ \sum_i b_i=0,\qquad
+ \sum_i p_i b_i=m_\infty^2-\sum_i m_i^2.
+ \label{eq:XIA2-partialconstraints}
+\end{equation}
+For at least two distinct finite points these are independent equations
+on \(n-1\) variables, again leaving \(n-3\). This form is useful when
+tracking local singular terms; the polynomial form is more convenient for
+constructing a global answer.
+
+For four massless punctures at \(0,1,q,\infty\), with \(q\ne0,1\),
+the polynomial \(R\) is a constant:
+\begin{equation}
+ \phi_2=\frac{u}{z(z-1)(z-q)}(dz)^2.
+ \label{eq:XIA2-fourpunctures}
+\end{equation}
+Here \(q\) specifies the marked surface, while \(u\), of mass dimension
+two, is the Coulomb coefficient. They enter different parts of the rational
+function and are varied for different physical purposes. This is the first
+surface that will admit the gauge-theory gluing studied in the next chapter.
+
+For five massless punctures at \(0,1,2,4,\infty\), one degree is added to
+\(R\), giving a changed example that can be checked at every puncture:
+\begin{equation}
+ \phi_2=\frac{u_0+u_1z}{z(z-1)(z-2)(z-4)}(dz)^2.
+ \label{eq:XIA2-fivepunctures}
+\end{equation}
+Both terms have at most simple poles, including at infinity: the constant
+numerator gives a regular coefficient there, and the linear numerator gives
+a simple pole. Figure~\ref{fig:XIA2-residues} counts the same freedom before
+the masses are set to zero. With seven numerator coefficients and five fixed
+double coefficients, there are two vacuum parameters.
+
+\begin{figure}[htbp]
+ \centering\input{chapter-XVI.2/figures/residues.tex}
+ \caption{Five distinct marked points on a sphere, with the affine chart
+ \(0,1,2,4\) and its point at infinity. The numerator of the general
+ double-pole differential has degree at most six. Fixing all five mass
+ squares leaves the two variations displayed on the right.}
+ \label{fig:XIA2-residues}
+\end{figure}
+
+The hypotheses matter in practical calculations. Omitting the condition at
+infinity leaves an extra variation that changes its mass. If two marked
+points collide, the divisor is no longer the reduced divisor used above,
+and the pole problem must be reformulated. A sphere with only \(0\) and
+\(\infty\) is also outside the \(n\geq3\) argument: its double coefficients
+cannot be independently prescribed, since \(m^2(dz)^2/z^2\) gives the same
+square at both ends. These examples distinguish a fixed external source
+from an allowed variation of the vacuum.
+
+\section{The three-punctured sphere and its free fields}
+\label{sec:XIA2-trinion}
+
+The three-punctured sphere, often called a trinion, has no Coulomb coefficient
+at fixed masses. What physical theory can nevertheless live on this surface?
+We first determine its spectral data completely. We then introduce the free
+matter theory assigned to it by the class S construction and inspect its
+representation. This order makes clear what the differential calculation
+does, and what additional physical identification is needed.
+
+Put the three punctures at \(0,1,\infty\). The numerator has degree at most
+two, so write
+\begin{equation}
+ \phi_2=\frac{Az^2+Bz+C}{z^2(z-1)^2}(dz)^2.
+ \label{eq:XIA2-trinionansatz}
+\end{equation}
+At zero the double coefficient is \(C\). At one it is \(A+B+C\), and
+at infinity it is \(A\). The three residue equations can be displayed as
+a nonsingular linear system:
+\begin{equation}
+ \begin{pmatrix}1&0&0\\1&1&1\\0&0&1\end{pmatrix}
+ \begin{pmatrix}C\\B\\A\end{pmatrix}
+ =\begin{pmatrix}m_0^2\\m_1^2\\m_\infty^2\end{pmatrix},
+ \qquad \det\begin{pmatrix}1&0&0\\1&1&1\\0&0&1\end{pmatrix}=1.
+ \label{eq:XIA2-trinionmatrix}
+\end{equation}
+Solving yields
+\begin{equation}
+ \phi_2=
+ \frac{m_\infty^2z^2+(m_1^2-m_0^2-m_\infty^2)z+m_0^2}
+ {z^2(z-1)^2}(dz)^2.
+ \label{eq:XIA2-trinionformula}
+\end{equation}
+Every numerator coefficient is fixed by the masses. In particular, if all
+three masses vanish, the entire differential vanishes. This establishes the
+absence of a Coulomb modulus in this example. It supplies no count of matter
+fields, because hypermultiplet scalars need not parameterize the Coulomb
+branch.
+
+For a numerical example, take \((m_0,m_1,m_\infty)=(1,2,4)\) in a common
+mass unit. The result and its infinity expansion are
+\begin{equation}
+ f_z(z)=\frac{16z^2-13z+1}{z^2(z-1)^2},\qquad
+ f_w(w)=\frac{16-13w+w^2}{w^2(1-w)^2}.
+ \label{eq:XIA2-trinionexample}
+\end{equation}
+Multiplication by the squared local coordinate gives \(1\), \(4\), and
+\(16\) at \(0\), \(1\), and \(\infty\), respectively. The last check is
+especially useful: incorrectly transforming a quadratic differential as a
+function would lose the infinity mass entirely.
+
+The physical identification now enters: this regular \(A_1\) trinion is
+the free theory \(T_2\), consisting of one half-hypermultiplet in
+\begin{equation}
+ V=\mathbf2_0\otimes\mathbf2_1\otimes\mathbf2_\infty,
+ \qquad q=(q_{abc}),\qquad a,b,c=1,2.
+ \label{eq:XIA2-trifundamental}
+\end{equation}
+The three factors are flavor groups associated with the marked punctures;
+none is gauged in this isolated building block. Figure~\ref{fig:XIA2-trinion}
+shows the three actions on a single array of fields. The identification is
+part of the compactification dictionary. It is not a consequence of finding
+zero Coulomb parameters, since that count alone cannot distinguish different
+free matter theories.
+
+\begin{figure}[htbp]
+ \centering\input{chapter-XVI.2/figures/trinion.tex}
+ \caption{The \(T_2\) matter block. Each square is a flavor \(SU(2)\)
+ acting on one index of \(q_{abc}\); the lines indicate tensor factors,
+ not quiver arrows or gauge nodes. The three visible factors form a subgroup
+ of the full flavor symmetry of four free hypermultiplets.}
+ \label{fig:XIA2-trinion}
+\end{figure}
+
+Why is a half-hypermultiplet possible in this representation? Recall that a
+complex representation is pseudoreal if it admits a commuting antilinear
+map whose square is \(-1\). A doublet of \(SU(2)\) has the invariant form
+\(E\) used above. On the threefold tensor product define
+\begin{equation}
+ J=E\otimes E\otimes E,\qquad
+ J^T=-J,\qquad J\overline J=-I_8,
+ \qquad \mathcal J(q)=J\overline q.
+ \label{eq:XIA2-pseudoreality}
+\end{equation}
+The transpose gives one minus sign per factor; the square gives the same
+three minus signs. The form is nondegenerate, and for
+\(g=g_0\otimes g_1\otimes g_\infty\) its invariance follows factor by
+factor from \(g_i^TEg_i=E\). This proves pseudoreality of the specified
+representation, which permits the half-hyper field content.
+
+In an \(\mathcal N=1\) description, that half-hyper has eight independent
+chiral coordinates \(q_{abc}\). Thus its scalar count is
+\begin{equation}
+ \dim_{\mathbb C}V=8,\qquad
+ \dim_{\mathbb R}\mathcal H=16,\qquad
+ n_h=\dim_{\mathbb H}\mathcal H=4.
+ \label{eq:XIA2-hypercount}
+\end{equation}
+Here \(n_h\) is the number of quaternionic scalar dimensions, including
+representation multiplicity. A full hypermultiplet in the same
+eight-dimensional representation would double this count. Pseudoreality
+does not impose \(q=J\overline q\) on these eight chiral coordinates: applying
+that equation twice would give \(q=-q\). The multiplet reality condition
+involves the additional R-symmetry structure; the chiral coordinates
+themselves remain complex and independent.
+
+The tensor product with only two doublet factors gives a useful test of the
+logic. In that case
+\begin{equation}
+ J_2=E\otimes E,\qquad J_2^T=+J_2,\qquad
+ J_2\overline J_2=+I_4.
+ \label{eq:XIA2-twofactor}
+\end{equation}
+The representation is real rather than pseudoreal. Merely being a tensor
+product of \(SU(2)\) doublets is therefore insufficient for the particular
+half-hyper construction above; the parity of the number of factors matters.
+
+For later gluing, focus on one marked factor and regard the other two
+indices as multiplicity labels. The representation branches as
+\begin{equation}
+ V\big|_{SU(2)_0}=\mathbf2\otimes\mathbb C^4,
+ \qquad 4\text{ half-doublets}=2\text{ full doublet hypers}.
+ \label{eq:XIA2-singlefactor}
+\end{equation}
+With Hermitian generators \(T_a=\sigma_a/2\) in a fundamental, our trace
+normalization is \(\operatorname{tr}_{\mathbf2}(T_aT_b)=\delta_{ab}/2\).
+For the generator acting on the first tensor factor this gives the direct
+check
+\begin{equation}
+ T_3^{(0)}=\tfrac12\operatorname{diag}(1,-1)\otimes I_2\otimes I_2,
+ \qquad \operatorname{tr}_{V}\bigl((T_3^{(0)})^2\bigr)
+ =4\operatorname{tr}_{\mathbf2}(T_3^2)=2.
+ \label{eq:XIA2-indextrace}
+\end{equation}
+The multiplicity will be doubled again when two independent trinion blocks
+are joined through a common flavor factor.
+
+The marked \(SU(2)^3\) action is smaller than the full flavor symmetry of
+the free theory. In the chiral coordinates, the free metric is the standard
+Hermitian metric and the holomorphic symplectic form is specified by \(J\).
+Their common compact invariance group is
+\begin{equation}
+ USp(8)=\{U\in U(8):U^TJU=J\},\qquad
+ SU(2)^3\longrightarrow USp(8).
+ \label{eq:XIA2-fullflavor}
+\end{equation}
+To see the size of this enhancement, choose a symplectic basis in which
+\(J\) takes the standard block form. The complexified infinitesimal condition
+\(X^TJ+JX=0\) then reads
+\begin{equation}
+ \begin{gathered}
+ X=\begin{pmatrix}A&B\\C&-A^T\end{pmatrix},\qquad
+ B=B^T,\quad C=C^T,\\
+ \dim\mathfrak{sp}(8,\mathbb C)=16+10+10=36.
+ \end{gathered}
+ \label{eq:XIA2-flavoralgebra}
+\end{equation}
+A Cartan subalgebra has \(A\) diagonal and \(B=C=0\), with four independent
+entries. Generic entries distinct up to sign leave only these four
+commuting directions. The full free mass space therefore has rank four;
+the three marked-puncture masses select only three directions in it.
+
+Even the visible tensor action is not faithful on the product of centers.
+For \(\epsilon_i=\pm1\), its actual action on the local fields is
+\begin{equation}
+ \begin{gathered}
+ (\epsilon_0I_2)\otimes(\epsilon_1I_2)\otimes(\epsilon_\infty I_2)
+   =(\epsilon_0\epsilon_1\epsilon_\infty)I_8,\\
+ \ker=\{(+,+,+),(+,-,-),(-,+,-),(-,-,+)\}.
+ \end{gathered}
+ \label{eq:XIA2-centerkernel}
+\end{equation}
+The four product-positive signs contain the identity and close under
+multiplication. The product-negative set has the same cardinality but acts
+as \(-I_8\), so it is not the kernel. This determines the center action
+on these local fields. Choosing allowed background bundles or genuine line
+operators requires further global information about the compactification.
+
+\section{Masses and flavor moment maps}
+\label{sec:XIA2-masses}
+
+To join two matter blocks, we will need more than the names of their flavor
+groups. We need the operators to which a vector multiplet couples. For the
+free trinion these operators are quadratic moment maps. Constructing them
+also gives a direct route to the mass matrix and a useful comparison with
+the trinion differential.
+
+Use the lexicographic order \(111,112,121,122,211,212,221,222\) for the
+components of the column \(q\). The holomorphic symplectic form and the
+Poisson bracket convention are
+\begin{equation}
+ \Omega=\tfrac12J_{ij}\,dq_i\wedge dq_j,\qquad
+ \{F,G\}=(\partial F)^T J^{-1}(\partial G),\qquad
+ J^{-1}=-J.
+ \label{eq:XIA2-poisson}
+\end{equation}
+A flavor generator \(T\) preserves the form precisely when
+\(T^TJ+JT=0\). It follows that \(JT\) is symmetric, allowing the quadratic
+function
+\begin{equation}
+ \mu_T=\tfrac12q^TJTq,\qquad
+ (JT)^T=JT,\qquad \partial\mu_T=JTq.
+ \label{eq:XIA2-momentmap}
+\end{equation}
+Multiplying the gradient by the inverse symplectic form recovers the
+desired infinitesimal action:
+\begin{equation}
+ X_T=J^{-1}\partial\mu_T=Tq,\qquad
+ \iota_{X_T}\Omega=-d\mu_T.
+ \label{eq:XIA2-hamiltonianaction}
+\end{equation}
+The factor of one-half is fixed by differentiation of a symmetric quadratic
+form. Omitting it would generate \(2Tq\), changing both the moment-map and
+coupling normalization.
+
+For an explicit component example, use \(T=T_3^{(0)}\) from
+\eqref{eq:XIA2-indextrace}. The nonzero anti-diagonal entries of \(J\)
+alternate signs according to the number of index values equal to two.
+Combining the two equal contributions to each monomial gives
+\begin{equation}
+ \mu_{T_3^{(0)}}=
+ \tfrac12\bigl(-q_1q_8+q_2q_7+q_3q_6-q_4q_5\bigr).
+ \label{eq:XIA2-explicitmoment}
+\end{equation}
+For instance \(\partial\mu/\partial q_8=-q_1/2\), while
+\((J^{-1})_{18}=-1\). Their product gives \((X_T)_1=q_1/2\), the
+positive weight of the first factor. The complementary component has the
+negative weight. This elementary check ties the abstract symplectic formula
+to the actual flavor charges of the fields.
+
+The moment maps also remember the Lie algebra. Direct substitution in the
+Poisson bracket yields
+\begin{equation}
+ \{\mu_T,\mu_S\}=q^TJTSq
+ =\tfrac12q^TJ[T,S]q=\mu_{[T,S]}.
+ \label{eq:XIA2-momentbracket}
+\end{equation}
+For the middle equality, transpose the scalar quadratic expression and use
+\(T^TJ=-JT\) and \(S^TJ=-JS\); its symmetric part is
+\(J(TS-ST)/2\). Thus the quadratic operators have the required flavor
+brackets before any gauging is introduced. In the next chapter they become
+the matter operators coupled to the adjoint chiral field of an
+\(\mathcal N=2\) vector multiplet.
+
+Now turn on the three puncture masses. Our residue eigenvalues are
+\(\pm m_i\), so the mass matrix uses \(H=\operatorname{diag}(1,-1)=2T_3\),
+not \(T_3\) itself:
+\begin{equation}
+ M=m_0H\otimes I_2\otimes I_2
+   +m_1I_2\otimes H\otimes I_2
+   +m_\infty I_2\otimes I_2\otimes H.
+ \label{eq:XIA2-massmatrix}
+\end{equation}
+Each basis vector has one sign from each tensor factor. Its eigenvalue is
+therefore \(\pm m_0\pm m_1\pm m_\infty\). Opposite weights are paired by
+\(J\). Choose the four representatives with a positive \(m_0\) sign:
+\begin{equation}
+ \begin{pmatrix}M_1\\M_2\\M_3\\M_4\end{pmatrix}
+ =\begin{pmatrix}1&1&1\\1&1&-1\\1&-1&1\\1&-1&-1\end{pmatrix}
+ \begin{pmatrix}m_0\\m_1\\m_\infty\end{pmatrix}.
+ \label{eq:XIA2-fourmasses}
+\end{equation}
+These are holomorphic mass eigenvalues; their signs depend on the choice of
+representative within each opposite pair. The three columns of this matrix
+are mutually orthogonal and have length squared four. Its rank is three,
+and its one-dimensional left kernel gives
+\begin{equation}
+ M_1-M_2-M_3+M_4=0,\qquad
+ m_0=\tfrac14(M_1+M_2+M_3+M_4),
+ \label{eq:XIA2-massrelation}
+\end{equation}
+with \(m_1=(M_1+M_2-M_3-M_4)/4\) and
+\(m_\infty=(M_1-M_2+M_3-M_4)/4\). Thus the residue masses give a rank-three
+subfamily of the rank-four free \(USp(8)\) mass space. An arbitrary fourth
+independent free-theory mass need not preserve this marked-trinion
+description. Counting three punctures must not erase the extra symmetry of
+the isolated free theory.
+
+There is a precise algebraic comparison between these masses and the
+spectral cover. Homogenize the numerator of
+\eqref{eq:XIA2-trinionformula} to a binary quadratic:
+\begin{equation}
+ N_h(Z,W)=m_\infty^2Z^2
+       +(m_1^2-m_0^2-m_\infty^2)ZW+m_0^2W^2.
+ \label{eq:XIA2-binaryquadratic}
+\end{equation}
+The variable \([Z:W]\) is a point of \(\mathbb P^1\), with \(z=Z/W\)
+on the finite chart. The discriminant is the fixed-degree binary quadratic
+discriminant \(B^2-4AC\). Factor it in two stages:
+\begin{align}
+ \Delta
+ &=\bigl(m_1^2-m_0^2-m_\infty^2\bigr)^2
+                          -4m_0^2m_\infty^2 \label{eq:XIA2-discriminant}\\
+ &=\bigl(m_1^2-(m_0+m_\infty)^2\bigr)
+   \bigl(m_1^2-(m_0-m_\infty)^2\bigr)
+   =M_1M_2M_3M_4. \label{eq:XIA2-massfactorization}
+\end{align}
+The paired signs in the four factors multiply to plus one. A generic zero
+of one chosen mass eigenvalue coincides with a repeated root of the
+binary quadratic. This is a comparison of algebraic zero loci within the
+specified mass family. It does not determine a full BPS spectrum or fix an
+additional overall convention for physical central charges.
+
+For \((m_0,m_1,m_\infty)=(1,2,4)\), the four representatives and the
+two numerator roots are
+\begin{equation}
+ (M_1,M_2,M_3,M_4)=(7,-1,3,-5),\qquad
+ \Delta=105,\qquad z_\pm=\frac{13\pm\sqrt{105}}{32}.
+ \label{eq:XIA2-massworked}
+\end{equation}
+Both roots are distinct and away from \(0,1,\infty\); approximately they
+are \(0.0860\) and \(0.7265\). Keeping \(m_0=1,m_1=2\) and varying
+\(m_\infty=c\) gives the four massless loci in
+Figure~\ref{fig:XIA2-massslice}. At \(c=3\), for example,
+\begin{equation}
+ N(z)=(3z-1)^2,\qquad
+ (M_1,M_2,M_3,M_4)=(6,0,2,-4),\qquad
+ \dim_{\mathbb C}\ker M=2.
+ \label{eq:XIA2-collisionexample}
+\end{equation}
+The two zero-weight coordinates form one opposite pair. This supplies a
+direct free-field interpretation of a generic factor of the discriminant.
+
+\begin{figure}[htbp]
+ \centering\input{chapter-XVI.2/figures/mass_slice.tex}
+ \caption{The real slice \(m_0=1,m_1=2,m_\infty=c\) of the holomorphic
+ mass family. Each filled point sets one chosen opposite-pair mass to zero
+ and makes the binary quadratic discriminant vanish. The open point
+ \(c=4\) is the nonsingular numerical example in the text.}
+ \label{fig:XIA2-massslice}
+\end{figure}
+
+Homogenization is necessary at the boundary of this family. Set
+\(m_\infty=0\), but keep \(m_1^2\ne m_0^2\). The affine numerator has
+degree one, yet the fixed degree-two polynomial is
+\begin{equation}
+ N_h=W\bigl((m_1^2-m_0^2)Z+m_0^2W\bigr),\qquad
+ \Delta=(m_1^2-m_0^2)^2\ne0.
+ \label{eq:XIA2-infinityroot}
+\end{equation}
+One root lies at \(W=0\), that is, at infinity, and the other remains
+finite. They are distinct. Taking the discriminant of a new degree-one
+affine problem would discard the infinity root and would no longer be the
+quantity in \eqref{eq:XIA2-massfactorization}.
+
+For generic nonzero masses with two distinct numerator zeros away from the
+punctures, the double poles have even order and do not branch the cover.
+The two simple zeros do branch it. The Riemann--Hurwitz formula for the
+normalized connected double cover therefore gives
+\begin{equation}
+ 2g(\Sigma)-2=2\bigl(2g(\mathbb P^1)-2\bigr)+2
+             =-4+2=-2,\qquad g(\Sigma)=0.
+ \label{eq:XIA2-genus}
+\end{equation}
+This calculation has a smoothness hypothesis. When all masses vanish,
+\(\lambda^2=0\) is a nonreduced spectral equation, so it is not a smooth
+double cover to which the displayed genus argument applies. The eight
+chiral coordinates of the free theory still exist. Their survival is the
+concrete reason that vanishing Coulomb data cannot be read as absence of
+degrees of freedom.
+
+\begin{keybox}{Take-home message of this chapter}
+The twist cancels the curve rotation on eight real supercharges and makes
+the charged scalar a smooth one-form. Protected equations then select
+meromorphic spectral data. Fixing all regular-puncture mass squares on a
+sphere with \(n\geq3\) distinct punctures leaves \(n-3\) Coulomb coefficients. The trinion has
+none, but its assigned theory \(T_2\) contains a free trifundamental
+half-hypermultiplet with \(n_h=4\). Its three marked flavor factors and
+their moment maps provide the inputs for gluing. They sit inside the full
+\(USp(8)\) symmetry of the isolated free theory.
+\end{keybox}
+
+\section{Exercises}
+\label{sec:XIA2-exercises}
+
+For benchmark submissions, see \texttt{benchmark/PROTOCOL.md}. Include the requested written derivations and explanations.
+
+\begin{enumerate}
+ \item\label{ex:XIA2-twist}
+ \textbf{Change the twist.} Use the four spin/R rows in
+ \eqref{eq:XIA2-weighttable}, each with complex multiplicity four. Compute
+ the neutral complex dimensions for \(k=0,1,2,-1\) in
+ \(s'_k=s+kt\). For \(k=1\), calculate the two real eigenspace dimensions
+ of \(R_0\), then recover the real supersymmetry count. Submit the four
+ neutral dimensions and the two eigenspace dimensions. Explain in writing
+ why complex kernel dimension alone is insufficient, and why a periodic
+ flat torus is not a counterexample to the curved-surface count.
+
+ \item\label{ex:XIA2-five}
+ \textbf{Five fixed sources.} Put five punctures at \(0,1,2,4,\infty\).
+ Use coefficients in ascending powers of \(z\) and calculate the
+ \(5\times7\) map from \(P\) to its five double-pole coefficients.
+ Derive its rank and a basis for its kernel. Submit that matrix, its rank,
+ and two kernel vectors. Any rational basis is accepted. Explain why
+ removing the last row changes a source, and why a collision of marked
+ points is outside this linear problem.
+
+ \item\label{ex:XIA2-three}
+ \textbf{Reconstruct a different trinion.} Use masses
+ \((m_0,m_1,m_\infty)=(2,3,5)\). Determine the ascending coefficient vector
+ of the numerator and the three double-pole coefficients, including the
+ one obtained after \(w=1/z\). Compute the fixed-degree binary quadratic
+ discriminant. Explain why the repeated root at these masses does not
+ introduce a Coulomb parameter.
+
+ \item\label{ex:XIA2-reality}
+ \textbf{Reality and field counts.} Form \(E\otimes E\) and
+ \(E\otimes E\otimes E\). Submit the signs of their transpose symmetries
+ and squares, the value of \(n_h\) for a half-hyper in the latter
+ representation, and every central sign triple acting trivially. Explain
+ why the two-factor representation is not the same kind of half-hyper
+ representation and why \(q=J\overline q\) cannot be imposed on the
+ eight independent chiral coordinates of the three-factor half-hyper.
+
+ \item\label{ex:XIA2-moment}
+ \textbf{Recover a flavor action.} In the component order of this chapter,
+ use \(T=T_3^{(0)}\). Starting from \(J\), determine the coefficients of
+ \(q_1q_8,q_2q_7,q_3q_6,q_4q_5\) in \(\mu_T\). Submit these four
+ coefficients and the eight diagonal entries of the resulting linear
+ Hamiltonian vector field. Derive the Poisson-bracket relation in
+ \eqref{eq:XIA2-momentbracket} in writing, with its sign convention.
+
+ \item\label{ex:XIA2-boundary}
+ \textbf{A root goes to infinity.} Take
+ \((m_0,m_1,m_\infty)=(1,3,0)\). Compute the four paired masses, the
+ ascending affine numerator coefficients (retain its zero quadratic
+ coefficient), and the binary discriminant. Submit the finite root and
+ the number of roots at infinity counted with multiplicity. Verify the
+ linear relation among the four masses. Explain why the reduced-degree
+ affine discriminant is a different object, why the family has only three
+ mass directions, and why the all-zero mass point cannot be treated by
+ the smooth-cover genus calculation.
+\end{enumerate}
+
+\section*{Sources and scope}
+
+\noindent\textcolor{RoyalBlue}{\textbf{\S\ref{sec:XIA2-twist}.}}
+The spin/R branching, weight kernel and the fixed real space of the supplied
+symplectic reality map are representation calculations \ec{MATH}.
+The compactification of the \((2,0)\) parent with preserving defects and the
+appropriate four-dimensional limit is physical input \ec{GEO-E}.
+\textcite{Gaiotto:2009we}, arXiv:0904.2715v1, printed pp.~21--23,
+especially (2.27)--(2.30), supplies the twist and compactification setting.
+\textcite{GMTFiniteArea}, arXiv:1110.2657v1, pp.~1--4, (1.1) and footnote~2,
+distinguishes finite area from the four-dimensional limit. The argument here
+assumes compatible global lifts and does not classify the global R group.
+
+\medskip\noindent\textcolor{RoyalBlue}{\textbf{\S\ref{sec:XIA2-bundles}.}}
+The defining vector generator, bundle pullback and local ramified-coordinate
+calculation are explicit \ec{MATH}. The protected holomorphic description
+uses the additional circle/Hitchin framework, separate from the smooth
+twist: \textcite{HollandsKidwai2018}, published pp.~1717--1718,
+(1.14)--(1.15), and pp.~1726--1727, (2.4)--(2.7). The scalar twist is also
+described after (2.27)--(2.28) of \textcite{Gaiotto:2009we}. Our effective
+\(\lambda\) has mass dimension one; this does not reassign the dimension of
+the original six-dimensional scalar.
+
+\medskip\noindent\textcolor{RoyalBlue}{\textbf{\S\ref{sec:XIA2-residues}.}}
+The regular \(A_1\) defect/mass dictionary is sourced physical input
+\ec{GEO-E}: \textcite{Gaiotto:2009we}, printed pp.~14--18 and 22--23,
+(2.12)--(2.13), (2.25), (2.29)--(2.30); \textcite{HollandsKidwai2018},
+published (2.4)--(2.9). The fixed-residue interpolation, homogeneous kernel,
+partial-fraction constraints and sphere examples are derived here
+\ec{MATH}, for distinct punctures and fixed masses. They do not establish
+a complete Hitchin metric or an all-genus counting theorem.
+
+\medskip\noindent\textcolor{RoyalBlue}{\textbf{\S\ref{sec:XIA2-trinion}.}}
+The trinion/free-half-hyper identification is \ec{GEO-E}:
+\textcite{Gaiotto:2009we}, printed pp.~8--10 and p.~18, (2.21), and
+\textcite{HollandsKidwai2018}, published p.~1728. The massive differential,
+pseudoreality, scalar count, symplectic flavor algebra and center action
+are explicit consequences \ec{MATH}. The center result concerns the
+displayed local fields, not a choice of global background or line data.
+The marked \(SU(2)^3\) is a subgroup of the free \(USp(8)\) flavor group.
+
+\medskip\noindent\textcolor{RoyalBlue}{\textbf{\S\ref{sec:XIA2-masses}.}}
+The moment maps, rank-three mass map, fixed-degree binary discriminant and
+generic-cover genus are derived in the text \ec{MATH}. The mass comparison
+is consistent with \textcite{HollandsKidwai2018}, published pp.~1728--1729,
+(2.9)--(2.10). To translate that source, use
+\(\varphi_2^{\rm HK}=-\phi_2\) in its equation
+\(\lambda^2+\varphi_2^{\rm HK}=0\), and
+\(m_i^{\rm HK}=2m_i\). These anchors use the published journal pagination. Our internal
+\(E\) is a flavor invariant tensor, and
+\(\mu_T=q^TJTq/2\) uses \(J^{-1}\) as the Poisson matrix.
+The discriminant retains roots at infinity; the smooth genus calculation
+excludes the nonreduced all-massless curve. No complete BPS spectrum or
+arbitrary fourth free mass deformation is inferred.
+
+\printbibliography[heading=subbibliography]

@@ -1,0 +1,564 @@
+\chapter{Strings from M5-branes on divisors}
+\label{ch:XIB12}
+
+A brane wrapped on a compact cycle leaves a quantum field theory on its unwrapped directions. For an M5-brane wrapped on a complex surface in a Calabi--Yau threefold, those directions form a string worldsheet. The surface determines how many massless fields propagate along the string. Its intersection numbers also determine anomalies, so we can compare a direct field count with a calculation that survives the renormalization-group flow.
+
+We will carry out this comparison for one smooth wrapped M5-brane, including its universal translation and fermion modes. The hyperplane surface in the quintic provides a concrete example throughout. Changing the divisor from $H$ to a smooth $2H$ will teach us why the answer is sensitive to the geometry of one connected surface. We then introduce the modified elliptic genus and identify which further information is needed to turn an anomaly calculation into an asymptotic statement about states.
+
+The reader needs the single tensor multiplet of XVI.1, complex surfaces and adjunction, and the basic meaning of a chiral boson and a Ramond trace. We recall the characteristic classes and anomaly normalization locally. The divisor restriction used in Section XIII.2.2 is the same geometric operation, but the present surface is compact and ample. Its spectrum cannot be imported from a noncompact local surface. By the end, the reader should be able to compute the topology, integrate the tensor anomaly, count the zero modes, and follow one flux orbit without identifying these operations with a computation of the complete genus.
+
+\section{A smooth divisor becomes a string}
+\label{sec:XIB12-surface}
+
+Consider M-theory on a smooth compact projective Calabi--Yau threefold $X$ of full $SU(3)$ holonomy. Its noncompact spacetime has five dimensions. An M5-brane on a smooth connected ample divisor $P\subset X$ occupies a string in that spacetime. We write its worldvolume and the two relevant bundles as
+\begin{equation}
+ W_6=\Sigma\times P,\qquad
+ T W_6=T\Sigma\oplus TP,\qquad
+ N W_6=N_{P/X,\mathbb R}\oplus E_3.
+ \label{eq:XIB12-splitting}
+\end{equation}
+Here $E_3$ describes the three transverse noncompact directions. The complex normal line $N_{P/X}$ uses the remaining two real transverse directions. The holomorphic embedding preserves four right-moving supercharges. The resulting low-energy wrapped-string construction has $(0,4)$ supersymmetry, under the physical assumption of a suitable decoupling limit and infrared conformal theory. Energies are taken below the internal Kaluza--Klein scale.
+
+The five real scalar fields of the single tensor multiplet have a geometric interpretation in this splitting. Three translate the string in noncompact space. The other two describe motion normal to $P$ inside $X$ and therefore become sections of its normal line. Introduce the integral divisor class and its two intersection numbers,
+\begin{equation}
+ \begin{gathered}
+ p=[P]\in H^2(X,\mathbb Z),\qquad x=p|_P=c_1(N_{P/X}),\\
+ A=\int_Xp^3=\int_Px^2,\qquad B=\int_Xc_2(X)p.
+ \end{gathered}
+ \label{eq:XIB12-intersections}
+\end{equation}
+No factorial is included in $A$. The conventional MSW symbol $D$ would be $A/6$.
+
+We first compute the topology needed by the reduction. The exact tangent sequence and the vanishing of $c_1(X)$ give
+\begin{equation}
+ c(TP)=\frac{c(TX)|_P}{1+x}
+ =(1+c_2(X)|_P+\cdots)(1-x+x^2+\cdots).
+ \label{eq:XIB12-adjunction-expand}
+\end{equation}
+Comparing degrees two and four produces
+\begin{equation}
+ c_1(P)=-x,\qquad c_2(P)=c_2(X)|_P+x^2,\qquad
+ K_P=N_{P/X}.
+ \label{eq:XIB12-adjunction}
+\end{equation}
+The last equality is adjunction for the canonical bundle. It means that a holomorphic normal deformation is a holomorphic two-form on $P$.
+
+The Euler number, signature and holomorphic Euler characteristic of a smooth complex surface follow from Gauss--Bonnet, the signature theorem and Hirzebruch--Riemann--Roch. Substituting the classes just derived yields
+\begin{equation}
+ \begin{aligned}
+ e(P)&=\int_Pc_2(P)=A+B,\\
+ \sigma(P)&=\frac13\int_P\bigl(c_1(P)^2-2c_2(P)\bigr)
+ =-\frac{A+2B}{3},\\
+ \chi(\mathcal O_P)&=\frac1{12}\int_P\bigl(c_1(P)^2+c_2(P)\bigr)
+ =\frac{2A+B}{12}.
+ \end{aligned}
+ \label{eq:XIB12-surface-indices}
+\end{equation}
+These theorem inputs apply to the smooth projective surface with its complex orientation. We now need an additional vanishing statement to extract individual Hodge numbers from the indices.
+
+Weak Lefschetz identifies $H^1(P)$ with $H^1(X)$ for an ample smooth divisor in a threefold. Full $SU(3)$ holonomy implies $h^{0,1}(X)=0$. Thus
+\begin{equation}
+ h^{0,1}(P)=0,\qquad
+ \chi(\mathcal O_P)=1-h^{0,1}(P)+h^{2,0}(P),\qquad
+ p_g\equiv h^{2,0}(P)=\frac{2A+B}{12}-1.
+ \label{eq:XIB12-geometric-genus}
+\end{equation}
+This is where the hypotheses on the ambient holonomy and ampleness enter the field count. An irregular surface would have $h^{0,1}\ne0$ and a different fermion inventory.
+
+For a Kähler surface, the Kähler form and the real and imaginary parts of the holomorphic two-forms are selfdual. Primitive real $(1,1)$ forms are antiselfdual. Consequently
+\begin{equation}
+ b_2^+=1+2p_g=\frac{2A+B}{6}-1,\qquad
+ b_2^-=h^{1,1}-1=\frac{4A+5B}{6}-1.
+ \label{eq:XIB12-betti}
+\end{equation}
+The second expression can be obtained without any further Hodge calculation. Since $b_1=b_3=0$, $e(P)=2+b_2^++b_2^-$; inserting the first expression gives the second. Equivalently $b_2^\pm=(e-2\pm\sigma)/2$. Their difference recovers the signature in \eqref{eq:XIB12-surface-indices}.
+
+A normal deformation is counted by $h^0(N_{P/X})=h^0(K_P)=p_g$. Each complex deformation gives two real nonchiral scalar fields. Hence the scalar fields apart from the tensor reduction are
+\begin{equation}
+ n_{\mathrm{def}}=2p_g=\frac{2A+B}{6}-2,\qquad
+ n_{\mathrm{ordinary}}=2p_g+3.
+ \label{eq:XIB12-deformations}
+\end{equation}
+The equality also follows from the linear system of divisors. In the sequence
+\begin{equation}
+ 0\longrightarrow\mathcal O_X\longrightarrow\mathcal O_X(P)
+ \longrightarrow N_{P/X}\longrightarrow0,
+ \qquad h^0(N_{P/X})=h^0(\mathcal O_X(P))-1,
+ \label{eq:XIB12-linear-system}
+\end{equation}
+we used $H^1(X,\mathcal O_X)=0$. Kodaira vanishing for the ample line bundle on $X$, together with threefold Riemann--Roch, gives $h^0(\mathcal O_X(P))=A/6+B/12$. Thus the deformation count agrees with the surface index.
+
+The tensor field provides the chiral scalar fields. Expanding its two-form potential in harmonic two-forms on $P$ gives
+\begin{equation}
+ B_2(\sigma,y)=\sum_{i=1}^{b_2(P)}\phi_i(\sigma)\omega_i(y)+\cdots,
+ \qquad *_P\omega_i=\epsilon_i\omega_i,\quad \epsilon_i=\pm1.
+ \label{eq:XIB12-tensor-reduction}
+\end{equation}
+The six-dimensional selfduality equation relates the derivative of $\phi_i$ to its worldsheet dual. We call the supersymmetric side right-moving, so $\epsilon_i=+1$ gives a right chiral boson and $\epsilon_i=-1$ gives a left chiral boson. This fixes the chirality convention for the entire chapter.
+
+\begin{figure}[tb]
+ \centering\input{chapter-XVII.12/figures/zero_modes.tex}
+ \caption{Reduction of one wrapped tensor multiplet. The two internal normal directions become $p_g$ complex surface deformations, while $E_3$ gives three translations. Harmonic two-forms split the tensor scalars by their Hodge-star eigenvalue. The right-moving fermion count uses $h^{0,1}(P)=0$.}
+ \label{fig:XIB12-zero-modes}
+\end{figure}
+
+For the quintic hyperplane surface, $A=5$ and $B=50$. The above steps give
+\begin{equation}
+ \chi(\mathcal O_P)=5,\quad p_g=4,\quad
+ n_{\mathrm{def}}=8,\quad b_2^+=9,\quad b_2^-=44.
+ \label{eq:XIB12-H-first}
+\end{equation}
+The tensor therefore gives nine right chiral bosons and forty-four left chiral bosons. Three translations and eight real deformations contribute on both sides. We will derive $A$ and $B$ directly from the quintic in Section~\ref{sec:XIB12-quintic}; first we compute the anomaly without resolving any individual mode.
+
+\section{Integrating the M5 anomaly}
+\label{sec:XIB12-anomaly}
+
+An anomaly polynomial records the response to background transformations. For a chiral theory it contains products of background curvatures whose descent gives the anomalous variation. Compactification on $P$ integrates the six-dimensional eight-form to a worldsheet four-form. The mixed terms are essential because the retained term must contain four internal form degrees and four external form degrees.
+
+For one full M5 tensor multiplet the input polynomial is
+\begin{equation}
+ I_8=\frac1{48}\left[p_2(N)-p_2(T)
+ +\frac14\bigl(p_1(T)-p_1(N)\bigr)^2\right].
+ \label{eq:XIB12-I8}
+\end{equation}
+Here $T=TW_6$ and $N=NW_6$. These are integral Pontryagin classes. This worldvolume polynomial is different from the similarly named bulk curvature coupling. In particular we retain the single tensor multiplet in full; a center subtraction for a nonabelian stack would erase the very field system being reduced.
+
+To perform the integral, abbreviate the formal four-forms by
+\begin{equation}
+ t=p_1(T\Sigma),\qquad a=p_1(TP)=-x^2-2c,\qquad
+ r=p_1(E_3),\qquad c=c_2(X)|_P.
+ \label{eq:XIB12-anomaly-symbols}
+\end{equation}
+The class $t$ is an external background class in the anomaly calculation, even though a literal four-form vanishes on a two-dimensional manifold. Anomaly polynomials use the corresponding formal curvature expressions before descent. The classes $a,x^2,c$ carry internal degree four. Multiplicativity of the total Pontryagin class gives
+\begin{equation}
+ \begin{aligned}
+ p_1(T)&=t+a,&[p_2(T)]_{4,4}&=ta,\\
+ p_1(N)&=x^2+r,&[p_2(N)]_{4,4}&=x^2r.
+ \end{aligned}
+ \label{eq:XIB12-pontryagin-sum}
+\end{equation}
+The notation $[\ ]_{4,4}$ specifies internal degree four and external degree four. Purely internal degree-eight terms integrate to zero on the real four-manifold $P$. Purely external terms have no internal volume degree and also do not contribute.
+
+The square in \eqref{eq:XIB12-I8} has its own mixed term. It is useful to extract it before substituting the surface classes,
+\begin{equation}
+ \left[\frac14\bigl((a-x^2)+(t-r)\bigr)^2\right]_{4,4}
+ =\frac12(a-x^2)(t-r).
+ \label{eq:XIB12-square-mixed}
+\end{equation}
+The factor two comes from the cross term; its omission would change both anomalies. Together the three retained terms give
+\begin{equation}
+ 48[I_8]_{4,4}=x^2r-ta+\frac12(a-x^2)(t-r).
+ \label{eq:XIB12-mixed-unsimplified}
+\end{equation}
+We can now do the algebra in two visible steps. Since $a=-x^2-2c$,
+\begin{equation}
+ \begin{aligned}
+ -ta+\tfrac12(a-x^2)t&=\tfrac12(-a-x^2)t=ct,\\
+ x^2r-\tfrac12(a-x^2)r&=\tfrac12(3x^2-a)r=(2x^2+c)r.
+ \end{aligned}
+ \label{eq:XIB12-mixed-simplification}
+\end{equation}
+Integration therefore depends only on $A$ and $B$,
+\begin{equation}
+ I_4=\int_PI_8=\frac{B}{48}t+
+ \left(\frac{A}{24}+\frac{B}{48}\right)r.
+ \label{eq:XIB12-I4-r}
+\end{equation}
+The cancellation of the $A$ term multiplying $t$ is meaningful. The cubic intersection enters the R anomaly, while the gravitational anomaly is linear in the ambient $c_2$ pairing.
+
+\begin{figure}[tb]
+ \centering\input{chapter-XVII.12/figures/bidegrees.tex}
+ \caption{Terms retained by fiber integration. Every displayed product lies at internal degree four and external degree four. The pure degree-eight parts of the square lie outside this cell. The $x^2r$ term originates in $p_2(N)$ and cannot be dropped.}
+ \label{fig:XIB12-bidegrees}
+\end{figure}
+
+To translate $r$ to an $SU(2)$ class, let the fundamental representation have formal Chern roots $\pm z$. The associated oriented rank-three bundle has complex weights $0,\pm2z$. Thus
+\begin{equation}
+ c_2(R)=-z^2,\qquad p_1(E_3)=(2z)^2=-4c_2(R),
+ \qquad
+ I_4=\frac{B}{48}p_1(T\Sigma)
+ -\left(\frac A6+\frac B{12}\right)c_2(R).
+ \label{eq:XIB12-I4}
+\end{equation}
+The four in this conversion follows from the adjoint weight. Replacing it by one would divide the inferred R level by four.
+
+Our chirality convention is fixed by writing the worldsheet anomaly as
+\begin{equation}
+ I_4=\frac{c_L-c_R}{24}p_1(T\Sigma)-k_Rc_2(R).
+ \label{eq:XIB12-I4-convention}
+\end{equation}
+For example, a complex right-moving Weyl fermion contributes $-p_1/24$ from $\widehat A$, consistent with $c_R=1$. For an $SU(2)$ fundamental, $\operatorname{ch}_2=-c_2(R)$ fixes the displayed gauge sign. These checks choose the whole polynomial's convention; reversing chirality reverses the anomaly as a whole.
+
+The hyperplane values provide a numerical check on every coefficient,
+\begin{equation}
+ I_4(H)=\frac{25}{24}t+\frac54r
+ =\frac{25}{24}p_1(T\Sigma)-5c_2(R).
+ \label{eq:XIB12-H-anomaly}
+\end{equation}
+If $p_2(N)$ were deleted from \eqref{eq:XIB12-I8}, the error would be $-Ar/48$. For $H$ the coefficient of $r$ would be $55/48$ instead of $60/48$, and the inferred level would be $55/12$ instead of $5$. The surface topology has not changed, so the mismatch diagnoses an error in the reduction, rather than a new choice of physical sector.
+
+\section{Two ways to compute the central charges}
+\label{sec:XIB12-charges}
+
+The integrated anomaly measures two protected coefficients. Translating the R anomaly into a central charge also needs supersymmetry and an infrared identification. Suppose that the wrapped theory reaches a $(0,4)$ conformal theory and the transverse $SU(2)$ is its superconformal R symmetry. The small $(0,4)$ algebra then gives
+\begin{equation}
+ k_R=\frac{2A+B}{12},\qquad c_R=6k_R=A+\frac B2,
+ \qquad c_L-c_R=\frac B2.
+ \label{eq:XIB12-Rlevel}
+\end{equation}
+It follows that
+\begin{equation}
+ c_L=A+B,\qquad c_R=A+\frac B2.
+ \label{eq:XIB12-central}
+\end{equation}
+The anomaly coefficient itself is defined without an assumption about the infrared fixed point. The extra identification in the preceding paragraph is needed precisely at the step $c_R=6k_R$.
+
+We can compare this answer with the massless fields. Each ordinary real boson contributes one unit on each side; a real chiral boson contributes one on its own side; a real chiral fermion contributes one-half. The twisted fermion zero modes of the wrapped tensor multiplet are counted by the surface Dolbeault groups,
+\begin{equation}
+ n_F^R=4\bigl(h^{0,0}+h^{2,0}\bigr)=4(p_g+1),
+ \qquad n_F^L=4h^{0,1}=0.
+ \label{eq:XIB12-fermions}
+\end{equation}
+The tensor and scalar reductions of Section~\ref{sec:XIB12-surface} give
+\begin{equation}
+ n_B^L=2p_g+3+b_2^-,\qquad
+ n_B^R=2p_g+3+b_2^+.
+ \label{eq:XIB12-bosons}
+\end{equation}
+This decomposition makes the three translations explicit. They are physical massless fields even when an infinite spatial volume is later removed from a partition function.
+
+Inserting $p_g=(2A+B)/12-1$ in the left count gives
+\begin{equation}
+ n_B^L=\left(\frac{2A+B}{6}-2\right)+3
+ +\left(\frac{4A+5B}{6}-1\right)=A+B.
+ \label{eq:XIB12-left-count}
+\end{equation}
+The constants cancel, rather than being discarded. The right-moving count and fermion contribution are
+\begin{equation}
+ n_B^R=4(p_g+1)=\frac{2A+B}{3},\qquad
+ \frac12n_F^R=2(p_g+1)=\frac{2A+B}{6}.
+ \label{eq:XIB12-right-count}
+\end{equation}
+Consequently the massless inventory reproduces both central charges,
+\begin{equation}
+ c_L=n_B^L+\tfrac12n_F^L=A+B,\qquad
+ c_R=n_B^R+\tfrac12n_F^R=A+\tfrac B2.
+ \label{eq:XIB12-inventory-central}
+\end{equation}
+The equality compares two calculations with the same wrapped-brane premises. It explains the topological answer at the level of fields, without establishing a second independent construction of the full conformal theory.
+
+For $P=H$, one can see every summand numerically,
+\begin{equation}
+ (n_B^L,n_B^R,n_F^L,n_F^R)
+ =(8+3+44,\ 8+3+9,\ 0,\ 20)=(55,20,0,20),
+ \qquad(c_L,c_R)=(55,30).
+ \label{eq:XIB12-H-inventory}
+\end{equation}
+The right-moving fermions account for the difference between twenty bosons and thirty units of $c_R$. Swapping the tensor chiralities or dropping the translations would fail this comparison in a different way.
+
+\begin{figure}[tb]
+ \centering\input{chapter-XVII.12/figures/charges.tex}
+ \caption{Two computations of the central charges. Surface topology determines the massless field inventory. The fiber integral determines the gravitational anomaly and $SU(2)$ level. The second branch needs the displayed infrared R-symmetry assumption before it determines $c_R$. Both branches refer to one full wrapped M5-brane.}
+ \label{fig:XIB12-charges}
+\end{figure}
+
+A universal set of local oscillators accompanies the string. It consists of the three translation bosons, one right chiral tensor boson and four real right-moving goldstinos. Its central-charge contribution is
+\begin{equation}
+ (c_L,c_R)_{\mathrm{univ}}=(3,3+1+4/2)=(3,6).
+ \label{eq:XIB12-universal}
+\end{equation}
+The chiral tensor boson has no left partner in this contribution. Removing a nonchiral four-boson hypermultiplet would instead subtract $(4,6)$ and give the wrong left count. Subtracting the stated local oscillators produces
+\begin{equation}
+ (c_L,c_R)_{\mathrm{remainder}}=(A+B-3,A+B/2-6),
+ \qquad H\ \longmapsto\ (52,24).
+ \label{eq:XIB12-remainder}
+\end{equation}
+We call this an oscillator remainder. A decomposition of a local inventory does not by itself factor the full Hilbert space or its charge lattice. In particular the distinguished selfdual tensor direction can be coupled to other directions by lattice identifications. Equations~\eqref{eq:XIB12-central} and \eqref{eq:XIB12-H-inventory} continue to denote the full theory, including these universal modes.
+
+There is a useful link with the linear system already counted. Since $k_R=\chi(\mathcal O_P)=p_g+1$, the number of right-moving bosons is $4k_R$ and that of right-moving real fermions is also $4k_R$. Their combined central charge is $6k_R$. This explains how the scalar, tensor and fermion modes assemble into the $(0,4)$ counting while leaving the left chiral excess measured by $B/2$.
+
+\section{The quintic and its first two divisor degrees}
+\label{sec:XIB12-quintic}
+
+We now generate the topological inputs from an explicit complete intersection. Let $X$ be a smooth degree-five hypersurface in $\mathbb{CP}^4$, and let $H$ denote the restricted hyperplane class. The ambient Euler sequence and the hypersurface normal sequence give
+\begin{equation}
+ c(T\mathbb{CP}^4)=(1+H)^5,\qquad
+ 0\longrightarrow TX\longrightarrow T\mathbb{CP}^4|_X
+ \longrightarrow\mathcal O_X(5)\longrightarrow0.
+ \label{eq:XIB12-quintic-sequence}
+\end{equation}
+Multiplying by $(1+5H)^{-1}$ through degree six yields
+\begin{equation}
+ \begin{aligned}
+ c(TX)&=(1+5H+10H^2+10H^3+\cdots)
+ (1-5H+25H^2-125H^3+\cdots)\\
+ &=1+10H^2-40H^3,\qquad \int_XH^3=5.
+ \end{aligned}
+ \label{eq:XIB12-quintic-chern}
+\end{equation}
+For example, the cubic coefficient is $10-50+125-125=-40$. We therefore find $c_1(X)=0$ and $e(X)=\int_Xc_3(X)=-200$. The two intersection inputs for a divisor in $|nH|$ follow immediately,
+\begin{equation}
+ p=nH,\qquad A_n=5n^3,\qquad B_n=50n.
+ \label{eq:XIB12-nH-intersections}
+\end{equation}
+We choose a smooth connected member of this linear system for every positive degree considered below. A generic member has this property; an arbitrary singular polynomial does not satisfy the assumptions of the reduction.
+
+For $n=1$, the surface can also be viewed as a smooth quintic in $\mathbb{CP}^3$. Writing $h=H|_P$, its own normal sequence gives a separate surface computation,
+\begin{equation}
+ c(TP)=\frac{(1+h)^4}{1+5h}
+ =1+(4-5)h+(6-20+25)h^2
+ =1-h+11h^2,\qquad\int_Ph^2=5.
+ \label{eq:XIB12-H-chern}
+\end{equation}
+Thus $e(P)=55$ and $\sigma(P)=5(1-22)/3=-35$. The holomorphic Euler characteristic is $5(1+11)/12=5$. Using $h^{0,1}=0$ and $e=2+2p_g+h^{1,1}$, we obtain
+\begin{equation}
+ (p_g,h^{1,1},b_2^+,b_2^-)=(4,45,9,44),\qquad
+ b_2=53.
+ \label{eq:XIB12-H-hodge}
+\end{equation}
+This supplies the topology used in the earlier example. In particular the rank-one ambient class $h$ is only one direction in a rank-fifty-three surface lattice.
+
+The deformation count has an elementary polynomial interpretation. A hyperplane in $\mathbb{CP}^4$ is specified by five coefficients, modulo overall scaling. Its projective parameter space has complex dimension four,
+\begin{equation}
+ h^0(X,\mathcal O_X(H))=5,\qquad
+ \dim_{\mathbb C}|H|=5-1=4=p_g(H).
+ \label{eq:XIB12-H-sections}
+\end{equation}
+This agrees with the four complex normal deformations. It is a useful independent way to see why the eight real deformation fields must be retained.
+
+Now replace $P$ by a smooth quadratic section $P_2\in|2H|$. It is a complete intersection of degrees five and two in $\mathbb{CP}^4$. The Chern-class expansion changes to
+\begin{equation}
+ c(TP_2)=\frac{(1+h)^5}{(1+5h)(1+2h)}
+ =(1+10h^2+\cdots)(1-2h+4h^2+\cdots)
+ =1-2h+14h^2.
+ \label{eq:XIB12-2H-chern}
+\end{equation}
+Since $\int_{P_2}h^2=10$, this gives
+\begin{equation}
+ e(P_2)=140,\quad \sigma(P_2)=\frac{10}{3}(4-28)=-80,
+ \quad \chi(\mathcal O_{P_2})=\frac{10}{12}(4+14)=15.
+ \label{eq:XIB12-2H-indices}
+\end{equation}
+The Hodge and mode counts follow with the same steps as before,
+\begin{equation}
+ \begin{aligned}
+ (p_g,h^{1,1},b_2^+,b_2^-)&=(14,110,29,109),\\
+ (n_B^L,n_B^R,n_F^R)&=(28+3+109,28+3+29,60)=(140,60,60),\\
+ (c_L,c_R)&=(140,90).
+ \end{aligned}
+ \label{eq:XIB12-2H-modes}
+\end{equation}
+There are fifteen independent quadrics in five homogeneous coordinates, so the projective linear system has dimension fourteen, again agreeing with $p_g$. The anomaly comparison also gives $k_R=15$ and $c_L-c_R=50$.
+
+\begin{figure}[tb]
+ \centering\input{chapter-XVII.12/figures/divisors.tex}
+ \caption{A smooth divisor is a member of a projective linear system. For $H$, five linear coefficients modulo scale give four complex deformations; for $2H$, fifteen quadratic coefficients modulo scale give fourteen. The corresponding surface and central-charge numbers change through both the cubic and linear intersection terms.}
+ \label{fig:XIB12-divisors}
+\end{figure}
+
+The exact sequence of the quintic hypersurface explains the section count at higher degree,
+\begin{equation}
+ 0\longrightarrow\mathcal O_{\mathbb{CP}^4}(n-5)
+ \xrightarrow{\ \cdot F_5\ }\mathcal O_{\mathbb{CP}^4}(n)
+ \longrightarrow\mathcal O_X(n)\longrightarrow0.
+ \label{eq:XIB12-section-sequence}
+\end{equation}
+For $n>0$, the resulting dimension is
+\begin{equation}
+ h^0(X,\mathcal O_X(nH))=
+ \binom{n+4}{4}-\begin{cases}\binom{n-1}{4},&n\geq5,\\0,&1\leq n<5\end{cases}
+ =\frac{5n^3+25n}{6}.
+ \label{eq:XIB12-hilbert}
+\end{equation}
+At $n=5$, the defining quintic itself becomes a relation among the degree-five polynomials. Thus $h^0=126-1=125$, rather than $126$. The final cubic is also $\chi(\mathcal O_P)=(2A_n+B_n)/12$, as required by \eqref{eq:XIB12-linear-system}.
+
+The change from $H$ to $2H$ is not multiplication of a Hilbert space by two. A single smooth surface in class $2H$ has cubic intersection $A_2=40$, whereas twice the numerical contribution of $H$ has cubic term $10$. Explicitly,
+\begin{equation}
+ (c_L,c_R)_{\text{smooth }2H}=(140,90),\qquad
+ 2(c_L,c_R)_H=(110,60).
+ \label{eq:XIB12-connected-comparison}
+\end{equation}
+The latter is an additive comparison for separate wrapped objects, not the spectrum of the smooth quadratic divisor. A reducible representative such as a union of hyperplanes has intersection regions and lies outside the smooth calculation. Smoothing changes the deformation and tensor modes. The $n^3$ term measures this geometry, while the ambient $c_2$ pairing scales only linearly with $n$.
+
+\section{The modified genus, spectral flow and the Cardy window}
+\label{sec:XIB12-trace}
+
+The central charges constrain a conformal theory but do not determine its protected spectrum. To see the missing information, start with the right-moving goldstino zero modes. Four real zero modes form two fermionic creation operators. Their quartet has fermion-number offsets $0,1,1,2$, so an ordinary signed trace vanishes,
+\begin{equation}
+ \operatorname{Tr}_{\mathrm{quartet}}(-1)^F=1-2+1=0,
+ \qquad
+ \operatorname{Tr}_{\mathrm{quartet}}\frac{F^2}{2}(-1)^F
+ =0-\frac12-\frac12+2=1.
+ \label{eq:XIB12-quartet}
+\end{equation}
+The same result follows from $Z_0(s)=(1-e^s)^2$ by taking $Z_0''(0)/2$. A common offset in $F$ does not change the second derivative at zero, apart from the overall parity convention. This finite calculation explains the quadratic insertion, rather than evaluating the trace over all excited states.
+
+Let $J_R^3$ be the Cartan generator of the transverse $SU(2)$, identified with the superconformal R symmetry under the assumption above. The operators $Q_A$ measure ambient charges, and $y^A$ are their chemical potentials. The operators $L_0$ and $\bar L_0$ are the left and right Virasoro zero modes, and $\operatorname{Tr}_R$ denotes the trace over the Ramond Hilbert space. With $q=e^{2\pi i\tau}$ and $\bar q=e^{-2\pi i\bar\tau}$, the modified trace is formally
+\begin{equation}
+ Z_P(\tau,\bar\tau,y)=\operatorname{Tr}_{R}
+ \left[\frac{F^2}{2}(-1)^F
+ q^{L_0-c_L/24}\bar q^{\bar L_0-c_R/24}
+ e^{2\pi i y\cdot Q}\right],\qquad F=2J_R^3+p\cdot Q.
+ \label{eq:XIB12-modified-trace}
+\end{equation}
+We divide out the infinite volume of the three translational coordinates and specify zero translational momentum in oscillator expressions. Their oscillators still contribute to the full central charges. The trace is a protected, signed quantity in the smooth single-string MSW sector. Its relation to a complete four-dimensional multicenter spectrum would need additional physical information.
+
+We need to distinguish the surface flux lattice from the ambient charges visible to the lower-dimensional gauge fields. Choose an integral ambient basis $\omega_A$ and write $p=p^A\omega_A$. Thus $p\cdot Q=p^A Q_A$ and $p\cdot\kappa p=p^A\kappa_{AB}p^B$. The eigenvalues of $Q_A$ are $q_A$, and the intersection form and flux charges are
+\begin{equation}
+ \kappa_{AB}=\int_Xp\,\omega_A\omega_B
+ =\int_P\omega_A|_P\,\omega_B|_P,\qquad
+ q_A=\int_P\omega_A|_P\, f.
+ \label{eq:XIB12-charge-lattice}
+\end{equation}
+We work on the free, nondegenerate ambient lattice. The full free $H^2(P,\mathbb Z)$ contains more directions. On the quintic hyperplane its rank is $53$ and its signature is $(9,44)$, while the ambient form has rank one with $\kappa=5$. Thus ambient theta sectors do not replace the tensor's entire flux lattice.
+
+The flux obeys a characteristic shift. In the convention adopted here,
+\begin{equation}
+ f\in H^2(P,\mathbb Z)+\frac{x}{2},\qquad
+ q_0=-\frac{e(P)}{24}-\frac12\int_Pf^2
+ \quad\text{for the pure-flux representative}.
+ \label{eq:XIB12-flux-shift}
+\end{equation}
+For the quintic $H$ example, $x=h$. Taking $f=h/2$ gives the explicit charges
+\begin{equation}
+ q=\int_Ph\frac h2=\frac52,\qquad
+ q_0=-\frac{55}{24}-\frac12\frac54=-\frac{35}{12}.
+ \label{eq:XIB12-half-flux}
+\end{equation}
+The sign of $q_0$ is the MSW charge convention used here. A source calling an oppositely signed quantity a D0 number must first translate that sign before its excitation formula is compared with ours.
+
+An integral ambient flux shift $f\mapsto f+\lambda^A\omega_A|_P$ acts by spectral flow,
+\begin{equation}
+ q'_A=q_A+\kappa_{AB}\lambda^B,\qquad
+ q'_0=q_0-\lambda^Aq_A-\frac12\kappa_{AB}\lambda^A\lambda^B.
+ \label{eq:XIB12-flow}
+\end{equation}
+The first formula is linear in the flux; the second follows by expanding its square. Its invariant is
+\begin{equation}
+ \widehat q_0=q_0+\frac12q_A(\kappa^{-1})^{AB}q_B.
+ \label{eq:XIB12-invariant}
+\end{equation}
+Indeed direct substitution gives the cancellation
+\begin{equation}
+ \widehat q'_0-\widehat q_0
+ =-\lambda\cdot q-\tfrac12\lambda\cdot\kappa\lambda
+ +\tfrac12\left(2\lambda\cdot q+\lambda\cdot\kappa\lambda\right)=0.
+ \label{eq:XIB12-flow-cancellation}
+\end{equation}
+For the half-flux example,
+\begin{equation}
+ \left(\frac52,-\frac{35}{12}\right)
+ \xrightarrow{\lambda=1}
+ \left(\frac{15}{2},-\frac{95}{12}\right),\qquad
+ \widehat q_0=-\frac{35}{12}+\frac{(5/2)^2}{10}=-\frac{55}{24}.
+ \label{eq:XIB12-flow-example}
+\end{equation}
+The negative invariant labels a polar vacuum representative, not a positive excitation to which a high-energy estimate can be applied.
+
+The ambient-flux family has $q=5(k+1/2)$ with $k\in\mathbb Z$. The combined ambient charge cosets can be written
+\begin{equation}
+ q=5\left(k+\frac12\right)+\delta,\qquad
+ k\in\mathbb Z,\quad\delta=0,1,2,3,4.
+ \label{eq:XIB12-five-sectors}
+\end{equation}
+Spectral flow changes $k$ and preserves $\delta$. The five labels reflect the discriminant group of $\kappa=5$, not five tensor fields. General surface fluxes and their ambient projections require the full lattice description; the pure ambient family alone occupies $\delta=0$.
+
+For the charged right-energy formula, impose a further geometric condition that has not been needed for anomalies. The restricted Kähler class is proportional to $x=p|_P$. More generally, the projection of an ambient charge onto a positive Kähler direction $j$ has squared energy
+\begin{equation}
+ E_R(j)=\frac{(j\cdot q)^2}{2\,j\cdot\kappa j}.
+ \label{eq:XIB12-projection-energy}
+\end{equation}
+When $j$ is proportional to $p$, $p\cdot\kappa p=A$ and the sourced charged BPS condition becomes
+\begin{equation}
+ \bar L_0-\frac{c_R}{24}=\frac{(p\cdot Q)^2}{2A}.
+ \label{eq:XIB12-charged-bound}
+\end{equation}
+The rank-one quintic examples satisfy this alignment automatically. On $H$, the right-energy factor of a charge-$q$ term is therefore
+\begin{equation}
+ \bar q^{q^2/10}e^{2\pi i yq},\qquad
+ q=5(k+1/2)+\delta.
+ \label{eq:XIB12-theta-factor}
+\end{equation}
+Summing these Gaussian charge factors along the flow orbit is the origin of the theta functions. Their characteristics, other lattice directions and left-moving coefficient functions belong to the full protected-trace construction. The Gaussian alone does not determine those coefficients or imply a product decomposition of the theory. A charged state need not have zero right-moving energy after vacuum subtraction, so this theta presentation retains $\bar\tau$ dependence.
+
+The alignment condition changes an actual number when more than one Kähler direction is available. As a projection calculation, take
+\begin{equation}
+ \kappa=\begin{pmatrix}3&6\\6&3\end{pmatrix},\quad
+ p=\binom11,\quad q=\frac12\kappa p=\binom{9/2}{9/2}.
+ \label{eq:XIB12-bicubic-example}
+\end{equation}
+Then $E_R(p)=81/36=9/4$, whereas $j=(1,2)$ gives $E_R(j)=(27/2)^2/78=243/104$. This example concerns the projection, without asserting occupation of any proposed BPS state. It shows why \eqref{eq:XIB12-charged-bound} cannot be used unchanged at an arbitrary Kähler direction. The topological anomaly calculation is independent of this choice.
+
+\begin{figure}[tb]
+ \centering\input{chapter-XVII.12/figures/flow_regime.tex}
+ \caption{The upper row shows one spectral-flow orbit for the quintic half-flux representative. The invariant remains $-55/24$ while both charges change. The lower row distinguishes this polar representative from the positive left excitation $n$ used in an asymptotic saddle. The displayed hierarchy is a regime condition, not a state-count formula at finite charge.}
+ \label{fig:XIB12-flow-regime}
+\end{figure}
+
+We finish by deriving the conditional Cardy estimate. Let $n>0$ denote the available left oscillator excitation after the appropriate charge and vacuum subtraction in a fixed sector. Suppose first that modular and infrared assumptions give a high-temperature canonical function with
+\begin{equation}
+ \log Z(\beta)\simeq\frac{\pi^2c_L}{6\beta},\qquad
+ d(n)\sim\int d\beta\,\exp\left[\beta n+\frac{\pi^2c_L}{6\beta}\right].
+ \label{eq:XIB12-laplace}
+\end{equation}
+The stationary point of the exponent satisfies
+\begin{equation}
+ 0=n-\frac{\pi^2c_L}{6\beta_*^2},\qquad
+ \beta_*=\pi\sqrt{\frac{c_L}{6n}},\qquad
+ S_*=2\pi\sqrt{\frac{c_Ln}{6}}.
+ \label{eq:XIB12-cardy-saddle}
+\end{equation}
+The approximation demands that the saddle sample the assumed high-temperature regime. A conservative sufficient asymptotic condition at fixed geometry is
+\begin{equation}
+ \frac{n}{c_L}\longrightarrow\infty.
+ \label{eq:XIB12-cardy-window}
+\end{equation}
+For a signed index, one must further determine the dominant polar contribution and its effective central charge, and establish that leading terms do not cancel. The trace insertion and anomaly coefficients alone establish none of those ingredients. The saddle above is thus a conditional asymptotic derivation, rather than an evaluation of the modified genus.
+
+The change of divisor makes the scale issue concrete. As a numerical hierarchy test, demand $n/c_L\geq100$. Then
+\begin{equation}
+ \frac{5500}{c_L(H)}=100,\qquad
+ \frac{5500}{c_L(2H)}=\frac{275}{7}<100,\qquad
+ \frac{14000}{c_L(2H)}=100.
+ \label{eq:XIB12-hierarchy-example}
+\end{equation}
+For the first and third ratios the formal saddle is $\beta_*=\pi/\sqrt{600}$. At the first excitation of $H$, it would instead be $\pi\sqrt{55/6}$, outside a high-temperature approximation. The chosen value $100$ only illustrates a scale separation. It neither certifies finite-charge growth nor supplies the missing polar coefficients. The explicit geometry has given two central charges, a charge orbit and a trace structure; an exact spectrum requires further dynamical or enumerative input.
+
+\section*{Take-home message}
+
+One smooth connected ample divisor of a compact full-$SU(3)$ Calabi--Yau threefold supplies a wrapped single-M5 string whose topology fixes the integrated tensor anomaly. With the stated infrared R-symmetry assumption, the full central charges are $c_L=P^3+c_2(X)P$ and $c_R=P^3+\tfrac12c_2(X)P$. Direct zero modes reproduce them, including the universal $(3,6)$ oscillators. A smooth quintic hyperplane gives $(55,30)$; a smooth quadratic divisor gives $(140,90)$. The modified trace, shifted charge sectors and conditional Cardy saddle organize the next spectral questions, while keeping the full surface lattice and the charge-dependent right energy visible.
+
+\section*{Exercises}
+\label{sec:XIB12-exercises}
+\begin{enumerate}
+ \item Starting from adjunction, derive $e$, $\sigma$, $\chi(\mathcal O_P)$ and $b_2^\pm$ for $h^{0,1}=0$. Evaluate them at $A=40,B=100$. As a separate check, take an irregular surface with $h^{0,1}=1,p_g=1,h^{1,1}=4$ and find its actual Euler number and the value incorrectly inferred by setting $h^{0,1}=0$. Explain which geometric hypotheses justified that vanishing in our construction.
+ \item Reproduce the internal-degree-four, external-degree-four part of $I_8$. At $A=5,B=50$, submit the coefficients of $t$ and $r$ in $I_4$ and the coefficient of $r$ after deleting $p_2(N)$. Derive the symbolic error and explain why a purely internal $p_2(TP)$ cannot contribute to this integral.
+ \item Give the full boson and fermion counts for $H$, its two central charges, the universal oscillator contribution and the oscillator remainder. Explain why the universal tensor boson is chiral and why these subtractions alone do not factor the full Hilbert space.
+ \item Derive the complete-intersection Chern classes of a smooth $2H$ surface. Submit $\chi(\mathcal O)$, $p_g$, $h^{1,1}$ and both central charges. Also find $h^0(\mathcal O_X(5H))$ from the hypersurface exact sequence. Explain the degree-five relation and why a smooth $2H$ surface differs from two independent wrapped hyperplanes.
+ \item Starting with $(q,q_0)=(5/2,-35/12)$ and $\kappa=5$, compute both charges for $\lambda=-1$ and $\lambda=1$ and their invariant. Derive its invariance for arbitrary ambient $\lambda$. Explain the half-flux shift, the five residue labels and the distinction between the ambient lattice rank and $b_2(P)$.
+ \item Compute the ordinary and modified quartet traces. Derive the inverse-Laplace saddle and evaluate $\beta_*$ at $c_L=55,n=5500$. Submit the ratios $n/c_L$ for $H$ and $2H$ at $n=5500$, and the excitation on $2H$ needed to attain ratio $100$. Explain what a signed index needs in addition to modularity before its leading growth can be inferred from this saddle.
+\end{enumerate}
+For benchmark submissions, see \texttt{benchmark/PROTOCOL.md}. Include the derivations, geometric arguments and physical interpretations.
+
+\begingroup
+\small
+\section*{Sources and scope}
+\label{sec:XIB12-sources}
+
+\noindent\textcolor{RoyalBlue}{\textbf{Section 12.1.}}
+The smooth single-M5 wrapped-string interpretation is \ec{GEO-E}, with decoupling and infrared-CFT assumptions, following \cite[arXiv v1, pp.~5--6, \S3]{Maldacena:1997de} and \cite[arXiv v1, pp.~3--4, \S2.1]{Gaiotto:2006wm}. Adjunction, surface indices, weak Lefschetz and the ample line-bundle vanishing are \ec{MATH} theorem inputs under their stated hypotheses. Their explicit local consequences, including $h^{0,1}=0$, the Hodge numbers and section counts, are derived here. No irregular or singular-divisor spectrum is inferred.
+
+\medskip\noindent\textcolor{RoyalBlue}{\textbf{Section 12.2.}}
+The single-tensor polynomial is the input of \cite[arXiv v1, eq.~(2.6)]{Harvey:1998bx}. The bidegree expansion and fiber integral are explicit \ec{ANOM} calculations, compared with its eq.~(2.11). The calculation uses integral characteristic classes, $p_1(E_3)=-4c_2(R)$, right-moving supersymmetry and the full single-tensor polynomial displayed above. The result concerns the displayed gravitational and R backgrounds; it does not compute global anomalies.
+
+\medskip\noindent\textcolor{RoyalBlue}{\textbf{Section 12.3.}}
+The two central charges are \ec{ANOM}, using $c_R=6k_R$ conditional on the transverse $SU(2)$ being the infrared superconformal R symmetry. The explicit zero-mode arithmetic follows \cite[arXiv v1, eqs.~(3.10)--(3.15)]{Maldacena:1997de}; \cite[arXiv v1, eqs.~(2.13)--(2.16)]{Harvey:1998bx} gives the anomaly relation. The universal chiral sector is sourced in \cite[arXiv v1, \S2.1]{Gaiotto:2006wm}. Oscillator subtraction supplies no global factorization assertion.
+
+\medskip\noindent\textcolor{RoyalBlue}{\textbf{Section 12.4.}}
+Chern expansions, complete-intersection indices and the quintic Hilbert polynomial are \ec{MATH}. Their $H$ comparison agrees with \cite[arXiv v1, p.~7, \S3.1]{Gaiotto:2006wm}. Central charges for these surfaces use the conditional physical identification of Section~12.3, rather than following from topology alone.
+
+\medskip\noindent\textcolor{RoyalBlue}{\textbf{Section 12.5.}}
+The modified trace and charged BPS/theta structure are sourced \ec{BPS:1/2|idx} statements for the smooth single-string sector, following \cite[arXiv v1, pp.~3--6, eqs.~(2.1)--(2.9)]{Gaiotto:2006wm}. The fraction refers to eight bulk supercharges. The charged-energy formula assumes the Kähler alignment stated on that source's p.~3; it is independent of the anomaly calculation. Quartet saturation, the flux-orbit algebra and the conditional saddle are finite explicit calculations. The conservative high-excitation regime is discussed in \cite[arXiv v1, p.~6, eq.~(3.4) and surrounding discussion]{Maldacena:1997de}. No complete genus, unsigned BPS count, multicenter spectrum or exact finite-charge degeneracy is determined.
+
+\printbibliography[heading=subbibliography]
+\endgroup

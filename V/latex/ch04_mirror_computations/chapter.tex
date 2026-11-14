@@ -1,0 +1,441 @@
+\chapter{Mirror symmetry as a computational tool}
+\label{FI-IV-4-chapter}
+
+\section{A number hidden in a period}
+\label{FI-IV-4-opening}
+
+A smooth quintic threefold contains rational curves, but counting their contributions by finding curves directly becomes difficult even at low degree. Its mirror turns one protected genus-zero question into a calculation with periods of a holomorphic three-form. Near a chosen boundary of the mirror's complex-structure space, a period ratio supplies an instanton coordinate. A second piece of period geometry gives a three-point coupling. Their power series can be calculated one coefficient at a time.
+
+This chapter follows that route for the quintic. The first three positive-degree coefficients of the normalized coupling are $2875$, $4876875$ and $8564575000$. They are \emph{not} three primitive numbers: a degree-one curve can contribute at higher degree through a multiple cover. Removing those contributions gives $2875$, $609250$ and $317206375$ in the stated genus-zero organization. We will compute every transformation leading to these values, then state the mathematical and physical premises that let the resulting formal series describe the smooth quintic's protected A-model data.
+
+A separate local resolved-conifold example ends the chapter. Its Laurent polynomial has a square Newton support and a calculable critical value. This local curve is an interface to the toric geometry of later brane constructions; it does not inherit the compact quintic's classical intersection number. Chapter~3 established the period equation and local special coordinate. Here the ratio becomes an actual computational input. Chapter~5 studies a different, higher-genus question through the holomorphic anomaly.
+
+\section{Choose a mirror pair and a chamber}
+\label{FI-IV-4-chamber}
+
+Where does a local power series have geometric meaning? Let $X\subset\mathbb P^4_{\mathbb C}$ be a \emph{smooth} degree-five hypersurface. Its hyperplane class $H$ satisfies
+\begin{equation}\label{FI-IV-4-eq-intersection}
+ \int_X H^3=5,\qquad K_X\simeq\mathcal O_X.
+\end{equation}
+The first equality is the degree of $X$; the second follows from adjunction, since $K_{\mathbb P^4}=\mathcal O(-5)$. Smoothness matters when the stable-map virtual class is introduced later. On the mirror side, take the one-parameter Dwork family and then the Greene--Plesser diagonal phase quotient with its fixed loci resolved. The period statements below concern its invariant one-parameter sector; the raw quotient has fixed points and is not silently treated as a smooth mirror.
+
+The intersection can be checked directly in the ambient space. A degree-five hypersurface represents the cohomology class $5H$ in $\mathbb P^4$, and $\int_{\mathbb P^4}H^4=1$. Pushing the integral from $X$ into the ambient space gives
+\begin{equation}\label{FI-IV-4-eq-ambient-intersection}
+ \int_XH^3=\int_{\mathbb P^4}(5H)H^3=5.
+\end{equation}
+This geometric computation distinguishes the degree-zero cubic coefficient from quantities fitted to the instanton series. It is also why the smooth-target condition cannot be dropped casually: the protected stable-map invariant of a smooth target and a singular Dwork member are different objects, even though both are described by degree-five equations.
+\begin{equation}\label{FI-IV-4-eq-family}
+ P_\psi(X_1,\ldots,X_5)=\sum_{i=1}^5X_i^5-5\psi\prod_{i=1}^5X_i=0,
+ \qquad z=(5\psi)^{-5},\qquad\theta=z\frac{d}{dz}.
+\end{equation}
+A large value of $\psi$ gives $z\to0$. This is the large-complex-structure point used in the mirror comparison with the A-model large-radius coordinate. The statement that these two limits correspond is the mirror identification, not a consequence of changing variables in \eqref{FI-IV-4-eq-family}. Once a local branch has been selected, the rescaled invariant geometric periods obey the fourth-order Picard--Fuchs operator derived in Chapter~3:
+\begin{equation}\label{FI-IV-4-eq-operator}
+ L=\theta^4-5z(5\theta+1)(5\theta+2)(5\theta+3)(5\theta+4),
+ \qquad Lf=0.
+\end{equation}
+This geometric-period equation is an input from the mirror family. In particular, it cannot be obtained merely by cancelling $\theta$ from a factored fifth-order relation: $\theta Lf=0$ would only say $Lf$ is constant. The geometric period and asymptotic input selects the four-solution sector. We now use that input to do algebra the reader can check.
+
+Put $f_0(z)=\sum_{n\ge0}a_nz^n$ and normalize $a_0=1$. The $z^n$ coefficient of \eqref{FI-IV-4-eq-operator} gives
+\begin{equation}\label{FI-IV-4-eq-recurrence}
+ n^4a_n=5(5n-4)(5n-3)(5n-2)(5n-1)a_{n-1},\qquad n\ge1.
+\end{equation}
+At the first two steps this is $a_1=5(1)(2)(3)(4)=120$ and $16a_2=5(6)(7)(8)(9)120$, hence $a_2=113400$. Multiplying the ratio at every step produces a factorial rather than a new independent assumption:
+\begin{equation}\label{FI-IV-4-eq-f0}
+ \begin{aligned}
+ \frac{a_n}{a_{n-1}}&=\frac{(5n)!}{(5n-5)!}\frac{(n-1)!^5}{n!^5},\\
+ f_0(z)&=\sum_{n\ge0}\frac{(5n)!}{(n!)^5}z^n\\
+ &=1+120z+113400z^2+168168000z^3+\cdots.
+ \end{aligned}
+\end{equation}
+For example, the $n=3$ recurrence says $81a_3=5(11)(12)(13)(14)(113400)$, which indeed yields $168168000$. The coefficient sequence is a local holomorphic solution. Its chosen scale $f_0(0)=1$ is a computational normalization; matching it to an oriented geometric period requires the source gauge described in Section~\ref{FI-IV-4-yukawa}.
+
+The recurrence gives a useful local analytic check. Its ratio tends to $3125$:
+\begin{equation}\label{FI-IV-4-eq-ratio-limit}
+ \lim_{n\to\infty}\frac{a_n}{a_{n-1}}=
+ 5\lim_{n\to\infty}\frac{(5n-4)(5n-3)(5n-2)(5n-1)}{n^4}=3125.
+\end{equation}
+Consequently the holomorphic series has radius of convergence $1/3125$ by the ratio test. This analytic statement applies to $f_0$ around $z=0$; it is narrower than a claim about all periods or global mirror symmetry. The finite singular point $z=1/3125$ limits this Taylor disk. It is not a natural boundary, since the differential equation has ordinary points elsewhere on the circle $|z|=1/3125$, across which a local solution can be continued. The ratio test does not determine continuation around the singular point or the behavior of another period there.
+
+The operator also identifies a limit of the chart. The coefficient of its highest $\theta$ power is
+\begin{equation}\label{FI-IV-4-eq-discriminant}
+ 1-5z\,(5^4)=1-3125z,\qquad z_{\mathrm{disc}}=\frac1{3125}.
+\end{equation}
+The calculation locates a finite singular value in this coordinate. It does not determine every global branch or all analytic continuations. In Figure~\ref{FI-IV-4-fig-chamber}, the small blue circle denotes a local series neighborhood; its radius is schematic and does not assert a convergence theorem. The orange point is the finite discriminant. Treating the two marks as the same point would erase the chamber choice that makes the subsequent series meaningful.
+\begin{figure}[H]\centering
+\input{ch04_mirror_computations/figures/quintic_chamber.tex}
+\caption{The chosen large-complex-structure chart has $z=0$ and a distinct finite discriminant at $z=1/3125$. The blue circle marks a schematic local expansion neighborhood; the continuation arrow represents a further task, not a result of the coefficient computation.}
+\label{FI-IV-4-fig-chamber}
+\end{figure}
+
+Chapter~3 explains why periods solve the differential equation and why a local solution is not automatically an integral-cycle period. Here the recurrence fixes the holomorphic member needed for a ratio. The next question is how its logarithmic partner changes the coordinate in which positive powers can be read as worldsheet instantons.
+
+\section{The mirror map}
+\label{FI-IV-4-map}
+
+How can a period ratio become a degree-counting parameter? Let $f_{\log}$ be the logarithmic local solution paired with $f_0$ in the chosen branch. The Frobenius derivative of the period family gives a regular part $g$; define harmonic numbers by $H_m=\sum_{j=1}^{m}1/j$, with $H_0=0$. Then
+\begin{equation}\label{FI-IV-4-eq-log-period}
+ f_{\log}=f_0\log z+g(z),\qquad
+ g(z)=\sum_{n\ge1}5a_n(H_{5n}-H_n)z^n.
+\end{equation}
+The formula follows by differentiating the gamma quotient for $a_n$ with respect to its Frobenius exponent: the two Euler constants cancel and leave $5(H_{5n}-H_n)$. This is the same local logarithmic construction as Chapter~3; here we need four orders because the inverse coordinate will be used in a cubic coupling.
+
+For clarity, the exponent method is an actual differential-equation calculation. Set $c_n(\rho)=\Gamma(5n+5\rho+1)/\Gamma(n+\rho+1)^5$ and $\Phi(\rho,z)=\sum_{n\ge0}c_n(\rho)z^{n+\rho}$. The recurrence cancels each coefficient with $n\ge1$ in $L\Phi$, leaving only the leading term
+\begin{equation}\label{FI-IV-4-eq-frobenius-residual}
+ L\Phi(\rho,z)=\rho^4c_0(\rho)z^\rho.
+\end{equation}
+At $\rho=0$, both $\Phi$ and its first $\rho$ derivative solve $Lf=0$. The first derivative differentiates $z^\rho$ into $\log z$ and differentiates $c_n$ into $5c_n(H_{5n}-H_n)$. This is a formal local solution under the geometric fourth-order period premise; it does not identify an integral cycle. Set $u=f_{\log}/f_0$, $t=u/(2\pi i)$ and $q=e^u$. On a positive loop around $z=0$, $\log z$ gains $2\pi i$ while $g$ and $f_0$ return to their Taylor branches. Thus $f_{\log}\mapsto f_{\log}+2\pi i f_0$ and $t\mapsto t+1$, so $q=e^{2\pi it}$ is single-valued around that loop. A different loop or a global integral basis requires separate continuation data.
+
+At $n=1$, $H_5-H_1=77/60$, so $g_1=120\cdot5\cdot77/60=770$. At $n=2$, $H_{10}-H_2=3601/2520$, so $g_2=113400\cdot5\cdot3601/2520=810225$. Continuing the same finite harmonic sum yields
+\begin{equation}\label{FI-IV-4-eq-g}
+ g=770z+810225z^2+\frac{3745679000}{3}z^3
+       +\frac{4627120640625}{2}z^4+O(z^5).
+\end{equation}
+The large integers are useful checks, but they are not the mirror-map coefficients: the logarithmic period must be divided by $f_0$ first. Set $A=2\pi i$ and define
+\begin{equation}\label{FI-IV-4-eq-flat-def}
+ u=\frac{f_{\log}}{f_0}=\log z+\frac{g}{f_0},\qquad
+ t=\frac{u}{A},\qquad q=e^u=z\exp(g/f_0),\qquad \lim_{z\to0}\frac qz=1.
+\end{equation}
+The coordinate $t$ is the source's period-ratio variable; under the mirror identification it is the book's complexified Kähler coordinate with $q=e^{2\pi it}$. Its unit $B$-field period follows the convention of Chapter~IV.1. The relation to the A model is a geometric and protected-sector input. The formal equality $q=z\exp(g/f_0)$ is algebra once that input and branch have been chosen.
+
+To see exactly where the $q$ coefficients arise, series division gives
+\begin{equation}\label{FI-IV-4-eq-h}
+ \frac{g}{f_0}=770z+717825z^2+\frac{3225308000}{3}z^3+O(z^4).
+\end{equation}
+For instance, the $z^2$ coefficient is $810225-120(770)=717825$. Exponentiation uses $e^h=1+h+h^2/2+h^3/6+\cdots$; its first nontrivial combination is $717825+770^2/2=1014275$. The full needed expansion is
+\begin{equation}\label{FI-IV-4-eq-exp-h}
+ \exp(g/f_0)=1+770z+1014275z^2+1703916750z^3+O(z^4),
+\end{equation}
+so multiplication by the leading $z$ gives
+\begin{equation}\label{FI-IV-4-eq-q-of-z}
+ q(z)=z+770z^2+1014275z^3+1703916750z^4+O(z^5).
+\end{equation}
+The first correction $770z^2$ measures the difference between the polynomial coordinate of the mirror family and the flat instanton coordinate. Reading instanton degrees directly from powers of $z$ would be a coordinate error.
+
+The Yukawa function is initially known as a function of $z$, so we must invert \eqref{FI-IV-4-eq-q-of-z}. Write $z(q)=q+b_2q^2+b_3q^3+b_4q^4+O(q^5)$. Comparing $q(z(q))$ with $q$ order by order gives a triangular calculation:
+\begin{equation}\label{FI-IV-4-eq-inversion-steps}
+ \begin{aligned}
+ b_2+770&=0,\\
+ b_3+1540b_2+1014275&=0,\\
+ b_4+770(b_2^2+2b_3)+3042825b_2+1703916750&=0.
+ \end{aligned}
+\end{equation}
+The second equation, for example, uses the $2b_2q^3$ term in $z(q)^2$. The solution is
+\begin{equation}\label{FI-IV-4-eq-z-of-q}
+ z(q)=q-770q^2+171525q^3-81623000q^4+O(q^5).
+\end{equation}
+The coefficient comparison already establishes $q(z(q))=q+O(q^5)$. Since $q(z)$ has unit linear coefficient, its formal inverse is unique; the reverse composition is a useful additional arithmetic check. Powers of $q(z)$ give
+\begin{equation}\label{FI-IV-4-eq-compose-two}
+ \begin{aligned}
+ z(q(z))={}&z+(770+b_2)z^2\\
+ &+(1014275+1540b_2+b_3)z^3\\
+ &+(1703916750+b_2(770^2+2028550)+2310b_3+b_4)z^4\\
+ ={}&z+O(z^5).
+ \end{aligned}
+\end{equation}
+The numerical $z^4$ expression uses $[z^4]q(z)^2=770^2+2(1014275)$ and $[z^4]q(z)^3=3(770)$. This reverse check tests the coefficient $-81623000$ through a different collection of terms.
+
+There is one remaining scale choice. A permitted replacement of the logarithmic period by $f_{\log}+cf_0$ shifts $u$ to $u+c$ and multiplies $q$ by $e^c$. The leading condition $q/z\to1$ fixes this scale, apart from exponent-trivial integral monodromy. Adding a bare constant $c$ to $f_{\log}$ instead changes $q$ by $\exp(c/f_0)$, generally not by a constant factor and generally not by an allowed period. The difference matters already in the $z^2$ coefficient. Figure~\ref{FI-IV-4-fig-pipeline} summarizes the operations, with the dashed arrow reserved for the mirror identification that the algebra does not prove.
+\begin{figure}[H]\centering
+\input{ch04_mirror_computations/figures/period_pipeline.tex}
+\caption{The compact calculation from the chosen mirror family to primitive genus-zero coefficients. Top solid arrows give normalized local solutions and their ratio; their oriented geometric scale is fixed separately by \eqref{FI-IV-4-eq-source-gauge}. The vertical solid arrow includes the inverse-square period gauge and flat-coordinate Jacobian. The dashed arrow is the scoped A/B genus-zero identification; the final solid arrow is divisor subtraction.}
+\label{FI-IV-4-fig-pipeline}
+\end{figure}
+
+The inverse series now supplies $z$ in the coordinate used by the A-model expansion. Before using it, we must transform a three-index coupling with its holomorphic-form gauge and with the source's $2\pi i$ convention intact.
+
+\section{Yukawa data}
+\label{FI-IV-4-yukawa}
+
+Which factors turn a simple B-model rational function into the flat-coordinate A-model three-point series? The holomorphic three-form itself has a variable scale. In the Candelas--de la Ossa--Green--Parkes source gauge, the form is the residue form specified by its equation (2.9), and the orientation of its second $A$ cycle is chosen consistently with $A^2\cdot B_2=+1$. With $A=2\pi i$ as above, the oriented period called $G_2$ and the source's $\psi$-component of the holomorphic Yukawa are
+\begin{equation}\label{FI-IV-4-eq-source-gauge}
+ G_2=\left(\frac A5\right)^3 f_0(z),\qquad
+ \kappa_{\psi\psi\psi}=\left(\frac A5\right)^3
+ \frac{5\psi^2}{1-\psi^5}.
+\end{equation}
+These formulas belong to the same source frame. In particular $f_0(0)=1$ does not make $G_2=1$. If $\Omega$ changes by a holomorphic factor $h$, periods change by $h$ and this Yukawa changes by $h^2$. Dividing by $G_2^2$ therefore removes that gauge weight.
+
+The gauge statement can be checked on a concrete rescaling before coordinate derivatives are taken. If the same holomorphic form is multiplied by $2$, $G_2$ doubles and $\kappa_{\psi\psi\psi}$ becomes four times its former value. Their quotient is unchanged. Rescaling only the period while keeping the source coupling fixed would divide the final answer by four; it would mix two gauges. A nonconstant holomorphic factor obeys the same local weight rule, provided the coupling is evaluated in the transformed frame. The source uses the normalized gauge $w^2=1$ and its coordinate $t$ from Section~\ref{FI-IV-4-map}; in that frame the coupling is
+\begin{equation}\label{FI-IV-4-eq-source-transform}
+ \kappa_{ttt}^{(w^2=1)}=
+ \frac{\kappa_{\psi\psi\psi}}{G_2^2}
+ \left(\frac{d\psi}{dt}\right)^3.
+\end{equation}
+The three Jacobian factors are required because all three coordinate indices change. The square period factor is required for a different reason, the scale of $\Omega$. Dropping either gives a series with an incorrect classical normalization or instanton coefficients.
+
+We can perform the coordinate change without treating the $\psi$-coupling as an unqualified $z$-tensor. From \eqref{FI-IV-4-eq-family}, $\psi^5=(3125z)^{-1}$ and $d\psi/dz=-\psi/(5z)$. Since $u=At$, the chain rule gives
+\begin{equation}\label{FI-IV-4-eq-jacobian}
+ \frac{d\psi}{dt}=A\frac{d\psi}{dz}\frac{dz}{du}
+ =-\frac{A\psi}{5z}\frac{dz}{du},\qquad
+ \frac{\psi^5}{1-\psi^5}=-\frac1{1-3125z}.
+\end{equation}
+The two minus signs are easy to miss: one comes from differentiating $\psi(z)$, and the other from the denominator $1-\psi^5$. Cubing the first and using the second makes the final answer positive. Define the \emph{computational normalized function} $Y_u$ to be the source's $ttt$ coupling, expressed as a function of $u$:
+\begin{equation}\label{FI-IV-4-eq-yu}
+ Y_u:=\kappa_{ttt}^{(w^2=1)}
+ =\frac{5}{z^3(1-3125z)f_0(z)^2}
+       \left(\frac{dz}{du}\right)^3,
+ \qquad u=\log q.
+\end{equation}
+The notation records which coordinate is used for the series, rather than changing the tensor index silently. In the \emph{same} fixed holomorphic gauge, an actual $uuu$ component obeys
+\begin{equation}\label{FI-IV-4-eq-uuu}
+ \kappa_{uuu}^{(w^2=1)}=A^{-3}Y_u,
+ \qquad A=2\pi i.
+\end{equation}
+It would be wrong to label the numerical series below an unqualified $\kappa_{uuu}$, since $u=At$ supplies precisely that factor. Similarly, the rational numerator $Y_z^{\rm num}=5/[z^3(1-3125z)]$ is merely a convenient part of \eqref{FI-IV-4-eq-yu}, not the complete source tensor component.
+
+For a quick component check at the large-radius point, the constant term of the normalized $ttt$ function is $5$, whereas the same fixed-gauge $uuu$ tensor component has constant $5/A^3$. These are components on different tangent vectors: $\partial_t=A\partial_u$, and a trilinear tensor acts on three such vectors. Calling $Y_z^{\rm num}$ a $z$ component would make a second, independent mistake by omitting its period-gauge factor. The superscript ``num'' says that a rational expression can be a computational numerator without being the fully normalized observable.
+
+The formal derivative $dq/du=q$ now simplifies the calculation. Because $du/dz=q'(z)/q(z)$, we have $dz/du=q/q'$. After cancelling $z^3$ in \eqref{FI-IV-4-eq-yu}, the three separate correction factors are
+\begin{equation}\label{FI-IV-4-eq-y-factors}
+ Y_u(z)=5\,(1-3125z)^{-1} f_0(z)^{-2}
+ \left(\frac{q(z)}{zq'(z)}\right)^3.
+\end{equation}
+For a reproducible expansion, \eqref{FI-IV-4-eq-q-of-z} first gives
+\begin{equation}\label{FI-IV-4-eq-y-intermediate}
+ \begin{aligned}
+ \frac{q}{zq'}&=1-770z-842750z^2-1470940000z^3+O(z^4),\\
+ f_0^{-2}&=1-240z-183600z^2-261600000z^3+O(z^4).
+ \end{aligned}
+\end{equation}
+The remaining geometric factor starts as $(1-3125z)^{-1}=1+3125z+9765625z^2+\cdots$. Its cubic coefficient is $3125^3=30517578125$. In particular, the linear coefficient of the product is $5(3125-240-3\cdot770)=2875$. Multiplication through cubic order gives the complete series in the original coordinate:
+\begin{equation}\label{FI-IV-4-eq-y-z}
+ Y_u(z)=5+2875z+7090625z^2+18991003125z^3+O(z^4).
+\end{equation}
+To obtain instanton coefficients, substitute the inverse map, rather than simply renaming $z$ as $q$. The first two positive-degree terms illustrate the correction explicitly:
+\begin{equation}\label{FI-IV-4-eq-y-convert}
+ [q]Y_u=2875,\qquad
+ [q^2]Y_u=7090625-770(2875)=4876875.
+\end{equation}
+At degree three, $z^2=q^2-1540q^3+O(q^4)$ and $z^3=q^3+O(q^4)$, so
+\begin{equation}\label{FI-IV-4-eq-y-three}
+ [q^3]Y_u=18991003125-1540(7090625)+171525(2875)
+ =8564575000.
+\end{equation}
+The normalized answer is therefore
+\begin{equation}\label{FI-IV-4-eq-y-q}
+ \boxed{Y_u(q)=5+2875q+4876875q^2+8564575000q^3+O(q^4).}
+\end{equation}
+The constant $5$ agrees with the independently known triple intersection \eqref{FI-IV-4-eq-intersection}. This is a meaningful normalization control: fitting it to the positive-degree coefficients alone would not establish the scale of the source period.
+
+The vertical arrow in Figure~\ref{FI-IV-4-fig-pipeline} represents both operations in \eqref{FI-IV-4-eq-y-factors}: the flat-coordinate Jacobian and the inverse square of the oriented period. The caption identifies them separately because they answer different normalization questions. The figure's normalized local solutions acquire their geometric scale and orientation only through the sourced relation \eqref{FI-IV-4-eq-source-gauge}.
+
+A prepotential convention also needs translation. The source's affine prepotential begins $F_{\rm CDGP}(t)=-5t^3/6+\cdots$, and in that convention $\kappa_{ttt}=-\partial_t^3F_{\rm CDGP}$. A mathematical generating function whose \emph{$u$} third derivative equals our $Y_u$ can be defined by
+\begin{equation}\label{FI-IV-4-eq-prepotential-bridge}
+ F_{\rm math}(u)=-A^3F_{\rm CDGP}(u/A)+P_2(u),\qquad
+ \partial_u^3F_{\rm math}=Y_u,
+\end{equation}
+where $P_2$ is an arbitrary polynomial of degree at most two. The chain rule supplies three factors of $A^{-1}$ and cancels $-A^3$. A cubic shift would alter the displayed classical coupling, so it is not part of this harmless integration ambiguity. Chapter~2 develops the A-model quantum product; \eqref{FI-IV-4-eq-y-q} is the one-parameter genus-zero three-point datum it will receive under the smooth-quintic mirror premise. The next step is to distinguish its coefficients from connected virtual and primitive contributions.
+
+\section{Instanton extraction}
+\label{FI-IV-4-instantons}
+
+Why is the $q^2$ coefficient not the number assigned to primitive degree-two curves? A worldsheet map of degree two can have a degree-two image, but it can also wrap a line twice. The protected genus-zero formalism organizes both contributions. Before doing divisor arithmetic, we must say what the A-model numbers mean and what theorem connects them to the mirror series.
+
+For $d>0$, let $\overline M_{0,0}(X,d)$ be the proper moduli stack of connected genus-zero stable maps of hyperplane degree $d$ into our smooth quintic. Its virtual dimension is zero. We write the degree of its virtual fundamental class as
+\begin{equation}\label{FI-IV-4-eq-virtual-number}
+ N_d:=\int_{[\overline M_{0,0}(X,d)]^{\rm vir}}1.
+\end{equation}
+This is a virtual Gromov--Witten invariant. It need not equal a literal count of embedded smooth rational curves. Maps may be multiple covers, their domains may be nodal, and the virtual class records obstruction multiplicities. In particular the connected stable-map problem is the appropriate mathematical object, rather than a set of projective equations with each visible image counted once.
+
+The smooth-hypersurface theorem used here has concrete geometry. For genus zero, the map $i:\overline M_{0,n}(X,d)\to\overline M_{0,n}(\mathbb P^4,d)$ is induced by the inclusion of $X$. With $\pi$ the universal curve and $f$ the universal map over the ambient stable-map space, define
+\begin{equation}\label{FI-IV-4-eq-E-bundle}
+ E_d=\pi_*f^*\mathcal O_{\mathbb P^4}(5),\qquad
+ \operatorname{rank}E_d=5d+1,
+\end{equation}
+because a degree-$5d$ line bundle on a genus-zero domain has $5d+1$ global sections in this setting. The hypersurface equation gives a section of $E_d$ whose zero locus is the stable-map locus of $X$. For a smooth degree-five hypersurface in $\mathbb P^4$ and the stated genus-zero virtual-class setting, the theorem identifies the pushed-forward virtual class with its Euler class:
+\begin{equation}\label{FI-IV-4-eq-Euler}
+ i_*[\overline M_{0,n}(X,d)]^{\rm vir}
+ =e(E_d)\cap[\overline M_{0,n}(\mathbb P^4,d)].
+\end{equation}
+The rank matches the dimension difference: $\dim\overline M_{0,n}(\mathbb P^4,d)=5d+1+n$, while $\operatorname{vdim}\overline M_{0,n}(X,d)=n$. This dimension check explains why the Euler class can produce a zero-dimensional invariant at $n=0$; it is not a proof of \eqref{FI-IV-4-eq-Euler}. Properness and the virtual-class construction are part of the cited theorem.
+
+The further mirror theorem is an ambient, one-parameter \emph{formal} statement. Its A-model side is a genus-zero descendant correlator, and its B-model side is a hypergeometric series. Define the A-model formal coordinate $T$ and its degree variable $Q=e^T$ independently of the mirror coordinate $z$. Let $\hbar$ denote the formal descendant parameter. On the two-marked ambient stable-map space, $\operatorname{ev}_2$ evaluates a map at its second marking into $\mathbb P^4$, and $\psi_2$ is the first Chern class of the cotangent line there. The section-evaluation map $E_d\to\operatorname{ev}_2^*\mathcal O_{\mathbb P^4}(5)$ has kernel $E'_d$ of rank $5d$. With the usual degree-zero unit term, the source's ambient correlator is
+\begin{equation}\label{FI-IV-4-eq-SX}
+ S_X(T,\hbar)=e^{HT/\hbar}
+ \left[1+\sum_{d>0}Q^d\,(\operatorname{ev}_2)_*
+ \left(\frac{e(E'_d)}{\hbar-\psi_2}\right)\right],\qquad Q=e^T.
+\end{equation}
+Here the evaluation map in the positive-degree term targets $\mathbb P^4$, rather than $X$, because the virtual hypersurface class has been pushed into the ambient space. The Euler insertion is the same hypersurface mechanism as \eqref{FI-IV-4-eq-Euler}, now with two marked points; the descendant denominator records the cotangent class. This definition makes the mathematical comparison object explicit. It is not a physical partition function or a claim that all worldsheet observables agree.
+
+On the hypergeometric side $H$ is the ambient hyperplane generator. The quintic $I$ series in our $z$ chart is
+\begin{equation}\label{FI-IV-4-eq-I-series}
+ I(z,\hbar)=e^{H\log z/\hbar}
+ \sum_{d\ge0}z^d\,
+ \frac{\prod_{m=1}^{5d}(5H+m\hbar)}{\prod_{m=1}^{d}(H+m\hbar)^5}.
+\end{equation}
+The empty products at $d=0$ equal one. Expanding the product first at $H=0$ gives $f_0(z)$; differentiating it to first order in $H/\hbar$ gives $f_0\log z+g$. One can check the first nontrivial degree without invoking the full theorem. At $d=1$, the scalar part of the product ratio is $5!=120$. The logarithmic derivative of the five numerator factors contributes $5H_5$, while the denominator contributes $5H_1$. Its coefficient of $H/\hbar$ is therefore $120\cdot5(H_5-H_1)=770$. The outside exponential supplies the separate $120\log z$ term at degree one. Thus the same two series that made $q$ are the first scalar and linear pieces of the theorem's $I$ object:
+\begin{equation}\label{FI-IV-4-eq-I-expansion}
+ I(z,\hbar)=f_0(z)+\frac H\hbar\bigl(f_0(z)\log z+g(z)\bigr)
+ +O(H^2),\qquad T=\frac{f_{\log}}{f_0}=u.
+\end{equation}
+Here $T$ is the formal flat coordinate in this chosen normalization. For the smooth quintic and its genus-zero virtual theory, the cited ambient mirror theorem states at $\hbar=1$, after restriction to the ambient classes $\mathbb Q[H]/(H^4)$,
+\begin{equation}\label{FI-IV-4-eq-mirror-theorem}
+ S_X(T(z),1)=\frac{I(z,1)}{f_0(z)},\qquad
+ T(z)=\log z+\frac{g(z)}{f_0(z)}=u,\qquad Q=e^{T(z)}=q(z).
+\end{equation}
+The scalar unit in $S_X$ forces the division by $f_0$: the unnormalized $I$ has scalar part $f_0=1+120z+\cdots$, whereas $S_X$ has scalar part $1$. The theorem uses localization, a class-$P$ uniqueness statement and transformations that preserve that class. The finite scalar and linear calculations above determine the coordinate change, but do not prove the identity or identify complete physical conformal field theories.
+
+The source's string, dilaton and divisor relations give the part of this descendant correlator that carries the connected virtual invariants. At $\hbar=1$ and modulo $H^4$ they reduce the smooth-quintic expression to
+\begin{equation}\label{FI-IV-4-eq-descendant-reduction}
+ S_X(T,1)=e^{HT}\left[1+\frac{H^2}{5}\sum_{d>0}dN_dQ^d
+                         -\frac{2H^3}{5}\sum_{d>0}N_dQ^d\right].
+\end{equation}
+Write $J_2$ and $J_3$ for the $H^2$ and $H^3$ coefficients of this normalized $S_X(T,1)$. Expanding the exponential shows $J_2=T^2/2+\sum dN_dQ^d/5$ and $J_3=T^3/6+T\sum dN_dQ^d/5-2\sum N_dQ^d/5$. The terms involving $T\sum dN_dQ^d$ cancel in
+\begin{equation}\label{FI-IV-4-eq-prepotential-from-S}
+ \frac52(TJ_2-J_3)=\frac56T^3+\sum_{d>0}N_dQ^d.
+\end{equation}
+This is the mathematical prepotential up to a polynomial of degree at most two. It explains why the descendant theorem, rather than the scalar period alone, supplies the virtual numbers.
+
+There is a finite check of the normalization at degree one. At $\hbar=1$, the $z$ coefficient of the product in \eqref{FI-IV-4-eq-I-series} is $120+770H+575H^2-1150H^3$ modulo $H^4$. Dividing by $f_0$ and removing the factor $e^{HT}$ leaves the degree-one correction
+\begin{equation}\label{FI-IV-4-eq-I-degree-one}
+ [z]\bigl(e^{-HT(z)}I(z,1)/f_0(z)-1\bigr)
+       =575H^2-1150H^3=\frac{N_1}{5}H^2-\frac{2N_1}{5}H^3.
+\end{equation}
+Thus this coefficient matches $N_1=2875$. This finite identity checks the normalization and the sourced reduction; it does not establish the all-degree mirror theorem.
+
+In the resulting one-parameter generating convention, $F_{\rm math}$ has classical term $5u^3/6$ and positive-degree terms $N_dq^d$. Three $u$ derivatives, using $d q^d/du=dq^d$, give
+\begin{equation}\label{FI-IV-4-eq-GW-series}
+ F_{\rm math}(u)=\frac56u^3+\sum_{d\ge1}N_dq^d+P_2(u),\qquad
+ Y_u=5+\sum_{d\ge1}d^3N_dq^d.
+\end{equation}
+In particular the first two connected virtual values encoded by \eqref{FI-IV-4-eq-y-q} are $N_1=2875$ and $N_2=4876875/8$. The fraction in $N_2$ is not an arithmetic failure. A virtual stable-map invariant includes automorphism and cover contributions, so a literal integer curve count is not its definition.
+
+A different organization writes the positive-degree prepotential as a sum of trilogarithms. Define $\operatorname{Li}_3(x)=\sum_{k\ge1}x^k/k^3$ as a formal series, and introduce primitive genus-zero coefficients $n_d$ by
+\begin{equation}\label{FI-IV-4-eq-multicover-F}
+ F_{\rm math}(u)=\frac56u^3+\sum_{d\ge1}n_d\operatorname{Li}_3(q^d)+P_2(u),
+ \qquad N_m=\sum_{d\mid m}\frac{n_d}{(m/d)^3}.
+\end{equation}
+The second relation follows simply by taking the coefficient of $q^m$: only degrees $d$ dividing $m$ can contribute, with cover number $k=m/d$. Three derivatives remove the $k^{-3}$ factor but supply $d^3$, giving
+\begin{equation}\label{FI-IV-4-eq-divisor}
+ Y_u=5+\sum_{d\ge1}n_dd^3\frac{q^d}{1-q^d},\qquad
+ a_m:=[q^m]Y_u=\sum_{d\mid m}n_dd^3.
+\end{equation}
+This divisor sum is the computational reason a coefficient $a_m$ cannot be read as $n_m$. The genus-zero multicover organization is an input; the divisor relation is its formal coefficient consequence.
+
+The degree-two fraction now has a useful decomposition. The primitive degree-two contribution is $609250$, while a double cover of each degree-one contribution carries weight $1/2^3$ in the prepotential. Thus $N_2=609250+2875/8=4876875/8$. This is a bridge between two definitions of coefficients, not two competing counts of the same set. The factor $1/8$ comes from the stated genus-zero multicover organization; its appearance in algebra does not derive the physical zero-mode calculation assumed in the original 1991 argument.
+
+Use the coupling coefficients in \eqref{FI-IV-4-eq-y-q}. At degree one there is only one divisor. At degree two, the degree-one line contributes again; at degree three it contributes a third time. The complete subtraction is
+\begin{equation}\label{FI-IV-4-eq-primitive-steps}
+ \begin{aligned}
+ n_1&=a_1=2875,\\
+ n_2&=\frac{a_2-n_1}{2^3}
+     =\frac{4876875-2875}{8}=609250,\\
+ n_3&=\frac{a_3-n_1}{3^3}
+     =\frac{8564575000-2875}{27}=317206375.
+ \end{aligned}
+\end{equation}
+For a degree-four coefficient, the divisors would be $1,2,4$, so both line fourfold covers and conic double covers would have to be removed. Reconstructing the known coefficients is a useful independent check:
+\begin{equation}\label{FI-IV-4-eq-cover-check}
+ \begin{aligned}
+ a_2&=n_1+8n_2=2875+4874000=4876875,\\
+ a_3&=n_1+27n_3=2875+8564572125=8564575000.
+ \end{aligned}
+\end{equation}
+These low-degree numbers agree with the classic mirror-quintic result. At these degrees the values have a familiar rational-curve interpretation under the relevant genericity and enumerativity conditions. The general virtual-to-literal passage requires more than the finite arithmetic just performed. In particular nodal images and multiple maps complicate an arbitrary-degree claim. The original physical calculation assumes a cover zero-mode factor in organizing instantons; its finite agreement is not a stand-alone proof of that factor. The smooth-quintic virtual mirror theorem supplies the stated protected mathematical bridge, not an all-genus or full-SCFT equivalence.
+
+The final solid arrow in Figure~\ref{FI-IV-4-fig-pipeline} is exactly the divisor subtraction in \eqref{FI-IV-4-eq-primitive-steps}. It does not stand for the dashed A/B mirror identification. Separating these arrows prevents a correct integer subtraction from being mistaken for evidence that the mirror theorem's hypotheses hold for a different target.
+
+A concrete reasoning check makes the boundary useful rather than ceremonial. If one saw only the $q^2$ term $4876875$, calling it $609250$ would require both the factor $2^3$ and subtraction of the $2875$ line covers. If one integrated only the positive-degree terms of $Y_u$ three times, one could add $\alpha u^3$ and change the classical coupling by $6\alpha$. The known intersection value $5$ fixes that compact cubic; the positive-degree fit does not. These are separate mistakes with separate repairs. Chapter~8 will meet a broader protected-amplitude organization, while later engineering chapters must supply their own geometric and physical dictionaries before using these numbers.
+
+\section{A local toric curve}
+\label{FI-IV-4-local}
+
+What geometric datum of a local mirror can later appear in a brane-tiling construction? Consider a \emph{different} Calabi--Yau threefold, the noncompact resolved conifold $\operatorname{Tot}(\mathcal O(-1)\oplus\mathcal O(-1)\to\mathbb P^1)$. Hori and Vafa describe it with four charged fields ordered as $(-1,-1,+1,+1)$. Their dual variables $X_i$ obey a constraint and enter a potential
+\begin{equation}\label{FI-IV-4-eq-local-input}
+ \begin{aligned}
+ (Q_1,Q_2,Q_3,Q_4)&=(-1,-1,+1,+1),\\
+ X_1X_2&=e^{t_{\rm HV}}X_3X_4,\qquad
+ W=X_1+X_2+X_3+X_4.
+ \end{aligned}
+\end{equation}
+The symbol $t_{\rm HV}$ keeps the source coordinate visible. The instanton variable used for this local geometry is $q_{\rm book}=e^{-t_{\rm HV}}$; it is not the compact quintic's $t$ or its $q$. In this source frame $\lambda=e^{t_{\rm HV}}=q_{\rm book}^{-1}$.
+
+On a torus chart with $X_2\ne0$, eliminate $X_1$ using the middle equation of \eqref{FI-IV-4-eq-local-input}, then define $x=X_3/X_2$ and $y=X_4/X_2$. Every step is visible:
+\begin{equation}\label{FI-IV-4-eq-eliminate}
+ X_1=\lambda\frac{X_3X_4}{X_2},\qquad
+ W=X_2+X_3+X_4+\lambda\frac{X_3X_4}{X_2}
+   =X_2\bigl(1+x+y+\lambda xy\bigr).
+\end{equation}
+Because $X_2$ is nonzero on this chart, the Laurent curve relevant here is
+\begin{equation}\label{FI-IV-4-eq-H}
+ H(x,y)=1+x+y+\lambda xy=0,\qquad
+ (x,y)\in(\mathbb C^*)^2,\quad \lambda\in\mathbb C^*.
+\end{equation}
+The four monomials have exponent vectors $(0,0),(1,0),(0,1),(1,1)$. Their convex hull is a unit square. Multiplication of $H$ by a Laurent monomial translates all four exponents; a torus-coordinate change can change their lattice basis. Thus the square is understood in the declared $(x,y)$ coordinates, while its toric support is the geometric comparison datum. Figure~\ref{FI-IV-4-fig-newton} keeps the monomials at their vertices and states the inverse relation between $\lambda$ and the local instanton variable.
+\begin{figure}[tbp]\centering
+\input{ch04_mirror_computations/figures/local_newton_discriminant.tex}
+\caption{Newton support of $H=1+x+y+\lambda xy$ in the specified $(x,y)$ torus coordinates. The labels $1,x,y,\lambda xy$ name the four monomials. For finite nonzero $\lambda$, the displayed algebraic-torus critical point occurs at $\lambda=1$; the drawing does not classify boundary degenerations of a compactification.}
+\label{FI-IV-4-fig-newton}
+\end{figure}
+
+The coefficient $\lambda$ actually changes the curve. To find when it is singular \emph{inside the algebraic torus}, impose $H=H_x=H_y=0$. The two derivative equations fix a candidate point:
+\begin{equation}\label{FI-IV-4-eq-H-derivatives}
+ H_x=1+\lambda y=0,\qquad H_y=1+\lambda x=0
+ \quad\Longrightarrow\quad x=y=-\lambda^{-1}.
+\end{equation}
+Substitution into $H$ gives a single scalar condition,
+\begin{equation}\label{FI-IV-4-eq-H-critical}
+ H(-\lambda^{-1},-\lambda^{-1})
+ =1-\frac1\lambda-\frac1\lambda+\frac1\lambda
+ =\frac{\lambda-1}{\lambda}=0
+ \quad\Longleftrightarrow\quad \lambda=1.
+\end{equation}
+At that value the point is $(x,y)=(-1,-1)$; indeed $H=(1+x)(1+y)$ in this chart. At $\lambda=2$, by contrast, the derivative equations give $(-1/2,-1/2)$ but $H=1/2$, so there is no torus critical point. This numerical counterexample helps prevent the unsupported claim that every coefficient produces a singular curve. The calculation addresses only finite nonzero $\lambda$ in $(\mathbb C^*)^2$. Degenerations at the boundary of a toric compactification, including loss of Newton support at limiting parameter values, require separate analysis. Also $q_{\rm book}\to0$ corresponds to $\lambda\to\infty$, not to the finite critical value.
+
+The local form of the degeneration is calculable. Center the coordinates at the candidate critical point by $\xi=x+\lambda^{-1}$ and $\eta=y+\lambda^{-1}$. Substitution into \eqref{FI-IV-4-eq-H} cancels the linear terms and gives
+\begin{equation}\label{FI-IV-4-eq-node}
+ H=\lambda\xi\eta+\frac{\lambda-1}{\lambda}.
+\end{equation}
+At $\lambda=1$, this is $\xi\eta=0$, a transverse pair of branches in the local algebraic-torus chart. Nearby finite values give a smoothing $\xi\eta=-(\lambda-1)/\lambda^2$. This identifies the local singularity more precisely than the critical value alone, while remaining silent about boundary points and worldvolume dynamics. The square Newton support stays the same for every finite nonzero $\lambda$; fixed support does not imply fixed smoothness.
+
+The local curve does not determine a compact classical triple intersection. In the same local source, the prepotential is given with a degree-three polynomial ambiguity:
+\begin{equation}\label{FI-IV-4-eq-local-F}
+ F_{\rm local}(t_{\rm HV})=P_3(t_{\rm HV})
+      +\operatorname{Li}_3(e^{-t_{\rm HV}}),\qquad
+ P_3(t_{\rm HV})=\alpha t_{\rm HV}^3+\beta t_{\rm HV}^2+\gamma t_{\rm HV}+\delta.
+\end{equation}
+The source ties the ambiguity of part of $P_3$ to the noncompact dual-brane period and its infinite-volume regularization. The instanton series is unambiguous as a formal expansion near $q_{\rm book}=0$. Since $d q_{\rm book}/dt_{\rm HV}=-q_{\rm book}$, three derivatives give
+\begin{equation}\label{FI-IV-4-eq-local-derivatives}
+ \frac{d^3}{dt_{\rm HV}^3}\operatorname{Li}_3(q_{\rm book})
+ =-\sum_{n\ge1}q_{\rm book}^n=-\frac{q_{\rm book}}{1-q_{\rm book}},
+ \qquad \frac{d^3F_{\rm local}}{dt_{\rm HV}^3}
+ =6\alpha-\frac{q_{\rm book}}{1-q_{\rm book}}.
+\end{equation}
+If instead $v=\log q_{\rm book}=-t_{\rm HV}$, the instanton third derivative is $+q_{\rm book}/(1-q_{\rm book})$. The sign change is a coordinate derivative, not an argument about the compact source's negative prepotential. A cubic addition changes the full third derivative by a constant; only terms of degree at most two disappear. The compact quintic's classical $5$ in \eqref{FI-IV-4-eq-y-q} follows from \eqref{FI-IV-4-eq-intersection} and has no automatic local analogue.
+
+Here is a numerical written-reasoning example. Set $q_{\rm book}=1/2$, so $t_{\rm HV}=\log2$ and $\lambda=2$. The local curve is smooth in the algebraic torus by \eqref{FI-IV-4-eq-H-critical}; the instanton part of its $t_{\rm HV}$ third derivative is $-(1/2)/(1-1/2)=-1$. If $P_3=\alpha t_{\rm HV}^3$ is changed from $\alpha=0$ to $\alpha=1/6$, the full derivative changes from $-1$ to $0$, while the curve and every positive-degree coefficient of the trilogarithm stay the same. This example shows exactly which degree-zero datum the local calculation leaves open. It also shows why a finite local curve condition is not a proof of a universal physical duality: neither a state-by-state map nor the dynamics of an NS5/D5 worldvolume has been constructed by taking a Newton polygon. Chapter~VII.4 uses the conifold square as toric support for a chosen tiling; its physical NS5 curve and a Kasteleyn representative are not identified as polynomials by this calculation.
+
+The two worked geometries now have distinct outputs. The compact smooth quintic supplies a protected genus-zero coupling and virtual invariants under a mirror theorem. The local resolved conifold supplies a Laurent curve, its torus critical value and a separate instanton prepotential with a cubic ambiguity. Chapter~5 follows the compact B-model to higher genus by different equations, and later toric construction chapters use the local support only with their own brane premises.
+
+\section{Exercises}
+\label{FI-IV-4-exercises}
+
+For E1--E4, use the JSON fields in the public companion. The file is \texttt{questions.json}. Show the intermediate work on paper. E5 is a written interpretation task.
+\begin{enumerate}
+\item[\textbf{E1.}] Starting from \eqref{FI-IV-4-eq-log-period}, compute $g/f_0$, exponentiate to obtain $q(z)$ through $z^4$, and invert it. Submit the coefficients of $q^2,q^3,q^4$ in $z(q)$. Check both compositions through fourth order, including the cubic cross-term in $q(z)^2$.
+\item[\textbf{E2.}] Keep $f_0(0)=1$, $u=\log q=2\pi it$ and the fixed source holomorphic gauge. Expand \eqref{FI-IV-4-eq-y-factors}, substitute $z(q)$ and submit the coefficients of $q,q^2,q^3$ in normalized $Y_u$. State separately how its value relates to the $uuu$ tensor component.
+\item[\textbf{E3.}] Given \eqref{FI-IV-4-eq-y-q} and the divisor organization \eqref{FI-IV-4-eq-divisor}, submit $(n_1,n_2,n_3)$. Show how line covers enter degrees two and three; distinguish these numbers from the connected virtual invariants $N_d$.
+\item[\textbf{E4.}] Starting from \eqref{FI-IV-4-eq-local-input}, eliminate $X_1$, give the four exponent pairs of $H$ in any order, and submit the finite $\lambda$ where $H=H_x=H_y=0$ in $(\mathbb C^*)^2$. Include the candidate critical point and test it in $H$.
+\newpage
+\item[\textbf{E5.}] Explain where the smooth-quintic virtual-class and mirror-theorem premises enter the protected-data comparison. Separate $N_d$, $n_d$ and literal embedded-curve counts. Use the degree-two subtraction and the $P_3=\alpha t_{\rm HV}^3$ example to explain what positive-degree coefficients cannot determine, including the compact classical $5$ versus the local cubic ambiguity. Explain why the torus critical value alone establishes no universal string or brane duality.
+\end{enumerate}
+
+\section{Take-home message}
+\label{FI-IV-4-takehome}
+\begin{keybox}{Take-home message}
+For the smooth quintic near its large-radius mirror chamber, the period ratio gives $q=z+770z^2+\cdots$ and its inverse. The source's oriented period, holomorphic-form gauge and coordinate Jacobian then give the normalized $ttt$ coupling $Y_u=5+2875q+4876875q^2+8564575000q^3+\cdots$. The compact classical $5$ comes from $\int_XH^3$. Divisor subtraction removes covers and yields $n_1=2875$, $n_2=609250$, $n_3=317206375$. The smooth-quintic virtual-class and mirror theorem supply the protected A/B bridge; the finite algebra does not supply it. The local resolved-conifold curve has square Newton support and a torus critical value $\lambda=1$, with a separate cubic prepotential ambiguity.
+\end{keybox}
+
+A reader should now be able to construct and invert a local mirror map, carry the source Yukawa through both gauge and coordinate changes, subtract covers from a coefficient, and identify which part of a local Laurent curve can enter a later toric construction. These are useful inputs to Chapter~5's next protected sector and to the toric geometry of Chapter~VII.4. Neither continuation beyond the chosen chamber nor physical dynamics of the later branes follows from these series.
+
+\section*{Status and sources}
+\label{FI-IV-4-status}
+
+\noindent\textbf{Mirror family and periods.} The smooth quintic, the Greene--Plesser quotient and its resolution, and the local invariant-period equation are treated in \cite[physical PDF pp.~109--115]{FI_IV_04_HoriMirror2003} \ec{GEO-E}; the period recurrence and displayed coefficients are formal consequences \ec{MATH}. The fourth-order geometric-period premise is distinct from formal cancellation of a fifth-order factor. The printed intermediate five-derivative relation on physical PDF p.~112 has a sign inconsistent with its following derivative rule; the operator and recurrence used here follow the consistent fourth-order relation on p.~113 and direct differentiation. The finite discriminant follows in our declared $z$ coordinate. The scale and logarithmic-period shift use the stated period conventions.
+
+\noindent\textbf{Yukawa normalization.} The source gauge for $\Omega$ is \cite[physical PDF p.~9, eq.~(2.9)]{FI_IV_04_Candelas1991}; the oriented $G_2$ period is \cite[physical PDF p.~16, eqs.~(3.6)--(3.7)]{FI_IV_04_Candelas1991}; the source $\kappa_{\psi\psi\psi}$ and its square gauge weight are \cite[physical PDF pp.~28--29, eqs.~(4.4), (4.6)]{FI_IV_04_Candelas1991}. The affine negative prepotential and classical intersection are \cite[physical PDF p.~32, eqs.~(5.1)--(5.2)]{FI_IV_04_Candelas1991}, and the fixed $w^2=1$ transformation is \cite[physical PDF pp.~37--38, eqs.~(5.9), (5.11)--(5.12)]{FI_IV_04_Candelas1991} \ec{GEO-E}. The chain rule, $A^{-3}$ component conversion and finite coefficients are explicit \ec{MATH}.
+
+\noindent\textbf{Virtual invariants and covers.} For the smooth quintic, the genus-zero hypersurface Euler-class identity, its bundle and rank are \cite[physical PDF pp.~540--542, Theorem~26.1.1]{FI_IV_04_HoriMirror2003} \ec{MATH}. The connected virtual invariants, limits of literal enumerativity and quintic generating function are \cite[physical PDF pp.~579--584, secs.~29.1--29.2]{FI_IV_04_HoriMirror2003}; the ambient formal Calabi--Yau transformation, class-$P$ uniqueness and coordinate change are \cite[physical PDF pp.~598--602, secs.~30.3--30.4]{FI_IV_04_HoriMirror2003} \ec{MATH}. The original instanton organization, source low-degree values and its physical cover assumption are \cite[physical PDF pp.~38--40, eq.~(5.13) and Table~4]{FI_IV_04_Candelas1991} \ec{GEO-E}. Divisor subtraction here is direct formal algebra, not an independent proof of the mirror premise or arbitrary-degree enumerativity.
+
+\noindent\textbf{Local curve.} The ordered charges, field constraint and superpotential are \cite[physical PDF pp.~55--56, sec.~5]{FI_IV_04_HoriVafa2000} \ec{GEO-E}. The local trilogarithm, dual noncompact period, cubic ambiguity and stated instanton derivative are \cite[physical PDF p.~60, eqs.~(6.10)--(6.16)]{FI_IV_04_HoriVafa2000} \ec{GEO-E}. Elimination, Newton support, critical point and coordinate-sign checks are direct algebra in the declared torus chart \ec{MATH}. The comparison with Chapter~VII.4 concerns support, not equality of a physical NS5 polynomial and a Kasteleyn representative. E1--E4 are bounded answer submissions; E5 is written reasoning.
+
+\printbibliography[heading=subbibliography,title={References}]

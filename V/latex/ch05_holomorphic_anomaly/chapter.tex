@@ -1,0 +1,1148 @@
+\chapter{Holomorphic anomaly equations}
+\label{FI-IV-5-chapter}
+
+\section{Why a topological amplitude remembers both moduli}
+\label{FI-IV-5-opening}
+
+The B-model removes much of the metric dependence of a string amplitude,
+but it does not remove the integration over the shapes of the worldsheet.
+A handle can become a long tube, and a surface can split into two surfaces
+joined by a long tube. These regions are part of the amplitude. They are
+also precisely where the familiar argument that a BRST-exact insertion
+decouples needs care. An antiholomorphic deformation can be exact before
+integration and still leave a finite contribution after integration.
+
+The useful question is therefore how the antiholomorphic dependence is
+organized. The holomorphic anomaly equation expresses it in terms of
+lower-genus amplitudes. A lost handle gives a second derivative of an
+amplitude at the preceding genus. A separating tube gives a product of
+first derivatives. This recursive structure makes the equation useful,
+but its integration leaves a holomorphic section. To determine an
+amplitude one also needs the geometry of the family, lower-genus input,
+a choice of frame, and independent information at its singular limits.
+
+We work in the protected B-model sector of a compact Calabi--Yau
+threefold, on a regular local chart of its complex-structure moduli.
+Chapter 1 supplies the twisted Ward identity; Chapters 3 and 4
+supply periods and the mirror computational setting. We first explain
+the worldsheet boundary mechanism, then define the covariant quantities
+that enter the equation. Local integrations and the first two recursion
+steps will make its information content explicit. At genus two the
+complete particular solution shows why a single primitive is insufficient.
+Finally a protected light-particle calculation supplies a conifold gap,
+and a finite linear system shows exactly what such additional information
+can fix.
+
+The worldsheet factorization law, the special-geometry identities used in
+integrating it, and the isolated light spectrum are physical or geometric
+inputs with stated domains. The local algebra below explains their
+consequences. It does not replace those inputs with a general proof.
+
+\section{Contact terms and the two nodal boundaries}
+\label{FI-IV-5-boundaries}
+
+Why does an exact antiholomorphic deformation survive the worldsheet
+integral? Let $t^i$ be marginal complex-structure couplings and
+$F_g(t,\bar t)$ the connected genus-$g$ amplitude. In the twisted theory
+an antichiral deformation is a descendant obtained by two BRST contours.
+Writing the left and right charges as $Q$ and $\widetilde Q$, its formal
+local structure is
+\begin{equation}\label{FI-IV-5-exact}
+ \overline\phi_{\bar i}^{(2)}
+   =\{Q,[\widetilde Q,\overline\phi_{\bar i}]\}.
+\end{equation}
+Here the superscript denotes the integrated two-form descendant. Moving
+the contours through the antighost insertions that define the measure
+produces stress tensors. The stress tensors differentiate the complex
+structure of the worldsheet. Thus the apparent decoupling becomes a
+statement about an integral of a derivative on moduli space, rather than
+just a statement about a local operator.
+
+For $g\geq2$, let $\mathcal M_g^\epsilon$ denote the worldsheet moduli
+integral with small neighborhoods of degenerations removed. Collisions
+of insertions are regulated as well. Denote by $\eta_{\bar i}$ the
+moduli-space form produced by the contour manipulation. The structural
+step of the Ward identity is
+\begin{equation}\label{FI-IV-5-regulated-stokes}
+ \bar\partial_{\bar i}F_g
+  =\lim_{\epsilon\to0}\int_{\mathcal M_g^\epsilon}d\eta_{\bar i}
+  =\lim_{\epsilon\to0}\int_{\partial\mathcal M_g^\epsilon}
+       \eta_{\bar i}.
+\end{equation}
+This formula records a regulated degeneration calculation. A
+compactification adds nodal divisors; it does not justify discarding the
+limits around them as though the integrand were smooth everywhere.
+Already on a punctured sphere, moving one insertion into another
+produces a contact term. That collision mechanism is the first warning
+against setting an integrated exact descendant to zero.
+
+To see how the limit works, take a local plumbing parameter $q$ and write
+$q=\exp(-L+i\theta)$, where $L$ is the tube length and $\theta$ its twist.
+The node is at $q=0$, or $L\to\infty$. Propagation along the tube projects
+onto ground states in that limit. An insertion away from the tube gives
+no term growing with $L$, whereas its integral over the interior of the
+tube has a leading factor $L$. The normal derivative produced by the
+Ward identity can retain this factor:
+\begin{equation}\label{FI-IV-5-tube-length}
+ \frac{\partial}{\partial L}\bigl[L\,\mathcal A+O(1)\bigr]
+       \longrightarrow\mathcal A.
+\end{equation}
+The expression assumes the long-tube factorization and measure of the
+protected sector. It explains why a finite boundary term can survive,
+without purporting to reconstruct the complete path integral.
+
+Which tube states contribute? The twisted Calabi--Yau threefold has
+$\widehat c=3$. For an external marginal insertion with left and right
+charges $(1,1)$, the Yukawa selection rule requires
+\begin{equation}\label{FI-IV-5-charge-sum}
+ q_j+q_k+1=3,\qquad \widetilde q_j+\widetilde q_k+1=3.
+\end{equation}
+The charge-zero descendants vanish in this sector. The surviving
+endpoints consequently have
+\begin{equation}\label{FI-IV-5-marginal-ends}
+ (q_j,\widetilde q_j)=(q_k,\widetilde q_k)=(1,1).
+\end{equation}
+They represent marginal deformations. Their integrated insertions act by
+covariant derivatives on the lower-genus amplitudes. This selection is a
+property of the stated sector; an arbitrary $\mathcal N=2$ theory need
+not reduce to these endpoint states.
+
+Figure~\ref{FI-IV-5-worldsheet-boundaries} distinguishes the two possible
+normalizations of a nodal surface, meaning the surfaces obtained by
+replacing the node by its two marked preimages. Removing a nonseparating
+node leaves one connected surface of genus $g-1$ with two marked points.
+Removing a separating node leaves two components of genera $r$ and
+$g-r$, each with one marked point. Their moduli dimensions provide a
+useful geometric check:
+\begin{equation}\label{FI-IV-5-boundary-dimensions}
+ \dim_{\mathbb C}\mathcal M_{g-1,2}=3g-4,
+ \qquad
+ \dim_{\mathbb C}(\mathcal M_{r,1}\mathbin{\times}
+                       \mathcal M_{g-r,1})=3g-4.
+\end{equation}
+Both are divisors relative to $\dim_{\mathbb C}\mathcal M_g=3g-3$.
+This check uses stable components in the range under discussion.
+
+\begin{figure}[H]
+ \centering
+ \input{ch05_holomorphic_anomaly/figures/worldsheet_boundaries.tex}
+ \caption{The two nodal channels for a fixed total genus $g$.
+ The upper row removes a nonseparating tube and retains one genus-$g-1$
+ component with marked endpoints $j,k$. The lower row removes a
+ separating tube and retains genera $r$ and $g-r$. The antichiral
+ insertion lies in the long tube before the limit. The horizontal arrows
+ mean removal of that tube, not motion in target space. Unordered
+ endpoints in the upper row give a factor $1/2$. In the lower row an
+ ordered sum over $r=1,\ldots,g-1$ also requires $1/2$.}
+ \label{FI-IV-5-worldsheet-boundaries}
+\end{figure}
+
+At genus two these channels have a particularly concrete description.
+The first gives a torus with two marked points, whose moduli dimension
+is two. The second gives two once-marked tori, each of dimension one.
+Exchanging the two endpoints of the first channel describes the same
+node, so integrating over ordered endpoints requires division by two.
+For separating components, unequal genera occur twice in an ordered
+sum, and equal genera have an actual exchange symmetry. If $B_{r,g-r}$
+denotes the symmetric contracted product of component amplitudes, the
+two ways of counting are
+\begin{equation}\label{FI-IV-5-half-counting}
+ \frac12\sum_{r=1}^{g-1}B_{r,g-r}
+  =\sum_{r<g-r}B_{r,g-r}
+     +\begin{cases}\frac12B_{g/2,g/2},&g\text{ even},\\0,&g\text{ odd}.
+       \end{cases}
+\end{equation}
+For $g=2$ the sole separating product has coefficient $1/2$; for $g=3$
+the two ordered products combine to coefficient one. These are the half
+factors that will reappear in the recursion.
+
+Genus one supplies another recognizable degeneration. If $\tau$ is the
+torus modular parameter, $\operatorname{Im}\tau\to\infty$ pinches its
+nonseparating cycle. The resulting normalization is a sphere with two
+marked ends, understood with its torus degeneration measure. This cusp
+is a geometric example, not a derivation of every term in the separate
+genus-one anomaly equation. The connection to Chapter 1 is now
+precise: a local BRST relation must be used together with the integrated
+measure and its contact terms. The next step is to define what the
+endpoint derivatives mean on target-space moduli.
+
+\section{Frames and covariant derivatives}
+\label{FI-IV-5-frames}
+
+The amplitudes are compared at different complex structures. What must
+be held fixed to make a derivative meaningful? A holomorphic three-form
+$\Omega$ is defined only up to a nonzero holomorphic factor. It generates
+the Hodge line $\mathcal L$. On a regular chart choose the orientation
+for which $i\int_X\Omega\wedge\bar\Omega$ is positive and define
+\begin{equation}\label{FI-IV-5-K}
+ K=-\log\!\left(i\int_X\Omega\wedge\bar\Omega\right),
+ \qquad G_{i\bar j}=\partial_i\bar\partial_{\bar j}K.
+\end{equation}
+This is the period geometry of Chapter 3 in a chosen local frame.
+Under a holomorphic frame change with function $h(t)$,
+\begin{equation}\label{FI-IV-5-frame-law}
+ \Omega'=e^h\Omega,\qquad K'=K-h-\bar h,
+ \qquad F'_g=e^{w_gh}F_g,\qquad w_g=2-2g.
+\end{equation}
+The last law fixes our amplitude convention. In particular $F_g$ is a
+local representative of a section of $\mathcal L^{2-2g}$, while $F_1$
+has weight zero. Weight does not imply holomorphy of that representative.
+
+If $T_{k_1\ldots k_n}$ has frame weight $w$ and lower holomorphic tensor
+indices, define
+\begin{equation}\label{FI-IV-5-tensor-connection}
+ D_iT_{k_1\ldots k_n}=\partial_iT_{k_1\ldots k_n}
+  +wK_iT_{k_1\ldots k_n}
+  -\sum_{a=1}^n\Gamma^\ell_{ik_a}
+        T_{k_1\ldots\ell\ldots k_n},
+ \qquad K_i=\partial_iK.
+\end{equation}
+The Christoffel connection here is explicitly
+\begin{equation}\label{FI-IV-5-gamma}
+ \Gamma^\ell_{ik}=G^{\ell\bar m}\partial_iG_{k\bar m}.
+\end{equation}
+The line connection compensates changes of $\Omega$; each tensor
+connection compensates changes of coordinates. These are different
+operations. For a scalar amplitude and its Hessian the rule gives
+\begin{equation}\label{FI-IV-5-scalar-D}
+ D_iF_g=(\partial_i+w_gK_i)F_g,
+\end{equation}
+\begin{equation}\label{FI-IV-5-hessian-D}
+ D_jD_kF_g=\partial_j(D_kF_g)+w_gK_jD_kF_g
+                -\Gamma^\ell_{jk}D_\ell F_g.
+\end{equation}
+Even at genus one the Hessian is not generally an ordinary second
+derivative, because its first derivative already has a lower index.
+
+A nonconstant frame change tests the sign of the line connection. Direct
+substitution, with $h_i=\partial_i h$, gives
+\begin{equation}\label{FI-IV-5-frame-test}
+ (\partial_i+wK'_i)(e^{wh}F)
+   =e^{wh}\{\partial_iF+wh_iF+w(K_i-h_i)F\}
+   =e^{wh}D_iF.
+\end{equation}
+For a concrete local example take $g=2$, $w=-2$, $h=t^2$, and a
+representative $F=1+t+b^2$, with $b$ independent of $t$. After removing
+$e^{-2t^2}$ the correct derivative is $1-2K_tF$. Using the opposite sign
+for the line term leaves, relative to its own putative transformation
+law, the extra term
+\begin{equation}\label{FI-IV-5-frame-wrong}
+ 2w h_tF=-8t(1+t+b^2).
+\end{equation}
+A constant frame change would miss this error. This example tests the
+stated transformation law, without identifying the illustrative $F$
+with a physical amplitude.
+
+A nonlinear coordinate change tests the tensor connection independently.
+Take a flat local metric $G_{t\bar t}=1$ and the weight-zero scalar
+$F=t^3$. Set $t=u^2$ on a patch with $u\ne0$, choosing one inverse branch.
+The transformed metric and connection are
+\begin{equation}\label{FI-IV-5-coordinate-metric}
+ G_{u\bar u}=4u\bar u,\qquad
+ \Gamma^u_{uu}=\frac{1}{4u\bar u}\partial_u(4u\bar u)=\frac1u.
+\end{equation}
+Since $F=u^6$, its Hessian is
+\begin{equation}\label{FI-IV-5-coordinate-hessian}
+ D_uD_uF=30u^4-\frac1u(6u^5)=24u^4
+     =\left(\frac{dt}{du}\right)^2\partial_t^2(t^3).
+\end{equation}
+Omitting the connection gives $30u^4$, with residual $6u^4$. A first
+derivative of a scalar transforms tensorially, but a second ordinary
+derivative differentiates the Jacobian as well. The subtraction removes
+that extra differentiation.
+
+Let $C_{ijk}$ be the holomorphic genus-zero Yukawa tensor in this
+amplitude frame, of line weight $+2$. Define its raised conjugate by
+\begin{equation}\label{FI-IV-5-raised-yukawa}
+ \bar C_{\bar i}^{jk}=e^{2K}\bar C_{\bar i\bar m\bar n}
+                  G^{j\bar m}G^{k\bar n}.
+\end{equation}
+The factors $e^{2K}$ and $\bar C$ transform respectively by
+$e^{-2h-2\bar h}$ and $e^{2\bar h}$, while $G$ is invariant. Thus
+\begin{equation}\label{FI-IV-5-raised-weight}
+ (\bar C_{\bar i}^{jk})'=e^{-2h}\bar C_{\bar i}^{jk}.
+\end{equation}
+The index placement and the full exponential are essential. The two
+source structures have the required weight because
+\begin{equation}\label{FI-IV-5-source-weights}
+ -2+w_{g-1}=w_g,\qquad -2+w_r+w_{g-r}=w_g.
+\end{equation}
+These checks fix the dictionary used in the next sections. Chapter 4's
+coordinate and period normalizations must be translated into this frame
+before inserting a Yukawa series. A chosen holomorphic limit of $F_g$
+also requires an antiholomorphic base point and a frame; taking that
+limit is an additional operation on the full $F_g(t,\bar t)$.
+
+\section{The separate genus-one equation}
+\label{FI-IV-5-genus-one}
+
+What initializes the higher-genus calculation? Genus one has a torus
+measure and a mixed anomaly of its own. Let $\mathcal F$ be a torus
+fundamental domain, $q_\tau=e^{2\pi i\tau}$, and $H_L,H_R$ the left and
+right Hamiltonians with the vacuum shifts appropriate to the trace.
+Write $\mathsf F_L,\mathsf F_R$ for the left and right fermion-number
+insertions, and $\mathsf F$ for the parity in the trace. The torus
+normalization used here is
+\begin{equation}\label{FI-IV-5-torus-trace}
+ F_1=\frac12\int_{\mathcal F}\frac{d^2\tau}{\tau_2}
+ \operatorname{Tr}\!\left[(-1)^{\mathsf F}\mathsf F_L\mathsf F_R
+                  q_\tau^{H_L}\bar q_\tau^{H_R}\right].
+\end{equation}
+The factor $1/2$ is the torus reflection factor in this normalization.
+It must be preserved when comparing the anomaly with a differently
+normalized torus amplitude.
+
+Let $\mathcal H_{\rm prim}$ denote the protected chiral-primary
+ground-state space. Multiplication by a marginal chiral field acts on
+this space by a matrix $C_i$; its conjugate acts by $\bar C_{\bar j}$,
+with the state-space metric understood. The genus-one mixed equation is
+\begin{equation}\label{FI-IV-5-F1-anomaly}
+ \partial_i\bar\partial_{\bar j}F_1
+     =\frac12\operatorname{Tr}_{\mathcal H_{\rm prim}}
+                           (C_i\bar C_{\bar j})
+                 -\frac{\chi(X)}{24}G_{i\bar j}.
+\end{equation}
+Here $i,\bar j$ are external marginal directions and $\chi(X)$ is the
+Euler characteristic of the Calabi--Yau threefold. The trace sums over
+the internal ground-state space, including its charge sectors. The
+Euler contribution is a separate term. Neither the torus reflection
+factor nor a single scalar Yukawa component replaces it.
+
+This distinction matters even with one modulus. Having a single
+external coordinate does not make $\mathcal H_{\rm prim}$ a single
+state. A reduction of the trace to metric and Yukawa contractions
+requires its own state-space identity and normalization. We retain the
+full trace in the physical equation. The following mixed equation is
+instead a local mathematical example chosen to teach integration.
+
+Treat $t$ and $b$ as independent variables, with $b$ representing an
+antiholomorphic coordinate. Work on a simply connected chart containing
+the origin with $1-t-b\ne0$, and choose the logarithm branch with
+$\log1=0$. Suppose
+\begin{equation}\label{FI-IV-5-mixed-source}
+ \partial_t\partial_b F_1^{\rm loc}
+                       =\frac{a}{(1-t-b)^2},\qquad a=\frac52.
+\end{equation}
+The superscript distinguishes this illustrative function from the
+physical amplitude. Integrating in $t$ first gives
+\begin{equation}\label{FI-IV-5-first-mixed-integration}
+ \partial_bF_1^{\rm loc}=\frac{a}{1-t-b}+H(b).
+\end{equation}
+The function $H$ is independent of $t$. A second integration gives
+\begin{equation}\label{FI-IV-5-second-mixed-integration}
+ F_1^{\rm loc}=-a\log(1-t-b)+A(t)+B(b),\qquad B'(b)=H(b).
+\end{equation}
+Thus a mixed source leaves two single-variable functions, with a
+constant shared between them. In a physical local complex chart they
+are the holomorphic and antiholomorphic homogeneous pieces.
+
+Use the two axis values
+\begin{equation}\label{FI-IV-5-axis-t}
+ F_1^{\rm loc}(t,0)=-\frac52\log(1-t)+t^2,
+\end{equation}
+\begin{equation}\label{FI-IV-5-axis-b}
+ F_1^{\rm loc}(0,b)=-\frac52\log(1-b)+3b.
+\end{equation}
+They agree at the origin. Subtracting the logarithm from the first axis
+fixes $A(t)+B(0)=t^2$; the second fixes $A(0)+B(b)=3b$.
+The redundant constant can be assigned between $A$ and $B$ arbitrarily,
+but their sum is fixed. The resulting function is
+\begin{equation}\label{FI-IV-5-mixed-solution}
+ F_1^{\rm loc}=-\frac52\log(1-t-b)+t^2+3b.
+\end{equation}
+Differentiation verifies both the sign and the coefficient:
+\begin{equation}\label{FI-IV-5-mixed-back}
+ \partial_bF_1^{\rm loc}=\frac{5}{2(1-t-b)}+3,
+ \qquad
+ \partial_t\partial_bF_1^{\rm loc}=\frac{5}{2(1-t-b)^2}.
+\end{equation}
+At $(t,b)=(1/4,1/4)$, which lies away from the pole, the source is
+$10$, while the value and first barred derivative are
+\begin{equation}\label{FI-IV-5-mixed-point}
+ F_1^{\rm loc}=\frac52\log2+\frac{13}{16},\qquad
+ \partial_bF_1^{\rm loc}=8.
+\end{equation}
+The first axis alone would still allow any $B(b)-B(0)$. Multiplying the
+logarithm by two would double the mixed source, even if the axis
+polynomials were unchanged. The integration data and the source
+normalization therefore play distinct roles.
+
+The physical equation provides the type of genus-one information needed
+by recursion, but this illustrative logarithm supplies no physical
+Yukawa, Euler characteristic or global amplitude. In particular it does
+not determine the separately stipulated covariant values used next.
+The connection to Chapter 3 is the distinction between a local
+coordinate solution and a section obeying period transitions across the
+moduli space.
+
+\section{The first two higher-genus sources}
+\label{FI-IV-5-recursion}
+
+How do the two worldsheet channels become a calculation? With the
+derivatives and raised coupling already defined, the higher-genus
+equation is
+\begin{equation}\label{FI-IV-5-BCOV}
+ \bar\partial_{\bar i}F_g=\frac12\bar C_{\bar i}^{jk}
+ \left[D_jD_kF_{g-1}
+       +\sum_{r=1}^{g-1}(D_jF_r)(D_kF_{g-r})\right],\qquad g\geq2.
+\end{equation}
+It concerns the full nonholomorphic amplitude on the regular chart.
+The CY3 charge selection, regulated contact terms and long-tube
+factorization described above are its worldsheet premises. The first
+term records a lost handle; the second records a separating node. The
+half factor uses the ordered convention of
+\eqref{FI-IV-5-half-counting}. The equation does not by itself give the
+genus-zero geometry or the genus-one amplitude.
+
+For one modulus write $D=D_t$ and $\bar C=\bar C_{\bar t}^{tt}$.
+Expanding the equation at genus two gives just one separating split:
+\begin{equation}\label{FI-IV-5-g2-source}
+ \bar\partial_{\bar t}F_2
+       =\frac{\bar C}{2}\bigl[D^2F_1+(DF_1)^2\bigr].
+\end{equation}
+At genus three the ordered sum has two terms:
+\begin{equation}\label{FI-IV-5-g3-source}
+ \bar\partial_{\bar t}F_3
+       =\frac{\bar C}{2}\bigl[D^2F_2
+                       +(DF_1)(DF_2)+(DF_2)(DF_1)\bigr].
+\end{equation}
+Although the products commute in this scalar one-modulus example,
+their two appearances encode the two orders of the split.
+
+One can perform the split sum as a polynomial convolution. Introduce a
+formal variable $x$ that records genus, and coefficients $d_r=DF_r$ at
+the chosen point. For the first two known derivatives set
+\begin{equation}\label{FI-IV-5-convolution-polynomial}
+ P(x)=d_1x+d_2x^2,\qquad
+ P(x)^2=d_1^2x^2+2d_1d_2x^3+d_2^2x^4.
+\end{equation}
+The coefficient of $x^g$ is the ordered product sum when the needed
+lower-genus $d_r$ are supplied. The $x^4$ coefficient here is only the
+$r=2$ product, since $d_3$ was not included. A truncated polynomial
+cannot supply omitted lower-genus terms. For $g=2,3$ all required
+coefficients are present.
+
+Take the following independent local covariant data:
+\begin{equation}\label{FI-IV-5-supplied-inputs}
+ \bar C=6,\quad D^2F_1=5,\quad DF_1=2,
+ \quad D^2F_2=11,\quad DF_2=7.
+\end{equation}
+These numbers stipulate the quantities at the chosen point. They are
+not ordinary derivatives to be extracted from the logarithmic example.
+The common prefactor is $6/2=3$. At genus two the two components are
+\begin{equation}\label{FI-IV-5-g2-components}
+ N_2=3\cdot5=15,\qquad B_2=3\cdot(2\cdot2)=12,
+ \qquad N_2+B_2=27.
+\end{equation}
+Here $N_g$ names the nonseparating contribution and $B_g$ the separating
+contribution in this example. At genus three the polynomial is
+$P(x)=2x+7x^2$, so
+\begin{equation}\label{FI-IV-5-numeric-polynomial}
+ P(x)^2=4x^2+28x^3+49x^4,
+ \qquad [x^3]P(x)^2=14+14=28.
+\end{equation}
+Consequently
+\begin{equation}\label{FI-IV-5-g3-components}
+ N_3=3\cdot11=33,\qquad B_3=3\cdot28=84,
+ \qquad N_3+B_3=117.
+\end{equation}
+Keeping only one ordered product would give $42$ instead of $84$ for
+the separating term. Dropping the common half factor would double both
+components. Checking the two components separately exposes both errors;
+a total alone can conceal compensating mistakes.
+
+Figure~\ref{FI-IV-5-recursion-boundary-data} places these calculations
+alongside the integration problem. Lower-genus covariant data determine
+a source. The source determines an antiholomorphic variation. It still
+allows addition of a holomorphic section. The worldsheet degeneration
+boundary that produced the equation and the target-moduli boundary
+conditions used to fix that section are different boundaries.
+
+\begin{figure}[H]
+ \centering
+ \input{ch05_holomorphic_anomaly/figures/recursion_boundary_data.tex}
+ \caption{What enters and what remains after a local recursion step.
+ The upper route uses geometry and lower-genus covariant amplitudes to
+ form the ordered $g=2,3$ sources. Local integration leaves
+ $F_g=P_g+f_g$. The lower route supplies independent singular and regular
+ boundary information in a specified period frame to constrain $f_g$.
+ The arrows express dependence of information, not an identification
+ of worldsheet degenerations with target-space singular limits.}
+ \label{FI-IV-5-recursion-boundary-data}
+\end{figure}
+
+The finite calculation establishes arithmetic conditional on the
+supplied inputs. It cannot determine the quantum measure or spectrum
+that made \eqref{FI-IV-5-BCOV} applicable. Chapter XVIII.6 needs
+precisely this distinction when it assembles the full B-model
+calculation: periods, tensor connections, genus-one input and boundary
+physics all have to be present before a recursive source becomes an
+amplitude.
+
+\section{Integrating the genus-two equation}
+\label{FI-IV-5-genus-two}
+
+Can one integrate the raised Yukawa once and finish the calculation?
+The obstruction is that the other factors also depend on the
+antiholomorphic moduli. To expose it, define
+\begin{equation}\label{FI-IV-5-A}
+ A_{jk}=D_j\partial_kF_1+(\partial_jF_1)(\partial_kF_1).
+\end{equation}
+The genus-two equation is $\bar\partial_{\bar i}F_2=
+\bar C_{\bar i}^{jk}A_{jk}/2$. The symmetry and covariant integrability
+of the Yukawa in special geometry permit a local propagator construction.
+In the compatible local choice used here it begins with a section $S$
+of weight $-2$, satisfying
+\begin{equation}\label{FI-IV-5-S-local}
+ \bar C_{\bar i\bar j\bar k}
+     =e^{-2K}D_{\bar i}D_{\bar j}\bar\partial_{\bar k}S.
+\end{equation}
+Barred covariant derivatives use the conjugate tensor connections and
+the line structure appropriate to these components. The following
+definitions fix the related propagators without treating them as
+independent functions:
+\begin{equation}\label{FI-IV-5-propagator-defs}
+ S_{\bar i}=\bar\partial_{\bar i}S,\quad
+ S^j=G^{j\bar i}S_{\bar i},\quad
+ S_{\bar i}^{\ j}=\bar\partial_{\bar i}S^j,\quad
+ S^{jk}=G^{j\bar i}S_{\bar i}^{\ k}.
+\end{equation}
+All three $S,S^i,S^{ij}$ have line weight $-2$. The construction gives
+the local identities
+\begin{equation}\label{FI-IV-5-propagator-bars}
+ \bar\partial_{\bar i}S^{jk}=\bar C_{\bar i}^{jk},\qquad
+ \bar\partial_{\bar i}S^j=G_{k\bar i}S^{kj},\qquad
+ \bar\partial_{\bar i}S=G_{j\bar i}S^j.
+\end{equation}
+The last two follow directly from the definitions; the first uses the
+special-geometry construction. Local integrability does not assert
+global existence of these propagators for an arbitrary family.
+
+Apply the product rule before proposing a primitive. It gives
+\begin{equation}\label{FI-IV-5-first-primitive-residual}
+ \bar\partial_{\bar i}
+       \left(F_2-\frac12S^{jk}A_{jk}\right)
+       =-\frac12S^{jk}\bar\partial_{\bar i}A_{jk}.
+\end{equation}
+The right-hand side need not vanish. An explicit scalar example makes
+the size and sign of the problem visible. Replace the barred derivative
+by $d/db$, take $S=b^2$ and $A=1+b$, and ask for a function with
+derivative $S'A/2$. The source and its actual primitive are
+\begin{equation}\label{FI-IV-5-scalar-residual-source}
+ \frac12S'A=b+b^2,\qquad
+ F=\frac12b^2+\frac13b^3+H(t).
+\end{equation}
+The proposed first primitive instead gives
+\begin{equation}\label{FI-IV-5-scalar-residual-value}
+ \frac12SA=\frac12b^2+\frac12b^3,\qquad
+ \frac{d}{db}\left(\frac12SA\right)-(b+b^2)=\frac12b^2.
+\end{equation}
+For example the residual is $1/8$ at $b=1/2$. A function of $t$ cannot
+remove it. The example concerns the integration step; these $S,A$ are
+not proposed as a Calabi--Yau realization.
+
+In the tensor problem, $\bar\partial A$ is evaluated using the
+genus-one equation and the curvature of the moduli-space connection.
+The commutator is already nonzero for a weight-zero covector $v_k$:
+\begin{equation}\label{FI-IV-5-commutator}
+ [\bar\partial_{\bar i},D_j]v_k
+              =-(\bar\partial_{\bar i}\Gamma^\ell_{jk})v_\ell.
+\end{equation}
+For weight $w$ one also has $wG_{j\bar i}v_k$. Special geometry
+expresses the connection curvature in metric and Yukawa contractions.
+These identities supply the further integrations by parts, introducing
+$S^i$ and $S$ as well as higher powers of $S^{ij}$. Their role is to
+integrate the remainder in \eqref{FI-IV-5-first-primitive-residual}, not
+to declare that remainder zero.
+
+Define $C_i^{(1)}=D_iF_1$, $C_{ij}^{(1)}=D_iD_jF_1$, and
+$C_{ijkl}=D_iC_{jkl}$, the last tensor being symmetric in this special
+geometry. The complete particular solution in the selected source frame
+is the following nine-term expression:
+\begin{equation}\label{FI-IV-5-nine-terms}
+ \begin{aligned}
+ P_2={}&\frac12S^{ij}C_{ij}^{(1)}
+       +\frac12C_i^{(1)}S^{ij}C_j^{(1)}
+       -\frac18S^{jk}S^{mn}C_{jkmn}\\
+      &-\frac12S^{ij}C_{ijm}S^{mn}C_n^{(1)}
+       +\frac{\chi}{24}S^iC_i^{(1)}\\
+      &+\frac18S^{ij}C_{ijp}S^{pq}C_{qmn}S^{mn}
+       +\frac1{12}S^{ij}S^{pq}S^{mn}C_{ipm}C_{jqn}\\
+      &-\frac{\chi}{48}S^iC_{ijk}S^{jk}
+       +\frac{\chi}{24}\left(\frac{\chi}{24}-1\right)S.
+ \end{aligned}
+\end{equation}
+The solution is $F_2=P_2+f_2$, where $f_2$ is locally holomorphic on a
+regular chart and may be meromorphic at the excluded divisors. Every
+term in $P_2$ has weight $-2$. For instance the cubic-propagator terms
+have weight $3(-2)+2(+2)=-2$. The two cubic contractions are distinct
+with several moduli; they cannot generally be combined.
+
+A one-modulus reduction lets the reader reconstruct the cancellation
+in manageable algebra. In this paragraph only write
+$s=S^{tt}$, $p=S^t$, $q=S$, $U=D_tF_1$, $V=D_tD_tF_1$,
+$C=C_{ttt}$, $C_4=D_tC_{ttt}$, $B=\bar C_{\bar t}^{tt}$,
+$G=G_{t\bar t}$, $k=\chi/24$, and $\delta=\bar\partial_{\bar t}$.
+To specify the special-geometry premises of this reduction, use the
+normalized horizontal four-step chiral sector of a one-modulus CY3.
+The marginal multiplication map has transitions between charges
+$0,1,2,3$. The two end transitions contribute $G$ each to the trace,
+and the middle transition contributes $BC$. Consequently this
+restricted trace identity and the connection curvature are
+\begin{equation}\label{FI-IV-5-horizontal-identities}
+ \frac12\operatorname{Tr}(C_t\bar C_{\bar t})=G+\frac12BC,
+ \qquad \delta\Gamma^t_{tt}=2G-BC.
+\end{equation}
+These are supplied special-geometry identities in this sector and
+frame, not a scalar replacement for the general trace in
+\eqref{FI-IV-5-F1-anomaly}. The propagator definitions, the genus-one
+equation, and covariant differentiation then give
+\begin{equation}\label{FI-IV-5-delta-propagators}
+ \delta s=B,\quad\delta p=Gs,\quad\delta q=Gp,\quad\delta C=0,
+ \qquad\delta U=\frac12BC+(1-k)G.
+\end{equation}
+For clarity the two less immediate derivatives can be derived before
+using them. Since $C$ has weight two and three lower indices,
+$C_4=\partial_tC+2K_tC-3\Gamma^t_{tt}C$. Since $\delta C=0$,
+\begin{equation}\label{FI-IV-5-delta-C4}
+ \delta C_4=(2G-3\delta\Gamma^t_{tt})C
+                    =-4GC+3BC^2.
+\end{equation}
+For $V=D_tU$, use \eqref{FI-IV-5-commutator}. The compatible
+special-geometry derivative of the mixed source supplies $BC_4/2$;
+the covector commutator supplies the second term:
+\begin{equation}\label{FI-IV-5-delta-V}
+ \delta V=\frac12BC_4-(2G-BC)U.
+\end{equation}
+This last identity incorporates the sourced covariant derivative
+relations, rather than treating $B$ and $G$ as constant functions.
+It is one of the special-geometry inputs to the integration.
+
+In one modulus the two cubic contractions in
+\eqref{FI-IV-5-nine-terms} combine, since $1/8+1/12=5/24$:
+\begin{equation}\label{FI-IV-5-one-modulus-P}
+ P=\frac{sV}{2}+\frac{sU^2}{2}-\frac{s^2C_4}{8}
+       -\frac{s^2CU}{2}+kpU+\frac{5s^3C^2}{24}
+       -\frac{k p C s}{2}+k(k-1)q.
+\end{equation}
+Differentiate every product using the identities just stated. Two
+representative terms illustrate the operation:
+\begin{equation}\label{FI-IV-5-product-derivatives}
+ \delta\!\left(\frac{sV}{2}\right)
+     =\frac{BV}{2}+\frac{sBC_4}{4}-sGU+\frac{sBCU}{2},
+\end{equation}
+\begin{equation}\label{FI-IV-5-Euler-derivative}
+ \delta\!\left(-\frac{k p C s}{2}\right)
+              =-\frac{kGCs^2}{2}-\frac{kBCp}{2}.
+\end{equation}
+Collecting the other six derivatives by their tensor monomials yields
+\begin{equation}\label{FI-IV-5-P-cancellation}
+ \begin{aligned}
+ \delta P-\tfrac12B(V+U^2)
+   ={}&sBC_4(\tfrac14-\tfrac14)
+      +sBCU(\tfrac12+\tfrac12-1)\\
+     &+GsU[-1+(1-k)+k]
+      +GCs^2[\tfrac12-\tfrac12(1-k)-\tfrac{k}{2}]\\
+     &+BC^2s^2[-\tfrac38-\tfrac14+\tfrac58]
+      +BCp[\tfrac{k}{2}-\tfrac{k}{2}]\\
+     &+Gp[k(1-k)+k(k-1)]=0.
+ \end{aligned}
+\end{equation}
+The calculation makes the Euler terms visible in the cancellation.
+For a numerical specialization take $B=6$, $G=1$, $s=p=q=C=1$,
+$k=2$, $U=2$, $V=5$ and $C_4=3$. Then
+\eqref{FI-IV-5-one-modulus-P} gives $P=25/3$ and the derivative
+identities give $\delta P=6(5+4)/2=27$. The value $25/3$ is a
+particular-solution value conditional on these algebraic inputs, not a
+physical genus-two free energy. If the term $-kpCs/2$ is omitted, the
+derivative has the additional residual
+\begin{equation}\label{FI-IV-5-missing-Euler-residual}
+ \frac{kC}{2}(Bp+Gs^2),
+\end{equation}
+which is $7$ at this specialization. Line weight alone would not detect
+that omission.
+
+This explicit differentiation explains how the complete particular
+solution works under the sourced identities. It supplies neither a
+proof of general special geometry from finite values nor a global
+propagator construction. The adjacent connection is to Chapter 3:
+the same Hodge variation that gives periods also supplies the tensor
+curvature needed to integrate the higher-genus equation. The remaining
+holomorphic section is the next problem.
+
+\section{Local sections and compatible choices}
+\label{FI-IV-5-ambiguity}
+
+What exactly is undetermined after antiholomorphic integration? On a
+regular simply connected chart, in a fixed holomorphic frame, two
+solutions with the same barred source differ by a holomorphic
+representative:
+\begin{equation}\label{FI-IV-5-local-kernel}
+ \bar\partial_{\bar i}F_g=\bar\partial_{\bar i}\widetilde F_g
+ \quad\Longrightarrow\quad
+ \widetilde F_g-F_g=f_g(t),\qquad\bar\partial f_g=0.
+\end{equation}
+The frame transition of $f_g$ is still that of
+$\mathcal L^{2-2g}$. Locally calling it a function does not turn the
+global object into an unconstrained scalar. Its possible poles, growth
+and monodromy require information about the moduli space.
+
+A first-order equation illustrates the kernel without the tensor
+machinery. Take independent $t,b$, exclude $b=1$, and impose
+\begin{equation}\label{FI-IV-5-first-order-task}
+ \partial_bF^{\rm loc}=\frac{7t}{3(1-b)^2},
+ \qquad F^{\rm loc}(t,0)=2+3t.
+\end{equation}
+Because $\partial_b(1-b)^{-1}=(1-b)^{-2}$, the general local
+antiholomorphic primitive is
+\begin{equation}\label{FI-IV-5-first-order-general}
+ F^{\rm loc}=\frac{7t}{3(1-b)}+H(t).
+\end{equation}
+The axis condition fixes $7t/3+H(t)=2+3t$, hence
+\begin{equation}\label{FI-IV-5-first-order-fixed}
+ H(t)=2+\frac23t,\qquad
+ F^{\rm loc}=\frac{7t}{3(1-b)}+2+\frac23t.
+\end{equation}
+At $(t,b)=(1/2,1/3)$ the value is $49/12$ and the source is $21/8$.
+Adding $11t^2$ preserves the source but changes the axis value by
+$11t^2$. Thus the axis condition supplies information that the
+differential equation cannot see. A local primitive already contains
+the correct dependence on $b$ before the remaining information fixes
+$H$.
+
+The same logic applies to a choice of propagators, with an essential
+compatibility condition. Consider a separate scalar example
+$S=b$, $A=1+b$, and set
+\begin{equation}\label{FI-IV-5-compatible-P}
+ P=\frac12SA-\frac14S^2=\frac12b+\frac14b^2,
+ \qquad \partial_bP=\frac12A.
+\end{equation}
+Let $h(t)$ be holomorphic and replace $S$ by $S'=S+h(t)$ in
+\emph{both} terms of this particular solution. Since
+$\partial_bS'=\partial_bS=\partial_bA=1$, its derivative remains
+\begin{equation}\label{FI-IV-5-compatible-derivative}
+ \partial_bP'=\frac12A+\frac12S'-\frac12S'=\frac12A.
+\end{equation}
+Expanding the full difference shows why it can be absorbed:
+\begin{equation}\label{FI-IV-5-compatible-difference}
+ P'-P=\frac12hA-\frac12hS-\frac14h^2
+          =\frac12h-\frac14h^2.
+\end{equation}
+The same total solution $F=P+f$ therefore has
+\begin{equation}\label{FI-IV-5-compatible-f}
+ f'=f-\frac12h+\frac14h^2.
+\end{equation}
+For $h=2t$, the change in $P$ is $t-t^2$ and the change in $f$ is
+$-t+t^2$, so their sum is unchanged at every $b$.
+
+Shifting only the first term would instead add $h(1+b)/2$, whose
+barred derivative is $h/2$. A holomorphic $f$ cannot cancel that
+derivative. The complete example proves a local statement about two
+compatible particular solutions with the same source. In the BCOV
+construction the related $S^{ij},S^i,S$ must continue to obey all their
+differential identities; arbitrary independent shifts are not supplied
+by this scalar example.
+
+This clarifies the meaning of ambiguity. It is a kernel of a local
+differential operator with prescribed section transitions, rather than
+permission to alter any intermediate expression freely. Chapter 4
+teaches how a preferred period coordinate is selected; boundary
+conditions must be stated in that coordinate and frame to constrain
+the kernel. A finite meromorphic ansatz will require an additional
+global restriction before its number of coefficients can even be
+counted.
+
+\section{A protected conifold singularity}
+\label{FI-IV-5-conifold}
+
+What independent physics can constrain the holomorphic remainder? Near
+an ordinary conifold, a vanishing three-cycle supplies a light charged
+particle in the four-dimensional type-IIB description. For the singular
+formula here the premise is precise: on the selected local
+$\mathcal N=2$ branch there is exactly one light BPS hypermultiplet,
+with no additional light particles producing singular terms and no
+recombination changing the relevant protected spin trace. This premise
+is supplied by the physical conifold analysis. It is not inferred from
+the anomaly equation.
+
+Choose an oriented vanishing cycle $S^3$ and a cycle $A_D$ whose period
+is nonzero near the conifold, in the prescribed polarization. The
+normalized coordinate is
+\begin{equation}\label{FI-IV-5-period-tD}
+ t_D=\frac{\int_{S^3}\Omega}{\int_{A_D}\Omega}.
+\end{equation}
+In the coupling units used for the following F-terms, the source's
+holomorphic central-charge or mass parameter is $t_D/\lambda$.
+It is complex in general. An unsigned physical mass requires its
+modulus together with the physical unit and metric factors; inserting
+an absolute value into this holomorphic parameter would change the
+calculation.
+
+The amplitudes organize protected couplings of two self-dual curvature
+insertions and graviphoton insertions. Denote them schematically by
+\begin{equation}\label{FI-IV-5-protected-couplings}
+ \int d^4x\,R_+^2\,\mathcal F(\lambda,t_D),\qquad
+ \mathcal F(\lambda,t_D)=\sum_g\lambda^{2g-2}F_g(t_D),
+\end{equation}
+with the self-dual graviphoton absorbed into $\lambda$ in this frame.
+The contributing BPS states have the universal Lorentz factor
+$[(\tfrac12,0)+2(0,0)]$ times a remaining spin representation. The
+two curvature insertions absorb that universal factor. For an isolated
+hypermultiplet the remaining spin representation is trivial. Its
+one-loop protected spin trace consequently gives the proper-time
+kernel
+\begin{equation}\label{FI-IV-5-Schwinger-formal}
+ \left.\mathcal F(\lambda,t_D)\right|_{\rm light}
+   \sim\int_\epsilon^\infty\frac{d\ell}{\ell}
+          \frac{e^{-\ell t_D}}{4\sin^2(\ell\lambda/2)}.
+\end{equation}
+Here $\ell$ is proper time, distinct from all moduli coordinates. We
+use this expression coefficientwise for $g\geq2$. It is not a
+convergent unregulated real-axis expression for the complete function:
+the sine has poles, and the genus-zero and genus-one terms require
+separate treatment. The physical spin-trace argument supplies the
+kernel; the following expansion derives its higher-genus singular
+coefficients.
+
+Use Bernoulli numbers defined by
+\begin{equation}\label{FI-IV-5-Bernoulli-definition}
+ \frac{x}{e^x-1}=\sum_{n=0}^\infty B_n\frac{x^n}{n!}.
+\end{equation}
+Expanding the cotangent and differentiating gives
+\begin{equation}\label{FI-IV-5-kernel-derivative}
+ \frac1{4\sin^2(x/2)}=-\frac12\frac{d}{dx}\cot(x/2)
+ =\frac1{x^2}+\sum_{g=1}^\infty
+       \frac{(-1)^{g-1}(2g-1)B_{2g}}{(2g)!}x^{2g-2}.
+\end{equation}
+In particular,
+\begin{equation}\label{FI-IV-5-kernel-series}
+ \frac1{4\sin^2(x/2)}
+     =\frac1{x^2}+\frac1{12}+\frac{x^2}{240}
+                  +\frac{x^4}{6048}+\frac{x^6}{172800}+O(x^8).
+\end{equation}
+For fixed $g\geq2$, the term $x^{2g-2}$ gives an integrable
+small-$\ell$ power $\ell^{2g-3}$ after the proper-time measure is
+included. Initially take $\operatorname{Re}t_D>0$ so that the moment
+at large proper time converges. Substitution $y=\ell t_D$ gives
+\begin{equation}\label{FI-IV-5-proper-time-moment}
+ \int_0^\infty d\ell\,\ell^{2g-3}e^{-\ell t_D}
+   =t_D^{2-2g}\int_0^\infty dy\,y^{2g-3}e^{-y}
+   =(2g-3)!\,t_D^{2-2g}.
+\end{equation}
+The coefficient is then continued on the selected local branch. The
+factorial cancels the denominator in the kernel coefficient:
+\begin{equation}\label{FI-IV-5-Ag}
+ A_g=\frac{(-1)^{g-1}(2g-1)B_{2g}}{(2g)!}(2g-3)!
+        =\frac{(-1)^{g-1}B_{2g}}{2g(2g-2)}.
+\end{equation}
+For the first three genera the intermediate factors are
+\begin{equation}\label{FI-IV-5-g2g3g4-coefficients}
+ A_2=\frac{1!}{240}=\frac1{240},\qquad
+ A_3=\frac{3!}{6048}=\frac1{1008},\qquad
+ A_4=\frac{5!}{172800}=\frac1{1440}.
+\end{equation}
+Each fixed-genus term in the one-scale light loop has only one negative
+power. Under the isolated-spectrum premise, other states remain massive
+and contribute regular terms near this point. Thus the singular part
+in the fixed period coordinate and amplitude frame has the gap form
+\begin{equation}\label{FI-IV-5-gap}
+ F_g^{\rm hol}(t_D)=A_gt_D^{2-2g}+O(t_D^0),\qquad g\geq2.
+\end{equation}
+In particular the coefficients of $t_D^{-(2g-3)},\ldots,t_D^{-1}$
+vanish. The regular terms, contact choices and full amplitude remain
+undetermined. We have specified a holomorphic limit and polarization
+in this boundary formula, rather than identified it with an arbitrary
+representative of the full nonholomorphic $F_g$.
+
+Two changes test the scope of the gap. First, hold the amplitude frame
+fixed and use a new coordinate $s$ defined by $t_D=s+cs^2$ on an
+invertible patch near zero. At genus two,
+\begin{equation}\label{FI-IV-5-nonlinear-gap}
+ \frac{A_2}{t_D^2}
+  =\frac{A_2}{s^2}(1+cs)^{-2}
+  =\frac{A_2}{s^2}-\frac{2cA_2}{s}+3c^2A_2+O(s).
+\end{equation}
+For $c=1$, the simple pole is $-1/(120s)$. It has appeared purely
+through a nonlinear coordinate replacement. Even $t_D=2s$ changes
+the leading coefficient to $1/(960s^2)$. These are coordinate-only
+comparisons in a fixed amplitude frame. A simultaneous compatible
+period and section-frame transformation must transform all the
+objects and is not contradicted by this calculation.
+
+Second, two independent identical light hypers with the same normalized
+central-charge parameter contribute two identical spin traces. Their
+genus-two singular coefficient is
+\begin{equation}\label{FI-IV-5-species}
+ 2\frac{A_2}{t_D^2}=\frac1{120t_D^2}.
+\end{equation}
+The coefficient counts a specified protected spectrum. If instead a
+second independent hyper has parameter $2s$ while the first has $s$,
+their summed genus-two coefficient in $s$ is $A_2+A_2/4=1/192$.
+Arbitrary extra particles cannot be replaced by a species count without
+their charges and spin traces. The source's shrinking lens-space
+example supplies a concrete setting where the single-hyper premise
+changes.
+
+The connection to Chapter IV.5 and Chapter 3 is now operational. A
+vanishing cycle identifies a candidate light state, periods define its
+normalized coordinate, and protected spectrum information determines
+the spin trace. A discriminant zero alone supplies none of those
+normalizations. The conifold gap is valuable precisely because its
+singular coefficients come from physics independent of the recursive
+antiholomorphic equation.
+
+\section{Fixing a finite ambiguity with boundary data}
+\label{FI-IV-5-boundary-data}
+
+How does independent boundary information finish a bounded integration
+problem? Before counting coefficients, specify the admissible function
+space. In this example alone let $z$ be a dimensionless local variable,
+$s=1-z$, and restrict the unknown remainder to
+\begin{equation}\label{FI-IV-5-finite-ansatz}
+ f(z)=a_0+\frac{a_1}{s}+\frac{a_2}{s^2}.
+\end{equation}
+This three-term meromorphic ansatz is a hypothesis. It stipulates the
+maximum pole order and the allowed regular part. Neither the anomaly
+equation nor local holomorphy proves that a physical global ambiguity
+has this form. In particular the $s$ in this section is not asserted
+to be the period $t_D$ of the preceding section.
+
+Suppose three independent conditions are supplied: leading pole
+coefficient $5$, no simple pole, and value $9$ at $z=0$. Their exact
+meaning is
+\begin{equation}\label{FI-IV-5-boundary-limits}
+ \lim_{s\to0}s^2f=5,\qquad
+ \lim_{s\to0}s\left(f-\frac5{s^2}\right)=0,
+ \qquad f(0)=9.
+\end{equation}
+The first limit fixes $a_2=5$. After that substitution the second fixes
+$a_1=0$. Since $s=1$ at $z=0$, the third fixes $a_0+a_1+a_2=9$.
+In the ordered coefficient vector $(a_0,a_1,a_2)^{\mathsf T}$ these
+conditions become
+\begin{equation}\label{FI-IV-5-boundary-matrix}
+ \begin{pmatrix}0&0&1\\0&1&0\\1&1&1\end{pmatrix}
+ \begin{pmatrix}a_0\\a_1\\a_2\end{pmatrix}
+       =\begin{pmatrix}5\\0\\9\end{pmatrix}.
+\end{equation}
+The determinant is $-1$, so the rows are independent. Subtraction of
+the first two rows from the third isolates $a_0=4$:
+\begin{equation}\label{FI-IV-5-finite-solution}
+ (a_0,a_1,a_2)=(4,0,5),\qquad f(z)=4+\frac5{(1-z)^2}.
+\end{equation}
+The values are distinct from the physical one-hyper coefficient
+$A_2=1/240$. The large-radius terminology for $z=0$ only names the
+assigned boundary in this example; it does not identify $z$ with a
+specific compact-family coordinate.
+
+Withhold the no-simple-pole condition while retaining the other two.
+The reduced matrix and one null vector are
+\begin{equation}\label{FI-IV-5-reduced-matrix}
+ M_{\rm red}=\begin{pmatrix}0&0&1\\1&1&1\end{pmatrix},
+ \qquad M_{\rm red}\begin{pmatrix}1\\-1\\0\end{pmatrix}=0.
+\end{equation}
+It has rank two and nullity one. Writing $a_1=\alpha$ gives the complete
+affine family
+\begin{equation}\label{FI-IV-5-withheld-family}
+ (a_0,a_1,a_2)=(4-\alpha,\alpha,5),\qquad
+ f_\alpha=4-\alpha+\frac\alpha{s}+\frac5{s^2}.
+\end{equation}
+The leading double pole and the value at $z=0$ do not see motion along
+this null direction. For example $\alpha=-3$ gives
+\begin{equation}\label{FI-IV-5-second-boundary-solution}
+ f_{-3}=7-\frac3s+\frac5{s^2},\qquad
+ f_{-3}-f_0=3-\frac3s.
+\end{equation}
+Both $f_0$ and $f_{-3}$ have leading coefficient $5$ and value $9$
+at $z=0$. Only $f_{-3}$ has a nonzero simple pole. At $z=1/2$,
+$f_0(1/2)=24$ and $f_{-3}(1/2)=21$, so the surviving freedom
+changes ordinary values away from the singularity as well.
+
+This is a concrete reasoning example for the written exercise. Suppose
+one has evaluated the local recursive source correctly and has fixed
+only the leading pole and the value at $z=0$. Claiming uniqueness
+would fail because $f_0$ and $f_{-3}$ satisfy all those conditions while
+giving different answers elsewhere. To exclude $f_{-3}$ physically,
+one must first establish that the correct normalized period and frame
+are being used, that the isolated-hyper spectrum applies, and that the
+assumed global section space is appropriate. The rank computation
+cannot establish any of these premises. Conversely, a sourced gap
+cannot by itself prohibit additional regular functions outside the
+chosen finite ansatz.
+
+Global restrictions can make a section space finite, but the allowed
+divisors, line-bundle transitions and growth conditions must be stated.
+In a genuine compact example the conditions are applied to the total
+$F_g^{\rm hol}=P_g^{\rm hol}+f_g$; known terms from $P_g$ shift the
+right-hand side of the coefficient system. They are not automatically
+conditions on $f_g$ alone. Chapters 3 and 4 provide the period
+and mirror-map information needed for that conversion. The future
+B-model construction in Chapter XVIII.6 adds global singularity data and
+physical boundary input to the local recursion. The three independent
+rows above demonstrate how this information can remove an ambiguity
+once the finite space has actually been specified.
+
+\section{Exercises}
+\label{FI-IV-5-exercises}
+
+The four coefficient exercises use exactly the local conventions stated
+below. Written differentiation and interpretation remain part of each
+exercise even where a finite coefficient submission is available.
+
+\begin{enumerate}
+ \item\textbf{FI-IV-5-E1. A first-order source.}
+ Treat $t,b$ as independent and solve
+ $\partial_bF=(7/3)t/(1-b)^2$, with $F(t,0)=2+3t$, using
+ $F=rt/(1-b)+c_0+c_1t$. Submit the ordered array $(r,c_0,c_1)$ as
+ rational strings in the field \texttt{coefficients}. Differentiate
+ the answer and explain what freedom the axis value removes.
+
+ \item\textbf{FI-IV-5-E2. A mixed equation and two axes.}
+ On a simply connected chart with $1-t-b\ne0$ and the chosen logarithm
+ branch, solve $\partial_t\partial_bF_1=(5/2)/(1-t-b)^2$.
+ Impose $F_1(t,0)=-(5/2)\log(1-t)+t^2$ and
+ $F_1(0,b)=-(5/2)\log(1-b)+3b$. In
+ $F_1=q\log(1-t-b)+pt^2+rb$, submit $q,p,r$ as rational strings in
+ \texttt{log\_coefficient}, \texttt{t2\_coefficient}, and
+ \texttt{b\_coefficient}. Explain why a single axis does not determine
+ the solution of the mixed equation.
+
+ \item\textbf{FI-IV-5-E3. Two channels at two genera.}
+ Use the one-modulus source \eqref{FI-IV-5-BCOV} with the full raised
+ $\bar C=6$, $D^2F_1=5$, $DF_1=2$, $D^2F_2=11$, and $DF_2=7$.
+ These are supplied covariant values. Submit the nonseparating,
+ separating and total contributions as integer arrays in the fields
+ \texttt{nonseparating}, \texttt{separating}, and \texttt{total}, each
+ ordered $[g=2,g=3]$. Write out both ordered genus-three products and
+ relate their multiplicity to the two component genera.
+
+ \item\textbf{FI-IV-5-E4. Withholding a boundary condition.}
+ Assume $f=a_0+a_1/s+a_2/s^2$, $s=1-z$. Impose $a_2=5$, $a_1=0$ and
+ $f(0)=9$. Submit the integer array $(a_0,a_1,a_2)$ in
+ \texttt{coefficients}, together with the integer
+ \texttt{remaining\_dimension\_without\_gap} when the $a_1=0$
+ condition is withheld. In writing exhibit the null direction and a
+ second function satisfying the retained conditions. This $s$ has no
+ assumed identification with a physical vanishing period.
+
+ \item\textbf{FI-IV-5-E5. What makes the result physical?}
+ Give a written explanation of why a finite recursion evaluation cannot
+ establish the worldsheet equation. Identify its BRST, measure,
+ contact-term and degeneration premises. Explain which period
+ normalization, line-bundle frame, global singularity restrictions and
+ independent boundary physics would be needed to interpret a local
+ no-simple-pole condition as a physical conifold gap. Distinguish the
+ full $F_g(t,\bar t)$ from a chosen holomorphic limit. Use either the
+ compatible-propagator example or the withheld-condition family to
+ explain why antiholomorphic integration leaves an unresolved section.
+ This exercise calls for reasoning rather than a graded finite answer.
+\end{enumerate}
+
+The public question file supplies the exact JSON structures and the
+chapter-local grading command. Rational fields use signed integer or
+numerator/positive-denominator strings; integer arrays use JSON numbers
+with mathematically integral values. The written explanations are not
+certified by acceptance of those finite submissions.
+
+\section{Take-home message}
+\label{FI-IV-5-take-home}
+
+Antiholomorphic dependence survives because the integrated topological
+amplitude encounters contact terms and nodal worldsheet boundaries.
+The two nodal channels produce the covariant second derivative and the
+ordered product sum. Genus one has its own protected ground-state trace
+and Euler term. Integrating the higher-genus source requires compatible
+special-geometry identities and leaves a holomorphic section. Independent
+boundary physics, expressed in its actual period coordinate and frame,
+can then constrain that section.
+
+After working through this chapter, the reader should be able to
+identify the two nodal channels and their half factors; transform a
+section-valued derivative under a frame and coordinate change; integrate
+local first-order and mixed sources; evaluate the two first recursive
+sources and explain the full genus-two remainder; and use a protected
+singular input to solve a stated finite boundary problem. These are the
+ingredients needed for the later closed B-model construction. They do
+not determine global monodromy, a light spectrum or an all-genus
+physical amplitude from a differential equation alone.
+
+\section*{Status and sources}
+
+\noindent\textcolor{RoyalBlue}{\textsf{Sections 5.1--5.2.}}
+The physical boundary mechanism and the torus degeneration use
+\textcite[physical PDF pp.~30--31, 35--37 and 42--47,
+eqs.~(2.37), (2.43)--(2.44), (3.1)--(3.6)]{FI_IV_05_BCOV1993}.
+The regulated measure, contact terms, CY3 $\widehat c=3$ charge
+selection and long-tube factorization are sourced worldsheet inputs
+\ec{WS-T}. The moduli dimensions
+and endpoint counting explain the geometry conditional on that input
+\ec{MATH}. The chapter does not derive the general path-integral
+measure from the finite examples.
+
+\smallskip\noindent\textcolor{RoyalBlue}{\textsf{Sections 5.3--5.5.}}
+The Hodge frame and tensor connection use the stated restrictions on compact families and periods. The frame and nonlinear-coordinate examples are
+local transformation calculations \ec{MATH}. The physical genus-one
+equation and the higher-genus recursion are
+\textcite[physical PDF pp.~47--48, eqs.~(3.6), (3.10) and
+footnote~17]{FI_IV_05_BCOV1993} \ec{WS-T}. The logarithmic
+mixed solution and supplied recursion components are conditional calculations \ec{MATH}; their local inputs are not a computed CY amplitude.
+
+There is an unresolved printed connection-sign discrepancy in the
+original v1: physical PDF p.~35, (2.41), prints
+$\partial_i-\Gamma_i-(2-2g)K_i$, whereas physical PDF p.~48 after
+(3.8) prints the scalar $\partial_i-(2g-2)K_i$. The explicit frame law
+\eqref{FI-IV-5-frame-law} selects the latter scalar sign and the
+subtractive tensor connection. The early matrix-connection notation
+also uses its own curvature convention. We assert neither a published
+erratum nor a general conversion of all its operator-insertion
+conventions. The torus normalization is kept as in (2.37) and footnote
+17; no alternative genus-one normalization is silently imported.
+
+\smallskip\noindent\textcolor{RoyalBlue}{\textsf{Sections 5.6--5.7.}}
+The propagator construction, repeated integration by parts and complete
+nine-term particular solution use
+\textcite[physical PDF pp.~98--101, eqs.~(6.2)--(6.7)]{FI_IV_05_BCOV1993}
+\ec{WS-T}. Special-geometry integrability and curvature
+identities remain sourced premises. The one-modulus differentiation
+uses the explicitly stated horizontal-sector trace and connection
+identities compatible with that integration; it does not prove a
+general tensor identity or reconcile all early printed conventions.
+The scalar residual, compatible full shift and local kernel are
+conditional algebra \ec{MATH}. The ambiguity is a meromorphic
+$\mathcal L^{-2}$ section at genus two, not a universally global scalar.
+
+\smallskip\noindent\textcolor{RoyalBlue}{\textsf{Section 5.8.}}
+The conifold singular input is
+\textcite[arXiv v1, physical PDF pp.~4, 10--12 and 24--25,
+eqs.~(1.2), (2.24), (2.26)--(2.29), (3.78)--(3.79)]
+{FI_IV_05_HuangKlemmQuackenbush2006} \ec{BPS:1/2|short}.
+The reference algebra is local four-dimensional $\mathcal N=2$.
+The protection mechanism is the isolated short hypermultiplet's
+graviphoton F-term spin trace, with exactly one light hyper and no
+additional singular light sector or relevant recombination. Its power
+here is the fixed-period/frame singular coefficient and absent
+intervening poles for $g\geq2$, not a full-function determination.
+The proper-time moments and coordinate/species consequences are
+conditional calculations \ec{MATH}. Regular terms, contact choices,
+polarization and mass units remain additional information.
+
+The HKQ v1 genus-one logarithm is printed with a plus sign at physical
+PDF p.~9, (2.21), and with a minus sign at physical PDF p.~24, (3.78),
+in its displayed $\hat t_D$ expression. This chapter imports neither
+coefficient and offers no invented erratum or demonstrated conversion.
+The proper-time display (2.29) contains lower-genus terms before
+subtraction, while its displayed series begins at $g=2$; our use is
+explicitly coefficientwise at $g\geq2$.
+
+\smallskip\noindent\textcolor{RoyalBlue}{\textsf{Sections 5.9--5.11.}}
+The finite ansatz, rank-three solution and rank-two withheld family are mathematical calculations \ec{MATH}. They do not inherit a universal ambiguity
+dimension from the source's compact examples. The example-specific
+discussion of ambiguity in
+\textcite[physical PDF pp.~113--119, especially (7.5) and the
+parameter discussion on p.~119]{FI_IV_05_BCOV1993} is not a theorem for arbitrary
+families. Four finite submitted-answer tasks retain their separate
+written explanations, and E5 is written interpretation. General
+worldsheet factorization, special geometry, protected spectrum and
+global section restrictions are cited inputs rather than theorems
+proved by those tasks.
+
+\printbibliography[heading=subbibliography]

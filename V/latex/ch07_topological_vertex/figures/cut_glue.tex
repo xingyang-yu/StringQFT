@@ -1,0 +1,32 @@
+\begin{tikzpicture}[x=.77cm,y=.77cm,>=Stealth,font=\small]
+ \node at (0,2.5) {Cut boundary factors};
+ \foreach \x/\s in {-3/1,3/-1}{
+  \fill (\x,0) circle (2pt);
+  \draw[->,thick] (\x,0)--(\x,\s*1.3);
+  \draw[->,thick] (\x,0)--(\x-\s*1.1,-\s*1.1);
+  \draw[->,thick] (\x,0)--(\x+\s*1.8,0);
+  \draw[RoyalBlue,very thick] (\x+\s*1.55,-.23)--(\x+\s*1.55,.23);
+ }
+ \node[above] at (-2,.1) {$\lambda$};
+ \node[above] at (2,.1) {$\lambda^t$};
+ \node[above] at (-3,1.35) {$\varnothing:\ (0,1)$};
+ \node[below] at (-4.1,-1.1) {$\varnothing:\ (-1,-1)$};
+ \node[right] at (3.15,-1) {$\varnothing:\ (0,-1)$};
+ \node[above] at (4.1,1.1) {$\varnothing:\ (1,1)$};
+ \draw[->,RoyalBlue,dashed] (-2.9,-.2)--(-3.6,-.9);
+ \draw[->,RoyalBlue,dashed] (2.9,.2)--(3.6,.9);
+ \node at (-2.8,-1.9) {$s_\lambda(x)$};
+ \node at (2.8,-1.9) {$s_{\lambda^t}(x)$};
+ \node at (-2.8,-2.4) {$f_L=(-1,-1)$};
+ \node at (2.8,-2.4) {$f_R=(1,1)$};
+ \draw[->,very thick] (0,-2.9)--(0,-3.6);
+ \node[right] at (.25,-3.25) {sum $\lambda$ and insert $(-Q)^{|\lambda|}$};
+ \begin{scope}[shift={(0,-4.9)}]
+  \fill (-2,0) circle (2pt);\fill (2,0) circle (2pt);
+  \draw[thick] (-2,0)--(2,0);
+  \draw[->,thick] (-2,0)--(-2,1);\draw[->,thick] (-2,0)--(-3,-1);
+  \draw[->,thick] (2,0)--(2,-1);\draw[->,thick] (2,0)--(3,1);
+  \node[above] at (0,.05) {$(-Q)^{|\lambda|}s_\lambda(x)s_{\lambda^t}(x)$};
+  \node[below] at (0,-1.2) {Matched frames: $n=0$};
+ \end{scope}
+\end{tikzpicture}

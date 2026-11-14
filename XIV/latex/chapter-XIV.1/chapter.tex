@@ -1,0 +1,367 @@
+\chapter{The physical dictionary of F-theory}
+\label{ch:XA1}
+
+\section{What the elliptic fibre describes}
+\label{sec:XA1-opening}
+
+A D7-brane occupies eight spacetime directions. In the transverse plane, a loop around the brane changes the IIB axion by one period. The point in spacetime returns to itself, while the coupling returns in a different duality frame. This is the physical problem for which the elliptic fibre is useful. Its complex structure specifies the axion and dilaton, and its integral cycles give a way to compare charge frames along paths in the base.
+
+A second question arises once we give that fibre a metric. In M-theory its area sets a length scale. When the area shrinks, a membrane wrapped on the whole fibre becomes light. The mass spacing of this tower lets us calculate the radius of the IIB circle. The same limit therefore has a small length scale in one description and a growing length scale in the other. Keeping the two mass metrics explicit will be essential.
+
+We use the IIB duality and charge conventions of Volume II and the elliptic surface and Weierstrass tools of Volume III. A single compact example will connect the local logarithm to the global discriminant, including what happens when twelve simple zeros coalesce. We then use the dictionary to locate the four- and six-dimensional construction routes and identify the background data required to specify a theory.
+
+\section{The axiodilaton and a seven-brane}
+\label{sec:XA1-coupling}
+
+How does the field know that a loop encloses a seven-brane? The magnetic flux of the axion measures the charge. Its supersymmetric completion ties the angular axion profile to a radial dilaton profile. The variable that makes this relation simple is the axiodilaton,
+\begin{equation}
+ \tau=C_0+i e^{-\phi}=\tau_1+i\tau_2,\qquad
+ \tau_2>0,\qquad g_s=e^{\phi}=\frac1{\tau_2}.
+ \label{eq:XA1-tau}
+\end{equation}
+Here $C_0$ has unit period and $g_s$ denotes the local string coupling. For the local calculation set the three-form and five-form field strengths to zero. With a mostly-plus Einstein metric, the scalar and gravity terms are
+\begin{equation}
+ S=\frac{1}{2\kappa_{10}^2}\int d^{10}x\,\sqrt{-g}
+ \left(R-\frac{\partial_M\tau\,\partial^M\bar\tau}{2\tau_2^2}\right).
+ \label{eq:XA1-action}
+\end{equation}
+The factor $\tau_2^{-2}$ is the upper half-plane scalar metric. It gives the axion a kinetic coefficient $e^{2\phi}$ and lets a varying axion source the dilaton. We work with the holomorphic supersymmetric seven-brane branch in the coordinate $u=x^8+i x^9$. The field equations then provide a local check of the coupled profile.
+
+On a punctured patch, write the transverse metric as $e^{2D}du\,d\bar u$ and keep the worldvolume metric flat. Holomorphy makes both $\nabla^2\tau=4e^{-2D}\partial_u\partial_{\bar u}\tau$ and $(\nabla\tau)^2=4e^{-2D}\partial_u\tau\partial_{\bar u}\tau$ vanish. These are the two terms of the scalar equation. The trace-reversed Einstein equation from \eqref{eq:XA1-action} then gives
+\begin{equation}
+ -2\partial_u\partial_{\bar u}D
+ =\frac{\partial_u\tau\,\partial_{\bar u}\bar\tau}{4\tau_2^2}
+ =-\partial_u\partial_{\bar u}\log\tau_2 .
+ \label{eq:XA1-curvature}
+\end{equation}
+For the second equality, differentiate $\tau_2=(\tau-\bar\tau)/(2i)$ and use $\partial_u\partial_{\bar u}\tau_2=0$. The difference $2D-\log\tau_2$ is harmonic. Locally it is the real part of a holomorphic function, so the metric is $ds_\perp^2=\tau_2|h(u)|^2du\,d\bar u$ with $h$ holomorphic and nonzero. This calculation determines the part of the conformal factor forced by the varying scalar. The choice of $h$ on overlapping patches and the boundary conditions at the source belong to the global background.
+
+Put $n$ units of D7 charge at the origin in the local model and orient the loop counterclockwise. The single-valued part of the holomorphic scalar contributes zero to $\oint dC_0$. With a cut used to choose the logarithm, the required multivalued part is
+\begin{equation}
+ \oint dC_0=n,\qquad
+ \tau(u)=\tau_*+\frac{n}{2\pi i}\log(u/u_*)+f_{\mathrm{reg}}(u),
+ \qquad \tau\longmapsto\tau+n .
+ \label{eq:XA1-log}
+\end{equation}
+The regular term $f_{\mathrm{reg}}$ is single-valued, and $u_*$ fixes a reference point. The logarithm gains $2\pi i$ around the loop, giving the sign of the shear. On the cut patch, set $f_{\mathrm{reg}}=0$ to see its two effects at once. With $u/u_*=r e^{i\theta}$,
+\begin{equation}
+ C_0=C_{0*}+\frac{n\theta}{2\pi},\qquad
+ \tau_2=\tau_{2*}-\frac{n}{2\pi}\log r .
+ \label{eq:XA1-radial}
+\end{equation}
+At $r=e^{-2\pi}$ and $\tau_{2*}=4$, one D7 gives $\tau_2=5$. Increasing the enclosed charge to two gives $\tau_2=6$ and a shift by two periods, as illustrated in Figure~\ref{fig:XA1-log}. The angular winding and the change in the radial slope are tied by holomorphy. The local formula applies on the portion with $\tau_2>0$. In particular, its decrease of $g_s$ toward the puncture concerns the loop expansion. Control of the derivative expansion near the source requires separate information.
+
+\begin{figure}[tb]
+ \centering
+ \input{chapter-XIV.1/figures/log_profile.tex}
+ \caption{The local D7 logarithm. The left panel fixes the counterclockwise orientation and downward cut. The right panel shows the pure logarithmic profile at $\tau_{2*}=4$, using $s=-\log r/(2\pi)$. Changing the enclosed D7 charge from one to two changes both the radial slope and the monodromy.}
+ \label{fig:XA1-log}
+\end{figure}
+
+The shear acts on an upper half-plane coordinate. To use it around more than one degeneration, we need a way to record the coordinate together with the charge basis in which it is measured. A marked elliptic curve supplies that pair of data.
+
+\section{The elliptic curve and its marking}
+\label{sec:XA1-marking}
+
+What does a torus remember about the IIB coupling? A smooth elliptic fibre has a holomorphic differential $\omega$. Choose an oriented basis of cycles $A,B$ with $A\cdot B=1$. Their periods and the modulus are
+\begin{equation}
+ \Pi=\begin{pmatrix}\omega_A\\\omega_B\end{pmatrix},\qquad
+ \omega_A=\int_A\omega,\qquad \omega_B=\int_B\omega,\qquad
+ \tau=\frac{\omega_B}{\omega_A} .
+ \label{eq:XA1-periods}
+\end{equation}
+A common nonzero rescaling of the periods leaves the modulus fixed. The marked curve is $\mathbb C/(\mathbb Z+\tau\mathbb Z)$ in the coordinate divided by $\omega_A$. The F-theory identification gives this shape the value of the IIB axiodilaton modulo its modular duality group. Its marking is local, just as the IIB charge convention is local.
+
+Fix downward cuts for a brane of primitive string charge $z=(p,q)^T$, with the entries measured in F1 and D1 units. In a left-to-right crossing below the brane the string charge column $v$ is transformed by
+\begin{equation}
+ K_z=I+zz^T\begin{pmatrix}0&-1\\1&0\end{pmatrix}
+    =\begin{pmatrix}1+pq&-p^2\\q^2&1-pq\end{pmatrix} .
+ \label{eq:XA1-cut}
+\end{equation}
+For a simultaneous change of chart, the same cycle period must satisfy $(v')^T\Pi'=v^T\Pi$ for every $v$. Substituting $v'=Kv$ gives $K^T\Pi'=\Pi$. Thus for $K=\left(\begin{smallmatrix}a&b\\c&d\end{smallmatrix}\right)$,
+\begin{equation}
+ \Pi'=K^{-T}\Pi,\qquad
+ \tau'=\frac{a\tau-b}{d-c\tau} .
+ \label{eq:XA1-chart}
+\end{equation}
+The inverse transpose acts on the column of periods. The fractional linear transformation in \eqref{eq:XA1-chart} then follows by dividing its second entry by its first. An active continuation of a string through a cut is a transport operation. The pairing argument concerns a relabeling of both columns at the same time.
+
+For a D7, $z=(1,0)^T$. Equation~\eqref{eq:XA1-cut} is an upper triangular charge shear with entry $-1$, while \eqref{eq:XA1-chart} gives $\tau+1$. To see the role of the period ordering when both charges are nonzero, set $z=(2,1)^T$, $v=(3,-2)^T$ and $\Pi=(1,i)^T$. The same calculation gives
+\begin{equation}
+ K=\begin{pmatrix}3&-4\\1&-1\end{pmatrix},\qquad
+ v'=\begin{pmatrix}17\\5\end{pmatrix},\qquad
+ \Pi'=\begin{pmatrix}-1-i\\4+3i\end{pmatrix},\qquad
+ \tau'=\frac{-7+i}{2} .
+ \label{eq:XA1-tilted-marking}
+\end{equation}
+Indeed $17(-1-i)+5(4+3i)=3-2i=v^T\Pi$. The imaginary part of the modulus changes under the modular chart change, even though the complex torus is the same. Applying the charge matrix directly to the period column would break this identity. Figure~\ref{fig:XA1-marking} shows the two period bases used in this example.
+
+\begin{figure}[tb]
+ \centering
+ \input{chapter-XIV.1/figures/period_basis.tex}
+ \caption{Two oriented period bases for the same lattice in the complex plane. The square marking on the left has periods $1,i$. On the right the periods $-1-i,4+3i$ span a parallelogram with the same oriented area. Their ratio gives the chart value in \eqref{eq:XA1-tilted-marking}.}
+ \label{fig:XA1-marking}
+\end{figure}
+
+When only the shape matters, the normalized $j$-invariant forgets the marking. Recall the short Weierstrass form from Volume III. With $P(x)=x^3+fx+g$, its discriminant data are
+\begin{equation}
+ \Delta_b=\operatorname{Res}(P,P')=4f^3+27g^2,
+ \qquad \Delta_{\mathrm{EC}}=-16\Delta_b,
+ \qquad j=1728\,\frac{4f^3}{\Delta_b} .
+ \label{eq:XA1-j}
+\end{equation}
+The resultant vanishes precisely when the cubic and its derivative share a root. A simple zero of $\Delta_b$ at which $f$ stays nonzero produces a simple pole of $j$. In a cusp marking, $j=\mathfrak q^{-1}+744+O(\mathfrak q)$ for $\mathfrak q=e^{2\pi i\tau}$. If $u$ is a local complex coordinate vanishing at the zero, then
+\begin{equation}
+ j=\frac{a}{u}+O(1),\quad a\ne0
+ \qquad\Longrightarrow\qquad
+ \mathfrak q=\frac{u}{a}+O(u^2),\qquad
+ \tau=\frac{\log u}{2\pi i}+\text{regular} .
+ \label{eq:XA1-cusp}
+\end{equation}
+The primitive logarithm is recovered in the local vanishing-cycle marking. The pole locates the degeneration, while the marking is needed to identify that cycle in a common charge frame. In the compact example below, this distinction will separate an exact discriminant count from the much stronger problem of computing the ordered monodromies.
+
+\section{The M-theory torus and the emerging circle}
+\label{sec:XA1-circle}
+
+What happens to the physical length scales when the auxiliary fibre shrinks? First work with an ordinary flat M-theory torus. Its coordinates $\sigma^1,\sigma^2$ each have period one. Write its physical area in the eleven-dimensional metric as $\mathcal A$, including both circumferences. The shape determines the metric at fixed area,
+\begin{equation}
+ ds_{T^2}^2=\frac{\mathcal A}{\tau_2}
+       |d\sigma^1+\tau d\sigma^2|^2,
+ \qquad
+ G=\frac{\mathcal A}{\tau_2}
+    \begin{pmatrix}1&\tau_1\\\tau_1&|\tau|^2\end{pmatrix}.
+ \label{eq:XA1-torus}
+\end{equation}
+Since $|\tau|^2-\tau_1^2=\tau_2^2$, the area integral over the unit square is $\sqrt{\det G}=\mathcal A$. The squared length of the cycle column $(p,q)^T$ is $\mathcal A |p+q\tau|^2/\tau_2$. Thus changing the area at fixed shape scales all cycle lengths together, while their length ratios and angles stay fixed.
+
+The first mass comparison uses torus momentum. In the source ordering the momentum wave has phase $2\pi(\ell_2\sigma^1+\ell_1\sigma^2)$, with $\ell_1,\ell_2$ integers. Its covector is $k=2\pi(\ell_2,\ell_1)^T$, and the eigenvalue of the negative torus Laplacian is
+\begin{equation}
+ M_{\mathrm{torus\,KK},11}^{2}=k^T G^{-1}k
+ =\frac{(2\pi)^2}{\mathcal A\tau_2}
+   \left[(\ell_1-\ell_2\tau_1)^2+\ell_2^2\tau_2^2\right] .
+ \label{eq:XA1-torus-kk}
+\end{equation}
+The inverse metric makes the sign of the mixed term opposite to that in the cycle norm with the same ordered components. For example, take $\tau=1/2+i$ and $\ell_1=\ell_2=1$. The shape factor in the brackets is $5/4$, whereas the squared direct-cycle factor for $(1,1)^T$ is $13/4$. The two agree for this pair on a square torus, so a tilted torus is needed to expose the difference.
+
+For a nonzero torus momentum pair $\ell=(\ell_1,\ell_2)$, set $d=\gcd(|\ell_1|,|\ell_2|)$ and write $\ell=d\mathbf q$. In the IIB description, this is $d$ windings of the string with primitive source charges $\mathbf q=(q_1,q_2)$. Each winding contributes the circumference times the primitive tension. With reference tension $T_0$ and IIB Einstein radius $R_B$, the winding mass is
+\begin{equation}
+ T_{\mathbf q}=T_0\frac{|q_1-q_2\tau|}{\sqrt{\tau_2}},
+ \qquad M_{\mathrm{wind},B}=2\pi R_B T_{\ell},
+ \qquad T_{\ell}=dT_{\mathbf q}.
+ \label{eq:XA1-winding}
+\end{equation}
+The source's second charge is the negative of the second component of our plus-sign cycle convention. The two mass formulas refer to different external metrics, both evaluated along the nine common noncompact directions. Define $M_{11}=\beta M_B$ for a fixed background. Comparing the squared masses in \eqref{eq:XA1-torus-kk} and \eqref{eq:XA1-winding} cancels the charge-dependent shape factor and gives $\beta^2 R_B^2T_0^2=1/\mathcal A$.
+
+The second comparison involves an M2 wrapping the whole torus with degree $m$, independent of the string winding number $d$. With physical membrane tension $T_M$, the area action gives mass $|m|\mathcal A T_M$. Its IIB partner is the Fourier mode of integer momentum $m$ on the IIB circle, with mass $|m|/R_B$. Consequently the two independent comparisons are
+\begin{equation}
+ \beta^2 R_B^2 T_0^2=\mathcal A^{-1},\qquad
+ \frac{\beta^2}{R_B^2}=\mathcal A^2T_M^2 .
+ \label{eq:XA1-matching}
+\end{equation}
+Both matching equations have dimensions of inverse length squared. Here $T_0$ has dimension $L^{-2}$ and $T_M$ has dimension $L^{-3}$, with $\hbar=c=1$. The factor $\beta$ is dimensionless. Multiplying the two equations gives $\beta^4 T_0^2=\mathcal A T_M^2$. Taking the positive solution and then solving for $R_B$ yields
+\begin{equation}
+ \beta^2=\sqrt{\mathcal A}\frac{T_M}{T_0},\qquad
+ R_B^{-2}=T_0 T_M\mathcal A^{3/2} .
+ \label{eq:XA1-iib-radius}
+\end{equation}
+The powers follow from matching two types of excitations. A comparison of only the wrapped membrane and circle momentum would determine the radius in one mass metric, leaving the relative Weyl factor undetermined.
+
+To express the IIB circle scale in the eleven-dimensional length measure, use $M_{11} ds_{11}=M_B ds_B$ for the matched mass action. The equivalent circle radius is therefore
+\begin{equation}
+ R_{B,11}=\frac{R_B}{\beta}=\frac{1}{\mathcal A T_M}
+ =\frac{(2\pi)^2\ell_p^3}{\mathcal A},\qquad
+ T_M=\frac{1}{(2\pi)^2\ell_p^3} .
+ \label{eq:XA1-common-radius}
+\end{equation}
+Here $\ell_p$ is the eleven-dimensional Planck length. $R_{B,11}$ expresses the scale of the emergent circle in common mass units. The finite M torus itself still has its two original cycles. The last equality keeps the full area rather than the product of two angular radii with the circumference factors removed.
+
+\begin{figure}[tb]
+ \centering
+ \input{chapter-XIV.1/figures/mass_pairs.tex}
+ \caption{The two mass comparisons for the flat torus. The upper pair compares one torus Fourier mode and the corresponding winding of a primitive IIB string. The lower pair compares a whole-torus membrane wrapping of degree $m$ and IIB circle momentum $m$. The IIB masses are multiplied by $\beta$ before comparison.}
+ \label{fig:XA1-mass-pairs}
+\end{figure}
+
+At fixed $\tau,T_0,T_M$, divide $\mathcal A$ by sixteen. Then
+\begin{equation}
+ \frac{R_B'}{R_B}=8,\qquad
+ \frac{\beta'}{\beta}=\frac12,\qquad
+ \frac{R_{B,11}'}{R_{B,11}}=16,\qquad
+ \frac{M_{\mathrm{wrap},11}'}{M_{\mathrm{wrap},11}}=\frac1{16} .
+ \label{eq:XA1-area-transfer}
+\end{equation}
+The last ratio agrees with the inverse common-metric radius. Both radii grow as the area goes to zero. Their different powers describe the metric conversion in Figure~\ref{fig:XA1-mass-pairs}. Holding the shape fixed also holds $\tau_2$ fixed, so the shrinking-area limit does not force weak IIB coupling.
+
+The comparison uses the physical M/IIA lift and circle T-duality to identify the mass sectors. To pass from the flat torus to an elliptic fibration, we use the fibrewise correspondence in its regime of validity and take its continuation as a physical premise. Near a degenerating fibre the smooth-torus approximation loses control. The F-theory description uses the IIB base and the elliptic shape data in that limit. Its emerging direction is the one associated with the light wrapped-M2 tower.
+
+\section{A compact elliptic K3 and its discriminant}
+\label{sec:XA1-k3}
+
+Can we see every degeneration in one compact example? The discriminant of a Weierstrass equation is a section over the whole base. Its apparent behaviour in one affine coordinate must be translated before counting zeros on the sphere. We will also distinguish singularities of the individual cubic fibres from singularities of the surface in which they sit.
+
+Take the base $\mathbb P^1$ with homogeneous coordinates $[T:U]$ and fundamental line bundle $L=\mathcal O(2)$. Choose the sections
+\begin{equation}
+ f=-3U^8\in H^0(L^4),\qquad
+ g=T^{12}+cU^{12}\in H^0(L^6),\qquad
+ y^2z=x^3+fxz^2+gz^3 .
+ \label{eq:XA1-family}
+\end{equation}
+The parameter $c$ changes complex structure. In the base chart $U\ne0$, let $t=T/U$. With $z=1$, the equation is $y^2=x^3-3x+t^{12}+c$. To examine $t=\infty$, set $w=U/T$ and use the powers of $L$ on the fibre coordinates,
+\begin{equation}
+ x_\infty=w^4 x,\qquad y_\infty=w^6 y,\qquad
+ y_\infty^2=x_\infty^3-3w^8x_\infty+1+cw^{12} .
+ \label{eq:XA1-overlap}
+\end{equation}
+Every term of the affine equation scales by $w^{12}$. The discriminant scales by $w^{24}$, as a section of $L^{12}$. The transformed fibre at $w=0$ is $y_\infty^2=x_\infty^3+1$, with $\Delta_{b,\infty}(0)=27$. Its nonzero discriminant rules out an additional zero at the point omitted by the first base chart.
+
+The affine fibre coordinate $z=1$ omits the zero section. At $z=0$ the homogeneous equation forces $x=0$, so the remaining point is in the chart $y=1$. With $\xi=x/y$ and $\zeta=z/y$ the equation becomes
+\begin{equation}
+ \zeta-\xi^3-f\xi\zeta^2-g\zeta^3=0,
+ \qquad
+ \left.\frac{\partial}{\partial\zeta}
+ (\zeta-\xi^3-f\xi\zeta^2-g\zeta^3)\right|_{\xi=\zeta=0}=1 .
+ \label{eq:XA1-section-chart}
+\end{equation}
+On the base overlap, $\xi_\infty=w^{-2}\xi$ and $\zeta_\infty=w^{-6}\zeta$, so this chart equation scales by $w^{-6}$. The derivative in \eqref{eq:XA1-section-chart} gives smoothness at the section in either trivialization. The two fibre charts cover the cubic over each base chart.
+
+Start with $c=0$. The resultant in the finite chart is
+\begin{equation}
+ \Delta_b=27(t^{24}-4)=27(t^{12}-2)(t^{12}+2),\qquad
+ j=-\frac{6912}{t^{24}-4} .
+ \label{eq:XA1-k3-baseline}
+\end{equation}
+There are twenty-four simple roots because the two factors have disjoint roots, all of them nonzero. Each has a simple $j$ pole and a nodal cubic, since $f=-3$ there. By contrast $j$ vanishes at the smooth infinity fibre. A zero of $j$ is a value of the complex structure, while a zero of $\Delta_b$ here indicates a degeneration.
+
+To check the total space, use $F=y^2-x^3+3x-t^{12}$. A finite affine singularity would solve $F=F_t=F_x=F_y=0$. The three derivatives require
+\begin{equation}
+ t=0,\qquad x=\pm1,\qquad y=0,
+ \qquad F(0,\pm1,0)=\pm2 .
+ \label{eq:XA1-smooth}
+\end{equation}
+Neither stationary point lies on the surface. At every nodal fibre the base derivative is nonzero, so the node does not make the total surface singular. Together with the infinity and section checks this proves smoothness. The relatively minimal elliptic surface classification identifies the simple nodes as fibres of type $I_1$.
+
+The bundle choice also identifies the smooth compact surface. For a relatively minimal elliptic surface with section over $\mathbb P^1$, the canonical bundle is $K_X=\pi^*(K_{\mathbb P^1}\otimes L)$. The relative canonical bundle pushes forward to $L$. Relative duality gives $R^1\pi_*\mathcal O_X=L^{-1}$, so Leray yields
+\begin{equation}
+ K_X=\pi^*\mathcal O(-2+2)=\mathcal O_X,
+ \qquad h^1(X,\mathcal O_X)=h^1(\mathbb P^1,\mathcal O)
+                       +h^0(\mathbb P^1,\mathcal O(-2))=0 .
+ \label{eq:XA1-k3-canonical}
+\end{equation}
+These are the canonical and irregularity conditions for a K3 surface. The powers in \eqref{eq:XA1-overlap} carry essential information. Choosing $L=\mathcal O(1)$ and $g=t^6$ would instead give twelve discriminant zeros and $K_X=\pi^*\mathcal O(-1)$ in the corresponding smooth elliptic surface.
+
+Now tune $c$ from zero to two, keeping the same bundles and chart transitions. Then
+\begin{equation}
+ \Delta_b=27t^{12}(t^{12}+4),\qquad
+ \operatorname{ord}_{0}(f,g,\Delta_b)=(0,0,12) .
+ \label{eq:XA1-k3-tuned}
+\end{equation}
+The discriminant has twelve units of multiplicity at $t=0$ and twelve further simple zeros. Infinity is still smooth. This time the stationary point $(t,x,y)=(0,1,0)$ is on the surface. Writing $X=x-1$ gives $y^2-X^2(3+X)=t^{12}$. The square root of $3+X$ exists analytically near $X=0$, so the coordinates
+\begin{equation}
+ a=y-X\sqrt{3+X},\qquad b=y+X\sqrt{3+X},
+ \qquad ab=t^{12}
+ \label{eq:XA1-a11}
+\end{equation}
+have an invertible Jacobian at the point. This is an $A_{11}$ surface singularity. The regular relatively minimal resolution has an $I_{12}$ fibre at zero and twelve $I_1$ fibres elsewhere, using the indicated orders and the nodal reduction. The resolved surface again satisfies \eqref{eq:XA1-k3-canonical} with the same $L$ and section. Figure~\ref{fig:XA1-k3-roots} depicts the change in the divisor on the base.
+
+\begin{figure}[tb]
+ \centering
+ \input{chapter-XIV.1/figures/k3_roots.tex}
+ \caption{The exact discriminant loci in the finite base chart. At $c=0$ the two sets $t^{12}=\pm2$ lie on the same circle and alternate in angle. At $c=2$ one set has coalesced at $t=0$ with multiplicity twelve. The remaining roots solve $t^{12}=-4$. The smooth infinity fibre is outside both finite plots.}
+ \label{fig:XA1-k3-roots}
+\end{figure}
+
+In the ordinary F-theory interpretation, the degree twenty-four counts seven-brane degenerations with multiplicity. Each isolated $I_1$ has the primitive shear of \eqref{eq:XA1-cusp} in its own local marking. To multiply monodromies on the punctured sphere one must choose a common base point and transport the vanishing cycles along specified paths. If one assigns every root the same marked shear $\left(\begin{smallmatrix}1&1\\0&1\end{smallmatrix}\right)$, the product is $\left(\begin{smallmatrix}1&24\\0&1\end{smallmatrix}\right)$. This violates the sphere relation, which requires the ordered product of the corresponding based loops to be the identity. The computed divisor gives positions and multiplicities. The common marking and ordered paths supply additional information. Chapter~9 develops the K3 comparison with heterotic compactification and the weak-coupling limit.
+
+\section{Dimensions, supercharges and background data}
+\label{sec:XA1-dimensions}
+
+Which part of the elliptic compactification occupies physical IIB space? For an elliptic complex $n$-fold $Y_n\to B_{n-1}$, the base has $2(n-1)$ real dimensions. In the IIB description only the base contributes to the internal spacetime count. In M-theory the entire $2n$-dimensional total space is internal. Hence
+\begin{equation}
+ d_F=10-2(n-1),\qquad d_M=11-2n,\qquad d_F=d_M+1 .
+ \label{eq:XA1-dimension}
+\end{equation}
+The difference is the circle recovered in Section~\ref{sec:XA1-circle}. For the compact K3 example the base is a sphere, giving eight IIB spacetime dimensions. As a compact background it retains the eight-dimensional gravity sector. At finite fibre area the M description has seven spacetime dimensions, as expected for the circle reduction of that setting.
+
+The spacetime count does not yet count supercharges. Consider the smooth reference M geometry with holonomy exactly $SU(n)$ and a compatible supersymmetric background. In the exterior-form model the complex internal spinor is $\Lambda^\bullet\mathbb C^n$, with chirality given by exterior degree modulo two. Under $SU(n)$ the scalar and the volume form are invariant. To see why there are no other singlets, act on the wedge $e_I$ labelled by a subset $I$ with a diagonal matrix $g$ of eigenvalues $e^{i\theta_j}$. Its action is
+\begin{equation}
+ g\, e_I=\exp\!\left(i\sum_{j\in I}\theta_j\right)e_I,
+ \qquad \sum_{j=1}^{n}\theta_j=0 .
+ \label{eq:XA1-spinor-weights}
+\end{equation}
+For a nonempty proper subset, pick one index inside $I$ and one outside it. Give them angles $\theta$ and $-\theta$ and set the other angles to zero. The wedge acquires a nontrivial phase at generic $\theta$. Only the empty and full wedges survive every diagonal action, and both are invariant under the full group. The external spinor in $11-2n$ dimensions has complex dimension $2^{5-n}$, so
+\begin{equation}
+ \dim_{\mathbb C}(\Lambda^\bullet\mathbb C^n)^{SU(n)}=2,
+ \qquad Q_{\mathbb R}=2\cdot2^{5-n} .
+ \label{eq:XA1-supercharges}
+\end{equation}
+The eleven-dimensional Majorana real structure commutes with holonomy. The real dimension of its invariant space equals the complex dimension of the complexified invariant space. In the fourfold case, the even forms have degrees zero, two and four. The odd forms have degrees one and three. They give the two chiral internal spinors
+\begin{equation}
+ 8_s=1\oplus6\oplus1,\qquad 8_c=4\oplus\bar4 .
+ \label{eq:XA1-spin-fourfold}
+\end{equation}
+The two singlets are both in $8_s$. Each carries a two-component external spinor, giving four real supercharges.
+
+With a compatible F uplift and an untwisted external circle, the same real supercharges organize into multiplets in the higher dimension. Table~\ref{tab:XA1-ladder} gives the corresponding assignments. The $(1,0)$ notation uses the six-dimensional chirality convention of Volume~0.
+
+\begin{table}[tb]
+ \centering
+ \caption{Dimensions and reference supersymmetry for the ordinary elliptic F/M circle relation. The holonomy column refers to the M reference geometry. Compatible backgrounds and the untwisted circle are assumed.}
+ \label{tab:XA1-ladder}
+ \begin{tabular}{llllr}
+ \toprule
+ Total space & Holonomy & M frame & F frame & Real $Q$\\
+ \midrule
+ K3 & $SU(2)$ & 7D minimal & 8D minimal & 16\\
+ CY threefold & $SU(3)$ & 5D $\mathcal N=1$ & 6D $(1,0)$ & 8\\
+ CY fourfold & $SU(4)$ & 3D $\mathcal N=2$ & 4D $\mathcal N=1$ & 4\\
+ \bottomrule
+ \end{tabular}
+\end{table}
+
+For a changed input at the same complex dimension, take $\mathrm{K3}\times\mathrm{K3}$ in the product metric. The holonomy now acts separately on the two complex two-planes. Each factor admits its own volume form, so the internal invariant basis is
+\begin{equation}
+ 1,\qquad \Omega_1,\qquad \Omega_2,\qquad
+ \Omega_1\wedge\Omega_2 .
+ \label{eq:XA1-product}
+\end{equation}
+This gives eight real supercharges in the three-dimensional reference geometry when the sources and flux preserve them. The extra invariant forms explain precisely where the full-$SU(4)$ count changes. In a compact fourfold the flux and spacetime-filling sources must also satisfy the curvature-induced tadpole condition. Thus a reference spinor count describes the supersymmetry available to the geometry and leaves a separate consistency problem for the physical background.
+
+The construction in Chapter~2 starts from seven-brane geometry on a base of complex dimension three. Its resolved fibres and intersections can specify a local gauge algebra and candidate representations. To determine the realized theory, we will need a Kähler chamber and scales, compatible flux and tadpole data, and a seven-brane gauge and Higgs background. Line bundles or sheaves enter the actual zero-mode calculation. For a local QFT, boundary conditions and scale limits must also isolate the fields under study. The six-dimensional route in XV instead starts from a base surface, where compact curves supply the tensor-branch data. Both routes use the same elliptic dictionary, with different physical background and isolation questions.
+
+\section{Exercises}
+\label{sec:XA1-exercises}
+
+\begin{enumerate}
+ \item\label{ex:XA1-marking} For a primitive brane column $z=(1,2)^T$, start with $v=(2,1)^T$ and $\Pi=(1,i)^T$. Compute $v'$, $\tau'$ and $(v')^T\Pi'$ under the simultaneous chart change. Explain why applying the charge matrix to the periods fails even when it preserves the integral lattice.
+
+ \item\label{ex:XA1-area} At fixed $\tau,T_0,T_M$, set $\mathcal A'/\mathcal A=1/81$. Find the ratios $R'_B/R_B$, $\beta'/\beta$, $R'_{B,11}/R_{B,11}$ and $M'_{\mathrm{wrap},11}/M_{\mathrm{wrap},11}$. Derive them from the two matching equations and explain how the circumference and metric conventions enter the result.
+
+ \item\label{ex:XA1-k3} In the compact family \eqref{eq:XA1-family}, change $c$ to $-2$. Compute the multiplicity of the discriminant at $t=0$, the number of remaining simple roots, the value of $\Delta_{b,\infty}(0)$ and the affine singular point $(t,x,y)$. Derive the local analytic normal form. Explain what the data determine about the resolved fibre and what would be needed to compare its vanishing cycle with the other roots.
+
+ \item\label{ex:XA1-background} A proposed compact four-dimensional construction specifies an elliptic CY fourfold and names the visible seven-brane divisors. Explain which parts of the dimension and supercharge assignment can be made conditionally from this information. Identify the further data needed to establish a consistent background, compute actual matter multiplicities and isolate a four-dimensional gauge sector. This exercise is assessed in writing.
+\end{enumerate}
+
+Use \path{benchmark/tasks.json} to find the question IDs and \path{benchmark/PROTOCOL.md} for submission. Give exact numerical results for Exercises 1--3. Written derivations and interpretations, including all of Exercise 4, are assessed by a reader.
+
+\section*{Status and sources}
+\label{sec:XA1-status}
+
+\noindent\textcolor{RoyalBlue}{\textbf{\S\ref{sec:XA1-coupling}.}}
+The local Einstein scalar truncation, holomorphic branch and oriented magnetic logarithm are \ec{SUGRA}. \textcite{Schwarz:1995dk}, v5, PDF p.~4, (6)--(7), fixes the scalar coefficient through $\tfrac14\operatorname{tr}(d\mathcal M\,d\mathcal M^{-1})=-d\tau\,d\bar\tau/(2\tau_2^2)$. \textcite{Vafa:1996xn}, v1, PDF p.~3, \S2, supplies the seven-brane holomorphic branch and the logarithm. The calculation concerns the leading source-free patch and assumes the supersymmetric branch.
+
+\medskip\noindent\textcolor{RoyalBlue}{\textbf{\S\ref{sec:XA1-marking}.}}
+The inverse-transpose period chart is \ec{MATH}  in the stated ordered charge and dual period convention. The oriented cut matrix appears in \textcite{DeWolfe:1998zf}, v1, PDF pp.~8--9, (2.1)--(2.3) and Fig.~1. The physical identification of the elliptic shape with the IIB axiodilaton is \ec{GEO-E}, under the stated adiabatic and elliptic-IIB hypotheses, following \textcite{Vafa:1996xn}, v1, PDF pp.~3--4, 6 and 8. The resultant uses the Weierstrass convention $\Delta_{\rm book}=4f^3+27g^2$. The displayed $27f^3-4g^2$ on Vafa v1 PDF p.~4 differs from the resultant of the cubic printed on that page. Equation~\eqref{eq:XA1-j} uses the defining cubic and its actual resultant.
+
+\medskip\noindent\textcolor{RoyalBlue}{\textbf{\S\ref{sec:XA1-circle}.}}
+The torus norms and conditional mass algebra are \ec{MATH}. The two-metric comparison follows \textcite{Schwarz:1995dk}, v5, PDF p.~6, (17)--(21), p.~7, (22)--(24), and pp.~8--9, (25)--(30). Its source charge sign is translated by $q=-q_2$. The physical wrapped-membrane and circle momentum identification is \ec{GEO-E}  using the nonperturbative lift and ordinary circle T-duality. Fibrewise continuation adds the qualified adiabatic step of \textcite{Vafa:1996xn}, v1, PDF p.~6, \S2, and p.~8, \S3. The matched mass sectors leave general spectra and singular-fibre dynamics outside this calculation.
+
+\medskip\noindent\textcolor{RoyalBlue}{\textbf{\S\ref{sec:XA1-k3}.}}
+The exact compact family, chart checks, canonical class, $A_{11}$ analytic normal form and based-loop obstruction are \ec{MATH}. The canonical bundle formula is Theorem 6.8 of \textcite{Schutt:2009gs}, v3, PDF p.~26, with the source's bundle replaced by its dual to use positive $L$. The K3 criterion is Definition 12.1 on PDF p.~59. The Kodaira classification is used under the proper, sectioned, regular relatively minimal surface hypotheses stated above. The physical discriminant-count interpretation is \ec{GEO-E}  under the stated adiabatic and elliptic-IIB hypotheses, following \textcite{Vafa:1996xn}, v1, PDF pp.~3--4 and 6. A full marked global monodromy factorization is outside the calculation.
+
+\medskip\noindent\textcolor{RoyalBlue}{\textbf{\S\ref{sec:XA1-dimensions}.}}
+The conditional dimension arithmetic is \ec{MATH}. The invariant-spinor reference count and background constraints are \ec{SUGRA}, following \textcite{Dasgupta:1999ss}, v3, PDF pp.~2--6, especially (2.11)--(2.12), with the eleven-dimensional Majorana real form. For the product example see \textcite{Aspinwall:2005ad}, v1, PDF pp.~3--4, \S2 after (5). The compatible F uplift and resulting assignments are \ec{GEO-E}  under the stated adiabatic hypothesis. See \textcite{Vafa:1996xn}, v1, PDF pp.~11--12, \S4, and \textcite{Dasgupta:1999ss}, v3, PDF pp.~2--3, \S1. The full-holonomy reference assignments require compatible supersymmetric backgrounds and the ordinary untwisted circle. The global constraints and actual matter data are developed in the following chapters.
+
+\medskip
+The bounded exercise calculations admit exact rational submissions. Written derivations and physical interpretation are assessed separately.
+
+\printbibliography[heading=subbibliography]

@@ -1,0 +1,357 @@
+\chapter{Boundaries, duality walls and filling}
+\label{ch:XIB11}
+
+A torus boundary allows a three-manifold to be assembled in different ways. Choosing a meridian and longitude identifies which boundary variable is held fixed. Gluing in a solid torus then asks that one primitive cycle contract. In the protected description of wrapped M5-branes, these operations suggest changes of polarization, boundary states and integral kernels. The geometric operation is simple, but its translation must retain the full holonomy. A matrix can have eigenvalue one without being the identity.
+
+We will follow this distinction through the figure-eight complement. Its meridian filling has trivial fundamental group, although an eigenvalue equation admits two nontrivial cusp representatives. Complementary cyclic examples retain all reducible sectors, and an entire Gaussian supplies an integral whose contour can actually be specified. These calculations explain which parts of gluing are controlled by a boundary chart and which require additional physical information.
+
+The parent is the interacting type-$A_1$ six-dimensional $(2,0)$ theory. We use the marked boundary conventions of XVII.9, ordinary group representations and the global-choice warning of XVI.11. A proposed Lagrangian for a triangulated theory is not an input. The physical Abelian gauging prescription below assumes an oriented spin three-manifold and a gauge-invariant compact $U(1)$ background coupling. The reader should be able to multiply peripheral matrices, change a symplectic basis and distinguish an ordinary representation from its semisimplified character.
+
+\section{Polarization and boundary states}
+\label{sec:XIB11-1}
+
+A boundary state describes a system with some boundary variables fixed. On a smooth semisimple torus chart, a choice of position coordinate determines which conjugate variable becomes a response. To use such a state in filling, first specify the peripheral marking and its lift. Let $\mu$ be the meridian and $\lambda$ the preferred longitude. Their commuting holonomies have simultaneous eigenvalues
+\begin{equation}
+ M\sim\operatorname{diag}(m,m^{-1}),\qquad
+ L\sim\operatorname{diag}(\ell,\ell^{-1}),\qquad m,\ell\in\mathbb C^*.
+\end{equation}
+The simultaneous Weyl operation sends $(m,\ell)$ to $(m^{-1},\ell^{-1})$. It does not identify an arbitrary change of just one sign with this inversion. In the logarithmic chart inherited from XVII.9, write
+\begin{equation}
+ u=\log m,\quad w=\log\ell=v+i\pi,\quad U=2u,
+ \qquad \ell=-e^v,\qquad
+ \omega=\frac{2}{\hbar}\,dw\wedge du=\frac1\hbar\,dv\wedge dU.
+ \label{eq:XIB11-marking}
+\end{equation}
+The minus sign in the longitude is part of the chosen lift. A wavefunction $\Psi(U)$ uses $U$ as position, but $e^U=m^2$ alone does not recover the sign of $m$. We therefore keep the marked logarithms along with the wavefunction. This factor of two and the longitude shift follow the boundary convention of \cite{DGG2011}, printed p.16, equations (2.26)--(2.28).
+
+Let a cycle change act on the column of logarithms. Its determinant-one condition expresses preservation of oriented intersection,
+\begin{equation}
+ \binom{u'}{w'}=g\binom{u}{w},\qquad
+ g=\begin{pmatrix}a&b\\c&d\end{pmatrix},\qquad ad-bc=1.
+\end{equation}
+Substitute $u=U/2$ and $w=v+i\pi$ before subtracting the new longitude shift. This gives the full affine transformation,
+\begin{equation}
+ \binom{U'}{v'}=R_g\binom{U}{v}+t_g,\qquad
+ R_g=\begin{pmatrix}a&2b\\c/2&d\end{pmatrix},\qquad
+ t_g=i\pi\binom{2b}{d-1}.
+ \label{eq:XIB11-affine}
+\end{equation}
+Only the constant term disappears under differentiation. Thus $dv'\wedge dU'=(ad-bc)dv\wedge dU$, while composition retains the translation. With $D=\operatorname{diag}(2,1)$ and $z_0=(0,i\pi)^t$, one can see both facts directly,
+\begin{equation}
+ R_g=DgD^{-1},\qquad t_g=D(g-1)z_0,\qquad
+ t_{gh}=R_g t_h+t_g.
+\end{equation}
+The last identity prevents a sequence of changes from losing a central lift through omission of constant terms. A symplectic determinant check alone would miss that error.
+
+For the lower-shear convention for the cycle twist, the generators and their converted linear parts are
+\begin{equation}
+ S_c=\begin{pmatrix}0&-1\\1&0\end{pmatrix},\quad
+ T_c=\begin{pmatrix}1&0\\1&1\end{pmatrix},\qquad
+ R_{S_c}=\begin{pmatrix}0&-2\\1/2&0\end{pmatrix},\quad
+ R_{T_c}=\begin{pmatrix}1&0\\1/2&1\end{pmatrix}.
+\end{equation}
+Their shifts are $t_{S_c}=(-2i\pi,-i\pi)^t$ and $t_{T_c}=0$. In particular a single cycle twist gives $v'=v+U/2$. Applying it twice gives $v'=v+U$. A unit canonical shear of the Darboux pair $(U,v)$ therefore corresponds to two such cycle twists, rather than one. The distinction matters when comparing a geometric marking with a contact-term operation.
+
+\begin{figure}[htbp]\centering\input{chapter-XVII.11/figures/f1.tex}
+\caption{A marked boundary torus and its logarithmic chart. The cycle transformation acts first on $(u,w)$. Doubling $u$ and shifting $w$ produce the affine map of $(U,v)$, including its constant lift. Opposite sides of the square are identified.}\label{fig:XIB11-chart}\end{figure}
+
+A slope is a row $s=(p,q)$ specifying $p\mu+q\lambda$. If the cycle column changes by $g$, the same geometric cycle must retain the same scalar logarithm. Consequently
+\begin{equation}
+ s'=sg^{-1},\qquad
+ s'\binom{u'}{w'}=s\binom{u}{w}.
+\end{equation}
+For a concrete changed marking, use
+\begin{equation}
+ g=\begin{pmatrix}2&1\\1&1\end{pmatrix},\qquad
+ g^{-1}=\begin{pmatrix}1&-1\\-1&2\end{pmatrix},\qquad
+ (5,2)g^{-1}=(3,-1),\quad (7,3)g^{-1}=(4,-1).
+\end{equation}
+This calculation transports a fixed attaching cycle, rather than choosing a new filling. It also illustrates why a row and a column cannot be transformed by the same rule. In section~\ref{sec:XIB11-3}, the invariant scalar will become a necessary filling equation. For a boundary state, the same change specifies which coordinate is fixed and which is integrated over. It still leaves the quantum normalization of that integration unspecified.
+
+\section{Mapping cylinders and Abelian wall operations}
+\label{sec:XIB11-2}
+
+A mapping cylinder keeps the underlying boundary surface while changing how its two ends are identified. Composing cylinders composes changes of polarization. In a theory with an Abelian flavor current, the corresponding physical operations can be made concrete by following its background gauge field. Let $I[A]$ denote the original coupling to a compact background $A$. The prescriptions of \cite{DGG2011}, printed pp.20--22, add the terms
+\begin{equation}
+ T\colon I[A]\longmapsto I[A]+\frac1{4\pi}\int A\wedge dA,
+ \qquad
+ S\colon I[A]\longmapsto I[A]+\frac1{2\pi}\int B\wedge dA.
+ \label{eq:XIB11-physical}
+\end{equation}
+For $S$, $A$ becomes dynamical and $B$ is the new background. The path integral sums compact gauge fields and bundles with the gauge-invariant coupling understood. The displayed terms are action coefficients, with the usual factor $i$ in the oscillatory weight. A kinetic term is absent in this infrared prescription. This is not a weakly coupled ultraviolet construction of a nonabelian wall.
+
+An odd unit diagonal contact shift requires the stated spin choice. \cite{Witten2003} uses the historical phrase level one-half for the displayed diagonal coefficient that \cite{DGG2011} calls level one. Comparing the coefficients in \eqref{eq:XIB11-physical} avoids an apparent factor mismatch. It does not remove the spin or framing qualifications. We now compute the local quadratic couplings within that prescription.
+
+For symmetric $K$, write the Abelian action modulo boundary terms as
+\begin{equation}
+ I_K=\frac1{4\pi}\int\sum_{i,j}K_{ij}A_i\wedge dA_j.
+\end{equation}
+The two off-diagonal entries produce twice the BF cross term. With $ST$ meaning that $T$ is performed first, the original field carries the contact term. In $TS$ the new background carries it. In ordered fields $(A,B)$,
+\begin{equation}
+ K_{ST}=\begin{pmatrix}1&1\\1&0\end{pmatrix},\qquad
+ K_{TS}=\begin{pmatrix}0&1\\1&1\end{pmatrix}.
+\end{equation}
+Their difference is physical information about which field has become dynamical. It cannot be erased by saying only that a shear has occurred. After two $S$ operations, the ordered fields are $(A,B,C)$, with $C$ a spectator background, and
+\begin{equation}
+ K_{SS}=\begin{pmatrix}0&1&0\\1&0&1\\0&1&0\end{pmatrix},\qquad
+ I_{SS}-I[A]=\frac1{2\pi}\int B\wedge d(A+C).
+\end{equation}
+Variation with respect to $B$ gives the local constraint $d(A+C)=0$. The full compact BF integral, including its bundle sums, identifies $A$ with $-C$ in the physical operation described in \cite{Witten2003}. Thus the sourced $S^2$ operation is charge conjugation. The finite matrix calculation by itself establishes only the local coupling and constraint.
+
+\begin{figure}[htbp]\centering\input{chapter-XVII.11/figures/f2.tex}
+\caption{Two successive Abelian gauging operations. The first makes $A$ dynamical with background $B$; the second makes $B$ dynamical with background $C$. The intermediate BF constraint relates the original field to the negative of the final background. A mapping-torus closure is a different operation, identifying the two torus ends with a specified monodromy.}\label{fig:XIB11-wall}\end{figure}
+
+On an abstract Darboux pair $(X,P)$ one may use integral canonical matrices
+\begin{equation}
+ S=\begin{pmatrix}0&-1\\1&0\end{pmatrix},\quad
+ T=\begin{pmatrix}1&0\\1&1\end{pmatrix},\qquad
+ S^2=-1_2,\quad (ST)^3=1_2.
+\end{equation}
+These identities are classical. A quantum operator can carry an additional projective or gravitational factor, and \cite{Witten2003} explicitly retains a decoupled gravitational contribution. The matrices also require the conversion of section~\ref{sec:XIB11-1} before they can be interpreted as the marked cycle generators. Neither the matrix relations nor the $K$ matrices fix an absolute framing phase.
+
+A mapping torus supplies a separate example in which all Abelian flat sectors can be found. Let the fiber generators be the column $(a,b)^t$ and let the stable letter $t$ implement
+\begin{equation}
+ F_n=\begin{pmatrix}n&-1\\1&0\end{pmatrix},\qquad
+ \pi_1=\mathbb Z^2\rtimes_{F_n}\mathbb Z,\qquad
+ H_1=\mathbb Z\langle t\rangle\oplus\operatorname{coker}(F_n-1).
+\end{equation}
+Here $F_n$ acts on the generator lattice, so the relations are the columns of $F_n-1$. Its entries have greatest common divisor one, and its determinant is $2-n$. Smith reduction therefore gives, for $n=4,5,7$,
+\begin{equation}
+ F_n-1=\begin{pmatrix}n-1&-1\\1&-1\end{pmatrix},\qquad
+ \operatorname{SNF}(F_n-1)=\operatorname{diag}(1,n-2)\quad\text{up to signs}.
+\end{equation}
+The second column imposes $b=-a$ in additive homology. The first then imposes $(n-2)a=0$. Every $U(1)$ character is consequently
+\begin{equation}
+ \chi(t)=e^{i\theta},\quad
+ \chi(a)=e^{2\pi i j/(n-2)},\quad
+ \chi(b)=e^{-2\pi i j/(n-2)},\qquad
+ \theta\in\mathbb R/2\pi\mathbb Z,\quad 0\leq j<n-2.
+\end{equation}
+There are two, three and five circle components for $n=4,5,7$, respectively. Completeness follows because every map to the Abelian target $U(1)$ factors through $H_1$. This is stronger than listing a few stationary points, but concerns only Abelian characters. It neither classifies nonabelian connections nor evaluates the quantum trace associated with a closed cylinder. The filling calculation next will show how a further group relation can remove apparent boundary solutions.
+
+\section{Dehn filling conditions}
+\label{sec:XIB11-3}
+
+Attaching a solid torus declares its meridian contractible. In a marked boundary this meridian is a primitive cycle $p\mu+q\lambda$, with $\gcd(p,q)=1$. Primitivity ensures that it can be completed to an oriented integral basis. For example,
+\begin{equation}
+ \begin{pmatrix}5&2\\2&1\end{pmatrix},\qquad
+ \begin{pmatrix}7&3\\2&1\end{pmatrix}\in SL(2,\mathbb Z),\qquad
+ 5\cdot1-2\cdot2=7\cdot1-3\cdot2=1.
+\end{equation}
+The row $(10,4)$ is twice $(5,2)$. Its greatest common divisor is two, so it cannot itself be the meridian of a solid torus. The symbol $1/0$ is legitimate and denotes the meridian slope.
+
+Van Kampen imposes the attaching relation on the whole knot group. Write $\mathcal M$ for the unfilled exterior and $\mathcal M_{p/q}$ for its filling. If $M$ and $L$ denote the actual peripheral matrices, extension of a representation is characterized by
+\begin{equation}
+ \pi_1(\mathcal M_{p/q})=\pi_1(\mathcal M)\big/\langle\!\langle\mu^p\lambda^q\rangle\!\rangle,
+ \qquad M^pL^q=1_2\quad\text{in }SL(2,\mathbb C).
+ \label{eq:XIB11-fill}
+\end{equation}
+On the simultaneous semisimple locus, this is equivalent to $m^p\ell^q=1$. On a Jordan stratum it is only necessary. Keeping the marked logarithm of \eqref{eq:XIB11-marking} gives
+\begin{equation}
+ \frac p2U+qv=2\pi i N-q i\pi,\qquad N\in\mathbb Z.
+ \label{eq:XIB11-fill-log}
+\end{equation}
+For $5/2$ the right side is $2\pi iN-2i\pi$. For odd $q$ the retained half-period is especially visible. Exponentiating twice would allow $m^p\ell^q=-1$ as well. Such a central matrix can become trivial in $PSL(2,\mathbb C)$ but is rejected by \eqref{eq:XIB11-fill}. We fix $SL(2,\mathbb C)$ throughout.
+
+\begin{figure}[htbp]\centering\input{chapter-XVII.11/figures/f3.tex}
+\caption{The meridian disk of the attached solid torus has primitive boundary $p\mu+q\lambda$. A representation extends when its full holonomy is the identity. The right-hand example has both eigenvalues equal to one and a nonzero nilpotent entry, so the eigenvalue condition alone does not contract the cycle.}\label{fig:XIB11-filling}\end{figure}
+
+To compute the extension condition explicitly, use the figure-eight presentation and preferred longitude of \cite{AH2003}, printed p.23, equation (53),
+\begin{equation}
+ \pi_1=\langle x,y\mid wx=yw\rangle,\quad w=x^{-1}yx y^{-1},\quad
+ \mu=x,\quad\lambda=yx^{-1}y^{-1}x^2y^{-1}x^{-1}y.
+\end{equation}
+Write the two generator matrices as
+\begin{equation}
+ X=\begin{pmatrix}m&m^{-1}\\0&m^{-1}\end{pmatrix},\qquad
+ Y=\begin{pmatrix}m&0\\-mr&m^{-1}\end{pmatrix},\qquad m\ne0.
+\end{equation}
+These are the source's $C_2(s)$ and $D_2(s,u)$ with $s=m$ and source polynomial variable $u=r$. This source $u$ is unrelated to the logarithm $u$ of section~\ref{sec:XIB11-1}. We use $r$ only for the polynomial parameter in the present section and the next.
+
+Multiplication of $W=X^{-1}YXY^{-1}$ gives
+\begin{equation}
+ WX-YW=\begin{pmatrix}0&\phi/m\\mr\phi&0\end{pmatrix},\qquad
+ \phi=r^2+(3-m^2-m^{-2})(r+1).
+ \label{eq:XIB11-riley}
+\end{equation}
+Thus $\phi=0$ imposes the knot relation in this normal form. Multiply the longitude word with the same matrices and reduce its entries modulo $\phi$. The result is upper triangular, with
+\begin{equation}
+ L_{11}=\ell=-1+m^{-2}-2m^2+m^4+r(m^{-2}-m^2),\qquad
+ L_{22}=\ell^{-1},\quad [L,X]=0,\quad\det L=1.
+\end{equation}
+For example, the upper entry needed to diagnose the cusp is
+\begin{equation}
+ L_{12}=-\frac{(m^2+1)(-m^4+2m^2r+3m^2-1)}{m^4}\quad(\bmod\phi).
+ \label{eq:XIB11-longitude-upper}
+\end{equation}
+Eliminating $r$ between $\phi=0$ and $\ell=L_{11}$ gives the irreducible peripheral equation
+\begin{equation}
+ m^4\ell^2-(m^8-m^6-2m^4-m^2+1)\ell+m^4=0.
+ \label{eq:XIB11-curve}
+\end{equation}
+This reproduces a boundary curve while retaining a route back to actual matrices. That route is essential at repeated eigenvalues. The Abelian branch $\ell=1$ is separate and cannot be supplied by calling the normal form complete. In the next section we impose the meridian relation on the group itself, then compare what the curve and matrices report. This ordering determines which missing sectors must be restored before a physical filling construction can be discussed.
+
+\section{Flat sectors after filling}
+\label{sec:XIB11-4}
+
+What survives the figure-eight $1/0$ filling? Since its attaching relation is $x=1$, the group presentation immediately yields
+\begin{equation}
+ x=1\ \Longrightarrow\ w=x^{-1}yx y^{-1}=1
+ \ \Longrightarrow\ wx=yw\ \Longrightarrow\ y=1.
+ \label{eq:XIB11-quotient}
+\end{equation}
+The filled group is trivial. Geometrically, meridian filling replaces the removed knot neighborhood and gives $S^3$. There is exactly one $SL(2,\mathbb C)$ representation of this group, the trivial representation. This is a complete group calculation. It is not a calculation of the quantum contribution of that representation to a triangulated integral.
+
+The eigenvalue route appears to give a different answer. At $m=1$, equations \eqref{eq:XIB11-riley} and \eqref{eq:XIB11-curve} become
+\begin{equation}
+ r^2+r+1=0,\qquad r_\pm=\frac{-1\pm i\sqrt3}{2},\qquad (\ell+1)^2=0.
+\end{equation}
+Both points satisfy the eigenvalue meridian condition $m=1$. Let $N=\left(\begin{smallmatrix}0&1\\0&0\end{smallmatrix}\right)$, so $N^2=0$ but $N\ne0$. The actual matrices are
+\begin{equation}
+ X=1_2+N,\qquad L=-1_2+\beta N,\qquad
+ \beta=-2(2r+1),\qquad\beta(r_\pm)=\mp2i\sqrt3.
+ \label{eq:XIB11-cusp}
+\end{equation}
+In particular $X\ne1_2$, so neither representation extends over meridian filling. The discrepancy lies in the lost Jordan entry, not in the topology of the quotient. For arbitrary integer powers, nilpotence gives
+\begin{equation}
+ X^pL^q=(-1)^q\bigl[1_2+(p-q\beta)N\bigr].
+\end{equation}
+If this matrix is the identity, its off-diagonal entry forces $p=q\beta$. Since $p,q$ are real integers and $\beta$ is nonzero imaginary, it follows that $p=q=0$. Thus these cusp matrices extend to no primitive integer filling. For the other meridian lift $X=-(1_2+N)$, the central sign becomes $(-1)^{p+q}$; the off-diagonal obstruction remains. This is why the source's eigenvalue extension criterion before equation (61) on printed p.25 of \cite{AH2003} restricts $s^2\ne1$.
+
+There is a bounded sign issue on that same printed page. Keeping exactly the source's labels $C_2,D_2$, its longitude word and the translation $s=m,u=r$, equation \eqref{eq:XIB11-longitude-upper} specializes to
+\begin{equation}
+ L_{12}=2r(r-1)=-2(2r+1)\quad(\bmod\ r^2+r+1).
+\end{equation}
+The printed cusp expression is instead $2r(1-r)$. This reverses the sign at a fixed root label. To isolate the convention dependence, allow a free upper entry $H$ by taking $X_{12}=H$ and $Y_{21}=-r/H$. Direct multiplication gives
+\begin{equation}
+ L=-1_2-2H(2r+1)N\quad(m=1,\ r^2+r+1=0).
+\end{equation}
+The source $C_2$ gauge is $H=m^{-1}$ and hence $H=1$ at this cusp; its $C_1$ gauge has $H=1$ already. Exchanging $r_+$ and $r_-$ reverses $\beta$ while preserving the unordered pair. Inverting the longitude also reverses $\beta$, but inverts the generic eigenvalue as well. These alternatives explain why the unordered cusp conclusion is unchanged. The comparison is a fixed-label discrepancy on this page, not a global erratum or a change to the preferred longitude used here.
+
+The reducible sector makes a related loss of information visible without the nonabelian normal form. Set
+\begin{equation}
+ X=Y=1_2+\alpha N,\qquad L=1_2,\qquad \alpha\in\mathbb C.
+\end{equation}
+The knot relation holds for all $\alpha$. Every member has boundary eigenvalues $(m,\ell)=(1,1)$, but full meridian filling requires $\alpha=0$. Nonzero unipotents have the same semisimplified character as the identity. A character quotient can therefore collapse representation information needed to test extension. The trivial sector must be retained even when a chosen irreducible chart does not display it.
+
+\begin{figure}[htbp]\centering\input{chapter-XVII.11/figures/f4.tex}
+\caption{Meridian filling compares representations before quotienting to eigenvalues. The two irreducible cusp points and the reducible unipotent family all fail $X=1_2$ except for $\alpha=0$ in the latter. The resulting filled group has precisely the trivial representation. For the positive cyclic examples, the displayed orbits include the central sectors.}\label{fig:XIB11-sectors}\end{figure}
+
+A second filling can be classified completely with elementary linear algebra. The unknot exterior is a solid torus, with knot meridian generating $\mathbb Z$ and preferred knot longitude already trivial. For $p>0$ and $\gcd(p,q)=1$,
+\begin{equation}
+ \pi_1(\text{unknot }p/q\text{ filling})=\langle a\mid a^p=1\rangle
+ =\mathbb Z/p\mathbb Z.
+\end{equation}
+We denote the oriented lens space by $L(p,q)$ in this surgery convention, but only its group is used. Over $\mathbb C$, the polynomial $z^p-1$ has no repeated roots, since its derivative $pz^{p-1}$ has no common zero with it. Hence a matrix satisfying $A^p=1_2$ is diagonalizable, and all $SL(2,\mathbb C)$ conjugacy classes are
+\begin{equation}
+ A_j=\operatorname{diag}(e^{2\pi i j/p},e^{-2\pi i j/p}),\qquad
+ j\in\mathbb Z/p\mathbb Z,\qquad j\sim-j.
+\end{equation}
+For $5/2$ the orbits are $\{0\},\{1,4\},\{2,3\}$. For $4/1$ they are $\{0\},\{1,3\},\{2\}$. The last case retains both $1_2$ and $-1_2$. All these representations are reducible. Central twists form $\operatorname{Hom}(\mathbb Z/p,\mathbb Z_2)$, of order one for odd $p$ and two for even $p$. The group computation cannot distinguish different $q$ with the same $p$, and does not classify $PSL(2,\mathbb C)$ representations.
+
+The hypothesis $p>0$ changes the argument. The valid $0/1$ unknot filling imposes a relation on the already trivial longitude, leaving group $\mathbb Z$. Its meridian can be
+\begin{equation}
+ A=1_2+N,\qquad A^0L=1_2,\qquad
+ A^k=1_2+kN\quad(k\in\mathbb Z).
+\end{equation}
+This is a genuine nonsemisimple representation of infinite order. Zero surgery is valid topology, but lies outside the finite-order theorem. The examples together separate a complete representation calculation from a chart calculation. Interpreting those representations as physical vacua still requires the protected compactification dictionary; their mere existence does not determine a partition function or its integration cycle.
+
+\section{Protected integrals and global limits}
+\label{sec:XIB11-5}
+
+A boundary state becomes an observable only after an integration rule is chosen. To see exactly what that choice contributes, consider an entire one-variable model for which there is no uncertainty about convergence. Take $a,h>0$, $k,J,Y$ real, and define
+\begin{equation}
+ \psi(X)=\exp\!\left[-\frac{aX^2}{2h}+\frac{JX}{h}\right],\qquad
+ (T_k\psi)(X)=e^{ikX^2/(2h)}\psi(X).
+\end{equation}
+The Fourier operation is defined by
+\begin{equation}
+ (Sf)(Y)=\frac1{\sqrt{2\pi h}}\int_{\mathbb R}e^{iYX/h}f(X)\,dX.
+\end{equation}
+The contour is the real line oriented from negative to positive infinity. The Fourier sign is fixed in this definition. Put $A=a-ik$, so $\Re A>0$. Completing the square gives
+\begin{equation}
+ -\frac{AX^2}{2h}+\frac{(J+iY)X}{h}
+ =-\frac A{2h}(X-X_*)^2+\frac{(J+iY)^2}{2hA},\qquad
+ X_*=\frac{J+iY}{A}.
+\end{equation}
+The entire integrand allows translation to the saddle and rotation within the Gaussian decay sectors. With the principal square root on $\Re A>0$, the exact answer is
+\begin{equation}
+ (ST_k\psi)(Y)=A^{-1/2}\exp\!\left[\frac{(J+iY)^2}{2hA}\right].
+ \label{eq:XIB11-gaussian}
+\end{equation}
+This is an actual convergent integral. A nonzero source $J$ makes the sign of $iY$ observable through its cross term. At $J=0$, the even Gaussian would conceal that sign error.
+
+Write $A=|A|e^{i\varphi}$, with $|\varphi|<\pi/2$. The descending and upward cycles through the unique saddle can be parameterized by real $t$ as
+\begin{equation}
+ \mathcal J=X_*+e^{-i\varphi/2}\mathbb R,\qquad
+ \mathcal K=X_*+i e^{-i\varphi/2}\mathbb R.
+\end{equation}
+On $\mathcal J$, the quadratic exponent is $-|A|t^2/(2h)$; on $\mathcal K$ its sign is reversed. Orient both by increasing real parameter, choosing the dual orientation so the ordered descending and upward tangent pair has the positive complex orientation. Then
+\begin{equation}
+ \langle\mathbb R,\mathcal K\rangle=1,\qquad
+ \langle-\mathbb R,\mathcal K\rangle=-1.
+\end{equation}
+The deformation uses an entire function and Gaussian decay at the ends. No poles are crossed. For $a=2,k=1,Y=3,h=1,J=7/10$, one obtains
+\begin{equation}
+ A=2-i,\qquad X_*=-\frac8{25}+\frac{67}{50}i,\qquad
+ (ST_1\psi)(3)=(2-i)^{-1/2}\exp\!\left[\frac{(7/10+3i)^2}{2(2-i)}\right].
+\end{equation}
+This changed-input example specifies the critical point, the contour and its oriented coefficient. The Gaussian has none of the poles, reducible singularities or normalization choices of a knot state integral.
+
+\begin{figure}[htbp]\centering\input{chapter-XVII.11/figures/f5.tex}
+\caption{Actual cycles of the entire Gaussian. The descending direction is $e^{-i\varphi/2}$, and the upward direction is rotated by $+\pi/2$. The real contour can be deformed to the descending cycle through $X_*$ because the integrand is entire and its ends remain in decay sectors. Orientations determine the coefficient.}\label{fig:XIB11-contour}\end{figure}
+
+A finite protected knot observable provides a different controlled calculation. Let $R$ now denote the positive integer level, to distinguish it from the polynomial parameter $r$ above. The reduced top-color figure-eight Jones sum in \cite{AH2003}, printed p.3 before equation (1), has unknot normalization one and is
+\begin{equation}
+ J_R=\sum_{k=0}^{R-1}\prod_{j=1}^k(1-q^j)(1-q^{-j}),\qquad
+ q=e^{2\pi i/R},\qquad
+ (1-q^j)(1-q^{-j})=4\sin^2\frac{\pi j}{R}.
+\end{equation}
+The empty product is one. At $R=4$ the cumulative products are $1,2,8,16$, giving $J_4=27$. At $R=5$ they are
+\begin{equation}
+ 1,\quad\frac{5-\sqrt5}{2},\quad5,\quad
+ \frac{5(5+\sqrt5)}2,\quad25,
+ \qquad J_5=46+2\sqrt5.
+\end{equation}
+The same sum gives $J_3=13$ and $J_6=89$. These exact finite sums reconstruct a normalized knot invariant. They do not evaluate a surgery partition function. In particular a reduced knot normalization cannot determine the absolute normalization or framing factor of a filled-manifold invariant.
+
+The source integral representation also has specific contours. On printed p.4, equation (3) of \cite{AH2003} uses a contour in the strip $0<\Re z<1$ enclosing the half-grid $(k+1/2)/R$, $0\leq k<R$. The surgery double contour in equation (4) also encloses $k/R$, $1\leq k<R$. Figure~\ref{fig:XIB11-strip} distinguishes the two grids. Neither contour is an unrestricted real-line Gaussian, and neither integral is evaluated here.
+
+\begin{figure}[htbp]\centering\input{chapter-XVII.11/figures/f6.tex}
+\caption{The source strip and its two finite grids, illustrated at $R=4$. Half-grid points occur in the knot contour representation, while the surgery double contour also encloses the interior integer grid. The drawing records domains and enclosed points; it does not prescribe a physical contour for the filled M5 theory.}\label{fig:XIB11-strip}\end{figure}
+
+For a holomorphic integral with isolated critical points, the framework of \cite{Witten2010}, printed pp.9--10, equations (2.15)--(2.16), organizes a specified cycle by
+\begin{equation}
+ \Gamma=\sum_\alpha n_\alpha\mathcal J_\alpha,\qquad
+ n_\alpha=\langle\Gamma,\mathcal K_\alpha\rangle.
+\end{equation}
+The coefficients depend on the cycle and can change across Stokes walls. The Gaussian realizes this formula with one saddle and an explicitly chosen real contour. For the figure-eight filling, a physical $\Gamma$, its intersection coefficients and the one-loop measure have not been determined. Reducible or degenerate sectors can also invalidate the isolated-critical-point setup. Assigning coefficient one to every flat connection would bypass precisely the missing information.
+
+The physical task left by these calculations is concrete. A global filled M5 construction must specify the absolute lift and global choices, include the sectors omitted by an irreducible chart, and supply a contour, measure and quantum normalization compatible with gluing. Local Abelian gauging and the full matrix filling relation provide necessary structure. They do not by themselves establish that global theory or its complete protected partition function.
+
+\section*{Sources and scope}
+
+\begin{keybox}{Take-home message of this chapter}
+Filling contracts a primitive cycle through the full matrix relation $M^pL^q=1_2$. The figure-eight meridian quotient is trivial, while cusp eigenvalues alone produce spurious solutions. Positive cyclic fillings retain all central and reducible classes; valid zero surgery can retain unipotents. A protected integral additionally needs an actual contour and normalization.
+\end{keybox}
+
+The exit calculation is to reproduce the affine marking map, identify which field carries the contact term in $ST$ and $TS$, derive the meridian quotient before taking eigenvalues, and exhibit the failure of finite-order semisimplicity at $p=0$. For an integral, the reader should be able to state the contour and its orientation separately from its critical equation.
+
+The following exercises separate bounded calculation answers from written arguments. For benchmark submissions, see \texttt{benchmark/PROTOCOL.md}.
+
+\begin{enumerate}
+\item \textbf{Marked polarization and primitive slopes.} Derive \eqref{eq:XIB11-affine} from $(u,w)$, including both constant shifts, and verify preservation of the symplectic form. Give the converted $S_c$, transport $(7,3)$ under $g=\left(\begin{smallmatrix}2&1\\1&1\end{smallmatrix}\right)$, and complete the original slope to a determinant-one basis. In writing, explain the half shear and why $(14,6)$ cannot be an attaching meridian.
+\item \textbf{Gauging and contact terms.} Reconstruct $K_{ST}$, $K_{TS}$ and $K_{SS}$ from the displayed action coefficients. Give the local $A+C$ constraint. In writing, distinguish its local variation from the compact bundle sum and explain why no absolute framing phase follows.
+\item \textbf{The meridian trap.} Multiply the preferred longitude word with $X_{12}=H,Y_{21}=-r/H$, $H\ne0$, at $m=1$ and reduce modulo $r^2+r+1$. Solve for both roots with their labels fixed. Give its upper entry as a polynomial in $H,r$. State how many of the two cusp representatives survive meridian filling. In writing, derive the group quotient and treat the family $X=Y=1_2+\alpha N$, including its semisimplified character.
+\item \textbf{Complete cyclic filling sectors.} Classify the $SL(2,\mathbb C)$ representations of unknot $5/2$ filling and then $4/1$ filling, listing the inversion orbits and the number of central twists. In writing, prove completeness using the squarefree polynomial, explain the lost $q$ dependence, and verify the $0/1$ unipotent counterexample and its powers.
+\item \textbf{Changed mapping torsion.} Abelianize the mapping group for $F_7$ and compare $F_5$. Give the Smith invariants, all torsion angle fractions in increasing order and the number of circle components. In writing, recover the holonomies of $a,b,t$ and explain why they neither classify nonabelian connections nor compute a quantum trace.
+\item \textbf{Contour data and a finite sum.} For $a=2,k=1,Y=3,h=1,J=7/10$, compute $A,X_*$, the exponent and squared prefactor in \eqref{eq:XIB11-gaussian}. Give the coefficients for the two orientations of the real line and calculate $J_4,J_5$ independently. In writing, justify the entire contour deformation and square-root branch, specify the two source grids, and identify the missing figure-eight integration data.
+\end{enumerate}
+
+Section~\ref{sec:XIB11-1} derives the affine symplectic conversion and slope transport [MATH]. Section~\ref{sec:XIB11-2} uses a sourced protected interpretation [CONJ+] and calculates local $K$ matrices and complete Abelian mapping-torus characters [MATH]. The canonical transformation alone leaves quantum normalization undetermined. Section~\ref{sec:XIB11-3} derives the primitive relation, word algebra and Jordan-sensitive extension [MATH]. Section~\ref{sec:XIB11-4} computes the complete meridian quotient and positive finite-order classification, with a fixed-label source comparison [MATH]. Section~\ref{sec:XIB11-5} gives bounded Abelian, Gaussian and Jones calculations [MATH]. The physical relation to the global protected sector remains conjectural [CONJ+].
+
+We retain the marked $SL(2,\mathbb C)$ lift of XVII.9 and the displayed spin compact-$U(1)$ action coefficients. These conventions keep central holonomies, contact terms and integration-cycle choices distinct.
+
+Primary anchors are \cite{DGG2011}, v1, printed p.16 and pp.20--22; \cite{AH2003}, the Maphysto 2003/28 report, printed pp.3--4 and pp.23--25; \cite{Witten2003}, v3, printed pp.4--5, pp.10--11 and pp.13--17; and \cite{Witten2010}, v2, printed pp.9--10. The physical coefficient prescriptions also have the supplied DGG source support. No full nonabelian wall, exact projective phase, figure-eight physical cycle or measure, surgery RT normalization, thimble completeness or global filled-theory existence is established.
+
+\printbibliography[heading=subbibliography]

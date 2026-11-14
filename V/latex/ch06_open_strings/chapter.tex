@@ -1,0 +1,802 @@
+\chapter{Open topological strings and branes}
+\label{FI-IV-6-chapter}
+
+\section{What an open string remembers}
+\label{FI-IV-6-opening}
+
+An open string can distinguish two branes that occupy the same point. Its endpoints carry Chan--Paton labels, and parallel transport acts on those labels even when the position is fixed. After a topological twist, we ask which boundary operators survive the scalar supercharge. Their answer depends on the support, the bundle and its connection, and the differential acting on the operators. Merely counting geometric intersections omits part of the problem.
+
+The physical route into brane categories starts with this boundary problem. A compatible boundary gives a complex of open operators. Its cohomology retains protected states; resolutions make some such cohomology calculations finite. Products then remember how operators compose, and higher products retain information that the vector spaces alone forget. A categorical equivalence can transport these structures and their additive classes. To turn them into a physical spectrum still requires a background, a stability condition and a spacetime interpretation.
+
+We will follow this route through six worked constructions. A real support and a complex support distinguish the elementary A and B boundaries. A flat bundle on a real torus removes some open cohomology through relative holonomy. A point resolution gives local Ext groups and a directed orbifold quiver. Chain maps fix a product sign. A surface McKay example transports a supported integral pairing. Finally, the degree-one open fields give ordinary or holomorphic Chern--Simons functionals under their respective geometric hypotheses.
+
+The entry points are the twists of Chapter 1, bundles in Chapter III.5, cyclic actions in Chapter IV.3, and Lagrangian geometry in Chapter IV.6. The exit is practical: compute a protected open complex, recover its arrows and products, transport a supported Euler form, and identify the additional information needed for a physical interpretation. These operations supply the categorical refinement used in Chapter VI.5, the graded-quiver interface of Chapter VII.10, and the topological field theories of Volume XII.
+
+\section{A and B boundary conditions}
+\label{FI-IV-6-boundaries}
+
+Which boundary data let an open worldsheet preserve the selected scalar charge? The support answers where an endpoint may move; the Chan--Paton bundle answers what it carries. These are separate restrictions. We work at vanishing background $B$ field and use the zero-central-charge sector of Chapter 1, with
+\begin{equation}
+ Q_A=Q_-+\bar Q_+,\qquad Q_B=\bar Q_-+\bar Q_+,\qquad Q_A^2=Q_B^2=0.
+ \label{FI-IV-6-charges}
+\end{equation}
+The boundary construction assumes that the background and its quantum anomaly conditions allow these scalar symmetries. It does not establish those conditions for every target.
+
+Let $u\colon\Sigma\to X$ be the bosonic worldsheet map. A support $L\subset X$ imposes $u(\partial\Sigma)\subset L$. Tangent endpoint variations are allowed, while normal endpoint positions are fixed. For the elementary A boundary on a Kähler target of complex dimension $n$, $L$ is Lagrangian:
+\begin{equation}
+ \dim_{\mathbb R}L=n,\qquad \iota^*J=0,
+ \label{FI-IV-6-lagrangian}
+\end{equation}
+where $\iota$ is the inclusion and $J$ is the Kähler two-form. The half-dimension condition is part of the definition. An isotropic curve in a six-real-dimensional space need not be Lagrangian.
+
+We can check both conditions in coordinates without appealing to a brane picture. On $\mathbb C^3$ set $z^a=x^a+i y^a$ and choose the positive coefficient $g=3/2$. The metric and Kähler form are
+\begin{equation}
+ ds^2=2g\sum_{a=1}^3 dz^a d\bar z^a
+     =3\sum_{a=1}^3\bigl((dx^a)^2+(dy^a)^2\bigr),\qquad
+ J=i g\sum_{a=1}^3 dz^a\wedge d\bar z^a.
+ \label{FI-IV-6-metric}
+\end{equation}
+Expanding one wedge gives $dz^a\wedge d\bar z^a=-2i\,dx^a\wedge dy^a$, so the real plane $y^1=y^2=y^3=0$ obeys
+\begin{equation}
+ J=3\sum_a dx^a\wedge dy^a,\qquad
+ \iota^*dy^a=0,\qquad \iota^*J=0,\qquad \dim_{\mathbb R}L=3.
+ \label{FI-IV-6-real-plane}
+\end{equation}
+The nonunit metric coefficient survives in $J$ but disappears from its vanishing pullback. By contrast, the complex line $z^2=z^3=0$ has
+\begin{equation}
+ J|_{\mathbb C}=3\,dx^1\wedge dy^1\ne0.
+ \label{FI-IV-6-complex-line}
+\end{equation}
+It is a local complex support, not a Lagrangian support. Figure~\ref{FI-IV-6-fig-boundaries} shows the tangent directions responsible for the difference. A local complex support is only a geometry test here; the elementary B coupling below is the space-filling one.
+
+\begin{figure}[tbp]
+ \centering
+ \input{ch06_open_strings/figures/boundary_planes.tex}
+ \caption{Local supports in the same coordinate frame. The real plane has $x^1,x^2,x^3$ tangent and all $y^a$ normal; $x^3$ is suppressed. The complex line has both $x^1,y^1$ tangent, so the Kähler two-form restricts nontrivially. Flatness of the A bundle is an additional connection condition, not a consequence of the drawing. The line is not the space-filling B boundary used to derive the elementary B coupling.}
+ \label{FI-IV-6-fig-boundaries}
+\end{figure}
+
+The next condition comes from the boundary holonomy. Let $a$ be a connection on the endpoint bundle $E$, $F_a=da+a\wedge a$, and let $H_{C;\tau}$ denote the holonomy around a boundary circle based at $\tau$. Its traced variation has the curvature insertion
+\begin{equation}
+ \delta\operatorname{Tr}H_C
+ =\operatorname{Tr}\int_C\delta u^I\dot u^J(F_a)_{IJ}\,H_{C;\tau}\,d\tau.
+ \label{FI-IV-6-holonomy-variation}
+\end{equation}
+For the A transformation, the fermion replacing $\delta u$ is tangent to $L$. Invariance for arbitrary boundary maps and allowed tangent fermions forces the curvature on $L$ to vanish. For the elementary space-filling B boundary the anti-holomorphic fermion variation of the naive holonomy would also remove $(1,1)$ curvature. The B coupling must therefore be improved by a fermion-curvature term. Its cancellation of the mixed-curvature variation leaves precisely the holomorphic integrability condition:
+\begin{equation}
+ \begin{aligned}
+ &\text{A boundary:} &&F_a|_L=0,\\
+ &\text{improved B boundary:} &&F_a^{0,2}=0,
+       \qquad \bar\partial_E^2=F_a^{0,2}.
+ \end{aligned}
+ \label{FI-IV-6-bundle-conditions}
+\end{equation}
+The improved coupling is a sourced boundary construction. Imposing flatness on every B bundle would discard the distinction it was introduced to preserve. A holomorphic bundle can have nonzero $(1,1)$ curvature.
+
+For a global elementary A example take the zero section $L=T^3\subset T^*T^3$ with angular coordinates $q^a$. In cotangent coordinates $p_a$, the primitive $\theta=\sum_a p_a dq^a$ vanishes on $L$; thus $d\theta$ restricts to zero and the support has half the real dimension. A flat rank-two bundle on this torus is specified by commuting holonomies. One choice, used in the next section, is
+\begin{equation}
+ U_1=\begin{pmatrix}1&0\\0&-1\end{pmatrix},\qquad U_2=U_3=I_2,
+ \qquad [U_a,U_b]=0.
+ \label{FI-IV-6-torus-holonomies}
+\end{equation}
+Flatness does not require all the $U_a$ to be the identity. For comparison a trivial holomorphic line bundle on a flat complex three-torus gives a space-filling B example with $a=0$ and $F_a^{0,2}=0$.
+
+These examples answer a boundary symmetry question. They do not classify all A boundaries, nor do they establish stability of an untwisted physical brane. In particular, the Lagrangian condition alone is not the special-Lagrangian or stability condition discussed in Chapter IV.6. The next step is to let the permitted endpoint data act on open operators.
+
+\section{Open observables}
+\label{FI-IV-6-observables}
+
+How can a flat connection change protected open states if its curvature vanishes? An open string with both ends on $E$ carries an element of $\operatorname{End}(E)$, the bundle of linear maps from each fiber to itself. Transport conjugates that element. Relative eigenvalues can therefore act nontrivially even when the connection is flat.
+
+A cochain complex has spaces $C^p$, a degree-raising differential $D^p\colon C^p\to C^{p+1}$, and $D^{p+1}D^p=0$. Its degree-$p$ cohomology divides closed operators by exact operators:
+\begin{equation}
+ H^p(C,D)=\frac{\ker(D^p)}{\operatorname{im}(D^{p-1})},\qquad
+ b_p=\dim C^p-\operatorname{rank}D^{p-1}-\operatorname{rank}D^p.
+ \label{FI-IV-6-cohomology}
+\end{equation}
+The second formula holds when the spaces are finite-dimensional, with zero differentials beyond the endpoints. Counting cochains alone counts states removed by the scalar charge.
+
+The elementary open zero modes have a geometric realization. In the uncorrected sector their fermions behave as exterior generators, so the low-lying operator complexes are
+\begin{equation}
+ \begin{aligned}
+ \text{A:}\quad &(\Omega^\bullet(L,\operatorname{End}E),d_E),
+       &&Q_A\ \propto\ d_E,\\
+ \text{B:}\quad &(\Omega^{0,\bullet}(X,\operatorname{End}E),\bar\partial_E),
+       &&Q_B\ \propto\ \bar\partial_E.
+ \end{aligned}
+ \label{FI-IV-6-open-complexes}
+\end{equation}
+These physical identifications come from the twisted boundary theory. Flatness or holomorphic integrability makes the corresponding differential square to zero. We use de Rham self-cohomology in the exact cotangent zero-section sector. Disk effects for a general A brane can change this description.
+
+A local system is a flat vector bundle described by its monodromies. A product cell decomposition of $T^3$ has $\binom{3}{p}$ cells in degree $p$. With the holonomies in eq.~\eqref{FI-IV-6-torus-holonomies}, the full cellular local-system complex is
+\begin{equation}
+ C^p=\operatorname{End}(\mathbb C^2)\otimes\Lambda^p\mathbb C^3,\qquad
+ D=\lambda\sum_{a=1}^3 e_a\wedge T_a,\qquad
+ T_a=\operatorname{Ad}(U_a)-I,\quad \lambda=\frac53.
+ \label{FI-IV-6-cellular}
+\end{equation}
+Here $e_a$ is an ordered degree-one basis for the circle directions, and $\operatorname{Ad}(U)M=UMU^{-1}$. This is a complete cellular complex for the local system, not a truncation of Fourier modes. A common nonzero scale $\lambda$ changes representatives, not cohomology. At $\lambda=0$ it would instead set the differential to zero.
+
+Commuting holonomies give commuting $T_a$. Antisymmetry of the exterior generators then cancels each pair of terms:
+\begin{equation}
+ D^2=\lambda^2\sum_{a<b}e_a\wedge e_b\wedge(T_aT_b-T_bT_a)=0.
+ \label{FI-IV-6-cellular-square}
+\end{equation}
+This checks that cohomology is defined; we must still find it. Let $E_{ij}$ be the matrix with one nonzero entry in position $(i,j)$. Conjugation acts as
+\begin{equation}
+ \operatorname{Ad}(U_1)(E_{11},E_{22},E_{12},E_{21})
+       =(E_{11},E_{22},-E_{12},-E_{21}),\qquad T_2=T_3=0.
+ \label{FI-IV-6-end-characters}
+\end{equation}
+The diagonal subspace has $D=0$. On each off-diagonal subspace $T_1=-2$, hence $D=-\tfrac{10}{3}e_1\wedge$. Interior contraction $\iota_1$ removes $e_1$ with the exterior sign and satisfies an anticommutator identity. It supplies the contracting homotopy
+\begin{equation}
+ \iota_1(e_1\wedge\alpha)+e_1\wedge\iota_1\alpha=\alpha,
+ \qquad h=-\frac3{10}\iota_1,\qquad Dh+hD=I.
+ \label{FI-IV-6-contraction}
+\end{equation}
+For a closed $\alpha$ this gives $\alpha=D(h\alpha)$. Thus every closed off-diagonal cochain is exact, in every degree. The argument proves acyclicity of the complete summands.
+
+The ranks can also be followed degree by degree. On one off-diagonal summand, $e_1\wedge$ maps the scalar to $e_1$, maps $e_2,e_3$ to $e_{12},e_{13}$, and maps $e_{23}$ to $e_{123}$. Its ranks are $(1,2,1)$. There are two such summands, while the two diagonal summands contribute no rank. Therefore
+\begin{equation}
+ (\dim C^0,\dim C^1,\dim C^2,\dim C^3)=(4,12,12,4),\qquad
+ (r_0,r_1,r_2)=(2,4,2).
+ \label{FI-IV-6-torus-ranks}
+\end{equation}
+Substitution in eq.~\eqref{FI-IV-6-cohomology} yields
+\begin{equation}
+ (b_0,b_1,b_2,b_3)=(4-2,\ 12-2-4,\ 12-4-2,\ 4-2)=(2,6,6,2).
+ \label{FI-IV-6-torus-betti}
+\end{equation}
+The surviving algebra of vector spaces is two copies of $\Lambda^\bullet\mathbb C^3$. Figure~\ref{FI-IV-6-fig-torus} separates these summands from the contractible ones. With all holonomies trivial the ranks vanish and the cohomology dimensions become $(4,12,12,4)$.
+
+\begin{figure}[tbp]
+ \centering
+ \input{ch06_open_strings/figures/torus_complex.tex}
+ \caption{The complete cellular $\operatorname{End}(E)$ complex for the selected torus holonomies. Numbers in the upper row are cochain dimensions; arrow labels are ranks, not maps equal to those integers. The lower row gives cohomology dimensions. The two off-diagonal characters have the explicit contraction shown below the row; the two diagonal characters have zero differential.}
+ \label{FI-IV-6-fig-torus}
+\end{figure}
+
+The conjugation inverse matters. Multiplying each holonomy by an arbitrary scalar $c_a\ne0$ leaves its End action unchanged:
+\begin{equation}
+ (c_aU_a)M(c_aU_a)^{-1}=U_aMU_a^{-1}.
+ \label{FI-IV-6-scalar-cancellation}
+\end{equation}
+For a line bundle this makes its self-End local system trivial, however nontrivial its own scalar holonomy. There is a useful sign-sensitive comparison. The involution $U_1=\operatorname{diag}(1,-1)$ obeys $U_1^{-1}=U_1$, so it cannot distinguish $UMU^{-1}$ from the incorrect expression $UMU$. Replace it by $\widehat U_1=iU_1$. Its correct conjugation is unchanged, but
+\begin{equation}
+ \widehat U_1 M\widehat U_1^{-1}=U_1MU_1^{-1},\qquad
+ \widehat U_1M\widehat U_1=-U_1MU_1.
+ \label{FI-IV-6-involution-limit}
+\end{equation}
+In the incorrect expression the diagonal and off-diagonal characters exchange their roles. The total Betti numbers happen to stay the same for this example, while the actual differential and surviving matrix subspaces change. A dimension count with involutive holonomies alone misses that error; scalar cancellation tests the transport law itself.
+
+The B example needs a different complete argument. For the trivial holomorphic line bundle on a flat complex three-torus, expand smooth periodic $(0,q)$ forms into lattice Fourier modes. On a mode labeled by a real lattice covector $k$, $\bar\partial$ acts by exterior multiplication by its associated $(0,1)$ covector $\xi_k$. A nonzero real $k$ has $\xi_k\ne0$. Choose $v_k$ with $\xi_k(v_k)=1$. Then
+\begin{equation}
+ \bar\partial_k=\xi_k\wedge,\qquad
+ (\xi_k\wedge)\iota_{v_k}+\iota_{v_k}(\xi_k\wedge)=I
+       \quad(k\ne0).
+ \label{FI-IV-6-fourier-contraction}
+\end{equation}
+The contraction coefficients grow at most polynomially and can be chosen of size proportional to $1/|k|$, so they preserve the rapid Fourier decay of smooth forms. All nonzero modes are contractible. The zero mode has constant anti-holomorphic exterior generators and zero differential, giving
+\begin{equation}
+ H^{0,q}(T^6,\mathcal O)=\Lambda^q\langle d\bar z^1,d\bar z^2,d\bar z^3\rangle,
+ \qquad (h^{0,0},h^{0,1},h^{0,2},h^{0,3})=(1,3,3,1).
+ \label{FI-IV-6-dolbeault-torus}
+\end{equation}
+Flatness, compactness and the trivial holomorphic bundle enter this argument. A finite collection of modes would not prove the result for the smooth complex. The next section keeps the same differential-first logic but replaces differential forms by a free resolution, making local support visible.
+
+\section{Ext groups as arrows}
+\label{FI-IV-6-ext}
+
+How do we calculate protected extension data for a brane localized at a point? A point does not carry the tangent forms of a space-filling brane, but the ambient directions still affect open extensions. A resolution retains these directions through equations defining the support.
+
+Let $R=\mathbb C[x,y]$. An $R$-module is a vector space with compatible multiplication by polynomials. The point module $M=R/(x,y)$ has $x=y=0$ on every element. A free resolution replaces it by free modules, with all nonzero-degree homology removed. With nonzero basis scales $s_x,s_y$, consider
+\begin{equation}
+ \begin{gathered}
+ 0\longrightarrow P_2=R\xrightarrow{d_2}P_1=R^2
+ \xrightarrow{d_1}P_0=R\longrightarrow M\longrightarrow0,\\
+ d_1=(s_xx,s_yy),\qquad d_2=\binom{-s_yy}{s_xx}.
+ \end{gathered}
+ \label{FI-IV-6-resolution}
+\end{equation}
+The chain degree decreases from $P_2$ to $P_0$. These scales rescale bases; they are not physical couplings. We first verify the complex identity
+\begin{equation}
+ d_1d_2=-s_xs_yxy+s_xs_yyx=0.
+ \label{FI-IV-6-resolution-square}
+\end{equation}
+This identity alone does not give a resolution. Exactness requires every kernel to equal the preceding image.
+
+In $R$, multiplication by $x$ is injective, and multiplication by $y$ remains injective modulo $(x)$ because $R/(x)=\mathbb C[y]$. This is the regular-sequence property in this example. More explicitly, suppose $(f,g)$ lies in $\ker d_1$. Coprimality of $x$ and $y$ forces $x$ to divide $g$. Writing $g=s_xxh$ in the kernel equation gives
+\begin{equation}
+ s_xxf+s_yyg=0
+ \quad\Longrightarrow\quad
+ g=s_xxh,\qquad f=-s_yyh,
+ \qquad \binom f g=d_2h.
+ \label{FI-IV-6-exactness}
+\end{equation}
+Thus $\ker d_1=\operatorname{im}d_2$. The ring is a domain and both scales are nonzero, so $d_2h=0$ implies $h=0$. Finally $\operatorname{im}d_1=(x,y)$, whose quotient is $M$. This proves exactness at every term. Setting a scale to zero would change the ideal and invalidate this resolution.
+
+For another module $N$, $\operatorname{Hom}_R(P_p,N)$ consists of $R$-linear maps. Precomposition with $d$ raises its cochain degree. The Ext groups are defined by the resulting cohomology:
+\begin{equation}
+ C^p_N=\operatorname{Hom}_R(P_p,N),\qquad
+ \delta^p(f)=f\circ d_{p+1},\qquad
+ \operatorname{Ext}^p_R(M,N)=H^p(C_N,\delta).
+ \label{FI-IV-6-ext-definition}
+\end{equation}
+A free resolution permits this definition to compute the derived Hom independently of the chosen free bases. For the point $N=R/(x-a,y-b)$, each copy of $R$ maps to a one-dimensional fiber and polynomial multiplication evaluates at $(a,b)$. Consequently
+\begin{equation}
+ \mathbb C\xrightarrow{\delta^0}\mathbb C^2
+       \xrightarrow{\delta^1}\mathbb C,\qquad
+ \delta^0=\binom{s_xa}{s_yb},\qquad
+ \delta^1=(-s_yb,s_xa).
+ \label{FI-IV-6-hom-point}
+\end{equation}
+The composite is zero before or after evaluation. At coincidence $(a,b)=(0,0)$, both maps vanish and the Ext dimensions are $(1,2,1)$.
+
+For a separated point at least one entry of $\delta^0$ is nonzero. Both differentials then have rank one. The kernel of $\delta^1$ is the line spanned by $(s_xa,s_yb)$, exactly the image of $\delta^0$. Hence
+\begin{equation}
+ \dim\operatorname{Ext}^\bullet_R(M,N)=
+ \begin{cases}
+ (1,2,1),&(a,b)=(0,0),\\
+ (0,0,0),&(a,b)\ne(0,0).
+ \end{cases}
+ \label{FI-IV-6-rank-jump}
+\end{equation}
+The support change removes the local extensions in all degrees, not merely the degree-zero morphism. For $s_x=2,s_y=3$ and $(a,b)=(2,-1)$ the calculation is completely numerical:
+\begin{equation}
+ \begin{gathered}
+ \delta^0=\binom4{-3},\qquad \delta^1=(3,4),\qquad
+ \delta^1\delta^0=12-12=0,\\
+ (b_0,b_1,b_2)=(1-1,2-1-1,1-1)=(0,0,0).
+ \end{gathered}
+ \label{FI-IV-6-separated-example}
+\end{equation}
+Checking only the coincident fiber would miss an incorrect sign in $d_2$, since every differential entry vanishes there. Exactness and the polynomial composition must be established before taking that fiber.
+
+The mathematical Ext calculation is distinct from its physical realization. In the sourced large-radius, $B=0$ calculation with smooth support $i\colon S\hookrightarrow X$ and honest bundle $E$, the demonstrated BRST construction is for identical Chan--Paton gauge fields at both ends. Its self-open strings involve $i_*E$. Define $K_S=\Lambda^{\dim_{\mathbb C}S}T^{*(1,0)}S$, the canonical line bundle of the support. In the source convention, the physical Chan--Paton object is written
+\begin{equation}
+ E_{\mathrm{phys}}=E\otimes\sqrt{K_S^{\vee}},
+ \qquad i_*E\ \text{is the sheaf label}.
+ \label{FI-IV-6-physical-twist}
+\end{equation}
+The square root here need not be an ordinary line bundle. The source uses the canonical $\operatorname{Spin}^{c}$ lift: its local square-root factors can have twisted transition functions, so $E_{\mathrm{phys}}$ need not be an honest bundle even when the sheaf-label bundle $E$ is honest. For a complex support in the stated Calabi--Yau setting, the normal bundle has a $\operatorname{Spin}^{c}$ structure. An ordinary square root is available in the source's Spin case; a merely $\operatorname{Spin}^{c}$ normal bundle does not supply one. This is the anomaly-related meaning of the notation, not a claim that every canonical line bundle has a global square root. We use the source's canonical choice without an additional common line-bundle tensor. Its full anomaly argument is cited, and arbitrary new physical twists require rechecking the premises.
+
+There is also a differential hidden by a naive normal-form count. The tangent-normal sequence and the associated self-Ext spectral sequence have the form
+\begin{equation}
+ \begin{gathered}
+ 0\to TS\to TX|_S\to N_{S/X}\to0,\\
+ E_2^{p,q}=H^p(S,\operatorname{End}E\otimes\Lambda^qN_{S/X})
+ \ \Longrightarrow\ \operatorname{Ext}^{p+q}_X(i_*E,i_*E).
+ \end{gathered}
+ \label{FI-IV-6-spectral-sequence}
+\end{equation}
+A spectral sequence retains successive differentials between these intermediate groups; their direct sum is not generally the answer. For example, a holomorphic normal-valued section can be lifted smoothly to $TX|_S$. Its $\bar\partial$ is tangent-valued, representing the connecting map. The curvature-dependent boundary condition then contracts it to the next form:
+\begin{equation}
+ H^0(S,\operatorname{End}E\otimes N_{S/X})
+ \xrightarrow{\alpha}H^1(S,\operatorname{End}E\otimes TS)
+ \xrightarrow{\beta_{F_E}}H^2(S,\operatorname{End}E),
+ \qquad d_2=\beta_{F_E}\alpha.
+ \label{FI-IV-6-spectral-differential}
+\end{equation}
+Evaluating this map on a specified compact support requires its tangent-normal extension and bundle curvature. The source explains why the extra canonical square-root curvature in eq.~\eqref{FI-IV-6-physical-twist} drops out of this $d_2$. Its explicit physical construction assumes the same endpoint gauge field: different fields can change fermion moding and zero modes. The point-module arithmetic above supplies no proof of that broader physical extension.
+
+Equivariance now adds the endpoint labels missing from an ordinary support. A $G$-equivariant sheaf carries a compatible group action as well as its module structure. At the fixed point of $\mathbb C^n$, let $T=T_0\mathbb C^n$ be the tangent representation and $S_i=\mathcal O_0\otimes R_i$. The point Koszul resolution generalizes the preceding regular-sequence construction. Dualizing its linear generators gives $\operatorname{Ext}^p(\mathcal O_0,\mathcal O_0)=\Lambda^pT$. For a finite group in characteristic zero, averaging over $G$ makes taking invariants exact. Thus
+\begin{equation}
+ \operatorname{Ext}^p_G(S_j,S_i)
+ =\bigl(\operatorname{Hom}(R_j,R_i)\otimes\Lambda^pT\bigr)^G,
+ \qquad T^p_{ij}=\dim\operatorname{Ext}^p_G(S_j,S_i).
+ \label{FI-IV-6-equivariant-ext}
+\end{equation}
+The slots are intentional: the book arrow $i\to j$ counts $T^1_{ij}$. Here $N_i$ is the multiplicity, or Chan--Paton rank, of the object at node $i$. Matrix fields on that arrow have size $N_i$ by $N_j$. Linear coordinate functions transform contragrediently under pullback; they are not silently assigned the tangent weights in this formula.
+
+For $G=\mathbb Z_3$ choose $\omega=e^{2\pi i/3}$, $R_i(g)=\omega^i$, and tangent weights $(1,1,1)$. A wedge of $p$ distinct tangent directions has weight $p$, and $\operatorname{Hom}(R_j,R_i)$ has weight $i-j$. Invariance is the explicit condition
+\begin{equation}
+ i-j+p=0\pmod3,\qquad
+ T^p_{ij}=\binom3p\,\delta_{j,i+p\ ({\rm mod}\,3)}.
+ \label{FI-IV-6-cyclic-selection}
+\end{equation}
+The binomial multiplicity counts which directions enter the wedge. With rows and columns ordered $0,1,2$, all four tables are
+\begin{equation}
+ T^0=T^3=I_3,\qquad
+ T^1=\begin{pmatrix}0&3&0\\0&0&3\\3&0&0\end{pmatrix},\qquad
+ T^2=\begin{pmatrix}0&0&3\\3&0&0\\0&3&0\end{pmatrix}.
+ \label{FI-IV-6-z3-tables}
+\end{equation}
+The degree-one arrows form $0\to1\to2\to0$, with multiplicity three on each link. Degree two reverses them. Figure~\ref{FI-IV-6-fig-ext} shows why this asymmetric example resolves an orientation ambiguity that a symmetric surface graph cannot detect.
+
+\begin{figure}[tbp]
+ \centering
+ \input{ch06_open_strings/figures/ext_arrows.tex}
+ \caption{Two uses of direction. On the left a homological resolution becomes a cohomological Hom complex by precomposition; the direction of the degree change reverses. On the right the $\mathbb C^3/\mathbb Z_3$ degree-one Ext table gives three book arrows on each directed link. The mathematical morphism in $\operatorname{Ext}^1(S_j,S_i)$ has reversed object slots relative to the displayed $i\to j$. Degree-two arrows, not drawn, reverse this cycle.}
+ \label{FI-IV-6-fig-ext}
+\end{figure}
+
+Finally Ext degree and quiver grade serve different purposes. In the selected protected B-brane convention on a CY $n$-fold set $m=n-2$. Only degrees $p=1,\ldots,n-1$ enter the matter-arrow grades. Under proper-support, Ext-finite CY Serre duality,
+\begin{equation}
+ c=p-1,\qquad
+ \operatorname{Ext}^p(E,F)\simeq\operatorname{Ext}^{n-p}(F,E)^*,\qquad
+ c_{\mathrm{partner}}=n-p-1=m-c.
+ \label{FI-IV-6-serre-grade}
+\end{equation}
+The dual space is essential: this is a perfect pairing, not a canonical equality of vectors. For the threefold, $p=1,2$ gives $c=0,1$, while $p=0,3$ stays outside the matter-arrow range. This is the interface to Chapter VII.10. It is not a universal assignment of physical spacetime multiplets from an integer Ext degree. To learn interactions we must next compose actual representatives.
+
+\section{Products and interactions}
+\label{FI-IV-6-products}
+
+Which information is missing from the Ext dimensions? A vector-space count says how many operators survive, but it does not say what happens when they meet. Yoneda multiplication composes extensions. Using a resolution, we can represent it by chain maps and calculate the signs rather than infer them from a proposed quiver interaction.
+
+Return to the unscaled point resolution, $d_1=(x,y)$ and $d_2=(-y,x)^T$. Write its free exterior basis as $1,e_1,e_2,e_{12}$ with $e_{12}=e_1\wedge e_2$ at chain level. A map $I$ lowering the homological degree by one represents a cohomological degree-one endomorphism. Its closure condition is
+\begin{equation}
+ \partial_{\mathrm{End}}I=dI-(-1)^{|I|}Id=dI+Id=0,\qquad |I|=1.
+ \label{FI-IV-6-chain-closure}
+\end{equation}
+Maps differing by an endomorphism coboundary represent the same Ext class. This is the chain-map version of dividing closed operators by exact ones.
+
+The two contractions have the explicit components
+\begin{equation}
+ \begin{aligned}
+ I_1|_{P_1}&=(1,0),& I_1|_{P_2}&=\binom01,\\
+ I_2|_{P_1}&=(0,1),& I_2|_{P_2}&=\binom{-1}0 .
+ \end{aligned}
+ \label{FI-IV-6-chain-maps}
+\end{equation}
+For instance $I_1(e_{12})=e_2$ while $I_2(e_{12})=-e_1$. These signs use the ordered chain basis; changing the top basis requires changing its dual as well. The only nontrivial closure components are maps from $P_2$ to $P_0$:
+\begin{equation}
+ d_1 I_1|_{P_2}+I_1|_{P_1}d_2=y-y=0,\qquad
+ d_1 I_2|_{P_2}+I_2|_{P_1}d_2=-x+x=0.
+ \label{FI-IV-6-chain-check}
+\end{equation}
+Thus both contractions give closed endomorphisms before specializing $x,y$ to the origin.
+
+We use ordinary composition $I_1I_2=I_1\circ I_2$ for the product of these representatives. On the top chain basis,
+\begin{equation}
+ I_1I_2(e_{12})=-1,\qquad I_2I_1(e_{12})=1,\qquad I_1^2=I_2^2=0.
+ \label{FI-IV-6-chain-products}
+\end{equation}
+Let $\epsilon_{12}\colon P_2\to M$ send the ordered top chain basis to $1$. The augmentation $P_0\to M$ therefore sends $I_1I_2$ to $-\epsilon_{12}$. To identify the Yoneda algebra with an exterior algebra on its degree-one classes, the positive top Ext generator is
+\begin{equation}
+ e_1^{\mathrm{Ext}}=[I_1],\qquad e_2^{\mathrm{Ext}}=[I_2],\qquad
+ e_{12}^{\mathrm{Ext}}=-[\epsilon_{12}]
+      =e_1^{\mathrm{Ext}}e_2^{\mathrm{Ext}}.
+ \label{FI-IV-6-top-sign}
+\end{equation}
+This states the top-generator sign explicitly. Below we suppress the superscript on the Ext generators. They are cohomology classes, not the free generators of the original resolution. The result is the exterior Yoneda algebra, with degree-zero unit and no groups above degree two.
+
+Now rescale the cohomology basis, without changing the resolution,
+\begin{equation}
+ (1,A,B,Z)=(1,2e_1,3e_2,5e_{12}),\qquad
+ AB=\frac65Z,\quad BA=-\frac65Z,\quad A^2=B^2=0.
+ \label{FI-IV-6-scaled-products}
+\end{equation}
+The coefficient $6/5$ is the product of the two degree-one scales divided by the top scale. It is not an interaction strength. To include all products, including the unit and zeros, the table is
+\begingroup
+\renewcommand{\arraystretch}{1.6}
+\begin{equation}
+ \begin{array}{c|cccc}
+ \cdot&1&A&B&Z\\ \hline
+ 1&1&A&B&Z\\ \hline
+ A&A&0&\frac65Z&0\\ \hline
+ B&B&-\frac65Z&0&0\\ \hline
+ Z&Z&0&0&0
+ \end{array}
+ \label{FI-IV-6-full-table}
+\end{equation}
+\endgroup
+Rows multiply columns in the displayed algebra order. The vanishing top products follow either from repeated exterior generators or from degree exceeding two. For a collection of distinct branes, composition also requires matching endpoints; a symbol $AB$ by itself does not specify a quiver path.
+
+Binary multiplication still need not determine all open interactions. An $A_\infty$ algebra has multilinear operations $m_k$ of cohomological degree $2-k$, related by identities expressing coherent associativity. Before passing to cohomology $m_1$ is the differential. The arity-three identity relates the associator of $m_2$ to terms involving $m_1$ and $m_3$. In a minimal model $m_1=0$, those terms vanish, so $m_2$ is associative. Minimality leaves room for nonzero higher operations.
+
+A reduced, nonunital example isolates this last point without asserting a brane realization. Take a graded vector space spanned by $u$ in degree one and $v$ in degree two, and define
+\begin{equation}
+ m_1=m_2=0,\qquad m_3(u,u,u)=\lambda v,\qquad
+ \lambda=\frac73,\qquad m_k=0\ (k\ne3).
+ \label{FI-IV-6-toy-higher}
+\end{equation}
+Set $m_3$ to zero whenever any argument is $v$. Its degree is consistent because
+\begin{equation}
+ |m_3(u,u,u)|=|u|+|u|+|u|+(2-3)=3-1=2=|v|.
+ \label{FI-IV-6-toy-degree}
+\end{equation}
+There is an all-input check of the identities, not just a sample of numerical arguments. A nonzero nested term would have to contain two $m_3$ operations, so it can only occur at arity five. The inner operation produces $v$, which kills the outer operation:
+\begin{equation}
+ m_3\bigl(u^{\otimes r},m_3(u,u,u),u^{\otimes(2-r)}\bigr)=0,
+       \qquad r=0,1,2.
+ \label{FI-IV-6-toy-identity}
+\end{equation}
+If an original argument was already $v$, either the inner or outer operation vanishes as well. Every other identity contains a zero operation. Thus the identities hold term by term, independently of their signs. The choice $\lambda=0$ has the same underlying graded vector space and the same $m_2$, but different displayed higher data. This observation does not classify the algebras up to all possible changes of variables, nor distinguish every nonzero $\lambda$ up to isomorphism.
+
+Disk amplitudes are often written with suspended operations of degree $+1$. If $s$ lowers degree by one, the degree translation is
+\begin{equation}
+ r_k=s\,m_k\,(s^{-1})^{\otimes k},\qquad
+ |r_k|=-1+(2-k)+k=1.
+ \label{FI-IV-6-suspension}
+\end{equation}
+This equation fixes degrees; applying it to individual tensor components also needs the Koszul signs of the tensor convention. One cannot copy an unsuspended component into a suspended disk formula using its degree alone. A curved or weak structure may also have an $m_0$ term; the present example has none.
+
+\begin{figure}[H]
+ \centering
+ \input{ch06_open_strings/figures/products_disk.tex}
+ \caption{The explicit binary computation and the additional data for a disk interpretation. On the left, composing $I_2$ then $I_1$ sends the ordered top chain generator to $-1$; the positive exterior top Ext generator is correspondingly $-\epsilon_{12}$. On the right, an oriented disk has a cyclic order of four boundary insertions, with $a_0$ paired against a three-input product. Turning such a product into an amplitude requires a compatible cyclic pairing and boundary sectors. These data are absent from the reduced $u,v$ example.}
+ \label{FI-IV-6-fig-products}
+\end{figure}
+
+Figure~\ref{FI-IV-6-fig-products} separates the product we computed from a disk amplitude. The latter needs cyclic pairing data as well as operations. Ext dimensions forget both multiplication and higher maps; the Yoneda table restores multiplication but does not automatically restore all higher maps. This is why the interaction discussion of Chapter VII.10 and the topological field theories of Volume XVIII need more than an adjacency matrix. The next construction asks which of these categorical structures can be transported between an orbifold and its selected resolution.
+
+\section{The fractional brane interface}
+\label{FI-IV-6-mckay}
+
+Which part of a fractional-brane description survives a change of geometric presentation? Equivariant objects retain labels that the coarse quotient can lose. A suitable derived equivalence then transports Hom groups, shifts and additive classes. We will compute the transported Euler form, while keeping physical stability separate.
+
+For $G=\mathbb Z_2$ acting on $\mathbb C^2$ by $(x,y)\mapsto(-x,-y)$, the two point modules have the same ordinary support and different actions on their generator $\alpha$:
+\begin{equation}
+ S_0=\mathbb C\alpha,\quad g\alpha=\alpha,\qquad
+ S_1=\mathbb C\alpha,\quad g\alpha=-\alpha,\qquad x\alpha=y\alpha=0.
+ \label{FI-IV-6-equivariant-labels}
+\end{equation}
+An equivariant sheaf on $\mathbb C^2$ is equivalently a sheaf on the quotient stack $[\mathbb C^2/G]$; this retains the group action at the fixed point. Passing instead to the coarse quotient takes invariant modules. In this example
+\begin{equation}
+ (S_0)^G=\mathbb C\alpha,\qquad (S_1)^G=0.
+ \label{FI-IV-6-coarse-loss}
+\end{equation}
+There are no nonzero $x\alpha$ or $y\alpha$ with which to form an invariant for $S_1$. A sheaf construction that keeps only the coarse quotient therefore loses the nontrivial fractional label.
+
+To transport the objects, we need a theorem with specified geometry. A bounded derived category $D^b$ consists of bounded complexes of coherent sheaves, with quasi-isomorphisms inverted. A quasi-isomorphism is a map inducing isomorphisms on every cohomology group. Morphisms to shifts recover Ext; an exact equivalence preserves these Hom spaces and the distinguished triangles encoding extensions.
+
+Here is the sourced Bridgeland--King--Reid statement used in this chapter. Let $M$ be a smooth quasiprojective complex variety of dimension $n$, and $G$ a finite group of automorphisms. Assume that its canonical sheaf $\omega_M$ is locally trivial as a $G$-sheaf. Let $Y$ be the component of $G$-Hilb$(M)$ containing the free orbits. The $G$-Hilbert scheme parametrizes $G$-invariant zero-dimensional subschemes whose functions carry the regular representation. With universal family $\mathcal Z\subset Y\times M$ and projections $p\colon\mathcal Z\to Y$, $q\colon\mathcal Z\to M$, the theorem states that
+\begin{equation}
+ \dim\bigl(Y\times_{M/G}Y\bigr)\le n+1
+ \quad\Longrightarrow\quad
+ Y\ \text{is crepant},\qquad
+ \Phi=Rq_*p^*\colon D^b(Y)\xrightarrow{\ \sim\ }D^b_G(M).
+ \label{FI-IV-6-bkr}
+\end{equation}
+The pullback $p^*$ is already exact because the universal family is flat over $Y$. The source's low-dimensional theorem says that for $n\le3$ the dimension condition holds, $G$-Hilb$(M)$ is irreducible and the crepant-resolution and equivalence conclusions follow. These are cited theorems, not consequences of the matrix calculations below. A determinant-one action in dimension four or five by itself supplies neither the missing dimension hypothesis nor a crepant resolution.
+
+Our $M=\mathbb C^2$ example obeys these hypotheses: it is smooth and quasiprojective, and the action preserves the nowhere-zero two-form $dx\wedge dy$. Let $Y=G$-Hilb$(\mathbb C^2)$ and define
+\begin{equation}
+ E_i=\Phi^{-1}(S_i),\qquad
+ \operatorname{Hom}_{D^b(Y)}(E_i,E_j[p])
+ \simeq\operatorname{Hom}_{D^b_G(\mathbb C^2)}(S_i,S_j[p]).
+ \label{FI-IV-6-transport-ext}
+\end{equation}
+We have specified these inverse images by the functor, not identified them with particular shifted line bundles. Making that identification would require an additional calculation with the chosen kernel.
+
+The support condition now matters. Let $\mathcal C_{\rm orb}$ be the bounded equivariant category with cohomology supported at the origin, and set $\mathcal C_Y=\Phi^{-1}(\mathcal C_{\rm orb})$. Origin-supported coherent modules have finite length; their two simple objects are $S_0,S_1$. The inverse images are simple in the transported heart, the abelian category obtained by transporting those modules. They need not be simple coherent sheaves in every geometric heart. The group $K_0$ assigns an additive class to objects, with $[B]=[A]+[C]$ for a distinguished triangle $A\to B\to C\to A[1]$. Thus
+\begin{equation}
+ K_0(\mathcal C_{\rm orb})=\mathbb Z[S_0]\oplus\mathbb Z[S_1],
+ \qquad K_0(\mathcal C_Y)=\mathbb Z[E_0]\oplus\mathbb Z[E_1],
+ \qquad [E[1]]=-[E].
+ \label{FI-IV-6-supported-k}
+\end{equation}
+Finite-length composition series establish the simple-class basis; the last relation follows from the triangle $E\to0\to E[1]$. This is the group of a category with a specified support condition. We do not assert that it injects into unrestricted $K_0(Y)$. Even a point class on affine space can vanish after support is forgotten. Nor does this construction specify physical RR units.
+
+We can compute the Euler form because the proper support makes the Ext groups finite. The tangent weights $(1,-1)$ reduce to $(1,1)$ modulo two. The invariant exterior powers give
+\begin{equation}
+ T^0=T^2=I_2,\qquad
+ T^1=\begin{pmatrix}0&2\\2&0\end{pmatrix},\qquad
+ \chi_{\rm old}=T^0-T^1+T^2
+      =\begin{pmatrix}2&-2\\-2&2\end{pmatrix}.
+ \label{FI-IV-6-a1-euler}
+\end{equation}
+The two tangent directions both change the character, while their top wedge is invariant. Here the tables are symmetric, so the reversed slots used to draw book arrows do not change the Euler matrix with first argument in the row. They could not resolve the direction in the earlier chiral example. The general definition is
+\begin{equation}
+ \chi(E,F)=\sum_p(-1)^p\dim\operatorname{Ext}^p(E,F),\qquad
+ \chi(q,r)=q^T\chi_{\rm old}r=2(q_0-q_1)(r_0-r_1).
+ \label{FI-IV-6-euler-form}
+\end{equation}
+Additivity allows the form to descend to $K_0$. Exact equivalence preserves it because it preserves each Hom-to-shift space, not because rational Chern characters happen to agree.
+
+Let $R=[E_0]+[E_1]$ denote the regular-representation class and $F=[E_1]$. The letter $R$ in the remainder of this section denotes this class, not the polynomial ring. The new basis columns and coordinate rule are
+\begin{equation}
+ B=\begin{pmatrix}1&0\\1&1\end{pmatrix},\qquad
+ \det B=1,\qquad q_{\rm old}=Bq_{\rm new}.
+ \label{FI-IV-6-basis}
+\end{equation}
+Both arguments of a bilinear form change, so its matrix transforms by congruence:
+\begin{equation}
+ \chi_{\rm new}=B^T\chi_{\rm old}B
+ =\begin{pmatrix}1&1\\0&1\end{pmatrix}
+   \begin{pmatrix}0&-2\\0&2\end{pmatrix}
+ =\begin{pmatrix}0&0\\0&2\end{pmatrix}.
+ \label{FI-IV-6-congruence}
+\end{equation}
+The null regular direction was already visible in the differences $q_0-q_1$ in eq.~\eqref{FI-IV-6-euler-form}. Figure~\ref{FI-IV-6-fig-lattice} locates it in the same integral group.
+
+\begin{figure}[tbp]
+ \centering
+ \input{ch06_open_strings/figures/supported_lattice.tex}
+ \caption{A basis change within the transported origin-supported $K_0$. Horizontal and vertical axes give old coordinates in $[E_0],[E_1]$; the blue diagonal vector is the regular class $R=(1,1)$, and the red vertical vector is $F$. The marked point $2R+F$ has old coordinates $(2,3)$. The Euler form vanishes on the regular direction and is $2$ on $(F,F)$. The picture depicts additive categorical classes, with no claim that a basis vector is a stable physical brane at all moduli.}
+ \label{FI-IV-6-fig-lattice}
+\end{figure}
+
+For a numerical check on both arguments take $n_{\rm new}=(2,3)^T$ and $m_{\rm new}=(1,-2)^T$. Their old coordinates and mixed pairing are
+\begin{equation}
+ \begin{gathered}
+ n_{\rm old}=\binom25,\qquad m_{\rm old}=\binom1{-1},\\
+ \chi(n,m)=2(2-5)(1+1)=-12
+        =(2,3)\begin{pmatrix}0&0\\0&2\end{pmatrix}\binom1{-2}.
+ \end{gathered}
+ \label{FI-IV-6-mixed-pairing}
+\end{equation}
+The negative entry in $m$ and the shift sign in eq.~\eqref{FI-IV-6-supported-k} are allowed additive operations. They establish no physical decay. An equivalence supplies no central charge, no choice of physical stability and no stability-preserving path through Kähler moduli. Chapter VI.5 can use the categorical refinement only with that distinction intact; Chapter III.5 supplies the complementary caution about integral charges versus rational characteristic classes.
+
+\section{From open fields to actions}
+\label{FI-IV-6-actions}
+
+When does the protected open complex become a target-space gauge theory? Its degree-one field has the type of a connection, and its differential gives the linearized curvature. To identify a full functional we also need the product and an integration pairing. There is one particularly controlled A geometry in which disk instantons cannot change this route.
+
+Take $X=T^*L$, with $L$ compact and oriented of real dimension three. Choose the exact symplectic form $\omega=d\theta$, with $\theta|_L=0$ on the zero section, and a compatible positive almost-complex structure $I$. Compatibility means that $g(v,w)=\omega(v,Iw)$ is a positive metric. For a smooth map of a compact unpunctured disk with $u(\partial D)\subset L$, Stokes gives
+\begin{equation}
+ \int_Du^*\omega=\int_Dd(u^*\theta)
+       =\int_{\partial D}u^*\theta=0.
+ \label{FI-IV-6-disk-stokes}
+\end{equation}
+Exactness of the ambient symplectic form and vanishing of its primitive on the boundary support are both used. Noncompactness of $X$ by itself implies neither equality.
+
+For an $I$-holomorphic map the area equals the positive energy, with the conventional energy normalization $E(u)=\tfrac12\int_D|du|^2$. In oriented conformal coordinates $(s,t)$, holomorphicity gives $u_t=Iu_s$, so
+\begin{equation}
+ u^*\omega(\partial_s,\partial_t)=\omega(u_s,Iu_s)=|u_s|^2,\qquad
+ \frac12\bigl(|u_s|^2+|u_t|^2\bigr)=|u_s|^2,\qquad
+ E(u)=\int_Du^*\omega.
+ \label{FI-IV-6-disk-energy}
+\end{equation}
+Equations~\eqref{FI-IV-6-disk-stokes} and \eqref{FI-IV-6-disk-energy} force $du=0$. Every such holomorphic disk is constant. Smoothness and the absence of punctures remove additional boundary or asymptotic terms. This proof is geometric; the subsequent identification with a topological string action is a separate sourced physical construction.
+
+In the exact cotangent sector, the degree-one A field is an $\operatorname{End}(E)$-valued one-form on $L$. The degree-one B field on a CY threefold $X$ is an $\operatorname{End}(E)$-valued $(0,1)$ form. For B require an integrable reference bundle and a closed nowhere-zero holomorphic three-form $\Omega$. Around these reference connections the field and curvature types are
+\begin{equation}
+ \begin{aligned}
+ \text{A:}\quad&A\in\Omega^1(L,\operatorname{End}E),&
+ F_A&=dA+A\wedge A,\\
+ \text{B:}\quad&A\in\Omega^{0,1}(X,\operatorname{End}E),&
+ F_A^{0,2}&=\bar\partial_E A+A\wedge A .
+ \end{aligned}
+ \label{FI-IV-6-fields}
+\end{equation}
+In the A row we use a flat reference and write its differential locally as $d$; globally it is the corresponding covariant differential. In the B row $D=\bar\partial_E$ satisfies $D^2=0$ before the perturbation $A$ is added. The connection forms are complex matrix-valued forms in this calculation; no unmentioned Hermiticity convention is imposed.
+
+The sourced classical topological open-string reductions yield Chern--Simons theory and holomorphic Chern--Simons theory respectively. Their common relative coefficients can be written as
+\begin{equation}
+ \begin{aligned}
+ S_A&=\kappa_A\int_L\operatorname{Tr}
+          \left(\frac12A\wedge dA+\frac13A\wedge A\wedge A\right),\\
+ S_B&=\kappa_B\int_X\Omega\wedge\operatorname{Tr}
+          \left(\frac12A\wedge\bar\partial_E A+
+                         \frac13A\wedge A\wedge A\right).
+ \end{aligned}
+ \label{FI-IV-6-functionals}
+\end{equation}
+The trace is the fundamental matrix trace. Topological metric independence and the absence of nonconstant disks control the cited A reduction in this sector. We do not derive the entire string-field construction from the cohomology dimensions. In B the scale of $\Omega$ is arbitrary nonzero holomorphic data; it is not a unit-comass normalization from a calibration problem.
+
+To match the book's bare CS level, compare coefficients directly:
+\begin{equation}
+ S_A=\frac{k}{4\pi}\int_L\operatorname{Tr}
+       \left(A\wedge dA+\frac23A\wedge A\wedge A\right),
+ \qquad \kappa_A=\frac{k}{2\pi}.
+ \label{FI-IV-6-level}
+\end{equation}
+The source's displayed relative action has $\kappa_A=1$ before an overall coupling. The hCS coefficient $\kappa_B$ remains unspecified; this argument assigns it neither an integer level nor a relation to $g_s$. Global quantum CS level shifts, framing and gauge fixing belong to Volume XVIII.
+
+We can nevertheless derive the classical variation completely. Let $D$ denote the appropriate reference differential, let juxtaposition mean wedge product with matrix multiplication, and assume either a compact target without boundary or compactly supported variations that remove the integration-by-parts term. In B also use $d\Omega=0$. The graded Leibniz rule for the quadratic term gives
+\begin{equation}
+ D(A\,\delta A)=(DA)\,\delta A-A\,D\delta A,\qquad
+ \int\operatorname{Tr}(A\,D\delta A)
+    =\int\operatorname{Tr}((DA)\,\delta A).
+ \label{FI-IV-6-quadratic-ibp}
+\end{equation}
+Here and in the next two equations the integral includes $\Omega\wedge$ in the B case. Moving the degree-two form $DA$ past $\delta A$ has sign $(-1)^{2\cdot1}=+1$, so the two quadratic variations agree.
+
+For the cubic term, graded cyclicity produces no sign on moving a degree-one factor past the other two. The three varied terms are equal:
+\begin{equation}
+ \begin{aligned}
+ \delta\operatorname{Tr}(A^3)
+ &=\operatorname{Tr}(\delta A\,A^2+A\,\delta A\,A+A^2\delta A)\\
+ &=3\operatorname{Tr}(\delta A\,A^2).
+ \end{aligned}
+ \label{FI-IV-6-cubic-variation}
+\end{equation}
+Combining the factors $1/2$ and $1/3$ with these multiplicities yields
+\begin{equation}
+ \delta S=\kappa\int\operatorname{Tr}\bigl(\delta A(DA+A^2)\bigr),
+ \qquad DA+A^2=0.
+ \label{FI-IV-6-action-variation}
+\end{equation}
+Thus CS gives a flat connection on $L$, while hCS gives a holomorphic structure on the reference smooth bundle. These are the nonlinear versions of the boundary conditions of Section~\ref{FI-IV-6-boundaries}. Figure~\ref{FI-IV-6-fig-actions} summarizes the types and assumptions in the two routes.
+
+\begin{figure}[tbp]
+ \centering
+ \input{ch06_open_strings/figures/action_routes.tex}
+ \caption{The degree-one field in each open complex has the type of a connection. The product makes the nonlinear curvature, and the integration pairing produces CS or hCS. The upper row uses the exact cotangent zero-section sector with flat reference; the lower uses a CY threefold, a closed holomorphic volume form and an integrable reference bundle. The equations on the right are classical critical-point equations, not a full physical spectrum.}
+ \label{FI-IV-6-fig-actions}
+\end{figure}
+
+Constant components already show why the product is necessary. In a local complex threefold chart write $A=\sum_i A_i\,d\bar z^i$. With $i<j$ ordering, there is no extra $1/2$ in
+\begin{equation}
+ F_A^{0,2}=\sum_{i<j}
+ \bigl(\partial_{\bar i}A_j-\partial_{\bar j}A_i+[A_i,A_j]\bigr)
+                   d\bar z^i\wedge d\bar z^j .
+ \label{FI-IV-6-local-curvature}
+\end{equation}
+If all $A_i$ commute, constancy makes this zero. Choose instead the constant nonabelian matrices
+\begin{equation}
+ A_1=\begin{pmatrix}0&2\\0&0\end{pmatrix},\qquad
+ A_2=\begin{pmatrix}0&0\\3&0\end{pmatrix},\qquad
+ A_3=\begin{pmatrix}5&0\\0&-5\end{pmatrix}.
+ \label{FI-IV-6-constant-field}
+\end{equation}
+The derivative part vanishes, but the products do not. The elementary identity $E_{ij}E_{kl}=\delta_{jk}E_{il}$ gives
+\begin{equation}
+ \begin{aligned}
+ A_1A_2&=6E_{11},& A_2A_1&=6E_{22},\\
+ A_1A_3&=-10E_{12},& A_3A_1&=10E_{12},\\
+ A_2A_3&=15E_{21},& A_3A_2&=-15E_{21}.
+ \end{aligned}
+ \label{FI-IV-6-matrix-products}
+\end{equation}
+All three independent curvature components therefore are
+\begin{equation}
+ F_{12}=\begin{pmatrix}6&0\\0&-6\end{pmatrix},\qquad
+ F_{13}=\begin{pmatrix}0&-20\\0&0\end{pmatrix},\qquad
+ F_{23}=\begin{pmatrix}0&0\\30&0\end{pmatrix}.
+ \label{FI-IV-6-curvature-result}
+\end{equation}
+This field is off shell and does not define an integrable holomorphic structure. Constancy has removed derivatives, not nonabelian curvature.
+
+The cubic term tests the same ordering. The coefficient of
+$d\bar z^1\wedge d\bar z^2\wedge d\bar z^3$ is the alternating sum of six matrix traces. Cyclicity groups three positive and three negative terms:
+\begin{equation}
+ \begin{aligned}
+ [\operatorname{Tr}(A^3)]_{123}
+ &=3\operatorname{Tr}(A_1A_2A_3-A_1A_3A_2)\\
+ &=3\operatorname{Tr}(A_1[A_2,A_3])
+   =3\operatorname{Tr}(60E_{11})=180 .
+ \end{aligned}
+ \label{FI-IV-6-cubic-result}
+\end{equation}
+Equivalently $\operatorname{Tr}(A_1A_2A_3)=30$ and
+$\operatorname{Tr}(A_1A_3A_2)=-30$, giving $3(30-(-30))$.
+For the constant cubic integrand its coefficient in $S_B/\kappa_B$ is therefore $60$, before the holomorphic volume factor and integration. No global off-shell action is assigned to an arbitrary local chart.
+
+This calculation reaches the field-theory interface needed by Volume XVIII. It establishes the stated variation and local components; the topological string reduction remains a sourced physical input. A complete physical open-string theory, all-background open/closed decoupling and nonperturbative quantum hCS do not follow from it.
+
+\section{From categorical data to a physical spectrum}
+\label{FI-IV-6-physical-route}
+
+The worked examples leave a concrete interpretive question: what must be added before an Ext table becomes a physical BPS spectrum? First specify the background, support, bundles and anomaly conditions under which the protected boundary calculation applies. The smooth-support source used here demonstrates its corrected Ext spectral sequence for identical endpoint gauge fields at large radius and $B=0$. Changing those conditions is a new physical problem, even if a mathematical Ext group can still be written.
+
+Next select the heart and the stability or central-charge data appropriate to that background. In the McKay example the transported origin-supported heart makes $E_0,E_1$ simple, and their $K_0$ classes span a rank-two group. The calculation of $-12$ is an Euler pairing in that group. It does not decide which classes have stable representatives. For example, replacing a class by its negative can be achieved by a categorical shift, but a physical conclusion needs its grade and stability interpreted along a specified path. The BKR functor alone provides no such path in Kähler moduli.
+
+Then supply the physical GSO projection and the relation between the protected degree and spacetime states. In our chiral example degree one gives grade zero in a chosen quiver convention; this fact by itself does not identify a universal matter multiplet. Finally determine the interactions. The exterior table explicitly fixes the binary product, while the reduced $u,v$ example demonstrates information in a higher product that the binary table omits. To extract physical disk amplitudes one also needs boundary sectors and the cyclic pairing.
+
+There is a parallel route for deciding where A-model disks can return. In the cotangent example Stokes used a global primitive whose restriction to the support vanished, and positivity converted zero area into a constant map. For a general Lagrangian, being Lagrangian only annihilates the pullback of the two-form on the support. It does not set the integral of that two-form over a disk to zero. There may be no global primitive, or its restriction may have a nonzero boundary period; punctures or asymptotic ends also require their own boundary terms. Positive-area disks can then contribute to the open operations or obstruct an uncorrected cohomology description. The ordinary de Rham count must be reconsidered in that setting.
+
+This gives a worked reasoning route for the written exercise below: start from the stated differential and its physical premises, locate the missing stability and spacetime data, and test precisely the geometric hypotheses that suppressed disks. The mathematical theorems quoted in this chapter transport categorical structures under their hypotheses. They do not supply the additional physical choices.
+
+\section{Exercises}
+\label{FI-IV-6-exercises}
+
+The six numerical tasks below use the conventions and exact quantities worked in the chapter. The accompanying public questions specify the JSON submission structure; the numerical checks concern those quantities only. Explanations requested in each task, and the final written exercise, require written reasoning.
+
+\begin{enumerate}
+ \item On $T^3\subset T^*T^3$ use the flat rank-two bundle
+ $U_1=\operatorname{diag}(1,-1)$, $U_2=U_3=I$ and
+ $D=\frac53\sum_a e_a\wedge(\operatorname{Ad}(U_a)-I)$ on
+ $C^p=\operatorname{End}(\mathbb C^2)\otimes\Lambda^p\mathbb C^3$.
+ Find the ranks of $D^0,D^1,D^2$ and all four cohomology dimensions.
+ Show the contracting homotopy on each nontrivial character.
+ Explain separately why scalar line-bundle holonomy cancels in its own End system and why replacing an inverse by the original holonomy is not detected by involutions alone.
+
+ \item Resolve $\mathbb C[x,y]/(x,y)$ with
+ $d_1=(2x,3y)$ and $d_2=(-3y,2x)^T$.
+ Prove exactness before evaluating at a point. Apply Hom into the point
+ $(a,b)=(2,-1)$ and give both differentials, the three separated-point
+ Ext dimensions and the three coincident-point Ext dimensions.
+ Explain why setting one generator scale to zero destroys the premise.
+
+ \item For $\mathbb C^3/\mathbb Z_3$ use tangent weights $(1,1,1)$,
+ $\omega=e^{2\pi i/3}$ and $S_i=\mathcal O_0\otimes R_i$, with
+ $R_i(g)=\omega^i$. Compute every matrix
+ $T^p_{ij}=\dim\operatorname{Ext}^p(S_j,S_i)$ for $p=0,1,2,3$
+ in label order $0,1,2$. Give the grades for Ext degrees one and two.
+ Draw the degree-one arrows and explain which part of this calculation
+ fixes their direction.
+
+ \item For the point Yoneda algebra use the ordered basis
+ $1,A=2e_1,B=3e_2,Z=5e_1e_2$.
+ Give the coefficients of $Z$ in $AB,BA,A^2,B^2$.
+ Recover the top-generator sign by composing the contraction chain maps.
+ In the separate reduced algebra with $|u|=1$, $|v|=2$,
+ $m_1=m_2=0$ and $m_3(u,u,u)=\frac73v$, give the output degree.
+ Explain why its identities hold and why this alone supplies no physical
+ superpotential.
+
+ \item For $\mathbb C^2/\mathbb Z_2$ with tangent weights $(1,-1)$,
+ let $E_i=\Phi^{-1}(S_i)$ for the specified BKR equivalence.
+ Work in the transported origin-supported $K_0$, with
+ $R=[E_0]+[E_1]$, $F=[E_1]$.
+ Find the old and new Euler matrices, the old coordinates of
+ $n_{\rm new}=(2,3)^T$, and its pairing with
+ $m_{\rm new}=(1,-2)^T$.
+ Explain why a change of integral basis does not establish physical decay
+ or stability, and why unrestricted $K_0(Y)$ is a different question.
+
+ \item For constant components
+ $A_1=2E_{12}$, $A_2=3E_{21}$, $A_3=\operatorname{diag}(5,-5)$,
+ compute $F_{12},F_{13},F_{23}$ and the coefficient of
+ $d\bar z^1\wedge d\bar z^2\wedge d\bar z^3$ in $\operatorname{Tr}(A^3)$.
+ Use $i<j$ curvature coefficients with no additional $1/2$.
+ State in written work whether this field defines a holomorphic
+ structure and which term prevents it.
+
+ \item Give a written route from categorical data to a proposed physical
+ BPS spectrum. Identify the chosen heart, stability and central charge,
+ background and anomaly conditions, GSO and spacetime interpretation,
+ and interaction data. Contrast the BKR equivalence with an actual
+ stability-preserving path in Kähler moduli. Reconstruct the exact
+ cotangent Stokes and positive-energy argument and state which
+ hypotheses fail for a general Lagrangian, allowing disks to re-enter.
+ This is a written exercise with no automated scientific acceptance.
+\end{enumerate}
+
+\section{Take-home message}
+\label{FI-IV-6-takehome}
+
+\begin{keybox}{Take-home message of this chapter}
+Boundary conditions select an open complex; cohomology, products and higher operations retain progressively more of its protected information. Relative torus holonomy removes the off-diagonal cohomology through an explicit contraction. A point resolution gives Ext and fixes the directed cyclic quiver only after its object slots are declared. Chain maps determine the signed Yoneda product. The selected McKay theorem transports a supported integral Euler form, not physical stability. In the exact cotangent and CY threefold settings, degree-one fields give CS and hCS with the stated classical equations. Background, anomaly, stability and spacetime data remain necessary when this protected information is used to infer a physical spectrum.
+\end{keybox}
+
+\section*{Status and sources}
+\addcontentsline{toc}{section}{Status and sources}
+\markboth{Status and sources}{Status and sources}
+
+All PDF locators below count physical pages from one. The exact source editions are Witten, hep-th/9207094v2; Katz--Sharpe, hep-th/0208104v4; Katz--Pantev--Sharpe, hep-th/0212218v3; Closset et al., 1811.07016v1; Herbst et al., hep-th/0402110v2; and Bridgeland--King--Reid, math/9908027v2. The last uses the 27-page arXiv original, not a repository cover version. Mathematical computations and cited mathematical theorems carry \ec{MATH}; the physical boundary and topological-string identifications carry \ec{WS-T}. The metric, twists, orbifolds, calibration, quivers and Chern--Simons conventions are stated above. No untwisted universal spectrum, stability-preserving equivalence, new duality transfer or decoupling limit is inferred.
+
+\noindent\textcolor{RoyalBlue}{\textsf{\S\ref{FI-IV-6-boundaries}.}}
+The elementary Lagrangian support, flat A connection and improved holomorphic B connection are distinct worldsheet inputs \ec{WS-T} from
+\textcite[PDF pp.~16, 18--19, secs.~3.1--3.2, eqs.~(3.11)--(3.14)]{FI_IV_06_Witten:1992fb}.
+The coordinate metric and pullback are direct \ec{MATH} calculations in eqs.~\eqref{FI-IV-6-metric}--\eqref{FI-IV-6-complex-line}. Witten's elementary boundary choices do not classify all A/B boundaries. Their quantum consistency and the physical background are premises. Our $J=i g\,dz\wedge d\bar z$ is the book convention; the source's symplectic-form notation is not silently imported.
+
+\noindent\textcolor{RoyalBlue}{\textsf{\S\ref{FI-IV-6-observables}.}}
+The open de Rham and Dolbeault realizations are \ec{WS-T} inputs from
+\textcite[PDF pp.~22--23, eqs.~(3.20)--(3.24)]{FI_IV_06_Witten:1992fb}.
+The complete cellular contraction and torus Betti numbers, and the smooth Fourier contraction for the trivial B line on a flat complex three-torus, are \ec{MATH}. Their arguments are eqs.~\eqref{FI-IV-6-cellular}--\eqref{FI-IV-6-dolbeault-torus}, not finite-mode proofs of a general bundle theorem. Source text extraction can lose overbars: the type $(0,q)$ and source field content specify $\bar\partial$. The A self-cohomology is used only in the uncorrected/exact sector. Scalar conjugation cancellation in eqs.~\eqref{FI-IV-6-scalar-cancellation}--\eqref{FI-IV-6-involution-limit} records a real limitation of involution-only controls: replacing $U^{-1}$ by $U$ survives those controls, whereas scalar invariance detects it. The admitted helper uses the inverse correctly. No exhaustive mutation claim is made.
+
+\noindent\textcolor{RoyalBlue}{\textsf{\S\ref{FI-IV-6-ext}.}}
+The physical Ext realization is \ec{WS-T} with the large-radius, $B=0$, smooth-support and honest-bundle hypotheses of
+\textcite[PDF pp.~7--11, secs.~2.1--2.2.2, and pp.~23--26, sec.~3.4.3]{FI_IV_06_Katz:2002gh}.
+In particular pp.~24--26 restrict the demonstrated BRST spectral-sequence construction to identical Chan--Paton gauge fields at both ends. Pages~10--11, sec.~2.2.2, explain the anomaly and canonical $\operatorname{Spin}^{c}$ lift: the physical object $E\otimes\sqrt{K_S^\vee}$ can be twisted even though $E$ is honest. The ordinary-root case requires the stronger Spin condition stated there. Page~26 fixes the dual in the square root and explains why its additional curvature drops out of $d_2$. The broader distinct-field realization is left to future work there.
+\textcite[PDF p.~13]{FI_IV_06_Katz:2002jh} likewise states $E=F$ for its explicit realization and labels the wider statement a conjecture. These restrictions are retained in eqs.~\eqref{FI-IV-6-physical-twist}--\eqref{FI-IV-6-spectral-differential}; our point calculation does not establish arbitrary intersecting-brane matter.
+
+The exactness and separated-point calculation and finite cyclic invariant tables are \ec{MATH}. The orbifold source examples are
+\textcite[PDF pp.~14--17, secs.~3.2--3.3.2]{FI_IV_06_Katz:2002jh}.
+The protected arrow slots and degree translation are \ec{WS-T}, using
+\textcite[PDF pp.~18--19, eqs.~(2.33)--(2.37), especially footnote~13]{FI_IV_06_Closset:2018axq}.
+The proper-supported, Ext-finite CY Serre pairing and resulting $c\leftrightarrow m-c$ are \ec{MATH}, with the theorem cited rather than proved here. The source's PDF p.~6, eq.~(1.11), writes a Serre relation without the explicit vector-space dual; eq.~\eqref{FI-IV-6-serre-grade} includes that dual and the support conditions. Neither the abbreviated source notation nor equal dimensions define a canonical vector identification.
+\textcite[PDF p.~6]{FI_IV_06_Katz:2002gh} and
+\textcite[PDF p.~16]{FI_IV_06_Katz:2002jh} explicitly warn that Ext degree need not universally determine low-energy matter type.
+
+\noindent\textcolor{RoyalBlue}{\textsf{\S\ref{FI-IV-6-products}.}}
+The point Yoneda table and sparse reduced higher algebra are \ec{MATH} calculations, including the chain representatives and positive top-generator sign in eqs.~\eqref{FI-IV-6-chain-maps}--\eqref{FI-IV-6-top-sign}. The chain-map/Ext/minimal-model framework is sourced to
+\textcite[PDF pp.~16--17, eqs.~(2.26)--(2.31)]{FI_IV_06_Closset:2018axq}.
+Its general sentence calling $m_2$ associative on PDF p.~16 is read together with the next-line minimality assumption. In a nonminimal $A_\infty$ algebra $m_2$ is associative only up to the $m_1,m_3$ terms. Suspended degree-one operations, minimal versus weak structures and cyclic amplitudes follow
+\textcite[PDF pp.~28--30, eqs.~(71)--(76) and surrounding discussion]{FI_IV_06_Herbst:2004jp}.
+The reduced nonunital example supplies no cyclic pairing, physical brane realization or superpotential. The degree translation alone does not import source tensor signs.
+
+\noindent\textcolor{RoyalBlue}{\textsf{\S\ref{FI-IV-6-mckay}.}}
+The equivalence is the cited \ec{MATH} result of
+\textcite[PDF pp.~3--4, theorems~1.1--1.2; p.~5 for shifts and derived Hom]{FI_IV_06_Bridgeland:2001xf}.
+The smooth quasiprojective, finite-action, locally $G$-trivial canonical-sheaf and fiber-product hypotheses appear adjacent to its use. The theorem is not proved by our arithmetic and is not extended to arbitrary higher-dimensional determinant-one quotients. The supported $K_0$, Euler form and integral change of basis are \ec{MATH} under the specified equivalence and support condition. No injection into unrestricted $K_0(Y)$ or normalized RR lattice is asserted.
+The coarse-quotient loss of a fractional label is the example of
+\textcite[PDF p.~14]{FI_IV_06_Katz:2002jh}; the source's PDF p.~33 expressly disclaims a physical flow with Kähler moduli.
+The stability dependence of fractional collections is also explicit in
+\textcite[PDF p.~16, footnote~11]{FI_IV_06_Closset:2018axq}.
+
+\noindent\textcolor{RoyalBlue}{\textsf{\S\ref{FI-IV-6-actions}.}}
+Exact-disk constancy is \ec{MATH}, with Stokes and positive energy derived in eqs.~\eqref{FI-IV-6-disk-stokes}--\eqref{FI-IV-6-disk-energy}; compare
+\textcite[PDF pp.~27--28, eqs.~(4.3)--(4.7)]{FI_IV_06_Witten:1992fb}.
+The classical perturbative topological A/CS and space-filling B/hCS identifications are \ec{WS-T} inputs from the same source, PDF pp.~29--30, eqs.~(4.8)--(4.9), and pp.~48--49, eqs.~(4.51)--(4.52), respectively. Equation~(4.52) leaves the overall coefficient undetermined. The fundamental trace and bare $k$ are as defined above; no effective-level or $g_s$ relation is supplied. The functional variation and all local nonabelian components and cubic coefficient are \ec{MATH}. These computations require the stated integrable/flat reference and vanishing boundary terms.
+
+\noindent\textcolor{RoyalBlue}{\textsf{\S\ref{FI-IV-6-physical-route} and exercises.}}
+The interpretation route retains the cited physical and theorem premises above. General A-target disk corrections are discussed by
+\textcite[PDF p.~48, eq.~(4.50)]{FI_IV_06_Witten:1992fb}.
+Exercises~1--6 ask for ranks, cohomology dimensions, differentials, degree tables, product coefficients, Euler and coordinate data, and curvature components. Exercise~7 asks for written reasoning. These calculations do not prove the BKR equivalence, Serre duality, general Dolbeault results or the physical premises. Mutation, n-ality and full topological field-theory constructions require additional input.
+
+\printbibliography[heading=subbibliography]

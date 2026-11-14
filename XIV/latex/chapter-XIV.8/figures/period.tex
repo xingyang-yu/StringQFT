@@ -1,0 +1,23 @@
+\begin{tikzpicture}[x=4.1cm,y=0.072cm,>=Latex]
+ \draw[->] (0,0)--(0,37) node[above, font=\small] {$W$};
+ \draw[->] (0,0)--(1.01,0) node[right, font=\small] {$z=\bar z$};
+ \draw[thick,RoyalBlue,domain=0:0.9,samples=50] plot (\x,{16*\x*\x});
+ \draw[thick,BrickRed,dashed] (0,32)--(0.9,32);
+ \draw[densely dotted] (0.25,0)--(0.25,34);
+ \node[font=\small, RoyalBlue,anchor=west] at (0.91,13) {$W_+$};
+ \node[font=\small, BrickRed,anchor=west] at (0.91,32) {$W_-$};
+ \node[font=\scriptsize,anchor=east] at (0,32) {$32$};
+ \node[font=\scriptsize,anchor=north] at (0.25,0) {$1/4$};
+ \begin{scope}[xshift=5.7cm]
+  \draw[->] (0,0)--(0,57) node[above,font=\small] {$D_z W$};
+  \draw[->] (0,0)--(1.01,0) node[right,font=\small] {$z=\bar z$};
+  \draw[thick,RoyalBlue,domain=0:0.9,samples=50] plot (\x,{64*\x/(2-\x*\x)});
+  \draw[BrickRed,dashed,line width=0.9pt,domain=0:0.9,samples=50] plot (\x,{64*\x/(2-\x*\x)});
+  \draw[densely dotted] (0.25,0)--(0.25,53);
+  \fill[RoyalBlue] (0.25,{256/31}) circle[radius=1.5pt];
+  \draw[BrickRed,dashed,thick] (0,0)--(0.9,0);
+  \node[font=\small,anchor=west] at (0.91,48) {$D_z W_\pm$};
+  \node[font=\small,BrickRed,anchor=west] at (0.54,8) {$\partial_zW_-=0$};
+  \node[font=\scriptsize,anchor=north] at (0.25,0) {$1/4$};
+ \end{scope}
+\end{tikzpicture}

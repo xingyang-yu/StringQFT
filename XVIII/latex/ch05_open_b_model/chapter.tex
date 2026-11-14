@@ -1,0 +1,433 @@
+\chapter{Open B-model and holomorphic Chern--Simons theory}
+\label{ch:XII5}
+An open string has two ways to reveal the geometry of its boundary condition. Its states describe infinitesimal changes of that boundary. Its disk interactions decide which changes can coexist. In the B-model these become a particularly concrete pair of objects: a Dolbeault complex and a holomorphic gauge action. The first counts possible infinitesimal deformations of a bundle. The second imposes their nonlinear compatibility.
+
+We will construct this action and follow one deformation far enough to see the difference. On a compact complex three-torus, two individually allowed matrix modes have a nonzero commutator. Their sum is a BRST state, but its square is a nontrivial cohomology class. It cannot be continued to a solution even at second order. A cubic disk coupling measures precisely this obstruction. This gives a reason to retain interactions after identifying the state space.
+
+The reader needs complex forms, matrix gauge transformations, and the B twist recalled in Volume~V, Chapter~1. Volume~V, Chapter~6 supplies the open-string and bundle interpretation; Chapter~1 of this volume explains the passage from string products to a target action. We recall the necessary signs here. Throughout, $X$ is a smooth compact Kähler complex threefold without boundary, with a chosen nowhere-vanishing holomorphic three-form $\Omega$. The bundle $E$ is holomorphic and has finite rank. A local or noncompact use of the action requires compact support or specified falloff. We work in the classical perturbative open topological sector. The BRST-compatible boundary interaction, measure, sewing and large-metric reduction are the physical ingredients of the construction.
+
+\section{Boundary symmetry selects a holomorphic bundle}
+\label{sec:XII5-boundary}
+What target geometry can a space-filling B boundary carry? Recall why the twist is useful. We use the ordinary zero-center geometric B sector, with $Z=\widetilde Z=0$ for the worldsheet central charges. The scalar B charge obeys $Q_B^2=Z$, so this restriction is required before taking BRST cohomology. A scalar fermionic charge $Q$ survives on the worldsheet, so its cohomology can describe states without choosing a spatial polarization. The B fermions include a scalar $\eta^{\bar\imath}$, a scalar $\theta_i$, and a worldsheet one-form $\rho^i$. For a free space-filling boundary, the full boundary conditions are
+\begin{equation}
+ \partial_n\Phi=0,\qquad \theta_i|_{\partial\Sigma}=0,
+ \qquad \iota_{\partial\Sigma}^{*}(*\rho^i)=0.
+ \label{eq:XII5-free}
+\end{equation}
+Here $n$ is the outward normal, $*$ is the worldsheet Hodge operator, and $\iota_{\partial\Sigma}$ is the boundary inclusion. The last condition removes the normal component of $\rho$, rather than its tangential component. It is part of the free boundary, alongside the Neumann condition on the map $\Phi$.
+
+A boundary also transports a Chan--Paton vector in $E$. Ordinary connection holonomy alone has the wrong BRST variation: it would constrain both the $(0,2)$ and $(1,1)$ curvature components. The B boundary instead uses an improved holonomy with a curvature-dependent fermion coupling. The improvement cancels the unwanted mixed-curvature variation. Its surviving background requirement is
+\begin{equation}
+ F_E^{0,2}=0,\qquad D=\bar\partial_E,\qquad D^2=0.
+ \label{eq:XII5-background}
+\end{equation}
+This is holomorphic integrability. A holomorphic bundle can have nonzero $(1,1)$ curvature; it need not be a flat connection. The improvement and the boundary conditions in \eqref{eq:XII5-free} are supplied by the worldsheet construction. The algebra below uses them, rather than deriving them from target gauge invariance.
+
+The surviving scalar fermions give an efficient representation of boundary states. In a holomorphic coordinate patch and holomorphic bundle frame, choose the source-local normalization
+\begin{equation}
+ Qz^i=0,\qquad [Q,\bar z^{\bar\imath}]=-\eta^{\bar\imath},
+ \qquad Q\eta^{\bar\imath}=0,\qquad
+ \eta^{\bar\imath}\longleftrightarrow-d\bar z^{\bar\imath}.
+ \label{eq:XII5-eta}
+\end{equation}
+Thus, for a matrix-valued scalar $f$, the two minus signs give
+\begin{equation}
+ Qf=-\eta^{\bar\imath}\partial_{\bar\imath}f
+ \longleftrightarrow d\bar z^{\bar\imath}\partial_{\bar\imath}f=\bar\partial f.
+\end{equation}
+The same map acts on coefficients with fermions. For example, a degree-one state $u_{\bar\jmath}\eta^{\bar\jmath}$ represents $-u_{\bar\jmath}d\bar z^{\bar\jmath}$. Its variation is
+\begin{equation}
+ Q(u_{\bar\jmath}\eta^{\bar\jmath})
+ =-(\partial_{\bar\imath}u_{\bar\jmath})\eta^{\bar\imath}\eta^{\bar\jmath}
+ \longleftrightarrow-\tfrac12(\partial_{\bar\imath}u_{\bar\jmath}
+ -\partial_{\bar\jmath}u_{\bar\imath})d\bar z^{\bar\imath}d\bar z^{\bar\jmath}.
+\end{equation}
+This is exactly the Dolbeault derivative of the represented one-form. The factor $1/2$ in the unrestricted double sum disappears if the expansion is over ordered pairs $i<j$.
+
+Covariantizing this local calculation gives the off-shell complex and its states:
+\begin{equation}
+ \mathcal B=\Omega^{0,*}(X,\operatorname{End}E),\qquad
+ Q=D,\qquad \mathcal H^q=H^{0,q}(X,\operatorname{End}E),\quad 0\le q\le3.
+ \label{eq:XII5-complex}
+\end{equation}
+In addition to the zero-center worldsheet premise, nilpotence in this bundle realization uses the integrable reference background. Scalar spin alone supplies neither condition. The degree $q$ is the topological form degree used in this chapter; it is not a universal identification with every reparametrization ghost convention.
+
+\begin{figure}[htbp]\centering\input{figures/boundary.tex}
+\caption{A strip with free space-filling B boundaries. The map is Neumann, $\theta$ vanishes, and the boundary pullback of $*\rho$ vanishes on both edges. The surviving scalar $\eta$ labels antiholomorphic form directions. The arrow represents the low-mode identification of the boundary complex, with the improved holonomy and BRST-compatible measure understood.}\label{fig:XII5-boundary}
+\end{figure}
+
+A state and a field have different jobs here. The classical deformation field is an arbitrary $a\in\mathcal B^1$ before imposing equations. Only at first order about the background does its equation reduce to $Da=0$, and only after quotienting by $D\epsilon$ does it define a class in $\mathcal H^1$. Replacing the whole field space by this cohomology at the outset would remove the fields needed to enforce nonlinear compatibility. The next section constructs that compatibility from ordered disks.
+
+\section{Ordered disks become a target action}
+\label{sec:XII5-disk}
+A disk records an order of boundary insertions. That order survives the low-mode reduction as matrix composition, while the fermions become exterior forms. For homogeneous elements of $\mathcal B$, define
+\begin{equation}
+ uv=u\wedge v\quad\hbox{with matrix composition},\qquad
+ D(uv)=(Du)v+(-1)^{|u|}u(Dv).
+ \label{eq:XII5-product}
+\end{equation}
+The notation $uv$ always includes both operations. Anticommuting the forms does not commute the matrices.
+
+A disk pairing must also absorb the target zero modes. On a complex threefold the chosen holomorphic form supplies the trace functional
+\begin{equation}
+ \tau(u)=\int_X\Omega\wedge\operatorname{Tr}u,
+ \qquad \langle u,v\rangle=\tau(uv),\qquad
+ \tau(u)=0\quad\hbox{if }|u|\ne3.
+ \label{eq:XII5-trace}
+\end{equation}
+We place $\Omega$ first. The trace is the ordinary fundamental matrix trace. For compact $X$ without boundary, or the specified support condition, holomorphicity of $\Omega$ and Stokes' theorem give $\tau(Du)=0$. Matrix trace cyclicity together with the exterior sign gives
+\begin{equation}
+ \tau(uv)=(-1)^{|u||v|}\tau(vu),\qquad
+ \langle Du,v\rangle=-(-1)^{|u|}\langle u,Dv\rangle.
+ \label{eq:XII5-cyclic}
+\end{equation}
+On cohomology this becomes the Serre pairing under the compact smooth hypotheses. Off shell it is already the pairing needed for the action.
+
+For a concrete disk calculation, let $e_j=d\bar z^j$ and choose
+\begin{equation}
+ P=\begin{pmatrix}0&1\\0&0\end{pmatrix},\quad
+ R=\begin{pmatrix}0&0\\1&0\end{pmatrix},\quad
+ T=\begin{pmatrix}1&0\\0&0\end{pmatrix},\qquad
+ (u,v,w)=(Pe_1,Re_2,Te_3).
+\end{equation}
+The matrix products and the exterior permutations are separate steps:
+\begin{equation}
+ \begin{gathered}
+ \operatorname{Tr}(PRT)=1,\quad \operatorname{Tr}(RTP)=1,
+ \quad \operatorname{Tr}(RPT)=0;\\
+ e_2e_3e_1=e_1e_2e_3,\quad e_2e_1e_3=-e_1e_2e_3.
+ \end{gathered}
+\end{equation}
+Consequently the coefficients of $e_1e_2e_3$ in the three full insertion products are
+\begin{equation}
+ \operatorname{Tr}(uvw):1,\qquad
+ \operatorname{Tr}(vwu):1,\qquad
+ \operatorname{Tr}(vuw):0.
+ \label{eq:XII5-order-witness}
+\end{equation}
+A cyclic move of one degree-one insertion past two others has sign $+1$. A transposition is a different operation and changes the disk amplitude. The matrix $T$ was chosen to make this difference visible.
+
+\begin{figure}[htbp]\centering\input{figures/disk.tex}
+\caption{An oriented disk with cyclically ordered insertions $u,v,w$. Moving the starting point preserves the cyclic word. Exchanging two adjacent insertions changes the word. For the displayed matrix/form example, the ordered and cyclic coefficients are one, whereas the exchanged coefficient is zero. The arrow sends the boundary word to $\tau(uvw)$, not to a symmetrized trace.}\label{fig:XII5-disk}
+\end{figure}
+
+The cubic open-string functional recalled in Chapter~1 combines its differential, product and pairing. Substituting \eqref{eq:XII5-complex}--\eqref{eq:XII5-trace} gives
+\begin{equation}
+ S[a]=\kappa_B\left(\tfrac12\langle a,Da\rangle+
+ \tfrac13\langle a,a^2\rangle\right)
+ =\kappa_B\int_X\Omega\wedge\operatorname{Tr}
+ \left(\tfrac12aDa+\tfrac13a^3\right).
+ \label{eq:XII5-action}
+\end{equation}
+This is holomorphic Chern--Simons theory relative to the chosen integrable reference bundle. The deformation $a$ is a global $\operatorname{End}E$-valued form even when $E$ has no global frame. The construction fixes the relative coefficients $1/2$ and $1/3$; its overall constant $\kappa_B$ remains symbolic and nonzero. Rescaling $\Omega$ changes that normalization unless the coupling is translated accordingly.
+
+The passage to \eqref{eq:XII5-action} uses the B-model large-metric low-mode reduction and disk sewing. It does not assert that all excited states have ceased to exist at finite metric parameter. The resemblance to the A-model Chern--Simons construction is useful, but the B boundary conditions and B reduction supply the physical identification here. The next step is to see why its equation precisely reconstructs an allowed holomorphic background.
+
+\section{Curvature and gauge symmetry}
+\label{sec:XII5-curvature}
+Which nonlinear condition replaces first-order closure? Define the deformed Dolbeault operator on sections by $\nabla=D+a$. Its square is
+\begin{equation}
+ \nabla^2s=(D+a)^2s=(Da+a^2)s=Fs,\qquad F=Da+a^2.
+ \label{eq:XII5-F}
+\end{equation}
+Thus $F=0$ means that the deformed bundle is still holomorphic. An off-shell field can have $F\ne0$ and must remain available when varying the action.
+
+To derive the equation, first keep the exact derivative in the kinetic variation. With $\delta a$ of degree one,
+\begin{equation}
+ \delta\operatorname{Tr}(aDa/2)
+ =\tfrac12\operatorname{Tr}(\delta a\,Da+aD\delta a),\qquad
+ D\operatorname{Tr}(a\delta a)=\operatorname{Tr}(Da\,\delta a-aD\delta a).
+\end{equation}
+Since degrees two and one commute under the cyclic trace, the two kinetic contributions combine. Cyclicity of three degree-one factors similarly identifies all three cubic variations. Therefore
+\begin{equation}
+ \delta L=\operatorname{Tr}\bigl(\delta a(Da+a^2)\bigr)
+ -\tfrac12D\operatorname{Tr}(a\delta a),\qquad
+ \delta S=\kappa_B\tau(\delta a F).
+ \label{eq:XII5-variation}
+\end{equation}
+The second equality uses the stated integration conditions. The local matrix trace pairing is nondegenerate, $\Omega$ is nowhere zero, and the off-shell variations are arbitrary. With $\kappa_B\ne0$ the Euler equation is consequently
+\begin{equation}
+ F=Da+a^2=0.
+ \label{eq:XII5-euler}
+\end{equation}
+The action is holomorphic; it is not a positive real energy functional. Integrability alone therefore says nothing about a stability or D-term condition.
+
+A useful off-shell example keeps the commutator visible. In a local trivialization put $D=\bar\partial$, $e_j=d\bar z^j$, and use the matrices $P,R$ of the disk example:
+\begin{equation}
+ a=Ae_1+Be_2,\qquad A=\bar z^2P,\quad B=\bar z^1R,
+ \qquad F=\bigl(R-P+\bar z^1\bar z^2[P,R]\bigr)e_1e_2.
+ \label{eq:XII5-offshell}
+\end{equation}
+The derivative part is $\partial_{\bar1}B-\partial_{\bar2}A=R-P$, and the product part is $[A,B]$. This nonsymmetric local polynomial background is curved. It illustrates the operator identities without imposing the answer $F=0$ in advance; its coordinate coefficients are not a proposed global torus field.
+
+Gauge covariance is most efficiently derived on sections. Choose the frame convention $s\mapsto g^{-1}s$, with $g$ a smooth complex invertible bundle automorphism. Requiring $\nabla^g=g^{-1}\nabla g$ gives
+\begin{equation}
+ a^g=g^{-1}ag+g^{-1}Dg,\qquad
+ (\nabla^g)^2=g^{-1}\nabla^2g,\qquad F^g=g^{-1}Fg.
+ \label{eq:XII5-finite}
+\end{equation}
+For $g=1+\epsilon+O(\epsilon^2)$ this becomes $\delta_\epsilon a=D\epsilon+[a,\epsilon]$. The adjoint differential on a homogeneous form is
+\begin{equation}
+ D_a u=Du+au-(-1)^{|u|}ua,\qquad
+ D_a^2u=(Da+a^2)u-u(Da+a^2)=Fu-uF.
+ \label{eq:XII5-square}
+\end{equation}
+In expanding the square, terms containing $Du$ cancel between the two applications of $D_a$; the remaining derivative terms are $Da\,u-uDa$, and the two quadratic terms are $a^2u-ua^2$. This also explains why the adjoint complex is a differential only on an integrable background, apart from special central-curvature cases.
+
+\begin{figure}[htbp]\centering\input{figures/curvature.tex}
+\caption{The operator $D+a$ acts on sections; its square is multiplication by $F$. On the branch $F=0$ it defines a holomorphic bundle. Off shell, its adjoint square is $[F,\cdot]$. Noncentral curvature obstructs an adjoint cochain complex; central curvature can leave that adjoint square zero while the operator on sections still has nonzero square $F$. The curved polynomial example in the text tests the general distinction.}\label{fig:XII5-curvature}
+\end{figure}
+
+The Bianchi identity follows from the same signs, without equations of motion:
+\begin{equation}
+ DF=(Da)a-aDa,\qquad
+ D_aF=DF+aF-Fa=0.
+\end{equation}
+Apply \eqref{eq:XII5-variation} to $\delta_\epsilon a=D_a\epsilon$. Because $\epsilon$ has degree zero and $D_a$ is a graded derivation,
+\begin{equation}
+ \delta_\epsilon S=\kappa_B\tau((D_a\epsilon)F)
+ =\kappa_B\tau\bigl(D_a(\epsilon F)-\epsilon D_aF\bigr)=0.
+ \label{eq:XII5-invariance}
+\end{equation}
+The trace of the adjoint commutator vanishes, and the remaining $D$ term integrates to zero. This establishes infinitesimal invariance of the relative action. It does not quantize $\kappa_B$ or establish invariance under arbitrary disconnected gauge transformations. We now use the nonlinear equation itself to distinguish states from actual deformations.
+
+\section{A BRST state can be obstructed}
+\label{sec:XII5-obstruction}
+A first-order state solves only the linear part of \eqref{eq:XII5-euler}. To see what happens next in a fully global example, take
+\begin{equation}
+ X=\left(\mathbb C/(2\pi\mathbb Z+2\pi i\mathbb Z)\right)^3,
+ \quad E=\mathcal O_X^2,\quad z^j=x^j+iy^j,\quad e_j=d\bar z^j.
+ \label{eq:XII5-torus}
+\end{equation}
+Here $x^j,y^j$ are real periodic coordinates. This torus has trivial canonical bundle; the example does not require holonomy exactly $SU(3)$. The trivial bundle makes $D=\bar\partial$ act componentwise on matrices.
+
+We first compute the entire smooth Dolbeault cohomology, so that the subsequent global obstruction does not rest on a finite selection of modes. A Fourier coefficient has character
+\begin{equation}
+ \begin{gathered}
+ \chi_{m,n}=\exp\left(i\sum_j(m_jx^j+n_jy^j)\right),\qquad
+ \partial_{\bar z^j}=\tfrac12(\partial_{x^j}+i\partial_{y^j}),\\
+ D\chi_{m,n}=\chi_{m,n}\sum_j\lambda_j e_j,\qquad
+ \lambda_j=\tfrac12(im_j-n_j).
+ \end{gathered}
+\end{equation}
+The factor $1/2$ and the minus sign on $n_j$ follow directly by differentiation. On this mode, $D$ is exterior multiplication by $\lambda=\sum_j\lambda_je_j$. For $(m,n)\ne0$, define contraction by
+\begin{equation}
+ h_{m,n}=\frac{\sum_j\bar\lambda_j\iota_j}{\sum_j|\lambda_j|^2},
+ \qquad \iota_je_k+e_k\iota_j=\delta_{jk},\qquad
+ \sum_j|\lambda_j|^2=\tfrac14\sum_j(m_j^2+n_j^2)>0.
+\end{equation}
+The contraction identity immediately gives, with the scalar denominator retained,
+\begin{equation}
+ Dh_{m,n}+h_{m,n}D
+ =\frac{\sum_{j,k}\lambda_j\bar\lambda_k(e_j\iota_k+\iota_ke_j)}
+ {\sum_j|\lambda_j|^2}=1.
+ \label{eq:XII5-contract}
+\end{equation}
+Every closed nonzero mode is therefore exact. This is also an argument for smooth forms: their Fourier coefficients decay faster than any power of frequency, and the coefficients of $h_{m,n}$ have size $O(|(m,n)|^{-1})$. Applying $h$ preserves that decay. We set $h=0$ on the zero mode instead of dividing by zero.
+
+Let $\Pi_0$ project a smooth periodic form to its constant Fourier coefficient. The global result is
+\begin{equation}
+ \begin{gathered}
+ Dh+hD=1-\Pi_0,\\
+ H^{0,q}(X,\operatorname{End}\mathcal O_X^2)
+ \simeq\operatorname{Mat}_2(\mathbb C)\otimes\Lambda^q\langle e_1,e_2,e_3\rangle,
+ \quad\dim H^{0,q}=4\binom3q.
+ \end{gathered}
+ \label{eq:XII5-hodge}
+\end{equation}
+In degrees zero through three the dimensions are $(4,12,12,4)$. This count uses the smooth all-mode contraction and the trivial rank-two bundle. It would not be the answer for an arbitrary holomorphic bundle.
+
+Choose $P=E_{12}$, $R=E_{21}$ and now introduce the traceless matrix $H=[P,R]=\operatorname{diag}(1,-1)$. Consider the closed degree-one field
+\begin{equation}
+ a_1=Pe_1+Re_2,\qquad Da_1=0,\qquad
+ a_1^2=(PR-RP)e_1e_2=He_1e_2.
+ \label{eq:XII5-a1}
+\end{equation}
+A formal deformation $a(t)=ta_1+t^2a_2+\cdots$ must satisfy
+\begin{equation}
+ F(a(t))=tDa_1+t^2(Da_2+a_1^2)+O(t^3)=0.
+\end{equation}
+The second-order equation is $Da_2=-He_1e_2$. But for every smooth periodic $a_2$,
+\begin{equation}
+ \Pi_0(Da_2)=0,\qquad \Pi_0(He_1e_2)=He_1e_2\ne0.
+ \label{eq:XII5-global}
+\end{equation}
+The first equality is the vanishing of the average of a derivative on each periodic coordinate. It rules out a solution globally. The prescribed first-order BRST class is obstructed.
+
+\begin{figure}[htbp]\centering\input{figures/obstruction.tex}
+\caption{The smooth Fourier complex separates the second-order equation into two components. Write $a_2^\perp=(1-\Pi_0)a_2$. Contraction by $h$ handles only the nonzero-mode part $(1-\Pi_0)$; in this example its right-hand side is zero. The constant projection instead requires $0=-He_1e_2$, which is impossible. A coordinate-patch primitive uses $\bar z^1$ and fails periodicity, so it cannot solve that global condition.}\label{fig:XII5-obstruction}
+\end{figure}
+
+Two possible misunderstandings are worth resolving by calculation. First, a change of representative cannot cure this obstruction. For degree-zero $\epsilon$, use $Da_1=0$ and $D^2=0$ to find
+\begin{equation}
+ (a_1+D\epsilon)^2-a_1^2
+ =D\bigl(\epsilon a_1-a_1\epsilon+\epsilon D\epsilon\bigr).
+ \label{eq:XII5-representative}
+\end{equation}
+Thus the obstruction class is unchanged. Second, local exactness does not imply global exactness:
+\begin{equation}
+ e_1e_2=D(\bar z^1e_2)\quad\hbox{on a coordinate patch},\qquad
+ \bar z^1\mapsto\bar z^1+2\pi\quad\hbox{around the real first cycle}.
+\end{equation}
+The local candidate $a_2=-H\bar z^1e_2$ is not periodic. Conversely, if $P$ and $R$ are replaced by commuting constant diagonal matrices, their commutator vanishes and $ta_1$ itself solves the full equation. It is the ordered nonabelian product, together with the global domain, that obstructs the original state.
+
+\section{The cubic coupling detects the obstruction}
+\label{sec:XII5-cubic}
+Can a disk amplitude see the failure found in the preceding section? Pair the obstruction with a third constant state $b=He_3$. Because $\operatorname{Tr}H^2=2$ and moving $e_3$ past two forms has sign $+1$,
+\begin{equation}
+ \langle b,a_1^2\rangle=\int_X\Omega\wedge
+ \operatorname{Tr}(H^2)e_3e_1e_2=2V,\qquad
+ V=\int_X\Omega\wedge e_1e_2e_3.
+ \label{eq:XII5-pair}
+\end{equation}
+This pairing is nonzero, so it detects a nonzero cohomology class, rather than just a nonzero chosen representative. An exact obstruction would pair to zero with the closed $b$ by integration by parts.
+
+Fix $\Omega=dz^1dz^2dz^3$ and the real complex orientation $dx^1dy^1dx^2dy^2dx^3dy^3$. The sign of $V$ matters for comparing amplitudes. Three swaps interleave the holomorphic and antiholomorphic differentials:
+\begin{equation}
+ \Omega e_1e_2e_3
+ =-\prod_{j=1}^3(dz^j\wedge d\bar z^j),\qquad
+ dz^j\wedge d\bar z^j=-2i\,dx^j\wedge dy^j.
+\end{equation}
+Each real coordinate has period $2\pi$, so
+\begin{equation}
+ V=-(-2i)^3(2\pi)^6=-8i(2\pi)^6.
+ \label{eq:XII5-volume}
+\end{equation}
+It is a complex integral with this specified ordering, not the positive Riemannian volume.
+
+Now let $x,y,z$ denote complex amplitudes, distinct from the real coordinates $x^j,y^j$, and restrict the field to
+\begin{equation}
+ a=xPe_1+yRe_2+zHe_3.
+ \label{eq:XII5-three}
+\end{equation}
+All coefficients are constant, so the kinetic term vanishes in this subsector. The six exterior permutations of the cubic combine into a commutator trace:
+\begin{equation}
+ \begin{aligned}
+ \frac{\operatorname{Tr}(a^3)}{e_1e_2e_3}
+ &=xyz\,\operatorname{Tr}(PRH-PHR-RPH\\
+ &\hspace{5em}{}+RHP+HPR-HRP)\\
+ &=3xyz\,\operatorname{Tr}\bigl(H[P,R]\bigr)=6xyz.
+ \end{aligned}
+\end{equation}
+The action and its derivative are consequently
+\begin{equation}
+ \frac{S}{\kappa_BV}=2xyz,\qquad
+ \frac{1}{\kappa_BV}\frac{\partial S}{\partial z}=2xy.
+ \label{eq:XII5-cubic}
+\end{equation}
+At $z=0$, $a^2=xyHe_1e_2$, and \eqref{eq:XII5-variation} gives the same answer by pairing with $\partial a/\partial z=He_3$. Thus the nonlinear incompatibility of the two first-order modes is the derivative of a cubic coupling to a dual mode.
+
+\begin{figure}[htbp]\centering\input{figures/cubic.tex}
+\caption{The two modes $Pe_1$ and $Re_2$ produce the obstruction $He_1e_2$. Pairing it with $He_3$ gives $2V$. The same ordered three-mode interaction gives $S=2\kappa_BVxyz$, whose derivative in the third amplitude recovers that pairing. The diagram depicts a coupling among off-shell hCS modes, with no stability or matrix-integral prescription attached.}\label{fig:XII5-cubic}
+\end{figure}
+
+The third matrix is $H$, not the matrix $T$ in the disk-order example. Their tasks differ: $T$ distinguishes insertion exchange from cyclicity, whereas $H$ pairs with the commutator obstruction. Substituting $H$ into the earlier exchange test can accidentally make matrix and exterior signs cancel; it would obscure that lesson.
+
+The commuting limit checks the mechanism. For $a=\sum_j A_je_j$ with constant pairwise commuting coefficients,
+\begin{equation}
+ Da=0,\qquad a^2=\sum_{i<j}[A_i,A_j]e_ie_j=0,\qquad
+ a^3=0.
+ \label{eq:XII5-commuting}
+\end{equation}
+A constant field on a rank-one bundle is a special case. This does not make the kinetic term vanish for arbitrary nonconstant abelian fields. The finite set of constant matrices above is a subsector of the classical hCS action. Calling it the Dijkgraaf--Vafa matrix integral would additionally require a geometry, reduction, integration prescription and physical F-term dictionary. Those are the subject of Chapter~7; the present calculation supplies a local interaction and its global obstruction test.
+
+\section{Why complexes help describe boundary states}
+\label{sec:XII5-category}
+The same boundary construction has more than one type of bundle endpoint. If the source endpoint carries $E$ and the target carries $F$, a state is a bundle map with a form attached. Its off-shell space and on-shell classes are
+\begin{equation}
+ \mathcal B(E,F)=\Omega^{0,*}(X,\operatorname{Hom}(E,F)),\qquad
+ H^q\mathcal B(E,F)=H^{0,q}(X,E^*\otimes F).
+ \label{eq:XII5-hom}
+\end{equation}
+Here $\operatorname{Hom}(E,F)$ means maps $E\to F$. If these maps are arranged into blocks, the book's matrix block $X_{ij}$ instead denotes a map $E_j\to E_i$. The order of composition follows the actual maps, not the names of mathematical arrows chosen elsewhere.
+
+For locally free holomorphic $E$, the Dolbeault resolution computes the mathematical Ext groups:
+\begin{equation}
+ \begin{gathered}
+ 0\longrightarrow\mathcal O(E^*\otimes F)
+ \longrightarrow\Omega^{0,0}(E^*\otimes F)\\
+ \xrightarrow{D}\Omega^{0,1}(E^*\otimes F)\xrightarrow{D}\cdots,\\
+ \operatorname{Ext}^q(E,F)\simeq H^{0,q}(X,E^*\otimes F).
+ \end{gathered}
+ \label{eq:XII5-ext}
+\end{equation}
+The resolution is exact locally and uses fine sheaves, so global cohomology is computed by its smooth forms. Local freeness makes $\operatorname{Hom}(E,-)$ exact. These hypotheses explain why this simple formula cannot be transferred unchanged to arbitrary sheaves with smaller-dimensional support. The mathematical resolution theorem is an imported result; the physical identification with open states uses the bundle boundary construction.
+
+Composition has a physical role. If $u$ maps $E$ to $F$ and $v$ maps $F$ to $G$, joining the boundary intervals gives $vu$, and
+\begin{equation}
+ D(vu)=(Dv)u+(-1)^{|v|}vDu.
+\end{equation}
+It follows that composition descends to cohomology: changing a closed factor by an exact factor changes the product by an exact term. Bundles, Hom complexes, and this composition form the small differential-graded description needed here. More general category statements require additional objects and identifications.
+
+Why do complexes enter at all? A resolution may replace one description by several bundle terms with a differential. To see the redundancy concretely, consider the ordinary cochain complex
+\begin{equation}
+ C^0=\mathbb C\xrightarrow{\ d^0=1\ }C^1=\mathbb C,
+ \qquad C^k=0\ (k\ne0,1).
+ \label{eq:XII5-paircomplex}
+\end{equation}
+Its degree-minus-one map $h:C^1\to C^0$ is also the identity, and $h=0$ on all other degrees. Hence
+\begin{equation}
+ (dh+hd)|_{C^0}=hd=1,\qquad
+ (dh+hd)|_{C^1}=dh=1.
+ \label{eq:XII5-homotopy}
+\end{equation}
+Every closed vector is exact. Adding this contractible pair to a complex adds no cohomology. This is the simplest model of why redundant terms in resolutions should not create new states.
+
+For two ordinary cochain complexes, a homogeneous degree-$k$ map has differential
+\begin{equation}
+ \delta f=d_Ff-(-1)^kf d_E.
+\end{equation}
+Applying $\delta$ again gives
+\begin{equation}
+ \begin{aligned}
+ \delta^2f&=d_F^2f-(-1)^kd_Ff d_E
+ -(-1)^{k+1}d_Ff d_E+(-1)^{2k+1}f d_E^2\\
+ &=d_F^2f-f d_E^2=0.
+ \end{aligned}
+ \label{eq:XII5-deltasquare}
+\end{equation}
+The cancellation of the middle terms is why the sign depends on the degree of the map. This calculation concerns ordinary cochain complexes; it does not set a general graded-superconnection sign system for hCS.
+
+\begin{figure}[htbp]\centering\input{figures/complexes.tex}
+\caption{Bundle maps acquire a Dolbeault differential, and taking its cohomology gives Ext for locally free bundles. Below, an identity two-term cochain complex is contracted by $h$ in the reverse direction: $dh+hd=1$. Removing that summand preserves cohomology. The arrows describe these precise mathematical operations; no arrow assigns physical stability to a complex.}\label{fig:XII5-complexes}
+\end{figure}
+
+The category language preserves maps and their composition, not just dimensions of state spaces. It does not determine which branes are physically stable, nor establish an equivalence with all possible B boundary conditions. There is also a reason to remember the off-shell complex: eliminating fields outside cohomology can induce higher effective products. A cubic off-shell action therefore does not force every effective superpotential to be cubic.
+
+The chapter has connected boundary symmetry, a state complex, ordered products, and a nonlinear target equation. The torus example makes their different roles measurable: the state survives $D$, its square survives cohomology, and a third state detects it through the cubic. Chapter~6 changes the closed target complex structure instead of the open bundle differential. Chapter~7 will need further geometric and physical information to turn a reduction into a four-dimensional F-term calculation.
+
+\input{reading_guide.tex}
+
+\input{exercises/questions.tex}
+
+\section*{Sources and scope}
+\footnotesize
+\noindent\textcolor{RoyalBlue}{\textbf{\S\ref{sec:XII5-boundary}.}}
+The full free B boundary and improved holonomy require $F_E^{0,2}=0$ without an additional $F_E^{1,1}=0$ condition \ec{WS-T}; \textcite{Witten:1992fb}, physical PDF pp.~15--16, 19, (3.5), (3.12)--(3.14), and \textcite{Diaconescu:2001ze}, physical p.~5, (2.8)--(2.9).
+The classical large-metric low-mode complex and its states are the Dolbeault complex and cohomology \ec{WS-T}; Witten, physical pp.~22--23, (3.23)--(3.24). This uses BRST-compatible boundary and measure assumptions, not a finite-metric Hilbert-space theorem. Recall V.1 and V.6.
+
+\medskip\noindent\textcolor{RoyalBlue}{\textbf{\S\ref{sec:XII5-disk}.}}
+The ordered product and degree-three $\Omega$ trace are the classical disk algebra under the stated sewing and measure assumptions \ec{WS-T}; Witten, physical p.~24, (4.1), and B reduction in \S4.5, physical pp.~48--49, (4.52); Diaconescu, physical p.~6, (2.11). Witten's (4.8) is an A-model illustration, not the B-model source.
+Substitution gives the relative action with coefficients $1/2,1/3$ and undetermined nonzero $\kappa_B$ \ec{WS-T}; same anchors and Witten (4.2), (4.51). No integer level or absolute four-dimensional coupling is determined.
+
+\medskip\noindent\textcolor{RoyalBlue}{\textbf{\S\ref{sec:XII5-curvature}.}}
+Variation including $-D\operatorname{Tr}(a\delta a)/2$ and the Euler equation follow from graded cyclicity with the stated boundary/support and nonzero-coupling hypotheses \ec{MATH}.
+Curvature covariance and $D_a^2=\operatorname{ad}_F$ follow from operator conjugation and graded expansion \ec{MATH}.
+Bianchi and infinitesimal action invariance follow without equations of motion \ec{MATH}. These are the displayed derivations; the finite gauge convention is the inverse of Witten's action on sections. No large-gauge quantization or quantum completion follows.
+
+\medskip\noindent\textcolor{RoyalBlue}{\textbf{\S\ref{sec:XII5-obstruction}.}}
+The nonzero-mode contraction preserves smooth periodic Fourier series \ec{MATH}; the analytic proof is \eqref{eq:XII5-contract} and its decay argument.
+The trivial rank-two torus dimensions are $4\binom3q$ \ec{MATH}; \eqref{eq:XII5-hodge}, not an arbitrary-bundle formula.
+The prescribed first-order class has nonexact second-order obstruction $He_1e_2$ \ec{MATH}; constant projection and representative calculation \eqref{eq:XII5-global}--\eqref{eq:XII5-representative}. A first-order state can have an obstruction to extending it as a global deformation.
+
+\medskip\noindent\textcolor{RoyalBlue}{\textbf{\S\ref{sec:XII5-cubic}.}}
+The dual pairing is $2V$, $V=-8i(2\pi)^6$, and the normalized three-mode action is $2xyz$ \ec{MATH}; \eqref{eq:XII5-pair}--\eqref{eq:XII5-cubic}.
+Commuting constant matrices have vanishing curvature and cubic \ec{MATH}; \eqref{eq:XII5-commuting}. The modes are off shell, not stable vacua or the DV integral. The disk witness $T$ and obstruction witness $H$ have different purposes.
+
+\medskip\noindent\textcolor{RoyalBlue}{\textbf{\S\ref{sec:XII5-category}.}}
+Locally free Ext is computed by the Dolbeault resolution under the stated smooth complex and bundle hypotheses \ec{MATH}; imported resolution theorem, with \textcite{Katz:2002gh}, physical pp.~4--5, and \eqref{eq:XII5-ext} explaining its use.
+Ungraded bundle Hom complexes describe the controlled open topological states \ec{WS-T}; Diaconescu, physical pp.~6--7, (2.14)--(2.16); physical pp.~14--16 restrict the broader categorical conclusions.
+The ordinary Hom differential squares to zero and the identity pair is contractible \ec{MATH}; \eqref{eq:XII5-homotopy}--\eqref{eq:XII5-deltasquare}. Effective products and physical stability require further arguments.
+
+\medskip\noindent The ordinary B twist and the relative holomorphic Chern--Simons action use the form order, fundamental trace and undetermined coupling specified above. The worldsheet boundary and sewing hypotheses are physical inputs. Stable-brane classification, quantum equivalence and normalization of a four-dimensional superpotential require further input.
+\normalsize

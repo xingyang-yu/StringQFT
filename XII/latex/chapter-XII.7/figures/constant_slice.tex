@@ -1,0 +1,17 @@
+\begin{tikzpicture}[x=.72cm,y=.21cm,>=Stealth,font=\small]
+  \draw[->,black!70] (-8,0) -- (8.2,0) node[right] {$s_1$};
+  \draw[->,black!70] (0,-12.6) -- (0,17) node[above] {$s_2$};
+  \foreach \s/\l in {1/7.6,2/5.8,3/4.7,4/3.3,5/2.05}{
+    \pgfmathsetmacro{\neg}{min(7.4,10.5/\s)}
+    \draw[RoyalBlue,thick] (-\neg,{-\s*\neg}) -- (\l,{\s*\l});
+  }
+  \node[above left] at (2.05,10.25) {$i=5$};
+  \node[above] at (3.3,13.2) {$i=4$};
+  \node[above] at (4.7,14.1) {$i=3$};
+  \node[right] at (5.8,11.6) {$i=2$};
+  \node[right] at (7.6,7.6) {$i=1$};
+  \draw[BrickRed,dashed,thick] (0,0) -- (6,15);
+  \fill[BrickRed] (6,15) circle[radius=2.1pt]
+     node[right,black] {$(6,15)$};
+  \fill (0,0) circle[radius=1.4pt] node[below right] {$0$};
+\end{tikzpicture}

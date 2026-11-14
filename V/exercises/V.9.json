@@ -1,0 +1,304 @@
+[
+  {
+    "id": "IV09-E1",
+    "exercise_id": "V.9.E1",
+    "native_task": "IV09-E1",
+    "question": "Take the real Hermitian Gaussian ensemble exp[-Tr(m M^2/2)/hbar_m], t_m=N hbar_m=6 and m=3/2. Normalize w_0(x)=integral rho(lambda)/(x-lambda) d lambda with integral rho=1. In the ansatz w_0=2[x-sheet_sign sqrt(x^2-discriminant)]/discriminant, use the square root asymptotic to x on the physical sheet. Submit discriminant, sheet_sign and all nine normalized moments mu_k in w_0=sum_(k=0..8)mu_k x^(-k-1)+O(x^-10). Define the physical branch at infinity; sign is a JSON integer value, all other entries exact rational strings.",
+    "mode": "graded",
+    "submission_schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "task",
+        "answer"
+      ],
+      "properties": {
+        "task": {
+          "const": "IV09-E1"
+        },
+        "answer": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "discriminant",
+            "sheet_sign",
+            "moments"
+          ],
+          "properties": {
+            "discriminant": {
+              "type": "string",
+              "pattern": "^-?(0|[1-9][0-9]{0,29})(/[1-9][0-9]{0,29})?(?![\\s\\S])",
+              "maxLength": 62,
+              "description": "Exact rational string, no whitespace or plus, integer string or numerator/positive denominator; each part at most30 decimal digits. Nonreduced fractions and -0 are allowed. JSON numbers are not allowed here."
+            },
+            "sheet_sign": {
+              "type": "integer",
+              "enum": [
+                -1,
+                1
+              ]
+            },
+            "moments": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^-?(0|[1-9][0-9]{0,29})(/[1-9][0-9]{0,29})?(?![\\s\\S])",
+                "maxLength": 62,
+                "description": "Exact rational string, no whitespace or plus, integer string or numerator/positive denominator; each part at most30 decimal digits. Nonreduced fractions and -0 are allowed. JSON numbers are not allowed here."
+              },
+              "minItems": 9,
+              "maxItems": 9
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "IV09-E2",
+    "exercise_id": "V.9.E2",
+    "native_task": "IV09-E2",
+    "question": "Use the even real one-cut planar saddle for V(x)=x^2+x^4/4, t_m=5, weight exp[-Tr V/hbar_m]. Let 2y=(x^2+b)sqrt(x^2-A2), R_0=(V'-2y)/2, sqrt asymptotic to x, A2>0, b>0. Derive the Schwinger-Dyson quadratic R_0^2-V'R_0+P=0. Submit A2, b, all three coefficients of P (ascending x^0,x^1,x^2), and all nine coefficients M_k in R_0=sum_(k=0..8)M_k x^(-k-1)+O(x^-10). Here M_0=t_m, not1.",
+    "mode": "graded",
+    "submission_schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "task",
+        "answer"
+      ],
+      "properties": {
+        "task": {
+          "const": "IV09-E2"
+        },
+        "answer": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "A2",
+            "b",
+            "P",
+            "moments"
+          ],
+          "properties": {
+            "A2": {
+              "type": "string",
+              "pattern": "^-?(0|[1-9][0-9]{0,29})(/[1-9][0-9]{0,29})?(?![\\s\\S])",
+              "maxLength": 62,
+              "description": "Exact rational string, no whitespace or plus, integer string or numerator/positive denominator; each part at most30 decimal digits. Nonreduced fractions and -0 are allowed. JSON numbers are not allowed here."
+            },
+            "b": {
+              "type": "string",
+              "pattern": "^-?(0|[1-9][0-9]{0,29})(/[1-9][0-9]{0,29})?(?![\\s\\S])",
+              "maxLength": 62,
+              "description": "Exact rational string, no whitespace or plus, integer string or numerator/positive denominator; each part at most30 decimal digits. Nonreduced fractions and -0 are allowed. JSON numbers are not allowed here."
+            },
+            "P": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^-?(0|[1-9][0-9]{0,29})(/[1-9][0-9]{0,29})?(?![\\s\\S])",
+                "maxLength": 62,
+                "description": "Exact rational string, no whitespace or plus, integer string or numerator/positive denominator; each part at most30 decimal digits. Nonreduced fractions and -0 are allowed. JSON numbers are not allowed here."
+              },
+              "minItems": 3,
+              "maxItems": 3
+            },
+            "moments": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^-?(0|[1-9][0-9]{0,29})(/[1-9][0-9]{0,29})?(?![\\s\\S])",
+                "maxLength": 62,
+                "description": "Exact rational string, no whitespace or plus, integer string or numerator/positive denominator; each part at most30 decimal digits. Nonreduced fractions and -0 are allowed. JSON numbers are not allowed here."
+              },
+              "minItems": 9,
+              "maxItems": 9
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "IV09-E3",
+    "exercise_id": "V.9.E3",
+    "native_task": "IV09-E3",
+    "question": "For the Gaussian m=3/2,t_m=6, parameterize the normalized curve by x=2(z+1/z), y=Y(z-1/z), with y=V'/2-R_0. Submit the two ordered ramification preimages branch_z (in increasing real order), their ordered x images branch_x, Y as y_prefactor, and C in B(z1,z2)=C dz1 dz2/(z1-z2)^2. A_ccw is a counterclockwise contour surrounding the real cut on the physical sheet, with upper lip traversed right to left. Submit filling=(2pi i)^(-1) integral_A_ccw R_0 dx. This is a pole/cut contour on a punctured genus-zero curve, not an independent compact handle cycle.",
+    "mode": "graded",
+    "submission_schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "task",
+        "answer"
+      ],
+      "properties": {
+        "task": {
+          "const": "IV09-E3"
+        },
+        "answer": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "branch_x",
+            "branch_z",
+            "y_prefactor",
+            "bergman_coefficient",
+            "filling"
+          ],
+          "properties": {
+            "branch_x": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^-?(0|[1-9][0-9]{0,29})(/[1-9][0-9]{0,29})?(?![\\s\\S])",
+                "maxLength": 62,
+                "description": "Exact rational string, no whitespace or plus, integer string or numerator/positive denominator; each part at most30 decimal digits. Nonreduced fractions and -0 are allowed. JSON numbers are not allowed here."
+              },
+              "minItems": 2,
+              "maxItems": 2
+            },
+            "branch_z": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^-?(0|[1-9][0-9]{0,29})(/[1-9][0-9]{0,29})?(?![\\s\\S])",
+                "maxLength": 62,
+                "description": "Exact rational string, no whitespace or plus, integer string or numerator/positive denominator; each part at most30 decimal digits. Nonreduced fractions and -0 are allowed. JSON numbers are not allowed here."
+              },
+              "minItems": 2,
+              "maxItems": 2
+            },
+            "y_prefactor": {
+              "type": "string",
+              "pattern": "^-?(0|[1-9][0-9]{0,29})(/[1-9][0-9]{0,29})?(?![\\s\\S])",
+              "maxLength": 62,
+              "description": "Exact rational string, no whitespace or plus, integer string or numerator/positive denominator; each part at most30 decimal digits. Nonreduced fractions and -0 are allowed. JSON numbers are not allowed here."
+            },
+            "bergman_coefficient": {
+              "type": "string",
+              "pattern": "^-?(0|[1-9][0-9]{0,29})(/[1-9][0-9]{0,29})?(?![\\s\\S])",
+              "maxLength": 62,
+              "description": "Exact rational string, no whitespace or plus, integer string or numerator/positive denominator; each part at most30 decimal digits. Nonreduced fractions and -0 are allowed. JSON numbers are not allowed here."
+            },
+            "filling": {
+              "type": "string",
+              "pattern": "^-?(0|[1-9][0-9]{0,29})(/[1-9][0-9]{0,29})?(?![\\s\\S])",
+              "maxLength": 62,
+              "description": "Exact rational string, no whitespace or plus, integer string or numerator/positive denominator; each part at most30 decimal digits. Nonreduced fractions and -0 are allowed. JSON numbers are not allowed here."
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "IV09-E4",
+    "exercise_id": "V.9.E4",
+    "native_task": "IV09-E4",
+    "question": "Use EO v4 K(p,q)=[1/(p-1/q)-1/(p-q)]/[2 t_m (q-1/q)(1-q^-2)] times dp/dq, t_m=6 and B(q,1/q)=-dq^2/[q^2(q-1/q)^2]. Evaluate both q=-1,+1 residues K B. Write them as N_minus(p)/(p+1)^4 dp and N_plus(p)/(p-1)^4 dp, each numerator of degree<=2. Submit the three ascending coefficients of each. Sum them and submit the five ascending coefficients of N(p) in W_1^(1)=N(p)dp/[(p-1)^4(p+1)^4], degree<=4. Also compute W_3^(0) by the stable recursion with the two ordered B B terms: submit [alpha,beta] in W_3^(0)=[alpha/product_i(p_i-1)^2+beta/product_i(p_i+1)^2]dp1 dp2 dp3. Finally transform your W_1^(1)=R_1(x)dx using x=2(p+1/p), physical infinity p->infinity, and submit every coefficient r_k for k=0..10 in R_1(x)=sum r_k x^(-k-1)+O(x^-12). These are the hbar_m^2 coefficients of hbar_m<Tr(x-M)^-1>.",
+    "mode": "graded",
+    "submission_schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "task",
+        "answer"
+      ],
+      "properties": {
+        "task": {
+          "const": "IV09-E4"
+        },
+        "answer": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "branch_minus_num",
+            "branch_plus_num",
+            "W11_num",
+            "W03_weights",
+            "R1_moments"
+          ],
+          "properties": {
+            "branch_minus_num": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^-?(0|[1-9][0-9]{0,29})(/[1-9][0-9]{0,29})?(?![\\s\\S])",
+                "maxLength": 62,
+                "description": "Exact rational string, no whitespace or plus, integer string or numerator/positive denominator; each part at most30 decimal digits. Nonreduced fractions and -0 are allowed. JSON numbers are not allowed here."
+              },
+              "minItems": 3,
+              "maxItems": 3
+            },
+            "branch_plus_num": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^-?(0|[1-9][0-9]{0,29})(/[1-9][0-9]{0,29})?(?![\\s\\S])",
+                "maxLength": 62,
+                "description": "Exact rational string, no whitespace or plus, integer string or numerator/positive denominator; each part at most30 decimal digits. Nonreduced fractions and -0 are allowed. JSON numbers are not allowed here."
+              },
+              "minItems": 3,
+              "maxItems": 3
+            },
+            "W11_num": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^-?(0|[1-9][0-9]{0,29})(/[1-9][0-9]{0,29})?(?![\\s\\S])",
+                "maxLength": 62,
+                "description": "Exact rational string, no whitespace or plus, integer string or numerator/positive denominator; each part at most30 decimal digits. Nonreduced fractions and -0 are allowed. JSON numbers are not allowed here."
+              },
+              "minItems": 5,
+              "maxItems": 5
+            },
+            "W03_weights": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^-?(0|[1-9][0-9]{0,29})(/[1-9][0-9]{0,29})?(?![\\s\\S])",
+                "maxLength": 62,
+                "description": "Exact rational string, no whitespace or plus, integer string or numerator/positive denominator; each part at most30 decimal digits. Nonreduced fractions and -0 are allowed. JSON numbers are not allowed here."
+              },
+              "minItems": 2,
+              "maxItems": 2
+            },
+            "R1_moments": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^-?(0|[1-9][0-9]{0,29})(/[1-9][0-9]{0,29})?(?![\\s\\S])",
+                "maxLength": 62,
+                "description": "Exact rational string, no whitespace or plus, integer string or numerator/positive denominator; each part at most30 decimal digits. Nonreduced fractions and -0 are allowed. JSON numbers are not allowed here."
+              },
+              "minItems": 11,
+              "maxItems": 11
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "IV09-E5",
+    "exercise_id": "V.9.E5",
+    "native_task": "IV09-E5",
+    "question": "Assume a non-Stokes coupling sector, a polynomial V with two nondegenerate critical points x0,x1, and independently specified convergent steepest-descent chains J0,J1 with Re[(V(x1)-V(x0))/hbar_m]>0. Compare Gamma=J0 and Gamma'=J0+J1 at scalar N=1. Explain which dominant-saddle formal power series is shared, what exponentially small sector differs, what changes on a Stokes ray, and why loop equations with vanishing boundary terms do not select Gamma. This is conditional reasoning from supplied saddle premises, not a graded proof that a particular named matrix integral has these chains.",
+    "mode": "written_reasoning",
+    "submission_schema": null
+  },
+  {
+    "id": "IV09-E6",
+    "exercise_id": "V.9.E6",
+    "native_task": "IV09-E6",
+    "question": "Separate (a) a formal fixed-filling matrix expansion, (b) recursion data (Sigma,x,y,B and cycle/branch choices), (c) a convergent integral with measure and contour, and (d) DV's protected physical F-term proposal for a specified local CY/type-IIB embedding. Name the additional normalization, flux/rank, regulator and physical input needed at each interface. Explain why neither the Gaussian checks nor the recursion theorem identify a universal nonperturbative physical partition function, and why the BCOV amplitudes/holomorphic limit in IV.5 cannot be equated to these curve invariants without a separate dictionary.",
+    "mode": "written_reasoning",
+    "submission_schema": null
+  }
+]

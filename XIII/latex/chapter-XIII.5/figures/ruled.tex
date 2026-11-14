@@ -1,0 +1,38 @@
+\begin{tikzpicture}[x=.88cm,y=.82cm,>=stealth,font=\small]
+\tikzset{dot/.style={circle,fill=black,inner sep=1.5pt}}
+\foreach \n/\row in {0/0,1/-4.45}{
+  \begin{scope}[shift={(-3.1,\row)}]
+    \coordinate (p) at (1.18,0);
+    \coordinate (q) at (0,1.18);
+    \coordinate (s) at (-1.18,1.18*\n);
+    \coordinate (t) at (0,-1.18);
+    \coordinate (r) at (0,0);
+    \draw[thick,fill=NavyBlue!8] (p)--(q)--(s)--(t)--cycle;
+    \draw[dashed,NavyBlue] (p)--(r)--(q) (s)--(r)--(t);
+    \node[dot,label=right:{$v_1$}] at (p) {};
+    \node[dot,label=above:{$v_2$}] at (q) {};
+    \node[dot,label=left:{$v_3$}] at (s) {};
+    \node[dot,label=below:{$v_4$}] at (t) {};
+    \node[dot,label=below right:{$r$}] at (r) {};
+    \node[anchor=west] at (-1.78,1.72) {$F_{\n}$ fan};
+  \end{scope}
+  \begin{scope}[shift={(0.4,\row-1.45)}]
+    \draw[->,thin] (0,-.14)--(0,3.19) node[above] {$p_E$};
+    \draw[->,thin] (-.13,0)--(3.75,0) node[right] {$p_f$};
+    \fill (0,0) circle (1.55pt);
+    \fill (0,.82) circle (1.55pt) node[left] {$m$};
+    \ifnum\n=0
+      \draw[->,dashed,thick] (2.0,2.82)--(.06,.88);
+      \draw[->,very thick,NavyBlue] (2.45,2.45)--(.08,.08);
+      \node[anchor=west,NavyBlue] at (2.04,1.48) {$p_E=p_f$};
+      \node[below,NavyBlue] at (0,-.14) {$E_1$};
+    \else
+      \draw[->,dashed,thick] (2.64,2.14)--(.08,.86);
+      \draw[->,very thick,NavyBlue] (2.9,1.45)--(.10,.05);
+      \node[anchor=west,NavyBlue] at (1.55,.54) {$p_E=p_f/2$};
+      \node[below,NavyBlue] at (0,-.14) {$\widetilde E_1$};
+    \fi
+    \node[anchor=west] at (1.30,3.06) {Fixed $m>0$};
+  \end{scope}
+}
+\end{tikzpicture}

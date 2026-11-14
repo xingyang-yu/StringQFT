@@ -1,0 +1,457 @@
+\chapter{Outer twists and orthogonal--symplectic constructions}
+\label{ch:XIA10}
+
+A field on the compactification surface need not return to itself after circling a puncture. It can return after an outer automorphism of the six-dimensional theory. This possibility changes both the allowed differentials and the types of ends that can be sewn together. We study one order-two twist of $D_4$, following it from roots to a spectral curve and then to two complete gauge theories.
+
+The reader needs the cotangent spectral curve of Chapter~4, the distinction between Nahm and Hitchin labels in Chapter~5, and the half-hyper and current-level conventions of Chapter~6. We will calculate monodromy, local pole witnesses, global sections and gauge screening. The physical identification of a three-punctured sphere as matter is an additional ingredient of the compactification. Keeping that ingredient visible lets us use one free fixture to construct an orthogonal theory and a symplectic theory without confusing their differently decorated surfaces. A final pair of exceptional punctures shows why pole orders alone cannot replace the full boundary condition.
+
+\section{Why a twist line is needed}
+\label{GE-XI-A-10-twists}
+
+Which fields can pass through an outer-twisted cylinder? Begin with an orthonormal basis $e_i$ for the $D_4$ root space. The roots and a convenient simple system are
+\begin{equation}
+ R(D_4)=\{\pm e_i\pm e_j\mid i<j\},\qquad
+ (\alpha_1,\alpha_2,\alpha_3,\alpha_4)
+ =(e_1-e_2,e_2-e_3,e_3-e_4,e_3+e_4).
+ \label{eq:XIA10-droots}
+\end{equation}
+There are six pairs of positions and four choices of signs, hence 24 roots. Choose the involution that reverses the last coordinate. Its action on the simple roots makes the outer action explicit,
+\begin{equation}
+ \sigma(e_4)=-e_4,\qquad \sigma(e_i)=e_i\ (i<4),\qquad
+ (\sigma\alpha_1,\sigma\alpha_2,\sigma\alpha_3,\sigma\alpha_4)
+ =(\alpha_1,\alpha_2,\alpha_4,\alpha_3).
+ \label{eq:XIA10-involution}
+\end{equation}
+It preserves the vector weights $\{\pm e_i\}$ as a set. To see what it does to spinors, write their weights rather than identifying their equal dimensions,
+\begin{equation}
+ \begin{aligned}
+ W_s&=\left\{\tfrac12(\epsilon_1,\epsilon_2,\epsilon_3,\epsilon_4)\mid
+ \epsilon_i=\pm1,\ \prod_i\epsilon_i=1\right\},\\
+ W_c&=\left\{\tfrac12(\epsilon_1,\epsilon_2,\epsilon_3,\epsilon_4)\mid
+ \epsilon_i=\pm1,\ \prod_i\epsilon_i=-1\right\}.
+ \end{aligned}
+ \label{eq:XIA10-spinweights}
+\end{equation}
+Reversing one sign changes the product. Thus $\sigma W_s=W_c$, whereas $\sigma W_v=W_v$. The selected twist exchanges $8_s$ and $8_c$ and fixes the vector representation. It is one chosen $\mathbb Z_2$ inside the triality group, rather than the full set of $S_3$ twists.
+
+The invariant Cartan subspace is $e_4=0$. Project each root with $\pi=(1+\sigma)/2$, retaining each resulting vector once. Roots involving $e_4$ project to the short vectors $\pm e_i$, while the others remain unchanged,
+\begin{equation}
+ \pi R(D_4)=\{\pm e_i\pm e_j\mid 1\leq i<j\leq3\}
+ \cup\{\pm e_i\mid 1\leq i\leq3\}.
+ \label{eq:XIA10-broots}
+\end{equation}
+The twelve long roots have squared length two and the six short roots squared length one. These are $B_3$ roots. Boundary labels will also require the coroots,
+\begin{equation}
+ \beta^\vee=\frac{2\beta}{(\beta,\beta)},\qquad
+ R^\vee=\{\pm e_i\pm e_j\}\cup\{\pm2e_i\},\qquad
+ (N_{\ell^2=2},N_{\ell^2=4})=(12,6).
+ \label{eq:XIA10-croots}
+\end{equation}
+They form $C_3$. In the twisted construction the invariant Hitchin algebra is $\mathfrak{so}(7)$, and its Langlands-dual Nahm algebra is $\mathfrak{usp}(6)$. The interchange of root lengths matters. Rank three avoids the accidental $B_2=C_2$ identification, which would conceal this distinction. The folding calculation supplies these root systems; the assignment of their roles in the defect boundary condition comes from the compactification dictionary.
+
+A twist line records transport rather than a new local interaction. On a punctured sphere let $g_i$ denote small positively oriented loops. The fundamental-group relation and its image in the selected $\mathbb Z_2$ give
+\begin{equation}
+ \prod_i g_i=1,\qquad \prod_i\sigma^{\varepsilon_i}=1,
+ \qquad \sum_i\varepsilon_i=0\pmod2.
+ \label{eq:XIA10-parity}
+\end{equation}
+A trinion can therefore have one untwisted end $U$ and two twisted ends $T,M$. Changing $U$ to a third twisted end would give $\sigma^3=\sigma$, inconsistent with this relation. The names $T$ and $M$ will distinguish their boundary conditions, although both have the same outer holonomy.
+
+\begin{figure}[tb]
+ \centering\input{chapter-XVI.10/figures/twist.tex}
+ \caption{The selected $D_4$ involution and a permitted twisted trinion. In the left panel the two spinor nodes are exchanged, while the vector node is fixed. In the right panel the dashed arc joins the two twisted ends $T,M$; the untwisted end $U$ has no twist endpoint. The arc represents outer-automorphism transport.}
+ \label{GE-XI-A-10-fig-twist}
+\end{figure}
+
+This picture also determines the holonomy of a future tube. A separating circle enclosing $T$ and $M$ has holonomy $\sigma\sigma=1$, so sewing at the remaining $U$ end gives an untwisted tube. Sewing a twisted full end instead gives a twisted tube. We now carry that transport rule into the invariant differentials that measure Coulomb parameters.
+
+\section{Twisted differentials and their spectral curve}
+\label{GE-XI-A-10-differentials}
+
+The determinant is insensitive to the exchange of spinors, but the Pfaffian detects it. Let $B$ be a symmetric nondegenerate form with determinant one, and let $\Phi_z$ satisfy $\Phi_z^TB+B\Phi_z=0$. Then $A=B\Phi_z$ is skew. In a coordinate $z$, define the scalar coefficients by
+\begin{equation}
+ \det(x-\Phi_z)=x^8+c_2x^6+c_4x^4+c_6x^2+p_4^2,
+ \qquad p_4=\operatorname{Pf}(B\Phi_z).
+ \label{eq:XIA10-curve}
+\end{equation}
+Here $c_k(dz)^k$ and $p_4(dz)^4$ are the differentials. These characteristic coefficients use the $D_4$ convention directly. There is no extra minus sign inherited from an alternative $A$-type rearrangement of the curve.
+
+Choose an orthogonal matrix $O$ of determinant $-1$. Conjugation leaves the characteristic polynomial fixed. Since $BO=O^TB$ for the involution used below, Pfaffian covariance gives
+\begin{equation}
+ \operatorname{Pf}(O^TAO)=\det(O)\operatorname{Pf}(A)=-\operatorname{Pf}(A),
+ \qquad \sigma(c_2,c_4,c_6,p_4)=(c_2,c_4,c_6,-p_4).
+ \label{eq:XIA10-pfcov}
+\end{equation}
+One way to derive the covariance is to regard $A$ as a two-form on an eight-dimensional vector space. Its fourth exterior power is $4!\operatorname{Pf}(A)$ times the volume form. A change of basis multiplies that volume form by its determinant. Thus the sign follows from orientation, rather than from a choice of square-root branch after computing the determinant.
+
+Near a twisted end use the cover $z=t^2$. The coefficient matrix obeys the outer-equivariance condition
+\begin{equation}
+ \Phi_z(-t)=O\Phi_z(t)O,\qquad
+ c_{2j}(-t)=c_{2j}(t),\qquad p_4(-t)=-p_4(t).
+ \label{eq:XIA10-deck}
+\end{equation}
+Even powers of $t$ become integer powers of $z$. Odd powers become half-integer powers. The latter describe a differential valued in a sign local system, not an ordinary single-valued meromorphic function on the punctured $z$-sphere.
+
+The one-form itself includes a Jacobian. Writing its pullback coefficient as $\Psi_t$ gives
+\begin{equation}
+ \Phi=\Phi_z(t)\,dz=2t\Phi_z(t)\,dt=\Psi_t(t)\,dt,
+ \qquad -\Psi_t(-t)=O\Psi_t(t)O.
+ \label{eq:XIA10-jacobian}
+\end{equation}
+The minus sign on the left comes from $dt\mapsto-dt$. Dropping it would impose a different transformation on the one-form. Figure~\ref{GE-XI-A-10-fig-cover} separates the coefficient parity from the differential transformation.
+
+\begin{figure}[tb]
+ \centering\input{chapter-XVI.10/figures/cover.tex}
+ \caption{A local double cover $z=t^2$ of a twisted puncture. The two marked preimages of a nonzero $z$ are exchanged by the deck transformation. The Pfaffian coefficient changes sign, whereas its square does not. The lower relation records the one-form Jacobian that must accompany this exchange.}
+ \label{GE-XI-A-10-fig-cover}
+\end{figure}
+
+Why does $p_4$ remain an independent coordinate if only its square occurs in the curve? On a block-skew Cartan take four independent parameters $a_i$. The polynomial and Pfaffian are
+\begin{equation}
+ \det(x-\Phi)=\prod_{i=1}^4(x^2+a_i^2),\qquad
+ (c_2,c_4,c_6,p_4)=\bigl(e_1(a^2),e_2(a^2),e_3(a^2),\prod_i a_i\bigr).
+ \label{eq:XIA10-cartan}
+\end{equation}
+The elementary symmetric functions $e_j$ are evaluated on $a_1^2,\ldots,a_4^2$. Their fourth member is $p_4^2$. To test independence before squaring, put $y_i=a_i^2$. The Jacobian of all four elementary functions is a Vandermonde determinant. Applying the chain rule and then replacing $e_4$ by $p_4$ yields
+\begin{equation}
+ \left|\det\frac{\partial(c_2,c_4,c_6,p_4)}{\partial(a_1,a_2,a_3,a_4)}\right|
+ =8\left|\prod_{i<j}(a_i^2-a_j^2)\right|\ne0
+ \label{eq:XIA10-jacrank}
+\end{equation}
+when all squared eigenvalues differ and the displayed coordinate chart is nonsingular. For example $(1,2,3,5)$ works. Deleting $p_4$ leaves only three functions, hence loses rank. With $\lambda=x\,dz$ of dimension one and dimensionless $z$, the four generator degrees are
+\begin{equation}
+ [c_2,c_4,p_4,c_6]=(2,4,4,6),\qquad [p_4^2]=8.
+ \label{eq:XIA10-grading}
+\end{equation}
+Replacing a coordinate by its square changes the grading and loses its sign information, although every complex number still has a complex square root. A change in generator grading must not be confused with a restriction on attainable complex values. The same distinction will explain an exceptional puncture constraint at the end of the chapter.
+
+\section{Twisted puncture labels and boundary data}
+\label{GE-XI-A-10-punctures}
+
+A twist holonomy alone does not choose a puncture. We must specify the Nahm embedding and translate it to a Hitchin residue. For our three selected ends the massless data are
+\begin{equation}
+ \begin{array}{c|c|c|c|c}
+ &\text{Nahm partition}&\text{Hitchin partition}&(p_2,p_4,p_6;p_{\rm Pf})&\mathfrak f\\ \hline
+ U&[1^8]&[7,1]&(1,3,5;3)&\mathfrak{so}(8)\\
+ T&[1^6]&[7]&(1,3,5;7/2)&\mathfrak{usp}(6)\\
+ M&[6]&[1^7]&(1,1,1;1/2)&0
+ \end{array}
+ \label{eq:XIA10-puncturedata}
+\end{equation}
+These are written row partitions. The twisted Nahm partitions belong to $C_3$ and the twisted Hitchin partitions to $B_3$. The selected rows carry no further coefficient constraints. The boundary dictionary and its general allowed-pole bounds are physical inputs. We can calculate their centralizers and construct explicit matrices attaining these bounds.
+
+First distinguish full from principal Nahm data. On a basis indexed by $i=0,\ldots,5$, construct the irreducible $\mathfrak{sl}_2$ triple and its alternating invariant form,
+\begin{equation}
+ h_{ii}=5-2i,\quad e_{i,i+1}=1,\quad f_{i+1,i}=(i+1)(5-i),\quad
+ S_{ij}=(-1)^i\delta_{i+j,5}.
+ \label{eq:XIA10-triple}
+\end{equation}
+All other entries vanish. The successive nonzero entries of $f$ are $5,8,9,8,5$. Multiplying adjacent entries verifies
+\begin{equation}
+ [h,e]=2e,\qquad [h,f]=-2f,\qquad [e,f]=h,\qquad
+ e^TS+Se=f^TS+Sf=h^TS+Sh=0.
+ \label{eq:XIA10-slrelations}
+\end{equation}
+A matrix commuting with $h$ is diagonal, since its six eigenvalues differ. Commuting also with $e$ forces every diagonal entry to be the same. The symplectic Lie condition then removes that scalar,
+\begin{equation}
+ [Z,h]=[Z,e]=[Z,f]=0\ \Longrightarrow\ Z=aI_6,
+ \qquad Z^TS+SZ=2aS=0\ \Longrightarrow\ Z=0.
+ \label{eq:XIA10-principalcentralizer}
+\end{equation}
+Thus the principal Nahm label $[6]$ has trivial connected flavor algebra. For the zero embedding, $[1^6]$, only the symplectic equation remains. In a Darboux basis it has the block solution
+\begin{equation}
+ Z=\begin{pmatrix}A&B_0\\ C_0&-A^T\end{pmatrix},\qquad
+ B_0=B_0^T,\quad C_0=C_0^T,\qquad \dim\mathfrak{usp}(6)=9+6+6=21.
+ \label{eq:XIA10-fullcentralizer}
+\end{equation}
+Full therefore means zero Nahm embedding here. Commuting with the nilpotent $e$ alone would give a different, larger commutant and would not calculate the flavor algebra of this boundary condition.
+
+For a local pole witness let $S_7$ be the symmetric matrix $(S_7)_{ij}=(-1)^i\delta_{i+j,6}$ for $0\leq i,j\leq6$. The following explicit block matrices define an orthogonal family,
+\begin{equation}
+ \begin{gathered}
+ B=\operatorname{diag}(S_7,1),\quad O=\operatorname{diag}(I_7,-1),\quad
+ X=\operatorname{diag}(J_7,0),\\
+ A=\operatorname{diag}(S_7^{-1}K,0),\qquad
+ Y=\begin{pmatrix}0&v\\-v^TS_7&0\end{pmatrix}.
+ \end{gathered}
+ \label{eq:XIA10-witnessmatrices}
+\end{equation}
+Here $(J_7)_{i,i+1}=1$, $v=(1,2,3,5,7,11,13)^T$, and $K$ is skew with upper entries $K_{ij}=((i+2)(j+3)\bmod11)-5$, now indexed by $0\leq i<j\leq6$. These entry formulas specify every matrix. They give $X^7=0$, $X^6\ne0$, $OXO=X$, $OAO=A$ and $OYO=-Y$. The Jordan type of $X$ is $[7,1]$, with its $7$ block the principal $B_3$ residue.
+
+Use $\Phi_z=X/t^2+Y/t+A$ on $z=t^2$. The first coefficient can be checked without expanding an eight-by-eight determinant. The specified matrices give
+\begin{equation}
+ \begin{gathered}
+ \operatorname{Tr}X^2=0,\quad \operatorname{Tr}A^2=-80,\quad
+ \operatorname{Tr}Y^2=2,\quad \operatorname{Tr}(XA)=-16,\\
+ \operatorname{Tr}(XY)=\operatorname{Tr}(AY)=0,\qquad
+ c_2=-\tfrac12\operatorname{Tr}\Phi_z^2
+ =-\tfrac12\left[-80+\frac{2-32}{t^2}\right]
+ =40+\frac{15}{t^2}.
+ \end{gathered}
+ \label{eq:XIA10-witnesstraces}
+\end{equation}
+Deleting $X$ removes the cross term $2\operatorname{Tr}(XA)/t^2$ and gives $c_2=40-t^{-2}$. To obtain the higher coefficients, write $T_j=\operatorname{Tr}\Phi_z^j$ and $\det(I-s\Phi_z)=\sum_m c_ms^m$. Expanding its logarithm yields the recurrence
+\begin{equation}
+ m c_m=-\sum_{j=1}^{m}c_{m-j}T_j,\qquad c_0=1,\qquad
+ c_4=\frac{T_2^2-2T_4}{8},\qquad
+ c_6=-\frac{T_2^3}{48}+\frac{T_2T_4}{8}-\frac{T_6}{6}.
+ \label{eq:XIA10-newton}
+\end{equation}
+Here odd traces vanish by orthogonality. For the Pfaffian, pair the first index with each remaining index of the skew matrix $B\Phi_z$ in turn. The signed matching expansion is
+\begin{equation}
+ \operatorname{Pf}(M)=\sum_{j=2}^{2n}(-1)^j M_{1j}
+ \operatorname{Pf}(M_{\widehat1\widehat j}),\qquad
+ \operatorname{Pf}(\varnothing)=1.
+ \label{eq:XIA10-pfrecurrence}
+\end{equation}
+These recurrences give the full Laurent expressions
+\begin{equation}
+ \begin{aligned}
+ c_2&=40+15t^{-2},\\
+ c_4&=1545+2222t^{-2}-1509t^{-4}+23t^{-6},\\
+ c_6&=-113762+260545t^{-2}-4328t^{-4}-13871t^{-6}+1408t^{-8}+55t^{-10},\\
+ p_4&=-1931t^{-1}+72t^{-3}+91t^{-5}+13t^{-7}.
+ \end{aligned}
+ \label{eq:XIA10-fullwitness}
+\end{equation}
+The nonzero leading coefficients attain $(1,3,5;7/2)$ in the $z$ coordinate. Removing precisely the residue $X$ changes the boundary to a minimal witness,
+\begin{equation}
+ \begin{aligned}
+ \Phi_z&=Y/t+A,& c_2&=40-t^{-2},& c_4&=1545+1104t^{-2},\\
+ c_6&=-113762+280983t^{-2},&& p_4=-1931t^{-1}.&&
+ \end{aligned}
+ \label{eq:XIA10-minimalwitness}
+\end{equation}
+The resulting orders are $(1,1,1;1/2)$. Each determinant term uses the eighth row and column at most once, so it contains at most two entries from the odd block $Y/t$. Each Pfaffian matching pairs the eighth index exactly once, giving at most one such entry. This explains the small orders after $X$ is removed. In an ordinary untwisted coordinate $z$, the family $X/z+A+Y$ instead gives
+\begin{equation}
+ (p_2,p_4,p_6;p_{\rm Pf})=(1,3,5;3).
+ \label{eq:XIA10-untwistedwitness}
+\end{equation}
+These examples demonstrate attainment of the selected sourced bounds. Their finite number does not establish the generic defect classification or exclude other constraints for other rows.
+
+\begin{figure}[tb]
+ \centering\input{chapter-XVI.10/figures/punctures.tex}
+ \caption{The three puncture records used in the construction. Each column gives its written Nahm label, Hitchin label and flavor algebra. The dashed arc marks the two outer-twisted records. The arrows translate boundary labels between the appropriate algebras; they do not identify the Nahm and Hitchin partitions. Pole tuples are given in \eqref{eq:XIA10-puncturedata}.}
+ \label{GE-XI-A-10-fig-punctures}
+\end{figure}
+
+We can now assemble a surface using actual boundary conditions. The full flavor algebra at an end specifies the candidate gauging, but it still does not identify the matter residing on a trinion. That identification is the next physical input.
+
+\section{Gluing two fixtures into a complete theory}
+\label{GE-XI-A-10-gluing}
+
+The trinion $F=(U,T,M)$ is identified by the twisted $D$ construction as one half-hypermultiplet in $(8_v,6)$ of $\mathfrak{so}(8)\oplus\mathfrak{usp}(6)$. This physical statement supplies more information than its vanishing Coulomb rank. It is compatible with the real vector metric $I_8$ and alternating fundamental metric $J_6$,
+\begin{equation}
+ \Omega=I_8\otimes J_6,\qquad \Omega^T=-\Omega,\qquad
+ \det\Omega\ne0,\qquad n_h(F)=\tfrac12\dim(8_v\otimes6)=24.
+ \label{eq:XIA10-reality}
+\end{equation}
+The product representation is pseudoreal and admits the half-hyper reality condition. This calculation checks the representation's reality; it does not derive the existence of the physical fixture.
+
+Let us first calculate its Coulomb sections and then sew it. A degree-$k$ differential with finite pole orders $p_i$ can be written as $P(z)\prod_{i<\infty}(z-z_i)^{-p_i}(dz)^k$. A numerator monomial of degree $j$ has infinity order
+\begin{equation}
+ p_\infty^{\rm term}=2k+j-\sum_{i<\infty}p_i,\qquad
+ 0\leq j\leq\sum_i p_i-2k,\qquad
+ h^0=\max(0,1-2k+\sum_i p_i).
+ \label{eq:XIA10-sectioncount}
+\end{equation}
+For the Pfaffian, extract the square-root factors at the twisted ends before treating $P$ as an ordinary polynomial. The even number of sign holonomies makes the total exponent integral. The same infinity argument then applies to its half-integer pole orders. For $(U,T,M)$ the three even sums are $3,7,11$, and the Pfaffian sum is $3+7/2+1/2=7$. Consequently
+\begin{equation}
+ (d_2,d_4,d_6;d_{\rm Pf})(F)
+ =(1-4+3,1-8+7,1-12+11;1-8+7)=(0,0,0;0).
+ \label{eq:XIA10-fixturespectrum}
+\end{equation}
+This is consistent with the supplied free matter, while not identifying that matter by itself.
+
+Sew two $U$ ends. The external ends are $(T,M,T,M)$ and the cylinder is untwisted. Place $T$ at $0,\infty$ and $M$ at $1,q$, with $q\ne0,1,\infty$. The pole sums become $4,8,12;8$, so each of the four generators has one coefficient. The explicit massless basis is
+\begin{equation}
+ \begin{aligned}
+ c_2&=\frac{u_2}{z(z-1)(z-q)},&
+ c_4&=\frac{u_4}{z^3(z-1)(z-q)},\\
+ c_6&=\frac{u_6}{z^5(z-1)(z-q)},&
+ p_4&=\frac{v_4}{z^{7/2}(z-1)^{1/2}(z-q)^{1/2}}.
+ \end{aligned}
+ \label{eq:XIA10-globalbasis}
+\end{equation}
+The corresponding powers of $dz$ are understood as in Section~10.2. A loop around each external end reverses $p_4$; its square is single valued. To check the omitted infinity end, put $w=1/z$. For the even forms the denominator degree is $k+1$, and hence
+\begin{equation}
+ \frac{(dz)^k}{z^{k-1}(z-1)(z-q)}
+ =\frac{(-1)^kw^{-(k-1)}(dw)^k}{(1-w)(1-qw)},\qquad k=2,4,6.
+ \label{eq:XIA10-eveninfinity}
+\end{equation}
+For the Pfaffian the total finite exponent is $9/2$, while the Jacobian has exponent eight. Its infinity order is $8-9/2=7/2$, exactly the second $T$ pole. Adding a linear numerator to any displayed form would increase its infinity order by one and violate that bound.
+
+Substitution into \eqref{eq:XIA10-curve} gives a complete massless base family,
+\begin{equation}
+ \begin{gathered}
+ x^8+\frac{u_2x^6}{z(z-1)(z-q)}+
+ \frac{u_4x^4}{z^3(z-1)(z-q)}\\
+ {}+\frac{u_6x^2}{z^5(z-1)(z-q)}+
+ \frac{v_4^2}{z^7(z-1)(z-q)}=0,\qquad \lambda=x\,dz.
+ \end{gathered}
+ \label{eq:XIA10-completecurve}
+\end{equation}
+Thus the Coulomb degrees are $2,4,4,6$, and the four-puncture complex structure supplies one dimensionless marginal parameter $q$. This is a massless family of coefficients, without a choice of absolute period normalization or a construction of the massive family.
+
+\begin{figure}[tb]
+ \centering\input{chapter-XVI.10/figures/gluing_so.tex}
+ \caption{Sewing the untwisted full ends $U$ of two copies of $F$. The central cylinder carries $\mathfrak{so}(8)$. Each dashed arc joins $T$ to $M$ on its own trinion, so the cylinder has trivial outer holonomy. The four external ends are $T,M,T,M$, the decoration used in \eqref{eq:XIA10-globalbasis}.}
+ \label{GE-XI-A-10-fig-so}
+\end{figure}
+
+As $\mathfrak{so}(8)$ matter, each half-bifundamental is six vector half-hypers. Two copies are therefore six full vector hypers. With $h^\vee_{\mathfrak{so}(8)}=6$ and vector index one, the screening and anomaly calculation is
+\begin{equation}
+ \begin{gathered}
+ b_0=2h^\vee-2N_f=12-12=0,\qquad n_v=28,\quad n_h=2\cdot24=48,\\
+ (a,c)=\left(\frac{5n_v+n_h}{24},\frac{2n_v+n_h}{12}\right)
+ =\left(\frac{47}{6},\frac{26}{3}\right).
+ \end{gathered}
+ \label{eq:XIA10-soanomalies}
+\end{equation}
+The sourced real-matter flavor rule gives the full massless flavor algebra $\mathfrak{usp}(12)$, of dimension $6(13)=78$. The visible $\mathfrak{usp}(6)\oplus\mathfrak{usp}(6)$ from the two $T$ ends is a subgroup. Counting only the puncture currents would miss transformations mixing the two collections of vectors. The graded spectrum also gives $\sum(2\Delta-1)=3+7+7+11=28=4(2a-c)$.
+
+Now change which full ends are sewn. Gluing $T$ to $T$ gives a twisted $\mathfrak{usp}(6)$ cylinder and external decoration $(U,M,U,M)$. Its even pole sums are unchanged. Its Pfaffian sum is instead $3+1/2+3+1/2=7$, leaving no Pfaffian section,
+\begin{equation}
+ (d_2,d_4,d_6;d_{\rm Pf})=(1,1,1;0),\qquad
+ \{\Delta\}_{\mathfrak{usp}(6)}=\{2,4,6\}.
+ \label{eq:XIA10-spspectrum}
+\end{equation}
+For example place $U$ at $0,\infty$ and $M$ at $1,q$. The same three rational even coefficients work, whereas a putative Pfaffian constant numerator would have finite exponents $3,1/2,1/2$ and infinity order four, exceeding the allowed order three. Its numerator degree bound is $-1$.
+
+\begin{figure}[tb]
+ \centering\input{chapter-XVI.10/figures/gluing_sp.tex}
+ \caption{Sewing the twisted full ends $T$. The dashed line crosses the $\mathfrak{usp}(6)$ cylinder and joins the remaining twisted minimal ends $M$. The external full ends are now untwisted $U$ ends. This surface differs from Figure~\ref{GE-XI-A-10-fig-so} in its external decorations and gives a different gauge theory.}
+ \label{GE-XI-A-10-fig-sp}
+\end{figure}
+
+Each fixture contributes eight fundamental half-hypers to this gauging. Thus there are sixteen half-hypers, or eight full fundamentals, and $h^\vee=4$. With the fundamental screening contribution of one full symplectic hyper equal to one,
+\begin{equation}
+ \begin{gathered}
+ b_0=2\cdot4-8=0,\qquad n_v=21,\quad n_h=48,\\
+ (a,c)=\left(\frac{51}{8},\frac{15}{2}\right),\qquad N_{\rm half}=16=0\pmod2.
+ \end{gathered}
+ \label{eq:XIA10-spanomalies}
+\end{equation}
+The last condition is the fundamental Witten parity test. Removing just one half-hyper makes that parity odd and gives $b_0=1/2$. Treating each original fixture as a full bifundamental instead doubles screening, giving $b_0=-12$ for the orthogonal gauging and $-8$ for the symplectic gauging. The half factor therefore affects both local anomalies and global consistency of the symplectic matter representation.
+
+The sourced pseudoreal-matter flavor rule gives $\mathfrak{so}(16)$ of dimension $16\cdot15/2=120$, containing the visible $\mathfrak{so}(8)\oplus\mathfrak{so}(8)$. The local full-leg levels $k_{\mathfrak{so}(8)}=12$ and $k_{\mathfrak{usp}(6)}=8$ are consistent with this same half-bifundamental count. Their agreement uses the matter premise, so it is not an independent identification of that matter. The two gluings have different ranks, anomalies and external ends. They are two constructions using one fixture, with no duality between them asserted. Absolute gauge and flavor groups and line operators require the additional choices treated in Chapter~11.
+
+\section{Reading D- and E-type fixture tables}
+\label{GE-XI-A-10-exceptional}
+
+What information must be retained when the twisted algebra is exceptional? Root folding still determines an invariant root system, but it does not determine the defect. We can isolate that distinction with two twisted $E_6$ punctures.
+
+Take the $E_6$ diagram to have chain $1-2-3-4-5$ and an extra node $6$ attached to $3$. Its Gram matrix and involution are
+\begin{equation}
+ G=\begin{pmatrix}
+ 2&-1&0&0&0&0\\-1&2&-1&0&0&0\\0&-1&2&-1&0&-1\\
+ 0&0&-1&2&-1&0\\0&0&0&-1&2&0\\0&0&-1&0&0&2
+ \end{pmatrix},\qquad
+ \sigma=(1\ 5)(2\ 4).
+ \label{eq:XIA10-egram}
+\end{equation}
+In simple-root coordinates a reflection changes only its $i$th coefficient,
+\begin{equation}
+ s_i(v)=v-\left(\sum_jG_{ij}v_j\right)e_i,\qquad
+ \pi(v)=\tfrac12(v+\sigma v).
+ \label{eq:XIA10-ereflections}
+\end{equation}
+Starting with the six simple roots, this operation and sign reversal generate the 72 $E_6$ roots. For example $s_2(e_1)=e_1+e_2$ and $s_3(e_1+e_2)=e_1+e_2+e_3$. Their projections include $\beta_1+\beta_2$ and $\beta_1+\beta_2+\beta_3$, where
+\begin{equation}
+ \begin{gathered}
+ (\beta_1,\beta_2,\beta_3,\beta_4)
+ =\left(\frac{\alpha_1+\alpha_5}{2},\frac{\alpha_2+\alpha_4}{2},\alpha_3,\alpha_6\right),\\
+ ((\beta_i,\beta_j))=
+ \begin{pmatrix}1&-1/2&0&0\\-1/2&1&-1&0\\0&-1&2&-1\\0&0&-1&2\end{pmatrix}.
+ \end{gathered}
+ \label{eq:XIA10-fgram}
+\end{equation}
+The double link between the second and third roots identifies $F_4$. Projecting the generated root set gives 48 distinct vectors, 24 with squared length one and 24 with squared length two. The familiar realization makes these multiplicities transparent,
+\begin{equation}
+ R(F_4)=\{\pm e_i\pm e_j\}\cup\{\pm e_i\}
+ \cup\left\{\tfrac12(\pm e_1\pm e_2\pm e_3\pm e_4)\right\},\qquad
+ 24+8+16=48.
+ \label{eq:XIA10-froots}
+\end{equation}
+The folding is a calculation about roots. The signs on invariant polynomials require a further source input. In the twisted $E_6$ construction the invariant degrees and their outer eigenvalues are
+\begin{equation}
+ k=(2,5,6,8,9,12),\qquad \sigma_k=(+1,-1,+1,+1,-1,+1).
+ \label{eq:XIA10-esigns}
+\end{equation}
+Thus degrees five and nine have half-integral local pole orders at a twisted end. This is a translation of the sourced invariant action, rather than a derivation of it from the root count.
+
+The two selected records have the same pole tuple,
+\begin{equation}
+ (p_2,p_5,p_6,p_8,p_9,p_{12})=(1,9/2,5,7,15/2,11),
+ \label{eq:XIA10-epoles}
+\end{equation}
+but retain different Nahm names and additional data. In these $F_4$ Bala--Carter labels, a tilde marks a short-root Levi component. It distinguishes $\widetilde A_1$ from the long-root $A_1$ component. The $A_1$ row has Hitchin record $(F_4(a_1),\mathbb Z_2)$, flavor $Sp(3)_{13}$ and $(\delta n_h,\delta n_v)=(599,584)$. The $\widetilde A_1$ row has underlying orbit $F_4(a_1)$, flavor $SU(4)_{12}$ and $(584,572)$. The attached $\mathbb Z_2$ is Sommers--Achar information, an additional discrete orbit and boundary label. It is distinct from the $\mathbb Z_2$ outer holonomy that transports fields around the puncture. These orbit, flavor-level and $\delta n_h$ assignments come from the boundary tables, not from folding the diagram. Here $Sp(3)$ means $USp(6)$.
+
+The difference that we can calculate is the effect of the sourced constraint for $\widetilde A_1$. Introduce a local degree-six coefficient $a^{(6)}_{11/2}$ and require
+\begin{equation}
+ h_6=\frac{a^{(6)}_{11/2}}{z^{11/2}},\qquad
+ \phi_{12}-h_6^2=O(z^{-10}),\qquad c^{(12)}_{11}=(a^{(6)}_{11/2})^2.
+ \label{eq:XIA10-aconstraint}
+\end{equation}
+The subscript describes pole order; the superscript describes scaling degree. In particular the half-integral pole order $11/2$ does not make this a Coulomb operator of dimension $11/2$. The leading degree-twelve coefficient is replaced by a new independent degree-six coordinate. Its square still attains every complex value. What changes is the graded coordinate algebra and the identification under its discrete action.
+
+Write the local contributions in degree order $(2,3,4,5,6,8,9,12)$. The two profiles are
+\begin{equation}
+ \begin{aligned}
+ d^{A_1}&=(1,0,0,9/2,5,7,15/2,11),\\
+ d^{\widetilde A_1}&=(1,0,0,9/2,6,7,15/2,10),\qquad
+ \Delta d_6=1,\quad\Delta d_{12}=-1.
+ \end{aligned}
+ \label{eq:XIA10-eprofiles}
+\end{equation}
+These are local contributions, which may be half-integral; they are not the spectrum of a complete physical theory. Using the weighted sum for the local vector contribution we obtain
+\begin{equation}
+ \begin{aligned}
+ \delta n_v(A_1)&=3+9(9/2)+11(5)+15(7)+17(15/2)+23(11)=584,\\
+ \delta n_v(\widetilde A_1)&=584+(2\cdot6-1)-(2\cdot12-1)=572.
+ \end{aligned}
+ \label{eq:XIA10-evectors}
+\end{equation}
+The twelve-unit shift follows from the actual constraint. Keeping only the common pole tuple would incorrectly retain 584 in both rows. Conversely, this sum does not calculate the listed $\delta n_h$ or flavor levels.
+
+\begin{figure}[tb]
+ \centering\input{chapter-XVI.10/figures/constraint.tex}
+ \caption{The two twisted $E_6$ records share an underlying Hitchin orbit and pole tuple. The $A_1$ record also carries the displayed discrete label. For $\widetilde A_1$, the constraint replaces a degree-twelve generator by a degree-six generator whose square is the leading degree-twelve coefficient. The lower arrow tracks the resulting weighted vector contribution.}
+ \label{GE-XI-A-10-fig-constraint}
+\end{figure}
+
+This two-row comparison supplies a practical reading method. Determine the outer action, keep Nahm and Hitchin labels separate, retain discrete information, and impose coefficient constraints before counting graded parameters. Only then combine local records with a full surface and its permitted cylinders. The method uses both algebra and physical boundary data. It does not construct a general exceptional fixture or classify all twisted defects.
+
+\section*{Take-home message}
+The selected $D_4$ twist exchanges the spinors and makes the Pfaffian a sign-valued degree-four differential. Its invariant $B_3$ root system and dual $C_3$ Nahm system have different roles. With the supplied $(U,T,M)$ half-bifundamental, sewing the untwisted full ends constructs $\mathfrak{so}(8)$ with six vectors, while sewing the twisted full ends constructs $\mathfrak{usp}(6)$ with eight fundamentals. The external decorations change with the sewing. The exceptional example shows why identical pole bounds do not determine the grading or the physical puncture.
+
+\section*{Exercises}
+\begin{enumerate}
+ \item Generate the $D_4$ root set and apply the chosen reflection to its vector and spinor weights. Submit the original and projected root counts, the $B_3$ squared-length multiplicities at lengths squared $(2,1)$ and the coroot multiplicities at $(2,4)$, the spinor-exchange indicator, and the product holonomy for three twisted ends, with $\sigma$ represented by $-1$. In writing derive the coroot lengths and explain why neither a physical gauge group nor a defect label follows from projection alone.
+ \item Use \eqref{eq:XIA10-cartan} at $(a_1,a_2,a_3,a_4)=(1,2,3,5)$. Submit $(c_2,c_4,c_6,p_4)$, their Jacobian rank, the rank after deleting $p_4$, their parity signs in that order, and the pullback Jacobian exponent in $2t\,dt$. Derive Pfaffian covariance using the determinant line. Explain why a squared coefficient of degree eight does not replace the independent degree-four generator without changing the graded description.
+ \item Construct \eqref{eq:XIA10-triple} and its invariant form. Submit the nullities of the full-triple centralizer and the zero-embedding centralizer, and the ordered pole tuples of $T,M,U$, each in $(2,4,6;\mathrm{Pf})$ order. In writing show the diagonal commutant argument, distinguish it from commuting with $e$ alone, and identify which steps in the Nahm-to-Hitchin conversion use the physical boundary dictionary.
+ \item Reconstruct all four forms in \eqref{eq:XIA10-globalbasis}. Submit the infinity orders in $(c_2,c_4,c_6,p_4)$ order, the constant-numerator multiplicities for $(T,M,T,M)$ and $(U,M,U,M)$ in that order, and the number of complex marginal parameters. Show the square-root extraction and infinity calculation in writing. Explain why the spectrum identification uses the compactification dictionary in addition to this section calculation.
+ \item Gauge either full leg of two copies of the half-hyper $(8_v,6)$. For each gauging submit $(b_0,n_v,n_h,a,c)$ and the full flavor-algebra dimension. Submit the symplectic half-hyper count, the beta coefficient after removing one fundamental half-hyper, and the two beta coefficients after incorrectly replacing each fixture by a full bifundamental. In writing derive all representation multiplicities, give the Witten parity diagnosis, and explain why the visible puncture algebra need not exhaust the flavor algebra. State why these two surfaces do not establish a duality.
+ \item Fold the $E_6$ diagram with \eqref{eq:XIA10-ereflections} and read the two exceptional puncture records. Submit the original and folded root counts, the two root-length multiplicities, the odd invariant degrees, $(\Delta d_6,\Delta d_{12})$, and the two $\delta n_v$ values. Derive the weighted shift in writing. Explain the distinct meanings of pole order, scaling degree and Sommers--Achar information, and why the square relation changes grading while leaving all complex leading-coefficient values attainable.
+\end{enumerate}
+For benchmark submissions, see \texttt{benchmark/PROTOCOL.md}. Use exact rational answers and preserve the specified array orders. Include all six written arguments.
+
+\section*{Exit checklist}
+The reader should be able to carry an outer action from weights to invariant differentials, include the pullback Jacobian, and recover both the finite and infinity pole bounds of a massless family. A complete gauging should specify the actual fixture matter, its half factor, the sewn end and the remaining ends before screening or anomaly arithmetic. A table comparison should retain the orbit, discrete information and coefficient constraints before translating poles into graded contributions. Chapter~11 adds the global-form and line-operator information absent from these Lie-algebra constructions.
+
+\section*{Sources and scope}
+\noindent\textcolor{RoyalBlue}{\textbf{Section 10.1.}}
+The root, weight, coroot and fundamental-group calculations are \ec{MATH}. The physical $D_4$ involution, invariant Hitchin algebra and dual Nahm-label dictionary are \ec{GEO-E}, using \textcite[arXiv v1, pp.~1--3, eq.~(2.2), footnotes 5--7]{CDTD}. Only the selected order-two subgroup is treated, without a full triality-defect construction.
+
+\medskip\noindent\textcolor{RoyalBlue}{\textbf{Section 10.2.}}
+The determinant, Pfaffian covariance, deck-equivariance and Cartan independence calculations are \ec{MATH}. The physical invariant-differential assignment uses \textcite[arXiv v1, pp.~2--3, eqs.~(2.1)--(2.2)]{CDTD}, graded \ec{GEO-E}. The characteristic-coefficient and cotangent conventions are those of Chapter~4, with the $D$-type sign translation stated in the text. No global moduli-space existence theorem or absolute period normalization is inferred from the local calculation.
+
+\medskip\noindent\textcolor{RoyalBlue}{\textbf{Section 10.3.}}
+The chosen boundary records and generic allowed-pole bounds are \ec{GEO-E}, from \textcite[arXiv v1, \S2, pp.~2--5; \S3.1.1, pp.~33--34; \S4.1, p.~60]{CDTD}. The centralizer and explicit Laurent calculations are \ec{MATH}. They attain these sourced bounds and do not establish a general classification. The flavor centralizer is that of the full Nahm triple. Chapter~5 supplies the Nahm/Hitchin naming convention, without transferring its $A$-type physical defect dictionary to this construction.
+
+\medskip\noindent\textcolor{RoyalBlue}{\textbf{Section 10.4.}}
+The actual half-bifundamental fixture and permissible cylinders are \ec{GEO-E}, from \textcite[arXiv v1, \S4.1, pp.~59--60]{CDTD}. Reality and full matter-flavor rules use \textcite[arXiv v2, \S3.1, pp.~9--10, eq.~(3.2); opening of \S3.2, p.~11]{TachikawaSOUSp}, also \ec{GEO-E}. The representation and rational-section calculations are \ec{MATH}; identifying their degrees with physical Coulomb generators uses the sourced Hitchin dictionary. Screening and additive anomaly arithmetic are \ec{ANOM}, conditional on that matter premise and the Chapter~6 normalization, with power one beta coefficient and two conformal anomaly coefficients per model, plus the symplectic fundamental parity test. The dimensions 78 and 120 translate the sourced flavor identifications; they are not independent derivations of physical current algebras. Local levels 12 and 8 share the matter premise. No duality between these differently decorated surfaces, absolute group, line lattice or massive period normalization is asserted.
+
+\medskip\noindent\textcolor{RoyalBlue}{\textbf{Section 10.5.}}
+The root folding and conditional regrading are \ec{MATH}. The invariant signs, exceptional boundary labels, orbit/discrete information, constraint, levels and $\delta n_h$ entries are \ec{GEO-E}, from \textcite[arXiv v1, \S2.2, p.~2; \S3.1, p.~3, the $A_1,\widetilde A_1$ rows; Appendix~A, p.~46, first constraint row]{CDTEsix}. Reading degrees five and nine from the sourced signs is a translation, not an independent automorphism calculation. The weighted sum recomputes only $\delta n_v$ from the sourced constraint. Local half-integral contributions are not a full SCFT spectrum. This bounded comparison supplies no general exceptional fixture construction.
+\printbibliography[heading=subbibliography]

@@ -1,0 +1,1586 @@
+\chapter{\texorpdfstring{$3d$}{3d} supersymmetric field theories}
+\label{ch:V06}
+
+\noindent\textbf{Reader contract.}\enspace
+A photon in three dimensions has one propagating polarization. At low energies an abelian photon can
+therefore be described by a compact scalar, the dual photon. Combined with the scalar in a
+supersymmetric vector multiplet, it gives a Coulomb branch whose local operators carry magnetic flux.
+This is why three-dimensional gauge dynamics calls for monopole operators rather than scalar vacuum
+expectation values alone. The chapter first derives the dual-photon and topological-current
+normalizations, then computes monopole dimensions in SQED. It next uses the round-sphere free energy
+to determine a free chiral's R-charge, and follows the effect of a Chern--Simons level on monopole
+charge and duality. ABJM illustrates the leading $N^{3/2}$ growth of that free energy. With eight
+supercharges, the same monopoles generate a hyperk\"ahler Coulomb branch; mirror symmetry relates it
+to a Higgs branch that can be computed by a hyperk\"ahler quotient. Chapters~1 and~2 supply the
+algebra and multiplet grammar, while Chapters~3 and~5 supply the four-dimensional comparisons. The
+local calculations here use established field-theory formulas and dualities whose general proofs are
+identified in the chapter-end apparatus.
+
+\begin{keybox}{What this chapter delivers}
+The $3d\ \mathcal{N}=2$ multiplets, the real scalar $\sigma$ in the vector multiplet, and the
+dualization of the photon (\S\ref{sec:V06-multiplets}); the dual photon, the Coulomb branch as a
+quantum object, and the topological $U(1)_J$ current $j_J = \star F/2\pi$ (\S\ref{sec:V06-coulomb});
+monopole operators, the GNO magnetic charge, flux attachment, and the Borokhov--Kapustin--Wu dimension
+formula worked on $U(1)$ SQED (\S\ref{sec:V06-monopole}); F-maximization, the sphere free energy
+$F[\Delta]$ and the one-loop function $\ell(z)$, the free-chiral value $\Delta=\tfrac12$, and the
+$F$-theorem (\S\ref{sec:V06-fmax}); Chern-Simons-matter, the quantized level $k$, and the parity
+anomaly $k+\tfrac12 T(R)\in\mathbb{Z}$ (\S\ref{sec:V06-cs}); ABJM $U(N)_k\times U(N)_{-k}$, the
+$\mathcal{N}=6\to\mathcal{N}=8$ enhancement, and the $N^{3/2}$ free energy (\S\ref{sec:V06-abjm}); the
+Aharony and Giveon--Kutasov dualities, their rank maps, and the $S^3$ partition-function identity as
+evidence (\S\ref{sec:V06-dualities}); the $\mathcal{N}=4$ enhancement, the twin hyperk\"ahler
+Coulomb and Higgs branches, the $SU(2)_C\times SU(2)_H$ R-symmetry, and the monopole-generated Coulomb
+ring $V_+V_-=\Phi^{N_f}$ (\S\ref{sec:V06-n4}); and three-dimensional mirror symmetry as the Coulomb
+$\leftrightarrow$ Higgs exchange, with the basic $N_f=1$ pair and the $T[SU(2)]$ self-mirror worked
+(\S\ref{sec:V06-mirror}).
+\end{keybox}
+
+\section{\texorpdfstring{$\mathcal{N}=2$}{N=2} multiplets and the dual photon}
+\label{sec:V06-multiplets}
+
+A $3d\ \mathcal{N}=2$ theory has four real supercharges. This is the same count as $4d\
+\mathcal{N}=1$: dimensional reduction of a four-dimensional $\mathcal{N}=1$ theory on a circle gives a
+three-dimensional $\mathcal{N}=2$ theory, so the two share their supercharge algebra and their
+R-symmetry $U(1)_R$. The supercharge table of Chapter~1 records this as the $4Q$ row $4d\ \mathcal{N}=1 =
+3d\ \mathcal{N}=2 = 2d\ (2,2)$. Four real supercharges is twice the minimal three-dimensional spinor:
+a minimal $3d$ spinor is two-component real, so $3d\ \mathcal{N}=1$ has two supercharges and $3d\
+\mathcal{N}=2$ has $2\times 2=4$, the four-supercharge workhorse. We take the count and the multiplet
+grammar as given and build the genuinely new three-dimensional structure on top of it.
+
+The R-symmetry is a single abelian $U(1)_R$, inherited from the four-dimensional $U(1)_R$. As in
+four dimensions, the fermion in a chiral multiplet has R-charge one less than the scalar, $R_\psi=
+\Delta-1$ (with $\Delta$ the scalar R-charge), and the gaugino has R-charge $+1$. This shift is the
+input to the monopole dimension \eqref{eq:V06-monopoledim} and to F-maximization
+(\S\ref{sec:V06-fmax}); we recall it, and do not re-derive the multiplet R-charges, which are
+Chapter~2 grammar.
+
+The two multiplets are the ones fixed in Chapter~2, read in three dimensions.
+\begin{itemize}
+\item \emph{Chiral} $\Phi$: a complex scalar $\phi$, a Dirac fermion $\psi$, and an auxiliary field $F$.
+\item \emph{Vector} $V$: a gauge field $A_\mu$, a gaugino, an auxiliary field $D$, and one extra real
+scalar that is the first new fact of the chapter. Reducing a four-dimensional vector multiplet to three
+dimensions, the gauge field $A_M$, $M=0,1,2,3$, splits into a three-dimensional gauge field $A_\mu$,
+$\mu=0,1,2$, and one leftover component $A_3$. That leftover has no gauge index to carry in three
+dimensions, so it becomes a \emph{real scalar} $\sigma$ sitting in the vector multiplet alongside the
+photon:
+\begin{equation}
+\label{eq:V06-vectormult}
+  A_M \;\xrightarrow{\;4d\to 3d\;}\; \bigl(A_\mu,\ \sigma\bigr),
+  \qquad \sigma \equiv A_3 .
+\end{equation}
+\end{itemize}
+The extra component supplies a real scalar in the $3d\ \mathcal{N}=2$ vector multiplet. In the
+gauge-field normalization of the covariant derivative, $[\sigma]=1$ and $[g^2]=1$; a canonically
+rescaled free scalar instead has dimension $\tfrac12$. For a $U(1)$ theory a nonzero
+$\langle\sigma\rangle$ gives a real mass $|q\sigma|$ to a
+field of charge $q$, so $\sigma$ parametrizes a direction of the moduli space of vacua just like a
+four-dimensional adjoint scalar. But in three dimensions this is only half of the story.
+
+\medskip\noindent\textbf{The photon dualizes to a scalar.}\enspace
+The second new fact is special to three dimensions. Count the physical polarizations. A free photon in
+$d$ dimensions carries $d-2$ on-shell states, so in $d=3$ it carries
+\begin{equation}
+\label{eq:V06-photondof}
+  d-2 \;=\; 3-2 \;=\; 1
+\end{equation}
+single physical polarization: the little group is $SO(1)$, trivial. A free real scalar also carries one
+state, so the two are candidates to be the same degree of freedom. The change of variables that
+identifies them uses the low-energy equation of motion, not the Bianchi identity. In the free abelian
+infrared theory the Maxwell equation
+\begin{equation}
+\label{eq:V06-maxwelleom}
+  d\!\star\! F \;=\; 0
+\end{equation}
+makes $\star F$ closed (the Bianchi identity $dF=0$ is a separate statement, the conservation of the
+topological current $j_J$ of \S\ref{sec:V06-coulomb}). On a topologically trivial patch $\star F$ is then
+exact and can be written as the gradient of a scalar,
+\begin{equation}
+\label{eq:V06-dualphoton}
+  \star F \;=\; \frac{i g^2}{2\pi}\, d\gamma ,
+\end{equation}
+the \emph{dual photon} $\gamma$. We use Euclidean signature in this derivation and in the
+linking-sphere charge below, with orientation $dx^1\wedge dx^2\wedge dx^3>0$ and
+$\star^2=(-1)^{p(3-p)}=+1$ on $p$-forms. The factor of $i$ in
+\eqref{eq:V06-dualphoton} belongs to the Euclidean saddle; it is essential for a positive
+scalar kinetic term. This description assumes an unlifted abelian Maxwell region with
+$g^2>0$, no effective Chern--Simons term, and the $U(1)$ flux lattice with minimal electric
+charge one. A massive Maxwell--Chern--Simons photon does not give this massless scalar.
+
+The dualization explains the normalization. In the Euclidean weight $e^{-S_E}$, treat $F$
+as an independent two-form and impose its local Bianchi identity with a multiplier:
+\begin{equation}
+\label{eq:V06-dualaction}
+  S_E[F,\gamma]=\frac{1}{2g^2}\int F\wedge\star F
+       +\frac{i}{2\pi}\int\gamma\,dF .
+\end{equation}
+Both integrands are three-forms; the first is the component action
+$\int d^3x\,F_{\mu\nu}F_{\mu\nu}/(4g^2)$. For variations of compact support, integration
+by parts turns the second term into $-i\int d\gamma\wedge F/(2\pi)$.
+Varying $\gamma$ gives $dF=0$ away from insertions. Varying $F$ instead gives
+\begin{equation}
+\label{eq:V06-dualvar}
+  \frac{1}{g^2}\star F=\frac{i}{2\pi}d\gamma,
+  \qquad F=\frac{i g^2}{2\pi}\star d\gamma,
+  \qquad S_E[\gamma]=\frac{g^2}{8\pi^2}\int d\gamma\wedge\star d\gamma .
+\end{equation}
+The Gaussian saddle for $F$ is complex, although its original integration contour is real.
+Substitution gives $-g^2/(8\pi^2)$ from the Maxwell term and $+g^2/(4\pi^2)$ from the
+multiplier term, leaving the positive coefficient displayed above. Thus the photon becomes
+one scalar with kinetic coefficient $K=g^2/(4\pi^2)$ in $S_E=\tfrac K2\int d\gamma\wedge\star d\gamma$.
+
+The global input is distinct from the local equation $dF=0$. We sum over $U(1)$ bundles with
+\begin{equation}
+\label{eq:V06-fluxquant}
+  \int_{S^2}F\in2\pi\mathbb Z,\qquad \gamma\sim\gamma+2\pi .
+\end{equation}
+The compact multiplier is dual to this integer flux lattice; its local equation alone does
+not quantize the flux. Inserting a monopole of flux $2\pi m$ at $x$ imposes
+$dF=2\pi m\delta_x$, where $\delta_x$ is the oriented delta three-form. Replacing the
+constraint term by $i\int\gamma(dF-2\pi m\delta_x)/(2\pi)$ produces the factor
+$e^{im\gamma(x)}$ in $e^{-S_E}$. Integer $m$ makes this factor single-valued under the
+$2\pi$ shift. Conversely, the charge-one sector fixes the period to $2\pi$ in this normalization.
+The expression is schematic in a supersymmetric theory, where scalar factors and dressing
+also enter the monopole operator. Its shift charge is already visible here.
+
+For now the payoff is a counting statement. Assemble the Coulomb-branch coordinates. Classically a
+$U(1)$ theory has one real scalar $\sigma$; dualizing the photon adds one more, the compact $\gamma$:
+\begin{equation}
+\label{eq:V06-coulombN2}
+  \dim_{\mathbb R}\, C_{\mathcal{N}=2}^{\,r=1}
+  \;=\; \underbrace{1}_{\sigma} \;+\; \underbrace{1}_{\gamma} \;=\; 2 ,
+\end{equation}
+a two-real-dimensional Coulomb branch, parametrized by the pair $(\sigma,\gamma)$. This doubling, one
+from the reduced gauge-field component and one from the dualized photon, is the seed of everything that
+follows: it is why the $3d\ \mathcal{N}=4$ Coulomb branch will be four-real-dimensional and
+hyperk\"ahler (\S\ref{sec:V06-n4}), and why its coordinates are quantum monopole operators rather than
+classical VEVs. The classical vacuum equations (F-flatness $F_i=\partial W/\partial\phi_i=0$ and $3d$
+D-flatness modulo gauge equivalence, Chapter~2 grammar) are unchanged; what is new is that one vacuum
+coordinate, the dual photon, is absent as an elementary scalar in the original gauge variables and is defined through the
+flux \eqref{eq:V06-dualphoton}.
+
+At a generic value of $\sigma$, charged matter becomes massive. In a nonabelian theory an adjoint
+$\sigma$ can also break the gauge group to its Cartan subgroup; in $U(1)$ it leaves the gauge group
+intact. A chiral multiplet of gauge charge $q$ has a real mass
+\begin{equation}
+\label{eq:V06-realmass}
+  m_{\text{real}} \;=\; q\,\langle\sigma\rangle ,
+\end{equation}
+This is the coupling to the vector-multiplet scalar. At a generic point
+$\langle\sigma\rangle\neq0$, a charged field of charge $q\neq0$
+is massive and can be integrated out,
+\begin{equation}
+\label{eq:V06-massgap}
+  \langle\sigma\rangle \neq 0
+  \quad\Longrightarrow\quad
+  m_{\text{real}} = q\,\langle\sigma\rangle \neq 0
+  \quad\text{for all charged fields},
+\end{equation}
+leaving an abelian Maxwell description when the effective Chern--Simons level vanishes and no
+monopole potential lifts the branch. Semiclassically the Coulomb branch looks like the $\sigma$ line; the
+quantum story (\S\ref{sec:V06-monopole}) fibers the dual photon over it.
+
+\section{The Coulomb branch and the topological \texorpdfstring{$U(1)_J$}{U(1)J}}
+\label{sec:V06-coulomb}
+
+The dual photon is not a spectator. For an ungauged topological current associated with a $U(1)$
+factor, its shift symmetry acts on local monopoles. Their expectation values give quantum Coulomb
+coordinates. Consider the
+current
+\begin{equation}
+\label{eq:V06-topcurrent}
+  j_J \;=\; \frac{1}{2\pi}\,\star F ,
+  \qquad
+  \partial_\mu j_J^{\,\mu} \;=\; \frac{1}{2\pi}\,\star dF \;=\; 0 ,
+\end{equation}
+conserved not by any equation of motion but by the Bianchi identity $dF=0$. This is the
+\emph{topological} symmetry $U(1)_J$; its normalization is fixed by the convention $j_J=\star F/2\pi$
+(the current for a $U(N)$ factor is $j=\tfrac{1}{2\pi}\star\mathrm{Tr}\,F$). The charge it measures is
+the total magnetic flux,
+\begin{equation}
+\label{eq:V06-topcharge}
+  Q_J \;=\; \int_{S^2}\star j_J \;=\; \frac{1}{2\pi}\int_{S^2} F .
+\end{equation}
+The current $j_J$ is a one-form; $\star j_J=F/(2\pi)$ is the two-form integrated on an
+outward-oriented linking sphere. Given the chosen flux lattice, its charge follows by division.
+For one flux quantum $\int_{S^2}F=2\pi$,
+\begin{equation}
+\label{eq:V06-QJone}
+  Q_J \;=\; \frac{1}{2\pi}\int_{S^2}F \;=\; \frac{2\pi}{2\pi} \;=\; 1 ,
+  \qquad
+  Q_J(n\ \text{quanta}) \;=\; \frac{2\pi n}{2\pi} \;=\; n ,
+\end{equation}
+so the basic monopole has topological charge exactly $1$ and the charge is linear in the flux. The
+normalization is load-bearing: a mis-normalized current $j=\star F/4\pi$ would give
+$Q_J=(2\pi)/(4\pi)=\tfrac12$, the wrong count. The current $j_J=\star F/2\pi$ is the one for which the
+basic monopole has integer charge $1$.
+
+\begin{keybox}{Common misconception: the $3d$ Coulomb branch is a classical scalar-VEV space}
+It is tempting to picture the $3d$ Coulomb branch as the direct analog of the four-dimensional one, a
+moduli space of classical adjoint scalar VEVs. It is not. The photon dualizes to a compact scalar, so
+the branch is parametrized by $\sigma$ \emph{together with} the dual photon $\gamma$, and the operators
+whose VEVs coordinatize it are monopole operators (\S\ref{sec:V06-monopole}), not polynomials in a
+classical field; in $\mathcal{N}=4$ its chiral ring is monopole-generated and quantum-corrected
+(\S\ref{sec:V06-n4}). The adjoint-VEV picture is only the semiclassical approximation, valid far out
+on $\sigma$ where the theory is weakly coupled.
+\end{keybox}
+
+In the original gauge variables $j_J$ is conserved by the Bianchi identity. In the dual
+variables it is the shift Noether current, with the Euclidean Ward normalization made explicit:
+\begin{equation}
+\label{eq:V06-shiftcurrent}
+ j_J=\frac{1}{2\pi}\star F=iK\,d\gamma,
+ \qquad K=\frac{g^2}{4\pi^2},\qquad Q_J=\int_{S^2}\star j_J=m .
+\end{equation}
+Indeed a local shift $\delta\gamma=\alpha(x)$ varies the scalar action by
+$\delta S_E=K\int d\alpha\wedge\star d\gamma$. With $e^{im\gamma(x)}$ inserted, its Ward identity is
+$d\star(Kd\gamma)=-im\delta_x$ inside correlators. Multiplication by $i$ gives
+$d\star j_J=m\delta_x$, so the outward sphere measures charge $m$.
+Here $Kd\gamma$ is the real Euclidean variational current, while $j_J=iKd\gamma$ is the
+current normalized to generate the unitary shift $U(c)=e^{icQ_J}$ and
+$e^{im\gamma}\mapsto e^{imc}e^{im\gamma}$. This convention accounts for the Euclidean $i$;
+using a real Lorentzian relation without continuing the current would mix conventions.
+
+A magnetic point charge is not winding of $\gamma$ around a point. A point in three dimensions
+is linked by $S^2$, and $\pi_2(S^1)=0$. The charge is the shift Noether charge of a local
+insertion, schematically $e^{i\gamma}$ for one flux quantum. Winding of a compact scalar
+around a linking circle describes a different defect. In the original gauge fields a monopole
+is a disorder insertion, and its charge is the flux \eqref{eq:V06-topcharge}.
+
+Two facts about $U(1)_J$ recur throughout the chapter. First, it can be coupled to a background
+vector multiplet through a mixed Chern--Simons term. The background scalar supplies a
+Fayet--Iliopoulos (FI) parameter for the dynamical $U(1)$; the BF term below is its gauge-field
+component. Thus the FI parameter couples to the topological symmetry,
+\begin{equation}
+\label{eq:V06-FIcurrent}
+  \zeta_{\text{FI}}\ \longleftrightarrow\ Q_J ,
+  \qquad
+  S_{\text{BF}} \;=\; \frac{1}{2\pi}\int A_J\wedge F ,
+\end{equation}
+where this BF action is written in Lorentzian signature with weight $e^{iS_{\mathrm{BF}}}$.
+The real-time Chern--Simons actions below use the same convention. The FI interpretation is
+a fact we use in the mirror dictionary \eqref{eq:V06-mirrormap}. Second, under mirror symmetry
+$U(1)_J$ is exchanged with a flavor symmetry of the mirror theory (\S\ref{sec:V06-mirror}): the
+topological current, which has no Lagrangian origin, becomes an ordinary flavor current with one.
+
+\bigskip
+\begin{center}
+\rule{0.4\textwidth}{0.4pt}\\[3pt]
+{\large\textsf{\textbf{Part I.\enspace The $3d\ \mathcal{N}=2$ language and Chern--Simons matter}}}\\[2pt]
+\rule{0.4\textwidth}{0.4pt}
+\end{center}
+\medskip
+
+\noindent The dual photon gives magnetic flux a local operator. The next step is to compute the
+dimension of that monopole operator from the charged fields in its flux background. The same charged
+fields contribute to the sphere free energy that selects the superconformal R-symmetry. A
+Chern--Simons level then attaches electric charge to the flux, changing which monopoles can appear
+as gauge-invariant operators and hence changing the duality map. We develop this sequence in
+$\mathcal{N}=2$ language, which also describes ABJM before its supersymmetry enhancement. The
+eight-supercharge theory then reuses the monopole operators to construct its Coulomb branch.
+
+\section{Monopole operators and their dimensions}
+\label{sec:V06-monopole}
+
+A $3d$ monopole operator is a local operator, but not one built from the elementary fields. It is a
+\emph{disorder} operator: to insert it at a point $x$, one declares that the path integral is taken
+over field configurations with a prescribed singularity at $x$. On a small two-sphere $S^2$
+surrounding $x$, the gauge field is required to carry the flux of a Dirac monopole of magnetic charge
+$m$,
+\begin{equation}
+\label{eq:V06-monopoledef}
+  \frac{1}{2\pi}\int_{S^2} F \;=\; m ,
+\end{equation}
+with $m$ valued in the GNO (Goddard--Nuyts--Olive) lattice, the coweight lattice of the gauge group in
+its declared global form. For $U(1)$ the charge $m$ is an integer; for a
+nonabelian group it is a cocharacter, an embedding $U(1)\hookrightarrow T$ into the maximal torus,
+taken modulo the Weyl group. The operator is well defined because the flux \eqref{eq:V06-monopoledef}
+is conserved: inserting it creates one unit (or $m$ units) of the $U(1)_J$ charge
+\eqref{eq:V06-topcharge}, so a bare monopole operator of magnetic charge $m$ carries topological
+charge $Q_J=m$.
+
+To read off its quantum numbers one uses the state-operator map. In a conformal field theory a local
+operator at the origin of $\mathbb{R}^3$ corresponds, under the conformal map
+\begin{equation}
+\label{eq:V06-radialmap}
+  \mathbb{R}^3\setminus\{0\} \;\cong\; S^2\times\mathbb{R} ,
+  \qquad
+  \Delta(\mathcal{O}) \;=\; E\bigl(\text{state on }S^2\bigr) ,
+\end{equation}
+to a state on $S^2$, the radial coordinate becoming Euclidean time, so the operator dimension is the
+energy of that state. The monopole operator maps to a state of the theory quantized on $S^2$
+\emph{in the background of the magnetic flux $m$}. At the superconformal point the energy equals the
+R-charge of the lowest state in the flux sector. The flux deforms the mode expansion of every charged
+field: a charged fermion in a monopole background develops Landau levels on $S^2$, and its filled Dirac
+sea carries a net R-charge. Summing these contributions gives the dimension. The counting is the
+Borokhov--Kapustin--Wu formula. Written so the matter and the gauge (gaugino) contributions are kept
+separate,
+\begin{equation}
+\label{eq:V06-monopoledim}
+  \Delta(m)
+  \;=\; \frac{1}{2}\sum_{\text{chirals }i}\bigl(1-\Delta_i\bigr)
+        \sum_{\rho_i\in R_i}\bigl|\rho_i(m)\bigr|
+  \;-\; \sum_{\alpha>0}\bigl|\alpha(m)\bigr| .
+\end{equation}
+Here the sum $\sum_i$ runs over the chiral multiplets; $\Delta_i$ is the R-charge of the $i$-th chiral,
+so its matter fermion has R-charge $R_\psi=\Delta_i-1$, and the prefactor $(1-\Delta_i)=-R_\psi$ is
+that fermion R-charge with a sign. The inner sum $\sum_{\rho_i}$ runs over the weights $\rho_i$ of the
+gauge representation $R_i$, and $\rho_i(m)$ is the pairing of the weight with the magnetic charge. The
+last sum runs over the positive roots $\alpha$; it is the gaugino contribution of the vector
+multiplet, and it is written separately from the matter sum precisely so it is not double-counted with
+it. The matter contribution raises the dimension and the gaugino contribution lowers it. This is the
+one canonical dimension formula of the chapter; every special evaluation below is a special case of
+\eqref{eq:V06-monopoledim}, never a different convention.
+
+\subsection*{Worked instance: the $U(1)$ SQED monopole}
+
+Take $U(1)$ SQED with $N_f$ flavors: $N_f$ hypermultiplets, each of which is two chiral multiplets
+$Q$ (charge $+1$) and $\widetilde Q$ (charge $-1$), so $2N_f$ chirals of unit charge. Feed this content
+into \eqref{eq:V06-monopoledim} piece by piece. The gauge group $U(1)$ is abelian, so it has \emph{no}
+positive roots and the gaugino sum drops:
+\begin{equation}
+\label{eq:V06-sqedgaugino}
+  U(1)\ \text{abelian}
+  \quad\Longrightarrow\quad
+  \sum_{\alpha>0}\bigl|\alpha(m)\bigr| \;=\; 0 .
+\end{equation}
+Each of the $2N_f$ chirals carries a single weight of charge $\pm1$, whose pairing with the magnetic
+charge is
+\begin{equation}
+\label{eq:V06-sqedpairing}
+  \sum_{\rho_i\in R_i}\bigl|\rho_i(m)\bigr| \;=\; |{\pm}1\cdot m| \;=\; |m|
+  \qquad\text{(one weight per chiral)} .
+\end{equation}
+In the $\mathcal{N}=4$ theory the hypermultiplet chirals have R-charge
+$\Delta_i=\tfrac12$, fixed by the R-symmetry, so every prefactor is $1-\Delta_i=\tfrac12$. Summing the identical contribution of
+all $2N_f$ chirals,
+\begin{equation}
+\label{eq:V06-sqedmonopole}
+  \Delta(m)
+  \;=\; \frac{1}{2}\underbrace{\bigl(1-\tfrac12\bigr)}_{\text{per chiral}}
+        \underbrace{(2N_f)}_{\#\ \text{chirals}}\,|m| \;-\; 0
+  \;=\; \frac{N_f}{2}\,|m| ,
+  \qquad\text{so}\qquad
+  \Delta(1)=\frac{N_f}{2} .
+\end{equation}
+The basic monopole ($m=1$) has dimension $N_f/2$. This is the basic monopole dimension of the chapter,
+and it is an evaluation of the general formula, not a separate rule. The dimension is genuinely built
+from the matter: the R-charge enters through the prefactor, so for a generic chiral R-charge
+$\Delta_i$ the same theory gives
+\begin{equation}
+\label{eq:V06-sqedgeneric}
+  \Delta(1)\big|_{\Delta_i} \;=\; \frac{1}{2}\,(1-\Delta_i)\,(2N_f) \;=\; N_f\,(1-\Delta_i) ,
+\end{equation}
+which equals $N_f/2$ only at $\Delta_i=\tfrac12$ (at $\Delta_i=\tfrac23$ it is $N_f/3$ instead). A
+matter-blind assignment $\Delta=0$ is simply wrong: it ignores the flavor content.
+
+To isolate the gaugino subtraction as a \emph{formal} check (the output is negative, so this is a
+sign test that exercises the root term, not a physical unitary monopole sector), keep the
+same two unit-charge chirals ($N_f=1$) but add one positive root of an $SU(2)$-style pairing
+$\alpha(m)=2m$. The matter sum is unchanged, and the gaugino sum switches on:
+\begin{equation}
+\label{eq:V06-gauginosub}
+  \Delta_{\mathrm{formal}}(1) \;=\; \underbrace{\tfrac12(1-\tfrac12)(2)|1|}_{\text{matter}=\,\tfrac12}
+                  \;-\; \underbrace{|\alpha(1)|}_{=\,2}
+             \;=\; \tfrac12 - 2 \;=\; -\tfrac32 ,
+\end{equation}
+lower by exactly $2$ than the no-root value $\tfrac12$. The chosen matter weights and root are only
+an algebraic sign test; they do not specify a consistent $SU(2)$ representation. Folding the
+gaugino term into the matter sum,
+or using a fermion R-charge other than $\Delta_i-1$, gives a different (and wrong) dimension.
+Table~\ref{tab:V06-sqedmonopole} collects the SQED evaluation across small $N_f$.
+
+\begin{table}[htbp]
+\centering
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{@{}cccc@{}}
+\hline
+$N_f$ & chirals & $\Delta(1)=N_f/2$ & Coulomb geometry $V_+V_-=\Phi^{N_f}$ \\
+\hline
+$1$ & $2$ & $\tfrac12$ & $\mathbb{C}^2$ (smooth) \\
+\hline
+$2$ & $4$ & $1$ & $\mathbb{C}^2/\mathbb{Z}_2\ (A_1)$ \\
+\hline
+$3$ & $6$ & $\tfrac32$ & $\mathbb{C}^2/\mathbb{Z}_3\ (A_2)$ \\
+\hline
+$4$ & $8$ & $2$ & $\mathbb{C}^2/\mathbb{Z}_4\ (A_3)$ \\
+\hline
+\end{tabular}
+\caption{The basic monopole dimension $\Delta(m=1)=N_f/2$ of $U(1)$ SQED at $\Delta_i=\tfrac12$, from
+\eqref{eq:V06-monopoledim} ($2N_f$ unit-charge chirals, no roots), and the Coulomb-branch geometry
+$V_+V_-=\Phi^{N_f}$ it seeds (\S\ref{sec:V06-n4}), the $A_{N_f-1}$ singularity.}
+\label{tab:V06-sqedmonopole}
+\end{table}
+
+For general magnetic charge the pairing of each unit-charge weight is $|m|$, so the dimension is
+linear and doubles from $m=1$ to $m=2$:
+\begin{equation}
+\label{eq:V06-sqedgeneralm}
+  \Delta(m) \;=\; \frac{N_f}{2}\,|m| ,
+  \qquad
+  \Delta(2) \;=\; N_f \;=\; 2\,\Delta(1) .
+\end{equation}
+The dimension is a function of the magnetic charge, not a fixed number attached to ``the monopole'',
+and the lowest monopole ($m=\pm1$) generates the Coulomb-branch chiral ring in \S\ref{sec:V06-n4}.
+When F-maximization (\S\ref{sec:V06-fmax}) moves the R-charges off $\tfrac12$, the same formula
+\eqref{eq:V06-monopoledim} responds through the prefactor $(1-\Delta_i)$; this is how monopoles enter
+the F-maximization of a gauge theory.
+
+\medskip\noindent\textbf{Bare and dressed monopoles.}\enspace
+The operator constructed so far is the \emph{bare} monopole: it imposes the flux and nothing else.
+Acting with the elementary fields in the flux background builds \emph{dressed} monopoles. In
+$\mathcal{N}=4$ the dressed tower of the vector-multiplet adjoint scalar $\Phi$,
+\begin{equation}
+\label{eq:V06-dressed}
+  V_m,\quad V_m\,\Phi,\quad V_m\,\Phi^2,\ \dots
+  \qquad (m=\pm1) ,
+\end{equation}
+together with $\Phi$ itself generates the Coulomb-branch chiral ring (\S\ref{sec:V06-n4}). This is the
+precise sense in which the Coulomb branch is ``built from monopole operators'': its coordinate ring
+has monopole generators, and the relation $V_+V_-=\Phi^{N_f}$ fixes a monopole-antimonopole product to
+a matter-determined power of the adjoint scalar.
+
+\medskip\noindent\textbf{Flux attachment.}\enspace
+When the gauge field carries a Chern-Simons term of level $k$ (\S\ref{sec:V06-cs}), a monopole of
+magnetic charge $m$ is no longer gauge-neutral. The Chern-Simons term ties the magnetic flux to
+electric charge: the Gauss law reads $\tfrac{k}{2\pi}F_{12}=j^0$, so a unit of flux carries a unit of
+gauge charge weighted by $k$. A monopole of charge $m$ therefore acquires a gauge charge
+\begin{equation}
+\label{eq:V06-fluxattach}
+  q_{\text{gauge}} \;=\; k\,m ,
+\end{equation}
+\emph{flux attachment} (derived from the Gauss law in \S\ref{sec:V06-cs}). Two consequences follow: a
+bare monopole in a Chern-Simons theory is gauge-charged, so it must be dressed by matter to be
+gauge-invariant; and flux attachment is why the Giveon--Kutasov dual (\S\ref{sec:V06-dualities}) has
+no monopole singlets while the Aharony dual does.
+
+\section{F-maximization}
+\label{sec:V06-fmax}
+
+When several abelian symmetries can mix into the R-symmetry, the superconformal R is a definite
+linear combination, fixed by an extremization principle. In four dimensions it maximizes the central
+charge $a$ (Chapter~3); in three dimensions it maximizes the real part of the round-sphere free
+energy. This is F-maximization, the $3d$ counterpart of the $a$-maximization in Chapter~3.
+
+The object that is extremized is the free energy of the theory on a round three-sphere. Supersymmetric
+localization reduces the $S^3$ partition function to a finite-dimensional matrix integral, a function
+$Z[\Delta]$ of the trial R-charges $\Delta_i$ assigned to the matter. A chiral multiplet of trial R-charge $\Delta$
+contributes a factor to $Z$ whose logarithm is the one-loop function
+\begin{equation}
+\label{eq:V06-ellfunction}
+  \ell(z)
+  \;=\; -z\log\!\bigl(1-e^{2\pi i z}\bigr)
+        + \frac{i}{2}\Bigl(\pi z^2 + \frac{1}{\pi}\,\mathrm{Li}_2\!\bigl(e^{2\pi i z}\bigr)\Bigr)
+        - \frac{i\pi}{12} ,
+\end{equation}
+evaluated at $z=1-\Delta$. The one-loop function has the clean real-axis derivative
+\begin{equation}
+\label{eq:V06-ellprime}
+  \ell'(z) \;=\; -\pi z\cot(\pi z) ,
+\end{equation}
+which is the handle by which the stationarity equations are written. The physical free energy is
+\begin{equation}
+\label{eq:V06-freeenergy}
+  F[\Delta] \;=\; -\log\bigl|Z[\Delta]\bigr|,
+  \qquad Z_{\mathrm{free\ chiral}}(\Delta)=\exp\ell(1-\Delta) ,
+\end{equation}
+and F-maximization identifies the exact superconformal R-charges $\Delta_i^*$ at a
+\emph{local maximum} of $\mathrm{Re}\,F$ along the allowed mixing directions. For the free chiral
+below, its one-variable Hessian is strictly negative.
+
+\subsection*{Worked instance: the free chiral}
+
+A single free chiral multiplet, with no superpotential and no flavor mixing, has one trial R-charge
+$\Delta$ and free energy $F(\Delta)=-\mathrm{Re}\,\ell(1-\Delta)$. To extremize it, use the derivative
+identity \eqref{eq:V06-ellprime}. By the chain rule,
+\begin{equation}
+\label{eq:V06-freechiralstat}
+  \frac{\partial F}{\partial\Delta}
+  \;=\; -\,\mathrm{Re}\Bigl[\ell'(1-\Delta)\cdot(-1)\Bigr]
+  \;=\; \mathrm{Re}\,\ell'(1-\Delta)
+  \;=\; -\pi(1-\Delta)\cot\!\bigl(\pi(1-\Delta)\bigr) ,
+\end{equation}
+using $\ell'(z)=-\pi z\cot(\pi z)$ at $z=1-\Delta$. The stationarity equation $\partial_\Delta F=0$ is
+$\cot(\pi(1-\Delta))=0$ (with the prefactor $1-\Delta$ nonzero on $0<\Delta<1$), which is solved by
+$\pi(1-\Delta)=\pi/2$, that is
+\begin{equation}
+\label{eq:V06-freechiral}
+  \Delta^* \;=\; \frac{1}{2} ,
+  \qquad
+  \frac{\partial^2\,\mathrm{Re}\,F}{\partial\Delta^2}\bigg|_{\Delta^*} \;=\; -\frac{\pi^2}{2} \;<\; 0 ,
+\end{equation}
+the free-field R-charge $\Delta=\tfrac12$, and the Hessian is negative, confirming a maximum. The value
+$\tfrac12$ is exactly the free-field scaling dimension $(d-2)/2$ of a $3d$ scalar and saturates the
+$3d$ chiral-primary relation $\Delta=R$ (the three-dimensional analog of the four-dimensional
+$\Delta=\tfrac32 R$, recalled from Chapter~1). For example, direct evaluation gives
+\begin{equation}
+\label{eq:V06-fmaxineq}
+  F(0.4) \;<\; F\bigl(\tfrac12\bigr) \;>\; F(0.6) :
+\end{equation}
+these nearby trial charges give smaller free energy. Once flavor or monopole mixing is present the extremum
+moves off $\tfrac12$ to an interacting value determined by the same stationarity equation; such
+interacting fixed points require the localization calculation of Part~III.
+
+The stationarity equation identifies a candidate R-charge; its Hessian distinguishes a maximum
+from a minimum. Here the negative second derivative $-\pi^2/2$ establishes the local maximum.
+For a gauge theory, the matter determinant must also be integrated over the vector-multiplet
+scalar before the same criterion is applied.
+
+\begin{keybox}{Common misconception: F-maximization is $a$-maximization in three dimensions}
+The extremization principle is shared, the quantity is not. F-maximization extremizes the round-sphere
+free energy $F=-\log|Z[\Delta]|$, a \emph{transcendental} function of the trial R-charges built from
+$\ell(z)$ by localization; it does \emph{not} extremize the four-dimensional fermion-trace cubic
+$\tfrac{3}{32}(3\,\mathrm{Tr}\,R^3-\mathrm{Tr}\,R)$. The superconformal R-charges are a \emph{local
+maximum} of $\mathrm{Re}\,F$ (Jafferis), certified by a negative Hessian; $F$ is not a cubic, and its
+third derivative does not vanish. The $F$-theorem, $F_{UV}>F_{IR}$, is its monotonicity statement, the
+$3d$ analog of the $a$-theorem, and $F$ is a different number from $a$.
+\end{keybox}
+
+The $F$-theorem is the monotonicity companion. Under renormalization-group flow the round-sphere free
+energy decreases,
+\begin{equation}
+\label{eq:V06-Ftheorem}
+  F_{UV} \;>\; F_{IR} ,
+\end{equation}
+so $F$ counts degrees of freedom the way $a$ does in four dimensions. A clean way to anchor the theorem
+is the free energy of the free chiral itself: evaluating \eqref{eq:V06-freeenergy} at $\Delta^*=\tfrac12$
+gives
+\begin{equation}
+\label{eq:V06-Ffreechiral}
+  F_{\text{free chiral}} \;=\; -\,\mathrm{Re}\,\ell\!\left(\tfrac12\right),
+\end{equation}
+a fixed, finite real number, the $S^3$ free energy of one free chiral multiplet (computed numerically
+from $\ell$). A worked monotonicity check follows from giving one of several chirals a
+real mass and integrating it out: the infrared theory has one fewer massless chiral, so
+\begin{equation}
+\label{eq:V06-Fflow}
+  F_{UV} \;=\; n\,F_{\text{free chiral}},
+  \qquad
+  F_{IR} \;=\; (n-1)\,F_{\text{free chiral}},
+  \qquad
+  F_{UV}-F_{IR} \;=\; F_{\text{free chiral}} \;>\; 0 ,
+\end{equation}
+a strict decrease consistent with \eqref{eq:V06-Ftheorem}. We state the theorem and route its proof
+(with the localization derivation of $Z[\Delta]$ and the exact value of $F_{\text{free chiral}}$) to
+Part~III.
+
+\subsection*{Worked instance: the structure of SQED F-maximization}
+
+The step up to an interacting gauge theory is worth stating, with the scope honest: this chapter runs
+F-maximization to a number only for the free chiral; the gauge-theory extremum is stated here without a numerical solution.
+Take $U(1)$ SQED with $N_f$ flavors as an $\mathcal{N}=2$ theory. The trial R-charge of the $2N_f$
+chirals, $\Delta_Q$, is one parameter, but not the whole story: the topological $U(1)_J$ and the
+flavor $U(1)$ can mix into the R-symmetry, with FI and real-mass parameters coupling to them. The
+sphere free energy includes an integral over the vector-multiplet scalar $\sigma$. At zero
+Chern--Simons level, a localized integral with conjugate chiral charges takes the form
+\begin{equation}
+\label{eq:V06-sqedF}
+  F[\Delta_Q,\zeta] \;=\; -\log\left|\int_{\mathbb R}d\sigma\,
+  \exp\!\left\{N_f\bigl[\ell(1-\Delta_Q+i\sigma)+
+  \ell(1-\Delta_Q-i\sigma)\bigr]+2\pi i\zeta\sigma\right\}\right| ,
+\end{equation}
+and F-maximization is the same stationarity condition as before, now in several variables,
+\begin{equation}
+\label{eq:V06-sqedstat}
+  \frac{\partial F}{\partial\Delta_Q} \;=\; 0 ,
+  \qquad
+  \frac{\partial F}{\partial(\text{mixing})} \;=\; 0 ,
+  \qquad
+  \mathrm{Hess}\,F \;\prec\; 0 \ \text{(a maximum)} ,
+\end{equation}
+which fixes the exact superconformal R when the trial symmetries and convergence conditions are
+specified. The integral, rather than its exponent at $\sigma=0$, is the object to extremize;
+topological mixing changes the background parameters. Its interacting extremum need not equal
+$\tfrac12$. The full evaluation requires the localization machinery developed in Part~III; this chapter delivers the principle, the $\ell$-function,
+and the free-chiral extremum in full.
+
+\medskip\noindent\textbf{The extremization family.}\enspace
+F-maximization sits in the family Chapter~3 opened, one member per dimension:
+\begin{equation}
+\label{eq:V06-extremfamily}
+  4d:\ \max_R\, a(R)\ \text{(cubic)},
+  \quad
+  3d:\ \max_R\, \mathrm{Re}\,F[R]\ \text{(transcendental)},
+  \quad
+  2d:\ \text{c-extremization},
+\end{equation}
+the same idea, the exact R fixed by extremizing a trace- or localization-built quantity, realized by a
+different object in each dimension. Common to all are the discriminating Hessian and a monotonicity
+theorem ($a$-theorem, $F$-theorem); what differs is the quantity, transcendental rather than
+polynomial in three dimensions. This chapter owns the $3d$ member and signposts the prototype to
+Chapter~3.
+
+\section{Chern-Simons-matter theories and the parity anomaly}
+\label{sec:V06-cs}
+
+Three dimensions admits a gauge coupling with no four-dimensional analog. A gauge field can carry a
+Chern-Simons term,
+\begin{equation}
+\label{eq:V06-cslevel}
+  S_{\text{CS}} \;=\; \frac{k}{4\pi}\int \mathrm{Tr}\Bigl(A\,dA + \tfrac{2}{3}A^3\Bigr) ,
+  \qquad k\in\mathbb{Z}\quad(\text{pure bosonic normalization}) ,
+\end{equation}
+with the pure bosonic level $k$ quantized to an integer. The book always quotes the
+\emph{bare} level $k$; effective or shifted levels are derived statements, written explicitly when
+they arise. Quantization of $k$ is a topological requirement. Under a large gauge transformation of
+winding number $w\in\mathbb{Z}$ the Chern-Simons action shifts by $2\pi k w$, so for a pure non-spin
+Chern--Simons theory the requirement that the path-integral weight be unchanged reads
+\begin{equation}
+\label{eq:V06-cslargegauge}
+  S_{\text{CS}} \;\to\; S_{\text{CS}} + 2\pi k\, w ,
+  \qquad
+  e^{iS_{\text{CS}}}\ \text{invariant}
+  \quad\Longleftrightarrow\quad
+  k \in\mathbb{Z} .
+\end{equation}
+The spin theories with fermions used below refine this statement: the bare level can be integer or
+half-integer, but only subject to the parity-anomaly condition \eqref{eq:V06-parity}. An arbitrary
+fraction such as $k=\tfrac34$ is not admissible.
+
+The Chern-Simons term changes the gauge dynamics in two ways we use. First, it gives the photon a
+topological mass $\sim k g^2$, so a pure Chern-Simons gauge field is gapped rather than dualizing to a
+massless dual photon; the Coulomb branch is lifted. Second, it attaches flux to charge. Vary
+\eqref{eq:V06-cslevel} for a $U(1)$ factor together with the matter current: the equation of motion
+for the time component $A_0$ reads
+\begin{equation}
+\label{eq:V06-gausslaw}
+  \frac{k}{2\pi}\,F_{12} \;=\; j^0 ,
+\end{equation}
+the $3d$ Gauss law with a Chern-Simons source. Integrating over a spatial slice, the left side is
+$\tfrac{k}{2\pi}\int F = k\,m$ for a configuration of magnetic charge $m$, and the right side is the
+total gauge charge, so a monopole of magnetic charge $m$ carries gauge charge
+\begin{equation}
+\label{eq:V06-fluxattachderived}
+  q_{\text{gauge}} \;=\; k\,m ,
+\end{equation}
+which is \eqref{eq:V06-fluxattach}, now derived from the Gauss law rather than quoted. The Chern-Simons
+term thus ties magnetic flux to gauge charge: with $k\neq 0$ a bare monopole is gauge-charged, so it is
+not a gauge-invariant operator on its own and must be dressed by matter to become one. Depending on the
+global form of the gauge group and the level, the continuous topological symmetry $U(1)_J$ can then be
+reduced or mixed with the gauge data rather than remaining an independent global symmetry. We do not say
+the Chern-Simons term simply Higgses $U(1)_J$; the precise statement is flux attachment and the dressing
+it forces. This is the origin of the difference between the Aharony and Giveon--Kutasov dualities in
+\S\ref{sec:V06-dualities}.
+
+\medskip\noindent\textbf{The parity anomaly.}\enspace
+A single massless Dirac fermion in three dimensions cannot be quantized in a way that preserves both
+gauge invariance and parity. Regulating the fermion determinant induces a half-integer Chern-Simons
+term, so a theory with an odd number of charged fermions requires a \emph{half-integer} bare level to
+be consistent. This is the parity anomaly. For the abelian and fundamental examples used here,
+the local condition in the stated trace normalization is
+\begin{equation}
+\label{eq:V06-parity}
+  k + \tfrac{1}{2}\,T(R) \;\in\; \mathbb{Z} ,
+\end{equation}
+where $T(R)$ is the index (the Dynkin sum) over the charged fermions of $R$. For the $U(1)$ or
+$U(N)$-fundamental example with $N_f$ unit-charge fermions the index is $T(R)=N_f$, so
+\eqref{eq:V06-parity} becomes
+\begin{equation}
+\label{eq:V06-parityfund}
+  k + \frac{N_f}{2} \;\in\; \mathbb{Z}
+  \qquad\Longrightarrow\qquad
+  k \in
+  \begin{cases}
+    \mathbb{Z}, & N_f\ \text{even},\\[2pt]
+    \tfrac12+\mathbb{Z}, & N_f\ \text{odd}.
+  \end{cases}
+\end{equation}
+The condition is computed from the index: $T(R)=3$ forces $k\in\tfrac12+\mathbb{Z}$, $T(R)=4$ admits
+$k\in\mathbb{Z}$, and a level outside $\tfrac12\mathbb{Z}$ is inadmissible altogether: for $T(R)=1$,
+\begin{equation}
+\label{eq:V06-paritybad}
+  k=\tfrac13 \;\Longrightarrow\; k+\tfrac12=\tfrac56\notin\mathbb{Z} ,
+\end{equation}
+so $k=\tfrac13$ is forbidden. The $N_f/2$ form \eqref{eq:V06-parityfund} is the fundamental special
+case of the general representation-dependent statement \eqref{eq:V06-parity};
+Table~\ref{tab:V06-parity} tabulates small $N_f$.
+
+\begin{table}[htbp]
+\centering
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{@{}cccc@{}}
+\hline
+$N_f$ & $T(R)=N_f$ & $k+N_f/2\in\mathbb{Z}$ requires & admissible bare $k$ \\
+\hline
+$1$ & $1$ & $k\in\tfrac12+\mathbb{Z}$ & half-integer \\
+\hline
+$2$ & $2$ & $k\in\mathbb{Z}$ & integer \\
+\hline
+$3$ & $3$ & $k\in\tfrac12+\mathbb{Z}$ & half-integer \\
+\hline
+$4$ & $4$ & $k\in\mathbb{Z}$ & integer \\
+\hline
+\end{tabular}
+\caption{The parity anomaly on the $U(1)$/$U(N)$-fundamental example. The index is $T(R)=N_f$, and the
+admissible bare Chern-Simons level satisfies $k+N_f/2\in\mathbb{Z}$: half-integer for odd $N_f$,
+integer for even $N_f$.}
+\label{tab:V06-parity}
+\end{table}
+
+\section{ABJM and the \texorpdfstring{$N^{3/2}$}{N-3/2} free energy}
+\label{sec:V06-abjm}
+
+The canonical Chern-Simons-matter theory is ABJM (Aharony--Bergman--Jafferis--Maldacena). It is a
+\begin{equation}
+\label{eq:V06-abjmgroup}
+  U(N)_k \times U(N)_{-k}
+\end{equation}
+gauge theory (the first factor at level $+k$, the second at $-k$) with two bifundamental
+hypermultiplets in the conjugate representations
+\begin{equation}
+\label{eq:V06-abjmmatter}
+  A_i \in (\mathbf{N},\overline{\mathbf{N}}) ,
+  \qquad
+  B_j \in (\overline{\mathbf{N}},\mathbf{N}) ,
+  \qquad i,j=1,2,
+\end{equation}
+coupled through a quartic superpotential. It is $\mathcal{N}=6$ superconformal for generic $k$, and its
+supersymmetry enhances to $\mathcal{N}=8$ at the special levels $k=1,2$. The two Chern-Simons levels are
+opposite in sign, and each must independently satisfy the parity anomaly \eqref{eq:V06-parity} for the
+bifundamental matter,
+\begin{equation}
+\label{eq:V06-abjmlevels}
+  \bigl(k,\,-k\bigr) ,
+  \qquad
+  k + \tfrac12\,T(R) \in\mathbb{Z} ,
+\end{equation}
+which is compatible with the paired bifundamental content in this convention. ABJM is the worldvolume theory of
+$N$ M2-branes probing the orbifold $\mathbb{C}^4/\mathbb{Z}_k$ (constructed in later volumes,
+Volume~VIII); here it is the main Chern--Simons-matter example.
+
+The reason it is the main example is a single number, the growth of its free energy with the rank
+$N$. Localization and its M-theory limit give the leading round-sphere free energy at fixed
+positive $k$ and large $N$
+\begin{equation}
+\label{eq:V06-abjmF}
+  F_{S^3} \;=\; \frac{\pi\sqrt{2}}{3}\, k^{1/2}\, N^{3/2}
+  + o(N^{3/2}) .
+\end{equation}
+The leading exponent is $3/2$, rather than the naive $2$ of a gauge theory with $O(N^2)$ matrix degrees of freedom;
+the $N^{3/2}$ growth is the field-theory signature of $N$ M2-branes, the microscopic count of degrees
+of freedom on the M2-brane worldvolume. For sufficiently large integer $N$, the positive free energy obeys
+\begin{equation}
+\label{eq:V06-abjmexp}
+  \lim_{N\to\infty}\frac{\log F(N)}{\log N} \;=\; \frac{3}{2} ,
+\end{equation}
+since $\log F(N)=\tfrac32\log N+\log(\pi\sqrt{2k}/3)+o(1)$ at fixed $k>0$.
+This reads off the leading power without differentiating the remainder.
+To illustrate the arithmetic of this leading term, substitute $k=2$ and
+$N=4$ into it. This substitution is not an exact finite-rank free energy:
+\begin{equation}
+\label{eq:V06-abjmval}
+  F_{\mathrm{lead}}(2,4) \;=\; \frac{\pi\sqrt2}{3}\,\sqrt{2}\cdot 4^{3/2} \;=\; \frac{\pi\sqrt2}{3}\,\sqrt2\cdot 8
+  \;=\; \frac{16\pi}{3} .
+\end{equation}
+The ratio of leading terms at two ranks cancels the overall constant:
+\begin{equation}
+\label{eq:V06-abjmratio}
+  \frac{F_{\mathrm{lead}}(k,4)}{F_{\mathrm{lead}}(k,1)} \;=\; \frac{4^{3/2}}{1^{3/2}} \;=\; 8
+  \quad\text{($N^{3/2}$ reading)},
+  \qquad\text{versus}\qquad
+  4^2 \;=\; 16 \quad\text{(wrong $N^2$)} .
+\end{equation}
+Table~\ref{tab:V06-abjm} shows ratios of the leading function, not exact small-rank values. The
+localization derivation of the ABJM matrix model and its M-theory limit (the constant
+$\tfrac{\pi\sqrt2}{3}$ and the $N^{3/2}$ law) is treated in Part~III.
+
+\begin{table}[htbp]
+\centering
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{@{}cccc@{}}
+\hline
+$N$ & $F(k,N)/F(k,1)=N^{3/2}$ & the $N^{3/2}$ reading & the $N^2$ reading (wrong) \\
+\hline
+$1$ & $1$ & $1$ & $1$ \\
+\hline
+$2$ & $2^{3/2}=2\sqrt2$ & $\approx 2.83$ & $4$ \\
+\hline
+$4$ & $4^{3/2}=8$ & $8$ & $16$ \\
+\hline
+$9$ & $9^{3/2}=27$ & $27$ & $81$ \\
+\hline
+\end{tabular}
+\caption{Ratios of the leading ABJM free-energy function $F_{\mathrm{lead}}(k,N)$, which cancel its
+overall constant and isolate the $N$ exponent. The entries at small $N$ evaluate that function and
+are not exact finite-rank partition functions.}
+\label{tab:V06-abjm}
+\end{table}
+
+The $N^{3/2}$ scaling is the field-theory manifestation of the M-theory origin. On the standard
+M2-brane branch with the usual global-form choice, the moduli space of vacua
+and the supersymmetry both track the orbifold:
+\begin{equation}
+\label{eq:V06-abjmmoduli}
+  \mathcal{M} \;=\; \mathrm{Sym}^N\bigl(\mathbb{C}^4/\mathbb{Z}_k\bigr) ,
+  \qquad
+  \mathcal{N} \;=\;
+  \begin{cases}
+    8, & k=1,2,\\[2pt]
+    6, & k\geq 3,
+  \end{cases}
+\end{equation}
+the configuration space of $N$ indistinguishable M2-branes on the orbifold, with the level $k$ the
+order of the orbifold action. At $k=1$ the orbifold is trivial ($\mathbb{C}^4$) and the theory is the
+maximally supersymmetric worldvolume theory of M2-branes in flat space; at $k=2$ the $\mathbb{Z}_2$
+still preserves $\mathcal{N}=8$. The $N^{3/2}$ number is the one to carry away.
+
+\begin{keybox}{Common misconception: the ABJM gauge group is $SU(4)$ with an effective level}
+Two errors travel together here. First, the $\mathcal{N}=6$ R-symmetry is $SU(4)$, and it acts on the
+matter, but it is \emph{not} the gauge group: the ABJM gauge group is $U(N)_k\times U(N)_{-k}$, with
+the declared global quotient as global-form data, and the ABJM matter weights $(1,1,1,1)/k$ lie in
+$U(4)$, not $SU(4)$. Second, the book quotes the \emph{bare} level $k$. The parity anomaly
+\eqref{eq:V06-parity} is a quantization condition on the bare level (the $k+N_f/2\in\mathbb{Z}$ form
+is the fundamental special case, not the general law), a constraint, not a redefinition. The global
+form (the diagonal $U(1)$, the $\mathbb{Z}_k$ quotient) affects the line and monopole spectrum and
+the $\mathbb{C}^4/\mathbb{Z}_k$ orbifold statement; the full line-operator classification is treated with the global-form machinery.
+\end{keybox}
+
+\section{The Aharony and Giveon--Kutasov dualities}
+\label{sec:V06-dualities}
+
+Three-dimensional $\mathcal{N}=2$ gauge theories have their own Seiberg-type infrared dualities, and
+the monopole operators of \S\ref{sec:V06-monopole} make them differ from the four-dimensional Seiberg
+duality of Chapter~3 in a way worth stating precisely. There are two, distinguished by whether a
+Chern-Simons term is present.
+
+\medskip\noindent\textbf{Aharony duality (no Chern-Simons term).}\enspace
+A $U(N_c)$ theory with $N_f$ flavors (and no Chern-Simons term) is infrared-dual to a $U(N_f-N_c)$
+theory with $N_f$ dual flavors, a gauge-singlet meson $M$, and two extra gauge-singlet
+\emph{monopole operators} $V_\pm$, all coupled through a superpotential. The rank map is
+\begin{equation}
+\label{eq:V06-aharony}
+  U(N_c) \;\longleftrightarrow\; U(N_f-N_c) ,
+\end{equation}
+and the monopole singlets $V_\pm$ are the three-dimensional feature with no four-dimensional analog:
+the electric theory's monopole operators are dynamical, so the magnetic dual carries them as explicit
+singlet fields. The map is an involution, as any duality must be:
+\begin{equation}
+\label{eq:V06-aharonyinv}
+  U(N_c)\ \longrightarrow\ U(N_f-N_c)\ \longrightarrow\ U\bigl(N_f-(N_f-N_c)\bigr) \;=\; U(N_c) .
+\end{equation}
+
+\medskip\noindent\textbf{Giveon--Kutasov duality (Chern-Simons level $k$).}\enspace
+Turn on a Chern-Simons level $k$. A $U(N_c)_k$ theory with $N_f$ flavors is dual to a
+\begin{equation}
+\label{eq:V06-gk}
+  U(N_c)_k \;\longleftrightarrow\; U\bigl(N_f+|k|-N_c\bigr)_{-k}
+\end{equation}
+theory with $N_f$ flavors and a meson, but \emph{no} monopole singlets. The Chern-Simons term lifts the
+monopoles by flux attachment \eqref{eq:V06-fluxattachderived}: a bare monopole is no longer
+gauge-neutral, so it does not survive as a light singlet, and the dual has none. The dual level flips
+sign to $-k$, and the rank picks up the $|k|$ shift. Re-dualizing returns $U(N_c)_k$, an involution,
+and the $k\to 0$ limit is the Aharony map,
+\begin{equation}
+\label{eq:V06-gkreduce}
+  U\bigl(N_f+|k|-N_c\bigr)_{-k}\ \xrightarrow{\ k\to 0\ }\ U(N_f-N_c) ,
+\end{equation}
+at the level of rank arithmetic. The monopole singlets require an additional infrared limit;
+setting $k=0$ in the Giveon--Kutasov matter content alone does not produce the Aharony dual.
+
+The rank arithmetic on examples: for Aharony $U(2)$ with $N_f=5$, the dual and its re-dual are
+\begin{equation}
+\label{eq:V06-aharonyex}
+  U(2) \;\xrightarrow{\ N_f=5\ }\; U(N_f-N_c)=U(3)
+       \;\xrightarrow{\ N_f=5\ }\; U(5-3)=U(2) ,
+\end{equation}
+back to the start. For Giveon--Kutasov take $U(2)_1$ with $N_f=3$: with the $|k|$ shift and the
+level flip,
+\begin{equation}
+\label{eq:V06-gkex}
+  U(2)_1 \;\xrightarrow{\ N_f=3\ }\; U(3+1-2)_{-1}=U(2)_{-1}
+         \;\xrightarrow{\ N_f=3\ }\; U(3+1-2)_{1}=U(2)_{1} ,
+\end{equation}
+again an involution (the second step uses level $|{-1}|=1$). Dropping the $|k|$ shift changes
+the predicted rank, although that altered arithmetic can also be involutive.
+Table~\ref{tab:V06-rankmaps} collects the worked ranks.
+
+\begin{table}[htbp]
+\centering
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{@{}ccccc@{}}
+\hline
+Duality & $(N_c,N_f,k)$ & dual rank & re-dual & involutive? \\
+\hline
+Aharony & $(2,5,0)$ & $U(3)$ & $U(2)$ & yes \\
+\hline
+Aharony & $(3,7,0)$ & $U(4)$ & $U(3)$ & yes \\
+\hline
+Giveon--Kutasov & $(2,3,1)$ & $U(2)_{-1}$ & $U(2)_{1}$ & yes \\
+\hline
+Giveon--Kutasov & $(1,4,2)$ & $U(5)_{-2}$ & $U(1)_{2}$ & yes \\
+\hline
+\end{tabular}
+\caption{Worked rank maps. Aharony ($k=0$): $U(N_c)\to U(N_f-N_c)$. Giveon--Kutasov ($k\neq0$):
+$U(N_c)_k\to U(N_f+|k|-N_c)_{-k}$. Every map is involutive: re-dualizing returns $U(N_c)$ (at the
+original level $k$ for Giveon--Kutasov).}
+\label{tab:V06-rankmaps}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\renewcommand{\arraystretch}{1.35}
+\begin{tabular}{@{}p{0.20\linewidth}p{0.30\linewidth}p{0.42\linewidth}@{}}
+\hline
+Duality & Rank map & Extra content \\
+\hline
+Aharony ($k=0$) & $U(N_c)\to U(N_f-N_c)$ & meson $M$ and monopole singlets $V_\pm$ \\
+\hline
+Giveon--Kutasov ($k\neq 0$) & $U(N_c)_k\to U(N_f+|k|-N_c)_{-k}$ & meson $M$; no monopole singlets (lifted by the CS term) \\
+\hline
+\end{tabular}
+\caption{The two $3d\ \mathcal{N}=2$ Seiberg-type dualities. Both rank maps are involutive
+(re-dualizing returns $N_c$), and the Giveon--Kutasov map reduces to the Aharony map at $k=0$. The
+monopole singlets are the intrinsically three-dimensional content: dynamical in Aharony, lifted by the
+Chern-Simons term in Giveon--Kutasov.}
+\label{tab:V06-dualities}
+\end{table}
+
+\begin{keybox}{Common misconception: the $3d$ dualities are the reduction of $4d$ Seiberg duality}
+Reducing four-dimensional Seiberg duality on a circle does not give the three-dimensional dualities on
+the nose. The reduction-and-flow generates extra monopole superpotential terms, so the Aharony dual
+carries explicit monopole singlets $V_\pm$ that the naive four-dimensional map has no room for; and a
+Chern-Simons level changes the rank map entirely, $U(N_c)_k\to U(N_f+|k|-N_c)_{-k}$, which has no
+four-dimensional counterpart. The same warning applies, even more sharply, to mirror symmetry
+(\S\ref{sec:V06-mirror}), which has no four-dimensional analog at all.
+\end{keybox}
+
+The Aharony dual superpotential is where the monopole singlets earn their place. The magnetic theory
+is $U(N_f-N_c)$ with dual quarks $q,\widetilde q$, the meson $M$ (a gauge singlet with the flavor
+quantum numbers of the electric meson $Q\widetilde Q$), and the two monopole singlets $V_\pm$, coupled
+by
+\begin{equation}
+\label{eq:V06-aharonyW}
+  W \;=\; M\,q\,\widetilde q \;+\; V_+\,\widetilde V_- \;+\; V_-\,\widetilde V_+ ,
+\end{equation}
+where $\widetilde V_\pm$ are the monopole operators of the \emph{magnetic} gauge group. The first term
+is the meson coupling of four-dimensional Seiberg duality (Chapter~3); the last two tie the electric
+monopole singlets to the magnetic monopoles and are the intrinsically three-dimensional part: dropping
+them would leave extra massless singlets and spoil the match. The field-theory content of the duality
+is the operator map, each gauge-invariant chiral operator of the electric theory matched to one of the
+magnetic theory, collected in Table~\ref{tab:V06-opmap}.
+
+\begin{table}[htbp]
+\centering
+\renewcommand{\arraystretch}{1.35}
+\begin{tabular}{@{}p{0.42\linewidth}p{0.50\linewidth}@{}}
+\hline
+Electric object ($U(N_c)$, $N_f$ flavors) & Aharony magnetic object ($U(N_f-N_c)$) \\
+\hline
+meson $Q\widetilde Q$ & gauge singlet $M$ \\
+\hline
+monopoles $V_\pm$ & gauge singlets $V_\pm$ (dynamical, coupled in $W$) \\
+\hline
+magnetic monopoles $\widetilde V_\pm$ & lifted by $W\supset V_+\widetilde V_- + V_-\widetilde V_+$ \\
+\hline
+FI parameter / $U(1)_J$ topological & a flavor symmetry acting on $M$, $V_\pm$ \\
+\hline
+\end{tabular}
+\caption{The Aharony operator map. The electric mesons $Q\widetilde Q$ become the singlet $M$; the
+electric monopole operators $V_\pm$ appear as explicit singlets in the dual (the intrinsically $3d$
+content), coupled through the dual superpotential \eqref{eq:V06-aharonyW}; and the topological $U(1)_J$
+maps to a flavor symmetry of the dual. Reducing $4d$ Seiberg duality has no room for the monopole
+singlets, which is why the $3d$ duality is not that reduction.}
+\label{tab:V06-opmap}
+\end{table}
+
+\subsection*{Worked instance: the evidence on a small rank}
+
+The evidence for these dualities is the three-dimensional analog of Chapter~3's four checks, named on
+a concrete pair: $U(1)$ with $N_f$ flavors (Aharony), dual to $U(N_f-1)$ with the meson and monopole
+singlets. \emph{Global symmetries:} both sides carry
+\begin{equation}
+\label{eq:V06-dualglobal}
+  SU(N_f)\times SU(N_f)\times U(1)\times U(1)_J ,
+\end{equation}
+with the electric $U(1)_J$ acting as a flavor symmetry on the dual mesons and monopoles.
+\emph{Chiral operators:} $Q\widetilde Q\mapsto M$ and $V_\pm\mapsto V_\pm$ of
+\eqref{eq:V06-aharonyW}, a map with no four-dimensional analog. \emph{Parity anomaly:} the gauge
+and background contact terms must be compared in the two frames; equality of bare fermion indices
+is not a general duality rule. \emph{The $S^3$ partition function:} the two round-sphere partition
+functions agree as functions of the
+real masses $m_a$ and the FI parameter $\zeta$,
+\begin{equation}
+\label{eq:V06-S3identity}
+\begin{aligned}
+  Z^{S^3}_{\text{electric}}(m_a;\zeta)
+  &=e^{i\varphi_{\mathrm{contact}}(m_a,\zeta)}
+    Z^{S^3}_{\text{magnetic}}(m_a';\zeta'),\\
+  &(m_a',\zeta')=\text{the duality image of }(m_a,\zeta).
+\end{aligned}
+\end{equation}
+an identity of matrix integrals up to the scheme-dependent contact-term phase. It tests a
+family of observables rather than one rank. The identity and the proofs of both dualities
+are treated in Part~III.
+
+\bigskip
+\begin{center}
+\rule{0.4\textwidth}{0.4pt}\\[3pt]
+{\large\textsf{\textbf{Part II.\enspace The $3d\ \mathcal{N}=4$ world}}}\\[2pt]
+\rule{0.4\textwidth}{0.4pt}
+\end{center}
+\medskip
+
+\noindent With eight supercharges the scalar fields of the vector multiplet form an
+$SU(2)_C$ triplet, while hypermultiplet scalars transform under $SU(2)_H$. The dual photon
+completes the vector-multiplet directions to a hyperk\"ahler Coulomb branch. This puts the
+quantum Coulomb branch and the hyperk\"ahler-quotient Higgs branch in the same kind of
+geometry. Mirror symmetry exchanges them between two theories, so a Higgs quotient can reveal
+a monopole-generated Coulomb space. We first count the two branches and determine an
+abelian Coulomb ring, then test the exchange on the basic and self-mirror pairs.
+
+\section[The \texorpdfstring{$\mathcal{N}=4$}{N=4} enhancement]{The \texorpdfstring{$\mathcal{N}=4$}{N=4} enhancement: two branches}
+\label{sec:V06-n4}
+
+Doubling the supersymmetry to $3d\ \mathcal{N}=4$ gives eight real supercharges, the same count as
+$4d\ \mathcal{N}=2$: dimensional reduction of a four-dimensional $\mathcal{N}=2$ theory on a circle
+gives a three-dimensional $\mathcal{N}=4$ theory, the $8Q$ row of the Chapter~1 supercharge table. The
+enhancement changes the R-symmetry qualitatively. Where $\mathcal{N}=2$ has a single $U(1)_R$, the
+$\mathcal{N}=4$ theory has
+\begin{equation}
+\label{eq:V06-rsymmetry}
+  SU(2)_C \times SU(2)_H \;=\; \mathrm{Spin}(4) ,
+\end{equation}
+two commuting $SU(2)$ factors (Chapter~1 master table): $\mathrm{so}(4)=\mathrm{su}(2)\oplus
+\mathrm{su}(2)$, rank $1+1=2$, dimension $3+3=6$. The two factors act separately on the two kinds of
+branch. This is not a single $SU(2)_R$; the two-factor structure is the whole point, and it is what
+mirror symmetry will exchange.
+
+\medskip\noindent\textbf{The multiplet content, read in $\mathcal{N}=2$ language.}\enspace
+The cleanest way to see the multiplet content is to decompose each $\mathcal{N}=4$ multiplet into
+$\mathcal{N}=2$ pieces, exactly parallel to Chapter~5's decomposition of $4d\ \mathcal{N}=2$ into
+$\mathcal{N}=1$. There are two decompositions:
+\begin{equation}
+\label{eq:V06-n4decompvec}
+  \text{$\mathcal{N}=4$ vector}
+  \;=\; \underbrace{\text{$\mathcal{N}=2$ vector}}_{A_\mu,\ \sigma,\ \text{gaugino}}
+        \;+\; \underbrace{\text{$\mathcal{N}=2$ adjoint chiral }\Phi}_{\text{2 real scalars}} ,
+\end{equation}
+\begin{equation}
+\label{eq:V06-n4decomphyp}
+  \text{$\mathcal{N}=4$ hyper}
+  \;=\; \underbrace{\text{$\mathcal{N}=2$ chiral }Q}_{(R)}
+        \;+\; \underbrace{\text{$\mathcal{N}=2$ chiral }\widetilde Q}_{(\overline{R})} ,
+\end{equation}
+a pair of $\mathcal{N}=2$ chirals in conjugate representations. Read off the vector-multiplet scalars
+from \eqref{eq:V06-n4decompvec}: the $\mathcal{N}=2$ vector supplies the one real scalar $\sigma$ of
+\eqref{eq:V06-vectormult}, and the adjoint chiral $\Phi$ supplies two more real scalars, so the
+$\mathcal{N}=4$ vector multiplet carries
+\begin{equation}
+\label{eq:V06-tripletcount}
+  \underbrace{1}_{\sigma\ (\mathcal{N}=2\ \text{vector})}
+  \;+\; \underbrace{2}_{\Phi\ (\mathcal{N}=2\ \text{adjoint chiral})}
+  \;=\; 3\ \text{real scalars},
+\end{equation}
+a \emph{triplet} of $SU(2)_C$. The hypermultiplet's four real scalars (two complex, one each in $Q$ and
+$\widetilde Q$) form a doublet of doublets under $SU(2)_H$. On the abelian Coulomb branch the photon
+again dualizes to the compact $\gamma$, which is \emph{not} one of the three triplet scalars: it is
+the separate fourth real coordinate of the local Coulomb geometry. For a rank-$1$ ($U(1)$) theory the
+count is
+\begin{equation}
+\label{eq:V06-coulombdim}
+  \underbrace{3}_{SU(2)_C\text{ triplet }\sigma_a} \;+\; \underbrace{1}_{\text{dual photon }\gamma}
+  \;=\; 4 \ \text{real} \;=\; 1 \ \text{quaternionic},
+\end{equation}
+four real coordinates assembling one quaternionic (hyperk\"ahler) dimension: locally a hyperk\"ahler
+$\mathbb{C}^2$. For gauge rank $r$ the generic abelian Coulomb branch has real dimension
+\begin{equation}
+\label{eq:V06-coulombrankr}
+  \dim_{\mathbb R} C \;=\; \underbrace{3r}_{\text{triplet scalars}} + \underbrace{r}_{\text{dual photons}}
+  \;=\; 4r \;=\; 4\dim_{\mathbb H}C,
+  \qquad \dim_{\mathbb H} C = r,
+\end{equation}
+the $3r$ triplet scalars plus the $r$ dual photons, assembling $r$ quaternionic coordinates. The
+factor of $4$ is the hyperk\"ahler signature: a hyperk\"ahler manifold has real dimension a multiple
+of $4$. Compactifying the $4d\ \mathcal{N}=2$ Coulomb branch (complex dimension $r$, real $2r$) on a
+circle adds the $r$ Wilson lines and the $r$ dual photons, promoting the $2r$-real special-K\"ahler
+branch to this $4r$-real hyperk\"ahler one; the dual photon is the piece with no four-dimensional
+counterpart.
+
+The two R-symmetry factors act on the two branches separately, the structural fact mirror symmetry
+exploits:
+\begin{equation}
+\label{eq:V06-raction}
+  SU(2)_C:\ C\ \text{rotated},\ H\ \text{fixed};
+  \qquad
+  SU(2)_H:\ H\ \text{rotated},\ C\ \text{fixed}.
+\end{equation}
+The $SU(2)_C$ factor rotates the three triplet scalars of the vector multiplet, the $SU(2)_H$ factor
+the hypermultiplet scalars, and the branch each acts on is identified by which factor moves it.
+Because the two factors are on an equal footing in the algebra, exchanging them is a symmetry of the
+abstract structure, and mirror symmetry (\S\ref{sec:V06-mirror}) realizes that exchange by a pair of
+physical theories.
+
+Both branches are hyperk\"ahler. The Higgs branch is the hyperk\"ahler quotient of the hypermultiplet
+scalars by the gauge group, and it is classically exact, precisely the object Chapter~5 built for the
+four-dimensional $\mathcal{N}=2$ theory; for $U(1)$ with $N_f$ hypers its quaternionic dimension is
+\begin{equation}
+\label{eq:V06-higgsdim}
+  \dim_{\mathbb H} H \;=\; \frac{4N_f - 3 - 1}{4} \;=\; N_f - 1 ,
+\end{equation}
+the $4N_f$ real hypermultiplet scalars, minus the $3$ real moment-map (triplet D-term) constraints,
+minus the $1$ gauge direction, all over $4$. The Coulomb branch is also hyperk\"ahler, but
+\emph{quantum-corrected} and monopole-built: the dual photon supplies the extra real direction
+\eqref{eq:V06-coulombdim} that completes the local geometry to a quaternionic space, promoting the
+special-K\"ahler Coulomb branch of Chapter~5's $4d\ \mathcal{N}=2$ world to a hyperk\"ahler one while
+the Higgs branch is unchanged. For $U(1)$ with two hypers both branches are $A_1$
+singularities, which is why $T[SU(2)]$ can be self-mirror. For larger $N_f$ the Higgs
+quotient has quaternionic dimension $N_f-1$ and is not the same $A_{N_f-1}$ surface as the
+one-dimensional Coulomb branch.
+
+\begin{keybox}{Common misconception: the $\mathcal{N}=4$ Coulomb branch is special-K\"ahler}
+The four-dimensional $\mathcal{N}=2$ Coulomb branch is special-K\"ahler; the three-dimensional
+$\mathcal{N}=4$ Coulomb branch is \emph{hyperk\"ahler}. It is not the four-dimensional special-K\"ahler
+object reduced naively. The dual photon supplies the fourth real coordinate
+\eqref{eq:V06-coulombdim}, promoting the local geometry to quaternionic, and the branch is
+quantum-corrected and monopole-built rather than governed by a classical prepotential. Nor is the
+R-symmetry a single $SU(2)_R$: it is $SU(2)_C\times SU(2)_H$, two factors acting on the two branches
+separately, and this two-factor structure is what mirror symmetry exchanges.
+\end{keybox}
+
+\subsection*{Worked instance: the $U(1)$ Coulomb-branch chiral ring}
+
+The monopole operators do more than carry topological charge; in $\mathcal{N}=4$ they generate the
+Coulomb-branch chiral ring. For $U(1)$ with $N_f$ flavors the ring is generated by the two bare
+monopoles $V_+$ (charge $+1$) and $V_-$ (charge $-1$) together with the vector-multiplet complex scalar
+$\Phi$ (the independent adjoint chiral scalar, made from the other two real vector-multiplet
+scalars). The product $V_+V_-$ has vanishing topological charge, so it can be
+a function of $\Phi$; its R-charge is fixed by the monopole dimensions. Using the SQED value
+$\Delta(\pm1)=N_f/2$ from \eqref{eq:V06-sqedmonopole},
+\begin{equation}
+\label{eq:V06-ringRcharge}
+  R(V_+V_-) \;=\; R(V_+)+R(V_-) \;=\; \frac{N_f}{2}+\frac{N_f}{2} \;=\; N_f ,
+  \qquad
+  R(\Phi) \;=\; 1 ,
+\end{equation}
+so $V_+V_-$ has the R-charge of $\Phi^{N_f}$. Charge matching permits this power but does not
+determine its coefficient or exclude other terms. In this $\mathcal N=4$ abelian theory the
+monopole product calculation supplies the chiral-ring relation
+\begin{equation}
+\label{eq:V06-coulombring}
+  V_+ V_- \;=\; \Phi^{N_f} .
+\end{equation}
+In coordinates $(x,y,z)=(V_+,V_-,\Phi)$ this is $xy=z^{N_f}$, the equation of the $A_{N_f-1}$
+singularity, the orbifold $\mathbb{C}^2/\mathbb{Z}_{N_f}$. The orbifold order is $N_f$, read off the
+exponent of $z$ in the ring relation, not asserted: the $\mathbb{Z}_{N_f}$ acts on $\mathbb{C}^2=
+\{(u,v)\}$ and its invariants satisfy the relation identically,
+\begin{equation}
+\label{eq:V06-orbaction}
+\begin{aligned}
+  &(u,v)\to(\omega u,\omega^{-1}v),\quad \omega=e^{2\pi i/N_f},
+   \qquad x=u^{N_f},\ y=v^{N_f},\ z=uv \\[2pt]
+  &\Longrightarrow\quad xy = u^{N_f}v^{N_f} = (uv)^{N_f} = z^{N_f}.
+\end{aligned}
+\end{equation}
+These generators give the whole invariant ring. An invariant monomial $u^a v^b$ has
+$a-b$ divisible by $N_f$. Removing $(uv)^{\min(a,b)}$ leaves a power of $u^{N_f}$ or
+$v^{N_f}$. Conversely, reducing by $xy=z^{N_f}$ leaves monomials $x^a z^c$ or
+$y^b z^c$ with $b>0$, whose images in $\mathbb C[u,v]$ are distinct. There is therefore
+no further polynomial relation. This determines the complex algebraic surface, without
+fixing its hyperk\"ahler metric.
+
+Two special cases anchor the mirror computation of the next section. For $N_f=1$ and $N_f=2$,
+\begin{equation}
+\label{eq:V06-ringcases}
+\begin{aligned}
+  N_f=1:&\quad V_+V_-=\Phi \;\Rightarrow\; xy=z,\quad \text{smooth }\mathbb{C}^2 , \\[2pt]
+  N_f=2:&\quad V_+V_-=\Phi^2 \;\Rightarrow\; xy=z^2,\quad \mathbb{C}^2/\mathbb{Z}_2=A_1 .
+\end{aligned}
+\end{equation}
+The $N_f=1$ ring solves for $z=xy$, a smooth $\mathbb{C}^2$ in coordinates $(x,y)$; the $N_f=2$ ring
+$xy=z^2$ is the $A_1$ singular point, \emph{not} smooth, and getting the order wrong by one
+misidentifies the geometry. This ring is the quantum geometry that mirror symmetry will map to a
+classical Higgs geometry; the general machinery (abelianization, Hilbert series) is developed in
+Part~III and later volumes.
+
+\section{Three-dimensional mirror symmetry}
+\label{sec:V06-mirror}
+
+Three-dimensional mirror symmetry is the sharpest duality in Volume~0. It is a duality of
+$\mathcal{N}=4$ theories that \emph{exchanges the two branches}: for a theory $T$ and its mirror
+$T^\vee$,
+\begin{equation}
+\label{eq:V06-mirror}
+  C(T)\ \cong\ H(T^\vee) ,
+  \qquad
+  H(T)\ \cong\ C(T^\vee) ,
+\end{equation}
+the Coulomb branch of one theory equal to the Higgs branch of the other and vice versa (the branch
+frame is always carried: $C(T^\vee)\cong H(T)$ is a claim, not a renaming). Under
+the exchange the two R-symmetry factors swap, $SU(2)_C\leftrightarrow SU(2)_H$, and the exchange
+dictionary swaps the data that source the two branches:
+\begin{equation}
+\label{eq:V06-mirrormap}
+  \text{FI parameters}\ \longleftrightarrow\ \text{hypermultiplet masses},
+  \qquad
+  U(1)_J\ \longleftrightarrow\ \text{a flavor symmetry}.
+\end{equation}
+Written as a single line, with the branch frame carried and the FI parameter $\zeta_T$ and mass
+$m_{T^\vee}$ named on the two theories, the mirror dictionary is
+\begin{equation}
+\label{eq:V06-mirrordict}
+\begin{aligned}
+  &\text{Coulomb branch of }T \ \leftrightarrow\ \text{Higgs branch of }T^\vee, \\
+  &\zeta_T \leftrightarrow m_{T^\vee},\qquad U(1)_{J,T}\leftrightarrow U(1)_{F,T^\vee} .
+\end{aligned}
+\end{equation}
+The dictionary is an involution: applying it twice returns each item to itself. Its computational
+power is the asymmetry of difficulty between the branches: the Coulomb branch is quantum and
+monopole-generated, the Higgs branch a classical hyperk\"ahler quotient, so mirror symmetry turns a
+hard monopole computation on one side into an easy polynomial computation on the other.
+
+\subsection*{Worked instance: the basic pair and the self-mirror}
+
+Two pairs make the exchange concrete, and each is worked by computing the two branches independently and
+only then matching them.
+
+\medskip\noindent\emph{The basic pair: $U(1)$ with $N_f=1$ against a free hyper.}\enspace
+Compute the four branch dimensions. The gauge theory has a one-dimensional (quaternionic) Coulomb branch
+and a point Higgs branch,
+\begin{equation}
+\label{eq:V06-basicdims}
+  \dim_{\mathbb H} C\bigl(U(1),N_f{=}1\bigr) = 1,
+  \qquad
+  \dim_{\mathbb H} H\bigl(U(1),N_f{=}1\bigr) = N_f-1 = 0 ,
+\end{equation}
+while the free hyper has a one-dimensional Higgs branch (its four real scalars) and no Coulomb branch.
+The geometries match crosswise. From the ring \eqref{eq:V06-coulombring} with $N_f=1$ the Coulomb branch
+is the smooth $\mathbb{C}^2$, which equals the free hyper's Higgs branch:
+\begin{equation}
+\label{eq:V06-basicpair}
+\begin{aligned}
+  C\bigl(U(1),\,N_f=1\bigr) &\;=\; \mathbb{C}^2 \;=\; H(\text{free hyper}), \\[2pt]
+  H\bigl(U(1),\,N_f=1\bigr) &\;=\; \{\cdot\} \;=\; C(\text{free hyper}) ,
+\end{aligned}
+\end{equation}
+the quantum Coulomb branch of the gauge theory equal to the classical Higgs branch of the free hyper,
+and the trivial branches likewise exchanged.
+
+\medskip\noindent\emph{The self-mirror: $U(1)$ with $N_f=2$, the theory $T[SU(2)]$.}\enspace
+Now both branches are one-dimensional. The Coulomb branch is read from the ring, the Higgs branch from
+the hyperk\"ahler quotient (Chapter~5):
+\begin{equation}
+\label{eq:V06-tsu2dims}
+  C\bigl(U(1),N_f{=}2\bigr) \;\overset{\eqref{eq:V06-coulombring}}{=}\; \mathbb{C}^2/\mathbb{Z}_2 = A_1 ,
+  \qquad
+  H\bigl(U(1),N_f{=}2\bigr) \;=\; \mathbb{C}^2/\mathbb{Z}_2 = A_1 .
+\end{equation}
+The Higgs identification uses more than its dimension. At vanishing FI parameter the complex
+moment map imposes $Q_1\widetilde Q_1+Q_2\widetilde Q_2=0$. The gauge-invariant meson
+$M_{ij}=Q_i\widetilde Q_j$ is then a traceless rank-one $2\times2$ matrix. Writing its entries
+as $(z,x,y,-z)$, $\det M=0$ gives $xy=-z^2$, equivalent over $\mathbb C$ to the $A_1$
+equation $xy=z^2$. This independent Higgs-branch calculation supplies the geometry matched
+to the monopole ring.
+Both branches are the same $A_1$ singularity $\mathbb{C}^2/\mathbb{Z}_2$, so mirror symmetry maps the
+theory to itself:
+\begin{equation}
+\label{eq:V06-selfmirror}
+  C\bigl(T[SU(2)]\bigr) \;=\; H\bigl(T[SU(2)]\bigr) \;=\; \mathbb{C}^2/\mathbb{Z}_2 ,
+  \qquad T[SU(2)]^\vee = T[SU(2)] .
+\end{equation}
+The branch geometries here are computed, the Coulomb branch from the monopole ring and the Higgs branch
+from the hyperk\"ahler quotient, and only then matched; they are not asserted equal.
+
+\begin{table}[htbp]
+\centering
+\renewcommand{\arraystretch}{1.35}
+\begin{tabular}{@{}p{0.24\linewidth}p{0.24\linewidth}p{0.24\linewidth}p{0.18\linewidth}@{}}
+\hline
+Theory $T$ & Coulomb $C(T)$ & Higgs $H(T)$ & Mirror $T^\vee$ \\
+\hline
+$U(1)$, $N_f=1$ & $\mathbb{C}^2$ & $\{\cdot\}$ & free hyper \\
+\hline
+$U(1)$, $N_f=2$ ($T[SU(2)]$) & $\mathbb{C}^2/\mathbb{Z}_2$ & $\mathbb{C}^2/\mathbb{Z}_2$ & itself \\
+\hline
+\end{tabular}
+\caption{The basic mirror pairs. For $N_f=1$ the gauge theory's quantum Coulomb branch $\mathbb{C}^2$
+equals the free hypermultiplet's classical Higgs branch $\mathbb{C}^2$. For $N_f=2$, $T[SU(2)]$ is
+self-mirror, both branches the $A_1$ singularity $\mathbb{C}^2/\mathbb{Z}_2$. The Coulomb branches are
+read off the ring $V_+V_-=\Phi^{N_f}$; the Higgs branches from the hyperk\"ahler quotient.}
+\label{tab:V06-mirror}
+\end{table}
+
+\begin{keybox}{The $3d\ \mathcal{N}=4$ deformation dictionary}
+The two deformation parameters affect the branch geometry differently in a $3d\ \mathcal{N}=4$
+gauge theory. An FI parameter resolves a Higgs quotient where one exists; a real mass can deform
+the Coulomb geometry. Either deformation can also lift a branch:
+\begin{equation*}
+  \text{FI } \zeta \ \text{resolves } \mathbf{Higgs},
+  \qquad
+  \text{real mass } m \ \text{resolves } \mathbf{Coulomb}.
+\end{equation*}
+Mirror symmetry exchanges the two deformations along with the two branches:
+\begin{equation*}
+  \zeta(T)\ \longleftrightarrow\ m(T^\vee),
+  \qquad
+  H(T)\ \longleftrightarrow\ C(T^\vee) .
+\end{equation*}
+So the FI parameter of $T$ resolves the Higgs branch of $T$, which is the Coulomb branch of $T^\vee$,
+resolved there by the mirror \emph{mass}. Do \emph{not} say the FI parameter resolves the Coulomb branch
+of the same theory: it resolves that theory's Higgs branch (equivalently, the mirror's Coulomb branch).
+\end{keybox}
+
+The exchange dictionary makes the match more than a coincidence of geometries, though the basic pair
+realizes its deformation map degenerately. Under \eqref{eq:V06-mirrormap} the FI parameter $\zeta$
+of the gauge theory maps to a real mass of the mirror free hyper. A nonzero FI parameter lifts the
+gauge theory's Coulomb branch; the mirror mass lifts the free hyper's Higgs branch. Both leave an
+isolated vacuum:
+\begin{equation}
+\label{eq:V06-basicdeform}
+  \zeta_{U(1),N_f=1}
+  \;\xrightarrow{\ \text{mirror}\ }\;
+  m_{\text{free hyper}},
+  \qquad \mathcal{M}_{\zeta\ne0}\bigl(U(1),N_f{=}1\bigr)
+  =\mathcal{M}_{m\ne0}(\text{free hyper})=\{\cdot\}.
+\end{equation}
+Here $\mathcal{M}$ denotes the full space of supersymmetric vacua. The isolated gauge-theory
+vacuum lies on the Higgs side. To see this directly, set the complex FI parameter and all
+masses to zero, take $g^2>0$, and write $a=|Q|^2$, $b=|\widetilde Q|^2$ for the charged hyper.
+The scalar potential, in a normalization where the real moment map is $a-b$, is
+\begin{equation*}
+  V=\frac{g^2}{2}(a-b-\zeta)^2+2g^2ab
+       +|\vec\phi|^2(a+b).
+\end{equation*}
+Each term is nonnegative. On the Coulomb locus $a=b=0$, the energy is
+$g^2\zeta^2/2$, so no supersymmetric Coulomb vacuum survives for $\zeta\ne0$.
+Vanishing of the first two terms requires $a-b=\zeta$ and $ab=0$.
+For $\zeta>0$ this gives $a=\zeta$, $b=0$; for $\zeta<0$ it gives
+$a=0$, $b=-\zeta$. In either case the last term sets $\vec\phi=0$, and quotienting
+the phase of the nonzero charged field by $U(1)$ leaves one Higgs vacuum.
+As $\zeta\to0$ the charged expectation value vanishes. At exactly zero FI the potential
+instead permits $a=b=0$ with arbitrary $\vec\phi$; the photon is un-Higgsed and its dual
+scalar completes the reopened Coulomb branch. The limiting isolated vacuum approaches its
+origin, while the zero-FI theory has the whole branch. On the mirror side the massive free
+hyper has potential $m^2(|q|^2+|\widetilde q|^2)$, whose only vacuum for $m\ne0$ is
+$q=\widetilde q=0$; its flat hypermultiplet space reopens at $m=0$.
+The basic pair therefore illustrates the parameter exchange by lifting the matched branches,
+not by resolving a nontrivial singularity. In the self-mirror $T[SU(2)]$, an FI parameter resolves
+its Higgs $A_1$ branch and maps to a mass deformation of the mirror Coulomb $A_1$ branch.
+The symmetries map the same way,
+\begin{equation}
+\label{eq:V06-basicsym}
+  U(1)_J(T)\ \longleftrightarrow\ U(1)_{\text{flavor}}(T^\vee),
+  \qquad
+  SU(2)_C(T)\ \longleftrightarrow\ SU(2)_H(T^\vee),
+\end{equation}
+the topological current with no Lagrangian origin becoming an ordinary flavor current with a manifest
+Noether one. Every piece of data that sources one branch on one side sources the exchanged branch on
+the other, which is what promotes the geometric match to a duality.
+
+For the self-mirror $T[SU(2)]$ the dictionary closes on itself: at $N_f=2$ the topological symmetry
+enhances, and the exchange of the flavor $SU(2)$ (Higgs side, rotating the two hypers) with it,
+\begin{equation}
+\label{eq:V06-tsu2exchange}
+  SU(2)_{\text{flavor}}
+  \ \longleftrightarrow\
+  SU(2)_J\ (\text{topological, enhanced at }N_f{=}2) ,
+\end{equation}
+is a symmetry of the theory itself, the two factors on an equal footing.
+
+Beyond these worked pairs, the systematic construction of mirror pairs, by brane realizations (the
+Hanany--Witten setup) and magnetic quivers, is developed in later volumes; the proof of mirror
+symmetry is treated in Part~III. Volume~0 delivers the statement, the exchange dictionary, and the two
+worked pairs.
+
+\section*{Exit checklist}
+\addcontentsline{toc}{section}{Exit checklist}
+\markboth{Exit checklist}{Exit checklist}
+
+After this chapter the reader can
+\begin{enumerate}
+\item identify the $3d\ \mathcal{N}=2$ multiplets, name the real scalar $\sigma$ in the vector
+multiplet, dualize the photon to the compact dual photon $\gamma$ ($\star F\sim d\gamma$), and state
+that a rank-$1$ Coulomb branch is two-real-dimensional;
+\item write the topological current $j_J=\star F/2\pi$, compute the basic-monopole $U(1)_J$ charge
+$Q_J=1$ from the flux quantum $\int_{S^2}F=2\pi$, and explain why the Coulomb branch is a quantum
+object built by monopole operators, not a classical scalar-VEV space;
+\item define a monopole operator by its GNO magnetic charge $m$, apply the Borokhov--Kapustin--Wu
+formula $\Delta(m)=\tfrac12\sum_i(1-\Delta_i)\sum_{\rho_i}|\rho_i(m)|-\sum_{\alpha>0}|\alpha(m)|$,
+recover the SQED value $\Delta(1)=N_f/2$ as its special case at $\Delta_i=\tfrac12$, and attach flux
+by $q_{\text{gauge}}=km$;
+\item run F-maximization, extremize $\mathrm{Re}\,F=-\log|Z[\Delta]|$ built from the one-loop function
+$\ell(z)$ ($\ell'(z)=-\pi z\cot\pi z$), get the free-chiral value $\Delta^*=\tfrac12$ with a negative
+Hessian (a maximum), and state the $F$-theorem $F_{UV}>F_{IR}$;
+\item write a Chern-Simons term with pure bosonic integer level, then impose the spin-theory parity
+anomaly $k+\tfrac12 T(R)\in\mathbb{Z}$ (allowing integer or half-integer bare $k$, and reducing to
+$k+N_f/2\in\mathbb{Z}$ for the stated fundamental matter), and
+recall that ABJM is $U(N)_k\times U(N)_{-k}$ with the $\mathcal{N}=6\to\mathcal{N}=8$ enhancement at
+$k=1,2$ and free energy $F=\tfrac{\pi\sqrt2}{3}k^{1/2}N^{3/2}$, the $N^{3/2}$ M2-brane scaling;
+\item write the Aharony rank map $U(N_c)\to U(N_f-N_c)$ (with monopole singlets) and the
+Giveon--Kutasov map $U(N_c)_k\to U(N_f+|k|-N_c)_{-k}$ (no monopole singlets), check both are
+involutive, and name the $S^3$ partition-function identity as the strongest evidence;
+\item state the $3d\ \mathcal{N}=4$ R-symmetry $SU(2)_C\times SU(2)_H$, count the four real Coulomb
+coordinates (three triplet scalars plus the dual photon) into one quaternionic dimension, explain why
+both branches are hyperk\"ahler while the $4d\ \mathcal{N}=2$ Coulomb branch is only special-K\"ahler,
+and read off the Coulomb ring $\mathbb C[V_+,V_-,\Phi]/(V_+V_--\Phi^{N_f})$, the coordinate ring of $\mathbb{C}^2/\mathbb{Z}_{N_f}$;
+\item use three-dimensional mirror symmetry as the Coulomb $\leftrightarrow$ Higgs exchange, apply the
+dictionary (FI $\leftrightarrow$ mass, $U(1)_J\leftrightarrow$ flavor), work the basic $N_f=1$ pair
+($C=\mathbb{C}^2=H$ of the free hyper) and the $T[SU(2)]$ self-mirror (both branches
+$\mathbb{C}^2/\mathbb{Z}_2$), and state which deep theorems (F-maximization, the $F$-theorem, mirror
+symmetry, the $3d$ dualities) are cited rather than proved.
+\end{enumerate}
+
+\bigskip
+\section*{Status and sources}
+\addcontentsline{toc}{section}{Status and sources}
+\markboth{Status and sources}{Status and sources}
+{\small
+
+The chapter quotes bare Chern--Simons levels, including $U(N)_k\times U(N)_{-k}$ for ABJM, uses $j_J=\star F/2\pi$ as the topological current, and specifies the GNO or coweight lattice for the chosen gauge-group form. It uses the supercharge count of Chapter~1 and takes the quiver gauge groups to have form $\prod_i U(N_i)$. The geometric interpretation uses the indicated Hanany--Witten axes. F-maximization is compared with the $a$-maximization example of Chapter~3.
+
+The multiplet assignments, symmetry enhancement and mirror identification are physical inputs. The mathematical tags apply to the conditional calculations stated below.
+
+\medskip\noindent\textsf{\textcolor{RoyalBlue}{\textbf{\S\ref{sec:V06-multiplets}\enspace Multiplets and the dual photon.}}}\enspace
+The $3d\ \mathcal{N}=2$ four-supercharge count as the reduction of $4d\ \mathcal{N}=1$, the vector
+multiplet's real scalar $\sigma=A_3$ \eqref{eq:V06-vectormult}, the dualization of the photon
+$\star F\sim d\gamma$ \eqref{eq:V06-dualphoton}, and the two-real-dimensional rank-$1$ Coulomb branch.
+The multiplet assignments and Maxwell-region description are physical inputs.
+\ec{MATH} applies only to the local implication $d\star F=0\Rightarrow\star F$ exact on a
+contractible patch, and to the Gaussian elimination in \eqref{eq:V06-dualvar} with the stated
+Euclidean action and boundary conditions. The proofs are the Poincar\'e lemma and the displayed variation. (\textcite{Aharony:1997bx} the $3d$ Coulomb-branch spine). Additional calculations include the $3d\
+\mathcal{N}=2 = 4$ real supercharge count from the ch.1 supercharge table and the $U(1)_R$ R-symmetry. Misconception
+
+
+\medskip\noindent\textsf{\textcolor{RoyalBlue}{\textbf{\S\ref{sec:V06-coulomb}\enspace The Coulomb branch and $U(1)_J$.}}}\enspace
+The topological current $j_J=\star F/2\pi$ \eqref{eq:V06-topcurrent}, conserved by the Bianchi
+identity, its charge the flux \eqref{eq:V06-topcharge}, and the basic-monopole charge $Q_J=1$; the FI
+parameter as the $U(1)_J$ background and the $U(1)_J\leftrightarrow$ flavor mirror exchange previewed.
+The chosen flux lattice and physical BF/FI identification are inputs.
+\ec{MATH} applies to $dF=0\Rightarrow d\star j_J=0$ under the stated Euclidean Hodge convention,
+and to $\int F=2\pi m\Rightarrow Q_J=m$, proved by substitution. The Ward-current derivation
+uses the stated Gaussian functional integral; its physical applicability remains conditional. (\textcite{Aharony:1997bx} the topological symmetry). The stated current normalization gives charge $m$ for flux $2\pi m$. 
+
+\medskip\noindent\textsf{\textcolor{RoyalBlue}{\textbf{\S\ref{sec:V06-monopole}\enspace Monopole operators and their dimensions.}}}\enspace
+The monopole as a GNO-flux disorder operator \eqref{eq:V06-monopoledef}, the topological charge $Q_J=m$,
+the Borokhov--Kapustin--Wu dimension \eqref{eq:V06-monopoledim} with the gaugino term kept separate,
+the worked SQED $\Delta(1)=N_f/2$ \eqref{eq:V06-sqedmonopole} as a special case, and flux attachment
+$q_{\text{gauge}}=km$ \eqref{eq:V06-fluxattach}. The monopole formula and the shortening and dressing conditions are physical inputs.
+\ec{MATH} applies only to the displayed weight sums once the representation weights,
+trial R-charges and formula are supplied; their proof is finite summation. (\textcite{Borokhov:2002ib} treats nonsupersymmetric disorder operators;
+\textcite{Borokhov:2003yu} treats nonabelian monopoles). The direct SQED source is
+\textcite{Borokhov:2002cg}, \S2.3, p.~11 and \S3.2, p.~17 (printed pages of arXiv v2):
+$E=|m|N_f/2$ for paired unit charges at large $N_f$. In $\mathcal N=4$, the fixed R-symmetry
+and shortening underlie its continuation beyond that expansion; generic $\mathcal N=2$
+requires the actual infrared R-charge. Additional calculations include
+$\Delta(1)=N_f/2$ evaluated from the SQED matter content over $N_f=1\dots5$, the $\Delta_i$-dependence
+$\Delta(1)=N_f(1-\Delta_i)$, the gaugino term subtracting $|\alpha(m)|$, and flux attachment. The radial-quantization derivation is routed. Misconception
+
+
+\medskip\noindent\textsf{\textcolor{RoyalBlue}{\textbf{\S\ref{sec:V06-fmax}\enspace F-maximization.}}}\enspace
+The sphere free energy $F=-\log|Z[\Delta]|$ built from the one-loop function $\ell(z)$
+\eqref{eq:V06-ellfunction} with $\ell'(z)=-\pi z\cot\pi z$ \eqref{eq:V06-ellprime}, the free energy
+\eqref{eq:V06-freeenergy}, the free-chiral extremum $\Delta^*=\tfrac12$ with Hessian $-\pi^2/2<0$
+\eqref{eq:V06-freechiral} (a maximum, the $3d$ $\Delta=R$ chiral-primary relation), the signpost to
+$a$-maximization (Chapter~3), and the $F$-theorem $F_{UV}>F_{IR}$. The localization formula, physical extremization principle and RG monotonicity remain
+stated physical inputs. \ec{MATH} applies to the free-chiral stationary point and Hessian, obtained
+by differentiating the given smooth $\ell$ function near $\Delta=1/2$.
+(\textcite{Jafferis:2010un} F-maximization; \textcite{Kapustin:2009kz} the $S^3$ localization;
+\textcite{Pufu:2016zxm} the $F$-theorem review). Additional calculations include the $\ell'$ identity at rational
+points, the free-chiral $\Delta^*=\tfrac12$ solved from the assembled free energy with a negative
+Hessian, and $F(\tfrac12)$ the local maximum. The localization
+derivation of $Z[\Delta]$ is routed. 
+
+\medskip\noindent\textsf{\textcolor{RoyalBlue}{\textbf{\S\ref{sec:V06-cs}\enspace Chern-Simons-matter and the parity anomaly.}}}\enspace
+The Chern-Simons action \eqref{eq:V06-cslevel} with integer pure bosonic level, the spin-theory
+refinement by the parity anomaly $k+\tfrac12 T(R)\in\mathbb{Z}$ \eqref{eq:V06-parity} (so the bare
+level may be integer or half-integer, not arbitrary fractional), the topological photon mass, and flux
+attachment, reducing to $k+N_f/2\in\mathbb{Z}$ on the stated fundamental example. The parity-anomaly condition and physical level quantization are inputs.
+\ec{MATH} applies only to $Q=km$ given the displayed abelian Gauss law and flux lattice,
+and to the integer/half-integer arithmetic given the stated representation index.
+(\textcite{Redlich:1983dv} the parity anomaly). Additional calculations include pure integer normalization (with
+$k=3/4$ rejected), $T(R)=N_f$, the odd-$N_f$ half-integer / even-$N_f$ integer admissibility computed from
+$T(R)$, and flux attachment. 
+
+\medskip\noindent\textsf{\textcolor{RoyalBlue}{\textbf{\S\ref{sec:V06-abjm}\enspace ABJM and the $N^{3/2}$ free energy.}}}\enspace
+ABJM $U(N)_k\times U(N)_{-k}$ \eqref{eq:V06-abjmgroup} with bifundamental hypers, $\mathcal{N}=6$
+superconformal, the $\mathcal{N}=6\to\mathcal{N}=8$ enhancement at $k=1,2$, the M2-brane at
+$\mathbb{C}^4/\mathbb{Z}_k$, and the leading fixed-$k$, large-$N$ free energy
+$F\sim\tfrac{\pi\sqrt2}{3}k^{1/2}N^{3/2}$
+\eqref{eq:V06-abjmF} with the $N^{3/2}$ M2-brane scaling. ABJM dynamics, enhancement, M2 interpretation and the asymptotic coefficient remain
+stated physical inputs. \ec{MATH} applies only to the exponent and ratios of the supplied leading
+function at fixed positive $k$, together with the displayed logarithmic-ratio limit,
+proved by taking the logarithm of the supplied positive asymptotic and by substitution; it says nothing
+about exact small-$N$ free energies. (\textcite{Aharony:2008ug} ABJM;
+\textcite{Drukker:2010nc} the $N^{3/2}$ free energy). Additional calculations include the $N$-exponent $3/2$ read off
+the imported leading expression (not $2$), the levels $(k,-k)$, the formal leading-term value
+$F_{\mathrm{lead}}(2,4)=16\pi/3$, the leading-term ratio $F_{\mathrm{lead}}(4)/F_{\mathrm{lead}}(1)=8$
+(not $16$), and the enhancement set $\{1,2\}$. The
+localization matrix model and its M-theory limit are routed. 
+
+\medskip\noindent\textsf{\textcolor{RoyalBlue}{\textbf{\S\ref{sec:V06-dualities}\enspace Aharony and Giveon--Kutasov dualities.}}}\enspace
+The Aharony rank map $U(N_c)\to U(N_f-N_c)$ with monopole singlets \eqref{eq:V06-aharony}, the
+Giveon--Kutasov map $U(N_c)_k\to U(N_f+|k|-N_c)_{-k}$ without them \eqref{eq:V06-gk}
+(Table~\ref{tab:V06-dualities}), the rank-map involutions, the $k\to0$ rank-formula limit,
+and the evidence (global symmetries, the chiral-operator/monopole map, contact-term matching,
+and the $S^3$ partition-function identity). The infrared transfers and operator maps have unresolved DUAL classification: no covering
+chain IDs are supplied here. \ec{MATH} applies only to the rank-map involutions for integers
+$N_c,N_f,k$ with nonnegative displayed ranks. Substitution proves them; it does not prove duality. (\textcite{Aharony:1997gp} Aharony duality; \textcite{Giveon:2008zn}
+Giveon--Kutasov duality; \textcite{Willett:2011gp}, \S3.1 and \S4, the mass/FI-deformed
+partition-function identities and relative phase). Additional calculations include both rank maps computed and involutive, the GK dual level
+$-k$, the $k=0$ rank equality, and the hardcoded monopole-singlet presence/absence. The proofs and the partition-function-identity machinery are routed. 
+
+\medskip\noindent\textsf{\textcolor{RoyalBlue}{\textbf{\S\ref{sec:V06-n4}\enspace The $\mathcal{N}=4$ twin hyperk\"ahler branches.}}}\enspace
+The $8Q$ count as the reduction of $4d\ \mathcal{N}=2$, the R-symmetry $SU(2)_C\times SU(2)_H=
+\mathrm{Spin}(4)$ \eqref{eq:V06-rsymmetry}, the vector multiplet's three triplet scalars with the dual
+photon the separate fourth Coulomb coordinate \eqref{eq:V06-coulombdim}, both branches hyperk\"ahler
+(Coulomb quantum/monopole-built, not special-K\"ahler), and the Coulomb relation $V_+V_-=\Phi^{N_f}$ defining the complex quotient $\mathbb{C}^2/\mathbb{Z}_{N_f}$ \eqref{eq:V06-coulombring}; recall the Coulomb and Higgs branches of Chapter~5. Physical multiplets, hyperk\"ahler metrics and the monopole product are physical inputs.
+\ec{MATH} applies to the dimension count on a regular free quotient stratum and to the
+complex invariant-ring calculation under the stated cyclic action. The displayed monomial
+argument proves the ring statement, not a metric identification. (\textcite{Intriligator:1996ex} the $\mathcal{N}=4$
+branches; \textcite{Borokhov:2002cg}, \S3.3, pp.~20--21, equation~(3), the product
+$V_+V_-\sim\Phi^{N_f}$ modulo descendants and its large-$N_f$ nonzero-coefficient argument.
+Here SQED has $N_f$ charge-paired hypers, zero masses, FI and CS coupling; a nonzero operator
+rescaling sets the coefficient to one. The algebraic ring does not determine a hyperk\"ahler metric.
+The same source's \S4.1, pp.~22--23 explains charge non-renormalization, while \S4.2, p.~23
+assumes convergence of the $1/N_f$ expansion at $N_f=1$ for its free-mirror inference;
+ \textcite{Tachikawa:2013kta} the $4d\ \mathcal{N}=2$ reduction). Additional calculations include the $3d\
+\mathcal{N}=4 = 8$ count and $SU(2)_C\times SU(2)_H$ ($\mathrm{so}(4)$, rank $2$, dim $6$), the
+three-scalar triplet with the dual photon separate, the rank-$1$ four-real quaternionic Coulomb count,
+the Coulomb branch hyperk\"ahler-not-special-K\"ahler, the Higgs $\dim_{\mathbb H}=N_f-1$, and the ring
+$xy=z^{N_f}$ for the complex quotient $\mathbb{C}^2/\mathbb{Z}_{N_f}$. 
+
+\medskip\noindent\textsf{\textcolor{RoyalBlue}{\textbf{\S\ref{sec:V06-mirror}\enspace Three-dimensional mirror symmetry.}}}\enspace
+The Coulomb $\leftrightarrow$ Higgs exchange \eqref{eq:V06-mirror}, the swap $SU(2)_C\leftrightarrow
+SU(2)_H$ and the dictionary (FI $\leftrightarrow$ mass, $U(1)_J\leftrightarrow$ flavor)
+\eqref{eq:V06-mirrormap}, the basic $N_f=1$ pair $C=\mathbb{C}^2=H$ of the free hyper
+\eqref{eq:V06-basicpair}, and the $T[SU(2)]$ self-mirror (both branches $\mathbb{C}^2/\mathbb{Z}_2$),
+Table~\ref{tab:V06-mirror}. Mirror equivalence and the deformation dynamics are physical premises. \ec{MATH} applies only to the complex branch rings conditional
+on the supplied monopole product and Higgs moment-map quotient. The $N_f=2$ meson derivation
+proves the algebraic $A_1$ equation; mirror equivalence and its metric are separate inputs. (\textcite{Intriligator:1996ex} $3d$ mirror symmetry;
+\textcite{deBoer:1996mp} the brane realization). The two $N_f=1$ branches are $\mathbb C^2$. In the $T[SU(2)]$ example the two complex branches are $\mathbb C^2/\mathbb Z_2$ with dimension $N_f-1=1$. The analytic meson derivation establishes the displayed algebraic equation. The FI potential above likewise gives a conditional
+vacuum calculation; identifying its massive free-hyper mirror still uses the sourced duality.
+The agreement of complex branch equations does not establish physical mirror symmetry. The systematic construction (magnetic quivers, brane realizations) is routed to the engine
+volumes; the proof to Part~III. 
+
+\medskip\noindent\textbf{Routed (stated, not proved).}\enspace
+F-maximization, the $F$-theorem, and the $S^3$ localization derivation of $Z[\Delta]$; the
+proof of three-dimensional mirror symmetry, the systematic $\mathcal{N}=4$ Coulomb-branch geometry
+(abelianization, Hilbert series, magnetic quivers), the monopole-operator conformal-dimension
+derivation by radial quantization, and the proofs of the Aharony / Giveon--Kutasov dualities with the
+partition-function-identity machinery; and the gauge global-form / GNO-coweight lattice
+classification. These are cited physical inputs.
+Their fuller treatment is deferred to Part~III and the engine volumes.
+
+
+}
+
+\subsection*{Further reading}
+\addcontentsline{toc}{subsection}{Further reading}
+Three-dimensional mirror symmetry originates in \textcite{Intriligator:1996ex,deBoer:1996mp}, with the
+abelian case in \textcite{Kapustin:1999ha} and its brane realization in \textcite{Hanany:1996ie}.
+Monopole operators are quantized in \textcite{Borokhov:2002ib} and their supersymmetry enhancement in
+\textcite{Bashkirov:2010kz}; the Coulomb-branch Hilbert series in \textcite{Cremonesi:2013lqa} and the
+full branch geometry in \textcite{Bullimore:2015lsa}. $F$-maximization is treated in
+\textcite{Jafferis:2010un,Closset:2012vg}. The ABJM theory appears in \textcite{Aharony:2008ug}, with the
+Bagger--Lambert--Gustavsson construction \textcite{Bagger:2006sk,Gustavsson:2007vu} and the boundary
+theory $T[SU(N)]$ in \textcite{Gaiotto:2008ak}. Three-dimensional dualities are surveyed in
+\textcite{Aharony:2013dha}, and supersymmetric partition functions and indices in
+\textcite{Benini:2015noa,Closset:2016arn,Dimofte:2011ju,Gaiotto:2013bwa}.
+
+For modern perspectives, see \textcite{Webster:2023kjd} for the Higgs/Coulomb-branch
+formulation of three-dimensional mirror symmetry and \textcite{Benvenuti:2020wpc} for
+monopole maps in $\mathcal{N}=2$ quiver dualities. Magnetic-quiver technology and modern tests of
+$3d\ \mathcal{N}=4$ dualities using sphere partition functions, supersymmetric indices, and line
+defects are developed in \textcite{Bourget:2020asf,Nawata:2021nse}.
+
+\section*{References}
+\addcontentsline{toc}{section}{References}
+\markboth{References}{References}
+\printbibliography[heading=none]

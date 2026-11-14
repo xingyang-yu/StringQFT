@@ -1,0 +1,1420 @@
+\chapter{Vacuum geometry of Chern--Simons quivers}
+\label{VIIIr13-6-chapter}
+\emergencystretch=3em
+
+An M2-brane moving on a Calabi--Yau fourfold needs four complex position
+coordinates. A four-dimensional quiver built from a Calabi--Yau threefold
+seems to supply only three. The missing pair has a simple physical origin in
+three dimensions. The vector-multiplet scalar can move the D-term level along
+one real direction, while a compact scalar dual to a diagonal photon supplies
+its angular partner. Neither scalar can be counted without first asking which
+vacua exist and how the full compact gauge group identifies them.
+
+We study classical vacua of a specified abelian quiver. Its gauge group is the
+full product $U(1)^G$, $G\geq2$, with integer bare Chern--Simons levels
+$k=(k_1,\ldots,k_G)$ satisfying $\sum_i k_i=0$ and $k\ne0$. Matter consists
+only of bifundamental chiral fields, with no additional common-center
+quotient. This setting gives a precise construction of a geometric branch.
+The resulting affine quotient is a fourfold only when the F-term component
+and its populated stable orbits obey further conditions, which we will test
+in two contrasting examples.
+
+\section{Which vacuum remembers a membrane?}
+\label{VIIIr13-6-sec-question}
+
+In the two-node ABJM example of Chapter~3, one membrane has four
+complex transverse coordinates with a finite $\mathbb Z_k$ identification.
+That calculation already shows the role of a compact gauge variable. A
+general quiver has more nodes and a superpotential, so the same answer cannot
+be inferred from the number of arrows or from a formal quotient by all node
+phases. We must find the actual vacuum equations, retain the gauge torus's
+integer lattice, and inspect whether the quotient has a populated generic
+part.
+
+The worldvolume question is local and classical. A point of an F-term
+variety, together with real scalar expectation values, should represent a
+vacuum only if every positive term in the potential vanishes. Gauge-equivalent
+solutions then represent the same position. A finite quotient can change
+that position space even when it leaves the complex dimension unchanged.
+This chapter calculates that quotient and the conditions under which its
+complex dimension is four. Equality of a classical position space does not
+by itself establish an infrared fixed point, a metric, or an M2 duality.
+
+The familiar ABJM branch supplies a useful standard of precision.
+The level is an integer because the gauge fields are compact; a
+finite phase survives even though the local Lie algebra calculation
+sees no continuous residual gauge direction. Once more nodes are
+present, that finite phase can act differently on different arrows.
+Meanwhile a superpotential can impose enough F equations to lower
+the dimension or leave components with distinct support. For this
+reason, the argument has three stages. We first solve the auxiliary
+vacuum equations on a connected populated support. We then dualize
+the compact diagonal connection in an integral basis and compute
+the residual action on fields. Finally, we inspect an actual
+F-term component and its closed orbits. Each stage has an example
+in which omitting it would change the conclusion.
+
+\section{Auxiliary fields select the geometric branch}
+\label{VIIIr13-6-sec-auxiliary}
+
+Let an arrow $e:a\to b$ carry a complex scalar $\phi_e$ of charge $+1$ at
+its tail $a$ and $-1$ at its head $b$. We use $D=d+iA$. If $W$ is the
+holomorphic superpotential, the ordinary abelian F-term equations define
+the affine variety
+\begin{equation}
+ \mathcal F=\{\phi\in\mathbb C^{|E|}:\partial_{\phi_e}W=0
+                    \text{ for every }e\}.
+ \label{VIIIr13-6-eq-F}
+\end{equation}
+The subset relevant to a chosen branch may be one irreducible component of
+$\mathcal F$. This choice must be made before counting its dimension.
+
+The signed incidence matrix $Q$ has $Q_{ie}=+1$ at the tail, $-1$ at the
+head, and zero otherwise. Its moment maps therefore satisfy
+\begin{equation}
+ \mu_i=\sum_{e:\,t(e)=i}|\phi_e|^2-
+             \sum_{e:\,h(e)=i}|\phi_e|^2
+       =\sum_eQ_{ie}|\phi_e|^2,
+ \qquad \sum_i\mu_i=0.
+ \label{VIIIr13-6-eq-moment}
+\end{equation}
+Every arrow contributes once with each sign. The last equality expresses
+the fact that the common diagonal $U(1)$ is uncharged by bifundamentals.
+
+For a single arrow, the sign convention can be checked without any
+superpotential. If $e:1\to2$ and $\rho=|\phi_e|^2$, its contribution is
+$(\mu_1,\mu_2)=(\rho,-\rho)$. Reversing the arrow while retaining the
+same charge assignment would describe the conjugate representation.
+This observation matters in a many-node calculation because a reversed
+sign in one incidence column changes the D equations at both endpoints.
+The incidence matrix also makes $\mathbf1^TQ=0$ manifest.
+
+Write $\sigma_i$ for the real scalar and $D_i$ for the auxiliary field at
+node $i$. In the convention just declared, the bosonic auxiliary potential
+needed for this calculation is
+\begin{equation}
+ V_{\rm aux}=-\sum_i\frac{k_i}{2\pi}D_i\sigma_i
+       +\sum_iD_i\mu_i
+       +\sum_{e:a\to b}|\phi_e|^2(\sigma_a-\sigma_b)^2.
+ \label{VIIIr13-6-eq-potential}
+\end{equation}
+Here $D_i$ is linear and imposes a constraint. It should not be confused
+with the positive final potential obtained after eliminating auxiliary
+fields. Varying it gives
+\begin{equation}
+ \frac{\partial V_{\rm aux}}{\partial D_i}=0
+ \quad\Longrightarrow\quad
+ \mu_i=\frac{k_i\sigma_i}{2\pi}.
+ \label{VIIIr13-6-eq-D}
+\end{equation}
+The residual nonnegative scalar term makes every populated edge equate the
+two scalars at its ends,
+\begin{equation}
+ |\phi_e|^2(\sigma_{t(e)}-\sigma_{h(e)})^2=0,
+ \qquad \phi_e\ne0\ \Longrightarrow\
+ \sigma_{t(e)}=\sigma_{h(e)}.
+ \label{VIIIr13-6-eq-edge}
+\end{equation}
+Thus the support graph, retaining only arrows with nonzero vacuum values,
+controls the kernel of this quadratic form. It is the support of the
+solution, not merely the drawn quiver, that must be connected.
+
+There is a useful linear-algebra form of this statement. Let
+$R_e=|\phi_e|^2$ and let $B$ be the oriented incidence matrix of the
+populated edges. The edge potential is
+$\sigma^TB\operatorname{diag}(R_e)B^T\sigma$. Its vanishing follows
+from positivity,
+\begin{equation}
+ \sigma^TB\operatorname{diag}(R_e)B^T\sigma
+   =\sum_{e\in E_{\rm pop}}R_e(B^T\sigma)_e^2=0
+   \quad\Longleftrightarrow\quad B^T\sigma=0.
+ \label{VIIIr13-6-eq-Laplacian}
+\end{equation}
+The kernel consists of vectors constant on each connected component of
+the populated graph. If that graph has $r$ components, the edge term
+alone leaves $r$ constants. The D equations may remove some or all of
+them. This is why graph connectivity is a condition on a vacuum.
+
+For clarity, compare the source convention in one edge. Its arrow
+$1\to2$ has $\mathcal D_{\rm MS}=(\rho,-\rho)$ for
+$\rho=|\phi|^2$. The same representation is the book arrow $2\to1$,
+for which $\mu_{\rm book}=(-\rho,\rho)$. Keeping $A$ and $k$ fixed while
+setting $\sigma_{\rm book}=-\sigma_{\rm MS}$ and
+$D_{\rm book}=-D_{\rm MS}$ maps the entire bosonic auxiliary expression
+to \eqref{VIIIr13-6-eq-potential}. In particular,
+\begin{equation}
+ \mu_{\rm book}=-\mathcal D_{\rm MS},\qquad
+ -\frac{kD_{\rm MS}\sigma_{\rm MS}}{2\pi}
+ =-\frac{kD_{\rm book}\sigma_{\rm book}}{2\pi},\qquad
+ D_{\rm MS}\mathcal D_{\rm MS}=D_{\rm book}\mu_{\rm book}.
+ \label{VIIIr13-6-eq-source-map}
+\end{equation}
+This is a translation between two descriptions of the same bosonic
+calculation. It changes no scalar coordinate established in preceding
+chapters. It also explains why copying a source moment-map sign without
+reversing the arrow would give the wrong FI direction.
+
+On a connected populated support, equation~\eqref{VIIIr13-6-eq-edge}
+propagates along paths and gives $\sigma_i=s$ for every node. Summing
+\eqref{VIIIr13-6-eq-D} now yields
+\begin{equation}
+ \sigma_1=\cdots=\sigma_G=s,
+ \qquad 0=\sum_i\mu_i=\frac{s}{2\pi}\sum_i k_i.
+ \label{VIIIr13-6-eq-common}
+\end{equation}
+For levels of zero total sum, the remaining equations resemble a family
+of four-dimensional D-terms with one real FI direction,
+\begin{equation}
+ \mu_i=\zeta_i(s),\qquad
+ \zeta_i(s)=\frac{k_i s}{2\pi},\qquad \sum_i\zeta_i(s)=0.
+ \label{VIIIr13-6-eq-FI}
+\end{equation}
+This is a possible direction in level space. It is populated only at those
+$s$ for which \eqref{VIIIr13-6-eq-F} and \eqref{VIIIr13-6-eq-FI}
+have a common solution. A zero entry $k_i$ simply fixes $\mu_i=0$; it
+does not invalidate the construction.
+
+We can derive the reduced moment equations directly, rather than
+guessing them from the number of nodes. Let
+$\mathfrak h_{\mathbb R}=\{v\in\mathbb R^G:k\cdot v=0\}/
+\mathbb R\mathbf1$, where $\mathbf1=(1,\ldots,1)$.
+Because both $k\cdot\mathbf1$ and $\mathbf1\cdot\mu$ vanish,
+the pairing $v\cdot\mu$ is well-defined on this quotient. The zero
+moment equation for the residual connected torus is
+\begin{equation}
+ v\cdot\mu=0\quad
+ \text{for all }v\in\mathbb R^G\text{ with }k\cdot v=0.
+ \label{VIIIr13-6-eq-Hprojection}
+\end{equation}
+The annihilator of $\ker k$ is the line spanned by $k$. Thus
+\eqref{VIIIr13-6-eq-Hprojection} implies $\mu=\lambda k$ for a real
+$\lambda$, and conversely every such vector obeys it. Comparing with
+\eqref{VIIIr13-6-eq-D} gives $\lambda=s/(2\pi)$ on connected support.
+The reduced moment equation has $G-2$ independent real components:
+one of the $G-1$ directions in $\ker k$ is the ineffective diagonal.
+This calculation explains the quotient rank without silently
+dividing by every relative phase.
+
+The distinction between a moment-map equation and a solution is
+visible even in elementary arithmetic. The vector $\lambda k$ always
+satisfies the linear constraints, but each $\mu_i$ is a signed sum
+of nonnegative $|\phi_e|^2$ subject to the F equations. Positivity,
+the incidence pattern and the superpotential can obstruct a chosen
+$\lambda$. We will use the all-positive-weight example later to
+exhibit an obstruction that survives even though the complexified
+group acts effectively on generic fields.
+
+Figure~\ref{VIIIr13-6-fig-support} fixes the same three-node cycle,
+$W=0$, and levels $(1,-1,0)$ in both panels. Setting two of its three
+edge values to zero changes the support and frees one relative value
+of $\sigma$. Both panels admit actual D-flat vacua. Thus the picture
+compares solutions of one theory, not merely two graphs that look
+different.
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=Latex,scale=.9,font=\small]
+ \node[align=center] at (2.2,2.5) {(a) connected\\populated support};
+ \node[draw,circle] (a1) at (.5,1.35) {$1$};
+ \node[draw,circle] (a2) at (2.2,1.35) {$2$};
+ \node[draw,circle] (a3) at (3.9,1.35) {$3$};
+ \draw[->,very thick,blue!75!black] (a1)--node[above] {$\phi_{12}\ne0$}(a2);
+ \draw[->,very thick,blue!75!black] (a2)--node[above] {$\phi_{23}\ne0$}(a3);
+ \draw[->,very thick,blue!75!black] (a3) to[bend left=35]
+    node[below] {$\phi_{31}\ne0$} (a1);
+ \node at (2.2,-.25) {$\sigma_1=\sigma_2=\sigma_3$};
+ \draw[gray!50] (5.15,.15)--(5.15,2.7);
+ \node[align=center] at (7.7,2.5) {(b) disconnected\\populated support};
+ \node[draw,circle] (b1) at (5.8,1.35) {$1$};
+ \node[draw,circle] (b2) at (7.5,1.35) {$2$};
+ \node[draw,circle] (b3) at (9.2,1.35) {$3$};
+ \draw[->,very thick,blue!75!black] (b1)--node[above] {$\phi_{12}\ne0$}(b2);
+ \draw[->,dashed,gray] (b2)--node[above] {$\phi_{23}=0$}(b3);
+ \draw[->,dashed,gray] (b3) to[bend left=35]
+    node[below] {$\phi_{31}=0$} (b1);
+ \node at (7.5,-.25) {$\sigma_1=\sigma_2$, $\sigma_3$ independent};
+\end{tikzpicture}
+\caption{The same $U(1)^3$ quiver, cycle arrows, $W=0$ and bare levels
+$(1,-1,0)$ in both panels. Solid arrows carry nonzero vacuum values;
+dashed arrows remain in the theory but have zero value. At $s=2\pi$,
+panel (a) permits squared magnitudes $(x,y,z)=(2,1,1)$ and panel (b)
+permits $(1,0,0)$. The third scalar can differ in panel (b) because
+its level and moment map both vanish.}
+\label{VIIIr13-6-fig-support}
+\end{figure}
+
+The caption's values can be checked directly. For the cycle
+$1\to2\to3\to1$, put
+$(x,y,z)=(|\phi_{12}|^2,|\phi_{23}|^2,|\phi_{31}|^2)$.
+With $k=(1,-1,0)$, the connected choice $(2,1,1)$ gives
+$(\mu_1,\mu_2,\mu_3)=(1,-1,0)=k\,s/(2\pi)$ at $s=2\pi$.
+The disconnected choice $(1,0,0)$ gives the same moment vector.
+Since $k_3=0$ and $\mu_3=0$, its D equation leaves $\sigma_3$
+independent, while the populated $1\to2$ edge fixes
+$\sigma_1=\sigma_2=2\pi$. An isolated node of nonzero level would
+instead obey $k_3\sigma_3=0$. This comparison separates the
+edge-potential kernel from the full vacuum equations.
+
+One can solve the real equations explicitly before turning to more
+general geometry. Temporarily take a three-edge cycle with $W=0$, one
+arrow on each edge, and levels $(1,1,-2)$. Write their squared magnitudes
+as $x,y,z$ in cyclic order. Equation~\eqref{VIIIr13-6-eq-D} becomes
+\begin{equation}
+ x-z=\frac{s}{2\pi},\qquad
+ y-x=\frac{s}{2\pi},\qquad
+ z-y=-\frac{2s}{2\pi}.
+ \label{VIIIr13-6-eq-cycle-real}
+\end{equation}
+The third equation follows from the first two, as it must from the
+uncharged diagonal. At $s=2\pi$ the choice $(x,y,z)=(2,3,1)$ is
+positive and gives populated connected support. More generally, set
+$z=r>0$, $x=r+s/(2\pi)$ and $y=r+2s/(2\pi)$ whenever all three are
+positive. This example shows how an FI direction becomes a family of
+actual vacua for this particular $W$. A different superpotential can
+remove the example through its F equations.
+
+An individual zero level behaves differently from an identically
+zero level vector. Take a four-node directed cycle with one field
+on each edge, $W=0$, and $k=(1,0,-1,0)$. Denote squared edge
+magnitudes in cyclic order by $x_1,x_2,x_3,x_4$. Connected support
+requires all four to be positive. The D equations at a common
+scalar value are
+\begin{equation}
+ x_1-x_4=t,\qquad x_2-x_1=0,\qquad
+ x_3-x_2=-t,\qquad x_4-x_3=0,
+ \qquad t=\frac{s}{2\pi}.
+ \label{VIIIr13-6-eq-four-cycle}
+\end{equation}
+For every finite $t$, choose $r>\max(0,-t)$ and set
+$(x_1,x_2,x_3,x_4)=(r+t,r+t,r,r)$. This is an F- and D-flat
+populated solution. The two zero-level nodes impose genuine
+equalities of adjacent magnitudes; they do not remove the scalar
+direction. The corresponding compact character is nontrivial and
+primitive, as the next section's construction will show.
+
+\section{A circle survives the gauge quotient}
+\label{VIIIr13-6-sec-circle}
+
+The common diagonal gauge field does not act on bifundamental matter. Yet
+its Chern--Simons cross term supplies a constraint that changes the quotient.
+To keep global identifications honest, we first choose an integral basis of
+the original gauge torus. Choose node $G$ as reference and write
+\begin{equation}
+ b_i=A_i-A_G\quad(i<G),\qquad c=A_G,
+ \qquad A_i=b_i+c\quad(i<G),\quad A_G=c.
+ \label{VIIIr13-6-eq-basis}
+\end{equation}
+The same formulas hold for the integral flux lattice. Their inverse uses
+only integer coefficients, so this basis is unimodular. In particular $c$
+is a compact primitive connection. Replacing it by the sum of all $A_i$
+would multiply one lattice direction by $G$.
+
+This integer claim can be checked on fluxes. If
+$n_i=(2\pi)^{-1}\int_\Sigma dA_i\in\mathbb Z$ on a closed two-cycle,
+then $n_{b_i}=n_i-n_G$ and $n_c=n_G$. Conversely
+$n_i=n_{b_i}+n_c$ for $i<G$. Both directions send integral vectors to
+integral vectors:
+\begin{equation}
+ (n_{b_1},\ldots,n_{b_{G-1}},n_c)
+   =(n_1-n_G,\ldots,n_{G-1}-n_G,n_G)\in\mathbb Z^G.
+ \label{VIIIr13-6-eq-flux-basis}
+\end{equation}
+The continuous classical action alone would allow a real change of
+basis. The compact theory admits only integral unimodular changes when
+we wish to preserve this flux lattice exactly.
+
+Let $\kappa=(k_1,\ldots,k_{G-1})^T$ and let $M$ send $(b,c)$ to the original
+vector $A$. The transformation of the diagonal level matrix is
+\begin{equation}
+ M=\begin{pmatrix}I_{G-1}&\mathbf 1\\0&1\end{pmatrix},\qquad
+ K'=M^T\operatorname{diag}(k_1,\ldots,k_G)M
+ =\begin{pmatrix}\operatorname{diag}(\kappa)&\kappa\\
+                  \kappa^T&\sum_i k_i\end{pmatrix}.
+ \label{VIIIr13-6-eq-Kmatrix}
+\end{equation}
+Thus the diagonal $c\,dc$ entry vanishes when $\sum_i k_i=0$, while the
+cross term survives. Up to a boundary term the abelian action reads
+\begin{equation}
+ S_{\rm CS}=\frac1{4\pi}\int\sum_{i<G}k_i b_i\wedge db_i
+       +\frac1{2\pi}\int c\wedge\sum_{i<G}k_i db_i.
+ \label{VIIIr13-6-eq-BF}
+\end{equation}
+The apparently inactive diagonal connection is therefore paired with a
+specific integral combination of relative connections. Treating it as an
+ordinary redundant phase would erase this pairing.
+
+For the three-node choice $k=(1,1,-2)$, one can calculate without
+general matrix notation. Substitute
+$(A_1,A_2,A_3)=(b_1+c,b_2+c,c)$ into
+$A_1dA_1+A_2dA_2-2A_3dA_3$:
+\begin{equation}
+ K'=\begin{pmatrix}1&0&1\\0&1&1\\1&1&0\end{pmatrix},
+ \qquad S_{\rm CS}\simeq\frac1{4\pi}\int
+      (b_1db_1+b_2db_2+2c\,d(b_1+b_2)).
+ \label{VIIIr13-6-eq-three-K}
+\end{equation}
+Here $\simeq$ means equality modulo a boundary term. One sees in the
+same line why $c$ has no self-level and why setting it to zero before
+dualization would discard an equation.
+
+We can dualize the compact diagonal connection locally. Introduce its
+field strength $f=dc$ as an independent two-form and a scalar $\tau$ with
+period $2\pi$. In the first-order action the relevant terms are
+\begin{equation}
+ S_{\rm first}=\frac1{2\pi}\int f\wedge
+           \left(\sum_{i<G}k_i b_i-d\tau\right),
+ \qquad \tau\sim\tau+2\pi.
+ \label{VIIIr13-6-eq-first}
+\end{equation}
+Integration by parts relates the first term to
+\eqref{VIIIr13-6-eq-BF}. The periodicity of $\tau$ follows from the
+integral flux of primitive $c$. Varying $f$ produces the local relation
+\begin{equation}
+ \sum_{i<G}k_i b_i=d\tau.
+ \label{VIIIr13-6-eq-tau}
+\end{equation}
+This equation shows explicitly how the compact angular coordinate couples
+to the matter gauge quotient. It is a local description of the relevant
+branch, not a statement equating all possible flat or torsion sectors.
+
+The $2\pi$ period has a direct first-order meaning. Changing $\tau$
+by $2\pi$ changes its coupling to $f$ by an integer multiple of
+$2\pi$ when $(2\pi)^{-1}\int f$ is integral. Thus the exponentiated
+action is unchanged. A smaller period would require a correspondingly
+restricted flux lattice; no such restriction was made for primitive
+$c=A_G$. This converts the local differential equation into a global
+residual character, rather than merely its tangent-space kernel.
+
+Let $\beta_i$ be relative gauge parameters. With $D=d+iA$, a field of
+relative charge $q_e$ transforms by $e^{iq_e\cdot\beta}$. Covariance of
+\eqref{VIIIr13-6-eq-tau} requires
+\begin{equation}
+ b_i\longmapsto b_i-d\beta_i,\qquad
+ \phi_e\longmapsto e^{iq_e\cdot\beta}\phi_e,\qquad
+ \tau\longmapsto\tau-\sum_{i<G}k_i\beta_i.
+ \label{VIIIr13-6-eq-gauge}
+\end{equation}
+Fixing $\tau=0$ leaves the gauge transformations for which the last shift
+is a multiple of $2\pi$. This residual group includes continuous and
+possibly disconnected parts.
+
+This formulation also locates the difference from the ordinary
+four-dimensional parent quiver. After its ineffective diagonal is
+removed, that parent divides F-flat matter configurations by
+$L=U(1)^G/U(1)_{\rm diag}$, a torus of dimension $G-1$.
+The level character descends to a surjective map from $L$ to $U(1)$,
+because a nonzero integer row has image the whole circle. Its kernel
+is precisely $H$:
+\begin{equation}
+ 1\longrightarrow H\longrightarrow L
+       \xrightarrow{\ \chi_k\ }U(1)\longrightarrow1.
+ \label{VIIIr13-6-eq-exact-sequence}
+\end{equation}
+The kernel can be disconnected when the character is nonprimitive;
+surjectivity does not force a connected kernel. At a stable generic
+point the three-dimensional construction divides by one fewer
+continuous phase than the parent. The dual scalar and variable real
+moment level are the physical partners of that retained complex
+direction. The exact sequence specifies the phase identification;
+the F and D equations decide whether the corresponding positions
+exist.
+
+Figure~\ref{VIIIr13-6-fig-FI-circle} pictures the real and angular
+directions on a selected populated regular patch. The finite group
+is still applied to the matter coordinates. A circle drawn above
+an $s$ value does not prove a globally trivial bundle. The example
+in \eqref{VIIIr13-6-eq-cycle-real} supplies populated points for
+every finite $s$ after choosing $r$ sufficiently large.
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=Latex,font=\small]
+ \draw[->,thick] (-.5,0)--(8.5,0) node[right] {$s$};
+ \node[below] at (0,0) {$s_-<0$};
+ \node[below] at (4,0) {$0$};
+ \node[below] at (8,0) {$s_+>0$};
+ \foreach \x in {0,4,8} {
+   \fill[blue!70!black] (\x,0) circle (2pt);
+   \draw[blue!70!black,thick] (\x,1.05) ellipse (.72 and .27);
+   \draw[thin,gray] (\x,.12)--(\x,.78);
+ }
+ \draw[->,blue!70!black,thick] (4.71,1.05) arc (0:60:.72 and .27);
+ \node at (4,1.65) {compact $\tau$ direction on populated vacua};
+ \node at (4,-.72) {$\zeta(s)=s(1,1,-2)/(2\pi)$};
+ \node[align=center] at (4,-1.3)
+   {F- and D-flatness decide which points on this line occur};
+\end{tikzpicture}
+\caption{A local physical picture for the three-edge $W=0$ cycle with
+levels $(1,1,-2)$. At each marked $s$, positive edge magnitudes can
+be chosen as in \eqref{VIIIr13-6-eq-cycle-real}. The circles indicate
+the periodic dual coordinate over selected regular solutions. They
+are distinct from the residual gauge circle $H^0$ that is divided
+out. The schematic does not specify a global fibration or metric.}
+\label{VIIIr13-6-fig-FI-circle}
+\end{figure}
+
+For $G=2$ and $k=(m,-m)$, the transformed matrix and first-order relation
+are particularly transparent,
+\begin{equation}
+ K'=\begin{pmatrix}m&m\\m&0\end{pmatrix},\qquad
+ b=A_1-A_2,\quad c=A_2,\quad mb=d\tau.
+ \label{VIIIr13-6-eq-ABJM}
+\end{equation}
+After fixing $\tau$, the relative phase is $\beta=2\pi r/m$. On the
+transverse holomorphic coordinates of ABJM this produces the familiar
+finite $\mathbb Z_{|m|}$ orbit. No continuous relative gauge quotient
+remains, so the four complex position coordinates keep their dimension.
+
+For example, $m=2$ leaves $\beta=0,\pi$. In $\mathcal N=2$
+holomorphic notation the two $A$ fields carry relative charge $+1$
+and the two $B$ fields charge $-1$, so the nontrivial element acts
+as $-1$ on all four at this particular level:
+\begin{equation}
+ (A_1,A_2,B_1,B_2)\longmapsto
+  (-A_1,-A_2,-B_1,-B_2)\quad (m=2).
+ \label{VIIIr13-6-eq-ABJM-two}
+\end{equation}
+At general $m$, the $B$ phases are inverse to the $A$ phases in
+these holomorphic variables. When the transverse coordinates are
+written as $(A_1,A_2,B_1^\dagger,B_2^\dagger)$, all four instead
+carry the same relative phase. The conjugation must be kept in view
+when comparing a holomorphic superpotential quotient with physical
+transverse positions.
+
+For three nodes with $k=(1,1,-2)$, take $c=A_3$. The dual relation is
+\begin{equation}
+ (b_1,b_2)=(A_1-A_3,A_2-A_3),\qquad
+ b_1+b_2=d\tau.
+ \label{VIIIr13-6-eq-three-BF}
+\end{equation}
+The remaining continuous transformations have $\beta_1+\beta_2=0$.
+They remove one complex direction from a suitable F-term component, while
+the real scalar $s$ and the dual angle give the corresponding physical
+picture of the surviving circle over its allowed real levels.
+
+At a fixed nonzero value of $s$ for which F- and D-flat solutions
+exist, the real equations select a slice of the complexified
+$(G-2)$-torus orbits. As $s$ varies, the slice moves along the FI line.
+The dual scalar supplies a periodic coordinate along this family.
+That physical picture does not replace the affine quotient at $s=0$.
+The circle can degenerate or the set of populated solutions can change
+at special levels. The fourfold statement below is therefore phrased
+with an explicit dense stratum, not an unexamined product of a
+threefold and a cylinder.
+
+There is a useful comparison with the nonprimitive source variables.
+Writing $a_{\rm MS}=\sum_iA_i=\sum_{i<G}b_i+Gc$ and
+$b_{\rm MS}=\sum_i k_i b_i/h$, where $h=\gcd(k_i)$, gives locally
+\begin{equation}
+ h b_{\rm MS}=\sum_{i<G}k_i b_i=d\tau
+                   =G\,d\tau_{\rm MS}.
+ \label{VIIIr13-6-eq-source-tau}
+\end{equation}
+On the connected diagonal-flux branch used for that source coordinate,
+$\tau_{\rm MS}$ has period $2\pi/G$. The primitive $\tau$ here has period
+$2\pi$. The local relation is $\tau=G\tau_{\rm MS}$ up to a constant on
+that branch. Transferring a period between these bases without their
+flux lattices would change the finite quotient.
+
+\section{The integer lattice fixes the finite quotient}
+\label{VIIIr13-6-sec-kernel}
+
+The last gauge transformation in \eqref{VIIIr13-6-eq-gauge} is a compact
+character, not a linear equation over real numbers. On the original product
+torus it is
+\begin{equation}
+ \chi_k(e^{i\theta_1},\ldots,e^{i\theta_G})
+       =\exp\!\left(i\sum_{j=1}^G k_j\theta_j\right),\qquad
+ H=\ker\chi_k/U(1)_{\rm diag}.
+ \label{VIIIr13-6-eq-character}
+\end{equation}
+The diagonal group lies in the kernel because $\sum k_i=0$. Since it is
+connected, dividing by it does not remove disconnected components of the
+character kernel.
+
+In the primitive relative basis the character has integer row
+$(k_1,\ldots,k_{G-1})$. Elementary integer row and column operations
+reduce a nonzero row to its gcd $h=\gcd(k_1,\ldots,k_G)$; the last level
+is minus the sum of the others. The exact compact result is
+\begin{equation}
+ H^0\simeq U(1)^{G-2},\qquad
+ \pi_0(H)\simeq\mathbb Z_h,\qquad
+ H\simeq U(1)^{G-2}\times\mathbb Z_h
+ \quad\text{noncanonically}.
+ \label{VIIIr13-6-eq-components}
+\end{equation}
+Its Lie algebra remembers only $G-2$. Its component group remembers the
+integer normalization of the levels. To know the geometry, we must also
+compute how the components act on the fields.
+
+The integer reduction can be seen without invoking an abstract
+classification theorem. Since the row $(k_1,\ldots,k_{G-1})$ has gcd
+$h$, the Euclidean algorithm produces an integral unimodular matrix
+$U$ that takes it to $(h,0,\ldots,0)$. In the transformed compact
+angles $\gamma$, the kernel condition is
+\begin{equation}
+ h\gamma_1=0\pmod{2\pi},\qquad
+ \gamma_1=\frac{2\pi r}{h},\quad
+ r=0,\ldots,h-1,\qquad
+ \gamma_2,\ldots,\gamma_{G-1}\in S^1.
+ \label{VIIIr13-6-eq-smith}
+\end{equation}
+This displays the $h$ connected components and the $G-2$
+unconstrained circles. The matrix $U$ is not canonical, so the
+description of an individual finite generator depends on the chosen
+basis. Its action on a specified field is basis-independent once all
+charges are transformed with it.
+
+The four-node example from
+\eqref{VIIIr13-6-eq-four-cycle} tests this group formula when
+some, but not all, levels vanish. With node four as reference,
+$k=(1,0,-1,0)$ gives
+$\chi_k=e^{i(\beta_1-\beta_3)}$. Its compact kernel has
+$\beta_1=\beta_3=u$, while $\beta_2=v$ is free; there is no
+disconnected component since the gcd is one. The four cycle fields
+therefore transform by
+\begin{equation}
+ (\phi_{12},\phi_{23},\phi_{34},\phi_{41})
+ \longmapsto
+ (e^{i(u-v)}\phi_{12},e^{i(v-u)}\phi_{23},
+  e^{iu}\phi_{34},e^{-iu}\phi_{41}).
+ \label{VIIIr13-6-eq-four-action}
+\end{equation}
+The two parameters act independently on generic populated fields,
+as expected from $G-2=2$. The product of the four edge fields is
+invariant because its four charges sum to zero. This direct field
+action verifies both the continuous rank and the absence of a
+finite factor for an example with individual zero levels.
+
+Consider a directed cycle $1\to2\to3\to1$ with three families
+$X_i,Y_i,Z_i$, $i=1,2,3$, on the respective edges. This is a classical
+branch calculation: diagonal bare levels have a mixed gauge parity
+anomaly on the full compact lattice. Chapter~7 selects a
+mixed trace-product correction with zero row
+sums, preserving this common-$\sigma$ branch and primitive BF
+character. This calculation alone does not define a complete quantum
+theory. Relative to $c=A_3$ the charge vectors are
+\begin{equation}
+ q(X_i)=(1,-1),\qquad q(Y_i)=(0,1),\qquad
+ q(Z_i)=(-1,0).
+ \label{VIIIr13-6-eq-cycle-charges}
+\end{equation}
+At levels $(1,1,-2)$, the connected kernel has
+$(\beta_1,\beta_2)=(t,-t)$ modulo $2\pi$. It acts by
+\begin{equation}
+ (X_i,Y_i,Z_i)\longmapsto
+      (e^{2it}X_i,e^{-it}Y_i,e^{-it}Z_i).
+ \label{VIIIr13-6-eq-cont-action}
+\end{equation}
+The cubic superpotential is compatible with both this circle and
+the finite component introduced below. Every term
+$X_iY_jZ_k$ follows the closed cycle and has total relative charge
+\begin{equation}
+ q(X_i)+q(Y_j)+q(Z_k)
+       =(1,-1)+(0,1)+(-1,0)=(0,0).
+ \label{VIIIr13-6-eq-Wcharge}
+\end{equation}
+Thus a gauge transformation of any component preserves $W$ and
+maps its F locus to itself. This check is logically prior to
+computing invariant functions on that locus. In the doubled-level
+case the representative changes two of the three field families'
+signs, so each cubic term remains unchanged. Its action on
+$X_1Y_1^2$ can nevertheless be odd, since this polynomial is an
+observable on the F locus rather than a term required in $W$.
+Thus the indexed polynomial $X_1Y_1^2$ has continuous weight
+$2-1-1=0$. Its index matters, since it is an actual function of the
+fields, not merely an abstract charge vector.
+
+One can classify monomials in a local polynomial chart by their
+weights. For
+$P=\prod_iX_i^{a_i}Y_i^{b_i}Z_i^{c_i}$, with nonnegative integer
+exponents, invariance under the connected circle means
+\begin{equation}
+ 2\sum_i a_i-\sum_i b_i-\sum_i c_i=0.
+ \label{VIIIr13-6-eq-monomial-weight}
+\end{equation}
+For the doubled levels, this is only the first condition. The
+representative $(\pi,0)$ multiplies the same monomial by
+$(-1)^{\sum_i(a_i+c_i)}$. The full invariant ring keeps exactly the
+connected-invariant combinations with even $\sum_i(a_i+c_i)$.
+The indexed monomial $X_1Y_1^2$ has $(a_1,b_1,c_1)=(1,2,0)$,
+so it meets the first condition and fails the second.
+
+Three low-degree indexed invariants show more of the ring than one
+sign test. On the rank-one component introduced below, set
+\begin{equation}
+ A=X_1Y_1^2,\qquad B=X_1Y_1Z_1,\qquad C=X_1Z_1^2,
+ \qquad B^2=AC.
+ \label{VIIIr13-6-eq-ABC}
+\end{equation}
+All three have continuous weight zero. The displayed relation is
+an ordinary polynomial identity, so their values are not
+independent. Under the extra finite representative,
+$(A,B,C)\mapsto(-A,B,-C)$. The point with all matrix entries one
+has $A=B=C=1$, while its finite partner has $A=C=-1$ and $B=1$.
+The two are different points before the finite identification.
+This makes the effect on functions and on points agree.
+
+The level multiplication has a general compact formulation. Start
+with a primitive level vector $k$ and replace it by $mk$ for a
+positive integer $m$. The new character is
+$\chi_{mk}=(\chi_k)^m$. Its differential has the same kernel as that
+of $\chi_k$, while its compact kernel has $m$ connected components.
+If the original gcd is $h$, the component order changes from $h$
+to $mh$. On a specified F component, the quotient map is induced
+by inclusion of invariant rings,
+\begin{equation}
+ \mathbb C[F]^{H_{mk,\mathbb C}}
+     \subseteq\mathbb C[F]^{H_{k,\mathbb C}},
+ \qquad
+ F/\!/H_{k,\mathbb C}\longrightarrow F/\!/H_{mk,\mathbb C}.
+ \label{VIIIr13-6-eq-ring-inclusion}
+\end{equation}
+The map can identify points even though both sides have the same
+complex dimension. Its degree on a given branch depends on the
+actual finite action, not solely on $m$. In our rank-one example
+the odd nonzero function $A=X_1Y_1^2$ proves that the extra
+$\mathbb Z_2$ action is effective on a dense locus.
+
+Multiplying all levels by two changes the character while preserving its
+real nullspace. At levels $(2,2,-4)$, the element
+$(\beta_1,\beta_2)=(\pi,0)$ lies in the second component and acts by
+\begin{equation}
+ (X_i,Y_i,Z_i)\longmapsto(-X_i,Y_i,-Z_i),\qquad
+ X_1Y_1^2\longmapsto-X_1Y_1^2.
+ \label{VIIIr13-6-eq-finite-action}
+\end{equation}
+Hence the polynomial survives the connected quotient but is removed from
+the full invariant ring in the doubled-level theory. By contrast,
+$X_1^2Y_1^4$ is even under this representative. This is a concrete
+geometric difference between the two compact theories despite identical
+Lie algebra quotients.
+
+This distinction persists after imposing the cubic F equations used
+below. At the all-ones rank-one matrix, $X_1Y_1^2=1$, so this
+polynomial does not vanish identically on the F locus. Its square also
+does not vanish there. The finite quotient therefore genuinely changes
+which functions separate points on that component. A gcd alone would
+say how many components the residual group has, but not whether its
+action on a particular branch is trivial. The field action supplies
+that missing information.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=Latex,font=\small]
+ \draw[thick] (0,0) circle (1.15);
+ \fill[blue!75!black] (1.15,0) circle (2.4pt);
+ \draw[->,blue!75!black,thick] (.92,.65) arc (35:105:1.15);
+ \node at (0,-1.52) {$\beta_1+\beta_2=0$};
+ \node at (0,1.57) {connected circle $H^0$};
+ \draw[->,thick] (1.8,0)--(3.25,0) node[midway,above] {$k\mapsto2k$};
+ \draw[thick] (4.65,0) circle (1.15);
+ \draw[thick,orange!80!black] (8.0,0) circle (1.15);
+ \fill[blue!75!black] (5.8,0) circle (2.4pt);
+ \fill[orange!80!black] (9.15,0) circle (2.4pt);
+ \draw[->,orange!80!black,thick] (5.98,-.15)--(6.78,-.15);
+ \node[below] at (6.38,-.27) {$\mathbb Z_2$};
+ \node at (6.35,1.57) {$H^0\sqcup(\pi,0)H^0$};
+ \node at (6.35,-1.52) {$X_1Y_1^2\mapsto-X_1Y_1^2$};
+\end{tikzpicture}
+\caption{The circles depict connected parameter components of the residual
+compact gauge group, rather than circles in the vacuum target. The arrow
+between the two right-hand circles is the representative $(\pi,0)$ for the
+same fields and ranks on the three-node cycle. The levels change from
+$(1,1,-2)$ to $(2,2,-4)$. The displayed polynomial distinguishes the
+finite orbit, while the continuous orbit dimension remains one.}
+\label{VIIIr13-6-fig-kernel}
+\end{figure}
+
+The figure separates two roles often compressed into the word ``circle.''
+The dual scalar $\tau$ is compact and makes the residual character
+condition possible. The circle $H^0$ is the continuous group by which
+solutions are divided. Their relation is fixed by the BF coupling and
+the integer lattice, and the resulting finite action depends on the
+matter charges.
+
+\section{When does the quotient have complex dimension four?}
+\label{VIIIr13-6-sec-dimension}
+
+The tempting count starts with an F-flat space of complex dimension
+$G+2$ and subtracts $G-2$ continuous gauge dimensions. That count is
+correct only if the affine quotient actually sees a dense set of orbits
+of that dimension. At zero moment level, a nonclosed complex orbit can
+run toward the origin; polynomial invariants then identify it with the
+closed orbit in its closure. An effective action by itself does not
+prevent every nonconstant invariant from disappearing.
+
+Let $F$ be an irreducible affine F-term component. We require a dense
+stratum of closed complexified $H^0$ orbits of dimension $G-2$, each
+represented by a populated solution of the zero-$H$ moment equations.
+If $\dim_{\mathbb C}F=G+2$, the generic fibers of the quotient on that
+stratum have dimension $G-2$, and therefore
+\begin{equation}
+ \dim_{\mathbb C}(F/\!/H_{\mathbb C}^0)
+       =(G+2)-(G-2)=4.
+ \label{VIIIr13-6-eq-dimension}
+\end{equation}
+The finite component group changes the invariant ring but not its
+Krull dimension. The closed-orbit and population conditions are what
+make the subtraction a statement about the affine vacuum geometry.
+
+Why does the zero-$H$ moment condition enter an algebraic quotient?
+For a compact torus acting linearly on an affine variety, a complex
+orbit has a representative at zero moment level when it is closed in
+the relevant zero-level setting. The quotient records the closed
+orbit in each orbit closure. The dimension of a generic orbit in
+the ambient F locus need not equal the dimension of a generic closed
+orbit represented in the zero-moment set. In the first example below,
+both dimensions agree on a dense populated patch. The counterexample
+has a dense set of one-dimensional orbits but only one closed orbit
+at zero moment level.
+
+A three-node example realizes the conditions in detail. Use the cycle
+fields $X_i,Y_i,Z_i$ above and the cubic superpotential
+\begin{equation}
+ W=\epsilon_{ijk}X_iY_jZ_k.
+ \label{VIIIr13-6-eq-W}
+\end{equation}
+Its nine F equations say that the three row vectors are pairwise
+parallel. Equivalently, all $2\times2$ minors vanish in the matrix
+\begin{equation}
+ \mathcal M=\begin{pmatrix}
+ X_1&X_2&X_3\\Y_1&Y_2&Y_3\\Z_1&Z_2&Z_3
+ \end{pmatrix},\qquad
+ F=\{\mathcal M:\operatorname{rank}\mathcal M\leq1\}.
+ \label{VIIIr13-6-eq-matrix}
+\end{equation}
+For instance, $\partial W/\partial Z_3=X_1Y_2-X_2Y_1$.
+This explicit derivative gives the reader a sign and index check before
+we use the entire determinantal ideal.
+
+The other derivative families have the same concrete meaning:
+\begin{equation}
+ \frac{\partial W}{\partial X_i}
+       =\epsilon_{ijk}Y_jZ_k,\qquad
+ \frac{\partial W}{\partial Y_j}
+       =\epsilon_{ijk}X_iZ_k,\qquad
+ \frac{\partial W}{\partial Z_k}
+       =\epsilon_{ijk}X_iY_j.
+ \label{VIIIr13-6-eq-F-minors}
+\end{equation}
+Each set is a cross product of two rows. If all derivatives vanish,
+every pair of rows is dependent. Conversely, rank at most one makes
+every cross product zero. This is an equivalence of the full F
+equations' zero locus with the determinantal locus.
+
+On the chart $X_1\ne0$, four minors solve for four entries,
+\begin{equation}
+ \begin{aligned}
+ Y_2&=Y_1X_2/X_1,&Y_3&=Y_1X_3/X_1,\\
+ Z_2&=Z_1X_2/X_1,&Z_3&=Z_1X_3/X_1.
+ \end{aligned}
+ \label{VIIIr13-6-eq-chart}
+\end{equation}
+Conversely, these relations make the $Y$ and $Z$ rows multiples of the
+$X$ row, so every other minor vanishes. The five free coordinates are
+$X_1,X_2,X_3,Y_1,Z_1$ with $X_1$ invertible. This is a chart on the
+actual F locus, not just a tangent-space count.
+
+The chart extends to the full determinantal component because every
+rank-one matrix factors as $\mathcal M=u v^T$. For nonzero matrices
+$(u,v)$ and $(\lambda u,\lambda^{-1}v)$ give the same matrix, and
+the zero matrix lies in the closure. Hence
+\begin{equation}
+ \dim_{\mathbb C}F=3+3-1=5=G+2,
+ \qquad F=\overline{\{u v^T:u,v\ne0\}}.
+ \label{VIIIr13-6-eq-rank-dim}
+\end{equation}
+The factorization also proves irreducibility. It prevents an unnoticed
+extra component at rank zero from spoiling the dimension statement.
+
+It is helpful to see the quotient's four local coordinates rather than
+only its dimension. On the patch $X_1Y_1\ne0$, the rank-one relations
+give $X_i=X_1v_i$, $Y_i=Y_1v_i$, $Z_i=Z_1v_i$ with $v_1=1$.
+The connected complex gauge transformation sends
+$(X_1,Y_1,Z_1)\mapsto(t^2X_1,t^{-1}Y_1,t^{-1}Z_1)$.
+A set of invariant rational chart coordinates is
+\begin{equation}
+ R=X_1Y_1^2,\qquad S=Z_1/Y_1,\qquad
+ P=X_2/X_1,\qquad Q=X_3/X_1.
+ \label{VIIIr13-6-eq-four-chart}
+\end{equation}
+They are algebraically independent on this open patch. For example,
+fixing the orbit parameter by $Y_1=1$ reconstructs
+$X_1=R$, $Z_1=S$, $X_2=RP$, $X_3=RQ$ and the remaining entries from
+\eqref{VIIIr13-6-eq-chart}. This chart argument does not claim that
+the entire affine quotient is $\mathbb C^4$ or that all four rational
+coordinates are globally regular.
+
+The same patch illustrates what the fourth coordinate adds to the
+four-dimensional parent quiver. That parent divides by all relative
+node phases. Its gauge-invariant cubic monomials include
+$X_iY_jZ_k$, since their three charge vectors sum to zero.
+On $X_1Y_1Z_1\ne0$ the invariant
+$T=X_1Y_1Z_1$ and the ratios $P,Q$ give three local coordinates.
+In terms of the Chern--Simons quotient chart,
+\begin{equation}
+ T=X_1Y_1Z_1=RS,\qquad
+ (R,S,P,Q)\longmapsto(T,P,Q)=(RS,P,Q).
+ \label{VIIIr13-6-eq-parent-map}
+\end{equation}
+The map forgets one complex direction. At fixed nonzero $T$, changing
+$R$ and $S$ inversely leaves every parent invariant of this local
+type unchanged, while the three-dimensional quotient still
+distinguishes the two configurations. This is the algebraic
+counterpart of the extra real FI parameter and compact dual scalar.
+It uses a stable open patch; it does not assert a globally trivial
+circle fibration over the parent threefold.
+
+The same chart makes the finite quotient visible in coordinates a
+student can manipulate. For doubled levels $(2,2,-4)$, the
+representative $(\pi,0)$ acts on the four quantities in
+\eqref{VIIIr13-6-eq-four-chart} as
+\begin{equation}
+ (R,S,P,Q)\longmapsto(-R,-S,P,Q).
+ \label{VIIIr13-6-eq-chart-finite}
+\end{equation}
+Since $R$ is invertible on this chart, its finite-invariant functions
+may instead use
+\begin{equation}
+ U=R^2,\qquad V=S/R,\qquad P,\qquad Q.
+ \label{VIIIr13-6-eq-chart-invariants}
+\end{equation}
+Here $U$ is invertible. The continuous quotient has local coordinate
+$R$, while the doubled-level quotient remembers only $R^2$ together
+with a correspondingly adjusted $S$ coordinate. Both charts have
+complex dimension four, yet the map between them is two-to-one on
+generic points. This exhibits exactly what the finite character
+does in the stable example.
+
+For $k=(1,1,-2)$, the connected residual action has row weights
+$(2,-1,-1)$ by \eqref{VIIIr13-6-eq-cont-action}. At a matrix with all
+three rows nonzero, both positive and negative weights occur. The
+orbit under $t\in\mathbb C^*$ cannot approach a finite point of $F$ as
+$t\to0$ or $t\to\infty$, and is closed. Its stabilizer is trivial
+because the row weights have gcd one. The moment equation for this
+circle is
+\begin{equation}
+ \mu_H=2\|X\|^2-\|Y\|^2-\|Z\|^2=0.
+ \label{VIIIr13-6-eq-H-moment}
+\end{equation}
+The matrix with all nine entries equal to one lies in $F$, has connected
+populated support, satisfies this equation, and has $X_1Y_1^2=1$.
+Small variations within the nonzero-row locus give the required
+populated dense stratum of closed one-dimensional orbits. It follows
+that the affine connected quotient has complex dimension $5-1=4$.
+The finite action of the doubled-level version is nontrivial on an
+actual point of this locus, not only on a formal polynomial.
+
+In fact this F component permits a populated solution at every real
+value of the candidate $s$ for these levels. Put
+$t=s/(2\pi)$ and choose $r>\max(0,-t,-2t)$.
+Take a unit vector $v\in\mathbb C^3$ with every entry nonzero and
+choose the three rows proportional to it, with norms
+\begin{equation}
+ \|X\|^2=r+t,\qquad
+ \|Y\|^2=r+2t,\qquad
+ \|Z\|^2=r.
+ \label{VIIIr13-6-eq-populated-family}
+\end{equation}
+All rows are nonzero and the matrix has rank one, so the F equations
+hold. The node moments are
+$(\|X\|^2-\|Z\|^2,\|Y\|^2-\|X\|^2,
+\|Z\|^2-\|Y\|^2)=(t,t,-2t)$.
+This is precisely $k\,s/(2\pi)$. The free choice of sufficiently
+large $r$ explains why no sign of $s$ is excluded in this example.
+It also demonstrates how to check population rather than infer it
+from the formal FI line.
+
+The moment-map representative can also be found along any generic
+complex orbit on this patch. Let the absolute value of its orbit
+parameter be $r>0$. Then the three row norms become
+$r^4\|X\|^2$, $r^{-2}\|Y\|^2$, and $r^{-2}\|Z\|^2$.
+Setting the moment map to zero gives
+\begin{equation}
+ r^6=\frac{\|Y\|^2+\|Z\|^2}{2\|X\|^2}>0.
+ \label{VIIIr13-6-eq-moment-scale}
+\end{equation}
+There is one positive solution. The remaining phase is the compact
+part of the orbit divided by $H^0$. This exhibits a zero-moment
+representative and explains why the mixed signs make the quotient
+stable on the nonzero-row locus.
+
+The same dimension arithmetic fails in a simple effective action.
+Choose $G=3$, $k=(1,-2,1)$, $W=0$, two arrows $1\to2$, two arrows
+$2\to3$, and one arrow $1\to3$. There are five free fields, so
+$F=\mathbb C^5$ has dimension $G+2$. A generator of the residual
+connected group can be represented by node phases $(2,1,0)$.
+The five arrow weights are
+\begin{equation}
+ (q_1,q_2,q_3,q_4,q_5)=(1,1,1,1,2).
+ \label{VIIIr13-6-eq-positive-weights}
+\end{equation}
+They have gcd one and the generic orbit has dimension one. Still, every
+nonconstant monomial has positive weight, so
+\begin{equation}
+ \mathbb C[x_1,\ldots,x_5]^{\mathbb C^*}=\mathbb C,
+ \qquad \operatorname{Spec}\mathbb C[x_1,\ldots,x_5]^{\mathbb C^*}
+       =\{\text{point}\}.
+ \label{VIIIr13-6-eq-positive-ring}
+\end{equation}
+The zero moment equation supplies the same conclusion in real terms,
+\begin{equation}
+ \mu_H=\sum_{a=1}^4|x_a|^2+2|x_5|^2=0
+ \quad\Longrightarrow\quad x_1=\cdots=x_5=0.
+ \label{VIIIr13-6-eq-positive-moment}
+\end{equation}
+The origin has no populated support. The generic complex orbit is
+effective but is not a closed zero-moment orbit. Its closure meets the
+origin, and the affine quotient collapses it. Thus a quiver with the
+right F dimension and the right Lie algebra count need not describe a
+fourfold. This intentionally elementary counterexample is not asserted
+to be a complete quantum membrane model.
+
+The node D equations show how strongly population fails here. If
+$a=|x_1|^2+|x_2|^2$, $b=|x_3|^2+|x_4|^2$ and $c=|x_5|^2$, then the
+three moments and their proposed FI values are
+\begin{equation}
+ (\mu_1,\mu_2,\mu_3)=(a+c,b-a,-b-c)
+       =\frac{s}{2\pi}(1,-2,1).
+ \label{VIIIr13-6-eq-C5-D}
+\end{equation}
+The first component requires $s\geq0$ and the third requires
+$s\leq0$. Hence $s=0$, then $a=b=c=0$. No value of the formal FI
+line has a populated connected solution. The algebraic result
+\eqref{VIIIr13-6-eq-positive-ring} and the real D equations
+therefore give the same answer for different reasons: invariant
+polynomials collapse all complex orbit closures, while positivity
+rules out a nonzero zero-moment representative.
+
+One can see the collapse without invariant theory terminology. Under
+$t\in\mathbb C^*$, the five fields scale as
+$(tx_1,tx_2,tx_3,tx_4,t^2x_5)$. For any fixed point, the limit
+$t\to0$ is the origin. Every polynomial constant on these orbits
+therefore has the same value at the given point as at the origin.
+The limit is a closure operation, not a gauge transformation by an
+element of $\mathbb C^*$. Confusing those two operations is what makes
+a generic orbit count look like a fourfold even though the affine
+quotient has one point.
+
+\section{Fields, monopoles and several branes}
+\label{VIIIr13-6-sec-many}
+
+At higher ranks, the abelian result can be carried to a particular
+separated branch. Give every node equal rank $N$ and take bifundamental
+matrices diagonal in matched eigenlines. Suppose their real scalar
+eigenvalues $s_\alpha$, $\alpha=1,\ldots,N$, are pairwise distinct,
+and the configurations on the chosen generic locus satisfy the required
+off-diagonal mass conditions. The edge term generalizes schematically to
+\begin{equation}
+ \sum_{e:a\to b}\sum_{\alpha,\beta}
+ |(\phi_e)_{\alpha\beta}|^2
+ (\sigma_{a,\alpha}-\sigma_{b,\beta})^2.
+ \label{VIIIr13-6-eq-matrix-edge}
+\end{equation}
+For unmatched distinct eigenvalues, vanishing of this term sets the
+corresponding off-diagonal bifundamental entries to zero. Matched
+diagonal entries obey the abelian F and D equations independently on
+the separated locus.
+
+The matrix equation also explains why equal node ranks are assumed.
+An eigenline at one node must be matched to an eigenline at every
+node that carries nonzero bifundamental support. With ranks $N_i$
+that differ, such a complete matching need not cover all basis
+vectors. Extra unpaired directions can support different vacua or
+unbroken gauge factors. The simple $N$-copy argument then has no
+reason to describe the entire moduli space.
+
+For a superpotential built from traces of closed quiver paths, the
+diagonal ansatz splits the expression before taking derivatives.
+If the $\alpha$th eigenline carries the abelian fields
+$\phi_e^{(\alpha)}$, then on this ansatz
+\begin{equation}
+ W_{\rm matrix}\big|_{\rm diag}
+       =\sum_{\alpha=1}^N
+          W_{\rm abelian}\bigl(\phi^{(\alpha)}\bigr),\qquad
+ \frac{\partial W_{\rm matrix}}
+      {\partial\phi_e^{(\alpha)}}\bigg|_{\rm diag}
+       =\frac{\partial W_{\rm abelian}}
+      {\partial\phi_e}\bigl(\phi^{(\alpha)}\bigr).
+ \label{VIIIr13-6-eq-Wsplit}
+\end{equation}
+For the cubic cycle, this is just the sum of
+$\epsilon_{ijk}X_i^{(\alpha)}Y_j^{(\alpha)}
+Z_k^{(\alpha)}$ over eigenlines. It explains why the abelian F
+equations reappear on the separated branch. It does not establish
+that every matrix solution is simultaneously diagonalizable.
+
+The Chern--Simons term splits just as explicitly when restricted to
+diagonal connections. Write
+$A_i=\operatorname{diag}(A_i^{(1)},\ldots,A_i^{(N)})$ on the
+separated patch. The fundamental trace contains no cross term
+between distinct eigenlines:
+\begin{equation}
+ S_{\rm CS}\big|_{\rm diag}
+   =\frac1{4\pi}\sum_{\alpha=1}^N\sum_{i=1}^G
+       k_i\int A_i^{(\alpha)}\wedge dA_i^{(\alpha)}.
+ \label{VIIIr13-6-eq-CSsplit}
+\end{equation}
+For each fixed $\alpha$ we may therefore choose
+$b_i^{(\alpha)}=A_i^{(\alpha)}-A_G^{(\alpha)}$ and
+$c^{(\alpha)}=A_G^{(\alpha)}$, exactly as in
+\eqref{VIIIr13-6-eq-basis}. On this diagonal patch the same
+matrix $K'$ and first-order equation appear separately on every
+eigenline:
+\begin{equation}
+ K'_\alpha=
+ \begin{pmatrix}\operatorname{diag}(\kappa)&\kappa\\
+                 \kappa^T&0\end{pmatrix},
+ \qquad
+ \sum_{i<G}k_i b_i^{(\alpha)}=d\tau_\alpha,
+ \quad \tau_\alpha\sim\tau_\alpha+2\pi.
+ \label{VIIIr13-6-eq-line-BF}
+\end{equation}
+This derivation explains the separate abelian character conditions
+appearing in the scalar position calculation. A common Weyl
+permutation exchanges the full tuples
+$(\phi^{(\alpha)},b^{(\alpha)},c^{(\alpha)},\tau_\alpha)$,
+not the matter fields alone. The derivation is restricted to the
+diagonal patch; the full compact $U(N)^G$ cocharacter lattice and
+non-diagonal vacua still require their own treatment.
+
+For two eigenlines this means
+\begin{equation}
+ \phi_e=\operatorname{diag}(\phi_e^{(1)},\phi_e^{(2)}),
+ \qquad \sigma_i=\operatorname{diag}(s_1,s_2),
+ \qquad s_1\ne s_2.
+ \label{VIIIr13-6-eq-two-lines}
+\end{equation}
+Each line carries its own instance of the abelian character quotient.
+The common Weyl transformation at all nodes exchanges the two lines,
+since an independent permutation at one node would make the generic
+diagonal arrows off-diagonal. Thus the separated configuration space
+has the local symmetric-product form
+\begin{equation}
+ \bigl(\mathcal M_{1,\rm geom}^{\rm sep}\times
+       \mathcal M_{1,\rm geom}^{\rm sep}\bigr)/S_2,
+ \label{VIIIr13-6-eq-S2}
+\end{equation}
+with the same conditions on each factor. For general $N$, replace
+$S_2$ by the common $S_N$. This describes a branch on the generic
+separated locus, not every nonabelian or coincident solution.
+
+The two-line example makes the action concrete. If the abelian
+coordinates on the selected fourfold patch are $p_1,p_2$, a
+simultaneous Weyl exchange acts as
+\begin{equation}
+ (\phi_e^{(1)},\phi_e^{(2)};s_1,s_2)
+ \longmapsto
+ (\phi_e^{(2)},\phi_e^{(1)};s_2,s_1),\qquad
+ (p_1,p_2)\longmapsto(p_2,p_1).
+ \label{VIIIr13-6-eq-Weyl}
+\end{equation}
+Each $p_\alpha$ has already been identified by its own compact
+character kernel before this exchange. At a fixed point of the
+permutation, the off-diagonal fluctuations may become light and this
+coordinate patch ceases to prove a complete local description.
+In particular, pairwise distinct points in the quotient are not by
+themselves a substitute for the stated mass condition.
+
+Magnetic operators remind us why the compact lattice matters beyond
+ordinary scalar coordinates. A magnetic insertion is specified by an
+integral cocharacter of the full gauge group. In $U(2)$, the diagonal
+matrix of fluxes $(1,0)$ is primitive, whereas a flux assigned only to
+the central connection would have to respect the quotient linking
+central and special-unitary factors. The abelian basis
+\eqref{VIIIr13-6-eq-basis} should therefore not be applied
+independently to each nonabelian center without checking that full
+$U(N)$ lattice.
+
+For example, the loop
+$\operatorname{diag}(e^{i\varphi},1)$ for
+$0\leq\varphi\leq2\pi$ closes in $U(2)$ and has flux vector $(1,0)$.
+The central loop $e^{i\varphi}I_2$ instead carries $(1,1)$.
+Their determinant windings are one and two, respectively:
+\begin{equation}
+ \frac1{2\pi i}\oint d\log\det
+ \operatorname{diag}(e^{i\varphi},1)=1,\qquad
+ \frac1{2\pi i}\oint d\log\det(e^{i\varphi}I_2)=2.
+ \label{VIIIr13-6-eq-U2-flux}
+\end{equation}
+Treating the central phase as the only primitive magnetic variable
+would omit the first allowed insertion. This small example is enough
+to show why the global group has to remain in the statement of a
+multi-brane claim.
+
+In the separated branch, diagonal magnetic data can be associated with
+each eigenline, and the Weyl group permutes those assignments with the
+scalar entries. This compatibility is useful when comparing geometric
+positions with monopole-dressed operators from Chapter~3. It does
+not calculate monopole operator products, quantum corrections, or the
+global structure of the coincident branch. Those require new input,
+especially when flavors are added in Chapter~8.
+
+The two-line version of the three-node example gives a concrete
+position calculation. On the patch where each line has
+$X_1^{(\alpha)}Y_1^{(\alpha)}\ne0$, write its abelian coordinates as
+$(R_\alpha,S_\alpha,P_\alpha,Q_\alpha)$ from
+\eqref{VIIIr13-6-eq-four-chart}. Before the common Weyl exchange,
+the two lines have eight independent complex chart coordinates.
+The exchange acts simultaneously on all four coordinates:
+\begin{equation}
+ (R_1,S_1,P_1,Q_1;\,R_2,S_2,P_2,Q_2)
+ \longmapsto
+ (R_2,S_2,P_2,Q_2;\,R_1,S_1,P_1,Q_1).
+ \label{VIIIr13-6-eq-two-chart}
+\end{equation}
+For instance, $R_1+R_2$ and $R_1R_2$ do not label which eigenline
+carried which value, as required for indistinguishable separated
+branes. For doubled levels the finite representative acts
+independently on each local eigenline as
+$(R_\alpha,S_\alpha)\mapsto(-R_\alpha,-S_\alpha)$.
+The common permutation then exchanges the two finite orbits.
+This is a local description of scalar positions on the diagonal
+branch. It does not assert that independent central $U(1)$ fluxes
+exhaust the full $U(2)^G$ magnetic sectors.
+
+An explicit two-line vacuum shows that the product in
+\eqref{VIIIr13-6-eq-S2} contains actual solutions rather than just
+formal copies of an F component. Use the three-node cubic cycle at
+levels $(1,1,-2)$ and let each eigenline's rows form a rank-one
+matrix. Choose
+\begin{equation}
+ \mathcal M^{(1)}=
+   \begin{pmatrix}1&1&1\\1&1&1\\1&1&1\end{pmatrix},
+ \qquad
+ \mathcal M^{(2)}=
+   \begin{pmatrix}
+    2/\sqrt3&2/\sqrt3&2/\sqrt3\\
+    \sqrt{5/3}&\sqrt{5/3}&\sqrt{5/3}\\
+    1&1&1
+   \end{pmatrix},
+ \qquad (s_1,s_2)=(0,2\pi).
+ \label{VIIIr13-6-eq-two-solution}
+\end{equation}
+All three rows of each matrix are proportional, so the F terms
+vanish. Their squared row norms are respectively $(3,3,3)$ and
+$(4,5,3)$. The corresponding node moments are
+\begin{equation}
+ \mu^{(1)}=(0,0,0)=k\,s_1/(2\pi),\qquad
+ \mu^{(2)}=(1,1,-2)=k\,s_2/(2\pi).
+ \label{VIIIr13-6-eq-two-D}
+\end{equation}
+Both supports are populated. The distinct values $s_1,s_2$ make
+the off-diagonal entries in
+\eqref{VIIIr13-6-eq-matrix-edge} costly on this ansatz.
+Exchanging the two matrices and their scalar values is a common
+Weyl transformation, not a third membrane position. This check
+ties the symmetric-product notation to the actual classical
+vacuum equations.
+
+There is also a useful diagnostic for leaving this patch. The
+quadratic term \eqref{VIIIr13-6-eq-matrix-edge} vanishes for an
+off-diagonal entry whenever a matched pair of scalar eigenvalues
+becomes equal. Such an entry is then not removed by that mass
+term, and a diagonal solution may meet a noncommuting or singular
+stratum. The symmetric-product expression remains a correct
+description of the specified separated branch; extending it
+through this locus requires solving the full matrix F and D
+equations. This is the physical reason to keep the separated
+condition next to the multi-brane result.
+
+\section{Where the construction changes}
+\label{VIIIr13-6-sec-boundary}
+
+The derivation has three separate hinges. Connected populated support
+gave a common $s$. A nonzero level vector of zero total sum gave a
+nontrivial BF character with an unrestricted *possible* FI direction.
+A populated dense closed-orbit stratum made the complex dimension count
+an affine-geometric statement. Dropping any one of these assumptions
+changes the result.
+
+If $\sum_i k_i\ne0$, the common-$\sigma$ equation
+\eqref{VIIIr13-6-eq-common} forces $s=0$. If the support graph splits
+into components $C$, the edge potential permits a separate $s_C$ on
+each component; for a component with no matter leaving it, summing its
+D equations gives
+\begin{equation}
+ s_C\sum_{i\in C}k_i=0.
+ \label{VIIIr13-6-eq-block}
+\end{equation}
+This is only a necessary equation on a disconnected candidate branch.
+Its F equations and remaining D equations still decide existence.
+
+If every $k_i=0$, the character is trivial and the BF mechanism used
+here disappears. That case cannot be recovered by assigning a gcd to
+the zero vector. By contrast, one vanishing level among nonzero levels
+is already covered. Fundamental flavors change the action of the
+overall diagonal group and the moment-map sum; quantum monopoles can
+change the coordinate ring. These are real changes of the physical
+problem, not alternative notation for the same quotient.
+
+The zero-vector case can be compared on the stable rank-one F locus
+without making a new general claim. If its three levels were all
+zero, the usual bifundamental quotient would use the full relative
+torus $L$ of dimension two. The same open rank-one chart has five
+complex coordinates and closed generic $L_{\mathbb C}$ orbits.
+Locally its invariants can be represented by
+$(T,P,Q)$ from \eqref{VIIIr13-6-eq-parent-map}, so its quotient has
+complex dimension three on that patch. The nonzero level vector
+instead selects the one-dimensional $H^0$ quotient and leaves the
+four coordinates $(R,S,P,Q)$. This comparison identifies the
+mechanism that changes the dimension. It is not an assertion about
+the full quantum theory at zero levels.
+
+Likewise, add hypothetically a field $q$ of charge $+1$ at node one.
+The common diagonal now acts on $q$, and the sum of node moments
+contains $|q|^2$:
+\begin{equation}
+ \mu_i^{\rm new}=\mu_i+\delta_{i1}|q|^2,\qquad
+ \sum_i\mu_i^{\rm new}=|q|^2.
+ \label{VIIIr13-6-eq-flavor-sum}
+\end{equation}
+The step $\sum_i\mu_i=0$ in
+\eqref{VIIIr13-6-eq-common} no longer follows for a vacuum with
+$q\ne0$. Nor is the common diagonal automatically an ineffective
+matter gauge group. The flavor problem needs its own quotient and
+monopole analysis, which is why it belongs to the next construction
+rather than to an unqualified extension of this chapter's formula.
+
+The three principal examples can now be compared without suppressing
+the condition that made each result true.
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.26\linewidth}c c
+>{\raggedright\arraybackslash}p{.27\linewidth}c@{}}
+\toprule
+Classical example & $\dim F$ & $\dim H^0$ &
+Populated closed stratum & Quotient dim.\\
+\midrule
+Two-node ABJM position branch & $4$ & $0$ &
+present on the generic branch & $4$\\
+\midrule
+Three-node rank-one matrix & $5$ & $1$ &
+mixed row weights, present & $4$\\
+\midrule
+Five-arrow positive-weight model & $5$ & $1$ &
+absent at zero moment level & $0$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The first two rows have the same quotient dimension for different
+numbers of gauge nodes. The third has the same input dimensions as
+the second and a different answer. The finite group does not appear
+in the dimension column, yet it distinguishes functions in the
+doubled-level version of the second row. A calculation reporting
+only a quotient dimension therefore misses both the population
+question and the compact identification.
+
+The construction combines vacuum equations with the integral compact
+quotient. Auxiliary fields expose a candidate FI line; primitive BF
+dualization gives a character kernel and finite field action. A
+populated closed complex orbit then determines whether the affine
+quotient is a fourfold. Chapter~7 builds toric examples;
+Chapter~8 adds flavor and monopole ingredients.
+
+\subsection*{Exercises}
+
+\begin{enumerate}
+\item \textbf{Primitive BF basis.} For compact $U(1)^3$ with
+$k=(2,-1,-1)$ and bifundamental matter, set $b_1=A_1-A_3$,
+$b_2=A_2-A_3$, $c=A_3$. Submit integer $M$ in
+$A=M(b_1,b_2,c)^T$, $\det M$, transformed $K'$, its BF row to $c$,
+and the primitive dual-scalar period as a multiple of $\pi$. Explain why treating
+$A_1+A_2+A_3$ as primitive changes the flux lattice.
+
+\item \textbf{A finite field action.} For the three-family cycle with
+$W=\epsilon_{ijk}X_iY_jZ_k$, compare levels $(1,1,-2)$ and
+$(2,2,-4)$. Submit connected weights on $(X_i,Y_i,Z_i)$, component
+groups, the second theory's action of $(\beta_1,\beta_2)=(\pi,0)$,
+and the two signs on $X_1Y_1^2$. Exhibit any nonzero F-flat,
+zero-$H$-moment point where this polynomial is nonzero, and give its value.
+For a structured submission, choose real rational coordinates with reduced
+numerator magnitude and positive denominator at most $1000$; written
+solutions may use any valid complex point.
+
+\item \textbf{A stable fourfold calculation.} On the rank-one matrix F
+locus at $X_1\ne0$, submit five free coordinates, four dependent
+formulas, the connected moment map and the affine connected quotient
+dimension, together with the F-locus and orbit dimensions. State the
+closed-orbit condition used. For a structured submission, order the free
+coordinates as $X_1,X_2,X_3,Y_1,Z_1$ and the dependent formulas as
+$Y_2,Y_3,Z_2,Z_3$; list each numerator as its row coordinate followed by
+its $X$ coordinate, with common denominator $X_1$.
+
+\item \textbf{A failed dimension subtraction.} For the five-arrow
+$W=0$ model with $k=(1,-2,1)$ above, submit the five integer weights,
+the invariant ring, the zero-$H$-moment solution set and its affine
+quotient dimension. State whether a populated closed orbit exists.
+Identify which hypothesis of
+\eqref{VIIIr13-6-eq-dimension} fails, despite generic effectiveness.
+\end{enumerate}
+
+\section*{Status and sources}
+\addcontentsline{toc}{section}{Status and sources}
+\markboth{Status and sources}{Status and sources}
+
+\noindent\textbf{Sources by section.} Source coordinates and scope qualifications follow.
+
+\medskip\noindent\textbf{\textcolor{RoyalBlue}{\S\ref{VIIIr13-6-sec-question}.}} The geometric-branch question fixes the connected populated classical scope. The M2 interpretation is a source-supported premise, not a full IR identification (\cite{Martelli:2008si}, \S3; the connected abelian classical branch).
+
+\medskip\noindent\textbf{\textcolor{RoyalBlue}{\S\ref{VIIIr13-6-sec-auxiliary}.}} Auxiliary-field equations and the common-$\sigma$ consequence are conditional [MATH] under the sourced potential and mapped arrow signs (\cite{Martelli:2008si}, \S3).
+
+\medskip\noindent\textbf{\textcolor{RoyalBlue}{\S\ref{VIIIr13-6-sec-circle}.}} The primitive compact circle and BF reduction are conditional [MATH] under the full $U(1)^G$ lattice, the connected abelian classical branch (\cite{Martelli:2008si}, \S3).
+
+\medskip\noindent\textbf{\textcolor{RoyalBlue}{\S\ref{VIIIr13-6-sec-kernel}.}} The component group and finite field action are conditional [MATH] under the stated character-kernel hypotheses (\cite{Martelli:2008si}, \S3).
+
+\medskip\noindent\textbf{\textcolor{RoyalBlue}{\S\ref{VIIIr13-6-sec-dimension}.}} The fourfold dimension is conditional [MATH] on a populated dense closed-orbit stratum; generic effectiveness alone is insufficient (\cite{Martelli:2008si}, \S3).
+
+\medskip\noindent\textbf{\textcolor{RoyalBlue}{\S\ref{VIIIr13-6-sec-many}.}} The separated higher-rank diagonal branch is a sourced classical ansatz; it yields no complete quantum moduli claim (\cite{Martelli:2008si}, \S4; the connected abelian classical branch and Chern--Simons trace and levels).
+
+\medskip\noindent\textbf{\textcolor{RoyalBlue}{\S\ref{VIIIr13-6-sec-boundary}.}} The nine-chiral parity completion is an allowed [ANOM] choice under the classical tiling and gauge-parity frame, not a selected string completion (\cite{Benini:2011cma}, \S6).
+
+
+This chapter establishes a scoped classical geometric-branch quotient,
+not a complete moduli-space classification or an infrared duality. The
+bosonic potential, compact Chern--Simons premises and separated-branch
+ansatz are sourced physical inputs. The matrix transformation, graph
+constraint, finite field action, determinantal chart and contrasting
+invariant rings are conditional algebra. The connected abelian classical branch uses the stated arrow orientation, superpotential normalization, Chern--Simons trace and compact gauge group. The ABJM comparison uses the full compact product, and the nine-chiral example uses the specified gauge-parity completion. 
+
+\medskip\noindent\textbf{Vacuum equations and signs,
+\S\ref{VIIIr13-6-sec-auxiliary}.} The source potential and vacuum
+equations are in \textcite{Martelli:2008si}, \S3, equations
+(3.3)--(3.17), physical PDF pages 6--8. Its arrow direction and
+$\mathcal D$ sign differ from the book convention; the correlated
+arrow, $D$ and $\sigma$ map in
+\eqref{VIIIr13-6-eq-source-map} is required. The source's FI-line
+discussion does not prove that every value is populated for an
+arbitrary quiver.
+
+\medskip\noindent\textbf{Primitive circle and finite quotient,
+\S\ref{VIIIr13-6-sec-circle} and \S\ref{VIIIr13-6-sec-kernel}.}
+The compact gauge discussion and quotient are in
+\textcite{Martelli:2008si}, \S3, equations (3.18)--(3.42), physical PDF
+pages 8--11. The source uses $a=\sum A_i$ and its branch-dependent
+dual period; the primitive $c=A_G$ construction here preserves the
+original integral torus. The local scalar relation does not identify
+all flux or flat sectors. The indexed polynomial and its finite action
+are explicit applications of the admitted character kernel.
+
+For the nine-chiral example, \textcite{Benini:2011cma}, \S6,
+equations (6.1) and (6.3)--(6.6), printed pages 46--47, supplies the
+fermion-regulated spin Chern--Simons framework for trace-product
+terms. The zero-row-sum parity correction preserves the displayed
+branch and BF row; this framework does not select a string-theoretic
+completion.
+
+\medskip\noindent\textbf{Fourfold condition and branch scope,
+\S\ref{VIIIr13-6-sec-dimension} and
+\S\ref{VIIIr13-6-sec-many}.} The affine quotient viewpoint occurs in
+\textcite{Martelli:2008si}, \S3, equations (3.39)--(3.42).
+The populated dense closed-orbit hypothesis, rank-one local chart and
+all-positive-weight counterexample state the extra conditions needed
+for the four-dimensional conclusion. The higher-rank diagonal ansatz
+is in \textcite{Martelli:2008si}, \S4, equations (4.23)--(4.28), PDF
+pages 16--17. Only equal ranks and separated matched eigenvalues are
+used here. The source premises do not establish arbitrary-quiver
+quantum consistency, a complete nonabelian vacuum space, a metric, or
+an M2 duality.
+
+\printbibliography[heading=subbibliography]

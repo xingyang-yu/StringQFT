@@ -1,0 +1,1966 @@
+\chapter{\texorpdfstring{$2d$}{2d} supersymmetric field theories}
+\label{ch:V04}
+
+\noindent\textbf{Reader contract.}\enspace
+In two dimensions a supercharge has a definite worldsheet chirality. Keeping both chiralities gives
+$\mathcal{N}=(2,2)$ supersymmetry, whose chiral and twisted-chiral sectors distinguish complex from
+K\"ahler data. Keeping only the right-moving supercharges gives $\mathcal{N}=(0,2)$ supersymmetry.
+Its unpaired left-moving fermions carry independent $E$ and $J$ interactions and make anomaly
+conditions unavoidable. The two theories meet in the elliptic genus, which retains protected
+information along the renormalization-group flow.
+
+The chapter develops these connections through calculations. The one-loop twisted superpotential
+gives the quantum-cohomology ring of $\mathbb{CP}^{N-1}$; the quintic gauge theory exhibits geometric
+and Landau--Ginzburg regimes. Euler homogeneity enforces $E/J$ closure in its gauged
+$\mathcal{N}=(0,2)$ description. Fermion anomalies determine the equations for $c$-extremization,
+while an explicit rank orbit shows the order-three action of triality. The chiral ring and trial
+R-symmetry of Chapter~3 provide the four-dimensional comparison. Deeper phase, duality, and index
+results enter here through their stated hypotheses and working consequences.
+
+\begin{keybox}{What this chapter delivers}
+The $2d$ SUSY kinematics: the $(p,q)$ count, worldsheet chirality, $\mathcal{N}=(2,2)$ versus $\mathcal{N}=(0,2)$, and the
+R-symmetries $U(1)_V$, $U(1)_A$ (\S\ref{sec:V04-kinematics}). Part~I, the $\mathcal{N}=(2,2)$ world: the two
+holomorphic sectors $W$ versus $\widetilde W$ (\S\ref{sec:V04-22data}); the gauged linear sigma model,
+the $\mathbb{CP}^{N-1}$ quantum cohomology $\mathbb{C}[\Sigma]/(\Sigma^N - q)$, and the quintic phases
+(\S\ref{sec:V04-glsm}); the A/B twists and the Hori--Vafa mirror (\S\ref{sec:V04-twist}). Part~II, the
+$\mathcal{N}=(0,2)$ world: the $E/J$ scalar potential and closure $\sum_a \mathrm{Tr}(E_a J^a) = 0$
+(\S\ref{sec:V04-ej}); bundles and the gauged $\mathcal{N}=(2,2)\to\mathcal{N}=(0,2)$ $E$-term (\S\ref{sec:V04-bundles});
+anomalies and $c$-extremization to $c_R = 3k/(k+2)$ (\S\ref{sec:V04-cext}); and triality
+(\S\ref{sec:V04-triality}). Part~III, the shared interface: the elliptic genus
+(\S\ref{sec:V04-ellgenus}) and the $\mathcal{N}=(2,2)$-versus-$\mathcal{N}=(0,2)$ comparison (\S\ref{sec:V04-compare}).
+\end{keybox}
+
+\section[Kinematics and R-symmetries]{\texorpdfstring{$2d$}{2d} kinematics and R-symmetries}
+\label{sec:V04-kinematics}
+
+Everything special about two dimensions starts from one fact: a spinor in two dimensions can be
+Majorana--Weyl. A Majorana--Weyl spinor carries a single real component and a definite worldsheet
+chirality, left-moving or right-moving. A supercharge inherits that chirality, and so the amount of
+supersymmetry cannot be quoted by a single number as in four dimensions. It is a pair $(p,q)$ with
+$p$ left-moving and $q$ right-moving real supercharges, and the total count is the sum
+\begin{equation}
+\label{eq:V04-pqcount}
+  \#\,\text{supercharges} \;=\; p + q,
+\end{equation}
+the $2d$ Majorana--Weyl reality row of Chapter~1. This chapter treats the two ends of the
+four-supercharge family. The maximal case is $\mathcal{N}=(2,2)$,
+\begin{equation}
+\label{eq:V04-22count}
+  \mathcal{N}=(2,2): \quad p = 2,\ q = 2, \qquad \#\,\text{supercharges} \;=\; 4,
+\end{equation}
+the dimensional reduction of $4d\ \mathcal{N}=1$ on a two-torus: the four real supercharges survive,
+now sorted into two right-moving and two left-moving,
+\begin{equation}
+\label{eq:V04-reduction}
+  4d\ \mathcal{N}=1 \;\xrightarrow{\ T^2\ }\; 2d\ \mathcal{N}=(2,2), \qquad 4 = 2 + 2,
+\end{equation}
+the four-supercharge row that reads $4d\ \mathcal{N}=1 \equiv 3d\ \mathcal{N}=2 \equiv 2d\ \mathcal{N}=(2,2)$ on
+the Chapter~1 relation. The minimal case is $\mathcal{N}=(0,2)$,
+\begin{equation}
+\label{eq:V04-02count}
+  \mathcal{N}=(0,2): \quad p = 0,\ q = 2, \qquad \#\,\text{supercharges} \;=\; 2,
+\end{equation}
+two real supercharges, all right-moving. This is the chiral, holomorphic half of $\mathcal{N}=(2,2)$: it keeps
+the two right-moving supercharges and discards the two left-moving ones. It has no
+four-dimensional Lorentz-invariant parent, since there is no way to sort four-dimensional
+supercharges into right-movers and left-movers, so its structures are the genuinely two-dimensional
+part of the chapter.
+
+\medskip\noindent\textbf{The chapter map.}\enspace
+The split by chirality organizes the chapter. Part~I is the $\mathcal{N}=(2,2)$ world, four balanced supercharges,
+Kähler and complex geometry: the two holomorphic sectors (\S\ref{sec:V04-22data}), the gauged linear
+sigma model (\S\ref{sec:V04-glsm}), the A/B twists and mirror symmetry (\S\ref{sec:V04-twist}). Part~II
+is the $\mathcal{N}=(0,2)$ world, the chiral half with two right-movers and no left-movers, a holomorphic bundle
+over a target: $E/J$ data (\S\ref{sec:V04-ej}), bundles and the gauged $E$-term
+(\S\ref{sec:V04-bundles}), anomalies and $c$-extremization (\S\ref{sec:V04-cext}), triality
+(\S\ref{sec:V04-triality}). Part~III is the shared interface: the elliptic genus
+(\S\ref{sec:V04-ellgenus}), a $\mathcal{N}=(0,2)$ object that specializes to $\mathcal{N}=(2,2)$, and a comparison table
+(\S\ref{sec:V04-compare}). Each structure sits in the world it belongs to: mirror symmetry and the
+twists are $\mathcal{N}=(2,2)$-only, triality and $c$-extremization are $\mathcal{N}=(0,2)$-central, the elliptic genus is
+genuinely shared.
+
+\medskip\noindent\textbf{The two R-symmetries.}\enspace
+Why should two dimensions carry \emph{two} abelian R-symmetries where four dimensions carries one?
+Because the two right-moving and two left-moving supercharges can be rotated by two commuting phases,
+not one. A $\mathcal{N}=(2,2)$ theory has an R-symmetry group that contains two commuting $U(1)$ factors, the
+\emph{vector} R-symmetry $U(1)_V$ and the \emph{axial} R-symmetry $U(1)_A$. The vector R-symmetry
+acts with the same sign on the left- and right-moving supercharges; the axial R-symmetry acts with
+opposite signs. Writing the two supercharge phases as $Q_\pm \to e^{i\alpha_\pm} Q_\pm$ (the
+subscript is the worldsheet chirality), the two combinations are
+\begin{equation}
+\label{eq:V04-VA}
+  U(1)_V: \ \alpha_+ = \alpha_- = \alpha_V, \qquad
+  U(1)_A: \ \alpha_+ = -\alpha_- = \alpha_A,
+\end{equation}
+the vector rotation the diagonal, the axial the anti-diagonal. This distinction has a physical consequence. The two
+R-symmetries distinguish the two topological twists of \S\ref{sec:V04-twist} (A uses $U(1)_V$, B uses
+$U(1)_A$), and the axial one is the fragile factor that can be anomalous. Its anomaly is proportional
+to the first Chern class of a sigma-model target, so $U(1)_A$ survives precisely on a Calabi--Yau,
+which is why the B-twist (and only the B-twist) is gated by the Calabi--Yau condition, and why the
+sigma-model coupling can run when only $U(1)_V$ survives.
+
+The two sectors carry opposite axial charge. Under $U(1)_V$ a chiral $\Phi$ and a twisted-chiral
+$\Sigma$ both carry their vector R-charge, and $W(\Phi)$, $\widetilde W(\Sigma)$ must each be
+$U(1)_V$-neutral as a superspace integral. Under $U(1)_A$ the chiral and twisted-chiral fields carry
+opposite sign, because the axial rotation distinguishes $D_+$ from $D_-$. So the two rings of
+\S\ref{sec:V04-22data} are graded by different R-symmetries, the algebraic root of mirror symmetry,
+which exchanges the two R-symmetries and so the two sectors,
+\begin{equation}
+\label{eq:V04-mirrorexchange}
+  U(1)_V \;\leftrightarrow\; U(1)_A, \qquad
+  \Phi \;\leftrightarrow\; \Sigma, \qquad
+  W \;\leftrightarrow\; \widetilde W.
+\end{equation}
+Carry away one fact: two dimensions has two abelian R-symmetries because it has two holomorphic
+sectors, and each sector is graded by the R-symmetry its superspace measure respects.
+
+\medskip\noindent\textbf{The multiplet vocabulary.}\enspace
+The multiplets are graded by which combinations of the supersymmetry covariant derivatives annihilate
+them. Three multiplets carry the $\mathcal{N}=(2,2)$ content.
+\begin{itemize}
+\item \emph{Chiral} $\Phi$, annihilated by both barred derivatives $\bar D_\pm \Phi = 0$. Content: a
+complex scalar $\phi$, a Dirac fermion (one right-mover $\psi_+$ and one left-mover $\psi_-$), and an
+auxiliary field. It is the reduction of the $4d\ \mathcal{N}=1$ chiral multiplet of Chapter~2, and it
+carries the ordinary superpotential $W(\Phi)$.
+\item \emph{Twisted-chiral} $\Sigma$, annihilated by the \emph{opposite} pair $\bar D_+ \Sigma = D_-
+\Sigma = 0$. It has the same field content as a chiral (a complex scalar, a Dirac fermion, an
+auxiliary) and the opposite constraint. It has no four-dimensional analog. It is indispensable
+because the field strength of a $\mathcal{N}=(2,2)$ vector, $\Sigma = \bar D_+ D_- V$, is twisted-chiral, and its
+holomorphic self-coupling is the \emph{twisted} superpotential $\widetilde W(\Sigma)$, developed in
+\S\ref{sec:V04-22data}.
+\item \emph{Vector} $V$, carrying the gauge field, a Dirac gaugino, and the auxiliary $D$-field. In
+two dimensions the gauge field has no propagating polarization, so the physical content of the vector
+sits in its twisted-chiral field strength $\Sigma$.
+\end{itemize}
+The two chiralities are the two constraints
+\begin{equation}
+\label{eq:V04-22constraints}
+  \text{chiral}: \ \bar D_\pm \Phi = 0, \qquad
+  \text{twisted-chiral}: \ \bar D_+ \Sigma = D_- \Sigma = 0, \qquad
+  \Sigma = \bar D_+ D_- V,
+\end{equation}
+the opposite pairing $\bar D_+, D_-$ marking the twisted sector. The $\mathcal{N}=(0,2)$ algebra has one barred
+right-moving derivative $\bar D_+$, and its three multiplets are graded by worldsheet chirality.
+\begin{itemize}
+\item \emph{Chiral} $\Phi$, annihilated by $\bar D_+$. Content: a complex scalar $\phi$ and a single
+right-moving Weyl fermion $\psi_+$, nothing left-moving.
+\item \emph{Fermi} $\Lambda$, the genuinely new object. Content: a single left-moving Weyl fermion
+$\lambda_-$ and \emph{no} propagating scalar. It is only constrained chiral, $\bar D_+ \Lambda = E$,
+with $E$ a holomorphic function of the chiral fields; $E = 0$ is a free Fermi multiplet, and a
+nonzero $E$ is one of the two pieces of $\mathcal{N}=(0,2)$ interaction data of \S\ref{sec:V04-ej}.
+\item \emph{Vector} $V$, carrying the gauge field and a left-moving gaugino.
+\end{itemize}
+The two chiral $\mathcal{N}=(0,2)$ constraints are
+\begin{equation}
+\label{eq:V04-02constraints}
+  \text{chiral}: \ \bar D_+ \Phi = 0, \qquad
+  \text{Fermi}: \ \bar D_+ \Lambda = E(\Phi),
+\end{equation}
+the Fermi only constrained chiral, its right-hand side $E$ the first piece of $\mathcal{N}=(0,2)$ interaction
+data. The Fermi multiplet is what makes two dimensions chiral: it supplies a left-moving fermion with
+no bosonic partner, so a generic $\mathcal{N}=(0,2)$ spectrum has a right-minus-left imbalance with no analog in
+four dimensions.
+
+\medskip\noindent\textbf{The $\mathcal{N}=(2,2)\to\mathcal{N}=(0,2)$ decomposition.}\enspace
+Every $\mathcal{N}=(2,2)$ multiplet is a sum of $\mathcal{N}=(0,2)$ multiplets, and their field content provides a direct first check.
+Count the content of a $\mathcal{N}=(2,2)$ chiral: one complex scalar (two real bosonic fields), one right-moving
+fermion, and one left-moving fermion, written $(\text{boson}, \text{right}, \text{left}) = (2,1,1)$.
+A $\mathcal{N}=(0,2)$ chiral has content $(2,1,0)$: the scalar and the right-mover, no left-mover. A $\mathcal{N}=(0,2)$
+Fermi has content $(0,0,1)$: the missing left-mover, nothing else. So
+\begin{equation}
+\label{eq:V04-decompchiral}
+\begin{aligned}
+  \mathcal{N}=(2,2)\ \text{chiral} &\;=\; \mathcal{N}=(0,2)\ \text{chiral} \;+\; \mathcal{N}=(0,2)\ \text{Fermi}, \\
+  (2,1,1) &= (2,1,0) + (0,0,1),
+\end{aligned}
+\end{equation}
+component by component. The Fermi is not optional in the decomposition: dropping it would leave the
+$\mathcal{N}=(2,2)$ chiral without its left-moving fermion, breaking the count. Likewise a $\mathcal{N}=(2,2)$ vector splits
+as
+\begin{equation}
+\label{eq:V04-decompvector}
+  \mathcal{N}=(2,2)\ \text{vector} \;=\; \mathcal{N}=(0,2)\ \text{vector} \;+\; \mathcal{N}=(0,2)\ \text{adjoint chiral},
+\end{equation}
+the $\mathcal{N}=(0,2)$ vector carrying the gauge field and the left-moving gaugino, the adjoint $\mathcal{N}=(0,2)$ chiral
+carrying the complex scalar and right-moving fermion. This is how any $\mathcal{N}=(2,2)$ theory is read as a
+$\mathcal{N}=(0,2)$ theory, and it is exactly why the anomaly cancellations of \S\ref{sec:V04-cext} are automatic
+for $\mathcal{N}=(2,2)$ theories: each $\mathcal{N}=(2,2)$ chiral brings a $\mathcal{N}=(0,2)$ chiral and a $\mathcal{N}=(0,2)$ Fermi in matched
+pairs, so their chiral contributions cancel term by term. Table~\ref{tab:V04-multiplets} collects the
+content.
+
+\begin{table}[ht]
+\centering
+\small
+\setlength{\tabcolsep}{7pt}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{@{}llccc@{}}
+\toprule
+supersymmetry & multiplet & complex scalar & right fermion $\psi_+$ & left fermion $\lambda_-$ \\
+\midrule
+$\mathcal{N}=(2,2)$ & chiral $\Phi$ & $1$ & $1$ & $1$ \\
+\midrule
+$\mathcal{N}=(2,2)$ & twisted-chiral $\Sigma$ & $1$ & $1$ & $1$ \\
+\midrule
+$\mathcal{N}=(2,2)$ & vector $V$ ($+\,A_\mu$) & $1$ & $1$ & $1$ \\
+\midrule
+$\mathcal{N}=(0,2)$ & chiral $\Phi$ & $1$ & $1$ & $0$ \\
+\midrule
+$\mathcal{N}=(0,2)$ & Fermi $\Lambda$ & $0$ & $0$ & $1$ \\
+\midrule
+$\mathcal{N}=(0,2)$ & vector $V$ & $0$ & $0$ & $1$ (gaugino) \\
+\bottomrule
+\end{tabular}
+\caption{The $2d$ multiplet content by worldsheet chirality. A $\mathcal{N}=(2,2)$ chiral $= \mathcal{N}=(0,2)$ chiral $+
+\mathcal{N}=(0,2)$ Fermi (the right-fermion goes with the scalar, the left-fermion is the Fermi); a $\mathcal{N}=(2,2)$
+vector $= \mathcal{N}=(0,2)$ vector $+ \mathcal{N}=(0,2)$ adjoint chiral, and it also carries the gauge field $A_\mu$, which
+has no propagating polarization in $2d$. The twisted-chiral $\Sigma$ is the gauge-invariant field
+strength of the $\mathcal{N}=(2,2)$ vector: same field content as a chiral, opposite constraint $\bar D_+ \Sigma
+= D_- \Sigma = 0$, and it carries the complexified Fayet--Iliopoulos and theta parameter $t = r -
+i\theta$ in its twisted superpotential.}
+\label{tab:V04-multiplets}
+\end{table}
+
+\begin{keybox}{Common misconception: $\mathcal{N}=(0,2)$ is ``the $\mathcal{N}=2$ of two dimensions''}
+The pair $\mathcal{N}=(0,2)$ names \emph{two} supercharges, not four. Reading it as ``$\mathcal{N}=2$'' by analogy
+with four dimensions, and so expecting four supercharges, confuses it with $\mathcal{N}=(2,2)$, which is the
+genuine four-supercharge algebra. The two indices are the left-moving and right-moving counts, so
+$\mathcal{N}=(0,2)$ is two right-movers and zero left-movers; the total is $p + q = 2$. Likewise $(4,4)$, with
+eight supercharges, is a different and larger algebra, outside this chapter. The label counts the two
+chiralities separately precisely because $2d$ supersymmetry is graded by worldsheet chirality.
+\end{keybox}
+
+\bigskip
+\begin{center}
+\rule{0.4\textwidth}{0.4pt}\\[3pt]
+{\large\textsf{\textbf{Part I.\enspace The $\mathcal{N}=(2,2)$ world}}}\\[2pt]
+\rule{0.4\textwidth}{0.4pt}
+\end{center}
+\medskip
+
+\noindent The next three sections build $\mathcal{N}=(2,2)$ dynamics as one coherent world: its two holomorphic
+sectors and rings (\S\ref{sec:V04-22data}), the gauged linear sigma model that turns those data into
+Calabi--Yau geometry (\S\ref{sec:V04-glsm}), and the two topological twists with mirror symmetry that
+compute the two rings and exchange them (\S\ref{sec:V04-twist}). All of it is $\mathcal{N}=(2,2)$-specific; the
+$\mathcal{N}=(0,2)$ world of Part~II keeps only the pieces that survive discarding two supercharges.
+
+\section{The \texorpdfstring{$\mathcal{N}=(2,2)$}{N=(2,2)} holomorphic sectors and their rings}
+\label{sec:V04-22data}
+
+A $4d\ \mathcal{N}=1$ theory has one holomorphic self-coupling, the superpotential. A $2d\ \mathcal{N}=(2,2)$
+theory has two, and understanding why is the first genuinely two-dimensional lesson. The reason is
+the twisted-chiral multiplet: because the two right-moving and two left-moving supercharges combine in
+two inequivalent ways, there are two kinds of holomorphic constraint a multiplet can satisfy, and each
+supports its own superspace integral.
+
+\medskip\noindent\textbf{Two holomorphic sectors.}\enspace
+A chiral field $\Phi$ obeys $\bar D_\pm \Phi = 0$ and couples through the ordinary superpotential, a
+holomorphic function integrated over half of superspace,
+\begin{equation}
+\label{eq:V04-Wordinary}
+  W(\Phi), \qquad \int d^2\theta\; W(\Phi) + \text{c.c.},
+\end{equation}
+exactly as in four dimensions. A twisted-chiral field $\Sigma$ obeys the opposite constraint $\bar
+D_+ \Sigma = D_- \Sigma = 0$ and couples through the \emph{twisted} superpotential, a holomorphic
+function integrated over the \emph{other} half of superspace,
+\begin{equation}
+\label{eq:V04-Wtwisted}
+  \widetilde W(\Sigma), \qquad \int d\theta^+ d\bar\theta^-\; \widetilde W(\Sigma) + \text{c.c.}
+\end{equation}
+The two constraints and the two measures are genuinely separate data. Holding $W$ and $\widetilde W$
+apart is the whole reason for the twisted-chiral distinction: a $\mathcal{N}=(2,2)$ gauge theory carries
+\emph{both} an ordinary superpotential for its matter and a twisted superpotential for its field
+strength, and they never mix.
+
+\medskip\noindent\textbf{FI and theta as twisted-chiral data.}\enspace
+Here is the canonical use of the twisted sector. The field strength of a $\mathcal{N}=(2,2)$ vector is the
+twisted-chiral $\Sigma = \bar D_+ D_- V$, and its lowest allowed self-coupling is the \emph{linear}
+twisted superpotential
+\begin{equation}
+\label{eq:V04-twistedt}
+  \widetilde W(\Sigma) \;=\; t\,\Sigma, \qquad t \;=\; r - i\,\theta.
+\end{equation}
+The single coefficient $t$ packages two real parameters. Expanding $\int d\theta^+ d\bar\theta^-\,
+t\,\Sigma$ into components, the real part gives $r\,D$ (the Fayet--Iliopoulos coupling to the auxiliary
+$D$-field), the imaginary part $\theta$ times the field strength,
+\begin{equation}
+\label{eq:V04-tsplit}
+  r \;=\; \mathrm{Re}\,t \quad(\text{FI}), \qquad \theta \;=\; -\mathrm{Im}\,t \quad(\text{theta}).
+\end{equation}
+So the FI parameter and theta angle are the coefficient of the lowest twisted superpotential, and $t$
+is the Kähler modulus labelling the chambers of the gauged linear sigma model in \S\ref{sec:V04-glsm}.
+Because the field strength is twisted-chiral, its parameters sit in $\widetilde W$, not $W$.
+
+\medskip\noindent\textbf{Two rings.}\enspace
+The two holomorphic sectors have two chiral rings, computed with the two nilpotent supercharges. The
+\emph{chiral ring} is the cohomology of the chiral supercharge, the gauge-invariant chiral operators
+modulo the F-term relations $\partial W = 0$; the B-twist of \S\ref{sec:V04-twist} computes it, and for
+a Landau--Ginzburg model $W(\Phi)$ it is the Jacobi ring
+\begin{equation}
+\label{eq:V04-jacobiring}
+  \mathcal{R}_B \;=\; \mathbb{C}[\Phi_i]\,/\,\big(\partial_i W\big).
+\end{equation}
+The \emph{twisted-chiral ring} is the cohomology of the other supercharge; the A-twist computes it, and
+for a gauge theory it is the quantum-cohomology ring generated by $\Sigma$, worked for $\mathbb{CP}^{N-1}$
+in \S\ref{sec:V04-glsm}. Mirror symmetry exchanges the two rings, swapping $W$ with $\widetilde W$ and
+complex-structure with Kähler data. That one theory carries both rings, computed by two twists and
+swapped by mirror symmetry, is the structural heart of $2d\ \mathcal{N}=(2,2)$ physics.
+
+\medskip\noindent\textbf{A worked chiral ring.}\enspace
+The chiral ring is concrete, so it is worth computing once. Take the $A_2$ Landau--Ginzburg model, one
+chiral field $\Phi$ with superpotential $W = \Phi^3$. The Jacobi ring \eqref{eq:V04-jacobiring} is
+$\mathbb{C}[\Phi]/(\partial_\Phi W)$ with $\partial_\Phi W = 3\Phi^2$, so
+\begin{equation}
+\label{eq:V04-A2ring}
+  \mathcal{R}_B \;=\; \mathbb{C}[\Phi]\,/\,(\Phi^2) \;=\; \{1,\ \Phi\},
+\end{equation}
+a two-dimensional ring with basis the identity and $\Phi$ (the field $\Phi^2$ is set to zero by the
+F-term relation). Its dimension counts the ground states, two, and its grading by the R-charge
+$R(\Phi) = 1/3$ reproduces the two chiral primaries of the $A_2$ minimal model. For the general
+$A_{k+1}$ model $W = \Phi^{k+2}$ the Jacobi ring is
+\begin{equation}
+\label{eq:V04-Akring}
+  \mathcal{R}_B \;=\; \mathbb{C}[\Phi]\,/\,(\Phi^{k+1}) \;=\; \{1, \Phi, \dots, \Phi^k\},
+  \qquad \dim \mathcal{R}_B \;=\; k+1,
+\end{equation}
+the $k+1$ chiral primaries. This is the ring the B-twist computes, and its central charge
+\begin{equation}
+\label{eq:V04-Akchat}
+  \hat c \;=\; 1 - 2R(\Phi) \;=\; \frac{k}{k+2}
+\end{equation}
+is exactly the $\hat c$ that reappears in the $c$-extremization of the same model in
+\S\ref{sec:V04-cext}, where $c_R = 3\hat c = 3k/(k+2)$. The two computations (the Jacobi ring here,
+the anomaly trace there) are two views of one fixed point, and their agreement is a check the reader
+can run by hand.
+
+\begin{keybox}{Common misconception: a $\mathcal{N}=(2,2)$ theory has one superpotential}
+Carrying the four-dimensional picture wholesale into two dimensions, one expects a single holomorphic
+superpotential. A $\mathcal{N}=(2,2)$ theory carries \emph{two} holomorphic data: the ordinary superpotential
+$W(\Phi)$ for chiral fields, integrated over $\int d^2\theta$, and the twisted superpotential
+$\widetilde W(\Sigma)$ for twisted-chiral fields, integrated over $\int d\theta^+ d\bar\theta^-$. They
+are constrained independently and never mix. The Fayet--Iliopoulos and theta parameters are
+twisted-chiral data, the coefficient $t = r - i\theta$ of the linear $\widetilde W = t\,\Sigma$; they
+do \emph{not} live in the ordinary superpotential. Correspondingly there are two rings (chiral and
+twisted-chiral), computed by the B- and A-twists and exchanged by mirror symmetry.
+\end{keybox}
+
+\section[The GLSM, from CP\texorpdfstring{$^{N-1}$}{N-1} to the quintic]{The gauged linear sigma model, from CP\texorpdfstring{$^{N-1}$}{N-1} to the quintic}
+\label{sec:V04-glsm}
+
+The workhorse construction of $2d\ \mathcal{N}=(2,2)$ theories is the gauged linear sigma model. It is an abelian
+(or product-unitary) gauge theory whose low-energy physics computes geometry: in one regime it is a
+nonlinear sigma model on a Calabi--Yau, in another a Landau--Ginzburg orbifold, and the quantum
+cohomology of a projective target falls out of a single one-loop calculation on its Coulomb branch.
+We lead with the simplest such calculation, $\mathbb{CP}^{N-1}$, because it teaches twisted-chiral
+fields, the FI/theta parameter, quantum cohomology, the vacuum count, and the A-model at once; then
+the quintic as the flagship Calabi--Yau.
+
+\medskip\noindent\textbf{The construction.}\enspace
+A $\mathcal{N}=(2,2)$ gauged linear sigma model is a $U(1)^k$ (or $\prod_i U(N_i)$) gauge theory with chiral
+matter of integer charges $Q_i^a$, an FI/theta parameter $t_a = r_a - i\theta_a$ for each gauge
+factor, and a gauge-invariant superpotential $W$. Its bosonic potential has two pieces. The D-term
+sets the moment map of the gauge action equal to the FI parameter,
+\begin{equation}
+\label{eq:V04-dterm}
+  D_a \;=\; \sum_i Q^a_i\,|\phi_i|^2 \;-\; r_a \;=\; 0,
+\end{equation}
+one equation per gauge factor, and the F-terms impose $\partial W / \partial \phi_i = 0$. The charge
+matrix $Q^a_i$ is the same integer data a toric variety is built from on the geometry side, and the
+low-energy physics depends on the sign chamber of the FI parameters.
+
+\subsection*{Worked instance: CP\texorpdfstring{$^{N-1}$}{N-1} quantum cohomology from the effective twisted superpotential}
+
+Take the simplest gauged linear sigma model with no superpotential: one $U(1)$ with $N$ chiral fields
+$\phi_1, \dots, \phi_N$ of charge $+1$, and FI/theta parameter $t = r - i\theta$. In the $r \gg 0$
+chamber the D-term $\sum_i |\phi_i|^2 = r$ modulo the $U(1)$ phase is the projective space
+$\mathbb{CP}^{N-1}$, and the theory flows to the sigma model on it. Classically the cohomology ring
+of $\mathbb{CP}^{N-1}$ is
+\begin{equation}
+\label{eq:V04-cpnclassical}
+  H^*(\mathbb{CP}^{N-1}) \;=\; \mathbb{C}[x]\,/\,(x^N), \qquad x^N \;=\; 0,
+\end{equation}
+with $x$ the hyperplane class, $x^N = 0$ because $\mathbb{CP}^{N-1}$ has complex dimension $N-1$. The
+gauge theory computes the \emph{quantum} correction, and the computation is one loop on the Coulomb
+branch, where the twisted-chiral field strength $\Sigma$ takes a large value.
+
+Give $\Sigma$ a large expectation value. The coupling of a charged chiral to $\Sigma$ is a
+\emph{twisted mass},
+\begin{equation}
+\label{eq:V04-twistedmass}
+  m_i \;=\; Q_i\,\Sigma \;=\; \Sigma \quad (\text{charge } +1),
+\end{equation}
+so each of the $N$ fields gets mass $\Sigma$ and can be integrated out at large $\Sigma$. This
+generates a one-loop contribution to the effective twisted superpotential (a massive charged field runs
+in a loop and shifts the holomorphic coupling, as in four dimensions); the one-loop integral of a
+single field of twisted mass $\Sigma$ is
+\begin{equation}
+\label{eq:V04-oneloop}
+  \delta\widetilde W_{\mathrm{eff}} \;=\; -\,\Sigma\big(\log\Sigma - 1\big),
+\end{equation}
+the standard $\Sigma\log\Sigma$ running of a $2d$ twisted mass, in units of the
+renormalization scale. We use this one-loop result as input; the calculation below differentiates
+it and does not evaluate the determinant or independently fix its sign. Summing the $N$ identical
+contributions and adding the classical FI term $-t\,\Sigma$ gives
+\begin{equation}
+\label{eq:V04-cpnWeff}
+  \widetilde W_{\mathrm{eff}}(\Sigma) \;=\; -\,t\,\Sigma \;-\; N\,\Sigma\big(\log\Sigma - 1\big),
+\end{equation}
+the second term the sum of the $N$ one-loop contributions (one per charged chiral). The Coulomb-branch
+vacua are the critical points of $\widetilde W_{\mathrm{eff}}$. Differentiating, the $\Sigma\cdot
+(1/\Sigma)$ piece of $\partial_\Sigma[\Sigma(\log\Sigma - 1)]$ cancels against the $-1$, leaving
+\begin{equation}
+\label{eq:V04-cpnvacuum}
+  \frac{\partial \widetilde W_{\mathrm{eff}}}{\partial \Sigma} \;=\; -\,t \;-\; N\,\log\Sigma \;=\; 0
+  \quad\Longrightarrow\quad \log\Sigma = -\frac{t}{N} \quad\Longrightarrow\quad
+  \Sigma^N \;=\; e^{-t} \;=:\; q.
+\end{equation}
+The vacuum equation is $\Sigma^N = q$ with $q = e^{-t}$ the instanton (Kähler) parameter, and it has
+$N$ solutions, the $N$ Nth roots of $q$: the theory has $N$ isolated massive vacua on the Coulomb
+branch. Reading \eqref{eq:V04-cpnvacuum} as a ring relation, the twisted-chiral ring generated by
+$\Sigma$ is
+\begin{equation}
+\label{eq:V04-cpnQC}
+  \mathcal{R}_A\big(\mathbb{CP}^{N-1}\big) \;=\; \mathbb{C}[\Sigma]\,/\,\big(\Sigma^N - q\big),
+\end{equation}
+the \emph{quantum cohomology} of $\mathbb{CP}^{N-1}$: the classical ring \eqref{eq:V04-cpnclassical}
+with $x^N = 0$ deformed to $x^N = q$, the worldsheet instanton lifting the top power of the hyperplane
+class from zero to $q$. As $q \to 0$ ($r \to +\infty$) it degenerates to the classical cohomology, of
+dimension $N$ either way, matching $\dim H^*(\mathbb{CP}^{N-1}) = N$. One calculation has delivered the
+twisted-chiral $\Sigma$, the parameter $t$ that sets $q$, the quantum cohomology ring, the vacuum count
+$N$, and the A-model data, all from one effective twisted superpotential.
+
+The smallest case makes the numbers concrete. For $N = 2$, the sigma model on $\mathbb{P}^1$, the
+vacuum equation \eqref{eq:V04-cpnvacuum} is $\Sigma^2 = e^{-t} = q$, so the two vacua sit at
+\begin{equation}
+\label{eq:V04-p1vacua}
+  \Sigma \;=\; \pm\, q^{1/2}, \qquad \mathcal{R}_A(\mathbb{P}^1) \;=\; \mathbb{C}[x]\,/\,(x^2 - q).
+\end{equation}
+The classical $H^*(\mathbb{P}^1) = \mathbb{C}[x]/(x^2)$ has $x^2 = 0$; the instanton correction lifts it
+to $x^2 = q$, the degree-one rational curve contributing $q = e^{-t}$. The two massive vacua are the two
+supersymmetric ground states, the Witten index
+\begin{equation}
+\label{eq:V04-p1index}
+  \mathrm{Tr}(-1)^F \;=\; 2 \;=\; \chi(\mathbb{P}^1),
+\end{equation}
+the Euler characteristic, and the ring has dimension two, matching $\dim H^*(\mathbb{P}^1) = 2$. This is
+the vacuum ring and index of $\mathbb{P}^1$ from the imported effective potential, also described
+by the A-twist of \S\ref{sec:V04-twist}.
+
+\begin{keybox}{Common misconception: the effective twisted superpotential sign is $+N\Sigma(\log\Sigma-1)$}
+The one-loop term in \eqref{eq:V04-cpnWeff} carries a \emph{minus} sign, $-N\Sigma(\log\Sigma - 1)$.
+This sign is not a convention one is free to flip: it is fixed by the requirement that the vacuum
+equation give $\Sigma^N = e^{-t} = q$ with $q$ the instanton factor. The opposite sign
+$+N\Sigma(\log\Sigma - 1)$ would give $\Sigma^N = e^{+t}$, inconsistent both with the instanton weight
+$q = e^{-t}$ and with the Hori--Vafa mirror of \S\ref{sec:V04-twist}. The minus sign therefore agrees with both the instanton weight and the mirror vacuum equation.
+\end{keybox}
+
+\medskip\noindent\textbf{The two phases and one RG story.}\enspace
+Now add a superpotential and let the target be Calabi--Yau, so the gauged linear sigma model flows to
+a conformal field theory. The low-energy physics depends on the FI chamber, and the two chambers
+realize two very different-looking descriptions of the \emph{same} infrared theory. For $r \gg 0$ the
+D-term forces some positively-charged field nonzero, the origin is excluded, and setting the D-term to
+$r$ and dividing by the gauge group is the symplectic reduction
+\begin{equation}
+\label{eq:V04-gitquotient}
+  X_r \;=\; \big\{\,\phi : \textstyle\sum_i Q^a_i |\phi_i|^2 = r_a\,\big\}\big/ \prod_a U(1)_a,
+\end{equation}
+equivalently the geometric-invariant-theory (GIT) quotient, a toric variety whose fan is read from
+the charge matrix. The F-terms of $W$ then cut a hypersurface (or complete intersection) inside
+$X_r$: this is the \emph{geometric} phase, a nonlinear sigma model on a Calabi--Yau. For $r \ll 0$
+the same D-term forces a negatively-charged field nonzero instead, Higgsing the gauge group to a
+finite subgroup and leaving the remaining fields as a Landau--Ginzburg orbifold with superpotential
+$W$: the \emph{Landau--Ginzburg} phase.
+
+The sign of $r$ gives the classical chambers, but the relation between them depends on the complex parameter $t$.
+The FI and theta parameters
+complexify into $t = r - i\theta$, ranging over a cylinder, the \emph{quantum Kähler moduli space}
+whose two ends are the classical chambers. That moduli space carries a \emph{discriminant locus}, the
+codimension-one set where the theory becomes singular (a noncompact Coulomb branch opens and a new
+massless state appears); it is one point for one-parameter models but a genuine subvariety in general.
+The gauged linear sigma model therefore connects the geometric and Landau--Ginzburg limits within a
+family of infrared superconformal theories. A path that avoids the discriminant can connect the two
+limits without encountering a singular theory. The classical $r$-axis alone does not establish that
+path. The full analysis of the secondary fan and analytic continuation belongs to Volume~IV; the
+quintic shows how the limiting descriptions arise (Figure~\ref{fig:V04-phases}).
+
+The discriminant identifies where this continuation can fail. On the Coulomb branch (large
+$\Sigma$) the effective twisted superpotential of a Calabi--Yau gauged linear sigma model generically
+has no critical point at finite $\Sigma$: the D-term lifts it. At a special $t$ on the discriminant a
+would-be massive vacuum becomes massless, a critical point runs off to $\Sigma \to \infty$, and a new
+massless degree of freedom appears in the infrared. That is the singular locus: not a thermodynamic
+phase boundary but a point where the low-energy theory degenerates because a massless state (a
+noncompact Coulomb branch) appears. A generic theta angle steers the straight-line path in $t$ around
+it, so the two descriptions are connected by a path along which the theory never degenerates. This is
+``no phase transition'': the connection runs through the quantum moduli space, avoiding the
+discriminant, a statement about where the theory is singular, not about the sign of classical $r$.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[>=stealth]
+  \draw[->,thick] (-5.2,0) -- (5.2,0) node[right] {$r$};
+  \filldraw (0,0) circle (2.4pt);
+  \node[align=center,above=7pt] at (0,0) {\small discriminant point\\[-1pt] \small ($r=0$, tuned $\theta$)};
+  \node[align=center] at (2.9,-0.8) {\small geometric (CY) phase:\\[-1pt] \small NLSM on $X$, \ $r\gg0$};
+  \node[align=center] at (-2.9,-0.8) {\small Landau--Ginzburg\\[-1pt] \small orbifold phase, \ $r\ll0$};
+  \draw[->,thick,RoyalBlue] (3.3,0.85) to[out=120,in=60] (-3.3,0.85);
+  \node[RoyalBlue] at (0,3.0) {\small one GLSM, connected SCFT family};
+\end{tikzpicture}
+\caption{The two phases of a Calabi--Yau gauged linear sigma model as the two ends of the quantum
+Kähler moduli space, the $t = r - i\theta$ cylinder. For $r \gg 0$ the theory is a nonlinear sigma
+model on the Calabi--Yau $X$; for $r \ll 0$ it is a Landau--Ginzburg orbifold. These are two
+limiting regimes of one gauged linear sigma model within a connected family of infrared theories.
+The classical $r = 0$ chamber wall contains a quantum discriminant point (drawn schematically at
+the origin; its location depends on conventions), where a noncompact Coulomb branch opens and a massless
+state appears); a generic theta angle steers the path around it, but the smoothness of the
+interpolation is a statement about the quantum moduli space, not the classical $r$-axis.}
+\label{fig:V04-phases}
+\end{figure}
+
+The Calabi--Yau condition on the geometric phase is a condition on the charges. The axial R-symmetry
+$U(1)_A$ is non-anomalous, equivalently the target has vanishing first Chern class, precisely when
+\begin{equation}
+\label{eq:V04-quinticCY}
+  \sum_i Q_i^a \;=\; 0
+\end{equation}
+for each gauge factor. When \eqref{eq:V04-quinticCY} fails the sigma model still exists, but the FI
+parameter runs (the target is Fano or of general type) and it is not the conformal phase this section
+exemplifies.
+
+\subsection*{Worked instance: the quintic}
+
+The canonical Calabi--Yau example is the quintic. Take $U(1)$ with five chiral fields $\phi_1, \dots,
+\phi_5$ of charge $+1$ and one field $P$ of charge $-5$, with superpotential
+\begin{equation}
+\label{eq:V04-quinticW}
+  W \;=\; P\,G_5(\phi),
+\end{equation}
+$G_5$ a generic degree-five homogeneous polynomial in the five $\phi_i$. The Calabi--Yau condition
+\eqref{eq:V04-quinticCY} holds,
+\begin{equation}
+\label{eq:V04-quintic}
+  \sum_i Q_i^a \;=\; 5\cdot(+1) + (-5) \;=\; 0,
+\end{equation}
+so $U(1)_A$ is non-anomalous and the theory flows to a conformal fixed point. Now read the two
+chambers. In the $r \gg 0$ chamber the D-term is $\sum_i |\phi_i|^2 - 5|P|^2 = r > 0$, and the F-terms
+read
+\begin{equation}
+\label{eq:V04-quinticFterms}
+  \frac{\partial W}{\partial P} = G_5(\phi) = 0, \qquad
+  \frac{\partial W}{\partial \phi_i} = P\,\partial_i G_5 = 0 \ \Rightarrow\ P = 0
+\end{equation}
+($G_5$ generic). With $P = 0$ the D-term reduces to $\sum_i |\phi_i|^2 = r$ modulo the $U(1)$ phase,
+the projective space
+\begin{equation}
+\label{eq:V04-P4}
+  \{\,\textstyle\sum_i |\phi_i|^2 = r\,\}\big/ U(1) \;=\; \mathbb{P}^4, \qquad
+  \dim_{\mathbb{C}} \mathbb{P}^4 \;=\; 5 - 1 \;=\; 4,
+\end{equation}
+and the F-term $G_5 = 0$ cuts a degree-five hypersurface inside $\mathbb{P}^4$, of complex dimension
+\begin{equation}
+\label{eq:V04-quinticdim}
+  \dim_{\mathbb{C}}\{G_5 = 0\} \;=\; 4 - 1 \;=\; 3,
+\end{equation}
+the quintic Calabi--Yau threefold, with central charge $\hat c = \dim_{\mathbb{C}} X = 3$. The
+construction is the GIT quotient \eqref{eq:V04-P4} \emph{and then} the F-term cut, not the naive
+vanishing locus of $W$ among all six fields: one equation in six variables would give the wrong
+dimension. Getting the two steps in the right order is the working discipline of the geometric phase.
+
+In the $r \ll 0$ chamber the D-term $\sum_i |\phi_i|^2 - 5|P|^2 = r < 0$ can only be solved with $P
+\neq 0$, at $|P|^2 = -r/5$. A nonzero $P$ Higgses the gauge group down to the stabilizer of a
+charge-$-5$ field,
+\begin{equation}
+\label{eq:V04-Z5}
+  U(1) \;\longrightarrow\; \mathbb{Z}_5,
+\end{equation}
+the fifth roots of unity. The five $\phi_i$ are then a Landau--Ginzburg model with superpotential $W
+= G_5(\phi)$ (with $P$ at its VEV) orbifolded by this $\mathbb{Z}_5$. Its central charge is read from
+the R-charges, fixed by quasi-homogeneity of $W$: for $W$ to be a good superpotential its superspace
+integral must be neutral, so $W$ carries R-charge one; since $W = G_5$ is degree five and homogeneous,
+each field carries R-charge $q_i$ with $5\,q_i = 1$, that is $q_i = 1/d = 1/5$ for a degree-$d$
+superpotential. A single Landau--Ginzburg field of R-charge $q$ contributes $1 - 2q$ to the central
+charge (the standard $\mathcal{N}=2$ minimal-model formula: a free chiral has $q = 0$ and $\hat c = 1$,
+and the superpotential lowers it), so the Landau--Ginzburg central charge is the sum
+\begin{equation}
+\label{eq:V04-lgchat}
+  \hat c \;=\; \sum_i (1 - 2 q_i).
+\end{equation}
+For the quintic, five fields each with $q_i = 1/5$,
+\begin{equation}
+\label{eq:V04-quinticlgchat}
+  \hat c \;=\; 5\left(1 - \tfrac{2}{5}\right) \;=\; 5\cdot\tfrac{3}{5} \;=\; 3,
+\end{equation}
+exactly the geometric $\hat c = 3$. The two phases share their central charge, as they must if they
+are two regimes of one renormalization-group flow. The general pattern is transparent from
+\eqref{eq:V04-lgchat}: a degree-$d$ polynomial in $d$ fields gives
+\begin{equation}
+\label{eq:V04-lgchatgen}
+  \hat c \;=\; d\left(1 - \frac{2}{d}\right) \;=\; d - 2,
+\end{equation}
+which is $\dim_{\mathbb{C}}$ of the degree-$d$ hypersurface in $\mathbb{P}^{d-1}$, a Calabi--Yau
+$(d{-}2)$-fold. The same gauged linear sigma model, with $d$ charge-$+1$ fields and one charge-$-d$
+field, produces each member,
+\begin{equation}
+\label{eq:V04-cytable}
+  d = 3: \ \hat c = 1\ (\text{elliptic curve}), \qquad
+  d = 4: \ \hat c = 2\ (\text{K3}), \qquad
+  d = 5: \ \hat c = 3\ (\text{quintic}),
+\end{equation}
+the charge sum $d\cdot(+1) + (-d) = 0$ ensuring the Calabi--Yau condition in every case, and the
+Landau--Ginzburg $\hat c$ matching the geometric dimension throughout.
+
+\begin{keybox}{Common misconception: the two phases are different theories}
+The geometric ($r \gg 0$) and Landau--Ginzburg ($r \ll 0$) phases are limiting regimes of one
+gauged linear sigma model within a connected family of infrared theories in the Calabi--Yau case. The geometric phase is the GIT (symplectic) quotient $\{\sum_i Q^a_i
+|\phi_i|^2 = r_a\}/\text{gauge}$ (a toric variety), further cut by the F-terms of $W$, \emph{not} the
+naive vanishing locus of $W$ alone (which would give the wrong dimension). The interpolation between
+the two ends is smooth in the \emph{quantum Kähler moduli space} (the $t = r - i\theta$ cylinder),
+away from its discriminant locus (where a noncompact Coulomb branch opens and a massless state
+appears); do not read the classical $r$-axis by itself as proving a globally smooth interpolation. And
+the phases exist for any FI chamber: $\sum_i Q_i^a = 0$ is the Calabi--Yau, conformal, anomaly-free
+condition of the intended example, not a prerequisite for a phase to exist.
+\end{keybox}
+
+\section{The A and B topological twists and mirror symmetry}
+\label{sec:V04-twist}
+
+A $\mathcal{N}=(2,2)$ theory admits two inequivalent topological twists, and they compute the two rings of
+\S\ref{sec:V04-22data}. This is $\mathcal{N}=(2,2)$-specific technology, placed here immediately after the gauged
+linear sigma model whose rings it computes, not among the shared tools of Part~III. The twist mixes the
+Lorentz rotation with an R-symmetry, turning one supercharge into a scalar nilpotent operator whose
+cohomology is the topological ring. Which R-symmetry is used distinguishes the two models, the $U(1)_V$
+versus $U(1)_A$ distinction of \S\ref{sec:V04-kinematics}.
+
+\medskip\noindent\textbf{The A-twist: quantum cohomology.}\enspace
+The A-twist uses the \emph{vector} R-symmetry $U(1)_V$. The A-model localizes on holomorphic maps to
+the target (the worldsheet instantons) and computes the quantum Kähler data: Gromov--Witten invariants
+and the quantum-cohomology ring. For $\mathbb{CP}^{N-1}$ it is exactly the ring of \S\ref{sec:V04-glsm},
+\begin{equation}
+\label{eq:V04-ARing}
+  \mathcal{R}_A\big(\mathbb{CP}^{N-1}\big) \;=\; \mathbb{C}[x]\,/\,\big(x^N - q\big), \qquad q =
+  e^{-t},
+\end{equation}
+the classical $x^N = 0$ deformed to $x^N = q$ by instantons. The A-twist is the twisted-chiral ring at
+work, and because $U(1)_V$ is non-anomalous for a broad class of sigma models it exists
+\emph{generally}: it does \emph{not} require a Calabi--Yau target. One can A-twist a Fano target and
+get sensible quantum cohomology.
+
+\medskip\noindent\textbf{The B-twist: the Jacobi ring.}\enspace
+The B-twist uses the \emph{axial} R-symmetry $U(1)_A$. The B-model localizes on constant maps and
+computes the classical complex-structure data (periods and variations of Hodge structure), an
+instanton-free holomorphic answer, the chiral ring of \S\ref{sec:V04-22data}. For a Landau--Ginzburg
+model $W(\Phi)$ it is the Jacobi ring
+\begin{equation}
+\label{eq:V04-BRing}
+  \mathcal{R}_B \;=\; \mathbb{C}[\Phi_i]\,/\,\big(\partial_i W\big),
+\end{equation}
+the F-term relations of $W$ as a quotient. But $U(1)_A$ is anomalous in general: its anomaly is
+controlled by the first Chern class, so the B-twist requires
+\begin{equation}
+\label{eq:V04-btwistCY}
+  c_1(TX) \;=\; 0,
+\end{equation}
+the Calabi--Yau condition. For a gauged linear sigma model this is the charge condition $\sum_i Q_i =
+0$ of \eqref{eq:V04-quinticCY}, because the $U(1)_A$ anomaly is proportional to the sum of the gauge
+charges,
+\begin{equation}
+\label{eq:V04-U1Aanomaly}
+  \text{$U(1)_A$ anomaly} \;\propto\; \sum_i Q_i \;\propto\; c_1(TX).
+\end{equation}
+This gating is asymmetric,
+\begin{equation}
+\label{eq:V04-twistgate}
+  (+1)^5, -5: \ \textstyle\sum_i Q_i = 0 \ (\text{B-twist } \checkmark), \qquad
+  (+1)^5, -4: \ \textstyle\sum_i Q_i = 1 \neq 0 \ (\text{no B-twist}),
+\end{equation}
+the non-Calabi--Yau assignment $(+1)^5, -4$ having anomalous $U(1)_A$, yet it still admits the A-twist
+because $U(1)_V$ is non-anomalous regardless. The A-twist is not gated by the Calabi--Yau condition;
+the B-twist is.
+
+\subsection*{Mirror symmetry and the Hori--Vafa construction}
+
+Mirror symmetry is a duality between two full $\mathcal{N}=(2,2)$ theories, not a property of their twists. A
+$\mathcal{N}=(2,2)$ sigma model on $X$ is physically equivalent, as an untwisted theory, to a $\mathcal{N}=(2,2)$ theory on a
+mirror $\hat X$; for a gauged linear sigma model the mirror is the Hori--Vafa dual Landau--Ginzburg /
+Toda theory, and needs no twist. The construction is at field level: dualize each charged chiral
+$\Phi_i$ to a periodic twisted-chiral $Y_i$, real part $|\phi_i|^2$, shift symmetry the phase of
+$\Phi_i$. The dual is a Landau--Ginzburg model of the $Y_i$ with mirror twisted superpotential
+\begin{equation}
+\label{eq:V04-hvmirror}
+  \widetilde W(Y) \;=\; \sum_i e^{-Y_i} \;+\; \sum_a \Sigma_a\Big(\sum_i Q^a_i\, Y_i - t_a\Big),
+\end{equation}
+the $\Sigma_a$ enforcing the charge constraints $\sum_i Q^a_i Y_i = t_a$. For the $\mathbb{P}^{N-1}$
+sigma model (one $U(1)$, $N$ fields of charge $+1$) the mirror is
+\begin{equation}
+\label{eq:V04-hvcpn}
+  \widetilde W \;=\; \sum_{i=1}^{N} e^{-Y_i}, \qquad \sum_{i=1}^{N} Y_i = t,
+\end{equation}
+whose $N$ critical points $e^{-Y_i} = e^{-t/N}$ reproduce the $N$ ring generators, recovering the
+quantum cohomology
+\begin{equation}
+\label{eq:V04-hvring}
+  \mathbb{C}[x]\,/\,(x^N - e^{-t})
+\end{equation}
+of $\mathbb{P}^{N-1}$ from the \emph{mirror} side, matching \eqref{eq:V04-ARing}. The Kähler parameter
+$t$ of $X$ becomes the complex-structure parameter of the mirror: the same $t$ cylinder carries the
+mirror map.
+
+The twists are how the duality is most sharply \emph{used}. In the protected topological sector the
+A-twist of $X$ and the B-twist of $\hat X$ compute the same correlators, so mirror symmetry exchanges
+the two models,
+\begin{equation}
+\label{eq:V04-mirror}
+  A\text{-model}(X) \;\cong\; B\text{-model}(\hat X),
+\end{equation}
+trading the quantum Kähler data of $X$ for the classical complex-structure data of $\hat X$, and so
+$\mathcal{R}_A(X)$ for $\mathcal{R}_B(\hat X)$. The full topological-correlator machinery (Frobenius /
+quantum-cohomology structure, variation of Hodge structure) and the mirror theorem are developed in
+Volume~IV; here we construct the untwisted Hori--Vafa mirror, name the two twists, tie them to
+the two rings, and gate the B-twist by the Calabi--Yau condition.
+
+\bigskip
+\begin{center}
+\rule{0.4\textwidth}{0.4pt}\\[3pt]
+{\large\textsf{\textbf{Part II.\enspace The $\mathcal{N}=(0,2)$ world}}}\\[2pt]
+\rule{0.4\textwidth}{0.4pt}
+\end{center}
+\medskip
+
+\noindent The next four sections build $\mathcal{N}=(0,2)$ dynamics as the second coherent world. Discarding the
+two left-moving supercharges of $\mathcal{N}=(2,2)$ frees the left-moving fermions from their partners, and the
+consequences run through the whole part: two independent holomorphic data $(E, J)$ per Fermi and a
+scalar potential built from them (\S\ref{sec:V04-ej}); a holomorphic bundle over the target, seen
+sharply as a gauged $\mathcal{N}=(2,2)\to\mathcal{N}=(0,2)$ deformation (\S\ref{sec:V04-bundles}); a gauge anomaly that must
+cancel, a gravitational anomaly that only matches, and the $c$-extremization principle
+(\S\ref{sec:V04-cext}); and an order-three triality (\S\ref{sec:V04-triality}).
+
+\section[\texorpdfstring{$\mathcal{N}=(0,2)$}{N=(0,2)} Fermi multiplets and the E/J data]{\texorpdfstring{$\mathcal{N}=(0,2)$}{N=(0,2)} Fermi multiplets, the E/J data, and the scalar potential}
+\label{sec:V04-ej}
+
+Now the genuinely two-dimensional world: two right-moving supercharges, no $\mathcal{N}=(2,2)$ completion. A
+$\mathcal{N}=(0,2)$ theory has no single superpotential but two holomorphic data per Fermi multiplet. Why those
+data are not free, and what they do to the scalar potential, is the central physics of the $\mathcal{N}=(0,2)$
+world. The Fermi constraint and its superpotential coupling show why both functions are needed.
+
+\medskip\noindent\textbf{The two data.}\enspace
+Each Fermi multiplet $\Lambda_a$ is only constrained chiral,
+\begin{equation}
+\label{eq:V04-Edatum}
+  \bar D_+ \Lambda_a \;=\; E_a(\Phi),
+\end{equation}
+with $E_a$ a holomorphic function of the $\mathcal{N}=(0,2)$ chiral fields (itself a $\mathcal{N}=(0,2)$ chiral superfield).
+The second function enters the $\mathcal{N}=(0,2)$ superpotential, a Fermi-linear integral over half of the $\mathcal{N}=(2,2)$
+measure,
+\begin{equation}
+\label{eq:V04-Jdatum}
+  W_{\mathcal{N}=(0,2)} \;=\; \int d\theta^+\; \sum_a \Lambda_a\, J^a(\Phi) \;+\; \text{c.c.},
+\end{equation}
+with $J^a$ a second holomorphic function of the chiral fields. The pair $(E_a, J^a)$ is two
+independent holomorphic data; neither is more fundamental, and they enter the physics symmetrically, as
+the scalar potential and the closure condition below make precise.
+
+\medskip\noindent\textbf{The scalar potential.}\enspace
+The physical content of $E$ and $J$ is that they are the two halves of the $\mathcal{N}=(0,2)$ scalar potential.
+Component-expanding the Fermi kinetic term $|\bar D_+\Lambda_a|^2 = |E_a|^2 + \cdots$ and the
+superpotential \eqref{eq:V04-Jdatum} generates the bosonic potential
+\begin{equation}
+\label{eq:V04-02potential}
+  V \;\supset\; \sum_a \big|E_a(\phi)\big|^2 \;+\; \sum_a \big|J^a(\phi)\big|^2 \;+\; V_D,
+\end{equation}
+with $V_D$ the gauge D-term potential. Thus both functions influence the energy of a field configuration. The supersymmetric vacua are the zeros of $V$,
+\begin{equation}
+\label{eq:V04-02vacua}
+  E_a(\phi) \;=\; 0, \qquad J^a(\phi) \;=\; 0, \qquad \text{(plus the D-term equations)},
+\end{equation}
+for every $a$: the $E_a = 0$ and $J^a = 0$ conditions carve out the $\mathcal{N}=(0,2)$ moduli space, exactly as
+the F- and D-term equations do in four dimensions, and both are needed. Without
+\eqref{eq:V04-02potential} the pair would be a formal labelling; with it, $E_a$ and $J^a$ are the
+objects whose vanishing loci are the vacua.
+
+The two $|{\cdot}|^2$ terms have parallel origins. The $|E_a|^2$ piece is the norm of the Fermi
+constraint $\bar D_+ \Lambda_a = E_a$: the bottom component of $E_a$ appears in the Fermi kinetic term
+as $|E_a(\phi)|^2$, the $\mathcal{N}=(0,2)$ analog of a $4d$ auxiliary field integrating out. The $|J^a|^2$ piece
+comes from the superpotential \eqref{eq:V04-Jdatum}: the $\theta^+$ integral and the auxiliary
+component of $\Lambda_a$ leave $|J^a(\phi)|^2$, exactly as a $4d$ superpotential leaves $\sum_i
+|\partial_i W|^2$. So a supersymmetric vacuum needs \emph{both} $E_a = 0$ and $J^a = 0$: they are the
+two independent contributions to a non-negative potential, and a nonzero value of either breaks
+supersymmetry.
+
+\medskip\noindent\textbf{Conjugating values and exchanging Fermi descriptions.}\enspace
+For a Fermi in a complex representation $R$, $E$ takes values in $R$ and $J$ in $R^*$.
+There are two different operations to distinguish:
+\begin{equation}
+\label{eq:V04-conjnoexchange}
+\begin{aligned}
+ \text{complex conjugation:}\quad &(E(\phi),J(\phi))^*
+       =(\bar E(\bar\phi),\bar J(\bar\phi)),\\
+ \text{Fermi replacement:}\quad &\Lambda\in R\ \longrightarrow\ \Lambda^\vee\in R^*,
+       \qquad (E^\vee,J^\vee)=(J,E).
+\end{aligned}
+\end{equation}
+The first line conjugates the chiral fields and produces antiholomorphic functions. The second
+line keeps the chiral fields fixed and gives holomorphic data for a new Fermi description.
+The conjugate superfield $\bar\Lambda$ obeys a conjugate constraint involving $D_+$;
+it is not itself the off-shell superfield satisfying $\bar D_+\Lambda^\vee=J$.
+The replacement conjugates the propagating left-moving fermion and changes the auxiliary-field
+description. More precisely, order the Yukawa terms as
+$-\bar\lambda_- (\partial_i E)\psi_+^i+\lambda_-\psi_+^i(\partial_i J)+\text{c.c.}$.
+Then $\lambda_-^\vee=-\bar\lambda_-$, together with $(E^\vee,J^\vee)=(J,E)$,
+reproduces these terms. The minus sign is a fermion phase in this component ordering,
+not a relative minus between the two holomorphic functions.
+
+We use the plus exchange in the second line, with the Fermi and auxiliary phases chosen accordingly.
+No complex conjugates of $E$ or $J$ occur in that line, and no relative minus sign is inserted.
+A further Fermi rephasing $\Lambda^\vee\mapsto e^{i\alpha}\Lambda^\vee$ gives
+$E^\vee=e^{i\alpha}J$, $J^\vee=e^{-i\alpha}E$; the phases cancel in $E^\vee J^\vee$.
+Thus the norm potential and the traced closure condition are unchanged, since
+$\mathrm{Tr}(JE)=\mathrm{Tr}(EJ)$. This is the exchange meant when the conjugate-representation
+Fermi is used instead of the original one. Ordinary complex conjugation alone does not perform it.
+
+\medskip\noindent\textbf{The closure condition.}\enspace
+The two data are not independent as functions. The interaction \eqref{eq:V04-Jdatum} is invariant
+under the single right-moving supercharge only if they satisfy the trace condition
+\begin{equation}
+\label{eq:V04-ejclosure}
+  \sum_a \mathrm{Tr}\,\big(E_a\, J^a\big) \;=\; 0,
+\end{equation}
+the sum over all Fermi multiplets, the trace over gauge indices. This is the $2d$ analog of the trace
+condition that makes a $4d$ superpotential gauge invariant, and it is the statement that $\bar D_+$
+acting on the interaction closes,
+\begin{equation}
+\label{eq:V04-barclosure}
+  \bar D_+(\Lambda_a J^a) \;=\; E_a J^a - \Lambda_a \bar D_+ J^a,
+\end{equation}
+so that gauge-invariance plus the chirality of $J^a$ leaves exactly the trace \eqref{eq:V04-ejclosure}
+to cancel. It is not automatic: a set of $E$ and $J$ chosen at random will not satisfy it, and a theory
+whose data violate it is not a consistent $\mathcal{N}=(0,2)$ theory. In a brick or toric phase each function splits
+into two signed terms, $E_a = E_a^+ - E_a^-$ and $J^a = J^{a,+} - J^{a,-}$, and
+\eqref{eq:V04-ejclosure} is the statement that the four products cancel in pairs, the plaquette closure
+of the tiling.
+
+\subsection*{Worked instance: the C\texorpdfstring{$^4$}{4} brick and its orbifold}
+
+The cleanest example where the closure \eqref{eq:V04-ejclosure} is a genuine identity, not an
+accident, is the $\mathbb{C}^4$ brane brick model of Volume~VI. There the chiral fields are four
+matrices $X_1, \dots, X_4$ (the four coordinates of $\mathbb{C}^4$), and the three Fermi data are
+commutators
+\begin{equation}
+\label{eq:V04-ejcommutators}
+  E_a \;=\; [\,X_4,\, X_a\,], \qquad J^a \;=\; [\,X_{a+1},\, X_{a+2}\,], \qquad a = 1,2,3,
+\end{equation}
+indices cyclic. The E- and J-index pairs differ for every $a$, so the two are genuinely distinct
+functions. The trace sum is
+\begin{equation}
+\label{eq:V04-jacobi}
+  \sum_{a=1}^{3} \mathrm{Tr}\big([\,X_4, X_a\,]\,[\,X_{a+1}, X_{a+2}\,]\big) \;=\; 0
+\end{equation}
+identically, for \emph{any} matrices: it is the Jacobi identity, written as a trace. Expanding one
+term, $\mathrm{Tr}([X_4, X_1][X_2, X_3])$, and summing the three cyclic images, every monomial
+$\mathrm{Tr}(X_i X_j X_k X_l)$ that appears is cancelled by another with the opposite sign. The
+matrices genuinely do not commute, so \eqref{eq:V04-jacobi} is a nontrivial cancellation, not a
+term-by-term zero. It also singles out the right partner: the wrong pairing, for instance
+\begin{equation}
+\label{eq:V04-wrongpair}
+  \sum_a \mathrm{Tr}\big(E_a\, E_a\big) \;=\; \sum_a \mathrm{Tr}\big([X_4, X_a]^2\big) \;\neq\; 0,
+\end{equation}
+does not vanish, so the closure is the diagnostic that fixes $J^a$ given $E_a$.
+
+The identity survives orbifolding. The $\mathbb{C}^4/\mathbb{Z}_4$ diagonal orbifold, weights
+$(1,1,1,1)$ satisfying the Calabi--Yau condition
+\begin{equation}
+\label{eq:V04-orbcy}
+  1+1+1+1 \;=\; 0 \bmod 4,
+\end{equation}
+projects the four $X$ matrices to block form and distributes the multiplets over four gauge nodes. The
+Volume~VI count is
+\begin{equation}
+\label{eq:V04-orbcount}
+  \mathbb{C}^4/\mathbb{Z}_4: \quad 4\ \text{nodes}, \quad 16\ \text{chiral}, \quad 12\ \text{Fermi},
+\end{equation}
+and the projected commutators still obey $\sum_a \mathrm{Tr}(E_a J^a) = 0$, inherited from the parent
+Jacobi because the projection commutes with the trace. The Calabi--Yau condition is essential: an
+orbifold whose weights do not sum to zero modulo $n$ has inconsistent Fermi charges and does not
+descend to a consistent $\mathcal{N}=(0,2)$ theory. This is the field-theory content Volume~VI reads off a brane
+tiling; the scalar potential \eqref{eq:V04-02potential}, the vacua \eqref{eq:V04-02vacua}, and the
+closure \eqref{eq:V04-ejclosure} are its field-theory home.
+
+\begin{keybox}{Common misconception: a $\mathcal{N}=(0,2)$ theory has a single superpotential}
+A $\mathcal{N}=(0,2)$ theory carries \emph{two} holomorphic data per Fermi multiplet, the pair $(E_a, J^a)$:
+$E_a$ enters $\bar D_+ \Lambda_a = E_a$, and $J^a$ enters $W_{\mathcal{N}=(0,2)} = \int d\theta^+ \sum_a \Lambda_a
+J^a$. They are the two halves of the scalar potential $V \supset \sum_a|E_a|^2 + \sum_a|J^a|^2 + V_D$,
+so the supersymmetric vacua obey \emph{both} $E_a = 0$ and $J^a = 0$. Supersymmetry of the interaction
+is not automatic: it requires $\sum_a \mathrm{Tr}(E_a J^a) = 0$, the $2d$ analog of the $4d$ trace
+condition. Ordinary Hermitian conjugation complex-conjugates function values. Replacing the
+Fermi by a conjugate-representation Fermi instead exchanges the holomorphic roles,
+$(E^\vee,J^\vee)=(J,E)$, with the phase convention stated above. A
+$\mathcal{N}=(2,2)$ theory is the special case in which $J$ and $E$ are fixed by the extended supersymmetry, worked
+in \S\ref{sec:V04-bundles}; genuinely $\mathcal{N}=(0,2)$ theories keep $E$ and $J$ independent.
+\end{keybox}
+
+\section[Bundles and \texorpdfstring{$\mathcal{N}=(0,2)$}{N=(0,2)} deformations]{\texorpdfstring{$\mathcal{N}=(0,2)$}{N=(0,2)} bundles and deformations of \texorpdfstring{$\mathcal{N}=(2,2)$}{N=(2,2)} GLSMs}
+\label{sec:V04-bundles}
+
+The most important reason $\mathcal{N}=(0,2)$ theories matter, beyond quiver technology, is geometric. A $\mathcal{N}=(2,2)$
+nonlinear sigma model on a Kähler target $X$ has both its fermions valued in the tangent bundle $TX$,
+the left-movers locked to the right-movers by extended supersymmetry. A $\mathcal{N}=(0,2)$ model relaxes that
+locking: the right-movers still couple to $TX$, but the left-moving Fermi fermions couple to an
+independent holomorphic vector bundle $E \to X$,
+\begin{equation}
+\label{eq:V04-bundle}
+  \mathcal{N}=(2,2)\ \text{NLSM}: \ \psi_\pm \in TX, \qquad\qquad
+  \mathcal{N}=(0,2)\ \text{NLSM}: \ \psi_+ \in TX,\ \lambda_- \in E,
+\end{equation}
+and the $\mathcal{N}=(2,2)$ theory is recovered as the special case $E = TX$. The freedom to choose $E \neq TX$ is
+what makes $\mathcal{N}=(0,2)$ models a genuinely larger world (heterotic compactifications, bundle-deformed
+Calabi--Yau models). But $E$ is not arbitrary: consistency of the quantum theory demands anomaly
+conditions, the geometric avatar of the $2d$ gauge and gravitational anomalies of the next section,
+\begin{equation}
+\label{eq:V04-bundleanom}
+  \mathrm{ch}_2(E) \;=\; \mathrm{ch}_2(TX), \qquad c_1(E) \;\equiv\; c_1(TX) \pmod 2.
+\end{equation}
+The first cancels the local sigma-model anomaly between left- and right-moving fermions; the second
+is the mod-two condition needed to define their fermion determinants globally. They are the target image of the chiral fermion traces that \S\ref{sec:V04-cext}
+treats as the $2d$ gauge and gravitational anomalies, so the $E/J$ interactions give a local description of the left-moving bundle.
+
+\medskip\noindent\textbf{Ungauged versus gauged: where E comes from.}\enspace
+The $\mathcal{N}=(2,2)$ locus $E = TX$ locks the two data by extended supersymmetry, but \emph{how} they lock
+depends on whether the theory is gauged. For an \emph{ungauged} $\mathcal{N}=(2,2)$ Landau--Ginzburg model with
+fields $\Phi_a$ and superpotential $W$, a $\mathcal{N}=(0,2)$ subalgebra splits each chiral into a $\mathcal{N}=(0,2)$ chiral
+plus a paired Fermi $\Gamma_a$, with data
+\begin{equation}
+\label{eq:V04-J22}
+  E_a \;=\; 0, \qquad J^a \;=\; \frac{\partial W}{\partial \Phi_a}
+  \qquad(\text{ungauged $\mathcal{N}=(2,2)$ LG}),
+\end{equation}
+so $E$ vanishes and $J$ is the gradient of one superpotential. For a $\mathcal{N}=(2,2)$ Wess--Zumino model with
+$\Phi_1, \Phi_2$ and $W = \Phi_1 \Phi_2^2$, read as $\mathcal{N}=(0,2)$,
+\begin{equation}
+\label{eq:V04-22Jexample}
+  J^1 \;=\; \frac{\partial W}{\partial \Phi_1} \;=\; \Phi_2^2, \qquad
+  J^2 \;=\; \frac{\partial W}{\partial \Phi_2} \;=\; 2\,\Phi_1 \Phi_2, \qquad E_a = 0,
+\end{equation}
+and the potential reduces to $|\partial_1 W|^2 + |\partial_2 W|^2$, the ordinary F-term potential. This
+is why one superpotential suffices for an ungauged model.
+
+For a \emph{gauged} $\mathcal{N}=(2,2)$ GLSM the story is different, and this is the point of the subsection: $E$
+is \emph{not} zero. The extra ingredient is the $\mathcal{N}=(2,2)$ vector, whose $\mathcal{N}=(0,2)$ decomposition
+\eqref{eq:V04-decompvector} contains the $\mathcal{N}=(0,2)$ field strength $\Sigma$. A $\mathcal{N}=(2,2)$ chiral $\Phi_i$ of
+gauge charge $Q_i$ splits into a $\mathcal{N}=(0,2)$ chiral and a Fermi $\Gamma_i$ whose $E$-term is fixed by the
+gauge coupling,
+\begin{equation}
+\label{eq:V04-gaugedE}
+  \bar D_+ \Gamma_i \;=\; E_i \;=\; \sqrt{2}\, Q_i\, \Sigma\, \Phi_i,
+\end{equation}
+a nonzero $E$ built from the field strength and the charged field. This is the $\mathcal{N}=(0,2)$ statement of the
+$2d$ twisted mass $Q_i\Sigma$ of \S\ref{sec:V04-glsm}: the gaugino partner of that mass is exactly the
+$E$-term \eqref{eq:V04-gaugedE}. So a gauged $\mathcal{N}=(2,2)$ GLSM, read as $\mathcal{N}=(0,2)$, has $E_i \neq 0$ from the
+gauge coupling and $J^{\Gamma_i}$ from the superpotential, and the two data must together satisfy the
+closure \eqref{eq:V04-ejclosure}.
+
+\subsection*{Worked instance: the gauged quintic E-term and its closure by Euler's theorem}
+
+The quintic gauged linear sigma model of \S\ref{sec:V04-glsm} makes this concrete, and the closure is
+a deep, one-line calculation. The fields are five $\phi_i$ of charge $Q_i = +1$ and one $P$ of charge
+$Q_P = -5$, with $W = P\,G_5(\phi)$. Reading it as $\mathcal{N}=(0,2)$, each $\mathcal{N}=(2,2)$ chiral becomes a $\mathcal{N}=(0,2)$
+chiral plus a Fermi, and the two data are the gauged $E$-terms \eqref{eq:V04-gaugedE} together with the
+superpotential $J$'s,
+\begin{align}
+\label{eq:V04-quinticEJ}
+  E_i &\;=\; \sqrt{2}\,\Sigma\,\phi_i, & E_P &\;=\; -5\sqrt{2}\,\Sigma\,P, \notag\\
+  J^i &\;=\; P\,\frac{\partial G_5}{\partial \phi_i}, & J^P &\;=\; G_5(\phi),
+\end{align}
+the $E$'s carrying the charges $+1$ and $-5$ through \eqref{eq:V04-gaugedE}, the $J$'s the derivatives
+of $W = P\,G_5$. This is the correction the earlier ungauged reading misses: for the gauged theory
+$E \neq 0$. Now form the closure sum \eqref{eq:V04-ejclosure},
+\begin{equation}
+\label{eq:V04-quinticclosure}
+  \sum_i E_i J^i + E_P J^P
+  \;=\; \sqrt{2}\,\Sigma\, P \sum_i \phi_i\,\frac{\partial G_5}{\partial \phi_i}
+  \;-\; 5\sqrt{2}\,\Sigma\, P\, G_5
+  \;=\; \sqrt{2}\,\Sigma\, P\Big(\sum_i \phi_i\,\partial_i G_5 - 5\,G_5\Big),
+\end{equation}
+the common factor $\sqrt2\,\Sigma P$ pulled out. The bracket vanishes by Euler's theorem for a
+homogeneous function: $G_5$ is homogeneous of degree five, so
+\begin{equation}
+\label{eq:V04-euler}
+  \sum_i \phi_i\,\frac{\partial G_5}{\partial \phi_i} \;=\; 5\, G_5
+  \quad\Longrightarrow\quad
+  \sum_i E_i J^i + E_P J^P \;=\; 0.
+\end{equation}
+The closure follows from gauge invariance of the superpotential, equivalently the quasi-homogeneity
+identity $\sum_i Q_i \Phi_i \partial_i W = 0$. For the quintic the same integer $5$ appears in three
+places: gauge invariance of $W = P G_5$ (the charge $Q_P = -5$ balancing the degree $\deg G_5 = 5$), the
+Euler homogeneity $\sum_i \phi_i \partial_i G_5 = 5 G_5$, and the Calabi--Yau charge sum $5(+1) + (-5) = 0$.
+A superpotential of the wrong degree is not gauge invariant, and then its $E$/$J$ do not close: with
+$Q_P = -5$ fixed but $\deg G_d = d$, the same computation leaves
+\begin{equation}
+\label{eq:V04-wrongdegree}
+  \sum_i E_i J^i + E_P J^P \;=\; \sqrt{2}\,\Sigma\, P\,(d - 5)\,G_d \;\neq\; 0 \qquad (d \neq 5),
+\end{equation}
+so closure requires $d = 5 = -Q_P$, which is precisely gauge invariance of $W$. In this hypersurface
+model that same integer $5$ also enters the Calabi--Yau charge assignment, but the
+two statements are distinct: $E$/$J$ closure is the supersymmetry / gauge-invariance condition, while the
+Calabi--Yau condition is the separate statement that the axial R-symmetry is non-anomalous.
+
+\subsection*{Worked instance: a $\mathcal{N}=(0,2)$ deformation of the quintic GLSM}
+
+The freedom to choose $E \neq TX$ is best seen as a deformation of the $\mathcal{N}=(2,2)$ point just worked. At
+the $\mathcal{N}=(2,2)$ (tangent-bundle) locus the Fermi data are the locked pair \eqref{eq:V04-quinticEJ}. A
+$\mathcal{N}=(0,2)$ deformation replaces the locked $J^i$ by more general holomorphic functions $J^i = J^i(\phi,
+P)$ and deforms the $E_i$ away from \eqref{eq:V04-gaugedE}, subject to two constraints: the closure
+$\sum_a \mathrm{Tr}(E_a J^a) = 0$ of \eqref{eq:V04-ejclosure} (supersymmetry) and the bundle-anomaly
+conditions \eqref{eq:V04-bundleanom}. The deformed model describes the same Calabi--Yau $X$ but with
+the left-moving fermions coupled to a bundle $E \neq TX$: a \emph{bundle-deformed} gauged linear sigma
+model. The anomaly conditions bound the family, keeping $\mathrm{ch}_2(E) = \mathrm{ch}_2(TX)$ and
+$c_1(E) \equiv c_1(TX) \bmod 2$, so the surviving deformations are those preserving the two
+characteristic classes.
+
+The lesson is the shape of the moduli space. The $\mathcal{N}=(2,2)$ locus (complex-structure and Kähler
+deformations) sits inside a larger $\mathcal{N}=(0,2)$ moduli space (bundle deformations with $E \neq TX$), the
+enlargement the extra freedom in $E$ and $J$ that the anomaly conditions do not kill. So $\mathcal{N}=(0,2)$ models
+are the field-theory description of heterotic compactifications on $(X, E)$, their marginal deformations
+the bundle moduli. Volume~VI reads this data off a brane tiling, and the home of ``which deformations
+survive'' is \eqref{eq:V04-bundleanom} together with the closure \eqref{eq:V04-ejclosure}.
+
+\section{2d anomalies and c-extremization}
+\label{sec:V04-cext}
+
+Chirality makes two dimensions dangerous, and the danger is quantified by chiral anomalies of two
+kinds, handled in opposite ways. It is also chirality that lets an extremization principle fix the
+exact superconformal R-symmetry and the central charges. We take the anomalies first, then
+$c$-extremization, which is built from them.
+
+\medskip\noindent\textbf{The gauge anomaly.}\enspace
+A $2d$ chiral fermion in a gauge representation contributes to the gauge two-point anomaly with a sign
+set by its worldsheet chirality: right-movers one sign, left-movers the other. Collecting the $\mathcal{N}=(0,2)$
+content, the right-moving fermions in chiral multiplets enter with a plus, and the left-moving
+fermions in Fermi multiplets and the gaugino (an adjoint left-mover) enter with a minus. The theory is
+consistent only if the total vanishes,
+\begin{equation}
+\label{eq:V04-gaugeanom}
+  \mathrm{Tr}_{\text{chiral}} T^A T^B \;-\; \mathrm{Tr}_{\text{Fermi}} T^A T^B \;-\;
+  \mathrm{Tr}_{\text{adj}} T^A T^B \;=\; 0.
+\end{equation}
+On the $\mathbb{C}^4$ brick, where the content per node is four adjoint chirals, three adjoint Fermis,
+and one adjoint gaugino, this reads in units of the adjoint index
+\begin{equation}
+\label{eq:V04-c4anom}
+  4\,T(\mathrm{adj}) \;-\; 3\,T(\mathrm{adj}) \;-\; T(\mathrm{adj}) \;=\; 0,
+\end{equation}
+the clean $4 - 3 - 1 = 0$. The gaugino term is load-bearing: dropping it leaves $4 - 3 = 1 \neq 0$, an
+inconsistent theory. For a $\mathcal{N}=(2,2)$ theory the cancellation is automatic, and
+\eqref{eq:V04-decompchiral} is why: each $\mathcal{N}=(2,2)$ chiral supplies one $\mathcal{N}=(0,2)$ chiral and one $\mathcal{N}=(0,2)$
+Fermi in the same representation, so their traces cancel. For $n$ $\mathcal{N}=(2,2)$ chirals plus one $\mathcal{N}=(2,2)$
+vector, the $\mathcal{N}=(0,2)$ counts are $n{+}1$ chirals (the $n$ matter chirals plus the vector's adjoint
+chiral), $n$ Fermis, and one vector, so \eqref{eq:V04-gaugeanom} reads
+\begin{equation}
+\label{eq:V04-22autoanom}
+  (n+1) \;-\; n \;-\; 1 \;=\; 0
+\end{equation}
+identically. The Gadde--Gukov--Putrov node of \S\ref{sec:V04-triality} is the worked nontrivial case: a
+$U(N_c)$ gauge group with $N_1$ fundamental chirals, $N_2$ antifundamental chirals, and $N_3$ Fermis is
+free of the $SU(N_c)$ gauge anomaly, for $N_c\geq2$, precisely when
+\begin{equation}
+\label{eq:V04-ggpanom}
+  N_1 + N_2 - N_3 - 2N_c \;=\; 0,
+\end{equation}
+fixing the balanced rank $N_c = \tfrac12(N_1 + N_2 - N_3)$, the $2N_c$ the gaugino's adjoint
+contribution. At $(N_1, N_2, N_3) = (5,3,4)$ the balanced rank is $N_c = 2$, and $5 + 3 - 4 - 4 = 0$.
+Reading the coefficient block by block makes the sign structure explicit: each fundamental chiral
+contributes $+T(\square) = +\tfrac12$ (right-moving), each Fermi $-T(\square) = -\tfrac12$
+(left-moving), and the gaugino $-T(\mathrm{adj}) = -N_c$ (left-moving adjoint), so the total is
+\begin{equation}
+\label{eq:V04-ggpcoeff}
+  \tfrac12(N_1 + N_2) \;-\; \tfrac12 N_3 \;-\; N_c \;=\; \tfrac12\big(N_1 + N_2 - N_3 - 2N_c\big),
+\end{equation}
+zero exactly on the balanced node for $N_c\geq2$. The full $U(N_c)$ model also contains
+$N_1N_2$ gauge-singlet Fermis and two determinant Fermis, specified below; the latter cancel
+the diagonal abelian anomaly. There is no $SU(1)$ anomaly at rank one. In this family the rank $N_c$ is not free: it is \emph{determined} by requiring the
+gauge anomaly to vanish, which is why $\mathcal{N}=(0,2)$ SQCD has a fixed gauge rank for given flavor content, and
+it is this same balancing that the triality of \S\ref{sec:V04-triality} preserves as it permutes the
+flavor blocks.
+
+\medskip\noindent\textbf{The gravitational anomaly.}\enspace
+The gravitational anomaly is the net worldsheet chirality of the massless fermions,
+\begin{equation}
+\label{eq:V04-grav}
+  c_R - c_L \;=\; \mathrm{Tr}\,\gamma^3,
+\end{equation}
+where $\gamma^3 = +1$ on a right-mover and $-1$ on a left-mover, so $\mathrm{Tr}\,\gamma^3$ counts
+right-movers minus left-movers. Unlike the gauge anomaly, this is generically \emph{nonzero}, and a
+nonzero value is allowed and physical. It is a 't~Hooft anomaly of the $2d$ Lorentz (chirality)
+symmetry, invariant along the renormalization-group flow, and it must \emph{match} between two
+descriptions of the same theory rather than cancel. A content of three right-movers and one left-mover
+has $c_R - c_L = 3 - 1 = 2$, a consistent chiral theory. The $\mathbb{C}^4/\mathbb{Z}_4$ brick, with
+$16$ right-moving chiral fermions, $12$ left-moving Fermi fermions, and $4$ left-moving gauginos, has
+\begin{equation}
+\label{eq:V04-gravc4z4}
+  c_R - c_L \;=\; 16 - 12 - 4 \;=\; 0,
+\end{equation}
+a non-chiral theory. The matching statement is the working tool: two descriptions of the same infrared
+physics must report the same $c_R - c_L$, one of the invariants the three triality frames share. As a
+matching example, two spectra grouped differently but sharing the net chirality,
+\begin{align}
+\label{eq:V04-gravmatch}
+  \text{A:}&\quad 4\ \text{right} + 2\ \text{left}: \quad c_R - c_L = 4 - 2 = 2, \notag\\
+  \text{B:}&\quad (3 + 1)\ \text{right} + 2\ \text{left}: \quad c_R - c_L = (3 + 1) - 2 = 2,
+\end{align}
+report the same $c_R - c_L = 2$: the anomaly sees only the net right-minus-left count, and being
+RG-invariant it is the same in the ultraviolet and infrared. This is what makes it a diagnostic: if two
+ultraviolet Lagrangians claiming the same infrared theory report different $c_R - c_L$, one is wrong,
+and the computation is a one-line count of fermions weighted by $\gamma^3$.
+
+\begin{keybox}{Common misconception: the gravitational anomaly must cancel}
+Two dimensions has two distinct chiral-anomaly conditions, handled differently. The \emph{gauge}
+anomaly $\mathrm{Tr}_{\text{chiral}} - \mathrm{Tr}_{\text{Fermi}} - \mathrm{Tr}_{\text{adj}} = 0$
+must cancel for the theory to exist. The \emph{gravitational} anomaly $c_R - c_L = \mathrm{Tr}\,
+\gamma^3$, the net fermion chirality, is generically nonzero; it is a 't~Hooft anomaly of the $2d$
+Lorentz symmetry, RG-invariant, and it must \emph{match} between descriptions (for instance the three
+triality frames), not cancel. A nonzero $c_R - c_L$ is allowed and physical; an uncancelled
+\emph{gauge} anomaly is fatal.
+\end{keybox}
+
+\medskip\noindent\textbf{c-extremization.}\enspace
+The exact right-moving R-symmetry of a $2d$ $\mathcal{N}=(0,2)$ (or $\mathcal{N}=(2,2)$) fixed point is fixed by an
+extremization principle, the two-dimensional member of the extremization through-line whose $4d$
+prototype is the $a$-maximization of Chapter~3. The right-moving central charge of the fixed point is
+the 't~Hooft anomaly of its right-moving R-symmetry, so for a trial right-moving R the trial central
+charge is
+\begin{equation}
+\label{eq:V04-cext}
+  c_R^{\mathrm{tr}}(R) \;=\; 3\,\mathrm{Tr}\,\big[\gamma^3\, R^2\big],
+\end{equation}
+a sum over fermions weighted by the chirality $\gamma^3 = \pm 1$ and the square of the R-charge, the
+$2d$ analog of the trace that builds $a$ in four dimensions. A trial R ranges over the exact R mixed
+with the abelian flavors, $R = R_0 + \sum_F s_F\,F$, and the exact superconformal R is the stationary
+point, where the mixed anomaly with each flavor vanishes,
+\begin{equation}
+\label{eq:V04-krf}
+  k_{RF} \;=\; \mathrm{Tr}\,\big[\gamma^3\, R\, F\big] \;=\; 0,
+\end{equation}
+one equation per flavor. Solving \eqref{eq:V04-krf} gives $R_{\mathrm{exact}}$, evaluating
+\eqref{eq:V04-cext} there gives $c_R$, and the left-moving central charge follows from the
+gravitational anomaly,
+\begin{equation}
+\label{eq:V04-cLfromcR}
+  c_L \;=\; c_R - \mathrm{Tr}\,\gamma^3.
+\end{equation}
+The hypotheses match $a$-maximization: the theory must flow to a good candidate infrared fixed point,
+the fixed point must be unitary with a normalizable vacuum and Virasoro energies bounded below,
+the trial R must be a genuine symmetry, and all abelian mixing currents must be included.
+Using ultraviolet anomalies also requires that no unaccounted accidental infrared symmetry mixes into R. A formal fermion list violating any of these can be fed through \eqref{eq:V04-cext},
+but its output is not the central charge of a unitary theory.
+
+\medskip\noindent\textbf{Stationary, not maximal.}\enspace
+Here is the sharp difference from $a$-maximization. In four dimensions the exact R \emph{maximizes} $a$,
+and the Hessian is negative definite. In two dimensions the exact R only \emph{extremizes}
+$c_R^{\mathrm{tr}}$, and the stationary point is generically a \emph{saddle}. Differentiating
+\eqref{eq:V04-cext} twice in the mixing parameters, with $\partial R/\partial s_F = F$, gives the
+$\gamma^3$-weighted flavor metric
+\begin{equation}
+\label{eq:V04-hessian}
+  \frac{\partial^2 c_R^{\mathrm{tr}}}{\partial s_F\,\partial s_{F'}}
+  \;=\; 6\,\mathrm{Tr}\,\big[\gamma^3\, F\, F'\big],
+\end{equation}
+and because $\gamma^3$ takes both signs this metric \emph{can be indefinite}. To see it on a two-flavor
+example, take one right-moving chiral ($\gamma^3 = +1$) carrying $F_1 = 1$, $F_2 = 0$ and one
+left-moving Fermi ($\gamma^3 = -1$) carrying $F_1 = 0$, $F_2 = 1$. Then $c_R^{\mathrm{tr}}(s_1, s_2) =
+3[(+1)(R_0 + s_1)^2 + (-1)(R_0 + s_2)^2]$, and its Hessian is
+\begin{equation}
+\label{eq:V04-hessworked}
+  \frac{\partial^2 c_R^{\mathrm{tr}}}{\partial s_a\,\partial s_b} \;=\; 6\begin{pmatrix} +1 & 0 \\ 0 & -1
+  \end{pmatrix}, \qquad \text{eigenvalues } \{+6,\ -6\},
+\end{equation}
+one positive and one negative, a genuine saddle: the trial central charge increases along the
+right-moving flavor and decreases along the left-moving one, so no stationary point is a local maximum.
+What $c$-extremization fixes is the stationarity condition and the extremum type, not a maximum.
+
+The saddle-versus-maximum split is structural, not accidental. Four-dimensional $a$-maximization
+extremizes a \emph{cubic} anomaly and has a negative-definite Hessian at the physical fixed point.
+Two-dimensional $c$-extremization extremizes a \emph{quadratic} anomaly
+$\mathrm{Tr}[\gamma^3 R^2]$ whose Hessian \eqref{eq:V04-hessian} is weighted by $\gamma^3$. Right-moving
+flavor currents give positive curvature and left-moving currents negative curvature; when both are
+present the stationary point is a saddle. The same chirality
+that made two dimensions dangerous turns the maximization of four dimensions into an extremization here,
+and one must \emph{solve} $k_{RF} = 0$ rather than search for the largest $c_R$.
+
+\subsection*{Worked instance: the $\mathcal{N}=(0,2)$ $A_{k+1}$ minimal model (positive $c_R$)}
+
+The physical worked example is a genuine unitary $\mathcal{N}=(0,2)$ superconformal field theory: the $\mathcal{N}=(0,2)$
+description of the $A_{k+1}$ Landau--Ginzburg minimal model. Take one $\mathcal{N}=(0,2)$ chiral $\Phi$ (with
+right-moving fermion $\psi_+$, $\gamma^3 = +1$) and one $\mathcal{N}=(0,2)$ Fermi $\Lambda$ (with left-moving
+$\lambda_-$, $\gamma^3 = -1$), coupled by
+\begin{equation}
+\label{eq:V04-mmJ}
+  J \;=\; \Phi^{k+1}, \qquad E = 0.
+\end{equation}
+The superpotential $\int d\theta^+\,\Lambda\, \Phi^{k+1}$ is the $\mathcal{N}=(0,2)$ face of the $\mathcal{N}=(2,2)$
+Landau--Ginzburg model with $W = \Phi^{k+2}$. Viewed with only $\mathcal{N}=(0,2)$ supersymmetry, the
+constraint $R(\Lambda)+(k+1)R(\phi)=1$ still permits one trial mixing. Writing $r=R(\phi)$ gives
+$R(\psi_+)=r-1$ and $R(\lambda_-)=1-(k+1)r$. The anomaly trace is then
+$c_R^{\mathrm{tr}}(r)=3[(r-1)^2-(1-(k+1)r)^2]$; its derivative vanishes at
+$r=1/(k+2)$ for $k>0$. This reproduces the quasi-homogeneous $\mathcal{N}=(2,2)$ assignment,
+\begin{equation}
+\label{eq:V04-mmR}
+  R(\phi) \;=\; \frac{1}{k+2}, \qquad
+  R(\psi_+) \;=\; R(\phi) - 1 \;=\; -\frac{k+1}{k+2}, \qquad
+  R(\lambda_-) \;=\; \frac{1}{k+2},
+\end{equation}
+the last from $R(J) = (k+1)/(k+2)$. Evaluating the trial central charge \eqref{eq:V04-cext} on these
+two fermions,
+\begin{equation}
+\label{eq:V04-mmcR}
+  c_R \;=\; 3\Big[\,(+1)\Big(\tfrac{k+1}{k+2}\Big)^2 \;+\; (-1)\Big(\tfrac{1}{k+2}\Big)^2\,\Big]
+  \;=\; 3\cdot\frac{(k+1)^2 - 1}{(k+2)^2} \;=\; \frac{3k}{k+2},
+\end{equation}
+positive for every $k \geq 1$: a genuine unitary superconformal field theory. It equals $3\hat c$ with
+the Landau--Ginzburg central charge $\hat c = k/(k+2) = 1 - 2R(\phi)$, matching \eqref{eq:V04-Akchat}.
+The smallest nontrivial case is $k = 2$,
+\begin{equation}
+\label{eq:V04-mmk2}
+  k = 2: \quad R(\phi) = \tfrac14, \quad c_R = \frac{3\cdot 2}{2+2} = \frac{3}{2},
+\end{equation}
+the $c_R = 3/2$ of the $k = 2$ member of the $\mathcal{N} = 2$ minimal-model series. As $k$ grows,
+$c_R = 3k/(k+2) \to 3$ from below. Here the stationary anomaly trace selects the physical R-charge
+and yields a positive central charge.
+
+\subsection*{Worked instance: a formal saddle example (not a unitary SCFT)}
+
+To exhibit the indefinite Hessian directly one needs a free mixing parameter, and a minimal example is
+a \emph{formal} fermion list chosen only to expose the saddle, not a unitary theory. Take two
+right-moving chiral fermions ($\gamma^3 = +1$) with flavor charges $F = +1$ and $F = +2$, and two
+left-moving Fermi fermions ($\gamma^3 = -1$) with $F = -1$ and $F = +1$. The $\gamma^3$-weighted
+flavor norm is
+\begin{equation}
+\label{eq:V04-flavornorm}
+  \mathrm{Tr}\,\big[\gamma^3\, F^2\big] \;=\; (1 + 4) - (1 + 1) \;=\; 3 \;\neq\; 0,
+\end{equation}
+so the mixing genuinely moves the mixed anomaly. Writing $R(s) = R_0 + s\,F$ with a non-extremal seed
+$R_0 = 0.2$, the stationarity $k_{RF}(s) = \mathrm{Tr}[\gamma^3 R F] = 0$ is one linear equation,
+\begin{equation}
+\label{eq:V04-krfsolve}
+  k_{RF}(s) \;=\; 0.6 + 3s \;=\; 0 \quad\Longrightarrow\quad s_* \;=\; -0.2,
+\end{equation}
+with the constant $0.6 = k_{RF}(0)$ the anomaly at the seed and the slope $3$ the flavor norm
+\eqref{eq:V04-flavornorm}. At $s_*$ the four R-charges are $R = 0,\, -0.2,\, 0.4,\, 0$, and the trial
+central charge there is
+\begin{equation}
+\label{eq:V04-cRvalue}
+  c_R \;=\; 3\big[(0)^2 + (0.2)^2 - (0.4)^2 - (0)^2\big] \;=\; 3(0.04 - 0.16) \;=\; -0.36.
+\end{equation}
+The negative output is the point: a negative ``central charge'' signals a fermion list that is
+\emph{not} a unitary superconformal field theory. The extremization algebra runs on any anomaly data,
+but only a genuine candidate fixed point (like the minimal model above) returns a physical $c_R$. This example displays the algebraic stationary point without assigning it a physical central charge.
+
+\subsection*{Worked instance: the symmetric brick (R forced by structure)}
+
+The contrast partner is the case where symmetry does the work, the $2d$ analog of the symmetric-R
+quiver of Chapter~3. For the $\mathbb{C}^4/\mathbb{Z}_4$ $\mathcal{N}=(0,2)$ brick the R-charge is forced by the
+$E/J$ and superpotential structure with no free mixing. A Fermi obeys $\bar D_+ \Lambda_a = E_a$ with
+$E_a$ bilinear in the chirals, so $R(E_a) = 2R_X$ with $R_X$ the common chiral R-charge; the $\bar D_+$
+carries R-charge $+1$, so $R(\Lambda_a) = R(E_a) - 1 = 2R_X - 1$. The superpotential $W_{\mathcal{N}=(0,2)} = \int
+d\theta^+ \sum_a \Lambda_a J^a$ must carry R-charge one, and $J^a$ is also bilinear, $R(J^a) = 2R_X$,
+so
+\begin{equation}
+\label{eq:V04-RWconstraint}
+  R(\Lambda_a) + R(J^a) \;=\; (2R_X - 1) + 2R_X \;=\; 1
+  \quad\Longrightarrow\quad R_X \;=\; \tfrac12, \quad R(\Lambda_a) = 0.
+\end{equation}
+Within the common-$R$ sector these equations force $R_X=1/2$ and $R(\Lambda_a)=0$.
+There is no remaining common-$R$ direction to extremize. Likewise, $3R=2$ fixes the common
+charge in the $4d$ $\mathrm{dP}_0$ quiver before any maximization. These are structural charge
+constraints. An additional extremization test would require an allowed flavor-mixing direction
+outside this restricted sector and its anomaly trace in \eqref{eq:V04-krf}.
+
+\section{\texorpdfstring{$\mathcal{N}=(0,2)$}{N=(0,2)} triality}
+\label{sec:V04-triality}
+
+Three different $2d$ $\mathcal{N}=(0,2)$ gauge theories can flow to the same infrared $\mathcal{N}=(0,2)$ superconformal field
+theory. This is the two-dimensional cousin of Seiberg duality, but with a decisive difference: it is
+an \emph{order-three} relation, a triality, not an order-two involution. For the $\mathcal{N}=(0,2)$ brick this is the order-three move in the graded-quiver family. We
+pin the Gadde--Gukov--Putrov conventions exactly, because the flavor labels are convention-sensitive
+and the field-theory content is more than a rank map.
+
+\medskip\noindent\textbf{The complete Gadde--Gukov--Putrov node.}\enspace
+Keep this chapter's flavor labeling: $N_1$ counts fundamental chirals $P$, $N_2$
+antifundamental chirals $\Phi$, and $N_3$ fundamental Fermis $\Psi$.
+Relative to the original SQCD tables, $N_b=N_2$, $N_f=N_3$ and
+$2N_c+N_f-N_b=N_1$; we conjugate the gauge and flavor representation conventions.
+The two uncoupled determinant Fermis can then be replaced by their conjugate-representation
+Fermis, so we take both in $\det$, of diagonal charge $+N_c$.
+With a fundamental of charge $+1$, the complete matter is
+\begin{equation}
+\label{eq:V04-ggpmatter}
+\begin{array}{c|c|c|c|c}
+ \text{field} & \text{multiplet} & U(N_c) & SU(N_1)\times SU(N_2)\times SU(N_3) & q_{\rm diag}\\ \hline
+ P & \text{chiral} & \square & (\overline\square,1,1) & +1\\
+ \Phi & \text{chiral} & \overline\square & (1,\square,1) & -1\\
+ \Psi & \text{Fermi} & \square & (1,1,\overline\square) & +1\\
+ \Gamma & \text{Fermi} & 1 & (\square,\overline\square,1) & 0\\
+ \Omega_{1,2} & \text{Fermi} & \det & (1,1,1) & +N_c
+\end{array}
+\end{equation}
+There are $N_1N_2$ singlet Fermis $\Gamma$, distinct from the $N_3$ charged Fermis $\Psi$,
+and a doublet $\Omega_{1,2}$ under an additional $SU(2)$ flavor group.
+The vector contains one left-moving adjoint gaugino. All $E$ functions vanish in this SQCD
+presentation. The only nonzero $J$ is $J_\Gamma=\Phi P$, with gauge and flavor contractions:
+$\int d\theta^+\,\Gamma\Phi P+\text{c.c.}$ The $J$ functions of $\Psi$ and $\Omega_{1,2}$ vanish.
+The coupling is gauge invariant, linear in a Fermi, and satisfies $\sum EJ=0$.
+
+For $N_c\geq2$, the nonabelian condition is
+\begin{equation}
+\label{eq:V04-ggpanomrestate}
+  N_1 + N_2 - N_3 - 2N_c \;=\; 0 \quad\Longrightarrow\quad N_c \;=\; \tfrac12(N_1 + N_2 - N_3),
+\end{equation}
+where $T(\square)=1/2$ and $T(\mathrm{adj})=N_c$; neither $\Gamma$ nor $\Omega$ contributes.
+The diagonal $U(1)$ has a separate coefficient. Each charged fundamental multiplet has
+$N_c$ components, while each determinant Fermi has one component of charge $N_c$:
+\begin{equation}
+\label{eq:V04-ggpabelian}
+ \mathcal A_{U(1)^2}=N_c(N_1+N_2-N_3)-2N_c^2=0.
+\end{equation}
+The adjoint gaugino and $\Gamma$ have zero diagonal charge. At $N_c=1$ this abelian equation
+still applies, but there is no nonabelian factor and hence no $SU(1)$ anomaly calculation.
+These are local gauge-anomaly tests of the stated representations.
+
+The proposed triality changes the rank by
+\begin{equation}
+\label{eq:V04-trialityrank}
+  N_c \;\longmapsto\; N_c' \;=\; N_2 - N_c \;=\; \tfrac12(N_2 + N_3 - N_1),
+\end{equation}
+and cycles the multiplicities,
+\begin{equation}
+\label{eq:V04-trialityperm}
+  (N_1, N_2, N_3) \;\longmapsto\; (N_2, N_3, N_1)
+\end{equation}
+Thus the old $\Phi$ flavor becomes the $P'$ flavor, the old $\Psi$ flavor becomes the $\Phi'$
+flavor, and the old $P$ flavor becomes the $\Psi'$ flavor. The same complete table applies
+with primed ranks and these cyclically relabeled flavor groups. With $N_2$ artificially held
+fixed, the rank formula alone is an involution; the combined operation has order three.
+
+\medskip\noindent\textbf{Mesons and the fields that remain.}\enspace
+A chiral--Fermi bilinear $\Phi\Psi$ gives a Fermi meson $\Gamma'$ with $N_2N_3$
+components, in $(\square_{N_2},\overline\square_{N_3})$. It is a gauge singlet in the
+new frame. Its coupling is $J_{\Gamma'}=\Phi'P'$, so
+$\int d\theta^+\,\Gamma'\Phi'P'+\text{c.c.}$ is fermionic as required.
+A chiral--chiral meson $M=\Phi P$ also appears in the intermediate transformation.
+The original coupling becomes the mass term $\int d\theta^+\,\Gamma M+\text{c.c.}$,
+with $J_\Gamma=M$. Its $N_1N_2$ chiral--Fermi pairs are integrated out.
+Consequently $M$ and the old $\Gamma$ are absent from the surviving dual SQCD table.
+There are no additional singlet-chiral flip fields in this model. The surviving dual has
+$E=0$, $J_{\Gamma'}=\Phi'P'$, and $J_{\Psi'}=J_{\Omega'}=0$.
+
+For the first step this gives
+\begin{equation}
+\label{eq:V04-dualframe}
+\begin{aligned}
+ U(2)&\longrightarrow U(1),\qquad (N_1',N_2',N_3')=(3,4,5),\\
+ N_{\Gamma'}&=N_2N_3=12,\qquad N_{(M,\Gamma)\,\mathrm{removed}}=N_1N_2=15.
+\end{aligned}
+\end{equation}
+The surviving $U(1)$ fields are three charge-$+1$ chirals $P'$, four charge-$-1$ chirals
+$\Phi'$, five charge-$+1$ Fermis $\Psi'$, twelve neutral Fermis $\Gamma'$, and two
+charge-$+1$ determinant Fermis $\Omega'$. The singlet $J$ couplings contract the three
+$P'$ and four $\Phi'$ flavors. Repeating the same construction gives a $U(3)$ frame
+with four $P''$, five $\Phi''$, three $\Psi''$, twenty singlet Fermis, and two determinant
+Fermis of charge $+3$, then the initial $U(2)$ table with fifteen singlet Fermis.
+This follows the full matter transformation as well as its rank arithmetic.
+
+\medskip\noindent\textbf{The order-three return, checked in all three frames.}\enspace
+Apply the combined move to an explicit asymmetric balanced triple, $(N_1, N_2, N_3) = (5,3,4)$, with
+$N_c = \tfrac12(5 + 3 - 4) = 2$. Recomputing the rank from \eqref{eq:V04-ggpanomrestate} after each
+flavor permutation,
+\begin{align}
+\label{eq:V04-trialityranks}
+  (5,3,4): \ &N_c = \tfrac12(5+3-4) = 2, \quad 5+3-4-2\cdot 2 = 0, \notag\\
+  (3,4,5): \ &N_c = \tfrac12(3+4-5) = 1, \quad 3+4-5-2\cdot 1 = 0, \notag\\
+  (4,5,3): \ &N_c = \tfrac12(4+5-3) = 3, \quad 4+5-3-2\cdot 3 = 0,
+\end{align}
+these are three evaluations of the balanced-rank polynomial. The second is not an $SU(1)$
+anomaly. Using the actual determinant charges, the abelian coefficients in the three frames are
+\[
+ U(2):\ 2(5+3-4)-2(2)^2=8-8=0,\qquad
+ U(1):\ 3+4-5-2(1)^2=2-2=0,
+\]
+\[
+ U(3):\ 3(4+5-3)-2(3)^2=18-18=0.
+\]
+Omitting the two $\Omega$ fields instead leaves $8,2,18$, respectively.
+Tracking $(N_1,N_2,N_3;N_c)$ through the three steps,
+\begin{equation}
+\label{eq:V04-trialityorbit}
+  (5,3,4;\,2) \;\to\; (3,4,5;\,1) \;\to\; (4,5,3;\,3) \;\to\; (5,3,4;\,2),
+\end{equation}
+the intermediate ranks $2, 1, 3$ genuinely different and the third application returning the original
+data, $T^3 = \mathds{1}$. The orbit has length three, not two. Without the flavor permutation the bare
+rank recursion would close at two; the permutation is what makes it a triality. When the flavor numbers
+coincide the node is self-dual,
+\begin{equation}
+\label{eq:V04-selfdual}
+  N_1 = N_2 = N_3 \;\Longrightarrow\; N_2 = 2N_c, \quad N_c' = N_2 - N_c = N_c,
+\end{equation}
+the permutation the identity and the rank fixed: a triality fixed point of order one, a single
+self-dual frame.
+
+\medskip\noindent\textbf{The evidence.}\enspace
+The infrared triality is a physical proposal supported by the source's flavor-anomaly,
+central-charge and equivariant-index comparisons. The rank orbit alone does not establish it.
+With the complete matter table we can also compute the gravitational coefficient:
+\[
+ \mathrm{Tr}\,\gamma^3=N_c(N_1+N_2-N_3)-N_1N_2-2-N_c^2.
+\]
+On the three frames this is $8-15-2-4=-13$, $2-12-2-1=-13$, and
+$18-20-2-9=-13$. Here the singlet Fermis, determinant pair and entire $U(N_c)$
+gaugino dimension all matter. This is one matched gravitational coefficient, distinct from
+the gauge-anomaly cancellations. The source also compares the central charges and the genus of
+\S\ref{sec:V04-ellgenus}. The elliptic genus is the sharpest: a whole function of the fugacities, its
+equality compares a signed protected counting function; cancellations can hide states. As a cheap necessary check one can
+also form a permutation-symmetric combination of the flavor numbers, the toy quantity
+\begin{equation}
+\label{eq:V04-flavorinv}
+  I \;=\; N_1 N_2 + N_2 N_3 + N_3 N_1 - \tfrac12\big(N_1^2 + N_2^2 + N_3^2\big),
+\end{equation}
+symmetric in $(N_1, N_2, N_3)$ and so unchanged by the permutation \eqref{eq:V04-trialityperm}. This is
+a toy symmetric check, not a named central-charge or anomaly formula: it is invariant precisely because
+it is a symmetric function of the flavor multiset, so it gives only a necessary check. On the orbit the three
+frames each give
+\begin{equation}
+\label{eq:V04-flavorinvworked}
+  I \;=\; (15 + 12 + 20) - \tfrac12(25 + 9 + 16) \;=\; 47 - 25 \;=\; 22,
+\end{equation}
+the same value (the same multiset reordered), while a mismatched $(6,3,4)$ gives $I = 54 - 30.5 = 23.5
+\neq 22$ and is not a frame. The check does real work only in the negative direction (rejecting a
+wrong-multiset candidate); the genuine relation is the anomaly, central-charge, and elliptic-genus
+matches, not a symmetric polynomial in the ranks. The displayed gravitational match uses the complete surviving matter. The source's central-charge
+and index comparisons provide further evidence; none of these necessary tests is a proof of
+infrared equivalence. The dynamical triality discussion is deferred to Volume~IV.
+
+\begin{table}[ht]
+\centering
+\small
+\setlength{\tabcolsep}{9pt}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{@{}ccccc@{}}
+\toprule
+frame & $N_1$ & $N_2$ & $N_3$ & $N_c$ \\
+\midrule
+$1$ & $5$ & $3$ & $4$ & $2$ \\
+\midrule
+$2$ (dualize) & $3$ & $4$ & $5$ & $1$ \\
+\midrule
+$3$ (dualize) & $4$ & $5$ & $3$ & $3$ \\
+\midrule
+$1$ (return) & $5$ & $3$ & $4$ & $2$ \\
+\bottomrule
+\end{tabular}
+\caption{One $\mathcal{N}=(0,2)$ triality orbit in Gadde--Gukov--Putrov conventions. Each step applies the rank
+map $N_c \mapsto N_2 - N_c$ together with the flavor cyclic permutation $(N_1, N_2, N_3) \mapsto (N_2,
+N_3, N_1)$, and generates the dual matter (permuted charged blocks, surviving singlet Fermis and determinant Fermis). The
+intermediate ranks $2, 1, 3$ differ and the third step returns the original data ($T^3 =
+\mathds{1}$): the orbit has length three, not two.}
+\label{tab:V04-triality}
+\end{table}
+
+\begin{keybox}{Common misconception: $\mathcal{N}=(0,2)$ triality is a $2d$ Seiberg duality}
+Seiberg duality in four dimensions is an order-two relation: dualizing twice returns the original
+theory. $\mathcal{N}=(0,2)$ triality is order \emph{three}. The rank map $N_c \mapsto N_2 - N_c$ alone is an
+involution, but the triality is the rank map \emph{together with} the flavor cyclic permutation
+$(N_1, N_2, N_3) \mapsto (N_2, N_3, N_1)$, and the combined move closes only after three applications,
+$T^3 = \mathds{1}$. The three frames are three \emph{different} ultraviolet gauge theories, with dual
+matter (permuted charged blocks, singlet Fermis and determinant Fermis), that flow to the same infrared physics, and
+the relation is checked by the anomaly, central-charge, and elliptic-genus matches across all three.
+\end{keybox}
+
+\bigskip
+\begin{center}
+\rule{0.4\textwidth}{0.4pt}\\[3pt]
+{\large\textsf{\textbf{Part III.\enspace The shared protected interface}}}\\[2pt]
+\rule{0.4\textwidth}{0.4pt}
+\end{center}
+\medskip
+
+\noindent The last two sections are the genuinely shared technology. The elliptic genus
+(\S\ref{sec:V04-ellgenus}) is a $\mathcal{N}=(0,2)$ object that specializes to $\mathcal{N}=(2,2)$ and is the sharpest
+protected check for both worlds, including the triality of Part~II and the GLSM phases of Part~I. A
+final comparison table (\S\ref{sec:V04-compare}) reads the two worlds side by side and routes each
+structure to the construction volume that consumes it.
+
+\section{The elliptic genus}
+\label{sec:V04-ellgenus}
+
+The sharpest protected observable of a $2d$ $\mathcal{N}=(0,2)$ theory is its elliptic genus, the supersymmetric
+partition function on a two-torus. It is the two-dimensional analog of the $4d$ superconformal index of
+Chapter~3: a flavored, signed counting function, invariant under continuous deformations, that matches
+across dualities. It is a $\mathcal{N}=(0,2)$ object that specializes to $\mathcal{N}=(2,2)$, which is why it is the shared
+tool that closes the chapter rather than a Part-I or Part-II section.
+
+\medskip\noindent\textbf{A protected index.}\enspace
+For a general $\mathcal{N}=(0,2)$ theory, the torus trace in the Ramond--Ramond sector weights
+$(-1)^F$ by the left- and right-moving Hamiltonians and by flavor charges $K_a$. In a
+$\mathcal{N}=(2,2)$ theory with a left-moving R charge $J_L$, one may also turn on its
+fugacity $y$. Keeping these two gradings distinct gives
+\begin{equation}
+\label{eq:V04-ellgenus}
+  \begin{aligned}
+  Z_{T^2}^{(0,2)}(\tau,\boldsymbol{x})
+    &= \mathrm{Tr}_{RR}\!\left[(-1)^F q^{H_L}\bar q^{H_R}
+       \prod_a x_a^{K_a}\right],\\
+  Z_{T^2}^{(2,2)}(\tau,y,\boldsymbol{x})
+    &= \mathrm{Tr}_{RR}\!\left[(-1)^F q^{H_L}\bar q^{H_R}y^{J_L}
+       \prod_a x_a^{K_a}\right],
+  \end{aligned}
+  \qquad q=e^{2\pi i\tau},\quad y=e^{2\pi i z}.
+\end{equation}
+For a compact theory with a discrete spectrum and a convergent supersymmetric trace,
+positive-$H_R$ states pair and cancel. This gives holomorphy in $\tau$. Deformation invariance
+also assumes that states do not escape to a continuum. A weak Jacobi form further requires
+holomorphy in the elliptic variables, the appropriate integral charge lattice (or specified
+multiplier), and the weak lower bound on Fourier powers in the chosen RR normalization.
+Under these hypotheses the anomaly data fix the modular and elliptic transformation laws.
+
+Flavor fugacities can regulate zero modes when noncompact directions are present. Such an
+equivariant answer may instead be meromorphic in those fugacities. One must specify the
+supersymmetric regulator and keep fugacities away from poles; removing it need not leave a
+finite holomorphic genus. A continuous spectrum can contribute a nonholomorphic completion
+through unequal boson and fermion densities. Gauge-anomaly cancellation alone excludes none
+of these possibilities.
+
+Place it among the indices already known. The Witten index $\mathrm{Tr}(-1)^F$ counts ground states
+with signs, one number. The elliptic genus refines it: it keeps the dependence on $\tau$ (through
+$q^{H_L}$) and on the fugacities, so it counts the tower of right-moving-supersymmetric states
+graded by left-moving energy. For a general $\mathcal{N}=(0,2)$ theory, define
+$I_0(\boldsymbol{x})=[q^0]Z_{T^2}^{(0,2)}$ as the coefficient of the unshifted $q^0$ term.
+It can vanish even when the leading ground-state contribution is nonzero: the free Fermi
+factor begins with $q^{1/12}(x^{1/2}-x^{-1/2})$. Reading a ground-state index then
+requires removing that specified leading power. The raw coefficient need not equal a
+$q\to0$ limit or a genus of the target alone. A more specific geometric limit holds for a compact
+$\mathcal{N}=(2,2)$ Calabi--Yau sigma model on a complex $d$-fold $X$ with its left R
+fugacity $y$ retained and all flavor fugacities set to one,
+\begin{equation}
+\label{eq:V04-genuslimits}
+  \begin{aligned}
+  [q^0]Z_{T^2}^{(0,2)}
+    &= I_0(\boldsymbol{x}) &&(\text{unshifted coefficient}),\\
+  Z_{T^2}^{(2,2)}\big|_{q\to0,\,\boldsymbol{x}=\boldsymbol{1}}
+    &= y^{-d/2}\chi_{-y}(X) &&(\text{compact Calabi--Yau target}),\\
+  Z_{T^2}^{(2,2)}\big|_{q\to0,\,y=1,\,\boldsymbol{x}=\boldsymbol{1}}
+    &= \chi(X)=\mathrm{Tr}(-1)^F &&(\text{Witten index}).
+  \end{aligned}
+\end{equation}
+Here the uncentered Hirzebruch convention is
+$\chi_t(X)=\sum_{p,q=0}^{d}(-1)^q h^{p,q}(X)t^p$; the substitution
+$t=-y$ supplies the extra $(-1)^p$, and $y^{-d/2}$ centers the R charges. Thus this is
+not an unshifted $\chi_y$ equality. For K3, the nonzero Hodge numbers are
+$h^{0,0}=h^{2,0}=h^{0,2}=h^{2,2}=1$ and $h^{1,1}=20$, so
+$\chi_{-y}(K3)=2+20y+2y^2$ and its centered value is
+$2y^{-1}+20+2y$. At $y=1$ it gives $24$; weighting K3 only by a trivial
+flavor instead also gives the constant $24$, with no $y$ dependence. The distinction
+matters when a $\mathcal{N}=(0,2)$ theory carries nontrivial bundle data.
+Matching the regulated genus as a function is a stronger test than
+matching one number: two theories can share a Witten index yet differ in genus, and equality of the
+genus compares the signed protected spectrum. This is why it is the sharpest triality test in
+\S\ref{sec:V04-triality}.
+
+\medskip\noindent\textbf{The free-field building blocks.}\enspace
+The genus of an interacting theory is assembled from free-field factors, one per multiplet, and the
+two $\mathcal{N}=(0,2)$ multiplets contribute reciprocal factors. A free $\mathcal{N}=(0,2)$ chiral of fugacity $z$ contributes
+\begin{equation}
+\label{eq:V04-chiralfactor}
+  Z_{\Phi} \;=\; \frac{i\,\eta(\tau)}{\theta_1(\tau, z)},
+\end{equation}
+$\theta_1$ in the \emph{denominator}, a pole reflecting the boson zero modes. A free $\mathcal{N}=(0,2)$ Fermi of
+fugacity $z$ contributes
+\begin{equation}
+\label{eq:V04-fermifactor}
+  Z_{\Lambda} \;=\; \frac{i\,\theta_1(\tau, z)}{\eta(\tau)},
+\end{equation}
+$\theta_1$ in the \emph{numerator}, a zero reflecting the left-moving fermion zero mode. With
+\emph{matched} fugacity and R-shift assignments the two are reciprocal up to the phase,
+\begin{equation}
+\label{eq:V04-reciprocal}
+  Z_{\Phi}\, Z_{\Lambda} \;=\; \frac{i\,\eta}{\theta_1}\cdot\frac{i\,\theta_1}{\eta} \;=\; i^2 \;=\;
+ -1,
+\end{equation}
+$\theta_1$ and $\eta$ cancelling. This is a useful matched-argument cancellation, but it is only a
+\emph{mnemonic}, not the general genus of a $\mathcal{N}=(2,2)$ chiral. In the
+$\mathcal{N}=(2,2)\to\mathcal{N}=(0,2)$ decomposition the chiral and Fermi factors usually carry
+R/flavor-shifted arguments, so their product is the standard nontrivial theta-function ratio; only when
+the arguments are deliberately matched do the pole and zero cancel as in \eqref{eq:V04-reciprocal}. The
+universal statement is the \emph{placement}: chiral is $\theta_1$-in-the-denominator, Fermi is
+$\theta_1$-in-the-numerator, never swapped; for noncompact free chirals the boson zero modes add
+another subtlety.
+
+The $q$-expansions make the matched-argument reciprocity concrete. In a schematic oscillator limit with
+the zero-mode prefactors suppressed, the chiral factor is the inverse product (the right-moving boson
+tower) and the Fermi factor is the product itself (the alternating single left-moving fermion sum),
+\begin{align}
+\label{eq:V04-qexpansions}
+  Z_{\Phi} &\;\sim\; \frac{1}{\prod_{n\ge 1}(1 - q^n)} \;=\; 1 + q + 2q^2 + 3q^3 + 5q^4 + \cdots,
+  \notag\\[2pt]
+  Z_{\Lambda} &\;\sim\; \prod_{n\ge 1}(1 - q^n) \;=\; 1 - q - q^2 + q^5 + \cdots,
+\end{align}
+the chiral coefficients the partition numbers $p(n) = 1,1,2,3,5,\dots$, the Fermi coefficients the
+pentagonal-number signs of Euler's identity. Their product is $1$ order by order,
+\begin{equation}
+\label{eq:V04-qproduct}
+ Z_{\Phi}\, Z_{\Lambda} \;\sim\; \big(1 + q + 2q^2 + \cdots\big)\big(1 - q - q^2 + \cdots\big)
+ \;=\; 1 + 0\cdot q + 0\cdot q^2 + \cdots \;=\; 1,
+\end{equation}
+the reciprocity read off the series. This computation is deliberately limited: it says that a chiral
+pole and a Fermi zero cancel when their arguments match. It does \emph{not} say that the matter
+contribution of every $\mathcal{N}=(2,2)$ theory is trivial. A compact $\mathcal{N}=(2,2)$ Calabi--Yau sigma model has a full
+$q$-dependent elliptic genus, a weak Jacobi form under the stated hypotheses; its $q\to0$
+limit with the left R fugacity is $y^{-d/2}\chi_{-y}(X)$ in the convention above, and
+setting $y=1$ there gives the coarser signed index.
+
+\medskip\noindent\textbf{The gauge-theory genus and its localization.}\enspace
+For a gauge theory the elliptic genus is a contour integral over the gauge-holonomy fugacities $u$, the
+one-loop determinants of the matter and gauge multiplets assembled into a meromorphic form and
+integrated by the Jeffrey--Kirwan prescription,
+\begin{equation}
+\label{eq:V04-JK}
+  Z_{T^2} \;=\; \frac{1}{|W|}\oint_{\mathrm{JK}} \prod_{a} \frac{du_a}{2\pi i\, u_a}\;
+  Z_{\text{vec}}(u,\tau)\;\prod_{\text{matter}} Z_{\Phi/\Lambda}(u, z, \tau),
+\end{equation}
+the chiral \eqref{eq:V04-chiralfactor} and Fermi \eqref{eq:V04-fermifactor} factors of the charged
+matter dressed with the gauge fugacities, $Z_{\text{vec}}$ the Cartan factor, $|W|$ the Weyl-group
+order. The Jeffrey--Kirwan residue prescription selects which poles contribute (a chamber-dependent
+rule for the meromorphic holonomy integral). The output inherits modular covariance under
+the anomaly and regulator assumptions; holomorphy needs the additional spectral conditions
+above. The localization derivation and contour prescription belong to Volume~IV.
+
+\medskip\noindent\textbf{Gauge consistency and holomorphy are separate conditions.}\enspace
+The theta-function transformations detect the gauge anomaly. Without its cancellation the
+integrand does not define the gauge-invariant torus partition function of this stand-alone
+model. This necessary condition has a more limited consequence than holomorphy:
+\begin{align}
+\label{eq:V04-modulargate}
+ \mathcal A_{\rm gauge}=0\ &\not\Longrightarrow\ Z_{T^2}\ \text{a holomorphic weak Jacobi form},\notag\\
+ \mathcal A_{\rm gauge}\ne0\ &\Longrightarrow\ \text{no gauge-invariant genus of the stated model}.
+\end{align}
+For the noncompact $\mathbb C^4$ brick, $4-3-1=0$ tests the local nonabelian anomaly;
+it does not compactify the target or remove continuum and zero-mode effects. The free-chiral
+factor \eqref{eq:V04-chiralfactor} already exhibits a pole at zero flavor fugacity.
+The compactness, charge and spectral hypotheses, or a specified equivariant regulator, are
+therefore part of any modularity or triality-index comparison.
+
+\section[Comparison of two-dimensional theories]{\texorpdfstring{$\mathcal{N}=(2,2)$}{N=(2,2)} and \texorpdfstring{$\mathcal{N}=(0,2)$}{N=(0,2)}: structures and uses}
+\label{sec:V04-compare}
+
+With both worlds built, a side-by-side comparison makes the architecture explicit and shows where each structure enters later constructions. Table~\ref{tab:V04-compare} reads the two worlds together:
+the balanced four-supercharge $\mathcal{N}=(2,2)$ theory with its two holomorphic sectors and Kähler geometry,
+against the chiral two-supercharge $\mathcal{N}=(0,2)$ theory with its independent $E/J$ data and holomorphic
+bundle.
+
+\begin{table}[ht]
+\centering
+\small
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.35}
+\begin{tabular}{@{}p{0.22\textwidth}p{0.35\textwidth}p{0.35\textwidth}@{}}
+\toprule
+feature & $\mathcal{N}=(2,2)$ & $\mathcal{N}=(0,2)$ \\
+\midrule
+supercharges & $4$ (two right, two left) & $2$ (two right) \\
+\midrule
+holomorphic data & $W(\Phi)$ and $\widetilde W(\Sigma)$, two sectors & $E_a$ and $J^a$, two independent
+data per Fermi \\
+\midrule
+geometric meaning & Kähler / complex geometry, GLSM phases & holomorphic bundle $E \to X$, heterotic
+data \\
+\midrule
+anomaly role & axial anomaly gates the B-twist / CY condition & gauge anomaly must cancel, gravitational
+anomaly only matches \\
+\midrule
+extremization & inherited as the special case $E = TX$ & $c$-extremization central, $c_R = 3\,\mathrm{Tr}
+[\gamma^3 R^2]$ \\
+\midrule
+protected index & left-R-graded genus; $q^0=y^{-d/2}\chi_{-y}(X)$ for compact CY $X$ & flavor-graded genus; $q^0$ depends on bundle and flavor data \\
+\midrule
+duality & mirror symmetry ($A(X) \cong B(\hat X)$) & triality (order three) \\
+\midrule
+later use & GLSM / mirror / Calabi--Yau phases (Volume~IV) & brane brick models / $\mathcal{N}=(0,2)$ quivers
+(Volume~VI) \\
+\bottomrule
+\end{tabular}
+\caption{The two $2d$ four-supercharge and two-supercharge worlds side by side. The $\mathcal{N}=(2,2)$ theory is
+recovered from $\mathcal{N}=(0,2)$ by locking $E = TX$; the genuinely $\mathcal{N}=(0,2)$ physics is the freedom $E \neq TX$,
+the independent $E/J$ data, and the order-three triality. The elliptic genus is the shared protected
+object; under the stated spectral hypotheses it has Jacobi-form behavior. In a compact
+$\mathcal{N}=(2,2)$ Calabi--Yau sigma model, the left-R-graded $q^0$ term is the centered
+geometric genus. The two rightmost
+routings name the construction volumes that read this data: Volume~IV for the $\mathcal{N}=(2,2)$ mirror and phase
+machinery, Volume~VI for the $\mathcal{N}=(0,2)$ brane brick models.}
+\label{tab:V04-compare}
+\end{table}
+
+\section*{Exit checklist}
+\addcontentsline{toc}{section}{Exit checklist}
+\markboth{Exit checklist}{Exit checklist}
+
+After this chapter the reader can
+\begin{enumerate}
+\item place a $2d$ theory on the supercharge count ($\mathcal{N}=(2,2) = 4$, $\mathcal{N}=(0,2) = 2$ real supercharges by $p
++ q$), identify the $\mathcal{N}=(2,2)$ chiral, twisted-chiral, and vector multiplets and the $\mathcal{N}=(0,2)$ chiral,
+Fermi, and vector multiplets, decompose $\mathcal{N}=(2,2)\ \text{chiral} = \mathcal{N}=(0,2)\ \text{chiral} + \mathcal{N}=(0,2)\
+\text{Fermi}$ component by component, and name the vector and axial R-symmetries $U(1)_V$, $U(1)_A$;
+\item (Part~I) hold the two $\mathcal{N}=(2,2)$ holomorphic sectors apart (the ordinary $W(\Phi)$ over $\int
+d^2\theta$ and the twisted $\widetilde W(\Sigma)$ over $\int d\theta^+ d\bar\theta^-$), read the
+FI/theta $t = r - i\theta$ as the coefficient of the linear $\widetilde W = t\Sigma$, and name the
+chiral (Jacobi) and twisted-chiral (quantum-cohomology) rings;
+\item (Part~I) compute the $\mathbb{CP}^{N-1}$ quantum cohomology from the effective twisted
+superpotential $\widetilde W_{\mathrm{eff}} = -t\Sigma - N\Sigma(\log\Sigma - 1)$, get $\Sigma^N =
+e^{-t} = q$ and the ring $\mathbb{C}[\Sigma]/(\Sigma^N - q)$ with $N$ vacua, and work the quintic in
+both chambers (the $\mathbb{P}^4$ quotient of dimension $4$, the $G_5 = 0$ cut to $3$, the
+$U(1)\to\mathbb{Z}_5$ Higgsing at $|P|^2 = -r/5$, the matched $\hat c = 3$) without confusing $W = 0$
+with the quotient-then-cut construction;
+\item (Part~I) name the A-twist ($U(1)_V$, quantum cohomology $\mathbb{C}[x]/(x^N - q)$, not gated by
+the CY condition) and the B-twist ($U(1)_A$, the Jacobi ring $\mathbb{C}[\Phi_i]/(\partial_i W)$, gated
+by $c_1(TX) = 0$), and read the Hori--Vafa mirror exchanging them at the level of the untwisted
+theories;
+\item (Part~II) write the $\mathcal{N}=(0,2)$ scalar potential $V \supset \sum_a|E_a|^2 + \sum_a|J^a|^2 + V_D$,
+read its supersymmetric vacua $E_a = 0$, $J^a = 0$, verify the closure $\sum_a \mathrm{Tr}(E_a J^a) =
+0$ (the Jacobi identity on the $\mathbb{C}^4$ brick), and state correctly that $E$ and $J$ enter
+symmetrically, distinguish complex conjugation of values from Fermi replacement with exchanged
+holomorphic $E/J$ roles;
+\item (Part~II) distinguish an ungauged $\mathcal{N}=(2,2)$ LG model ($E = 0$, $J = \partial W$) from a gauged
+$\mathcal{N}=(2,2)$ GLSM ($E_i = \sqrt2\, Q_i\, \Sigma\, \Phi_i \neq 0$), and verify the gauged quintic closure
+$\sum_i E_i J^i + E_P J^P = \sqrt2\,\Sigma P(\sum_i \phi_i\partial_i G_5 - 5 G_5) = 0$ by Euler homogeneity and
+gauge invariance (in this hypersurface the same degree-five charge assignment is also the Calabi--Yau
+condition), plus the bundle interpretation ($E = TX$ for $\mathcal{N}=(2,2)$, $E \neq
+TX$ for $\mathcal{N}=(0,2)$, with $\mathrm{ch}_2(E) = \mathrm{ch}_2(TX)$, $c_1(E) \equiv c_1(TX) \bmod 2$);
+\item (Part~II) check the $2d$ gauge anomaly ($4 - 3 - 1 = 0$) and the gravitational anomaly $c_R - c_L
+= \mathrm{Tr}\,\gamma^3$ (matched, not cancelled), and run $c$-extremization: assemble $c_R^{\mathrm{tr}}
+= 3\mathrm{Tr}[\gamma^3 R^2]$, solve $k_{RF} = 0$, get the positive $c_R = 3k/(k+2)$ of the $\mathcal{N}=(0,2)$
+$A_{k+1}$ minimal model, read $c_L = c_R - \mathrm{Tr}\,\gamma^3$, and recognize the saddle (indefinite
+Hessian) and the negative-output formal example for what they are;
+\item (Part~II) follow the sourced $\mathcal{N}=(0,2)$ triality proposal in the declared flavor conventions (the $U(N_c)$ node with $(N_1, N_2,
+N_3)$, the rank map $N_c \mapsto N_2 - N_c$, the flavor permutation, the dual matter with mesons and
+singlet and determinant Fermis), verify the order-three return $T^3 = \mathds{1}$, and evaluate the local gauge and gravitational coefficients in the three
+frames, with the elliptic genus the sharpest check and the symmetric flavor quantity a toy consistency
+test;
+\item (Part~III) define the elliptic genus as a protected index (right-movers cancel), assign the
+chiral ($i\eta/\theta_1$) and Fermi ($i\theta_1/\eta$) factors (never swapped, reciprocal only for
+matched fugacities), write the Jeffrey--Kirwan localization skeleton, state its gauge-anomaly, spectral and regulator hypotheses, and read the $\mathcal{N}=(2,2)$-versus-$\mathcal{N}=(0,2)$ comparison table with its links to Volumes~IV and~VI.
+\end{enumerate}
+
+\bigskip
+\section*{Status and sources}
+\addcontentsline{toc}{section}{Status and sources}
+\markboth{Status and sources}{Status and sources}
+{\small
+
+\noindent\textbf{Scope of the calculations.}\enspace
+The polynomial quotient, Euler identities, trace Jacobi identity, conditional derivative, constrained polynomial calculation, structural charge equation and rank-orbit calculation are mathematical deductions \ec{MATH} under the hypotheses stated with their equations. The computed anomaly coefficients \ec{ANOM} are conditional on the stated representations. Matching one gravitational coefficient across the three frames does not establish duality.
+
+\medskip\noindent\textbf{Primary sources.}\enspace
+Gadde--Gukov--Putrov (2013), arXiv:1310.0818, \S2 after (3) supplies the Fermi replacement;
+\S3.1's two matter tables and (48) fix the SQCD model and cyclic roles; \S4, (63)--(65)
+and \S4.1 fix local nonabelian and determinant anomalies and the removal of massive
+chiral--Fermi pairs. Benini--Bobev (2013), arXiv:1211.4030, (2)--(7) and (13), gives the
+anomaly-trace and stationarity premises under the normalizability hypotheses stated there.
+Benini--Eager--Hori--Tachikawa (2013), arXiv:1308.4896, \S2.2, (2.13)--(2.15), supplies
+the determinants, and \S2.3 supplies the residue prescription.
+\textcite{Benini:2013xpa}, \S2.1 (2.1) and \S2.2 (2.12), distinguishes the left R
+fugacity of a $\mathcal{N}=(2,2)$ trace from general $\mathcal{N}=(0,2)$ flavor gradings;
+\S4.1 (4.4) and \S4.5 support the compact geometric limit used in.
+The K3 Hodge-number calculation following \eqref{eq:V04-genuslimits} fixes its sign and
+degree shift, but does not prove a full elliptic-genus identity.
+\textcite{Murthy:2013mya}, \S1 and \S3, gives the continuous-spectrum obstruction.
+The one-loop potential is imported from Hori--Vafa (2000), arXiv:hep-th/0002222, (3.39), with $Q_i=1$ and $\mu=1$. Differentiating it does not compute the loop determinant or prove its sign.
+The general supersymmetry condition comes from Gadde--Gukov--Putrov, \S2, (4). Evaluating the brick examples does not derive the general condition.
+
+The chapter uses the stated superpotential and $\mathcal{N}=(0,2)$ $E/J$ conventions, the definition of GLSM charges as the integer kernel of the toric ray matrix, and the FI/theta parameter $t=r-i\theta$ and its chambers. It takes the gauge group to be $\prod_i U(N_i)$ in the indicated quivers. The $(p,q)$ count and $2d$ Majorana--Weyl reality use the conventions of Chapter~1.
+
+Part~I introduces $\mathcal{N}=(2,2)$ in \S\ref{sec:V04-22data}--\S\ref{sec:V04-twist}, Part~II treats $\mathcal{N}=(0,2)$ in \S\ref{sec:V04-ej}--\S\ref{sec:V04-triality}, and Part~III discusses their shared tools in \S\ref{sec:V04-ellgenus}--\S\ref{sec:V04-compare}.
+
+\medskip\noindent\textsf{\textcolor{RoyalBlue}{\textbf{\S\ref{sec:V04-kinematics}\enspace Kinematics and R-symmetries.}}}\enspace
+The $(p,q)$ supercharge count \eqref{eq:V04-pqcount} with $\mathcal{N}=(2,2) = 4$ \eqref{eq:V04-22count} and $\mathcal{N}=(0,2)
+= 2$ \eqref{eq:V04-02count} (the reduction of $4d\ \mathcal{N}=1$); the vector and axial
+R-symmetries $U(1)_V$, $U(1)_A$ \eqref{eq:V04-VA} (the axial anomaly $\propto c_1$); the $\mathcal{N}=(2,2)$
+chiral, twisted-chiral, and vector multiplets, the $\mathcal{N}=(0,2)$ chiral, Fermi, and vector, and the
+$\mathcal{N}=(2,2)\to\mathcal{N}=(0,2)$ decompositions \eqref{eq:V04-decompchiral}, \eqref{eq:V04-decompvector}
+(Table~\ref{tab:V04-multiplets}); the chapter map into the three parts. Source account
+(\textcite{Witten:1993yc} the $\mathcal{N}=(2,2)$ multiplet grammar; \textcite{Hori:2003ic} the $2d$ multiplet
+spine). Additional calculations include the $(p,q)$ count $\mathcal{N}=(2,2)=4$, $\mathcal{N}=(0,2)=2$ from the ch.1 ladder, the
+$\mathcal{N}=(2,2)\to\mathcal{N}=(0,2)$ content bookkeeping, and that the Fermi supplies the left-moving fermion the $\mathcal{N}=(0,2)$
+chiral lacks. 
+
+\medskip\noindent\textsf{\textcolor{RoyalBlue}{\textbf{\S\ref{sec:V04-22data}\enspace Part~I: the $\mathcal{N}=(2,2)$ holomorphic sectors and rings.}}}\enspace
+The two holomorphic data of a $\mathcal{N}=(2,2)$ theory: the ordinary $W(\Phi)$ over $\int d^2\theta$
+\eqref{eq:V04-Wordinary} and the twisted $\widetilde W(\Sigma)$ over $\int d\theta^+ d\bar\theta^-$
+\eqref{eq:V04-Wtwisted}, with the linear $\widetilde W = t\Sigma$, $t = r - i\theta$
+\eqref{eq:V04-twistedt} carrying the FI/theta parameter as twisted-chiral data
+\eqref{eq:V04-tsplit}; the chiral (Jacobi) ring $\mathcal{R}_B = \mathbb{C}[\Phi_i]/(\partial_i W)$
+\eqref{eq:V04-jacobiring} and the twisted-chiral (quantum-cohomology) ring, exchanged by mirror
+symmetry, with the worked $A_{k+1}$ Jacobi ring \eqref{eq:V04-A2ring}--\eqref{eq:V04-Akchat}. Source account
+(\textcite{Witten:1993yc} the $\mathcal{N}=(2,2)$ grammar and FI/theta; \textcite{Hori:2003ic} the two rings).
+The identification of $\mathbb{C}[\Phi_i]/(\partial_i W)$ with the physical LG chiral ring
+is imported from the cited sources. The worked one-variable quotient uses elementary
+polynomial division. Using the supplied $\mathbb{CP}^{N-1}$ relation $\Sigma^N-q$ determines the quotient and its count in that example. The physical ring identification and a general Jacobi-quotient construction require additional input. 
+
+\medskip\noindent\textsf{\textcolor{RoyalBlue}{\textbf{\S\ref{sec:V04-glsm}\enspace Part~I: the GLSM, $\mathbb{CP}^{N-1}$, the quintic.}}}\enspace
+The gauged linear sigma model, the D-term $\sum_i Q^a_i |\phi_i|^2 = r_a$ \eqref{eq:V04-dterm}, the
+$\mathbb{CP}^{N-1}$ effective twisted superpotential $\widetilde W_{\mathrm{eff}} = -t\Sigma -
+N\Sigma(\log\Sigma - 1)$ \eqref{eq:V04-cpnWeff}, the vacuum equation $\partial_\Sigma \widetilde
+W_{\mathrm{eff}} = -t - N\log\Sigma = 0 \Rightarrow \Sigma^N = e^{-t} = q$ \eqref{eq:V04-cpnvacuum}, and
+the quantum cohomology $\mathbb{C}[\Sigma]/(\Sigma^N - q)$ with $N$ vacua \eqref{eq:V04-cpnQC}; the FI
+chambers, the quantum Kähler moduli space with its discriminant locus (a massless state / noncompact
+Coulomb branch, not a shrinking curve), the geometric (GIT quotient / Calabi--Yau) and Landau--Ginzburg
+phases as two regimes of one RG flow, and the CY condition $\sum_i Q_i^a = 0$ \eqref{eq:V04-quinticCY};
+the quintic walked ($U(1)$ with $(+1)^5, -5$, $W = P G_5$ \eqref{eq:V04-quinticW}, the $\mathbb{P}^4$
+quotient of dimension $4$ \eqref{eq:V04-P4}, the $G_5 = 0$ cut to $3$ \eqref{eq:V04-quinticdim}, the
+$U(1) \to \mathbb{Z}_5$ Higgsing at $|P|^2 = -r/5$ \eqref{eq:V04-Z5}, and $\hat c = 3$ geometric and LG
+\eqref{eq:V04-lgchat}--\eqref{eq:V04-quinticlgchat}). Source account (\textcite{Witten:1993yc} the phases,
+the FI chambers, the quintic; \textcite{Hori:2000kt} the effective twisted superpotential and mirror;
+\textcite{Witten:1993jg} the LG central charge). Additional calculations include the $\mathbb{CP}^{N-1}$ vacuum
+equation $\partial_\Sigma \widetilde W_{\mathrm{eff}} = -t - N\log\Sigma$ (the sign giving $\Sigma^N =
+e^{-t}$, not the plus-sign $e^{+t}$), the $N$-vacua quantum cohomology, the quintic $\sum Q^a = 0$, the
+$\mathbb{P}^4$ quotient dimension, the hypersurface dimension $3$, the $U(1) \to \mathbb{Z}_5$
+Higgsing, and the LG $\hat c = \sum(1 - 2q_i) = 3$ matching the geometric $\hat c = 3$.  The
+phase theorem is routed.
+
+\medskip\noindent\textsf{\textcolor{RoyalBlue}{\textbf{\S\ref{sec:V04-twist}\enspace Part~I: the A and B twists and mirror symmetry.}}}\enspace
+The two $\mathcal{N}=(2,2)$ topological twists: the A-twist ($U(1)_V$, holomorphic maps, quantum cohomology
+$\mathcal{R}_A = \mathbb{C}[x]/(x^N - q)$ \eqref{eq:V04-ARing} tied to \S\ref{sec:V04-glsm}, NOT gated
+by the CY condition) and the B-twist ($U(1)_A$, constant maps, the Jacobi ring $\mathcal{R}_B =
+\mathbb{C}[\Phi_i]/(\partial_i W)$ \eqref{eq:V04-BRing}, requires $c_1(TX) = 0$ \eqref{eq:V04-btwistCY},
+i.e. $\sum_i Q_i = 0$ for a GLSM \eqref{eq:V04-U1Aanomaly}); mirror symmetry as a duality of the full
+untwisted $\mathcal{N}=(2,2)$ theories, realized by the Hori--Vafa GLSM mirror
+\eqref{eq:V04-hvmirror}--\eqref{eq:V04-hvring}, exchanging $A(X) \cong B(\hat X)$ \eqref{eq:V04-mirror}
+and so $\mathcal{R}_A(X) \cong \mathcal{R}_B(\hat X)$, the twists how the duality is used, not a
+prerequisite. Source account (\textcite{Witten:1993yc} the twists and the CY condition; \textcite{Hori:2000kt}
+the mirror realization). Additional calculations include the B-twist CY gating $\sum Q = 0$
+(allowed on the quintic, blocked on the non-CY $(+1)^5, -4$) and the A-twist NOT gated by the CY
+condition, and the $\mathbb{CP}^{N-1}$ quantum-cohomology ring tied to \eqref{eq:V04-ARing}. The topological-correlator / mirror-theorem machinery is routed to Volume~IV.
+
+\medskip\noindent\textsf{\textcolor{RoyalBlue}{\textbf{\S\ref{sec:V04-ej}\enspace Part~II: the $\mathcal{N}=(0,2)$ E/J data and scalar potential.}}}\enspace
+The two holomorphic data $\bar D_+ \Lambda_a = E_a$ \eqref{eq:V04-Edatum} and $W_{\mathcal{N}=(0,2)} = \int
+d\theta^+ \sum_a \Lambda_a J^a$ \eqref{eq:V04-Jdatum}, the scalar potential $V \supset \sum_a|E_a|^2 +
+\sum_a|J^a|^2 + V_D$ \eqref{eq:V04-02potential} with the SUSY vacua $E_a = 0$, $J^a = 0$
+\eqref{eq:V04-02vacua}; the precise statement that $E$ and $J$ enter symmetrically but conjugation
+complex-conjugates values, whereas conjugate-representation Fermi replacement exchanges
+holomorphic $E/J$ roles with the plus convention \eqref{eq:V04-conjnoexchange}; the
+closure $\sum_a \mathrm{Tr}(E_a J^a) = 0$ \eqref{eq:V04-ejclosure} as the Jacobi identity on the
+$\mathbb{C}^4$ brick commutators \eqref{eq:V04-ejcommutators}--\eqref{eq:V04-jacobi} (with the wrong
+pairing nonzero \eqref{eq:V04-wrongpair}), inherited by the $\mathbb{C}^4/\mathbb{Z}_4$ orbifold
+(4/16/12 \eqref{eq:V04-orbcount}). Source account (\textcite{Distler:1993mk} the $\mathcal{N}=(0,2)$ $E/J$ / Landau--Ginzburg structure;
+\textcite{Franco:2015tya} the brick $E/J$ and $\sum \mathrm{Tr}(EJ) = 0$). Additional calculations include $E$ and $J$
+are two independent data, $\sum_a \mathrm{Tr}(E_a J^a) = 0$ on non-commuting matrices (the $\mathbb{C}^4$
+Jacobi identity) and its orbifold descent, and the $4/16/12$ count. 
+
+\medskip\noindent\textsf{\textcolor{RoyalBlue}{\textbf{\S\ref{sec:V04-bundles}\enspace Part~II: $\mathcal{N}=(0,2)$ bundles and the gauged E-term.}}}\enspace
+The bundle interpretation ($E = TX$ for $\mathcal{N}=(2,2)$, an independent bundle for $\mathcal{N}=(0,2)$, with
+$\mathrm{ch}_2(E) = \mathrm{ch}_2(TX)$, $c_1(E) \equiv c_1(TX) \bmod 2$
+\eqref{eq:V04-bundle}--\eqref{eq:V04-bundleanom}); the ungauged $\mathcal{N}=(2,2)$ LG specialization $E = 0$, $J^a
+= \partial W/\partial\Phi_a$ \eqref{eq:V04-J22}--\eqref{eq:V04-22Jexample}; the correction that a GAUGED
+$\mathcal{N}=(2,2)$ GLSM has $E_i = \sqrt2\, Q_i\, \Sigma\, \Phi_i \neq 0$ \eqref{eq:V04-gaugedE}, with
+the worked gauged quintic $E_i = \sqrt2\,\Sigma\phi_i$, $E_P = -5\sqrt2\,\Sigma P$, $J^i = P\partial_i
+G_5$, $J^P = G_5$ \eqref{eq:V04-quinticEJ} and its closure $\sum_i E_i J^i + E_P J^P = \sqrt2\,\Sigma
+P(\sum_i \phi_i\partial_i G_5 - 5 G_5) = 0$ by gauge invariance / quasi-homogeneity \eqref{eq:V04-quinticclosure}--\eqref{eq:V04-euler}
+(in this hypersurface the same degree-five charge assignment is also the Calabi--Yau condition), and the $\mathcal{N}=(0,2)$ deformation with $E \neq TX$. Source account (\textcite{Distler:1993mk} the $\mathcal{N}=(0,2)$ LG / GLSM $E$-term
+and bundle anomalies; \textcite{Witten:1993yc} the gauged linear sigma model). Additional calculations include the
+gauged quintic $E$/$J$ closure $\sum_i E_i J^i + E_P J^P = 0$ by Euler homogeneity, COMPUTED on a
+six-monomial degree-five fixture $G_5$ in SymPy, together with the Euler identity $\sum_i \phi_i \partial_i G_5 = 5
+G_5$, and the failure of closure for a polynomial $G$ of the wrong degree. The monomial proof gives the general degree-five Euler identity. 
+
+\medskip\noindent\textsf{\textcolor{RoyalBlue}{\textbf{\S\ref{sec:V04-cext}\enspace Part~II: anomalies and c-extremization.}}}\enspace
+The gauge anomaly $\mathrm{Tr}_{\text{chiral}} - \mathrm{Tr}_{\text{Fermi}} - \mathrm{Tr}_{\text{adj}}
+= 0$ \eqref{eq:V04-gaugeanom} (the brick $4-3-1 = 0$ \eqref{eq:V04-c4anom}, automatic for $\mathcal{N}=(2,2)$
+\eqref{eq:V04-22autoanom}, the GGP nonabelian coefficient for $N_c\geq2$, $N_1+N_2-N_3-2N_c = 0$ \eqref{eq:V04-ggpanom}) and the
+gravitational anomaly $c_R - c_L = \mathrm{Tr}\,\gamma^3$ \eqref{eq:V04-grav} (generically nonzero, the
+$\mathbb{C}^4/\mathbb{Z}_4$ $16 - 12 - 4 = 0$ \eqref{eq:V04-gravc4z4}, matched, not cancelled);
+$c$-extremization $c_R^{\mathrm{tr}} = 3\mathrm{Tr}[\gamma^3 R^2]$ \eqref{eq:V04-cext}, the stationarity
+$k_{RF} = 0$ \eqref{eq:V04-krf}, $c_L = c_R - \mathrm{Tr}\,\gamma^3$ \eqref{eq:V04-cLfromcR}, a
+STATIONARY point (a saddle, the indefinite Hessian \eqref{eq:V04-hessian}--\eqref{eq:V04-hessworked}),
+NOT a maximum, with the hypotheses stated (candidate IR SCFT, anomaly-free trial R, no accidental
+symmetries); the POSITIVE flagship $\mathcal{N}=(0,2)$ $A_{k+1}$ minimal model $c_R = 3k/(k+2)$ ($k=2 \Rightarrow
+c_R = 3/2$) \eqref{eq:V04-mmJ}--\eqref{eq:V04-mmk2}, the deliberately-formal saddle fixture $c_R =
+-0.36$ \eqref{eq:V04-flavornorm}--\eqref{eq:V04-cRvalue} (outside the unitary SCFT domain), and the
+symmetric brick $R_X = 1/2$ \eqref{eq:V04-RWconstraint}. Source account (\textcite{Benini:2012cz}
+$c$-extremization; \textcite{Benini:2013cda} the companion; \textcite{Distler:1993mk} the $\mathcal{N}=(0,2)$ gauge
+anomaly; \textcite{Gadde:2013lxa} the GGP node anomaly). Additional calculations include the brick $4-3-1 = 0$ with the
+vector essential, the GGP nonabelian rank polynomial (not the full $U(N_c)$ anomaly), the gravitational anomaly matched across two
+descriptions, the $k_{RF} = 0$ solve, the POSITIVE minimal-model $c_R = 3k/(k+2) = 3\hat c$ (positive
+for every $k$), the formal fixture's negative $c_R$ flagged NOT unitary, the indefinite (saddle)
+Hessian eigenvalues $\{+6, -6\}$, and the forced brick $R_X = 1/2$. 
+
+\medskip\noindent\textsf{\textcolor{RoyalBlue}{\textbf{\S\ref{sec:V04-triality}\enspace Part~II: $\mathcal{N}=(0,2)$ triality.}}}\enspace
+The order-three duality (the $m=2$ rung of the graded-quiver ladder, entry~18 signposted) in the declared representation conventions; the $U(N_c)$ node with $N_1$ fundamental chirals, $N_2$ antifundamental chirals, $N_3$
+fundamental Fermis \eqref{eq:V04-ggpmatter}, balanced rank $N_c = \tfrac12(N_1 + N_2 - N_3)$
+\eqref{eq:V04-ggpanomrestate}, the rank map $N_c \mapsto N_2 - N_c$ \eqref{eq:V04-trialityrank} with the
+flavor permutation \eqref{eq:V04-trialityperm}, the dual matter (charged $\Psi$ distinguished from singlet $\Gamma$, the two determinant
+Fermis, surviving Fermi mesons $\Gamma'=\Phi\Psi$, and integrated-out $(M,\Gamma)$ pairs), the order-three return $(5,3,4) \to (3,4,5) \to (4,5,3) \to (5,3,4)$
+\eqref{eq:V04-trialityorbit}, $T^3 = \mathds{1}$ (Table~\ref{tab:V04-triality}). The load-bearing
+evidence is the anomaly and elliptic-genus matches across the three frames; the symmetric flavor
+quantity $I$ \eqref{eq:V04-flavorinv} is a toy consistency check (a permutation-symmetric polynomial in
+the ranks, useful only to reject a wrong-multiset candidate), NOT a named central-charge or anomaly
+formula. Source account (\textcite{Gadde:2013lxa} the $2d\ \mathcal{N}=(0,2)$ triality, the rank map, the dual matter).
+The rank calculation evaluates each frame's balanced-rank polynomial, the order-three return (not
+order two), the rank-map-only order-two involution, the symmetric point as a triality fixed point, and
+the triality-preserved flavor invariant. The abelian and gravitational coefficient calculations also use the full stated spectrum. The calculations are consistency conditions for the proposed infrared duality. The further dynamical discussion is routed.
+$\mathcal{N}=(0,2)$ triality has the cyclic matter and rank transformations shown above.
+
+\medskip\noindent\textsf{\textcolor{RoyalBlue}{\textbf{\S\ref{sec:V04-ellgenus}\enspace Part~III: the elliptic genus.}}}\enspace
+The general flavor-graded $\mathcal{N}=(0,2)$ trace and the left-R-graded
+$\mathcal{N}=(2,2)$ trace \eqref{eq:V04-ellgenus} are protected under discrete-spectrum
+and convergence hypotheses; weak-Jacobi-form behavior additionally needs the charge-lattice,
+holomorphy and Fourier-growth hypotheses stated above. The former has unshifted coefficient
+$[q^0]Z_{T^2}^{(0,2)}=I_0(\boldsymbol{x})$, which may vanish; extracting a leading
+ground contribution requires its specified $q$-power. For a compact
+$\mathcal{N}=(2,2)$ Calabi--Yau target the latter gives
+$y^{-d/2}\chi_{-y}(X)$ in the stated Hirzebruch convention and $\chi(X)$ at $y=1$
+\eqref{eq:V04-genuslimits}. The free chiral factor $i\eta/\theta_1$ (DENOMINATOR)
+\eqref{eq:V04-chiralfactor} and the free Fermi factor $i\theta_1/\eta$ (NUMERATOR)
+\eqref{eq:V04-fermifactor}, reciprocal only for matched arguments \eqref{eq:V04-reciprocal} (a
+mnemonic, not the general $\mathcal{N}=(2,2)$ chiral genus: R/flavor shifts usually make a nontrivial
+theta-function ratio, and noncompact free chirals have subtle zero modes), with $q$-expansions
+$1/\prod(1-q^n)$ and $\prod(1-q^n)$ \eqref{eq:V04-qexpansions}; the Jeffrey--Kirwan localization
+skeleton \eqref{eq:V04-JK} (named, routed); modularity gated by the gauge anomaly
+\eqref{eq:V04-modulargate}. Source account (\textcite{Benini:2013nda} and \textcite{Benini:2013xpa} the
+elliptic genus by localization, the JK residue, the Jacobi-form structure). Additional calculations include the chiral
+$=\theta_1$-denominator / Fermi $=\theta_1$-numerator placement (never swapped), the reciprocal product
+$= -1$, the $q$-expansion leading coefficients and their reciprocal series, and the necessary anomaly condition ($4-3-1=0$ versus $5-3-1\ne0$).
+That calculation tests a necessary condition, not modularity, holomorphy or a determinant. The full index machinery (localization, the JK
+contour, modularity, duality invariance) is routed.
+
+\medskip\noindent\textsf{\textcolor{RoyalBlue}{\textbf{\S\ref{sec:V04-compare}\enspace Part~III: the $\mathcal{N}=(2,2)$-versus-$\mathcal{N}=(0,2)$ comparison.}}}\enspace
+The side-by-side comparison table (Table~\ref{tab:V04-compare}) reading the two worlds together
+(supercharges, holomorphic data, geometric meaning, anomaly role, extremization, protected index,
+duality, engine use) and routing each structure to its construction volume: the $\mathcal{N}=(2,2)$ mirror and
+phase machinery to Volume~IV, the $\mathcal{N}=(0,2)$ brane brick models to Volume~VI. A summary section, no new
+claim; it recapitulates the structures of Parts~I and~II.
+
+\medskip\noindent\textbf{Routed (stated, not proved).}\enspace
+The $c$-extremization theorem, the $2d$ c-theorem, the accidental-symmetry / unitarity-bound
+corrections, and the dynamics of the $\mathcal{N}=(0,2)$ triality proposal beyond its necessary anomaly / index tests;
+the gauged-linear-sigma-model phase theorem (the full quantum-Kähler-moduli / secondary-fan /
+discriminant analysis), the elliptic-genus localization / Jeffrey--Kirwan / modularity / duality
+machinery, and the A/B-twist topological-correlator / mirror-theorem machinery (Volume~IV). All
+are stated and, where a computation is possible at toolkit depth, run on fixtures; their proofs live in
+Part~III and Volume~IV.
+
+
+}
+
+\subsection*{Further reading}
+\addcontentsline{toc}{subsection}{Further reading}
+The gauged linear sigma model and its phases are developed in \textcite{Witten:1993yc}; the original
+geometric mirror statement is \textcite{Greene:1990ud}, and quantum cohomology of toric targets is in
+\textcite{Morrison:1994fr}. The $tt^*$ geometry and the classification of two-dimensional
+$\mathcal{N}=2$ theories appear in \textcite{Cecotti:1991me,Vafa:1990mu}, and the Bethe/gauge
+correspondence behind the vacuum equations in \textcite{Nekrasov:2009uh,Nekrasov:2009ui}. For $(0,2)$
+models see \textcite{Silverstein:1994ih}; the two-dimensional conformal minimal models are in
+\textcite{Friedan:1983xq}, with the textbook \textcite{DiFrancesco:1997nk}.
+
+For modern extensions, global forms, discrete theta angles, and nonabelian mirrors of pure
+$\mathcal{N}=(2,2)$ gauge theories are analyzed in \textcite{Gu:2020ivl}, new
+$\mathcal{N}=(0,2)$ dualities and their elliptic-genus tests in \textcite{Sacchi:2020pet},
+and the related decomposition phenomenon of two-dimensional gauge theories is reviewed in
+\textcite{Sharpe:2022ene}.
+
+\section*{References}
+\addcontentsline{toc}{section}{References}
+\markboth{References}{References}
+\begingroup
+\emergencystretch=1em
+\printbibliography[heading=none]
+\endgroup

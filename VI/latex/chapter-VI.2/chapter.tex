@@ -1,0 +1,1287 @@
+
+\chapter{Quivers from orbifold projections}
+\label{ch:V2-orbifold-quivers}
+
+\section{From flat space to a singularity}
+\label{sec:V2-intro}
+
+In flat space, the scalar matrices on D3-branes describe their positions in
+$\mathbb{C}^3$. At an orbifold singularity the branes must also respect the
+identification of points under a finite group $\Gamma$. This geometric
+identification acts on the endpoints of their open strings. Requiring the
+combined action to leave a state invariant splits the flat-space gauge group
+into factors and places matter between them. The representation theory of
+$\Gamma$ fixes both the factors and their connections.
+
+The calculation has a second direction. Starting from the projected fields, we
+solve their vacuum equations and construct gauge-invariant coordinates. For a
+regular brane these coordinates recover the original quotient space. Thus the
+same group action first determines the quiver and then reappears as the
+geometry of its mesonic branch. The affine necklace and the chiral
+$\mathbb{C}^3/\mathbb{Z}_3$ quiver make the two steps explicit.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[scale=1.05]
+  \draw[thick, draw=RoyalBlue!70, fill=RoyalBlue!18]
+     (-0.97,2.95) -- (0.28,0.74) -- (1.53,2.95) -- cycle;
+  \draw[thick, draw=RoyalBlue!70, fill=RoyalBlue!33] (0.28,2.95) ellipse (1.25 and 0.30);
+  \node[RoyalBlue!55!black] at (2.45,1.95) {\footnotesize $\mathbb{C}^n/\Gamma$};
+  \foreach \dy in {0,0.18,0.36} {
+    \draw[thick, fill=gray!13] (-1.0,\dy) -- (0.55,\dy) -- (1.05,\dy+0.35) -- (-0.5,\dy+0.35) -- cycle;
+  }
+  \node at (1.9,0.42) {\footnotesize D3-branes};
+\end{tikzpicture}
+\caption{The setup (schematic). A stack of D3-branes sits at the tip of the singular cone
+$\mathbb{C}^n/\Gamma$ (here $\mathbb{C}^2/\mathbb{Z}_n$ and $\mathbb{C}^3/\mathbb{Z}_3$); the
+orbifold projection of their worldvolume $U(N)$ theory is the quiver gauge theory of this
+chapter, and a brane that leaves the tip into the bulk reconstructs the geometry. The D3-branes have six real transverse directions. The drawn cone represents
+the active $\mathbb{C}^2/\mathbb{Z}_n$ factor schematically, with its spectator
+$\mathbb{C}$ suppressed; the second example acts on all of $\mathbb{C}^3$.}
+\label{fig:V2-setup}
+\end{figure}
+
+Two examples carry the chapter, chosen to bracket the two qualitatively
+different outcomes. When $\Gamma$ acts on two of the transverse complex
+dimensions, $\mathbb{C}^2/\Gamma$ with $\Gamma\subset SU(2)$, eight supercharges
+survive and the gauge theory is non-chiral, a four-dimensional $\mathcal{N}=2$
+theory; the quiver is a closed necklace, the affine $\hat{A}_{n-1}$ diagram,
+and its moduli space reconstructs the $A_{n-1}$ surface singularity. For the
+$\mathbb{Z}_3$ action on all three coordinates used here, $\Gamma\subset SU(3)$
+leaves four supercharges and produces a chiral $\mathcal{N}=1$ theory with a
+cubic superpotential. Its quiver describes the cone over
+$\mathbb{P}^2$, the local $dP_0$ geometry, three nodes cyclically joined, whose
+moduli space reconstructs $\mathbb{C}^3/\mathbb{Z}_3$.
+Both groups are abelian, so the character theory is one-dimensional and every
+step is explicit. The non-abelian $\mathbb{C}^2/\Gamma$ family and the McKay
+correspondence in its geometric depth are the next chapter, for which this one
+is the worked abelian warm-up. We keep the mostly-plus signature and the
+brane-action normalizations of Chapter~1 throughout, and we reuse, without
+re-deriving, the open-string spectrum, the reduced super-Yang--Mills theory,
+and the decoupling limit established there.
+
+\begin{keybox}{Recipe: from orbifold data to the gauge theory.}
+The chapter is this one recipe, carried out twice.
+\emph{Input:} a cyclic group $\Gamma=\mathbb{Z}_n$ with weights $a_\alpha$ on
+the transverse coordinates, and a Chan--Paton representation $\gamma$ on the
+open-string labels.
+\emph{Projection:} keep the gauge-field blocks that carry no net $\Gamma$
+phase, and the scalar blocks whose Chan--Paton phase cancels the geometric
+phase of $z_\alpha$.
+\emph{Output:} the nodes are the irreducible representations of $\Gamma$ that
+appear in $\gamma$; the arrows are the surviving scalar blocks; and the
+superpotential is the projected $\mathcal{N}=4$ cubic. For the regular branes of
+the worked examples, the mesonic branch, built from gauge-invariant closed
+loops, reproduces $\mathbb{C}^m/\Gamma$. In symbols, weights $a_\alpha\to$
+representation $\gamma\to$ surviving blocks $\to$ quiver $\to$ mesonic branch.
+\end{keybox}
+
+\section{The orbifold geometry and the Calabi--Yau condition}
+\label{sec:V2-geometry}
+
+Before any branes, fix the space they will probe. An orbifold
+$\mathbb{C}^m/\Gamma$ is the quotient of $\mathbb{C}^m$ by a finite group
+$\Gamma$ of unitary rotations: points related by a group element are declared
+identical. The quotient is smooth at points where $\Gamma$ acts freely, and it
+carries an orbifold singularity at any point with a nontrivial stabilizer, a
+point left fixed by some nontrivial group element. The branes will sit at such a
+singular point, and the gauge theory will be the probe's reading of the
+singularity.
+
+We take $\Gamma$ abelian and cyclic, $\Gamma=\mathbb{Z}_n$ of order $n$,
+generated by an element $g$ acting on the $m$ complex coordinates by phases,
+\begin{equation}
+  g:\quad z_\alpha \;\longmapsto\; \omega^{a_\alpha}\,z_\alpha,
+  \qquad \omega = e^{2\pi i/n},\qquad \alpha = 1,\dots,m,
+  \label{eq:V2-action}
+\end{equation}
+with integer weights $a_\alpha$ defined modulo $n$; the phase
+$\omega=e^{+2\pi i/n}$ is fixed once and globally. The dimension $m$ and the
+order $n$ are independent data: $\mathbb{C}^2/\mathbb{Z}_3$ has $m=2$, $n=3$.
+
+The single most important property of the action is whether it preserves
+supersymmetry. The group element $g$ multiplies the holomorphic volume form by
+the determinant of its action,
+\begin{equation}
+  g:\quad dz_1\wedge\cdots\wedge dz_m \;\longmapsto\;
+          \omega^{\,a_1+\cdots+a_m}\, dz_1\wedge\cdots\wedge dz_m,
+\end{equation}
+so the holomorphic volume form survives precisely when the exponent vanishes,
+\begin{equation}
+  \sum_{\alpha=1}^{m} a_\alpha \;\equiv\; 0 \pmod n.
+  \label{eq:V2-CY}
+\end{equation}
+The determinant-one condition puts the orbifold action in $SU(m)$ and preserves
+the holomorphic volume form. On the smooth locus of this flat quotient, the
+surviving spinors are precisely those invariant under the group action; this
+is the supersymmetry condition needed for the probe. The general relation
+between special holonomy and parallel spinors belongs to Part~I. For the
+nontrivial embeddings used here, $\Gamma\subset SU(2)$ leaves eight
+four-dimensional supercharges, whereas an $SU(3)$ action with no invariant
+complex direction leaves four. The two examples of this chapter are the
+cyclic actions
+\begin{equation}
+\begin{aligned}
+  &\mathbb{C}^2/\mathbb{Z}_n:\ \ (a_\alpha)=(1,-1,0),\quad 1-1+0=0 ,\\
+  &\mathbb{C}^3/\mathbb{Z}_3:\ \ (a_\alpha)=(1,1,1),\quad 1+1+1\equiv0 \ (\mathrm{mod}\ 3),
+\end{aligned}
+  \label{eq:V2-exweights}
+\end{equation}
+both Calabi--Yau, the first in $SU(2)$ with an inert third coordinate, the
+second in $SU(3)$.
+
+The geometry of the quotient is read from its ring of invariant functions, and
+it is worth setting up the general recipe, since the gauge theory will hand this
+ring back. Under $g$ a monomial picks up the product of its coordinate phases,
+\begin{equation}
+  g:\quad z_1^{e_1}\cdots z_m^{e_m} \;\longmapsto\;
+          \omega^{\,e_1 a_1+\cdots+e_m a_m}\; z_1^{e_1}\cdots z_m^{e_m},
+  \label{eq:V2-monophase}
+\end{equation}
+so it is invariant exactly when its exponents satisfy
+\begin{equation}
+  \sum_{\alpha=1}^{m} e_\alpha\,a_\alpha \;\equiv\; 0 \pmod n.
+  \label{eq:V2-invmono}
+\end{equation}
+The invariant monomials are closed under multiplication, so they form a ring,
+the coordinate ring of $\mathbb{C}^m/\Gamma$; choosing a finite set of generators
+and writing the relations among them presents the orbifold as an affine variety,
+the singular space whose conical tip is the image of the fixed point. For the weights used below we can find a small generating set explicitly. We
+carry it out for each example at the point where its gauge theory reconstructs
+the same ring, in \S\ref{sec:V2-A} and \S\ref{sec:V2-dP0}, and the two we will
+meet are an $A_{n-1}$ surface singularity from $\mathbb{C}^2/\mathbb{Z}_n$ and
+the cone over $\mathbb{P}^2$, the local $dP_0$ geometry, from
+$\mathbb{C}^3/\mathbb{Z}_3$.
+
+One structural point about the embedding recurs and is general. A D3-brane has
+six transverse real dimensions, $\mathbb{R}^6\cong\mathbb{C}^3$, so $m\le3$. When
+$\Gamma$ acts on only $m<3$ of the complex directions, the remaining $3-m$ are
+inert spectators that the group fixes pointwise, and the transverse space
+factorizes,
+\begin{equation}
+  (\mathbb{C}^m/\Gamma)\times\mathbb{C}^{\,3-m},
+  \label{eq:V2-factorize}
+\end{equation}
+with singular locus, in the examples used here where the active factor has its
+fixed point at the origin, the fixed locus times the spectators,
+\begin{equation}
+  \mathrm{Sing} = \{z_1=\cdots=z_m=0\}\times\mathbb{C}^{\,3-m},
+  \label{eq:V2-singlocus}
+\end{equation}
+a complex line $\{z_1=z_2=0\}\times\mathbb{C}_{z_3}$ for $\mathbb{C}^2/\mathbb{Z}_n$
+($m=2$) and the isolated origin for $\mathbb{C}^3/\mathbb{Z}_3$ ($m=3$, no
+spectator). More general cyclic weights can produce additional stabilizer
+strata, but those do not enter the two worked examples. The spectator directions
+reappear in the gauge theory as adjoint moduli, which we meet in
+\S\ref{sec:V2-A}.
+
+It pays to hold the geometric picture in mind, because the branes will live
+inside it (Figure~\ref{fig:V2-orbit}). Away from the fixed point every point of
+the quotient has exactly $|\Gamma|$ distinct preimages upstairs, a single
+$\Gamma$-orbit, which the quotient glues to one point. The fixed point is the
+lone exception: its geometric orbit has one point, since every group element
+leaves it fixed. A D-brane placed at a generic point of the quotient therefore
+lifts to $|\Gamma|$ image branes in the covering space, rotated into one another
+by $\Gamma$; a regular brane placed at the tip is the collapsed version of that
+full image-brane orbit, while a single elementary fractional brane has no orbit
+to move along. It is the Chan--Paton representation, not merely the geometric
+location, that tells regular from fractional, as the gauge theory will make
+precise.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[scale=1.25]
+  \draw[->,gray] (-2.2,0)--(2.2,0) node[right,black]{\footnotesize $z$};
+  \draw[->,gray] (0,-2.2)--(0,2.2);
+  \fill[RoyalBlue!10] (0,0) -- (2,0) arc (0:120:2) -- cycle;
+  \node at (40:1.1) {\footnotesize fund.\ domain};
+  \foreach \th in {20,140,260} {
+    \node[circle,fill=RoyalBlue,inner sep=1.7pt] at (\th:1.55) {};
+  }
+  \draw[->,RoyalBlue,thick] (20:1.85) arc (20:120:1.85);
+  \draw[->,RoyalBlue,thick] (140:1.85) arc (140:240:1.85);
+  \node[RoyalBlue] at (80:2.15) {\footnotesize $g$};
+  \node[circle,draw,fill=white,inner sep=1.4pt] at (0,0) {};
+  \node[anchor=north west] at (0.05,-0.05) {\footnotesize fixed point};
+\end{tikzpicture}
+\caption{The orbifold quotient, drawn for one complex plane under
+$\mathbb{Z}_3$ (rotation by $g=\omega$). A generic point has $|\Gamma|=3$
+images, one $\Gamma$-orbit (blue), glued to a single point of the quotient; the
+shaded wedge is a fundamental domain, and the origin is fixed. This one-plane
+picture is only a cartoon of orbit identification and stabilizers:
+$\mathbb{C}/\mathbb{Z}_n$ is in fact smooth as an affine variety (its invariant
+ring is $\mathbb{C}[z^n]$), although the origin carries a nontrivial orbifold
+stabilizer. The algebraic singularities used below appear only in complex
+dimension two and three.}
+\label{fig:V2-orbit}
+\end{figure}
+
+\section{The orbifold projection}
+\label{sec:V2-projection}
+
+\begin{keybox}{Three quotients not to confuse.}
+\emph{1. The geometric quotient:} $\mathbb{C}^m/\Gamma$ is the orbifold of
+spacetime.
+\emph{2. The open-string projection:} keep only the $\Gamma$-invariant
+open-string states, combining the geometric action on the transverse data with
+the Chan--Paton action $\gamma$ on the labels. This produces the quiver.
+\emph{3. The vacuum quotient:} in the resulting gauge theory, solve the $F$-term
+and $D$-term equations and divide by the gauge group to obtain the moduli space.
+The probe statement is that quotient~3 reproduces quotient~1, but only after
+quotient~2 has built the correct quiver. The rest of the chapter keeps these
+three operations apart.
+\end{keybox}
+
+Now place a stack of D-branes at the fixed point $z_\alpha=0$ and ask what the
+orbifold does to their worldvolume theory. The flat-space theory of Chapter~1
+is $U(K)$ super-Yang--Mills, where $K$ is the number of Chan--Paton labels, but
+that theory is not yet the answer: it is the theory upstairs, on the covering
+space $\mathbb{C}^m$, and we keep only what is consistent with the
+identification that defines the quotient (the second of the three quotients
+above).
+
+Consistency forces the group to act on the open strings. A symmetry of the
+brane configuration is a symmetry of its open-string Hilbert space, and an open
+string carries, besides its oscillators, a pair of Chan--Paton labels at its
+endpoints. For the configuration to be $\Gamma$-symmetric the group must
+therefore be represented on those labels, by a unitary representation on the
+$K$-dimensional Chan--Paton space $V$,
+\begin{equation}
+  \gamma:\ \Gamma \longrightarrow U(K),\qquad K=\dim V.
+  \label{eq:V2-CP}
+\end{equation}
+Orbifolding is then the instruction to keep only the open-string states left
+invariant by the \emph{combined} action of $\Gamma$, geometric on the
+transverse oscillators and labels, and $\gamma$ on the Chan--Paton factors.
+
+Two features of $\gamma$ are forced rather than chosen, and they are what make
+the construction rigid. First, $\gamma$ must be a representation: acting by
+$g_1$ and then $g_2$ has to agree with acting by the single element $g_1g_2$,
+\begin{equation}
+  \gamma(g_1)\,\gamma(g_2) = \gamma(g_1 g_2),
+  \label{eq:V2-homo}
+\end{equation}
+so the assignment is a homomorphism, not an arbitrary list of unitaries. Its one freedom is how many times each
+irreducible representation of $\Gamma$ appears in $V$, and that multiplicity is
+exactly the brane content we fix in \S\ref{sec:V2-branes}. Second, orbifolding
+is literally a projection. Writing $\hat\rho(g)$ for the combined geometric and
+Chan--Paton action of $g$ on a worldvolume field, the surviving fields are the
+image of the group average
+\begin{equation}
+  P \;=\; \frac{1}{|\Gamma|}\sum_{g\in\Gamma}\hat\rho(g),
+  \qquad P^2=P,
+  \label{eq:V2-projector}
+\end{equation}
+a genuine projector precisely because $\hat\rho$ is a representation. For a
+cyclic $\Gamma=\mathbb{Z}_n$ it is enough to impose invariance under the single
+generator $g$, which is what the two conditions below state. Relaxing $\gamma$
+from an ordinary to a projective representation is permitted and is the extra
+choice of discrete torsion, taken up in Chapter~9; we do not need it here.
+
+Apply this to the massless worldvolume fields, the gauge field $A_\mu$ and the
+six transverse scalars, the latter organized as three complex scalars
+$\Phi_\alpha$ that rotate under the geometric action exactly as the coordinates
+$z_\alpha$ do, being the matrix-valued positions of the branes in those
+directions. Each such field is an open string carrying a Chan--Paton label at
+each end, so as a $K\times K$ matrix one index transforms in $V$, by
+$\gamma(g)$, and the other in the conjugate $\bar V$, by $\gamma(g)^{-1}$, hence
+in the adjoint,
+\begin{equation}
+  M \;\longmapsto\; \gamma(g)\,M\,\gamma(g)^{-1}.
+  \label{eq:V2-adjoint}
+\end{equation}
+The gauge field carries no transverse index, so the geometric action is trivial
+on it and invariance is the plain statement that it commutes with the group,
+\begin{equation}
+  A_\mu \;=\; \gamma(g)\,A_\mu\,\gamma(g)^{-1}.
+  \label{eq:V2-projA}
+\end{equation}
+The scalar $\Phi_\alpha$ does carry a transverse index, so the geometric action
+multiplies it by the phase $\omega^{a_\alpha}$ of~\eqref{eq:V2-action} in
+addition to the conjugation, and invariance is the twisted condition
+\begin{equation}
+  \Phi_\alpha \;=\; \omega^{a_\alpha}\,\gamma(g)\,\Phi_\alpha\,\gamma(g)^{-1}
+  \qquad (\text{no sum on }\alpha).
+  \label{eq:V2-projPhi}
+\end{equation}
+These two equations are the entire construction. Equation~\eqref{eq:V2-projA}
+keeps the gauge field only in Chan--Paton blocks with zero net $\Gamma$ phase,
+and we will see these become the quiver's nodes. Read without a basis the
+surviving gauge fields are the commutant of the image $\gamma(\Gamma)$,
+\begin{equation}
+  \mathfrak{u}(K)^\Gamma = \{\,X : [\,X,\gamma(g)\,]=0 \ \ \forall g\in\Gamma\,\}
+                         = \textstyle\bigoplus_i \mathfrak{u}(N_i),
+  \label{eq:V2-commutant}
+\end{equation}
+the matrices commuting with every $\gamma(g)$; by Schur's lemma this commutant
+breaks the single $U(K)$ into a product of factors, one per distinct
+irreducible, as the next section computes. Equation~\eqref{eq:V2-projPhi}
+keeps a scalar in an off-diagonal block only when the Chan--Paton phase of that
+block cancels the geometric phase of $z_\alpha$, and these become the arrows.
+Gauge fields produce nodes; scalars produce arrows. Solving the two equations is
+the work of the next section, and for abelian $\Gamma$ it is a transparent
+exercise with matrices.
+
+\section{Nodes and arrows: solving the projection}
+\label{sec:V2-quiver}
+
+It is worth solving the projection once by hand, with matrices and no character
+theory, because the general formula at the end of the section only counts what
+the matrices already show. Take $\Gamma=\mathbb{Z}_3$ and the smallest brane
+content that uses all three labels, one Chan--Paton label in each of the three
+phases, so $K=3$ and
+\begin{equation}
+  \gamma(g) = \operatorname{diag}(1,\omega,\omega^2),\qquad \omega=e^{2\pi i/3}.
+\end{equation}
+For a general $3\times3$ matrix $M$ the conjugation acts entry by entry,
+\begin{equation}
+  \big(\gamma(g)\,M\,\gamma(g)^{-1}\big)_{ij}=\omega^{\,i-j}M_{ij},
+  \qquad
+  \big(\omega^{\,i-j}\big)=
+  \begin{pmatrix}
+    \omega^{0} & \omega^{-1} & \omega^{-2}\\
+    \omega^{1} & \omega^{0} & \omega^{-1}\\
+    \omega^{2} & \omega^{1} & \omega^{0}
+  \end{pmatrix},
+  \label{eq:V2-phasematrix}
+\end{equation}
+constant along each diagonal. The gauge field has no transverse phase, so the
+condition~\eqref{eq:V2-projA} keeps only the phase-one entries, the diagonal
+$i=j$,
+\begin{equation}
+  A_\mu \;=\; \operatorname{diag}\big(A^{(0)}_\mu,A^{(1)}_\mu,A^{(2)}_\mu\big),
+\end{equation}
+and the single flat-space $U(3)$ gauge field has become three $U(1)$ gauge
+fields, one per diagonal entry. A transverse scalar of weight $a_\alpha=1$ must
+instead satisfy $\Phi=\omega\,\gamma(g)\,\Phi\,\gamma(g)^{-1}$, that is
+$\omega^{\,1+i-j}\Phi_{ij}=\Phi_{ij}$, so the surviving entries are those with
+$j\equiv i+1$, the cyclic super-diagonal
+\begin{equation}
+  \Phi \;=\;
+  \begin{pmatrix}
+    0 & \ast & 0\\
+    0 & 0 & \ast\\
+    \ast & 0 & 0
+  \end{pmatrix}.
+\end{equation}
+Each star is a field linking label $i$ to label $i+1$. For
+$\mathbb{C}^3/\mathbb{Z}_3$ there are three transverse scalars, all of weight
+one, so there are three such stars on every link: three fields from each label
+to the next. This is already the $dP_0$ quiver, obtained without any
+representation theory.
+
+The general rule is visible in the example. Decompose the Chan--Paton space
+into the one-dimensional representations of $\mathbb{Z}_n$, labelled by
+$i\in\mathbb{Z}/n\mathbb{Z}$ with $g$ acting as $\omega^{i}$ on the $i$-th and
+$i=0$ the trivial one,
+\begin{equation}
+  V \;=\; \bigoplus_{i} \mathbb{C}^{N_i}\otimes R_i,
+  \qquad K \;=\; \sum_i N_i \dim R_i,
+  \label{eq:V2-isotypic}
+\end{equation}
+on the $i$-th block of which $\gamma(g)$ acts as the scalar $\omega^{i}$. The
+gauge-field condition keeps the block-diagonal matrices, and the surviving gauge
+symmetry is the product
+\begin{equation}
+  \prod_i U(N_i),
+  \label{eq:V2-gauge}
+\end{equation}
+one factor per block. A scalar $\Phi_\alpha$ restricted to the block from $i$ to
+$j$ is an $N_i\times N_j$ matrix on which the conjugation acts by
+$\omega^{\,i-j}$, and the twisted invariance~\eqref{eq:V2-projPhi} keeps it only
+when $\omega^{a_\alpha}\omega^{\,i-j}=1$, that is when
+\begin{equation}
+  j \equiv i + a_\alpha \pmod n.
+  \label{eq:V2-arrowrule}
+\end{equation}
+This is the block rule, the single most useful statement in the chapter:
+gauge-field blocks survive on the diagonal and give nodes, while a scalar of
+weight $a_\alpha$ survives in the block shifted by $a_\alpha$ and gives matter.
+
+The projection now has a graphical reading. Draw a \emph{node} for each surviving gauge factor
+$U(N_i)$ and an \emph{arrow} for each surviving scalar block. A node $i$ stands
+for the group $U(N_i)$; an arrow from node $i$ to node $j$ stands for a matter
+field charged as a bifundamental of those two factors. The node label is the full
+$U(N_i)$ and stays so throughout the chapter, in the figures and in both worked
+examples; the infrared fate of the abelian factors, taken up in
+\S\ref{sec:V2-branes}, does not change it. In $\mathcal{N}=1$
+language each such field is a chiral multiplet in the bifundamental
+representation; in the $\mathbb{C}^2/\mathbb{Z}_n$ example below these chiral
+multiplets will pair into $\mathcal{N}=2$ hypermultiplets. A labelled directed graph of this kind is
+a \emph{quiver}, and the gauge theory it encodes a quiver gauge theory. An arrow
+from a node to itself, allowed when $a_\alpha\equiv0$, is an adjoint chiral
+multiplet, drawn as a small loop.
+
+We owe one remark on the arrow convention, since it is the one place a sign of
+direction must be fixed. An arrow $i\to j$ denotes the chiral multiplet
+$X_{ij}$ in $(\square_i,\overline{\square}_j)$, an $N_i\times N_j$ matrix
+transforming as $X_{ij}\to g_i\,X_{ij}\,g_j^{\dagger}$, and a gauge-invariant
+term is a cycle read left-to-right along the arrows,
+$\operatorname{Tr}X_{ij}X_{jk}X_{ki}$. This is the convention of the
+brane-probe and tiling literature; it is the reverse of the mathematicians'
+quiver-representation arrow, which sends $V_i\to V_j$, so any Hom or Ext data
+quoted from that literature transposes. We will not flag the transposition
+again.
+
+Only now is the character formula worth stating, as a compact way to count the
+same surviving blocks for any group and any brane content. The number of arrows
+from node $i$ to node $j$ is the number of transverse directions whose weight
+carries $i$ to $j$,
+\begin{equation}
+  a_{ij} \;=\; \#\{\alpha : a_\alpha \equiv j-i \pmod n\}
+         \;=\; \frac{1}{|\Gamma|}\sum_{g\in\Gamma}
+               \chi_Q(g)\,\chi_i(g)\,\chi_j(g)^{*},
+  \label{eq:V2-McKay}
+\end{equation}
+the multiplicity of $R_j$ inside $Q\otimes R_i$, where $Q$ is the transverse
+representation with character $\chi_Q$. We write the orbifold weights with a
+single index, $a_\alpha$, and the arrow multiplicities with two,
+$a_{ij}$: the former are the input data, the latter the output count. The
+character formula counts the same blocks as the matrix projection. For abelian $\Gamma$ the group sum collapses to
+the block rule~\eqref{eq:V2-arrowrule} by the orthogonality
+$(1/n)\sum_k\omega^{\ell k}=\delta_{\ell\equiv0}$. A worked character table makes
+this concrete: for $\mathbb{Z}_3$,
+\begin{equation}
+  \begin{array}{c|ccc}
+     & e & g & g^2 \\ \hline
+    R_0 & 1 & 1 & 1 \\
+    R_1 & 1 & \omega & \omega^2 \\
+    R_2 & 1 & \omega^2 & \omega
+  \end{array}
+  \qquad \chi_i(g^k)=\omega^{ik},
+  \label{eq:V2-chartable}
+\end{equation}
+each row an irreducible character, the rows orthonormal,
+\begin{equation}
+  \frac{1}{n}\sum_{k=0}^{n-1}\chi_i(g^k)\,\chi_j(g^k)^{*}=\delta_{ij}.
+\end{equation}
+To run the count one supplies only the transverse character $\chi_Q$ and reads
+it against the rows; the two examples evaluate
+$\chi_Q(g^k)=\omega^{k}+\omega^{-k}$ for $\mathbb{C}^2/\mathbb{Z}_n$ and
+$\chi_Q(g^k)=3\omega^{k}$ for $\mathbb{C}^3/\mathbb{Z}_3$, each a one-line sum.
+
+For a threefold orbifold there is one more piece of data, the superpotential,
+and it too is inherited rather than chosen. A term in $W$ survives only if its
+arrows compose into a closed path, so that the trace is gauge invariant; the
+parent $\mathcal{N}=4$ theory carries the cubic coupling
+$W=\operatorname{Tr}X[Y,Z]$ of its three adjoint scalars, and the projection
+sends it to a sum of cubic words, one for each oriented closed triangle of the
+quiver,
+\begin{equation}
+  W \;=\; \sum_{\triangle}\,\varepsilon_{\alpha\beta\gamma}
+          \operatorname{Tr}\big(X^{\alpha}X^{\beta}X^{\gamma}\big),
+  \label{eq:V2-Wgeneral}
+\end{equation}
+the relative signs inherited from the parent commutator, not chosen
+independently for each triangle. Gauge invariance alone would allow a general
+coefficient tensor on the closed cubic words (for the $dP_0$ case below, the
+twenty-seven monomials $X^a_{01}X^b_{12}X^c_{20}$); the antisymmetric $\varepsilon$ tensor is inherited from the parent
+$\mathcal{N}=4$ cubic. Only rotations commuting with the orbifold action
+survive as daughter flavor symmetries; the full $SU(3)$ survives in the
+equal-weight $\mathbb{C}^3/\mathbb{Z}_3$ example below.
+
+\section[Regular and fractional branes]{Regular branes, fractional branes, and the surviving supersymmetry}
+\label{sec:V2-branes}
+
+The quiver has its nodes and arrows fixed by $\Gamma$, but the ranks $N_i$ are
+set by the choice of Chan--Paton representation $\gamma$, and two choices
+organize the physics. Before the choices, one point that puzzles every reader on
+first sight: a single mobile brane on the quotient does not correspond to a
+single Chan--Paton label upstairs. A brane at a generic point lifts to a full
+$\Gamma$-orbit of $|\Gamma|$ image branes in the covering space, so for
+$\Gamma=\mathbb{Z}_n$ it carries $n$ Chan--Paton labels, one per image. Thus one
+mobile brane has $N_i=1$ at each node,
+\begin{equation}
+  K = n, \qquad \prod_{i=0}^{n-1} U(N_i) = U(1)^n,
+  \label{eq:V2-onebrane}
+\end{equation}
+and ``one brane'' and ``$n$ nodes'' are not in conflict.
+
+The symmetric choice is built from $N$ regular branes,
+$\gamma=N\cdot(\text{regular})$, the representation in which every irreducible
+appears with multiplicity equal to its dimension. Then
+\begin{equation}
+  N_i \;=\; N\,\dim R_i,
+  \qquad K \;=\; N\,|\Gamma|,
+  \label{eq:V2-regular}
+\end{equation}
+which for abelian $\Gamma$, where every $\dim R_i=1$, is simply $N_i=N$ at every
+node. A regular brane is mobile: its image is the full $\Gamma$-orbit of
+Figure~\ref{fig:V2-orbit}, which can be lifted off the origin and carried into
+the bulk as a rigid whole, and this motion is the geometric branch we are after.
+
+With the ranks chosen, the gauge group $\prod_i U(N_i)$ of \S\ref{sec:V2-quiver}
+is concrete, and for $N$ regular branes it is $U(N)^n$. A word on its abelian
+part belongs here, because the diagram does not by itself fix the infrared fate
+of the $U(1)$ factors. The overall diagonal $U(1)$, the simultaneous trace of
+all the nodes, is the centre of mass of the whole brane system. An arrow $X_{ij}$
+carries charge $(+1,-1)$ under $U(1)_i\times U(1)_j$, so under that diagonal
+$U(1)_{\mathrm d}=\sum_i U(1)_i$ it is neutral,
+\begin{equation}
+  q_{\mathrm d}(X_{ij}) = (+1)+(-1) = 0,
+  \label{eq:V2-diagcharge}
+\end{equation}
+and the same holds for the adjoints. By the Chapter~1 argument this diagonal
+$U(1)$ is a free
+Maxwell sector that decouples in the very $\alpha'\to0$ limit that produced the
+gauge theory, not in a step ordered after it; it acts trivially on every
+bifundamental, so in the moduli computation of \S\ref{sec:V2-A} the brane moves
+into the bulk along the gauge-invariant bifundamental and adjoint vacuum
+expectation values, quotiented by the relative $U(1)$ factors, while this overall
+factor decouples.
+
+The free diagonal gauge field does not remove the position moduli. Its charge
+vanishes on every arrow, so its gauge transformation imposes no additional
+identification on the mesonic vacuum values. The mesonic vacuum values carry the regular brane's position in the quotient.
+At the $dP_0$ orbifold point these position scalars are bifundamental chirals,
+not scalars of the free diagonal $\mathcal{N}=1$ vector.
+The relative $U(1)$'s behave differently: the bifundamentals carry net charge
+under them, so they are not free. In the chiral four-dimensional quivers they
+are often anomalous, the mixed anomalies cancelled by generalized
+Green--Schwarz couplings to twisted-sector closed-string axions, and the same
+couplings can give the $U(1)$ a Stuckelberg mass; in the non-chiral examples the
+ordinary four-dimensional gauge anomalies vanish and the fate is milder. Either
+way the interacting nonabelian content sits in the $SU$ factors,
+\begin{equation}
+  \prod_i U(N_i) \;\supset\; \prod_i SU(N_i),
+  \label{eq:V2-IRgroup}
+\end{equation}
+accompanied by $r$ abelian factors that remain massless (anomaly-free and,
+beyond that, free of any Stuckelberg mass), with $r$ a
+construction-dependent count whose systematic treatment is Chapter~7. This
+identifies where the interacting dynamics lives; it is not a relabeling of the
+nodes. We keep the full $U(N_i)$ as the gauge group throughout, because it is the
+brane Chan--Paton group the construction outputs and because the abelian factors
+carry physical data we do not bake into notation: the relative $U(1)$
+Fayet--Iliopoulos terms are the resolution moduli of the geometry (Chapters~4
+and~6),
+and the free overall diagonal $U(1)$ acts trivially, so it does not obstruct the
+mesonic flat directions of the reconstruction. As in Chapter~1,
+singling out the $SU$ factors is special to four
+dimensions; in lower-dimensional brane theories the abelian sector carries
+physical content directly. This infrared fate of the abelian gauge bosons is
+separate from the classical vacuum quotient used below: the mesonic branch is
+the $F$- and $D$-term quotient of the ultraviolet quiver, modulo the trivially
+acting diagonal $U(1)$, and the Stuckelberg masses and anomaly cancellations act
+on the low-energy gauge bosons, not on that holomorphic quotient.
+
+The complementary choice is a fractional brane, and the operational definition
+is representation-theoretic. An elementary fractional brane chooses $\gamma$
+supported on a single irreducible $R_i$,
+\begin{equation}
+  \gamma = R_i : \qquad N_j = \delta_{ij},
+  \label{eq:V2-fracrank}
+\end{equation}
+so it occupies one node of the quiver rather than the full regular combination,
+and it cannot leave the singular locus~\eqref{eq:V2-singlocus}, since it has no
+$\Gamma$-orbit to ride out on. It may still slide along the spectators: for
+$(\mathbb{C}^2/\mathbb{Z}_n)\times\mathbb{C}$ the node adjoint $\Phi_i$ moves it
+along the line $\{z_1=z_2=0\}\times\mathbb{C}_{z_3}$, while for
+$\mathbb{C}^3/\mathbb{Z}_3$ the locus is the isolated origin and the brane is
+fully pinned. A useful geometric
+picture, developed once the resolution geometry is in hand, is that fractional
+branes become branes wrapping the exceptional cycles of the resolution; at the
+orbifold point those cycles have collapsed, so the wrapped branes are pinned at
+the singular locus. For the present chapter, though, that picture is only a
+guide, and the definition we actually use is the Chan--Paton one: regular branes
+from the regular representation, fractional branes from a single irreducible.
+A general rank vector can be written, after choosing an integer $N$, as a
+regular contribution and a residual integer vector,
+\begin{equation}
+  \vec N = N\,(\dim R_0,\dots,\dim R_{n-1}) + \vec N_{\mathrm{frac}},
+  \label{eq:V2-ranksplit}
+\end{equation}
+where the decomposition depends on that choice of $N$. When the residual vector
+describes an allowed collection of fractional branes, it carries localized
+charge and changes the theory at the singularity. An arbitrary residual vector
+need not define a consistent dynamical quiver; the rank constraints are treated
+in Chapters~5 and~7. The worked examples below use $N$ regular branes.
+
+The amount of supersymmetry is set, like the geometry, by the embedding. The
+orbifold breaks the transverse rotation group and with it the $R$-symmetry that
+rotates the supercharges; the survivors are the supercharges riding on the
+covariantly constant spinors of \S\ref{sec:V2-geometry}. The sixteen
+supercharges of the Chapter~1 theory are projected by the embedding,
+\begin{equation}
+  16 \;\xrightarrow{\ \Gamma\subset SU(2)\ }\; 8\ \ (\mathcal{N}=2),
+  \qquad
+  16 \;\xrightarrow{\ \Gamma\subset SU(3)\ }\; 4\ \ (\mathcal{N}=1),
+  \label{eq:V2-Qcount}
+\end{equation}
+eight survivors making a four-dimensional $\mathcal{N}=2$ theory, four an
+$\mathcal{N}=1$ one. The non-chiral and chiral characters of the two examples are
+the visible faces of these two counts.
+
+One identification closes the section. At the regular rank vector the matter is
+exactly the orbifold projection of $\mathcal{N}=4$ super-Yang--Mills, and the
+$\mathcal{N}=2$ necklace one-loop beta coefficients of the $SU(N)$ factors vanish. Each node sees two
+bifundamental hypermultiplets, so
+\begin{equation}
+  b_0 \;\propto\; 2N_c - N_f = 2N - 2N = 0,
+  \label{eq:V2-beta}
+\end{equation}
+which for the necklace is already decisive, the $\mathcal{N}=2$ gauge beta
+function being one-loop exact. For the $\mathcal{N}=1$ $dP_0$ quiver the orbifold
+construction identifies a superconformal point, carrying the inherited cubic
+superpotential and the inherited relations among its couplings; whether and where
+the couplings are exactly marginal is the conformal-manifold question. We
+therefore record the regular orbifold quivers as landing on inherited
+superconformal field theories, the orbifold daughters of $\mathcal{N}=4$ (the
+necklace an $\mathcal{N}=2$ quiver, the $dP_0$ theory an $\mathcal{N}=1$ one),
+rather than proving the full conformal-manifold statement here. The further superconformal dynamics, the exactly
+marginal couplings and the conformal manifold, the central charges $a$ and $c$,
+the superconformal index, and the dualities that relate these quivers to one
+another and to other constructions, are developed once and comparatively in
+Part~III; here we record only that the regular-brane orbifolds land in that
+class.
+
+\section[The non-chiral example: the affine necklace]{The non-chiral example: \texorpdfstring{$\mathbb{C}^2/\mathbb{Z}_n$}{C2/Zn} and the affine necklace}
+\label{sec:V2-A}
+
+Take $\Gamma=\mathbb{Z}_n$ acting on $\mathbb{C}^2\subset\mathbb{C}^3$ with the
+$SU(2)$ weights $(1,-1)$, the spectator $z_3$ inert. The transverse
+representation on the active $\mathbb{C}^2$ is $Q=R_1\oplus R_{-1}$, with
+character $\chi_{Q}(g^k)=\omega^{k}+\omega^{-k}$, and the character
+formula~\eqref{eq:V2-McKay} is a one-line sum,
+\begin{equation}
+  a_{ij} \;=\; \frac{1}{n}\sum_{k=0}^{n-1}
+      \big(\omega^{k}+\omega^{-k}\big)\,\omega^{(i-j)k}
+      \;=\; \delta_{j,\,i+1} + \delta_{j,\,i-1},
+  \label{eq:V2-Aadj}
+\end{equation}
+one arrow $i\to i+1$ and one arrow $i\to i-1$ at every node, indices modulo $n$.
+The quiver is a closed necklace of $n$ nodes, the affine $\hat{A}_{n-1}$ Dynkin
+diagram, with gauge group $U(N)^n$ from $N$ regular branes
+(Figure~\ref{fig:V2-necklace}). The symmetry of the adjacency is a consequence
+of the embedding: for $\Gamma\subset SU(2)$ the representation $Q$ is
+pseudoreal, so $a_{ij}=a_{ji}$ and every arrow is matched by its reverse. The
+two opposite arrows $(i\to i+1,\ i+1\to i)$ combine into one $\mathcal{N}=2$
+bifundamental hypermultiplet, as the eight preserved supercharges require.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[scale=1.7]
+  \node[gaugenode,label={[font=\scriptsize]below:$U(N)$}] (n0) at (90:1.5)  {$0$};
+  \node[gaugenode,label={[font=\scriptsize]left:$U(N)$}] (n1) at (0:1.5)   {$1$};
+  \node[gaugenode,label={[font=\scriptsize]above:$U(N)$}] (n2) at (-90:1.5) {$2$};
+  \node[gaugenode,label={[font=\scriptsize]right:$U(N)$}] (n3) at (180:1.5) {$3$};
+  \foreach \a/\b in {n0/n1,n1/n2,n2/n3,n3/n0} {
+    \draw[bifund,bend left=14] (\a) to (\b);
+    \draw[bifund,bend left=14] (\b) to (\a);
+  }
+  \draw[bifund] (n0) to[out=115,in=65,looseness=10] (n0);
+  \draw[bifund] (n1) to[out=65,in=-65,looseness=10] (n1);
+  \draw[bifund] (n2) to[out=-65,in=-115,looseness=10] (n2);
+  \draw[bifund] (n3) to[out=-115,in=-245,looseness=10] (n3);
+\end{tikzpicture}
+\caption{The affine $\hat{A}_{n-1}$ necklace quiver, shown for $n=4$. Each of
+the $n$ gauge nodes is a $U(N)$ factor; each neighbouring pair is joined by a
+pair of opposite bifundamental arrows, together one $\mathcal{N}=2$
+hypermultiplet; and each node carries an adjoint chiral $\Phi_i$, the
+self-loop, from the inert spectator $z_3$. The quiver is drawn in
+$\mathcal{N}=1$ language, every arrow a chiral multiplet, with the
+$\mathcal{N}=2$ multiplets assembled from them.}
+\label{fig:V2-necklace}
+\end{figure}
+
+Two pieces of $\mathcal{N}=2$ vocabulary organize this matter, and since they
+recur throughout the volume it is worth pinning them down. With eight
+supercharges the fields fall into two kinds of multiplet. An $\mathcal{N}=2$
+\emph{vector multiplet} holds a gauge field $A_\mu$, one complex scalar in the
+adjoint, and their fermions; in $\mathcal{N}=1$ language it is an
+$\mathcal{N}=1$ vector multiplet, the gauge field and its gaugino, together with
+one adjoint chiral multiplet, the complex scalar. An $\mathcal{N}=2$
+\emph{hypermultiplet} holds four real scalars and their fermions; in
+$\mathcal{N}=1$ language it is two chiral multiplets in conjugate
+representations, one in $(\mathbf{N}_i,\overline{\mathbf{N}}_j)$ and one in
+$(\mathbf{N}_j,\overline{\mathbf{N}}_i)$. The projected necklace assembles
+precisely into these: at each node the gauge field $A_\mu$ and an adjoint scalar
+form a vector multiplet, and each opposite-arrow pair, the chiral $A_i$ in
+$(\mathbf{N}_i,\overline{\mathbf{N}}_{i+1})$ with its reverse $B_i$, forms one
+hypermultiplet.
+
+The adjoint scalar at each node is the spectator wearing a different hat, and it
+is the cleanest place to see why ``inert'' does not mean ``absent.'' Since $z_3$
+has weight zero, the block rule~\eqref{eq:V2-arrowrule} keeps it in blocks with
+$j=i$, an adjoint loop $\Phi_i$ at every node. Physically these adjoints measure
+the brane's position along the spectator direction, the singular line
+$\{z_1=z_2=0\}\times\mathbb{C}_{z_3}$ of \S\ref{sec:V2-geometry}. The per-node
+matter is thus two $\mathcal{N}=1$ bifundamental chirals pointing to
+neighboring nodes, their conjugate arrows completing the hypermultiplets,
+and the one adjoint $\Phi_i$, the orbifold's distribution of the three transverse complex
+scalars over the quiver.
+
+The superpotential is the $\mathcal{N}=2$ daughter of the parent cubic, the
+projection of $W=\operatorname{Tr}X[Y,Z]$ with the spectator as the outer leg of
+the commutator. Writing $A_i$ for the arrow $i\to i+1$ and $B_i$ for its reverse
+$i+1\to i$,
+\begin{equation}
+  W \;=\; \sum_i \operatorname{Tr}\,
+          \Phi_i\big(A_{i}B_{i} - B_{i-1} A_{i-1}\big),
+  \label{eq:V2-AW}
+\end{equation}
+the adjoint $\Phi_i$ coupling to the difference of the two closed loops that
+leave node $i$, out to $i+1$ and back through $A_iB_i$, and out to $i-1$ and
+back through $B_{i-1}A_{i-1}$, each a genuine endomorphism of node $i$. The
+$F$-term of $\Phi_i$ sets that difference to zero,
+\begin{equation}
+  \frac{\partial W}{\partial \Phi_i}
+  \;=\; A_{i}B_{i} - B_{i-1} A_{i-1} \;=\; \mu_i \;=\; 0,
+  \label{eq:V2-moment}
+\end{equation}
+which is the complex moment map of the affine $\hat{A}_{n-1}$ quiver. Together
+with the real $D$-term it builds the orbifold by a hyperkähler quotient: impose
+the complex moment-map equations $\mu_i=0$, impose the real $D$-term equations,
+and divide by the gauge group. For the abelian single-regular-brane branch the
+moment maps obey the telescoping identity $\sum_i\mu_i=0$, the trace part
+associated with the decoupled diagonal $U(1)$; for nonabelian ranks the $\mu_i$
+are matrix-valued at different nodes and should not be added as matrices, but
+the same diagonal-$U(1)$ trace part is the decoupled one.
+
+Now the payoff: the moduli space reconstructs the geometry, and we can compute
+it. Move a single regular brane into the bulk, so the gauge group is $U(1)^n$
+and the fields are commuting numbers. The equations of motion for the adjoints,
+$\partial W/\partial A_i=(\Phi_i-\Phi_{i+1})B_i$ and
+$\partial W/\partial B_i=(\Phi_i-\Phi_{i+1})A_i$, force all the $\Phi_i$ to one
+common value $\Phi$ once the bifundamentals are switched on, the position along
+the spectator line, while the moment map~\eqref{eq:V2-moment} sets every product
+$A_iB_i$ equal to one common number $w$. The gauge invariants are the closed
+loops: the short loop $w=A_iB_i$ and the two long loops winding around the
+necklace,
+\begin{equation}
+  u = A_0A_1\cdots A_{n-1},\qquad v = B_0B_1\cdots B_{n-1},
+\end{equation}
+clockwise and counter, which obey, using $A_iB_i=w$ at each node,
+\begin{equation}
+  uv \;=\; \prod_i A_i \prod_i B_i \;=\; \prod_i (A_iB_i) \;=\; w^{\,n}.
+  \label{eq:V2-Amoduli}
+\end{equation}
+This reproduces the geometry the brane probes. By the general
+recipe~\eqref{eq:V2-invmono} the invariants of the active $\mathbb{C}^2/\mathbb{Z}_n$,
+$(z_1,z_2)\mapsto(\omega z_1,\omega^{-1}z_2)$, are the monomials with
+$a-b\equiv0$ modulo $n$, generated by
+\begin{equation}
+  u = z_1^{\,n},\qquad v = z_2^{\,n},\qquad w = z_1 z_2,
+  \qquad\text{subject to}\qquad uv = w^{\,n},
+  \label{eq:V2-An}
+\end{equation}
+the $A_{n-1}$ surface singularity, while the spectator $z_3$ supplies the extra
+$\mathbb{C}$ that the common adjoint $\Phi$ parametrizes. The long loops
+$u,v$ and the short loop $w$ of the gauge theory are exactly these invariants,
+with exactly their relation~\eqref{eq:V2-Amoduli}, so the mesonic branch is
+$\{uv=w^n\}\times\mathbb{C}=(\mathbb{C}^2/\mathbb{Z}_n)\times\mathbb{C}$: the
+probe has reconstructed its own transverse space. This computation was
+done at vanishing Fayet--Iliopoulos parameter, a constant added to a $U(1)$
+$D$-term equation; at zero FI the quotient yields the singular orbifold, while
+turning on the FI levels shifts the real moment maps and resolves the tip into
+the smooth ALE space, the subject of Chapters~3 and~4.
+
+The smallest case is a useful check. For $n=2$ the weights $(1,-1)$ coincide
+modulo $2$, so the two arrows between the two nodes double up, $a_{01}=a_{10}=2$,
+the affine $\hat{A}_1$ quiver with two hypermultiplets joining
+$U(N)\times U(N)$; the relation $uv=w^2$ is the $A_1$ surface singularity, the
+$\mathbb{Z}_2$ orbifold $\mathbb{C}^2/\mathbb{Z}_2$, an ordinary double point in
+two complex dimensions and not the threefold conifold.
+
+\section[The chiral example: the dP0 quiver]{The chiral example: \texorpdfstring{$\mathbb{C}^3/\mathbb{Z}_3$}{C3/Z3} and the \texorpdfstring{$dP_0$}{dP0} quiver}
+\label{sec:V2-dP0}
+
+Now let $\Gamma=\mathbb{Z}_3$ act on all three transverse coordinates with equal
+weights $(1,1,1)$. The sum $1+1+1=3\equiv0$ modulo $3$, so $\Gamma\subset SU(3)$
+by~\eqref{eq:V2-CY}, the quotient is the Calabi--Yau threefold $dP_0$ of
+\S\ref{sec:V2-geometry}, and four supercharges survive: a chiral $\mathcal{N}=1$
+theory. All three transverse scalars carry the same charge, the transverse
+representation is $Q=3R_1$ with $\chi_Q(g^k)=3\omega^{k}$, and the character
+formula gives
+\begin{equation}
+  a_{ij} \;=\; \frac{1}{3}\sum_{k=0}^{2} 3\,\omega^{k}\,\omega^{(i-j)k}
+         \;=\; 3\,\delta_{j,\,i+1},
+  \label{eq:V2-dP0adj}
+\end{equation}
+three arrows from each node to the next and none returning. The adjacency is
+chiral, $a_{ij}\neq a_{ji}$. Its orientation $i\to i+1$ is fixed once we choose
+the generator $g$ and the convention that an arrow records a surviving block
+$X_{ij}$ in $(\square_i,\overline{\square}_j)$; reversing the generator or the
+arrow convention would transpose the quiver, but once the convention is fixed
+the orientation is not a free dynamical choice. The quiver is three nodes
+$U(N)^3$ joined cyclically by three chiral arrows each
+(Figure~\ref{fig:V2-dP0}), the gauge theory of the cone over $\mathbb{P}^2$.
+There is no adjoint and no reverse arrow, because no transverse direction is
+inert; in this example the chiral orientation records the equal nonzero
+weights, in contrast to the necklace, where opposite weights give symmetric
+pairs and the spectator gives adjoints.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[scale=1.7]
+  \node[gaugenode,label={[font=\scriptsize]above:$U(N)$}] (a0) at (90:1.5)   {$0$};
+  \node[gaugenode,label={[font=\scriptsize]right:$U(N)$}] (a1) at (-30:1.5)  {$1$};
+  \node[gaugenode,label={[font=\scriptsize]left:$U(N)$}] (a2) at (210:1.5)  {$2$};
+  \draw[bifund] (a0) to[bend left=10] node[midway,above right]{$\times 3$} (a1);
+  \draw[bifund] (a1) to[bend left=10] node[midway,below]{$\times 3$} (a2);
+  \draw[bifund] (a2) to[bend left=10] node[midway,above left]{$\times 3$} (a0);
+\end{tikzpicture}
+\caption{The $dP_0$ quiver. Three $U(N)$ gauge nodes are joined cyclically,
+$0\to1\to2\to0$, by three chiral bifundamental arrows on each edge
+($a_{ij}=3\delta_{j,i+1}$). Each edge labelled $\times3$ denotes three distinct
+chiral bifundamental fields, not a charge-three field. There are no reverse
+arrows and no adjoint loops: the theory is chiral, $\mathcal{N}=1$.}
+\label{fig:V2-dP0}
+\end{figure}
+
+Because the quiver is chiral, the ranks of a fully dynamical nonabelian theory
+are constrained. At a node with a nontrivial cubic $SU(N_i)$ gauge anomaly,
+the coefficient is proportional to the number of fundamentals minus
+antifundamentals, the arrows leaving minus the arrows entering,
+\begin{equation}
+  3\,(N_{i+1}-N_{i-1}) \;=\; 0,
+  \label{eq:V2-anomaly}
+\end{equation}
+With the fundamental cubic index normalized to $+1$ (and the
+antifundamental to $-1$), the three displayed node coefficients sum to zero,
+so only two rank equalities are independent. For $N_i\geq3$ at all three
+nodes, their cancellation forces $N_0=N_1=N_2$, precisely the regular rank vector and the configuration of $N$
+regular branes. At low ranks the cubic $SU(N_i)$ test alone does not establish
+this necessity; abelian anomalies and string tadpoles require separate analysis.
+We use the equal-rank regular-brane example here. The systematic treatment of
+tadpoles and anomalies is Chapter~7.
+
+The superpotential is the inherited cubic~\eqref{eq:V2-Wgeneral} on the single
+oriented triangle $0\to1\to2\to0$. Writing $X^a_{01},X^a_{12},X^a_{20}$ for the
+three arrows on each edge, with $a=1,2,3$ the flavor index of the transverse
+$\mathbb{C}^3$,
+\begin{equation}
+  W \;=\; \varepsilon_{abc}\,
+          \operatorname{Tr}\big(X^a_{01}\,X^b_{12}\,X^c_{20}\big),
+  \label{eq:V2-dP0W}
+\end{equation}
+the unique cubic preserving the $SU(3)$ flavor symmetry the equal weights leave
+unbroken. Its $F$-terms set the antisymmetrized products of two consecutive
+arrows to zero,
+$\partial W/\partial X^a_{01}=\varepsilon_{abc}X^b_{12}X^c_{20}=0$ and
+cyclically.
+
+The superpotential now supplies the relations needed to recover the quotient.
+Take a single regular brane, so the gauge group is $U(1)^3$ and the arrow
+fields are complex numbers; each edge then carries a flavor vector in
+$\mathbb{C}^3$. The $F$-term $\varepsilon_{abc}X^b_{12}X^c_{20}=0$ says the cross
+product of two neighbouring flavor vectors vanishes, so neighbouring vectors are
+parallel, and around the triangle all three become parallel. We may therefore
+write
+\begin{equation}
+  X^a_{i,i+1} \;=\; p_i\,Z^a ,\qquad p_i\in\mathbb{C},
+\end{equation}
+for one common direction $Z=(Z^1,Z^2,Z^3)$, the position in the covering
+$\mathbb{C}^3$, with edge scales $p_i$. The closed-loop mesons are
+\begin{equation}
+  M^{abc} \;=\; X^a_{01}X^b_{12}X^c_{20} \;=\; (p_0p_1p_2)\,Z^aZ^bZ^c.
+  \label{eq:V2-dP0mesons}
+\end{equation}
+On the component where these vectors describe a mobile regular brane, the
+parametrization is redundant: the complexified gauge group
+$(\mathbb{C}^*)^3/\mathbb{C}^*_{\text{diag}}$ rescales the three edges
+independently while the overall diagonal acts trivially, and it removes two of
+the three scales $p_i$, leaving only their gauge-invariant product
+$P=p_0p_1p_2$. The covering coordinates $Z^a$ are therefore not gauge-invariant
+coordinates on the moduli space; the closed loops give the degree-three
+combinations $P\,Z^aZ^bZ^c$. Their products generate higher-degree loops.
+This is exactly what the orbifold does to functions: under
+$Z^a\to\omega Z^a$ a monomial of degree $d$ is invariant only when $d\equiv0$
+modulo $3$, so the mesonic chiral ring is the degree-three invariant subring
+\begin{equation}
+  \mathbb{C}[Z^1,Z^2,Z^3]^{\mathbb{Z}_3}
+   \;=\; \bigoplus_{k\ge0}\mathbb{C}[Z^1,Z^2,Z^3]_{3k},
+  \label{eq:V2-veronese}
+\end{equation}
+generated by the ten cubic monomials $Z^aZ^bZ^c$: any monomial of degree
+$3k$ can be grouped into $k$ cubic factors. It is the coordinate ring of
+$\mathbb{C}^3/\mathbb{Z}_3$. Its spectrum is the cone over
+$\mathbb{P}^2$,\footnote{In the language of algebraic geometry this degree-three
+ring is the \emph{third Veronese subring}, and the cone is the affine cone over
+the cubic Veronese embedding of $\mathbb{P}^2$.} the local $dP_0$ geometry,
+named for the zeroth del Pezzo surface $\mathbb{P}^2$ that appears as the
+exceptional divisor when its tip is resolved. The mesonic coordinate ring of
+the regular brane has reconstructed the orbifold with chiral matter fixed by
+the projection. As before this is the singular cone at zero FI. In the
+geometric chamber, an FI deformation blows the tip up to a $\mathbb{P}^2$,
+the crepant resolution, the total space of
+$\mathcal{O}_{\mathbb{P}^2}(-3)$, taken up in Chapter~6 and Volume~VI.
+
+\optionalsection[The worldsheet origin]{The worldsheet origin: open-string sectors and boundary states}
+\label{sec:V2-worldsheet}
+
+\emph{(Optional.)} This section may be skipped on a first reading. Nothing in it is needed to
+construct the quiver or to compute the mesonic branch of the two examples just worked; it
+explains how the same projection looks from the worldsheet and in the closed-string channel.
+
+The matrix projection gives the quiver, but its fields are massless open
+strings. Their oscillator polarizations explain why gauge fields occupy nodes
+and matter fields occupy arrows. The boundary-state channel then explains how
+the same group characters measure localized brane charge. We use the open
+superstring and its boundary states as inputs; their derivation belongs to the
+foundational orbifold conformal field theory cited at the chapter end.
+
+One point of language must be fixed first, since it is the usual source of
+confusion. The matter fields are all open strings. What is ``twisted'' about a
+bifundamental is the relative orbifold image of the string's two endpoints, a
+grading of the Chan--Paton block, and not a closed-string twisted sector. The
+closed-string twisted sectors are a different object, the localized blow-up
+modes that enter \S\ref{sec:V2-honest} as the Fayet--Iliopoulos data; they
+return below, but on the side of the brane charges, not the matter.
+
+Recall the massless open-string content of Chapter~1, read on the covering space
+before projection. In the Neveu--Schwarz sector the massless states are
+$\psi^M_{-1/2}\lvert 0;\lambda\rangle$ with a Chan--Paton matrix $\lambda$: the
+longitudinal polarizations $M=\mu$ give the gauge field $A_\mu$, and the six
+transverse polarizations give the scalars, organized as the three complex
+$\Phi^\alpha$. The Ramond sector gives their fermionic partners. A worldvolume
+field is an open string with a Chan--Paton label at each end. The orbifold
+generator acts on the oscillator and the label together,
+\begin{equation}
+  g:\quad \psi^\mu\to\psi^\mu, \qquad
+          \psi^\alpha\to\omega^{a_\alpha}\,\psi^\alpha, \qquad
+          \lambda\to\gamma(g)\,\lambda\,\gamma(g)^{-1},
+  \label{eq:V2-wsaction}
+\end{equation}
+the longitudinal $\psi^\mu$ inert and the transverse $\psi^\alpha$, the
+worldsheet superpartner of $z_\alpha$, carrying its phase. On the $i\to j$ block
+$\gamma(g)$ contributes $\omega^{\,i-j}$, so invariance keeps
+\begin{equation}
+  A_\mu:\ \ \omega^{\,i-j}=1 \ \Rightarrow\ j=i,
+  \qquad
+  \Phi^\alpha:\ \ \omega^{a_\alpha}\omega^{\,i-j}=1 \ \Rightarrow\ j\equiv i+a_\alpha,
+  \label{eq:V2-wsblocks}
+\end{equation}
+the diagonal blocks of \eqref{eq:V2-projA} for the gauge field and the
+$a_\alpha$-shifted block of \eqref{eq:V2-arrowrule} for the scalar. This is the
+worldsheet content of ``gauge fields make nodes, scalars make arrows'': the
+gauge multiplet is the endpoint-untwisted (diagonal) open string, and a
+bifundamental is the endpoint-twisted (off-diagonal) one, with the endpoint
+shift fixed by its geometric weight. There is no separate open-string sector with shifted moding to
+introduce, unlike the closed string; the orbifold acts on the single
+open-string Hilbert space as the projection, and the Chan--Paton block is the
+only grading.
+
+The amount of supersymmetry organizes these survivors into multiplets, and the
+worldsheet sees this directly. The Gliozzi--Scherk--Olive projection on the open
+superstring keeps the massless vector and scalars in Neveu--Schwarz and the
+gauginos in Ramond; the orbifold then projects the bosons and the supercharges
+by the same combined action. Of the sixteen supercharges of the Chapter~1
+theory, the embedding keeps eight for $\Gamma\subset SU(2)$ and four for
+$\Gamma\subset SU(3)$, the count of \S\ref{sec:V2-geometry}. Because the
+projection commutes with these survivors, the kept fields fill complete
+multiplets block by block, the fermionic partner of each surviving boson sitting
+in the same Chan--Paton block because it carries the same net phase. For
+$\Gamma\subset SU(2)$, with eight supercharges, the survivors assemble as
+\begin{equation}
+  \underbrace{(A_\mu,\,\Phi^3)_{\,j=i}}_{\mathcal{N}=2\ \text{vector}}
+  \qquad\text{and}\qquad
+  \underbrace{(\Phi^1,\Phi^2)_{\,j=i\pm1}}_{\mathcal{N}=2\ \text{hyper}},
+  \label{eq:V2-N2mult}
+\end{equation}
+the gauge field with the invariant spectator scalar (weight $a_3=0$, hence
+diagonal) the vector multiplet, each opposite-arrow pair of weights $\pm1$ a
+hypermultiplet. For $\Gamma\subset SU(3)$, with four, no scalar is invariant,
+\begin{equation}
+  \underbrace{(A_\mu)_{\,j=i}}_{\mathcal{N}=1\ \text{vector}}
+  \qquad\text{and}\qquad
+  \underbrace{(\Phi^{1},\Phi^{2},\Phi^{3})_{\,j=i+1}}_{\mathcal{N}=1\ \text{chirals}},
+  \label{eq:V2-N1mult}
+\end{equation}
+the diagonal block a bare $\mathcal{N}=1$ vector and the three off-diagonal
+scalars chiral multiplets. This is why the non-chiral and chiral
+characters of the two examples track the surviving supersymmetry: the projection
+that selects the blocks also selects the supercharges that bind them into
+multiplets.
+
+The branes themselves carry a second, complementary worldsheet label, and it is
+here that the closed-string twisted sectors enter. A D-brane couples to closed
+strings through a boundary state, and at the orbifold the state of the fractional
+brane on $R_i$ decomposes, schematically, into untwisted and twisted
+closed-string sectors,
+\begin{equation}
+  \lvert B_i\rangle = c_e\,(\dim R_i)\,\lvert B;e\rangle
+       + \sum_{g\neq e} c_g\,\chi_i(g)\,\lvert B;g\rangle,
+  \label{eq:V2-bstate}
+\end{equation}
+with sector-dependent normalizations $c_g$; what matters for us is the character
+dependence. The untwisted piece carries the ordinary bulk Ramond--Ramond charge;
+the twisted pieces carry charges localized on the fixed loci of the corresponding
+group elements, controlled by the character,
+\begin{equation}
+  Q^{\mathrm{tw}}_g(R_i) \;\propto\; \chi_i(g).
+  \label{eq:V2-fractw}
+\end{equation}
+In the abelian cyclic examples of this chapter $\chi_i(g)$ is a nonzero phase for
+every $g$, so an elementary fractional brane carries twisted charge in every
+sector; more generally the twisted-charge vector is character-valued and
+individual components may vanish on some classes, and what marks a non-regular
+brane is simply that this vector is not zero. A brane with net twisted charge
+cannot leave the fixed locus that supports it: for the isolated
+$\mathbb{C}^3/\mathbb{Z}_3$ fixed point this pins it at the origin, while for
+$(\mathbb{C}^2/\mathbb{Z}_n)\times\mathbb{C}$ it pins it to the singular line of
+\S\ref{sec:V2-geometry}, along which the spectator adjoint can still carry it. This is the worldsheet statement of \S\ref{sec:V2-branes}: the
+fractional brane is pinned, and ``wraps a collapsed cycle'' is the geometric name
+for carrying twisted charge. The regular brane is
+the combination $\sum_i (\dim R_i)\,R_i$, and its net twisted charge vanishes by
+the regular-representation identity
+\begin{equation}
+  \sum_i (\dim R_i)\,\chi_i(g) = |\Gamma|\,\delta_{g,e},
+  \label{eq:V2-regchar}
+\end{equation}
+which is zero for every $g\neq e$. Indeed a nonidentity element permutes
+the basis of the regular representation without fixed basis vectors, so its
+trace vanishes. Under the boundary-state charge relation, the regular
+combination carries only untwisted bulk charge. On the mesonic branch
+constructed above it can move, and that motion reconstructs the geometry. Regular versus fractional, the Chan--Paton choice of
+\S\ref{sec:V2-branes}, is thus the question of which twisted-sector charges the
+boundary state carries.
+
+The two readings, the open-string matter and the closed-string charges, are one
+computation seen in two channels. The cylinder stretched between two fractional
+branes can be read as a trace over the open strings that connect them, which is
+the projected matter spectrum, or as the exchange of closed strings between the
+two boundary states, untwisted and twisted. Equating the channels expresses the
+matter multiplicity as a sum over the closed-string sectors, that is over the
+group elements. This is a closed-channel rewriting of the same open-string
+projection; it does not make the bifundamentals closed-string twisted states.
+For the massless transverse matter, the group-character coefficient in this
+channel relation is the McKay count~\eqref{eq:V2-McKay},
+\begin{equation}
+  a_{ij} = \frac{1}{|\Gamma|}\sum_{g\in\Gamma}\chi_Q(g)\,\chi_i(g)\,\chi_j(g)^*
+         = \underbrace{\frac{\dim Q}{|\Gamma|}}_{\text{untwisted },\,g=e}
+           \;+\; \underbrace{\frac{1}{|\Gamma|}\sum_{g\neq e}
+                 \chi_Q(g)\,\chi_i(g)\,\chi_j(g)^*}_{\text{twisted}},
+  \label{eq:V2-openclosed}
+\end{equation}
+the $g=e$ term the universal untwisted (bulk) contribution and the $g\neq e$
+terms the twisted-sector contributions. In this abelian chapter
+$\chi_i(e)=\chi_j(e)=1$, so the $g=e$ term is simply $\dim Q/|\Gamma|$; for a
+nonabelian $\Gamma$ that term carries an extra factor $\dim R_i\,\dim R_j$,
+postponed to the next chapter. Thus the matter is an open string, but its
+multiplicity is computed using the same twist insertions that label the
+closed-string sectors. The integer arrow count is the full sum; the twisted terms
+generically carry its dependence on the nodes, except when $Q$ is itself the
+regular representation, where they cancel and the count becomes
+$a_{ij}=\dim R_i\,\dim R_j$, uniform only for abelian $\Gamma$. The gauge
+multiplet is the same overlap with the trivial longitudinal character,
+\begin{equation}
+  \frac{1}{|\Gamma|}\sum_{g\in\Gamma}\chi_i(g)\,\chi_j(g)^* = \delta_{ij},
+  \label{eq:V2-gaugeoverlap}
+\end{equation}
+one factor on each diagonal node; here ``endpoint-untwisted'' is the open-channel
+statement that the surviving block is diagonal, not the instruction to keep only
+the $g=e$ closed-channel term.
+
+Read this way, the quiver is two faces of one orbifold computation. The open
+strings, projected block by block, give the gauge fields on the diagonal and the
+bifundamentals on the twist, in multiplets fixed by the surviving supercharges;
+the boundary states, decomposed into untwisted and twisted sectors, give the
+brane charges that say which branes move and which are stuck. The cylinder
+relates these open and closed descriptions through their common group
+characters.
+The foundational machinery used here, the orbifold conformal field theory, the
+open-string GSO projection, and the boundary-state construction, is developed in
+the foundational volumes and only used in this chapter.
+
+\section{What the construction does and does not give}
+\label{sec:V2-honest}
+
+The construction delivers the gauge theory at the orbifold point, and it is
+worth marking the boundary of that statement. The quiver, its ranks, its
+bifundamentals, and its superpotential are produced at the singular quotient
+itself, with the Fayet--Iliopoulos parameters set to zero, and the two
+moduli-space computations above were done at zero FI for that reason. Turning on
+the FI parameters moves the quiver off the singular point, and in the two
+examples here it produces the familiar geometric resolutions, the ALE space for
+$\mathbb{C}^2/\mathbb{Z}_n$ (Chapter~4) and the $\mathbb{P}^2$ blow-up for
+$\mathbb{C}^3/\mathbb{Z}_3$ (Chapter~6 and Volume~VII). In general, however, FI
+parameters are Kähler/stability data: depending on the chamber they may give a
+smooth resolution, a partial resolution, or a different phase, and the
+systematic discussion is split accordingly, the $\mathcal{N}=2$ ALE story to
+Chapter~4 and the toric $\mathcal{N}=1$ story to Chapter~6 and Volume~VI.
+
+The reconstruction is of the holomorphic, probe-visible geometry. The statements
+that the mesonic branches equal $\{uv=w^n\}\times\mathbb{C}$ and
+$\mathbb{C}^3/\mathbb{Z}_3$ are statements about the protected chiral ring and
+the complex structure cut out by the $F$-terms; they do not claim that the
+classical Kähler metric is exact, since higher-derivative $\alpha'$ corrections
+and string-loop effects can deform the non-protected metric data. The quiver,
+the inherited superpotential, the $F$-term relations, and the resulting
+holomorphic coordinate ring are the protected data the probe extracts. The
+closed-string twisted sectors, the blow-up modes localized on the fixed locus,
+are not seen directly by the mesonic branch; the probe meets them only through
+the FI parameters and, as \S\ref{sec:V2-worldsheet} showed, through the twisted
+charges carried by the fractional branes, and their geometry belongs to
+Volume~III.
+
+Two smaller cautions are load-bearing. The chiral quiver is consistent only when
+its rank vector is anomaly-free, the condition~\eqref{eq:V2-anomaly} imposed by
+hand here and derived systematically in Chapter~7. And, as set out in
+\S\ref{sec:V2-branes}, the quiver diagram is the ultraviolet gauge theory the
+projection produces, not by itself the infrared fate of every abelian factor:
+the overall diagonal $U(1)$ is the decoupled centre of mass, seen above in the
+$\sum_i\mu_i=0$ relation, while the relative $U(1)$ factors generically become
+massive or anomalous, leaving the interacting $\prod_i SU(N_i)$ with whatever
+anomaly-free abelian factors survive. That fate is construction-dependent, and
+its systematic account is Chapter~7.
+
+\section*{Status and sources}
+\addcontentsline{toc}{section}{Status and sources}
+\markboth{Status and sources}{Status and sources}
+{\footnotesize
+\noindent The evidence tags (\ec{WS} worldsheet), the convention pointers, and the source anchors are collected here,
+keyed by section. The construction is
+the perturbative, untwisted-open-string orbifold projection of
+\textcite{Douglas:1996sw}. Conventions used: the orbifold action and weights
+(orbifold action), the McKay multiplicity \parencite{McKay:1980} and the
+$\mathbb{C}^3/\mathbb{Z}_3$ orientation fixture, the quiver arrow direction and the
+math-convention bridge (fundamental-at-tail arrows, first load-bearing use in this volume), the
+superpotential inheritance, and the gauge/rank data. The
+McKay adjacencies and selected superpotential and moduli identities are
+follow from the projection, cyclic derivatives and invariant-ring calculations. The section-level
+\ec{WS} labels name the open-string construction. Mathematical identities
+and the imported infrared/conformal assertions are distinct from the sourced infrared and conformal assertions.
+
+\medskip\noindent\textsf{\textcolor{RoyalBlue}{\textbf{\S\ref{sec:V2-intro}\enspace From flat space to a singularity.}}}\enspace
+Framing, strategy, and the recipe box; the flat-space inputs (the
+$\mathcal{N}=4$ worldvolume theory, the decoupling limit, the moduli space) are
+Chapter~1 results, reused.
+
+\medskip\noindent\textsf{\textcolor{RoyalBlue}{\textbf{\S\ref{sec:V2-geometry}\enspace The orbifold geometry and the Calabi--Yau condition.}}}\enspace
+The orbifold action~\eqref{eq:V2-action} and the $\mathbb{C}^2$-in-$\mathbb{C}^3$
+spectator are the stated orbifold action and supersymmetry conventions. The Calabi--Yau condition~\eqref{eq:V2-CY}
+is the determinant-one condition for the flat orbifold action. Its relation to
+invariant spinors and the $SU(2)\to8$, $SU(3)\to4$ supercharge count uses the
+standard spinor projection cited to Part~I (holonomy and invariant spinors; Vol.~IV ch.~2).
+the finite calculation compares stored supercharge labels; it is not an independent
+spinor derivation. The general
+invariant-monomial condition~\eqref{eq:V2-invmono} and the spectator
+factorization~\eqref{eq:V2-factorize} are stated here; the two specific rings,
+the $A_{n-1}$ relation~\eqref{eq:V2-An} and the third Veronese
+subring~\eqref{eq:V2-veronese}, are computed in \S\ref{sec:V2-A} and
+\S\ref{sec:V2-dP0} where the gauge theory reconstructs them (elementary
+invariant theory; the ADE and McKay depth is Vol.~IV ch.~3). The singular line
+of $(\mathbb{C}^2/\mathbb{Z}_n)\times\mathbb{C}$ and the orbit picture are
+geometry;
+Figure~\ref{fig:V2-orbit} is a cartoon (the disclaimer is in its caption).
+
+\medskip\noindent\textsf{\textcolor{RoyalBlue}{\textbf{\S\ref{sec:V2-projection}\enspace The orbifold projection.}}}\enspace
+The three-quotients box separates the geometric quotient, the open-string
+projection, and the vacuum quotient. The Chan--Paton
+representation~\eqref{eq:V2-CP} and the projection
+conditions~\eqref{eq:V2-projA}--\eqref{eq:V2-projPhi} are the Douglas--Moore
+orbifold projection \ec{WS} (\cite[\S3, Eqs.~(3.2)--(3.3); \S4.1]{Douglas:1996sw}; the action on Chan--Paton factors): a controlled
+perturbative computation on the untwisted open string, which gives the worldsheet construction. The homomorphism property of $\gamma$ and the
+orbifold projector~\eqref{eq:V2-projector} are standard; the open-string
+endpoints carry conjugate Chan--Paton representations, hence the adjoint
+conjugation, and the commutant reading of~\eqref{eq:V2-projA} anticipates the
+gauge group of \S\ref{sec:V2-quiver}. The projective-representation refinement
+is discrete torsion, deferred to VI.9. The reduction of the flat scalars
+to the three $\Phi_\alpha$ is Chapter~1 (ten-dimensional Yang--Mills reduction); the orbifold open-string
+projection is the boundary-state/twisted-sector machinery of orbifold CFT and boundary states.
+
+\medskip\noindent\textsf{\textcolor{RoyalBlue}{\textbf{\S\ref{sec:V2-quiver}\enspace Nodes and arrows.}}}\enspace
+The worked $3\times3$ projection, the isotypic decomposition~\eqref{eq:V2-isotypic},
+the gauge group~\eqref{eq:V2-gauge}, the block rule~\eqref{eq:V2-arrowrule}, and
+the character formula~\eqref{eq:V2-McKay} with the table~\eqref{eq:V2-chartable}
+are the projection solved \ec{WS} (\cite[\S3 and \S4]{Douglas:1996sw}; the projected open-string spectrum, McKay multiplicities,
+quiver gauge groups and ranks; the multiplicity formula and its abelian collapse evaluated,
+the finite calculation, and re-derived by exact representation theory,
+the symbolic calculation). The character theory used here, orthogonality and
+the regular representation, is cited to its home (finite-group character theory). The arrow
+convention and the math-convention bridge are fundamental-at-tail arrows, here at its first
+load-bearing use in the volume. The inherited cubic
+superpotential~\eqref{eq:V2-Wgeneral} and the flavor-symmetry selection of the
+$\varepsilon$ contraction are superpotential normalization (full $\mathbb{C}^3/\Gamma$ technology,
+VI.6).
+
+\medskip\noindent\textsf{\textcolor{RoyalBlue}{\textbf{\S\ref{sec:V2-branes}\enspace Regular and fractional branes; surviving supersymmetry.}}}\enspace
+The one-brane/$n$-labels clarification, the regular rank vector
+$N_i=N\dim R_i$, $K=N|\Gamma|$~\eqref{eq:V2-regular}, and the operational
+fractional-brane definition are quiver gauge groups and ranks (Q2/Q3; fractional-brane and
+wrapped-cycle deep dive, VI.5; the stated distinction, only the irreducibles present
+in $\gamma$ are nodes). Preserved supersymmetry from the embedding,
+$SU(2)\to8$ and $SU(3)\to4$, is the stated action on spinors and spinor and supersymmetry counting, compared with
+the invariant spinor of
+\S\ref{sec:V2-geometry} (holonomy and invariant spinors). The abelian-factor discussion (overall
+diagonal $U(1)$ = free centre of mass, its neutral gauge action imposing no further mesonic quotient (the
+position moduli instead arise from the bifundamental and, for the necklace,
+spectator chiral vacuum values; the stated distinction);
+the relative $U(1)$'s anomalous or massive via twisted-sector axions, leaving the
+interacting $\prod_i SU(N_i)$) is quiver gauge groups and ranks with the Chapter~1 $U(N)\to SU(N)$
+lesson made quiver-specific (the free sector carries the geometry as in VI.1; VI.7 analyzes the relative $U(1)$ factors and anomalies). The superconformal
+identification of the regular-rank quivers as orbifold daughters of
+$\mathcal{N}=4$ is the engine-chapter statement of what the theory is;
+the SCFT dynamics (conformal manifold, central charges, superconformal index,
+dualities) route to Part~III (Vol~XIV).
+
+\medskip\noindent\textsf{\textcolor{RoyalBlue}{\textbf{\S\ref{sec:V2-worldsheet}\enspace The worldsheet origin.}}}\enspace
+The open-string-sector reading of the spectrum (the gauge field in the
+diagonal/endpoint-untwisted blocks, the bifundamental in the
+off-diagonal/endpoint-twisted blocks, the $\psi^\alpha$ geometric phase equal to
+the weight $a_\alpha$) is claim-atom \ec{WS} (\cite[\S3, Eqs.~(3.2)--(3.3); \S4.1]{Douglas:1996sw}; the
+open-string GSO and the orbifold projection of the open-string Hilbert space,
+orbifold CFT and boundary states); it refines the block rule~\eqref{eq:V2-arrowrule}. The multiplet
+assembly from the GSO and the supercharge projection ($SU(2)\to$ $\mathcal{N}=2$
+vector$+$hyper, $SU(3)\to$ $\mathcal{N}=1$ vector$+$chiral) is \ec{WS}
+(spinor and supersymmetry counting; the SUSY count of \S\ref{sec:V2-geometry}, holonomy and invariant spinors). The
+boundary-state decomposition~\eqref{eq:V2-bstate}, the fractional brane as a
+twisted-charge boundary state (pinned) and the regular brane's vanishing twisted
+charge~\eqref{eq:V2-regchar} (mobile), is \ec{WS}
+(\cite{Diaconescu:1999dt}, fractional branes as twisted boundary states, with the
+$\mathbb{C}^3/\mathbb{Z}_3$ case worked there in full). The open-closed
+channel duality giving the McKay count~\eqref{eq:V2-openclosed} as a
+twisted-sector-graded overlap is \ec{WS} (Cardy/boundary-state open-closed
+duality, \cite{Billo:2000yb}; orbifold CFT and boundary states). The two-meanings-of-``twist''
+distinction separates open-string endpoint-twist matter from closed-string twisted-sector blow-up and FI data; the GSO, boundary-state, and orbifold-CFT machinery is
+not re-derived (orbifold CFT and boundary states, home Vol.~II ch.~6 / Vol.~III).
+
+\medskip\noindent\textsf{\textcolor{RoyalBlue}{\textbf{\S\ref{sec:V2-A}\enspace The non-chiral example.}}}\enspace
+The $\hat{A}_{n-1}$ adjacency~\eqref{eq:V2-Aadj}, the symmetric necklace, the
+$\mathcal{N}=2$ vector/hyper organization, and the spectator adjoint $\Phi_i$ as
+motion along the singular line are \ec{WS} (\cite[\S4.1]{Douglas:1996sw}; the spectator direction,
+McKay multiplicities). The
+$\mathcal{N}=2$ daughter superpotential~\eqref{eq:V2-AW} and the moment
+map~\eqref{eq:V2-moment} are superpotential normalization. The projected parent trace can be evaluated in the chapter convention $X=\omega\gamma X\gamma^{-1}$ at rectangular ranks $(2,3,4)$. With $\gamma X\gamma^{-1}=\omega X$, the field called $X$ is instead the reverse arrow $B$ and $Y$ is $A$. Exchanging them reverses the commutator and translates the moment-map sign.
+The moduli
+computation~\eqref{eq:V2-Amoduli}, $(\mathbb{C}^2/\mathbb{Z}_n)\times\mathbb{C}$,
+is the probe reconstruction of Chapter~1 made explicit \ec{WS}. The ALE/hyperkähler reading and the Coulomb-vs-Higgs branch name are
+forward references to VI.3--VI.4.
+
+\medskip\noindent\textsf{\textcolor{RoyalBlue}{\textbf{\S\ref{sec:V2-dP0}\enspace The chiral example.}}}\enspace
+The $dP_0$ adjacency~\eqref{eq:V2-dP0adj} with its orientation, the gauge group,
+and $\mathcal{N}=1$ are \ec{WS} (the projection method of
+\cite{Douglas:1996sw}, whose worked case is $\mathbb{C}^2/\mathbb{Z}_n$,
+and the $\mathbb{C}^3/\Gamma$ construction of \cite{Douglas:1997de};
+the stated McKay orientation). The cubic superpotential~\eqref{eq:V2-dP0W}, its
+$F$-terms, gauge invariance, and the parallel-flavor-vector branch are superpotential normalization,
+checked algebraically by the symbolic calculation ($W=\det$,
+the nine $F$-terms, the charge-neutral loop and $F$-flatness).
+The direct projection of the parent trace gives the
+coefficient-one $\varepsilon$ cubic; both calculations retain the parent
+superpotential as a physical premise. The mesonic-branch
+reconstruction of $\mathbb{C}^3/\mathbb{Z}_3$ as the cubic invariant
+ring~\eqref{eq:V2-veronese}, with the closed-loop mesons~\eqref{eq:V2-dP0mesons},
+is \ec{WS}; the full GIT identification is standard
+\parencite{Douglas:1997de}, the resolution VI.6 and Volume~VI. The cubic
+$SU(N_i)$ anomaly condition~\eqref{eq:V2-anomaly} constrains all three ranks
+when $N_i\geq3$; low-rank abelian anomalies and tadpoles need separate
+analysis in VI.7. Moduli-space-equals-geometry caveats,
+the quiver is read off representation theory, not the
+geometry, the stated distinction.
+
+\medskip\noindent\textsf{\textcolor{RoyalBlue}{\textbf{\S\ref{sec:V2-honest}\enspace What the construction does and does not give.}}}\enspace
+FI parameters as Kähler/stability data, giving resolutions, partial resolutions,
+or different phases (resolution and discrete data; VI.4 for the ALE case, VI.6 and Volume~VII for the
+toric case); the holomorphic, probe-visible
+reconstruction and its $\alpha'/g_s$ caveats (the stated distinction, inherited from
+Chapter~1); twisted sectors routed to Vol.~IV; anomaly freedom of the chiral
+rank vector (VI.7); the per-$U(1)$ infrared fate not read off the diagram
+(quiver gauge groups and ranks; the line-operator machinery is a later chapter).
+\par}
+
+\section*{References}
+\addcontentsline{toc}{section}{References}
+\markboth{References}{References}
+\printbibliography[heading=none]

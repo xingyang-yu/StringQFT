@@ -1,0 +1,1312 @@
+\chapter{\texorpdfstring{$6d$}{6d} supersymmetric field theories}
+\label{ch:V08}
+
+\noindent\textbf{Why six dimensions is different.}\enspace
+The eight-supercharge theories of Chapters~5 and~7 have vector-multiplet scalars. In six dimensions
+the vector has no scalar; a chiral two-form instead comes with a scalar whose expectation value
+controls a gauge coupling and the tension of a string. At the point where the string becomes
+tensionless, the tensor-branch description breaks down. The same tensor supplies the
+Green--Schwarz coupling needed when a dynamical gauge anomaly has a factorized eight-form.
+This chapter follows that chain from the tensor's three physical polarizations through an explicit
+rank-one $E$-string anomaly calculation. It then uses the anomaly polynomial to read the cubic
+Euler anomaly of the interacting $\mathcal{N}=(2,0)$ theory associated with coincident M5-branes.
+
+\begin{keybox}{What this chapter delivers}
+The $6d\ \mathcal{N}=(1,0)$ multiplets (vector, hyper, tensor with its anti-self-dual two-form) and the on-shell
+count that closes the tensor multiplet (\S\ref{sec:V08-multiplets}); the tensor branch, the tensor scalar
+as the inverse gauge coupling, and the tensionless string at the origin (\S\ref{sec:V08-tensorbranch});
+the anomaly eight-form $I_8$, its $\hat A(R)\,\mathrm{ch}(F)$ blocks, and the irreducible
+$\mathrm{tr}\,F^4$ obstruction, worked on the rank-one $E$-string (\S\ref{sec:V08-anomaly}); the
+Green--Schwarz--Sagnotti--West factorization $I_8=\tfrac12\Omega_{ij}X_4^iX_4^j$ and why the tensor
+branch is required (\S\ref{sec:V08-gs}); the four Weyl coefficients $(a,c_1,c_2,c_3)$, matched on the
+branch, with $6d$ beside the extremization family (\S\ref{sec:V08-acanomaly}); the $6d\ \mathcal{N}=(2,0)$ theory,
+its absence of a Lagrangian, the $(\mathbb{R}^5)^{N-1}/S_N$ branch, and the cubic $a\sim N^3$
+(\S\ref{sec:V08-twozero}); and $6d\ \mathcal{N}=(1,1)$ maximal super-Yang--Mills as the Lagrangian contrast
+(\S\ref{sec:V08-oneone}).
+\end{keybox}
+
+\medskip\noindent\textbf{The $6d$ supersymmetry data, recalled once.}\enspace
+Six-dimensional supersymmetry comes in three amounts, and Chapter~1's master table fixed each. A minimal
+$6d$ chiral (Weyl) spinor supercharge carries eight real components, so the three cases are
+\begin{equation}
+\label{eq:V08-Qcount}
+  \mathcal{N}=(1,0):\ 8, \qquad \mathcal{N}=(2,0):\ 16, \qquad \mathcal{N}=(1,1):\ 16
+\end{equation}
+real supercharges. The minimal case $6d\ \mathcal{N}=(1,0)$ has $R$-symmetry $SU(2)_R$ and sits at the top of the
+eight-supercharge sequence,
+\begin{equation}
+\label{eq:V08-ladder}
+  6d\ \mathcal{N}=(1,0) \;\equiv\; 5d\ \mathcal{N}=1 \;\equiv\; 4d\ \mathcal{N}=2 \;\equiv\; 3d\ \mathcal{N}=4
+  \qquad(8\ \text{supercharges}),
+\end{equation}
+the sibling family of Chapters~5 and~7. The two maximal cases each add a second supercharge; their
+chirality choice fixes the $R$-symmetry,
+\begin{equation}
+\label{eq:V08-Rsym}
+\begin{aligned}
+  \mathcal{N}=(1,0):&\ SU(2)_R, \\
+  \mathcal{N}=(2,0):&\ USp(4)_R=Spin(5)_R, \\
+  \mathcal{N}=(1,1):&\ Spin(4)_R=SU(2)^2 .
+\end{aligned}
+\end{equation}
+The $\mathcal{N}=(2,0)$ pair has the same chirality (larger $R$-symmetry, $SO(5)$); the $\mathcal{N}=(1,1)$ pair has opposite
+chirality ($SO(4)$). These are the Chapter~1 counts and R-symmetries. Chapter~2's distinction between
+a gauge anomaly, which must cancel, and a background 't~Hooft anomaly, which may remain, will matter
+when we reach the $E_8$ flavor symmetry.
+
+\bigskip
+\begin{center}
+\rule{0.4\textwidth}{0.4pt}\\[3pt]
+{\large\textsf{\textbf{Part I.\enspace The $6d\ \mathcal{N}=(1,0)$ world}}}\\[2pt]
+\rule{0.4\textwidth}{0.4pt}
+\end{center}
+\medskip
+
+\noindent The first five sections build $6d\ \mathcal{N}=(1,0)$ dynamics: the multiplets and the chiral tensor, the tensor branch, the anomaly polynomial, its Green--Schwarz factorization, and the conformal anomalies.
+
+\section{Multiplets and the self-dual tensor}
+\label{sec:V08-multiplets}
+
+A $6d\ \mathcal{N}=(1,0)$ theory is assembled from three multiplets, the third with no lower-dimensional analog.
+\begin{itemize}
+\item \emph{Vector}: a gauge field $A_\mu$ and a gaugino, with \emph{no scalar} (unlike $4d$/$5d$, no
+adjoint Coulomb-branch scalar in $6d$).
+\item \emph{Hyper}: four real scalars (an $SU(2)_R$ doublet, as in four and five dimensions) and a
+fermion, the $6d$ matter multiplet.
+\item \emph{Tensor}: one real scalar $\phi$, an antisymmetric two-form $B^-_{\mu\nu}$ with anti-self-dual
+$H^-=dB^-$, and a fermion. Its chiral two-form is what makes six dimensions special.
+\end{itemize}
+The vector and hyper are familiar; the tensor is the new object. Table~\ref{tab:V08-multiplets} collects
+all three alongside the maximal cases.
+
+Six is the lowest dimension hosting a chiral two-form. The field strength $H=dB$ is a three-form, and in
+$d=6$ a three-form is middle-dimensional, $\star:\Omega^3\to\Omega^{6-3}=\Omega^3$, so $H=\pm\star H$
+makes sense. We take the $\mathcal{N}=(1,0)$ two-form anti-self-dual and the $\mathcal{N}=(2,0)$ (and supergravity) tensor
+self-dual,
+\begin{equation}
+\label{eq:V08-selfdual}
+  \mathcal{N}=(1,0):\ H^- = -\star H^-, \qquad \mathcal{N}=(2,0):\ H^+ = +\star H^+ .
+\end{equation}
+Only the sign is a convention; the physical content is that the two-form is chiral.
+We fix the $\mathcal{N}=(1,0)$ sign as in \eqref{eq:V08-selfdual} so that the tensor-branch gauge kinetic term
+$\phi\,\mathrm{tr}\,F^2$ of \S\ref{sec:V08-tensorbranch} comes out with the right sign.
+
+The R-symmetry $SU(2)_R$ organizes the fermions. The gaugino and the tensor fermion are $SU(2)_R$
+doublets (each a symplectic-Majorana--Weyl spinor), the bosons $A_\mu$, $B_{\mu\nu}$, $\phi$ are
+singlets, and only the hypermultiplet has $SU(2)_R$-charged bosons,
+\begin{equation}
+\label{eq:V08-Rcharges}
+  \text{doublets: }\lambda,\ \psi_T;\quad
+  \text{singlets: }A_\mu,\ B_{\mu\nu},\ \phi;\quad
+  \text{hyper: }(\mathbf 2,\mathbf 2)\text{ of }SU(2)_R\times SU(2)_F .
+\end{equation}
+The four hyper scalars form two $SU(2)_R$ doublets (a half-hypermultiplet is one doublet, for a
+pseudoreal representation), the same $8$-supercharge state count as the $4d\ \mathcal{N}=2$ and
+$5d\ \mathcal{N}=1$ hypermultiplets of Chapters~5 and~7. The new element is the tensor multiplet.
+
+That $H=\pm\star H$ is a real condition, not a vacuous one, rests on a signature check. The square of the
+Hodge star on a $k$-form in $d$ Lorentzian dimensions is $(-1)^{k(d-k)}s$ with $s=-1$; on a $6d$
+three-form,
+\begin{equation}
+\label{eq:V08-starsq}
+  \star^2\big|_{k=3,\,d=6} \;=\; (-1)^{k(d-k)}\,s \;=\; (-1)^{3\cdot 3}\,(-1) \;=\; (-1)^{9}\,(-1) \;=\; +1 .
+\end{equation}
+Because $\star^2=+1$ the projectors $\tfrac12(1\pm\star)$ are genuine and $H=\pm\star H$ has nontrivial
+real solutions. In Euclidean signature $s=+1$ gives $\star^2=-1$, the real condition collapses, and the
+chiral tensor is a Lorentzian object. This signature result is what permits real chiral tensors in Lorentzian six dimensions.
+
+\subsection*{Worked instance: the tensor-multiplet degree-of-freedom count}
+
+The tensor multiplet must close the supersymmetry algebra, so its on-shell bosonic and fermionic
+degrees of freedom must match. Counting them is the smallest piece of tensor-multiplet arithmetic, and
+it feeds directly into the anomaly polynomial of \S\ref{sec:V08-anomaly}. Start with the two-form off
+shell: an antisymmetric $B_{\mu\nu}$ in six dimensions has
+\begin{equation}
+\label{eq:V08-offshell}
+  \binom{6}{2} \;=\; 15
+\end{equation}
+independent components. Gauge redundancy and the equations of motion cut this to physical states,
+counted cleanest in the massless little group $SO(4)=SU(2)\times SU(2)$. The three-form field strength
+splits self-dual and anti-self-dual, sitting in the $(\mathbf 3,\mathbf 1)$ and $(\mathbf 1,\mathbf 3)$,
+so a generic two-form carries both while self-duality keeps one half,
+\begin{equation}
+\label{eq:V08-fulldof}
+  (\mathbf{3},\mathbf{1})\oplus(\mathbf{1},\mathbf{3}) = 3+3 = 6
+  \ \xrightarrow{\ H^-=-\star H^-\ }\
+  (\mathbf{1},\mathbf{3}) = 3 .
+\end{equation}
+The fermion is symplectic-Majorana--Weyl. After imposing its reality condition, it has eight real
+components off shell; the massless Dirac equation halves these to four on-shell states,
+\begin{equation}
+\label{eq:V08-selfdof}
+  n_{\mathrm{fermi}} \;=\; \tfrac12\cdot 8 \;=\; 4 .
+\end{equation}
+Adding the real scalar $\phi$ to the tensor's $3$ states, the counts balance,
+\begin{equation}
+\label{eq:V08-susybalance}
+  n_{\mathrm{bose}} \;=\; \underbrace{3}_{B^-}+\underbrace{1}_{\phi} \;=\; 4 \;=\;
+  \underbrace{4}_{\psi_T} \;=\; n_{\mathrm{fermi}},
+\end{equation}
+as required for an eight-supercharge tensor multiplet. This checks its state count; closure of the
+supersymmetry transformations is additional structure.
+
+The same counting fixes the other two multiplets, so the anomaly assembly of \S\ref{sec:V08-anomaly} has
+all three. The vector has a gauge field ($6-2=4$ states, an $SO(4)$ vector) plus a gaugino; the hyper
+has four real scalars plus a Weyl fermion:
+\begin{equation}
+\label{eq:V08-all3dof}
+  \text{vector}:\ 4_B=4_F,\qquad \text{hyper}:\ 4_B=4_F,\qquad \text{tensor}:\ (3+1)_B=4_F .
+\end{equation}
+Each $\mathcal{N}=(1,0)$ multiplet carries $(4,4)$ on-shell states, the smallest $8$-supercharge representations;
+the tensor is the one whose bosonic $4$ splits $3+1$ rather than $4+0$, and that split feeds the
+self-dual-tensor term into the anomaly polynomial. The three states are a chiral two-form, the origin of
+every $6d$-specific structure below: no covariant Lagrangian (\S\ref{sec:V08-twozero}), a self-dual
+string (\S\ref{sec:V08-tensorbranch}), a Hirzebruch term in $I_8$ (\S\ref{sec:V08-anomaly}).
+
+\begin{table}[ht]
+\centering
+\small
+\setlength{\tabcolsep}{6pt}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{@{}lll>{\raggedright\arraybackslash}p{42mm}@{}}
+\toprule
+supersymmetry & supercharges & R-symmetry & multiplets \\
+\midrule
+$6d\ \mathcal{N}=(1,0)$ & $8$ & $SU(2)_R$ & vector; hyper; tensor (anti-self-dual $B^-$) \\
+\midrule
+$6d\ \mathcal{N}=(2,0)$ & $16$ & $USp(4)_R$ & tensor (self-dual $B^+$, five scalars) \\
+\midrule
+$6d\ \mathcal{N}=(1,1)$ & $16$ & $Spin(4)_R$ & vector, four scalars: maximal SYM \\
+\bottomrule
+\end{tabular}
+\caption{The $6d$ supersymmetries, their real supercharge counts, R-symmetries (the Chapter~1
+master-table $6d$ row), and multiplet content. The R-symmetries are $SU(2)_R$ for $\mathcal{N}=(1,0)$,
+$USp(4)_R=Spin(5)_R$ for $\mathcal{N}=(2,0)$, and $Spin(4)_R=SU(2)\times SU(2)$ for $\mathcal{N}=(1,1)$. The $\mathcal{N}=(1,0)$ vector has
+no scalar; the tensor multiplet's two-form is chiral. The $\mathcal{N}=(2,0)$ tensor is self-dual with five
+$SO(5)_R$ scalars; $\mathcal{N}=(1,1)$ maximal SYM is a Lagrangian gauge theory with four scalars. The supercharge counts agree with the Chapter~1 sequence.}
+\label{tab:V08-multiplets}
+\end{table}
+
+\section{The tensor branch}
+\label{sec:V08-tensorbranch}
+
+A $6d\ \mathcal{N}=(1,0)$ theory with $n_T$ tensor multiplets has $n_T$ real tensor scalars $\phi^i$, whose vacuum
+expectation values parametrize the \emph{tensor branch}, the $6d$ member of Chapter~2's branch
+vocabulary. Its real dimension is exactly the number of tensor multiplets,
+\begin{equation}
+\label{eq:V08-branchdim}
+  \dim_{\mathbb{R}}\mathcal{M}_{\mathrm{tensor}} \;=\; n_T,
+\end{equation}
+for a branch with $n_T$ independent tensor scalars. The interacting SCFT sits at the origin
+$\langle\phi^i\rangle=0$; generic points admit a low-energy description in tensor and, when present,
+gauge fields.
+
+The tensor scalars set gauge kinetic coefficients. For one gauge factor coupled to one tensor, the
+relation takes the simple form
+\begin{equation}
+\label{eq:V08-tensorbranch}
+  \mathcal{L}_{\mathrm{gauge}} \;\supset\; \phi^i\,\mathrm{tr}\,F_i^2,\qquad
+  \frac{1}{g_i^2} \;\sim\; \langle\phi^i\rangle,\qquad
+  \langle\phi^i\rangle\to\infty:\ g_i\to0,\quad \langle\phi^i\rangle\to0:\ g_i\to\infty .
+\end{equation}
+For several tensors or gauge factors, the coefficient is an appropriate linear combination of the
+$\phi^i$. Moving toward the origin sends the effective coupling to strong coupling along the
+indicated ray. Thus the tensor branch carries coupling data despite the absence of a
+vector-multiplet scalar.
+
+Charged under $B^i$ is a \emph{self-dual string}, a one-dimensional soliton whose tension is the tensor
+scalar, tensionless at the origin,
+\begin{equation}
+\label{eq:V08-stringtension}
+  T_i \;\sim\; \langle\phi^i\rangle \;\xrightarrow{\ \langle\phi^i\rangle\to0\ }\; 0 .
+\end{equation}
+A tensionless string is a new kind of light degree of freedom, not a particle, and its appearance is the
+hallmark of an interacting $6d$ fixed point: the origin contains light string excitations no Lagrangian
+in the tensor-branch fields can capture. It is the $6d$ counterpart of a massless BPS particle on a
+lower-dimensional Coulomb branch, one dimension bigger. The vanishing follows from the stated
+proportionality; the microscopic string dynamics enters later constructions.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=1.0]
+  % the tensor branch as a ray, phi from 0 (origin/SCFT) outward
+  \draw[thick,-{Stealth[length=2.4mm]}] (0,0) -- (7.2,0) node[right] {$\langle\phi\rangle$};
+  \filldraw[RoyalBlue] (0,0) circle (2.6pt);
+  \node[below=5pt,RoyalBlue] at (0,0) {\small origin: SCFT};
+  \node[above=8pt] at (0,0.05) {\small $T\to0$};
+  % a generic tensor-branch point
+  \filldraw (4.4,0) circle (1.8pt);
+  \node[below=5pt] at (4.4,0) {\small tensor branch};
+  \node[above=8pt] at (4.4,0) {\small $T\sim\langle\phi\rangle$};
+  % the self-dual string tension growing: schematic segments of increasing length
+  \draw[very thick,gray] (0.0,0.9) -- (0.45,0.9);
+  \node[gray,right] at (0.55,0.9) {\tiny (short string, light)};
+  \draw[very thick,gray] (4.1,0.9) -- (5.4,0.9);
+  \node[gray,right] at (5.5,0.9) {\tiny (long string, heavy)};
+\end{tikzpicture}
+\caption{The $6d\ \mathcal{N}=(1,0)$ tensor branch, schematic. The real tensor scalar $\langle\phi\rangle$ runs
+outward from the origin. On the branch the gauge coupling is set by $1/g^2\sim\langle\phi\rangle$ and a
+self-dual string (charged under $B$) has tension $T\sim\langle\phi\rangle$. At the origin (blue) the
+string becomes tensionless and the interacting superconformal field theory appears. The figure is a
+one-dimensional cartoon of an $n_T$-dimensional branch; the string, not a particle, is the light object
+at the origin.}
+\label{fig:V08-tensorbranch}
+\end{figure}
+
+\begin{keybox}{Common misconception: the tensor branch is the Coulomb branch under another name}
+It is tempting to call the $6d$ tensor branch a Coulomb branch, since both are moduli spaces carrying
+the low-energy coupling data, but the difference is structural. The $4d/5d$ Coulomb branch is
+parametrized by \emph{vector-multiplet} scalars, and the $6d\ \mathcal{N}=(1,0)$ vector has \emph{no scalar at all},
+so there is no $6d$ Coulomb branch of that type. The moduli space carrying the special $6d$ data is
+parametrized by \emph{tensor-multiplet} scalars, and it is the tensor branch. Branch names attach to the
+theory's own multiplets (Chapter~2); on the tensor branch the scalar plays the inverse-coupling role
+\eqref{eq:V08-tensorbranch} and a self-dual string, not a particle, goes light at the origin.
+\end{keybox}
+
+A purely gravitational constraint ties $n_T$ to the spectrum. The pure-gravitational anomaly must itself
+be Green--Schwarz-removable, which coupled to gravity becomes the $6d$ gravitational-anomaly condition
+\begin{equation}
+\label{eq:V08-gravcond}
+  n_H \;-\; n_V \;+\; 29\,n_T \;=\; 273,
+\end{equation}
+one of the sharpest constraints on $6d$ spectra and the reason $n_T$ is not free; the coupling to gravity
+is developed in later volumes.
+
+The tensor branch is where the anomaly technology lives. The origin SCFT has an $I_8$ hard to compute
+directly; on the branch the theory is free, so its $I_8$ is a sum of free-field blocks. Since $I_8$ is an
+RG invariant, the matching
+\begin{equation}
+\label{eq:V08-branchmatch}
+  I_8^{\mathrm{SCFT}} \;=\; I_8^{\mathrm{massless\ branch}}+I_8^{\mathrm{GS}}
+\end{equation}
+makes it computable: the Green--Schwarz term accounts for the mismatch between the origin and the
+massless branch fields. This relation connects factorization below to the conformal anomalies.
+Later F-theory constructions supply particular tensor branches.
+
+\section{The anomaly polynomial}
+\label{sec:V08-anomaly}
+
+A chiral theory in six dimensions has gauge, gravitational, mixed, and R-symmetry anomalies, and the
+right object to organize them is a polynomial. The anomaly-inflow formalism packages the anomaly of a
+$d$-dimensional theory into a characteristic class of degree $d+2$; a one-loop anomaly in $2n$ dimensions
+comes from an $(n+1)$-gon diagram, so
+\begin{equation}
+\label{eq:V08-Idplus2}
+  d=2:\ I_4\ (\text{$2$-gon}),\qquad
+  d=4:\ I_6\ (\text{triangle}),\qquad
+  d=6:\ I_8\ (\text{box}),
+\end{equation}
+and in six dimensions the whole analysis is arithmetic on the eight-form $I_8$, generated by a box
+(four-point) diagram. The anomaly is recovered from $I_8$ by the Stora--Zumino descent chain. Because
+$I_8$ is a closed, gauge-invariant characteristic class it is locally exact, and one descends by two
+steps,
+\begin{equation}
+\label{eq:V08-descent}
+  I_8 \;=\; dI_7^{(0)}, \qquad
+  \delta_\lambda I_7^{(0)} \;=\; dI_6^{(1)}, \qquad
+  \delta_\lambda \log Z \;=\; 2\pi i\int_{M_6} I_6^{(1)},
+\end{equation}
+the Chern--Simons seven-form $I_7^{(0)}$, then its gauge variation
+($\lambda$ the gauge/Lorentz parameter) descending to the six-form $I_6^{(1)}$, and finally
+$\int_{M_6}I_6^{(1)}$ as the anomalous variation of the effective action. Each step lowers the degree by
+one, $8\to7\to6$, landing on a six-form over spacetime.
+The entire anomaly is packaged in the single polynomial $I_8$, and the physics questions become algebra
+on its coefficients.
+
+\begin{keybox}{Common misconception: the $6d$ anomaly is a triangle diagram}
+In four dimensions the anomaly comes from a triangle (three-point) diagram and the polynomial is the
+six-form $I_6$. Six dimensions is not the same: a $d$-dimensional anomaly is a degree-$(d+2)$ class, so
+the $6d$ anomaly is the \emph{eight-form} $I_8$, generated by a \emph{box} (four-point) diagram, per the
+$2n$-dimensional $(n+1)$-gon pattern of \eqref{eq:V08-Idplus2}. The consequence is that $6d$
+cancellation is richer than the $4d$ cubic vanishing: an irreducible $\mathrm{tr}\,F^4$ piece must cancel
+group-theoretically \emph{and} the residual must factorize for Green--Schwarz inflow to absorb it. The
+$6d$ tool is the eight-form polynomial and its factorization, not a single triangle.
+\end{keybox}
+
+\medskip\noindent\textbf{The building blocks.}\enspace
+The anomaly polynomial is assembled additively from the chiral field content, each field contributing
+with its chirality sign. A chiral Weyl fermion in a representation $R$ of the gauge or flavor group
+contributes the degree-eight part of the index-density form
+\begin{equation}
+\label{eq:V08-inflow}
+  \big[\hat A(R)\,\mathrm{ch}(F)\big]_{8},
+\end{equation}
+the entry-9 inflow building block, $\hat A(R)$ the Dirac genus and $\mathrm{ch}(F)$ the Chern character,
+the subscript $8$ selecting the eight-form; a chiral tensor contributes a signature (Hirzebruch) term.
+Expanding the two factors,
+\begin{equation}
+\label{eq:V08-Ahatch}
+  \hat A \;=\; 1 \;-\; \frac{p_1}{24} \;+\; \frac{7p_1^2-4p_2}{5760} \;+\;\dots, \qquad
+  \mathrm{ch}(F) \;=\; \mathrm{rk} \;+\; \mathrm{tr}\,e^{iF/2\pi}\big|_{\ge2},
+\end{equation}
+the degree-eight product collects gravitational, mixed, and gauge pieces,
+\begin{equation}
+\label{eq:V08-A8sources}
+  [\hat A\,\mathrm{ch}]_8 \;\supset\;
+  \underbrace{p_1^2,\,p_2}_{\hat A|_8},\quad
+  \underbrace{(\mathrm{tr}\,F^2)\,p_1}_{\text{deg-4}\,\times\,\text{deg-4}},\quad
+  \underbrace{\mathrm{tr}\,F^4}_{\mathrm{ch}|_8},
+\end{equation}
+plus the $c_2(R)$ monomials from the same expansion on the $SU(2)_R$ background. Products such as
+$(\mathrm{tr}\,F^2)^2$ arise when a residual anomaly factorizes or when a group trace reduces; they
+do not occur as an independent term in the single-fermion Chern character. The index-theorem derivation belongs to the later anomaly treatment. The full degree-eight basis, built from $F$, $p_1,p_2$, and $c_2(R)$, is
+\begin{equation}
+\label{eq:V08-monobasis}
+  \mathrm{tr}\,F^4,\quad (\mathrm{tr}\,F^2)^2,\quad (\mathrm{tr}\,F^2)\,p_1,\quad p_1^2,\quad p_2,\quad
+  c_2(R)^2,\quad c_2(R)\,p_1,\quad c_2(R)\,(\mathrm{tr}\,F^2),
+\end{equation}
+and assembling $I_8$ means computing each rational coefficient from the field content.
+
+The gauge dependence enters through group-theory index data. For a chiral fermion in a representation
+$R$, the quartic invariants reduce to a reference (the fundamental, or the smallest exceptional
+representation) by
+\begin{equation}
+\label{eq:V08-indexdata}
+  \mathrm{tr}_R F^2 \;=\; A_R\,\mathrm{tr}\,F^2, \qquad
+  \mathrm{tr}_R F^4 \;=\; B_R\,\mathrm{tr}\,F^4 \;+\; C_R\,(\mathrm{tr}\,F^2)^2,
+\end{equation}
+with $A_R$ the Dynkin index and $B_R,C_R$ the quartic index data of $R$. The coefficient of the
+irreducible $\mathrm{tr}\,F^4$ in $I_8$ is then a signed sum over the chiral matter, the gaugino minus
+the hypermultiplets,
+\begin{equation}
+\label{eq:V08-Bsum}
+  \big[I_8\big]_{\mathrm{tr}\,F^4} \;\propto\; B_{\mathrm{adj}} \;-\; \sum_f n_f\,B_{R_f},
+\end{equation}
+while the reducible $(\mathrm{tr}\,F^2)^2$ collects the $C_R$ and $A_R$ pieces. When the group has no
+independent quartic Casimir, $\mathrm{tr}\,F^4$ itself reduces to $(\mathrm{tr}\,F^2)^2$ and $B_R\to0$;
+the analysis splits into a $B_R$ (irreducible) part that must vanish and a $C_R/A_R$ (reducible) part
+that must factorize.
+
+\medskip\noindent\textbf{The irreducible $\mathrm{tr}\,F^4$ obstruction.}\enspace
+The single-trace quartic $\mathrm{tr}\,F^4$ is \emph{irreducible}: it is not a product of two
+degree-four forms, so it has no home in the factorized $\tfrac12\Omega_{ij}X_4^iX_4^j$ (a sum of
+squares) and Green--Schwarz inflow cannot absorb it. Consistency therefore forces its coefficient to
+\emph{vanish on its own}, from the group theory of the matter, the six-dimensional analog of the $4d$
+cubic gauge anomaly. Whether a group carries an independent quartic Casimir decides the story,
+\begin{equation}
+\label{eq:V08-quarticlist}
+  \text{has one: }SU(N\ge4),\ SO(N\ge8),\ Sp(N);\quad
+  \text{none: }SU(2),SU(3),G_2,F_4,E_6,E_7,E_8 .
+\end{equation}
+For the second list $\mathrm{tr}\,F^4$ reduces to $(\mathrm{tr}\,F^2)^2$. The sharpest case is $E_8$,
+where
+\begin{equation}
+\label{eq:V08-e8identity}
+  \mathrm{tr}_{\mathbf{248}}F^4 \;=\; \frac{1}{100}\,\big(\mathrm{tr}_{\mathbf{248}}F^2\big)^2,
+\end{equation}
+so an $E_8$ theory has no irreducible quartic at all: any would-be $\mathrm{tr}\,F^4$ folds, with the
+constant $\tfrac{1}{100}$, into the reducible $(\mathrm{tr}\,F^2)^2$ slot. For $SU(5)$, which has an independent quartic Casimir, this reduction is unavailable; its irreducible coefficient must cancel through the matter content.
+
+\subsection*{Worked instance: the anomaly eight-form of the rank-one $E$-string}
+
+The example carried through this section and the next is the \emph{rank-one $E$-string} theory:
+one tensor multiplet ($n_T=1$), no gauge algebra on the tensor branch, and an $E_8$ flavor symmetry.
+Its anomaly-polynomial coefficients are the modern values of Ohmori, Shimizu, Tachikawa, and Yonekura
+(OSTY), the standard $6d$ Green--Schwarz source. The $E$-string is the cleanest genuine
+example: a single tensor, a single exceptional flavor group, and a residual anomaly that factorizes with
+one degree-four form.
+
+First the group theory. Because the flavor group is $E_8$, the $E_8$ identity
+\eqref{eq:V08-e8identity} applies, and the irreducible $\mathrm{tr}\,F_{E_8}^4$ coefficient in the
+assembled $I_8$ is
+\begin{equation}
+\label{eq:V08-trF4vanishes}
+  \big[I_8\big]_{\mathrm{tr}\,F^4} \;=\; 0.
+\end{equation}
+There is no independent quartic Casimir for $E_8$ to obstruct the factorization; the whole $E_8$
+dependence collapses into $\operatorname{Tr}F_{E_8}^2$ and its square. Here $E_8$ is a
+\emph{background flavor} symmetry. Its terms in $I_8$ are 't~Hooft anomaly data, including any
+flavor dependence left after the group identity. Vanishing of an irreducible term is a consistency
+requirement for a \emph{dynamical} gauge field with such a quartic invariant; this $E_8$ calculation
+instead illustrates the algebra of the reducible flavor-dependent residual.
+
+We distinguish three objects: the rank-$Q$ system including its decoupled
+center-of-mass hypermultiplet, the interacting rank-one theory, and the residual
+left after subtracting the free tensor on its tensor branch. Here $Q=1$ counts
+one positive $E$-string rank, not a rank-zero relative $A$-series theory.
+Use the normalized trace $\operatorname{Tr}=\mathrm{tr}_{\rm adj}/h^\vee$,
+with $h^\vee(E_8)=30$, and include $1/(2\pi)$ in the anti-Hermitian field strength.
+Thus $c_2(R)=\operatorname{Tr}F_R^2/4$ is the second Chern class of the
+rank-two $SU(2)_R$ bundle, and $f=\operatorname{Tr}F_{E_8}^2$ below.
+This $\operatorname{Tr}$ differs from the unnormalized adjoint trace in
+\eqref{eq:V08-e8identity}.
+
+The full source polynomial can be reduced before trying to factorize it.
+Writing $r=c_2(R)$, $l=c_2(L)$, $p=p_1(T)$ and $t=p_2(T)$, its ingredients are
+\[
+ p_1(N)=-2(l+r),\qquad \chi_4(N)=l-r,\qquad p_2(N)=(l-r)^2,
+\]
+\[
+ J_4=\frac{p_1(N)+p+f}{4},\qquad
+ J_8=\frac{p_2(N)+t-\tfrac14(p_1(N)-p)^2}{48}.
+\]
+\[
+ I_8^{E+H}(Q)=\frac{Q^3p_2(N)}6+\frac{Q^2\chi_4(N)J_4}2
+                 +Q\left(\frac{J_4^2}2-J_8\right).
+\]
+The center-of-mass hyper is a half-hyper in the $SU(2)_L$ doublet. Its polynomial
+and that of one free $(1,0)$ tensor are
+\[
+ I_8^H=\frac{7p^2-4t}{5760}+\frac{lp}{48}+\frac{l^2}{24},\qquad
+ I_8^T=\frac{r^2}{24}+\frac{rp}{48}+\frac{23p^2-116t}{5760}.
+\]
+At $Q=1$, subtracting $I_8^H$ cancels every $l$ term. The interacting polynomial is
+\[
+ I_8^E=\frac{13r^2}{24}-\frac{11rp}{48}-\frac{rf}{4}
+       +\frac{203p^2-116t}{5760}+\frac{pf}{16}+\frac{f^2}{32}.
+\]
+For example, its $r^2$ coefficient is
+$1/6+1/4+1/8=13/24$, directly from the three terms of $I_8^{E+H}(1)$.
+Subtracting $I_8^T$ then gives $13/24-1/24=1/2$ in that slot and
+$-11/48-1/48=-1/4$ in the $rp$ slot. The $rf$ coefficient remains $-1/4$.
+All $p_2(T)$ terms cancel in this subtraction; no separate gravitational
+piece is discarded. The resulting residual is
+\begin{equation}
+\label{eq:V08-estringX4}
+  I_8^{\mathrm{res}} \;=\; \tfrac12\,X_4\,X_4, \qquad
+  X_4 \;=\; -\tfrac14\,p_1 \;-\; \tfrac14\,\operatorname{Tr}F_{E_8}^2 \;+\; c_2(R),
+\end{equation}
+one tensor ($\Omega=1$) with a single degree-four $X_4$. This is the
+rank-one tensor-branch anomaly difference, in agreement with the direct
+OSTY factorization. The global sign $X_4\mapsto-X_4$ leaves the residual unchanged;
+we choose the positive $c_2(R)$ coefficient. Expanding this square now checks
+it against the independently subtracted polynomial above,
+\begin{equation}
+\label{eq:V08-I8coeffs}
+ \begin{aligned}
+ I_8^{\mathrm{res}}={}&\tfrac{1}{32}p_1^2+\tfrac{1}{32}(\operatorname{Tr}F_{E_8}^2)^2
+                         +\tfrac12c_2(R)^2\\
+ &+\tfrac{1}{16}(\operatorname{Tr}F_{E_8}^2)p_1-\tfrac14c_2(R)p_1
+       -\tfrac14c_2(R)(\operatorname{Tr}F_{E_8}^2).
+ \end{aligned}
+\end{equation}
+where each square coefficient is $\tfrac12$ times the square of an $X_4$ coefficient and each cross
+coefficient is a product,
+\begin{equation}
+\label{eq:V08-sqcross}
+  \tfrac12(-\tfrac14)^2=\tfrac{1}{32},\quad \tfrac12(1)^2=\tfrac12;\qquad
+  (-\tfrac14)(-\tfrac14)=\tfrac{1}{16},\quad (1)(-\tfrac14)=-\tfrac14 .
+\end{equation}
+Every coefficient in \eqref{eq:V08-I8coeffs} follows by expanding the stated $X_4$;  Table~\ref{tab:V08-anomaly} records their origin as squares and products of the $X_4$ data.
+The cross coefficients test the square: they are fixed \emph{products}
+of the $X_4$ coefficients, so an $I_8$ whose cross terms miss those products is not a perfect square.
+That conspiracy is Green--Schwarz factorization, the next section.
+
+\subsection*{The gauge-anomaly cancellation condition}
+
+In a $6d\ \mathcal{N}=(1,0)$ theory \emph{with} a gauge group $\mathfrak{g}$ carrying an independent quartic Casimir,
+the tr\,$F^4$ vanishing \eqref{eq:V08-Bsum} becomes a constraint on the charged matter, the working tool
+the reader most often needs. With hypermultiplets in representations $R_f$ of multiplicity $n_f$,
+\begin{equation}
+\label{eq:V08-gaugecancel}
+  B_{\mathrm{adj}} \;-\; \sum_f n_f\,B_{R_f} \;=\; 0
+\end{equation}
+must hold identically ($B_R$ the quartic index of \eqref{eq:V08-indexdata}, hypers entering opposite to
+the gaugino), the direct $6d$ analog of the $4d$ cubic-anomaly cancellation. When $\mathfrak{g}$ has no
+independent quartic Casimir, \eqref{eq:V08-gaugecancel} is vacuous and the whole gauge anomaly is left to
+Green--Schwarz. When it does hold, the residual reducible anomaly ($A_R$, $C_R$, gravitational,
+R-symmetry) must still factorize, fixing $n_T$ and the lattice $\Omega_{ij}$. Both steps are necessary;
+the independent $SU(5)$ quartic illustrates why \eqref{eq:V08-gaugecancel} is a genuine constraint.
+
+A concrete count makes this tangible. For $\mathfrak{su}(N)$ ($N\ge4$), with the fundamental normalized
+to $B_{\square}=1$, the quartic indices are
+\begin{equation}
+\label{eq:V08-suNindices}
+  B_{\mathrm{adj}} \;=\; 2N, \qquad
+  B_{\square} \;=\; 1, \qquad
+  B_{\mathrm{antisym}} \;=\; N-8,
+\end{equation}
+so with $n_{\square}$ fundamental and $n_{\mathrm{a}}$ antisymmetric hypermultiplets
+\eqref{eq:V08-gaugecancel} reads
+\begin{equation}
+\label{eq:V08-suNcancel}
+  2N \;-\; n_{\square} \;-\; n_{\mathrm{a}}\,(N-8) \;=\; 0,
+\end{equation}
+a Diophantine constraint on the matter with two standard solutions,
+\begin{equation}
+\label{eq:V08-suNsolutions}
+  n_{\mathrm{a}}=0:\ n_{\square}=2N;\qquad
+  n_{\mathrm{a}}=1:\ n_{\square}=2N-(N-8)=N+8 .
+\end{equation}
+The first, $\mathfrak{su}(N)$ with $2N$ fundamentals, is the $6d$ cousin of ``vector-like matter is
+anomaly-free''; the second, one antisymmetric plus $N+8$ fundamentals, is the content on the tensor
+branch of a well-known $6d$ SCFT family. Either way the residual reducible anomaly must then factorize
+with suitable tensor couplings. The two solutions pass only the irreducible test; neither is a
+complete anomaly-consistent theory without the remaining conditions.
+
+\begin{table}[ht]
+\centering
+\small
+\setlength{\tabcolsep}{8pt}
+\renewcommand{\arraystretch}{1.4}
+\begin{tabular}{@{}lcl@{}}
+\toprule
+monomial & coefficient in $I_8$ & origin in $\tfrac12 X_4^2$ \\
+\midrule
+$p_1^2$ & $\tfrac{1}{32}$ & $\tfrac12(-\tfrac14)^2$ (square) \\
+\midrule
+$(\operatorname{Tr}F_{E_8}^2)^2$ & $\tfrac{1}{32}$ & $\tfrac12(-\tfrac14)^2$ (square) \\
+\midrule
+$c_2(R)^2$ & $\tfrac12$ & $\tfrac12(1)^2$ (square) \\
+\midrule
+$(\operatorname{Tr}F_{E_8}^2)\,p_1$ & $\tfrac{1}{16}$ & $(-\tfrac14)(-\tfrac14)$ (cross) \\
+\midrule
+$c_2(R)\,p_1$ & $-\tfrac14$ & $(1)(-\tfrac14)$ (cross) \\
+\midrule
+$c_2(R)\,(\operatorname{Tr}F_{E_8}^2)$ & $-\tfrac14$ & $(1)(-\tfrac14)$ (cross) \\
+\midrule
+$\mathrm{tr}\,F_{E_8}^4$ & $0$ & irreducible: cancels by $E_8$ group theory \\
+\bottomrule
+\end{tabular}
+\caption{The residual anomaly eight-form $I_8$ of the rank-one $E$-string, coefficient by coefficient,
+with each entry's origin as a square or a cross product of the $X_4=-\tfrac14 p_1-\tfrac14\operatorname{Tr}
+F_{E_8}^2+c_2(R)$ coefficients. The three cross products are the nontrivial factorization checks: they
+are fixed once the squares fix $X_4$, so they are not free. The irreducible $\mathrm{tr}\,F^4$ vanishes
+because $E_8$ has no independent quartic Casimir. The coefficients use the stated residual
+normalization.}
+\label{tab:V08-anomaly}
+\end{table}
+
+\section{Green--Schwarz--Sagnotti--West factorization}
+\label{sec:V08-gs}
+
+Once the irreducible dynamical-gauge obstruction cancels, the part to be canceled by tensor inflow
+must \emph{factorize} as a bilinear expression in degree-four forms,
+\begin{equation}
+\label{eq:V08-gsfactor}
+  I_8 \;=\; \tfrac12\,\Omega_{ij}\,X_4^i\,X_4^j,
+\end{equation}
+where $i,j=1,\dots,n_T$ run over the tensor multiplets, $\Omega_{ij}$ is a symmetric integer matrix
+(the Dirac-pairing lattice metric of the self-dual string charges), and each
+\begin{equation}
+\label{eq:V08-X4general}
+  X_4^i \;=\; \tfrac14\,a^i\,p_1 \;-\; \sum_a b^i_a\,\tfrac14\,\mathrm{tr}_a F^2 \;+\; \dots
+\end{equation}
+is a degree-four form carrying the Green--Schwarz coefficients $a^i$ (the gravitational coefficient)
+and $b^i_a$ (the gauge/flavor coefficients). Choose descent forms with
+$X_4^i=dX_3^{i,(0)}$ and $\delta_\lambda X_3^{i,(0)}=dX_2^{i,(1)}$. With
+$\delta_\lambda B^i=X_2^{i,(1)}$, the classical contribution to the logarithm of the
+partition function is normalized as
+\begin{equation}
+\label{eq:V08-gscoupling}
+  \log Z_{\mathrm{GS}} \;\supset\; -\pi i\sum_{i,j}\Omega_{ij}\int_{M_6} B^i\wedge X_4^j .
+\end{equation}
+For this descent choice, $X_4^j$ is invariant. Hence
+$I_7^{(0)}=\tfrac12\Omega_{ij}X_3^{i,(0)}\wedge X_4^j$ and
+$I_6^{(1)}=\tfrac12\Omega_{ij}X_2^{i,(1)}\wedge X_4^j$:
+$dI_7^{(0)}=I_8$ and $\delta_\lambda I_7^{(0)}=dI_6^{(1)}$.
+Only $X_3^{i,(0)}$ varies in the latter step, so the factor $\tfrac12$ remains.
+The variation of
+\eqref{eq:V08-gscoupling} is
+\begin{equation}
+\label{eq:V08-inflowcancel}
+  \delta_\lambda\log Z_{\mathrm{GS}}
+  \;=\; -\pi i\sum_{i,j}\Omega_{ij}\int_{M_6}X_2^{i,(1)}\wedge X_4^j
+  \;=\; -\,2\pi i\int_{M_6} I_6^{(1)},
+\end{equation}
+equal and opposite to the local consistent anomaly encoded by $I_8$, under the stated descent
+and tensor-transformation rules. This local cancellation does not construct a complete chiral-tensor
+action or establish cancellation of global anomalies. The mechanism is the
+six-dimensional descendant of the $10d$ Green--Schwarz cancellation, the multi-tensor version due to
+Sagnotti and to Schwarz and West; the counterterm is classical, the coupling of the dynamical tensor
+$B^i$ to the anomaly factor $X_4^j$.
+
+The tensor fields therefore carry more than moduli: they can cancel factorized anomalies of
+dynamical gauge fields. A residual gauge anomaly outside the span of the available tensor couplings
+cannot be removed by this mechanism. Factorization constrains the tensor content and charge
+pairing; the $E_8$ background flavor terms in our example remain 't~Hooft anomaly data.
+
+\subsection*{Worked instance: factorizing the $E$-string residual}
+
+Return to the rank-one $E$-string, now solving \eqref{eq:V08-gsfactor} from the residual $I_8^{\mathrm{res}}$
+of \eqref{eq:V08-I8coeffs} rather than assuming the answer. With one tensor multiplet we take
+$\Omega=1$ (a single self-dual string of unit charge, the unimodular $1\times1$ lattice) and seek a
+single $X_4=\alpha\,p_1+\beta\,\operatorname{Tr}F_{E_8}^2+\gamma\,c_2(R)$. The three square coefficients fix
+the magnitudes,
+\begin{equation}
+\label{eq:V08-squares}
+  \tfrac12\alpha^2 = \tfrac{1}{32},\qquad
+  \tfrac12\beta^2 = \tfrac{1}{32},\qquad
+  \tfrac12\gamma^2 = \tfrac12,
+\end{equation}
+so $\alpha=\pm\tfrac14$, $\beta=\pm\tfrac14$, $\gamma=\pm1$. Fixing the signs by the OSTY convention
+(the two Pontryagin/gauge coefficients negative, the R-symmetry coefficient positive) gives
+\begin{equation}
+\label{eq:V08-X4solved}
+  \Omega \;=\; 1,\qquad
+  X_4 \;=\; -\tfrac14\,p_1 \;-\; \tfrac14\,\operatorname{Tr}F_{E_8}^2 \;+\; c_2(R),
+\end{equation}
+which are the Green--Schwarz coefficients $a=-1$ (from $X_4\supset\tfrac14 a\,p_1$), $b_{E_8}=1$, and
+$c_2(R)$-coefficient $1$. So far this only used the three square coefficients; the factorization is
+\emph{nontrivial} because the same $\alpha,\beta,\gamma$ must reproduce the three \emph{cross}
+coefficients of $I_8$:
+\begin{equation}
+\label{eq:V08-crosschecks}
+  \alpha\beta \;=\; \tfrac{1}{16},\qquad
+  \gamma\alpha \;=\; -\tfrac14,\qquad
+  \gamma\beta \;=\; -\tfrac14,
+\end{equation}
+matching the $(\operatorname{Tr}F^2)p_1$, $c_2(R)p_1$, and $c_2(R)(\operatorname{Tr}F^2)$ coefficients of
+\eqref{eq:V08-I8coeffs} exactly. All three hold with the solved values, so the residual genuinely
+factorizes. Reassembling $\tfrac12\Omega X_4^2$ reproduces each stated residual coefficient.
+As a formal coefficient control, setting $F=p_1=0$ in the residual leaves
+$\tfrac12c_2(R)^2$. This substitution tests a polynomial coefficient; it does
+not assert a physical background with independently realizable characteristic classes.
+A coefficient $2c_2(R)$ in $X_4$ would instead give $2c_2(R)^2$, so neither a
+trace rescaling nor a global sign could repair that choice.
+A stray $p_2$ or irreducible $\mathrm{tr}\,F^4$ has no home in this one-tensor square;
+dropping the overall $\tfrac12$ or the $E_8$ term also changes the residual. The example shows
+how the tensor's bilinear term organizes an anomaly, without treating the background $E_8$ field
+as a dynamical gauge field.
+
+\section{Conformal anomalies on the tensor branch}
+\label{sec:V08-acanomaly}
+
+A $6d$ conformal field theory has four Weyl-anomaly coefficients; supersymmetry constrains them.
+We use the C\'ordova--Dumitrescu--Intriligator normalization of the Weyl invariants, in which a
+free $(2,0)$ tensor has $c_1=c_2=c_3=1$. On a curved background the trace of the stress tensor is the six-dimensional
+Euler density $E_6$ plus three Weyl-tensor invariants $I_1,I_2,I_3$,
+\begin{equation}
+\label{eq:V08-weyl}
+  \langle T^\mu_{\ \mu}\rangle \;=\; a\,E_6 \;+\; c_1\,I_1 \;+\; c_2\,I_2 \;+\; c_3\,I_3 .
+\end{equation}
+There is no single $4d$-style $c$: six dimensions has three degree-six Weyl invariants where four
+dimensions had one Weyl-squared term, so $(a,c_1,c_2,c_3)$ is the central-charge data. The free
+multiplets fix the normalization; their $(a,c_i)$ contributions are comparison cases, as in
+Chapter~3, with two structural facts,
+\begin{equation}
+\label{eq:V08-cfacts}
+  \frac{c_1}{c_2}\bigg|_{\text{hyper}} \neq \frac{c_1}{c_2}\bigg|_{\text{tensor}}
+  \ \Rightarrow\ \text{no universal }c;\qquad
+  a\ \text{monotone (the $a$-theorem)},\quad c_i\ \text{not}.
+\end{equation}
+The hyper and tensor ratios show that there is no single universal $c$. In a
+$\mathcal{N}=(1,0)$ superconformal theory the three $c_i$ also obey
+$c_1=\tfrac12(c_2+c_3)$ in this convention, leaving two independent $c$ data.
+The $\mathcal{N}=(2,0)$ free-tensor relation used below is the decomposition
+\begin{equation}
+\label{eq:V08-2020decomp}
+  \mathcal{N}=(2,0)\ \text{tensor} \;=\; \mathcal{N}=(1,0)\ \text{tensor} \;\oplus\; \mathcal{N}=(1,0)\ \text{hyper}.
+\end{equation}
+
+These coefficients are related to the anomaly polynomial by supersymmetry. On the tensor branch,
+the massless multiplets and the Green--Schwarz contribution together match the origin anomaly,
+\begin{equation}
+\label{eq:V08-matching}
+  I_8^{\mathrm{SCFT}} \;=\; I_8^{\mathrm{massless\ branch}}
+  \;+\; I_8^{\mathrm{GS}},
+\end{equation}
+where the branch spectrum can include gauge and matter multiplets as well as tensors. This is an
+anomaly-matching equation, not an extremization.
+
+The extraction works because supersymmetry ties the anomalies to $I_8$: the R-symmetry sits in the
+stress-tensor multiplet, so the $c_2(R),p_1,p_2$ coefficients of the gravitational/R part
+\begin{equation}
+\label{eq:V08-I8grav}
+  I_8 \;\supset\; \frac{1}{4!}\bigl(\alpha\,c_2(R)^2 \;+\; \beta\,c_2(R)\,p_1
+  \;+\; \gamma\,p_1^2 \;+\; \delta\,p_2\bigr)
+\end{equation}
+map linearly to the conformal anomalies. The Córdova--Dumitrescu--Intriligator (CDI) relation for the
+Euler anomaly and the three Weyl coefficients are
+\begin{equation}
+\label{eq:V08-cdimap}
+ \begin{aligned}
+ a&=\tfrac{16}{7}(\alpha-\beta+\gamma)+\tfrac67\delta,\\
+ c_1&=4\alpha-\tfrac{14}{3}\beta+\tfrac{16}{3}\gamma+\tfrac83\delta,\\
+ c_2&=4\alpha-\tfrac{10}{3}\beta+\tfrac83\gamma+\tfrac{10}{3}\delta,\\
+ c_3&=4\alpha-6\beta+8\gamma+2\delta.
+ \end{aligned}
+\end{equation}
+Each row is a fixed linear functional in the normalization of
+\eqref{eq:V08-I8grav}. The coefficient vector of $2c_1-c_2-c_3$ is
+$(0,0,0,0)$, so the supersymmetric relation holds separately in all four slots.
+For a free $(1,0)$ hyper the input vector is
+$(0,0,7/240,-1/60)$; for a free $(1,0)$ tensor it is
+$(1,1/2,23/240,-29/60)$. Their sum is $(1,1/2,1/8,-1/2)$,
+which gives $a=c_1=c_2=c_3=1$ for a free $(2,0)$ tensor.
+These substitutions check the normalization and the internal linear relation.
+The supersymmetric relation between the anomaly polynomial and conformal
+correlators is a physical input, not proved by these substitutions.
+We use its Euler row for the relative $(2,0)$ theory in the next section.
+
+\begin{keybox}{Common misconception: $6d$ has a trace-extremization principle like a-maximization}
+Volume~0's extremization through-line runs a-maximization ($4d\ \mathcal{N}=1$), $c$-extremization
+($2d$), and $F$-maximization ($3d$), each selecting the superconformal R by extremizing an anomaly-trace
+function over trial symmetries. Six dimensions hosts no such member: the $(a,c_i)$ are fixed directly by
+anomaly-polynomial \emph{factorization} and \emph{matching} on the tensor branch, not by a variational
+principle, and there is no $6d$ trace whose extremum is the superconformal R. Six dimensions sits
+\emph{beside} the a-max/$c$-ext/$F$-max family; the closest analog is the matching
+\eqref{eq:V08-matching}, an equation, not an extremum.
+\end{keybox}
+
+There is a $6d$ $a$-theorem: along a flow between $6d$ SCFTs the Euler coefficient decreases,
+\begin{equation}
+\label{eq:V08-atheorem}
+  a_{\mathrm{UV}} \;>\; a_{\mathrm{IR}},
+\end{equation}
+the cousin of the four-dimensional $a$-theorem. The flow to the tensor branch is itself a $6d$ flow with
+$a_{\mathrm{SCFT}}>a_{\text{free branch}}$; we state \eqref{eq:V08-atheorem}; its proof belongs to the later anomaly analysis. The worked number is the $\mathcal{N}=(2,0)$ Euler
+coefficient $a\sim N^3$, computed next.
+
+\bigskip
+\begin{center}
+\rule{0.4\textwidth}{0.4pt}\\[3pt]
+{\large\textsf{\textbf{Part II.\enspace The $6d\ \mathcal{N}=(2,0)$ world}}}\\[2pt]
+\rule{0.4\textwidth}{0.4pt}
+\end{center}
+\medskip
+
+\noindent The maximal $\mathcal{N}=(2,0)$ theory is the non-Lagrangian contrast: an ADE-classified interacting fixed point with no Lagrangian, its M5-brane origin, and the cubic conformal anomaly $a\sim N^3$.
+
+\section{The maximal \texorpdfstring{$\mathcal{N}=(2,0)$}{N=(2,0)} theory}
+\label{sec:V08-twozero}
+
+The maximal supersymmetric fixed point of six dimensions is the $6d\ \mathcal{N}=(2,0)$ theory: sixteen real
+supercharges (two same-chirality $6d$ Weyl supercharges), R-symmetry $USp(4)_R=Spin(5)_R$, and a single
+$\mathcal{N}=(2,0)$ \emph{tensor} multiplet,
+\begin{equation}
+\label{eq:V08-twozerocontent}
+  B^+\ (H^+=+\star H^+),\qquad 5\ \text{scalars in the }\mathbf 5\text{ of }SO(5)_R,\qquad \text{fermions},
+\end{equation}
+the five scalars being transverse position moduli and $B^+$ the maximal-symmetry version of the $\mathcal{N}=(1,0)$
+chiral tensor. The interacting theories are classified by a simply-laced (ADE) algebra
+$\mathfrak{g}\in\{A_n,D_n,E_6,E_7,E_8\}$, one per algebra, with tensor branch and strings
+\begin{equation}
+\label{eq:V08-adebranch}
+  \mathcal{M} \;=\; (\mathbb{R}^5\otimes\mathfrak{h})/W,\qquad
+  \mathrm{rank}=\mathrm{rank}\,\mathfrak{g},\qquad
+  \text{tensionless strings }\leftrightarrow\ \text{roots}.
+\end{equation}
+The $A_{N-1}$ series is $N$ coincident M5-branes in flat space; the $D,E$ series need an orbifold or
+M-theory orientifold, discussed in later volumes. The ADE pattern is the same simply-laced structure
+that classified the $C^2/\Gamma$ singularities and the $4d\ \mathcal{N}=2$ gauge symmetries. We work the
+$A_{N-1}$ series; the classification proof enters later.
+
+\medskip\noindent\textbf{M5-branes and the rank.}\enspace
+A single M5-brane carries one \emph{free} abelian $\mathcal{N}=(2,0)$ tensor, its center-of-mass sector. Stacking
+$N$, the interacting theory is the \emph{relative} theory after decoupling that free tensor,
+\begin{equation}
+\label{eq:V08-rank}
+  \mathrm{rank}\big(A_{N-1}\big) \;=\; N-1,\qquad
+  N=1:\ \text{rank }0\ (\text{free tensor}),\qquad
+  A_1:\ N=2 .
+\end{equation}
+This is a common place to slip: a single M5 is the free tensor, not an interacting theory, and the
+rank-one \emph{interacting} theory $A_1$ is \emph{two} coincident M5s. Equation \eqref{eq:V08-rank} shows why one M5 is not the interacting $A_1$ theory.
+
+\medskip\noindent\textbf{The absence of a Lagrangian.}\enspace
+The chiral tensor already resists an ordinary unconstrained covariant kinetic action. On a real
+self-dual three-form, its naive quadratic term \emph{vanishes},
+\begin{equation}
+\label{eq:V08-nolag}
+  \int H\wedge\star H \;=\; \int H\wedge H \;=\; 0 \qquad (H=\star H\ \text{up to signs}),
+\end{equation}
+because an odd-degree form wedges with itself to zero. This on-shell identity does not prove a
+general no-go theorem: auxiliary-field and non-covariant descriptions exist for a free chiral tensor.
+No conventional local action for the interacting $A_{N-1}$ theory is known. Its anomaly and moduli
+data nevertheless make it a precise quantum field theory.
+
+\begin{keybox}{Common misconception: no Lagrangian means it is not a field theory}
+The interacting $\mathcal{N}=(2,0)$ theory has no known conventional Lagrangian, and it is tempting to conclude it is not a field theory.
+That is wrong. It is a bona fide local quantum field theory: a stress tensor, R-symmetry $USp(4)_R$, a
+moduli space, BPS self-dual strings, a well-defined $I_8$, and conformal anomalies $(a,c_i)$ with the
+sharp $a\sim N^3$ below. The absence of a Lagrangian is a statement about \emph{presentation}, not
+existence. This is the $6d$ version of Chapter~2's field-theory distinction, and the partner of the
+$4d\ \mathcal{N}=2$ Argyres--Douglas fact of Chapter~5: there the obstruction was mutually non-local BPS
+states, here the self-dual tensor.
+\end{keybox}
+
+\medskip\noindent\textbf{The tensor branch.}\enspace
+The five scalars of each tensor multiplet are the transverse M5-brane positions in $\mathbb{R}^5$.
+Separating $N$ coincident branes gives
+\begin{equation}
+\label{eq:V08-twozerobranch}
+  \mathcal{M}_{A_{N-1}} \;=\; \big(\mathbb{R}^5\big)^{N-1}\big/S_N,
+\end{equation}
+the $N$ positions modulo the overall center of mass (leaving $N-1$ factors) and modulo the permutation
+$S_N$ exchanging identical branes; its rank $N-1$ matches \eqref{eq:V08-rank}. At a generic point the
+theory is $N-1$ free $\mathcal{N}=(2,0)$ tensors; at the origin the interacting SCFT appears. The self-dual strings
+are M2-branes stretched between the M5s, with tension proportional to the separation, so they become
+tensionless as the branes come together, exactly the mechanism of \S\ref{sec:V08-tensorbranch}.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=1.0]
+  % separated M5-branes (vertical bars) with an M2 stretched between two of them
+  \foreach \x/\lab in {0/1,1.1/2,2.6/3} {
+    \draw[very thick,RoyalBlue] (\x,-0.9) -- (\x,0.9);
+  }
+  \node[below=2pt] at (0,-0.9) {\small M5};
+  \node[below=2pt] at (1.1,-0.9) {\small M5};
+  \node[below=2pt] at (2.6,-0.9) {\small M5};
+  % M2 stretched between brane 2 and 3 = a self-dual string of tension ~ separation
+  \fill[gray!30] (1.1,-0.25) rectangle (2.6,0.25);
+  \node at (1.85,0) {\small M2};
+  \node at (1.85,1.2) {\tiny $T\sim$ separation};
+  \draw[|-|] (1.1,-0.55) -- (2.6,-0.55);
+  % arrow to the coincident (origin) configuration
+  \draw[-{Stealth[length=2.4mm]}] (3.4,0) -- (4.6,0);
+  \node[above] at (4.0,0.05) {\tiny origin};
+  % coincident stack
+  \draw[very thick,RoyalBlue] (5.4,-0.9) -- (5.4,0.9);
+  \draw[very thick,RoyalBlue] (5.5,-0.9) -- (5.5,0.9);
+  \draw[very thick,RoyalBlue] (5.6,-0.9) -- (5.6,0.9);
+  \node[below=2pt] at (5.5,-0.9) {\small $N$ M5};
+  \node at (5.5,1.2) {\tiny $T\to0$: SCFT};
+\end{tikzpicture}
+\caption{The $\mathcal{N}=(2,0)$ $A_{N-1}$ tensor branch as M5-brane transverse positions (here $N=3$), schematic.
+Separated M5-branes give $N-1$ free tensor multiplets; an M2-brane stretched between two M5s is a
+self-dual string with tension proportional to the separation. As the branes coincide (right) the
+stretched M2 becomes a tensionless string and the interacting superconformal field theory of rank $N-1$
+appears at the origin. The five transverse directions are drawn as one.}
+\label{fig:V08-m5}
+\end{figure}
+
+\medskip\noindent\textbf{The $\mathcal{N}=(2,0)$ anomaly polynomial.}\enspace
+Although the $\mathcal{N}=(2,0)$ theory has no Lagrangian, its anomaly polynomial is completely known, the clearest
+sign that it is a genuine field theory. For the $A_{N-1}$ theory the eight-form is
+(Harvey--Minasian--Moore, Intriligator)
+\begin{equation}
+\label{eq:V08-I820}
+  I_8^{(2,0)}[A_{N-1}] \;=\; (N-1)\,I_8^{\mathrm{free}} \;+\; \frac{N(N^2-1)}{24}\,p_2(N_R),
+\end{equation}
+with $I_8^{\mathrm{free}}$ the free-tensor eight-form (the $N-1$ Cartan multiplets) and $p_2(N_R)$ the
+Pontryagin class of the $SO(5)_R$ normal bundle. Two features are load-bearing,
+\begin{equation}
+\label{eq:V08-cubicvanish}
+  N(N^2-1) \;=\; N^3-N \quad(\text{cubic in }N),\qquad
+  N(N^2-1)\big|_{N=1} \;=\; 0 \quad(\text{rank }0),
+\end{equation}
+the cubic coefficient being the anomaly-polynomial origin of the $N^3$ and its vanishing at $N=1$ the
+free single-M5 limit \eqref{eq:V08-rank}. The $a$ and $c_i$ are read off \eqref{eq:V08-I820} by the
+matching of \S\ref{sec:V08-acanomaly}, and both inherit the cubic growth.
+
+\subsection*{Worked instance: the \texorpdfstring{$\mathcal{N}=(2,0)$}{N=(2,0)} conformal anomaly $a\sim N^3$}
+
+The characteristic number of the $\mathcal{N}=(2,0)$ theory is its Euler conformal anomaly, growing as the \emph{cube} of
+$N$, the sharpest ``non-Lagrangian but field-theoretic'' number in Volume~0: a theory with no Lagrangian
+has an exact central charge. The CDI relation \eqref{eq:V08-cdimap}, evaluated on the
+$\mathcal{N}=(2,0)$ anomaly data, gives their closed form for the Euler anomaly of the type-$g$ theory,
+$a=\tfrac{16}{7}\,h^\vee_g d_g + r_g$ (CDI, Table~1). For $A_{N-1}=\mathfrak{su}(N)$ the dual Coxeter
+number, dimension, and rank are $(h^\vee,d,r)=(N,\,N^2-1,\,N-1)$, so this splits into $(N-1)$ free
+tensors plus the contribution supplied by anomaly matching at the interacting origin,
+\begin{equation}
+\label{eq:V08-aN}
+  a(N) \;=\; \tfrac{16}{7}\,h^\vee d + r \;=\; (N-1)\,a_{\mathrm{free}} \;+\; a_{\mathrm{int}}(N), \qquad
+  a_{\mathrm{int}}(N) \;=\; \tfrac{16}{7}\,\big(N^3-N\big),
+\end{equation}
+in the normalization $a_{\mathrm{free}}=1$ per free $\mathcal{N}=(2,0)$ tensor (the CDI convention); with
+that normalization fixed, the interacting coefficient $\tfrac{16}{7}$ is the CDI value, not a free
+choice. The convention-independent content is the cubic growth $a\sim N^3$ and the tensor-branch
+decomposition into $(N-1)$ branch tensors plus the $\tfrac{16}{7}(N^3-N)$ matching contribution.
+The displayed $a(N)$ belongs to the \emph{relative} $A_{N-1}$ theory: the overall free
+center-of-mass tensor of the $N$ M5-branes has already been removed. Expanding,
+\begin{equation}
+\label{eq:V08-aNexpanded}
+  a(N) \;=\; \tfrac{16}{7}\,N^3 \;+\; N \;-\; \tfrac{16}{7}\,N \;-\; 1
+  \;=\; \tfrac{16}{7}\,N^3 \;-\; \tfrac97\,N \;-\; 1,
+\end{equation}
+a cubic whose leading term comes directly from the group-theory data. The limits and the leading
+behaviour pin the physics,
+\begin{equation}
+\label{eq:V08-aNvals}
+  a(1)=0,\qquad a(2)=\tfrac{128}{7}-\tfrac{18}{7}-1=\tfrac{103}{7},\qquad a(N)\sim\tfrac{16}{7}\,N^3,
+\end{equation}
+$a(1)=0$ the trivial relative theory beside the free single-M5 tensor, $a(2)=\tfrac{103}{7}$
+the $A_1$ (two-M5) value, and $\tfrac{16}{7}N^3$
+the large-$N$ leading term. This beats the naive $N^2$ of a gauge theory,
+\begin{equation}
+\label{eq:V08-N3overN2}
+  \lim_{N\to\infty}\frac{a(N)}{N^3}=\tfrac{16}{7}\ (\text{finite}),\qquad
+  \lim_{N\to\infty}\frac{a(N)}{N^2}=\infty,
+\end{equation}
+so the anomaly grows one power of $N$ faster than the adjoint field count of an $SU(N)$ gauge theory.
+The exact coefficient comes from the CDI relation, while the symbolic expansion fixes its cubic
+degree, leading term, and values at $N=1,2$.
+
+The $N^3$ is what makes the $\mathcal{N}=(2,0)$ theory strange. An ordinary $SU(N)$ gauge theory counts
+$\dim\mathfrak{su}(N)\sim N^2$ gluons, so every large-$N$ central charge grows as $N^2$; the $\mathcal{N}=(2,0)$
+theory has no gluons, no coupling, no Lagrangian, yet grows one power faster, both $a$ and the $c_i$
+sharing the cubic behaviour of \eqref{eq:V08-I820}. The same $N^3$ appears on the gravity side as the
+free energy of $N$ M5-branes in eleven-dimensional supergravity (Henningson--Skenderis), the holographic
+$N^3$ that first signalled M5-branes have no weakly-coupled field-theory description. The field-theory
+computation reproduces it from the anomaly polynomial alone. The construction, tensionless strings, and
+M-theory origin are developed later.
+
+\medskip\noindent\textbf{Compactification and the class S pointer.}\enspace
+The $\mathcal{N}=(2,0)$ theory is the geometric origin of the $4d\ \mathcal{N}=2$ S-dualities of Chapter~5. Because
+it is conformal it has no intrinsic scale. In the four-dimensional limit below the torus
+Kaluza--Klein scale, reducing $A_{N-1}$ on a two-torus $T^2$ of complex structure $\tau$
+gives a coupling controlled by $\tau$; the torus area sets the scale of omitted massive modes,
+\begin{equation}
+\label{eq:V08-T2reduction}
+  A_{N-1}\ \text{on}\ T^2_\tau \;\longrightarrow\; 4d\ \mathcal{N}=4\ \mathfrak{su}(N),\qquad
+  \tau=\text{coupling},\quad SL(2,\mathbb{Z})_{T^2}=\text{S-duality}.
+\end{equation}
+Montonen--Olive duality is then the statement that two $SL(2,\mathbb{Z})$-related tori are the same
+torus, invisible from six dimensions, and it exists only because the parent has no coupling of its own.
+Compactifying instead on a punctured Riemann surface $\mathcal{C}_{g,n}$ with the partial
+topological twist that preserves eight supercharges gives the class S theories,
+\begin{equation}
+\label{eq:V08-classS}
+  A_{N-1}\ \text{on}\ \mathcal{C}_{g,n} \;\longrightarrow\; 4d\ \mathcal{N}=2,\qquad
+  \text{couplings}=\text{moduli},\quad
+  \text{S-duality}=\text{MCG},
+\end{equation}
+with the Seiberg--Witten curve of Chapter~5 a branched $N$-fold cover of $\mathcal{C}_{g,n}$. We develop
+none of the construction here; we have stated the $\mathcal{N}=(2,0)$ field-theory facts
+the class S program reads from.
+
+\bigskip
+\begin{center}
+\rule{0.4\textwidth}{0.4pt}\\[3pt]
+{\large\textsf{\textbf{Part III.\enspace Maximal super-Yang--Mills}}}\\[2pt]
+\rule{0.4\textwidth}{0.4pt}
+\end{center}
+\medskip
+
+\noindent The $\mathcal{N}=(1,1)$ maximal super-Yang--Mills is the Lagrangian sixteen-supercharge contrast, the non-renormalizable uplift of $4d\ \mathcal{N}=4$ that links to the Chapter~9 super-Yang--Mills sequence.
+
+\section{The \texorpdfstring{$\mathcal{N}=(1,1)$}{N=(1,1)} maximal super-Yang--Mills}
+\label{sec:V08-oneone}
+
+The other sixteen-supercharge theory is $6d\ \mathcal{N}=(1,1)$, and it is the opposite of $\mathcal{N}=(2,0)$ in the one way
+that matters here: it \emph{is} a Lagrangian gauge theory. It has R-symmetry
+$Spin(4)_R=SU(2)\times SU(2)$ and is maximal $6d$ super-Yang--Mills, the uplift of $4d\ \mathcal{N}=4$,
+\begin{equation}
+\label{eq:V08-oneonecontent}
+  \text{adjoint: }A_\mu,\ 4\ \text{scalars},\ \text{fermions};\qquad
+  \text{manifest }\tfrac{1}{g^2}\,\mathrm{tr}\,F^2\ \text{action}.
+\end{equation}
+But six is above the critical dimension for Yang--Mills. Since $\mathrm{tr}\,F^2$ has mass dimension four
+and a $6d$ Lagrangian density must have dimension six,
+\begin{equation}
+\label{eq:V08-g2dim}
+  \Big[\tfrac{1}{g^2}\Big] \;=\; 6-4 \;=\; 2, \qquad\text{hence}\qquad [g^2] \;=\; -2,
+\end{equation}
+the theory is non-renormalizable, an effective description below a cutoff, with \emph{no} interacting
+$6d$ fixed point of its own; its UV completion is stringy (a little-string theory). So $\mathcal{N}=(1,1)$ is the
+Lagrangian sixteen-supercharge row and $\mathcal{N}=(2,0)$ the non-Lagrangian one.
+
+One identification must be resisted. The $6d\ \mathcal{N}=(1,1)$ SYM is \emph{not} the $\mathcal{N}=(2,0)$ theory on a circle,
+\begin{equation}
+\label{eq:V08-circlereduce}
+  \begin{aligned}
+  \mathcal{N}=(2,0)\ \text{on}\ S^1_R
+    &\;\longrightarrow\; 5d\ \mathcal{N}=2\ \text{maximal SYM},\\
+  g_5^2 &\sim R,\qquad 1/g_5^2\sim 1/R,\\
+  B^+ &\to A_\mu^{(5)},
+  \end{aligned}
+\end{equation}
+one dimension \emph{down}, with the Kaluza--Klein and wrapped-string modes the $5d$ instanton tower. That
+reduction gives $5d$, not $6d\ \mathcal{N}=(1,1)$; the two are distinct theories.
+
+The $\mathcal{N}=(1,1)$ SYM is the $6d$ entry of the sixteen-supercharge SYM sequence that Chapter~9 continues,
+$6d\ \mathcal{N}=(1,1)\to 7d\to\dots\to 10d$. In $d$ dimensions the coupling dimension is
+\begin{equation}
+\label{eq:V08-ladderdim}
+  \Big[\tfrac{1}{g^2}\Big]=d-4,\qquad [g^2]=4-d,
+\end{equation}
+marginal at $d=4$ (the conformal $4d\ \mathcal{N}=4$) and increasingly irrelevant above, as
+Table~\ref{tab:V08-symladder} records. We state $\mathcal{N}=(1,1)$ as that contrast; the sequence is developed in
+Chapter~9.
+
+\begin{table}[ht]
+\centering
+\small
+\setlength{\tabcolsep}{8pt}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{@{}lcc>{\raggedright\arraybackslash}p{52mm}@{}}
+\toprule
+dimension & supersymmetry & $[g^2]=4-d$ & status \\
+\midrule
+$4d$ & $\mathcal{N}=4$ & $0$ & marginal: superconformal \\
+\midrule
+$5d$ & $\mathcal{N}=2$ & $-1$ & irrelevant: UV completion is $6d\ \mathcal{N}=(2,0)$ on $S^1$ \\
+\midrule
+$6d$ & $\mathcal{N}=(1,1)$ & $-2$ & irrelevant: UV completion stringy (little string) \\
+\midrule
+$7d$--$9d$ & maximal & $-3$ to $-5$ & irrelevant: no interacting fixed point \\
+\midrule
+$10d$ & $\mathcal{N}=1$ & $-6$ & low-energy limit of the open superstring \\
+\bottomrule
+\end{tabular}
+\caption{The sixteen-supercharge maximal super-Yang--Mills sequence. The gauge coupling has dimension
+$[g^2]=4-d$, marginal only in four dimensions ($4d\ \mathcal{N}=4$). Above four dimensions maximal SYM
+is non-renormalizable with no interacting fixed point of its own; $6d\ \mathcal{N}=(1,1)$ is one rung, distinct from
+the $\mathcal{N}=(2,0)$ theory (which on a circle gives the $5d$ row, not the $6d$ one). Chapter~9 develops the
+sequence; the coupling dimensions here are the elementary count $[1/g^2]=d-4$.}
+\label{tab:V08-symladder}
+\end{table}
+
+\medskip\noindent\textbf{The $6d\to5d$ sequence bridge.}\enspace
+The $\mathcal{N}=(1,0)$ theories close the dimension sequence downward too. Reducing $6d\ \mathcal{N}=(1,0)$ on a circle gives
+$5d\ \mathcal{N}=1$ (Chapter~7),
+\begin{equation}
+\label{eq:V08-10to5}
+  (\phi,B^-)\ \to\ (\phi_5,A_\mu^{(5)}),\qquad
+  \text{self-dual string on }S^1\ \to\ 5d\ \text{instanton}\ (U(1)_I),
+\end{equation}
+the tensor scalar and two-form descending to the $5d$ vector multiplet and the wrapped string to the
+$5d$ instanton tower whose charge is the Chapter~7 topological $U(1)_I$. The $6d\ \mathcal{N}=(1,0)$ SCFTs are thus
+the parents of the $5d\ \mathcal{N}=1$ theories, and the F-theory constructions that classify
+$6d$ SCFTs (Volume XII/XIII) read their tensor-branch, anomaly-polynomial, and Green--Schwarz data off
+this chapter. We state the bridge as a pointer, not a worked reduction.
+
+\section*{Exit checklist}
+\addcontentsline{toc}{section}{Exit checklist}
+\markboth{Exit checklist}{Exit checklist}
+
+After this chapter the reader can
+\begin{enumerate}
+\item identify the $6d\ \mathcal{N}=(1,0)$ multiplets (vector with no scalar, hyper, tensor with an anti-self-dual
+two-form), count the on-shell degrees of freedom of a self-dual two-form as the
+$\dim(\mathbf{1},\mathbf{3})=3$ of the little group $SO(4)$, and check that the tensor multiplet closes
+supersymmetry as $3+1=4$ bosonic $=4$ fermionic;
+\item describe the tensor branch, its dimension $n_T$, the tensor scalar as the inverse gauge coupling
+$1/g^2\sim\langle\phi\rangle$, and the self-dual string that becomes tensionless at the origin, and
+distinguish it from the (absent) $6d$ Coulomb branch;
+\item write the $6d$ anomaly as the eight-form $I_8$, assemble it from the $\hat A(R)\,\mathrm{ch}(F)$
+building blocks and the self-dual-tensor term, and impose the irreducible $\mathrm{tr}\,F^4$
+cancellation (vanishing for $E_8$ by $\mathrm{tr}\,F^4=\tfrac{1}{100}(\mathrm{tr}\,F^2)^2$);
+\item run the Green--Schwarz--Sagnotti--West factorization $I_8=\tfrac12\Omega_{ij}X_4^iX_4^j$ on the
+rank-one $E$-string, extract $\Omega=1$ and $X_4=-\tfrac14 p_1-\tfrac14\operatorname{Tr}F_{E_8}^2+c_2(R)$,
+verify the three cross relations, and explain why the tensor branch is required for consistency;
+\item state the four $6d$ Weyl-anomaly coefficients $(a,c_1,c_2,c_3)$, read them off the anomaly
+polynomial by matching on the tensor branch, and place $6d$ beside the a-max / $c$-ext / $F$-max
+extremization family rather than inside it;
+\item describe the $6d\ \mathcal{N}=(2,0)$ theory (self-dual tensor multiplet, $USp(4)_R$, the ADE list), explain
+why it has no Lagrangian yet is a field theory, count its rank as $N-1$ (a single M5 is the free tensor,
+$A_1$ is two M5s), and compute its conformal anomaly $a(N)=\tfrac{16}{7} N^3-\tfrac97 N-1\sim N^3$;
+\item contrast $6d\ \mathcal{N}=(1,1)$ maximal super-Yang--Mills (Lagrangian, $[g^2]=-2$, no interacting fixed
+point) with $\mathcal{N}=(2,0)$, distinguish it from the $\mathcal{N}=(2,0)$ theory on a circle (which is $5d$ maximal SYM), and
+state which deep results (the anomaly-polynomial derivation, the $6d$ SCFT classification, the $\mathcal{N}=(2,0)$
+construction) are cited rather than proved.
+\end{enumerate}
+
+\bigskip
+\section*{Status and sources}
+\addcontentsline{toc}{section}{Status and sources}
+\markboth{Status and sources}{Status and sources}
+{\small
+
+The chapter uses the anomaly polynomial $I_{d+2}$, the inflow form $\hat A(R)\,\mathrm{ch}(F)$ and the descent chain, with OSTY (arXiv:1408.5572) for the six-dimensional Green--Schwarz normalization. Its R-symmetries $SU(2)_R$, $USp(4)_R$ and $Spin(4)_R$ follow Chapter~1. The chiral two-form is anti-self-dual for $\mathcal{N}=(1,0)$ and self-dual for $\mathcal{N}=(2,0)$ in the chosen orientation. For the E-string, subtracting the free fields from the full source polynomial gives the residual compared with OSTY (3.41); a fixture using $2c_2(R)$ in $X_4$ does not establish that residual.
+
+\medskip\noindent\textsf{\textcolor{RoyalBlue}{\textbf{\S\ref{sec:V08-multiplets}\enspace Multiplets and the self-dual tensor.}}}\enspace
+The $6d\ \mathcal{N}=(1,0)$ vector (no scalar), hyper, and tensor multiplets (Table~\ref{tab:V08-multiplets}); the
+anti-self-dual two-form $H^-=-\star H^-$ \eqref{eq:V08-selfdual}, the Lorentzian signature check
+$\star^2=+1$ on a $6d$ three-form \eqref{eq:V08-starsq}, the off-shell count $\binom{6}{2}=15$
+\eqref{eq:V08-offshell}, the on-shell self-dual count $\dim(\mathbf{1},\mathbf{3})=3$ (half the generic
+$6$) and the fermion $\tfrac12\cdot8=4$ \eqref{eq:V08-fulldof}--\eqref{eq:V08-selfdof}, and the
+tensor-multiplet SUSY balance $3+1=4=4$ \eqref{eq:V08-susybalance}. Source anchors (\textcite{Cordova:2016emh} the $6d$ multiplet
+structure). Additional calculations include the self-dual dof count as an $SO(4)$ little-group rep, the SUSY $4=4$
+balance, the off-shell $15$, the $6d$ supercharge counts against the Chapter~1 sequence, and $\star^2=+1$.
+
+\medskip\noindent\textsf{\textcolor{RoyalBlue}{\textbf{\S\ref{sec:V08-tensorbranch}\enspace The tensor branch.}}}\enspace
+The tensor branch of real dimension $n_T$ \eqref{eq:V08-branchdim}, the gauge kinetic term
+$\phi^i\,\mathrm{tr}\,F_i^2$ and the tensor scalar as the inverse gauge coupling
+$1/g^2\sim\langle\phi\rangle$ \eqref{eq:V08-tensorbranch}, and the self-dual string with tension
+$T\sim\langle\phi\rangle$ becoming tensionless at the origin
+\eqref{eq:V08-stringtension}. Source anchors (\textcite{Seiberg:1996qx} the interacting $6d$ fixed points and
+the tensionless string; \textcite{Heckman:2013pva} the F-theory tensor-branch classification, the engine
+home). Additional calculations include the tensor-branch dimension $=n_T$ for several $n_T$ and the zero limit
+of an assumed linear string-tension relation. The inverse-coupling relation is a physical input. The tensor branch is parametrized by tensor scalars, since the six-dimensional vector has no scalar.
+
+\medskip\noindent\textsf{\textcolor{RoyalBlue}{\textbf{\S\ref{sec:V08-anomaly}\enspace The anomaly polynomial.}}}\enspace
+The $6d$ anomaly as the eight-form $I_8$, generated by a box diagram, the $(n+1)$-gon pattern
+\eqref{eq:V08-Idplus2} with the descent chain $8\to7\to6$; the
+$\hat A(R)\,\mathrm{ch}(F)$ building blocks \eqref{eq:V08-inflow} and the degree-eight monomial basis
+\eqref{eq:V08-monobasis}; the irreducible $\mathrm{tr}\,F^4$ obstruction and the $E_8$ identity
+$\mathrm{tr}\,F^4=\tfrac{1}{100}(\mathrm{tr}\,F^2)^2$ \eqref{eq:V08-e8identity}; and the worked assembly
+of the rank-one $E$-string $I_8$ \eqref{eq:V08-I8coeffs} with $[I_8]_{\mathrm{tr}\,F^4}=0$
+\eqref{eq:V08-trF4vanishes} obtained by full source subtraction. Source anchors (\textcite{Schwarz:1995zw} the
+$6d$ $\mathrm{tr}\,F^4$ / factorization conditions; \textcite{Ohmori:2014kda} the OSTY anomaly-polynomial
+table). The direct residual anchor is
+\cite[eq.~(3.41)]{Ohmori:2014kda}; the full rank-$Q$ polynomial and the decoupled
+hyper subtraction are \cite[eqs.~(1.1)--(1.5), \S3.3]{Ohmori:2014pca}.
+The free tensor is in OSTY Appendix~A. The new source calculation reproduces
+six residual coefficients and the vanishing $p_2$ slot; its formal
+$F=p_1=0$ control distinguishes $\tfrac12c_2(R)^2$ from $2c_2(R)^2$.
+The $E_8$ quartic identity alone does not fix the E-string coefficients. The six-dimensional anomaly is encoded by the eight-form.
+
+\medskip\noindent\textsf{\textcolor{RoyalBlue}{\textbf{\S\ref{sec:V08-gs}\enspace Green--Schwarz--Sagnotti--West factorization.}}}\enspace
+The factorization $I_8=\tfrac12\Omega_{ij}X_4^iX_4^j$ \eqref{eq:V08-gsfactor} with the degree-four form
+$X_4^i$ \eqref{eq:V08-X4general}, the $B\wedge X_4$ inflow coupling $\sum\Omega_{ij}\int B^i\wedge X_4^j$
+\eqref{eq:V08-gscoupling}, and the tensor branch as required for consistency; the worked $E$-string
+factorization solving $\Omega=1$ and $X_4$ \eqref{eq:V08-X4solved} from the square coefficients
+\eqref{eq:V08-squares}, with the three cross relations \eqref{eq:V08-crosschecks} and the reassembly
+against the separately subtracted OSTY polynomial. Source anchors (\textcite{Green:1984sg} the $10d$ Green--Schwarz mechanism;
+\textcite{Sagnotti:1992qw} the multi-tensor $6d$ factorization; \textcite{Ohmori:2014kda} the pinned
+$E$-string coefficients). The example uses unit pairing and fixes the source coefficient vector up to an overall sign. Squaring it reproduces the residual found by subtracting the free fields from the full polynomial. The coefficient $2c_2(R)$ in $X_4$ fails that comparison. The example does not prove general multi-tensor factorization.
+
+\medskip\noindent\textsf{\textcolor{RoyalBlue}{\textbf{\S\ref{sec:V08-acanomaly}\enspace Conformal anomalies on the tensor branch.}}}\enspace
+The four $6d$ Weyl-anomaly coefficients $(a,c_1,c_2,c_3)$ \eqref{eq:V08-weyl} (one Euler $a$, three Weyl
+$c_i$, constrained by $c_1=\tfrac12(c_2+c_3)$ for $(1,0)$ supersymmetry in the stated normalization), related to the anomaly polynomial
+by supersymmetry and matched on the tensor branch
+\eqref{eq:V08-matching}; the $6d$ $a$-theorem $a_{\mathrm{UV}}>a_{\mathrm{IR}}$ stated and routed; and $6d$ placed beside the extremization family. Source anchors (\textcite{Cordova:2016emh} the
+$6d$ Weyl-anomaly $(a,c_i)$ structure; \textcite{Cordova:2015fha} the $6d$ $a$-theorem on the tensor
+branch). The direct Weyl anchor is
+\cite[eqs.~(1.5), (1.12), Table~1]{Cordova:2019wns}; its Table~2 supplies the
+free hyper/tensor anomaly vectors used with the Euler row (1.11).
+The coefficient calculation yields $2c_1-c_2-c_3=0$ in all four slots and $a=c_i=1$ for the free $(2,0)$ tensor. The physical anomaly-multiplet relation remains an input.
+Additional calculations include the $\mathcal{N}=(2,0)$ case of the matching, the marquee $a\sim N^3$. No $6d$ trace-extremization member is claimed (the family stays
+$4d\ \mathcal{N}=1$ / $2d$ / $3d$).
+
+\medskip\noindent\textsf{\textcolor{RoyalBlue}{\textbf{\S\ref{sec:V08-twozero}\enspace The $\mathcal{N}=(2,0)$ theory.}}}\enspace
+The $6d\ \mathcal{N}=(2,0)$ tensor multiplet ($USp(4)_R$, self-dual $B^+$, five $SO(5)_R$ scalars) and the ADE
+list; the M5 rank count $\mathrm{rank}(A_{N-1})=N-1$ \eqref{eq:V08-rank} (single M5 free, $A_1$ two
+M5s); the absence of a Lagrangian (the self-dual tensor obstruction); the tensor branch
+$(\mathbb{R}^5)^{N-1}/S_N$ \eqref{eq:V08-twozerobranch}; the marquee conformal anomaly
+$a(N)=\tfrac{16}{7} N^3-\tfrac97 N-1\sim N^3$ \eqref{eq:V08-aN}--\eqref{eq:V08-aNvals}; and the class S
+pointer. Source anchors (\textcite{Harvey:1998bx} the $\mathcal{N}=(2,0)$ anomaly polynomial and the $N^3$ scaling;
+\textcite{Cordova:2015fha} the $a=\tfrac{16}{7}h^\vee d+r$ Euler-anomaly relation and Table-1 value;
+\textcite{Intriligator:2000eq} the anomaly matching and rank corrections; \textcite{Henningson:1998gx}
+the gravity-dual $N^3$ cross-check). Additional calculations include $a(N)$ assembled as a polynomial, its cubic degree
+read off (not hard-coded), the $N^3$-over-$N^2$ growth by symbolic limits, the free ($N=1$) and rank
+($N-1$) limits, and $A_1=$ two M5s.
+The six-dimensional theory is a quantum field theory with no conventional local Lagrangian for the interacting sector.
+
+\medskip\noindent\textsf{\textcolor{RoyalBlue}{\textbf{\S\ref{sec:V08-oneone}\enspace The $\mathcal{N}=(1,1)$ maximal super-Yang--Mills.}}}\enspace
+$6d\ \mathcal{N}=(1,1)$ as Lagrangian maximal SYM ($Spin(4)_R$, the uplift of $4d\ \mathcal{N}=4$), non-renormalizable
+with $[g^2]=-2$ \eqref{eq:V08-g2dim} and no interacting $6d$ fixed point; the warning that it is not the
+$\mathcal{N}=(2,0)$ theory on a circle (that reduction is $5d$ maximal SYM); the $6d\to5d$ sequence bridge (tensor
+$\to$ $5d$ vector, wrapped string $\to$ instanton tower); and the forward pointer to the Chapter~9
+sixteen-supercharge SYM sequence. Source anchors (\textcite{Witten:1995zh} the $6d$ string dynamics and the
+little-string / $\mathcal{N}=(2,0)$ context). Statement-level aside; the $16$Q count is the count in Chapter~1 and the
+SYM-ladder dimension count is Chapter~9's. No CHK (a stated contrast and a routed bridge).
+
+
+\medskip\noindent\textbf{Exact sources for three physical pointers.}\enspace
+The gravity-coupled condition \eqref{eq:V08-gravcond} is the absence of the
+irreducible $\operatorname{tr}R^4$ term in
+\textcite[eq.~(1.1)]{Ferrara:1997gh}.
+For \eqref{eq:V08-T2reduction},
+\textcite[introduction and \S2]{Assel:2016wcr}
+gives the low-energy torus reduction, complex coupling and modular duality;
+\textcite[introduction p.~4]{Dabholkar:2020fde}
+states the small-area limit at fixed complex structure.
+The displayed $\mathfrak{su}(N)$ is the relative sector after the free
+center-of-mass factor is removed. For \eqref{eq:V08-classS},
+\cite[introduction and \S4.2]{Gaiotto:2009we} gives the A-type twisted
+punctured-surface construction, the Seiberg--Witten covering and the
+coupling-space/S-duality correspondence. These are source anchors for
+physical pointers, not local construction proofs or new evidence tags.
+
+\medskip\noindent\textbf{Inputs and implications.}\enspace
+The following notes state the hypotheses on dimensional reduction, multiplet assignments, and anomaly coefficients, with the scope of the corresponding calculations.
+\begin{description}
+\item[Input] \ref{eq:V08-Qcount}. Supersymmetry spinor reality/count is imported; no spinor theorem with hypotheses is supplied.
+\item[Input] \ref{eq:V08-ladder}. Dimensional-reduction identification of superalgebras is imported; no controlled worldsheet derivation is given.
+\item[Input] \ref{eq:V08-Rsym}. R-symmetry group identification is imported; no representation-theoretic proof is supplied.
+\item[Input] \ref{eq:V08-selfdual}. Chiral-tensor sign is a local convention; classification requires separating orientation conventions from physical multiplet content.
+\item[Input] \ref{eq:V08-Rcharges}. R-representation assignments are imported; no transformation-rule derivation.
+\item[Mathematics] \ref{eq:V08-starsq}. Hypotheses: Hodge identity star\textasciicircum{}2=(-1)\textasciicircum{}[k(d-k)+s], d=6, k=3, s=1. Proof: Exponent 3*3+1=10 is even.
+\item[Mathematics] \ref{eq:V08-offshell}. Hypotheses: Six-dimensional vector space over R; no gauge quotient is taken. Proof: Choose unordered pairs of distinct indices: 6*5/2=15.
+\item[Input] \ref{eq:V08-fulldof}. Massless little-group/chiral projection is imported; only representation dimensions are counted.
+\item[Input] \ref{eq:V08-selfdof}. Symplectic-Majorana-Weyl state identification is imported; halving eight is only arithmetic.
+\item[Input] \ref{eq:V08-susybalance}. Spectrum input is imported; equality 3+1=4 does not establish supersymmetry closure.
+\item[Input] \ref{eq:V08-all3dof}. Multiplet field-content table is imported, not constructed from transformations.
+\item[Input] \ref{tab:V08-multiplets}. Mixed table of algebra labels and spectra is imported; no uniform MATH or WS route.
+\item[Input] \ref{eq:V08-branchdim}. Existence and independence of physical tensor scalars are imported; conditional dimension counting alone is checked.
+\item[Input] \ref{eq:V08-tensorbranch}. Tensor scalar/gauge-coupling dictionary is imported; no source-level derivation in this chapter.
+\item[Input] \ref{eq:V08-stringtension}. BPS string tension and existence of a tensionless fixed point are imported; a linear zero limit cannot establish them.
+\item[Input] \ref{fig:V08-tensorbranch}. Schematic physical branch picture is imported; geometric depiction is not a verified geometry-to-QFT dictionary.
+\item[Input] \ref{eq:V08-gravcond}. The trR4 cancellation condition is sourced, but no gravity, tensor, vector and hyper trR4 coefficients are independently assembled and matched here.
+\item[Input] \ref{eq:V08-branchmatch}. The origin/branch/GS identity is imported; no independently computed origin I8 is compared coefficient by coefficient with branch plus GS data here.
+\item[Input] \ref{eq:V08-Idplus2}. The anomaly-polynomial degree rule is imported; no six-dimensional spectrum or inflow polynomial is compared with an independent anomaly here.
+\item[Input] \ref{eq:V08-descent}. The descent normalization is stated from a source; no independently computed anomalous variation is matched to its I6 descent here.
+\item[Input] \ref{eq:V08-inflow}. The index-density formula is imported; no fermion anomaly coefficients derived from it are matched to a separate calculation here.
+\item[Input] \ref{eq:V08-Ahatch}. The A-hat and Chern-character series are imported; no characteristic-root series proof is included.
+\item[Input] \ref{eq:V08-A8sources}. Listing possible index-density monomials is not a coefficient match; no independent eight-form vector is compared here.
+\item[Mathematics] \ref{eq:V08-monobasis}. Hypotheses: Assign degree 2 to F, degree 4 to p1 and c2, and degree 8 to p2. Proof: Add the degrees of the factors in each of the eight displayed monomials.
+\item[Input] \ref{eq:V08-indexdata}. Trace decomposition is imported; representation, trace convention and independent-Casimir proof need a specific source derivation.
+\item[Input] \ref{eq:V08-Bsum}. The quartic structure is imported; no representation coefficients are independently matched here.
+\item[Input] \ref{eq:V08-quarticlist}. The group list is imported; no per-group invariant-ring theorem/proof is supplied.
+\item[Input] \ref{eq:V08-e8identity}. The E8 adjoint identity and 1/100 constant are imported; no weight-system proof is supplied.
+\item[Input] \ref{eq:V08-trF4vanishes}. The E8 trace-reduction identity is imported; no independent E8 quartic coefficient is matched to an anomaly calculation here.
+\item[Anomaly] \ref{eq:V08-estringX4}. Six formal residual monomial slots matched; rank three independent coefficients after imposing a unit-pairing square; zero independent physical measurements. The six coefficients of the stated rank-one residual square are compared with the six coefficients obtained by subtracting the free hyper and tensor from the full Q=1 polynomial, and with OSTY (3.41). This is a finite source-polynomial match, not an inflow derivation.
+\item[Anomaly] \ref{eq:V08-I8coeffs}. Six formal residual monomial slots matched; rank three independent coefficients after imposing a unit-pairing square; zero independent physical measurements. After expanding the imported X4, all six residual monomial coefficients are compared with the separately transcribed full-polynomial subtraction and OSTY (3.41); square reassembly alone would be MATH only.
+\item[Mathematics] \ref{eq:V08-sqcross}. Hypotheses: Commuting degree-four classes p1, TrF2, c2R over Q; I8=X4\textasciicircum{}2/2. Proof: Distributivity gives squares u\_i\textasciicircum{}2/2 and mixed products u\_i*u\_j.
+\item[Input] \ref{eq:V08-gaugecancel}. Vanishing of an irreducible gauge quartic is a stated consistency condition; no independently computed B-index sum is compared here.
+\item[Input] \ref{eq:V08-suNindices}. SU(N) quartic indices are imported; no independent weight-sum derivation is supplied.
+\item[Input] \ref{eq:V08-suNcancel}. The SU(N) quartic-index constraint uses imported group indices; no independently derived adjoint, fundamental and antisymmetric anomaly coefficients are matched here.
+\item[Mathematics] \ref{eq:V08-suNsolutions}. Hypotheses: 2N-n\_fund-n\_antisym*(N-8)=0 with n\_antisym=0 or 1. Proof: Solve linearly: n\_fund=2N-n\_antisym*(N-8). No existence assertion about a SCFT follows.
+\item[Anomaly] \ref{tab:V08-anomaly}. Six formal residual monomial slots matched; rank three independent coefficients after imposing a unit-pairing square; zero independent physical measurements. Each of the table's six square/cross coefficients is compared with the corresponding independently transcribed residual-source coefficient; the table is not counted as six independent measurements.
+\item[Input] \ref{eq:V08-gsfactor}. General multi-tensor factorization is a sourced premise; the rank-one E-string comparison does not match coefficients for this general assertion.
+\item[Input] \ref{eq:V08-X4general}. The displayed general X4 sign convention is imported from OSTY; the E-string coefficient comparison tests a special X4 and cannot establish a coefficient match for arbitrary tensor/gauge data.
+\item[Input] \ref{eq:V08-gscoupling}. The local $-\pi i\,\Omega\int B X_4$ coefficient follows from the stated descent choice and $\delta B=X_2$; its physical chiral-tensor coupling is imported, and no complete action or global anomaly claim follows.
+\item[Input] \ref{eq:V08-inflowcancel}. The half-factor in $I_6^{(1)}$ gives formal local cancellation; no independent one-loop variation vector is compared with a fermion anomaly, and global anomaly cancellation is not established.
+\item[Mathematics] \ref{eq:V08-squares}. Hypotheses: Real coefficients; half their squares are (1/32,1/32,1/2). Proof: Multiply by two and take nonnegative square roots; cross terms fix relative signs.
+\item[Anomaly] \ref{eq:V08-X4solved}. Six formal residual monomial slots matched; rank three independent coefficients after imposing a unit-pairing square; zero independent physical measurements. The solved X4 branch reproduces the six residual-source slots, including the two R-mixed coefficients that reject the old 2c2(R) input; a global sign is invisible to this polynomial match.
+\item[Mathematics] \ref{eq:V08-crosschecks}. Hypotheses: Unit pairing, commuting formal classes, and the stated X4 sign branch. Proof: Multiply alpha*beta, gamma*alpha, gamma*beta. Simultaneous sign reversal leaves each product invariant.
+\item[Input] \ref{eq:V08-weyl}. The Weyl-coefficient count, free-tensor normalization and supersymmetric relation are sourced; conditional CDI row arithmetic is not a separate physical anomaly match.
+\item[Input] \ref{eq:V08-cfacts}. Free-multiplet c-ratios and Euler monotonicity are sourced statements; no independent flow or free-field anomaly coefficient comparison is performed for this atom.
+\item[Input] \ref{eq:V08-2020decomp}. Physical multiplet decomposition is imported; adding anomaly vectors does not prove representation equivalence.
+\item[Input] \ref{eq:V08-matching}. The tensor-branch matching rule is imported; no origin I8 is independently computed and compared with the massless and GS eight-forms here.
+\item[Input] \ref{eq:V08-I8grav}. The four-monomial CDI normalization is imported; no independent alpha, beta, gamma, delta anomaly vector is compared here.
+\item[Input] \ref{eq:V08-cdimap}. The CDI physical anomaly-multiplet relation is imported; four-slot row cancellation and free-(2,0) normalization are conditional algebra, with no independent SCFT anomaly-vector comparison.
+\item[Input] \ref{eq:V08-atheorem}. Euler monotonicity is an imported flow theorem; no independently computed UV and IR a coefficients are matched for a specified flow here.
+\item[Input] \ref{eq:V08-twozerocontent}. USp(4) multiplet identification is imported; no transformation-rule proof.
+\item[Input] \ref{eq:V08-adebranch}. ADE classification and tensor-branch realization are imported; no construction or classification proof.
+\item[Input] \ref{eq:V08-rank}. M5/relative-theory identification is imported; N-1 arithmetic cannot establish that dictionary.
+\item[Mathematics] \ref{eq:V08-nolag}. Hypotheses: Ordinary real differential three-form on an oriented Lorentzian six-manifold; star H=+/-H. Proof: Graded commutativity gives H wedge H=(-1)\textasciicircum{}9 H wedge H, hence zero over R. Substitute star H=+/-H; integration is zero when defined. No action no-go is implied.
+\item[Input] \ref{eq:V08-twozerobranch}. Separated-brane/moduli-space dictionary is imported; no covering-geometry argument supplied.
+\item[Input] \ref{fig:V08-m5}. M2/self-dual-string dictionary is imported; the figure is schematic and no brane calculation is performed.
+\item[Input] \ref{eq:V08-I820}. The relative A-series inflow polynomial is imported; the chapter does not independently compute and match its p2(N\_R) coefficient.
+\item[Mathematics] \ref{eq:V08-cubicvanish}. Hypotheses: Formal variable N; use the imported inflow coefficient as a polynomial. Proof: Expand to N\textasciicircum{}3-N and substitute N=1.
+\item[Input] \ref{eq:V08-aN}. The relative A-series Euler formula combines imported CDI and group data; collecting polynomial terms is conditional arithmetic, not an independent anomaly match.
+\item[Mathematics] \ref{eq:V08-aNexpanded}. Hypotheses: a=(N-1)+(16/7)(N\textasciicircum{}3-N); the physical CDI/M5 input is imported. Proof: Distribute and collect N terms: 1-16/7=-9/7.
+\item[Input] \ref{eq:V08-aNvals}. The N=1, N=2 and asymptotic values follow from the imported Euler formula; no independently obtained anomaly coefficients are matched at those ranks.
+\item[Mathematics] \ref{eq:V08-N3overN2}. Hypotheses: N positive and tending to infinity; a=(16/7)N\textasciicircum{}3-(9/7)N-1. Proof: Divide termwise: lower inverse powers vanish, while a/N\textasciicircum{}2 has positive linear leading term.
+\item[Input] \ref{eq:V08-T2reduction}. Torus reduction transfers a physical theory; no typed duality-chain evidence is supplied.
+\item[Input] \ref{eq:V08-classS}. Twisted class-S construction and mapping-class dualities are imported; no construction or chain proof.
+\item[Input] \ref{eq:V08-oneonecontent}. Maximal SYM identification and field content are imported; no supersymmetry transformations supplied.
+\item[Mathematics] \ref{eq:V08-g2dim}. Hypotheses: Action integral d\textasciicircum{}6x tr(F\textasciicircum{}2)/g\textasciicircum{}2; [x]=-1 and [F]=2. Proof: Zero action dimension requires -6+4-[g\textasciicircum{}2]=0.
+\item[Input] \ref{eq:V08-circlereduce}. Circle reduction to 5d maximal SYM is imported; no KK/instanton derivation supplied.
+\item[Mathematics] \ref{eq:V08-ladderdim}. Hypotheses: Action integral d\textasciicircum{}dx tr(F\textasciicircum{}2)/g\textasciicircum{}2; [x]=-1 and [F]=2. Proof: Zero action dimension requires -d+4-[g\textasciicircum{}2]=0.
+\item[Input] \ref{tab:V08-symladder}. The table mixes conditional dimensions with physical supersymmetry/content assignments; only [g\textasciicircum{}2]=4-d is derived above.
+\item[Input] \ref{eq:V08-10to5}. Tensor/vector reduction and wrapped-string/instanton identification are imported; no reduction calculation.
+\item[Input] \ref{sec:V08-tensorbranch}. The absence of vector scalars and distinction of physical branches are imported multiplet facts.
+\item[Input] \ref{sec:V08-tensorbranch}. Linear tensor-scalar/gauge-coupling dictionary is imported; no construction of the coupling matrix.
+\item[Input] \ref{sec:V08-anomaly}. The background-versus-dynamical anomaly distinction is stated; no E8 flavor coefficient is matched to an independent calculation for this prose atom.
+\item[Anomaly] \ref{sec:V08-anomaly}. Six formal residual monomial slots matched; rank three independent coefficients after imposing a unit-pairing square; zero independent physical measurements. Full Q=1 polynomial minus its decoupled hyper and the free tensor agrees in six residual slots with OSTY (3.41); c2(L) and p2 cancel in the same subtraction, with no extra deletion.
+\item[Input] \ref{sec:V08-acanomaly}. No trace extremization is used; the broader absence assertion is imported, not established by the anomaly computation.
+\item[Input] \ref{sec:V08-twozero}. Claims about known action formulations are imported; the odd-form identity is not a no-go proof.
+\item[Input] \ref{sec:V08-oneone}. Little-string UV completion is imported; negative coupling dimension establishes only a perturbative effective-theory limitation.
+\end{description}
+The free-field coefficient comparison includes a separate conditional calculation \ec{MATH}: for the four
+displayed CDI rows and free-field vectors, componentwise subtraction gives
+$(2c_1-c_2-c_3)_{\alpha,\beta,\gamma,\delta}=(0,0,0,0)$, and rational
+dot products give $(a,c_1,c_2,c_3)=(1,1,1,1)$. Its physical component remains a sourced supersymmetric relation.
+\medskip
+\medskip\noindent\textbf{Routed (stated, not proved).}\enspace
+The anomaly-polynomial building-block derivation, the general Green--Schwarz-factorization theorem, the
+full $6d$ anomaly-inflow argument, and the $6d$ $a$-theorem; the construction of the interacting
+$\mathcal{N}=(2,0)$ theory, the tensionless-string dynamics, the M5-brane / M-theory origin, and the class S
+compactification of $\mathcal{N}=(2,0)$ on a punctured surface; and
+the F-theory tensor-branch classification of $6d\ \mathcal{N}=(1,0)$ SCFTs (the engine home, Volume XII/XIII, named
+not stubbed). All are stated and cited here; their proofs and constructions live in Part~III and the
+engine volumes.
+
+
+}
+
+\subsection*{Further reading}
+\addcontentsline{toc}{subsection}{Further reading}
+The $\mathcal{N}=(2,0)$ theory was identified in \textcite{Witten:1995zh}, with tensionless strings from
+\textcite{Strominger:1995ac}. Its anomaly polynomial and $N^3$ scaling are in
+\textcite{Harvey:1998bx,Yi:2001bz}, the general six-dimensional case in \textcite{Ohmori:2014kda}, and
+the $E$-string in \textcite{Ohmori:2014pca}. The Euler anomaly and the six-dimensional $a$-theorem are
+in \textcite{Cordova:2015fha}. The classification of $6d\ \mathcal{N}=(1,0)$ theories and conformal
+matter is in \textcite{Heckman:2013pva,DelZotto:2014hpa,Bhardwaj:2015xxa}, reviewed in
+\textcite{Heckman:2018jxk}.
+
+More recent refinements of the $6d$ classification appear in \textcite{Bhardwaj:2019hhd}; modern
+treatments of higher-group symmetry and anomaly matching in six dimensions are
+\textcite{Cordova:2020tij,Apruzzi:2021mlh}, while the bordism-based status of global gauge anomalies
+is clarified in \textcite{Davighi:2020kok}.
+
+\section*{References}
+\addcontentsline{toc}{section}{References}
+\markboth{References}{References}
+\printbibliography[heading=none]

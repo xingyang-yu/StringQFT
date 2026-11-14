@@ -1,0 +1,708 @@
+\chapter{Atlas: a low-rank orbifold catalog with calculation checks}
+\label{ch:V11-atlas}
+
+\section[Reading the atlas]{What this atlas is, and how to read it}
+\label{sec:V11-intro}
+
+A D3-brane at an orbifold singularity turns a finite-group action into a gauge
+ theory. The Chan--Paton representation determines the gauge factors; tensoring
+its irreducibles with the coordinate representation determines the matter.
+The inherited parent interaction then connects the arrows into a superpotential.
+The same group can act in different ways, so the starting point is an embedding
+$\Gamma\subset SU(n)$, not an abstract group name alone.
+
+This atlas brings the constructions of Chapters~2--10 together. It gives the
+reader a route from a singularity to its quiver, and from a quiver to the
+calculations and physical assumptions that define it. The $dP_0$ example below
+shows that route explicitly. The tables then separate ADE families, selected
+$SU(3)$ embeddings, conditional orientifold projections, and discrete torsion.
+A catalogued example need not be an independently constructed string background.
+In particular, anomaly cancellation and an admissible graph involution do not
+supply the missing orientifold lift or a compact completion.
+
+\paragraph*{The four axes.} The catalog is the product of two classifications and
+two refinements.
+\begin{itemize}
+\item \textbf{Axis 1}, $\mathbb{C}^2/\Gamma$ with $\Gamma\subset SU(2)$
+  (Table~\ref{tab:V11-ade}) gives the $\mathcal{N}{=}2$ ADE quivers. Here the McKay
+  graph is an affine Dynkin diagram and the list is the complete ADE list.
+\item \textbf{Axis 2}, $\mathbb{C}^3/\Gamma$ with $\Gamma\subset SU(3)$
+  (Table~\ref{tab:V11-c3}) gives the quivers written in $\mathcal{N}{=}1$ language. There is no
+  ADE miracle here; the quiver is read off the character table. We tabulate six cyclic embeddings, five product embeddings, and the
+  indicated non-abelian $\Delta/\Sigma$ examples with $|\Gamma|\le60$.
+\item \textbf{Axis 3}, orientifold fixtures and checks
+  (Table~\ref{tab:V11-orient}) contains representative $SO/USp$ projections, arrow folds,
+  and local anomaly equations with their lift assumptions. This is not a
+  full orientifold classification.
+\item \textbf{Axis 4}, discrete torsion (Table~\ref{tab:V11-torsion}) gives, for those
+  entries with a nontrivial Schur multiplier, the projective quiver.
+\end{itemize}
+Axes 3 and 4 are not new groups; they hang off the groups of axes 1 and 2.
+
+\paragraph*{The range of the tables.} The ADE table lists the complete families
+of nontrivial finite subgroups of $SU(2)$, using their defining representation.
+The $SU(3)$ table has a narrower purpose. Its abelian rows are the displayed
+cyclic groups $\mathbb Z_2,\ldots,\mathbb Z_7$ and five displayed products,
+with one weight assignment per row. They do not enumerate all abelian groups
+of order at most $60$, or all their embeddings. The non-abelian rows follow
+the stated $\Delta/\Sigma$ selection through order $60$ and retain
+$\Sigma(168)$ as one larger example. Other families, including the order-$21$
+Frobenius group, are deferred. These boundaries let the reader use a row
+without mistaking absence from the table for a nonexistence result.
+
+\paragraph*{The recipe in one box.} For an ordinary orbifold, the following procedure reconstructs its
+quiver. Orientifolds and discrete torsion require additional input at the last step.
+
+\begin{center}
+\fbox{\begin{minipage}{0.92\textwidth}
+\textbf{From a finite subgroup to its catalog row.}
+\begin{enumerate}
+\item Realize $\Gamma\subset SU(n)$ as explicit matrices; record the defining
+  representation $Q$ (the $\mathbf{2}$ for $SU(2)$, the $\mathbf{3}$ for $SU(3)$).
+\item Build the character table; read the irreducible representations $R_i$ (the
+  nodes) and their dimensions $d_i$.
+\item Compute the McKay adjacency $a_{ij}=\dim\mathrm{Hom}_\Gamma(R_j,\,Q\otimes
+  R_i)$ (the arrows). Symmetric for $SU(2)$, generically directed for $SU(3)$.
+\item Read off the gauge group $\prod_i U(N d_i)$. Project the parent cubic
+  using explicit arrow intertwiners to determine its coefficients.
+\item Check the consistency conditions, including the formal rank equation
+  $(a-a^{\mathsf T})N=0$ at regular ranks; optionally fold by an orientifold
+  involution (axis 3) or twist by a discrete-torsion cocycle (axis 4).
+\end{enumerate}
+\end{minipage}}
+\end{center}
+
+The next section walks one example, $dP_0=\mathbb{C}^3/\mathbb{Z}_3$, through all
+five steps and the two refinements; the catalog tables then record where the procedure
+lands for every entry. For the $SU(3)$ embeddings, symmetry of the adjacency tests whether $Q$ is
+self-dual, while eigenvalue $1$ of a nonidentity element detects a fixed
+line. These two tests answer different questions about matter and geometry.
+
+\section[The dP0 construction]{The recipe applied to \texorpdfstring{$dP_0=\mathbb{C}^3/\mathbb{Z}_3$}{dP0 = C3/Z3}}
+\label{sec:V11-recipe}
+
+We take the smallest isolated chiral example, the one that has appeared in the
+most chapters, and run it end to end. Let $\Gamma=\mathbb{Z}_3$ act on
+$\mathbb{C}^3$ with weights $(1,1,1)$, that is by $g=\omega\,\mathds{1}_3$ with
+$\omega=e^{2\pi i/3}$. The generator has determinant $\omega^3=1$, so
+$\Gamma\subset SU(3)$ and the quotient is Calabi--Yau.
+
+\paragraph*{Steps 1--2. representations.} $\mathbb{Z}_3$ is abelian; its three
+irreducible representations are the characters $R_k:\,g\mapsto\omega^k$,
+$k=0,1,2$, each one-dimensional. The defining $Q=\mathbf{3}$ acts by
+$\omega\,\mathds{1}_3$, so as a representation $Q=R_1\oplus R_1\oplus R_1$, with
+character
+\begin{equation}
+\chi_Q(g^m)=\mathrm{Tr}\,(\omega^m\mathds{1}_3)=3\,\omega^m,\qquad m=0,1,2.
+\label{eq:V11-Z3char}
+\end{equation}
+Because $\chi_Q$ is not real, $Q$ is complex, $\mathbf{3}\not\cong\bar{\mathbf{3}}$,
+and, anticipating the next step, the quiver will be chiral.
+
+\paragraph*{Step 3. the quiver.} The McKay rule
+$a_{ij}=\dim\mathrm{Hom}_\Gamma(R_j,Q\otimes R_i)$ reads, for the cyclic group,
+\begin{equation}
+a_{ij}=\frac{1}{3}\sum_{m=0}^{2}\chi_Q(g^m)\,\omega^{mi}\,\omega^{-mj}
+       =\frac{1}{3}\sum_{m=0}^{2}3\,\omega^{m(1+i-j)}
+       =3\,\delta_{j,\,i+1},
+\label{eq:V11-Z3mckay}
+\end{equation}
+so each node $i$ sends three arrows to node $i+1\bmod 3$, giving a directed triangle with
+all multiplicities $3$. The adjacency is not symmetric,
+$a_{ij}\ne a_{ji}$; the quiver is chiral, exactly because $Q$ is complex.
+
+\paragraph*{Step 4. gauge theory.} At the regular ranks $N_i=N\dim R_i=N$ the
+gauge group is $U(N)^3$, with three bifundamentals $X^a_{i,i+1}$ ($a=1,2,3$) on
+each edge. The superpotential is the $\epsilon$-antisymmetrized cubic
+\begin{equation}
+W=\epsilon_{abc}\,\mathrm{Tr}\!\left(X^a_{01}\,X^b_{12}\,X^c_{20}\right),
+\label{eq:V11-Z3W}
+\end{equation}
+inherited from the parent $\mathcal{N}{=}4$ cubic by the $\mathbb{Z}_3$ projection
+(Chapter~6), with one contribution per closed length-three path, antisymmetrized in the
+three flavours.
+
+\paragraph*{Step 5. consistency.} The signed rank vector at regular ranks is
+\begin{equation}
+A_i=\sum_j(a_{ij}-a_{ji})\,N_j=\big[(a-a^{\mathsf T})N\big]_i,
+\qquad N_j=N\dim R_j=N.
+\label{eq:V11-Z3anom}
+\end{equation}
+With the triangle \eqref{eq:V11-Z3mckay} each node receives three incoming and
+emits three outgoing arrows, so $A_i=3N-3N=0$. For $N\ge3$ this cancels the perturbative
+cubic $SU(N)^3$ anomaly. At $N=2$ the cubic invariant is absent and the
+global doublet-parity condition is separate; at $N\le1$ there is no
+nonabelian factor. To test isolation,
+the only group element with an eigenvalue $1$ on $Q$ is the identity, so
+$\mathbb{C}^3/\mathbb{Z}_3$ is an isolated singularity. Also $a_{ii}=0$ at
+every node of the McKay triangle. Under the D3 orbifold projection, this
+absence of self-arrows means that the quiver has no spectator adjoint.
+
+\paragraph*{Axis 3, orientifold.} Folding the $dP_0$ quiver by the involution
+$\sigma:i\mapsto -i\bmod 3$ (Chapter~8) pairs nodes $1$ and $2$ and fixes node
+$0$. The surviving matter is one bifundamental per fixed-paired arrow orbit plus a
+two-index tensor on the surviving unitary node. The folded $SU(N_u)^3$ anomaly no
+longer cancels on its own; with one surviving bifundamental of sign $s_Q$ and a
+tensor of anomaly index $A(T)=N_u\mp4$ it instead closes on a rank relation,
+\begin{equation}
+3\,s_Q\,N_0+3\,A(T)=0
+\ \xrightarrow{\ \text{antisym},\ s_Q=-1\ }\ N_0=N_u-4,
+\label{eq:V11-dP0rank}
+\end{equation}
+Here $s_Q=-1$ means that the surviving bifundamentals are antifundamentals
+of $U(N_u)$; it is not a freely adjustable orientifold sign. The inherited cubic
+correlates the orthogonal projection with an antisymmetric tensor and the
+symplectic projection with a symmetric tensor. The latter gives $N_0=N_u+4$.
+These are local anomaly equations for the stated matter. Physical RR charges
+must still be computed sector by sector. We return to this distinction in
+Section~\ref{sec:V11-orient}.
+
+\paragraph*{Axis 4, discrete torsion.} $\mathbb{Z}_3$ is cyclic, so its Schur
+multiplier $H^2(\mathbb{Z}_3,U(1))$ is trivial, so $dP_0$ has \emph{no}
+discrete-torsion variant. To exercise axis 4 we will instead carry
+$\mathbb{C}^3/(\mathbb{Z}_2\times\mathbb{Z}_2)$ as the secondary example, since
+$\mathbb{Z}_2\times\mathbb{Z}_2$ has $H^2=\mathbb{Z}_2$ and a single nontrivial
+cocycle that collapses its four ordinary one-dimensional representations to one
+two-dimensional projective irreducible (Section~\ref{sec:V11-torsion}).
+
+This is the whole procedure. The tables below retain this construction where it is available and state
+which additional choices a refinement needs.
+
+\section[The ADE catalog]{Axis 1: the ADE catalog (\texorpdfstring{$\mathbb{C}^2/\Gamma$}{C2/Gamma}, \texorpdfstring{$\mathcal{N}{=}2$}{N=2})}
+\label{sec:V11-ade}
+
+For $\Gamma\subset SU(2)$ the defining $\mathbf{2}$ is pseudoreal, the McKay
+adjacency is symmetric, and the quiver is the affine Dynkin diagram of the
+corresponding ADE type, with the Dynkin marks equal to the irreducible
+dimensions. Two relations make the table self-checking. The McKay adjacency is the
+affine Cartan matrix $\widehat C$ subtracted from twice the identity, and the mark
+vector $m$ (the node labels in the last column) is its null vector,
+\begin{equation}
+a=2\,\delta-\widehat C,\qquad
+\widehat C\,m=0\ \Longleftrightarrow\ \sum_j a_{ij}\,m_j=2\,m_i,\qquad
+\sum_i m_i^2=|\Gamma|.
+\label{eq:V11-adecartan}
+\end{equation}
+The marks are the irreducible dimensions, $m_i=d_i$, so the last identity is the
+familiar $\sum_i d_i^2=|\Gamma|$.
+
+\begin{table}[ht]
+\centering
+\caption{Axis 1: the complete $\mathbb{C}^2/\Gamma$ ADE catalog, as families. The
+McKay quiver is the affine Dynkin diagram; the marks are the irreducible
+dimensions and the null vector of the affine Cartan matrix, with
+$\sum_i m_i^2=|\Gamma|$. The displayed families include the low-rank examples
+$\widehat A_{1\text{--}4}$, $\widehat D_{4\text{--}6}$ and the three exceptionals.}
+\label{tab:V11-ade}
+\begin{tabular}{lllcl}
+\hline
+type & $\Gamma$ & $|\Gamma|$ & nodes & marks \\
+\hline
+$\widehat A_{n-1}$ & $\mathbb{Z}_n$ & $n$ & $n$ & $1^{\,n}$ \\
+$\widehat D_{n+2}$ & $2D_n$ & $4n$ & $n{+}3$ & $1,1,1,1,\,2^{\,n-1}$ \\
+$\widehat E_6$ & $2T$ & $24$ & $7$ & $1,1,1,2,2,2,3$ \\
+$\widehat E_7$ & $2O$ & $48$ & $8$ & $1,2,3,4,3,2,1,2$ \\
+$\widehat E_8$ & $2I$ & $120$ & $9$ & $1,2,3,4,5,6,4,2,3$ \\
+\hline
+\end{tabular}
+\end{table}
+
+This is the complete ADE list. The $A$ series are the cyclic groups (Chapter~3),
+the $D$ series the binary dihedral groups (the four-star $\widehat D_4=Q_8$, at
+$n{=}2$, is the smallest non-abelian case), and the three exceptionals
+$\widehat E_6,\widehat E_7,\widehat E_8$ the binary tetrahedral, octahedral, and
+icosahedral groups. The reader can confirm any row by hand. Write the affine
+Dynkin graph, set $a=2\delta-\widehat C$, and verify that the marks solve
+$\sum_j a_{ij}m_j=2m_i$; for $\widehat E_8$ this reads, at the trivalent node of
+mark $6$, $5+4+3=2\cdot6$.
+
+\section[The directed-quiver catalog]{Axis 2: the \texorpdfstring{$\mathbb{C}^3/\Gamma$}{C3/Gamma} directed-quiver catalog (\texorpdfstring{$\mathcal{N}{\ge}1$}{N>=1})}
+\label{sec:V11-c3}
+
+For $\Gamma\subset SU(3)$ there is no ADE classification and no Cartan shortcut.
+The defining $\mathbf{3}$ is generically complex, the McKay quiver is directed, and
+the matter has net chirality precisely when $Q$ is not self-dual.
+The supersymmetry count is $\mathcal N=1+\dim Q^\Gamma$ in the D3
+setup. Thus the $\mathbb Z_2$ row with a spectator coordinate has
+$\mathcal N=2$; the other displayed nontrivial embeddings have $\mathcal N=1$. Table~\ref{tab:V11-c3} catalogs the selected abelian embeddings and non-abelian
+$\Delta/\Sigma$ examples with $|\Gamma|\le60$, with $\Sigma(168)$ retained as
+a single beyond-cutoff exceptional sample. The column ``$Q$'' records whether the
+defining representation is real ($\mathbb{R}$, hence a non-chiral quiver) or
+complex ($\mathbb{C}$, chiral); ``iso.'' records whether the singularity is
+isolated.
+
+\begin{table}[ht]
+\centering
+\caption{Axis 2: the $\mathbb{C}^3/\Gamma$ catalog, $|\Gamma|\le60$
+($\Sigma(168)$ a beyond-cutoff sample). ``dims'' the irreducible dimensions
+(exponents = multiplicities); ``weights/structure'' the chosen $SU(3)$ embedding
+(cyclic groups have the weight triple $(w_1,w_2,w_3)$; products have the two generator triples;
+non-abelian rows give the group structure); $Q$ the reality of the defining $\mathbf{3}$;
+``iso.'' whether the singularity is isolated. Abelian rows are reconstructible from
+the weights (box below); the non-abelian adjacency follows from the chosen defining character.
+The list is a selection of embeddings, not all groups below the cutoff.}
+\label{tab:V11-c3}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lllccc}
+\hline
+$\Gamma$ & $|\Gamma|$ & dims & weights / structure & $Q$ & iso. \\
+\hline
+\multicolumn{6}{l}{\emph{abelian cyclic groups} (nodes $i\in\mathbb{Z}_n$, arrows $i\to i+w_a$)}\\
+\hline
+$\mathbb{Z}_2$ & $2$ & $1^2$ & $(1,1,0)$ & $\mathbb{R}$ & no \\
+\hline
+$\mathbb{Z}_3$ & $3$ & $1^3$ & $(1,1,1)$ & $\mathbb{C}$ & yes \\
+\hline
+$\mathbb{Z}_4$ & $4$ & $1^4$ & $(1,1,2)$ & $\mathbb{C}$ & no \\
+\hline
+$\mathbb{Z}_5$ & $5$ & $1^5$ & $(1,2,2)$ & $\mathbb{C}$ & yes \\
+\hline
+$\mathbb{Z}_6$ & $6$ & $1^6$ & $(1,2,3)$ & $\mathbb{C}$ & no \\
+\hline
+$\mathbb{Z}_7$ & $7$ & $1^7$ & $(1,2,4)$ & $\mathbb{C}$ & yes \\
+\hline
+\multicolumn{6}{l}{\emph{abelian products} (representative embeddings)}\\
+\hline
+$\mathbb{Z}_2\times\mathbb{Z}_2$ & $4$ & $1^4$ & $(0,1,1),(1,0,1)$ & $\mathbb{R}$ & no \\
+\hline
+$\mathbb{Z}_3\times\mathbb{Z}_3$ & $9$ & $1^9$ & $(1,0,2),(0,1,2)$ & $\mathbb{C}$ & no \\
+\hline
+$\mathbb{Z}_2\times\mathbb{Z}_4$ & $8$ & $1^8$ & $(1,1,0),(0,1,3)$ & $\mathbb{C}$ & no \\
+\hline
+$\mathbb{Z}_2\times\mathbb{Z}_6$ & $12$ & $1^{12}$ & $(1,1,0),(0,1,5)$ & $\mathbb{C}$ & no \\
+\hline
+$\mathbb{Z}_4\times\mathbb{Z}_4$ & $16$ & $1^{16}$ & $(1,0,3),(0,1,3)$ & $\mathbb{C}$ & no \\
+\hline
+\multicolumn{6}{l}{\emph{non-abelian groups, $\Delta/\Sigma$ main line}}\\
+\hline
+$A_4=\Delta(12)$ & $12$ & $1^3,3$ & $(\mathbb{Z}_2^2){\rtimes}\mathbb{Z}_3$ & $\mathbb{R}$ & no \\
+\hline
+$S_4=\Delta(24)$ & $24$ & $1^2,2,3^2$ & $(\mathbb{Z}_2^2){\rtimes}S_3$ & $\mathbb{R}$ & no \\
+\hline
+$\Delta(27)$ & $27$ & $1^9,3,\bar3$ & $(\mathbb{Z}_3^2){\rtimes}\mathbb{Z}_3$ & $\mathbb{C}$ & no \\
+\hline
+$\Delta(48)$ & $48$ & $1^3,3^5$ & $(\mathbb{Z}_4^2){\rtimes}\mathbb{Z}_3$ & $\mathbb{C}$ & no \\
+\hline
+$\Delta(54)$ & $54$ & $1^2,2^4,3^4$ & $(\mathbb{Z}_3^2){\rtimes}S_3$ & $\mathbb{C}$ & no \\
+\hline
+$A_5=\Sigma(60)$ & $60$ & $1,3,3',4,5$ & $A_5{\subset}SO(3)$ & $\mathbb{R}$ & no \\
+\hline
+$\Sigma(168)$ & $168$ & $1,3,\bar3,6,7,8$ & $PSL(2,7)$ & $\mathbb{C}$ & no \\
+\hline
+\end{tabular}
+\end{table}
+\clearpage
+
+\begin{center}
+\fbox{\begin{minipage}{0.92\textwidth}
+\textbf{How to read a $\mathbb{C}^3/\Gamma$ atlas row.}
+For an \emph{abelian cyclic} row with weights $(w_1,w_2,w_3)$ (with
+$w_1{+}w_2{+}w_3\equiv0\bmod n$ so $\det=1$), the nodes are the characters
+$i\in\mathbb{Z}_n$ and the arrows are $i\to i+w_a$ for $a=1,2,3$; the regular ranks
+are $N_i=N$, the cubic $W$ is the $\epsilon$-contraction over closed oriented
+length-three paths, and the anomaly check is $(a-a^{\mathsf T})\,d=0$. (Two weight
+triples related by a permutation and an overall unit of $\mathbb{Z}_n$ give the
+same quiver; these changes only relabel coordinates and characters.) For a
+\emph{non-abelian} row the nodes are the irreducibles $R_i$ and the directed McKay
+$a_{ij}=\dim\mathrm{Hom}_\Gamma(R_j,\mathbf{3}\otimes R_i)$ is generated from the
+character table; its identifying tensor products are
+\[
+\begin{aligned}
+&A_4:\ \mathbf{3}\otimes\mathbf{3}=\mathbf{1}{+}\mathbf{1}'{+}\mathbf{1}''{+}2\cdot\mathbf{3};
+\qquad
+S_4:\ \mathbf{3}\otimes\mathbf{3}=\mathbf{1}{+}\mathbf{2}{+}\mathbf{3}{+}\mathbf{3}';\\
+&\Delta(27):\ \mathbf{1}_{r,s}\!\to\!\mathbf{3}\!\to\!\bar{\mathbf{3}}\!\to\!\mathbf{1}_{r,s}
+\ \ (\mathbf{3}\otimes\mathbf{3}=3\cdot\bar{\mathbf{3}},\ \
+\mathbf{3}\otimes\bar{\mathbf{3}}=\textstyle\bigoplus_{r,s}\mathbf{1}_{r,s});\\
+&\Delta(48):\ Q\otimes Q=2\bar Q+R_{48};
+\qquad
+\Delta(54):\ Q\otimes Q=\bar Q+2R_{54};\\
+&\Sigma(168):\ \mathbf{3}\otimes\mathbf{3}=\bar{\mathbf{3}}{+}\mathbf{6}.
+\end{aligned}
+\]
+Here $R_{48}$ and $R_{54}$ are the three-dimensional representations on the diagonal
+symmetric tensors $e_i\otimes e_i$ for the defining matrices of these groups.
+The exterior square is $\bar Q$ because $\det Q=1$. For $\Delta(48)$ the
+three off-diagonal symmetric tensors give another $\bar Q$, whereas for
+$\Delta(54)$ they give another $R_{54}$. This explains the multiplicity two.
+These products identify parts of an adjacency; the full tensor table is needed
+to reconstruct every row.
+\end{minipage}}
+\end{center}
+
+A few features of the table are worth naming, because they are the structural laws
+the volume established, now visible as columns.
+
+The reality column is not correlated with abelian-ness. The cyclic $\mathbb{Z}_3$
+is chiral; the product $\mathbb{Z}_2\times\mathbb{Z}_2$ is non-chiral; the
+non-abelian $\Delta(27)$ is chiral while the non-abelian $A_4$ and $S_4$ are not.
+What governs chirality is whether $Q$ is complex, full stop. The groups with a
+real $\mathbf{3}$ ($\mathbb{Z}_2$, $\mathbb{Z}_2\times\mathbb{Z}_2$, $A_4$, $S_4$,
+$A_5$) sit inside $SO(3)\subset SU(3)$; their quivers are non-chiral. A non-abelian group therefore does \emph{not}
+guarantee a chiral quiver, and an abelian group does not forbid one.
+
+The isolation column is sparse. Only $\mathbb{Z}_3$, $\mathbb{Z}_5$, $\mathbb{Z}_7$
+are isolated. A diagonal element with a zero weight fixes a coordinate line, so any
+group containing such an element gives a non-isolated quotient with a residual
+$\mathbb{C}^2/\Gamma'\times\mathbb{C}$ locus. The cyclic $\mathbb{Z}_n$ is isolated
+exactly when all three weights are coprime to $n$. A faithful action of a noncyclic abelian group cannot be isolated.
+Each coordinate is a character into $U(1)$; a noncyclic finite group cannot
+embed in $U(1)$, so each such character has a nontrivial kernel. An element
+in that kernel fixes its coordinate line. The noncyclic qualification matters
+because a product with $\gcd(n,m)=1$ is itself cyclic.
+
+The regular-rank equation also has a short derivation. Taking dimensions of
+$Q\otimes R_i$ gives $\sum_j a_{ij}d_j=3d_i$; applying the same argument
+to the dual tensor product gives $\sum_j a_{ji}d_j=3d_i$. Their difference
+annihilates the regular ranks $N_i=Nd_i$. This is a formal representation
+identity, interpreted as cancellation of perturbative cubic anomalies at
+$SU(N_i)$ nodes with $N_i\ge3$. It does not test the independent global
+conditions at small ranks. Nor does it cancel all RR sources on fixed lines
+or decide whether an anomaly-free $U(1)$ remains massless. Chapter~7 explains
+why those questions require the sector charges and axion couplings.
+
+\paragraph*{The degenerate base case.} One group in the $\Delta(6n^2)$ series is
+deliberately \emph{not} a row of Table~\ref{tab:V11-c3}, the $n{=}1$ base
+$\Delta(6)=S_3$. Its irreducible dimensions are $1,1,2$, with no three-dimensional
+irreducible representation, so its ``defining $\mathbf{3}$'' is reducible. For the
+determinant-one $SU(3)$ lift it is the sign character plus the doublet,
+$\mathbf{3}=\mathbf{1}'\oplus\mathbf{2}$ (the unit-determinant condition twists the
+trivial summand of the permutation representation to the sign $\mathbf{1}'$), and
+$\mathbb{C}^3/S_3$ is non-isolated and degenerate. We name it here as the base of the series (a parallel to
+$\Delta(3)=\mathbb{Z}_3$, the degenerate base of $\Delta(3n^2)$)
+with an important embedding distinction. The cyclic permutation at $n=1$
+has weights $(0,1,2)$, whereas the $dP_0$ row uses $(1,1,1)$. These are
+different actions of the same abstract group. We keep the non-abelian table to faithful, irreducible-$\mathbf{3}$
+entries.
+
+\section[Orientifold projections]{Axis 3: orientifold fixtures and checks}
+\label{sec:V11-orient}
+
+An orientifold must act on fields and interactions, not just on the quiver
+vertices. In the D3/O3/O7 setting of Chapter~8 the geometric involution is
+holomorphic and the full operation includes worldsheet parity and the required
+fermion action. On a fixed Chan--Paton block, the vector constraint
+$A=-\gamma_\Omega A^{\mathsf T}\gamma_\Omega^{-1}$ yields $SO(n)$ for a
+symmetric form and $USp(n)$ for an antisymmetric form; the latter requires
+even $n$. Their dimensions are $n(n-1)/2$ and $n(n+1)/2$.
+
+Table~\ref{tab:V11-orient} separates these algebraic projections from their
+physical realization. For the $A_1$ examples, a supersymmetric lift with the
+complete flavour and Chan--Paton action remains additional input. The product
+orbifold row is a catalogued possibility with no specified lift or charge map
+here. Only the stated $dP_0$ matter supports the rank calculation below.
+The real or pseudoreal representations used on the fixed nodes have zero
+symmetric cubic trace. This is not a statement about every representation
+of an orthogonal algebra; complex spinors of $so(6)\simeq su(4)$ are a
+counterexample to that unrestricted assertion.
+
+\begin{table}[ht]
+\centering
+\caption{Representative orientifold projections and their scope. The $A_1$
+rows give conditional fixed-node algebras, not complete supersymmetric models.
+The $dP_0$ relation is a local cubic-anomaly condition for the specified tensors.
+No physical RR tadpole computation is supplied by this table.}
+\label{tab:V11-orient}
+\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{llll}
+\hline
+parent & $\gamma_\Omega$ & gauge factor & condition \\
+\hline
+$\mathbb{C}^2/\mathbb{Z}_2$ ($A_1$) & symmetric & $SO(n)$ & $\dim=n(n-1)/2$, lift needed \\
+$\mathbb{C}^2/\mathbb{Z}_2$ ($A_1$) & antisymmetric & $USp(n)$ & $\dim=n(n+1)/2$, lift needed \\
+$\mathbb{C}^3/\mathbb{Z}_3$ ($dP_0$) & $O3$ & $SO/USp\times U$ & $N_0=N_u\mp4$ \\
+$\mathbb{C}^3/(\mathbb{Z}_2\times\mathbb{Z}_2)$ & $O$-plane & $SO/USp$ candidate & lift unspecified \\
+\hline
+\end{tabular}
+\end{table}
+
+The $dP_0$ row is the representative worked case (Section~\ref{sec:V11-recipe}).
+folding by $\sigma:i\mapsto-i$ leaves one bifundamental per fixed-paired arrow
+orbit and a two-index tensor on the surviving \emph{unitary} node (not the fixed
+$SO/USp$ node); the image bifundamental is not an independent field, and the
+un-folded double-count is not allowed. The sign of $N_0=N_u\mp4$ is the tensor
+branch.
+
+\begin{center}
+\begin{tabular}{lccc}
+\hline
+tensor on $U_u$ & $A(T)$ & bifund.\ sign $s_Q$ & rank relation \\
+\hline
+$SO$ / antisymmetric & $N_u-4$ & $-1$ & $N_0=N_u-4$ \\
+$USp$ / symmetric & $N_u+4$ & $-1$ & $N_0=N_u+4$ \\
+\hline
+\end{tabular}
+\end{center}
+
+\noindent The correlation follows from the inherited cubic. If the fixed-node
+form has $G^{\mathsf T}=sG$ and the tensor has $T^{\mathsf T}=tT$, exchanging
+the two bifundamentals in the epsilon contraction multiplies the term by
+$-st$. A nonzero inherited interaction therefore requires $t=-s$. The
+bifundamental image is identified with the original field, so it must not be
+counted twice in the anomaly.
+
+One can recover the tensor indices without a table. At $N_u=8$, take the
+traceless fundamental charges $(7,-1,-1,-1,-1,-1,-1,-1)$. Their cubic sum is
+$7^3-7=336$. The antisymmetric pair charges have cubic sum
+$7\cdot6^3+21(-2)^3=1344$, giving index $4$. Including the diagonal
+pairs adds $14^3+7(-2)^3=2688$, so the symmetric index is $12$.
+The anomaly $-3N_0+3A(T)$ then selects $SO(4)\times U(8)$ or
+$USp(12)\times U(8)$ for these local spectra. Occupied ranks must be
+positive, the symplectic dimension even, and the unitary cubic-index argument
+uses $N_u\ge3$.
+
+These equations do not determine a crosscap charge. Physical tadpoles take
+the sector form $Q_D^{(k)}+Q_O^{(k)}=0$, whose relation to rank variables
+needs a background-dependent RR map. Writing $(a-a^{\mathsf T})N+q_O=0$
+with an assigned constant vector gives an affine linear model; it does not
+construct that map. Small-rank global anomalies, discrete charges and
+compact completion remain separate requirements.
+
+\section[Discrete torsion]{Axis 4: discrete torsion}
+\label{sec:V11-torsion}
+
+Discrete torsion exists only where the Schur multiplier
+$H^2(\Gamma,U(1))$ is nontrivial. For a product $\mathbb{Z}_n\times\mathbb{Z}_m$
+the multiplier is $\mathbb{Z}_{\gcd(n,m)}$, so the membership rule on this axis is
+$\gcd(n,m)>1$; a cyclic group, or a product with $\gcd=1$ (which is itself cyclic,
+$\mathbb{Z}_2\times\mathbb{Z}_3=\mathbb{Z}_6$), has no torsion row. For the standard
+generator of $H^2(\Gamma,U(1))$, the maximal alternating class used in this table,
+let $d=\gcd(n,m)$. The projective irreducibles have dimension $d$ and occur in
+number $nm/d^2$. (When $d$ is composite the multiplier has classes of smaller
+order whose projective dimension is below $d$; those are not part of this low-rank
+fixture table.) In the diagonal case
+$\mathbb{Z}_n\times\mathbb{Z}_n$ ($d=n$) this is especially simple. The
+clock-and-shift pair $PQ=\zeta\,QP$ generates a single irreducible
+$n$-dimensional projective representation, collapsing all $n^2$ ordinary
+one-dimensional nodes to one $n$-dimensional node. For a rectangular product the
+same construction on the $\mathbb{Z}_d\times\mathbb{Z}_d$ non-degenerate block
+gives $nm/d^2$ projective irreducibles, each of dimension $d$.
+
+\begin{table}[ht]
+\centering
+\caption{Axis 4: discrete-torsion fixtures for product abelian groups. For
+$\Gamma=\mathbb{Z}_n\times\mathbb{Z}_m$ the Schur multiplier is
+$H^2(\Gamma,U(1))=\mathbb{Z}_d$ with $d=\gcd(n,m)$, nontrivial iff $d>1$. For the
+standard / maximal alternating class (the one tabulated), the projective
+irreducible dimension is $d$ and the number of projective irreducibles is
+$nm/d^2$, so $\sum(\dim R^\alpha_i)^2=(nm/d^2)\,d^2=nm=|\Gamma|$. The last row is
+the coprime case ($d=1$, no torsion).}
+\label{tab:V11-torsion}
+\begin{tabular}{lccccc}
+\hline
+$\Gamma$ & $|\Gamma|$ & $H^2$ & torsion? & $d=\dim R^\alpha$ & \# proj.\ irr. \\
+\hline
+$\mathbb{Z}_2\times\mathbb{Z}_2$ & $4$ & $\mathbb{Z}_2$ & yes & $2$ & $1$ \\
+\hline
+$\mathbb{Z}_3\times\mathbb{Z}_3$ & $9$ & $\mathbb{Z}_3$ & yes & $3$ & $1$ \\
+\hline
+$\mathbb{Z}_4\times\mathbb{Z}_4$ & $16$ & $\mathbb{Z}_4$ & yes & $4$ & $1$ \\
+\hline
+$\mathbb{Z}_2\times\mathbb{Z}_4$ & $8$ & $\mathbb{Z}_2$ & yes & $2$ & $2$ \\
+\hline
+$\mathbb{Z}_2\times\mathbb{Z}_6$ & $12$ & $\mathbb{Z}_2$ & yes & $2$ & $3$ \\
+\hline
+$\mathbb{Z}_2\times\mathbb{Z}_3=\mathbb{Z}_6$ & $6$ & $1$ & no & $1$ & $6$ \\
+\hline
+\end{tabular}
+\end{table}
+
+The secondary worked example $\mathbb{C}^3/(\mathbb{Z}_2\times\mathbb{Z}_2)$ is the
+first row, and it is worth contrasting the two theories on the same group. The
+\emph{ordinary} orbifold has the four one-dimensional nodes of
+Table~\ref{tab:V11-c3} and gauge group $U(N)^4$ at regular ranks; the
+\emph{torsion} orbifold collapses these, under the one nontrivial cocycle of
+$H^2=\mathbb{Z}_2$, to a single two-dimensional projective node, $U(2N)$ in the
+bulk-probe normalization. The clock-and-shift construction explains irreducibility. The $d^2$
+products $P^aQ^b$ are orthogonal under the matrix trace and span $M_d(\mathbb C)$.
+Any invariant subspace would then be invariant under every matrix, so it is
+zero or the whole space.
+The coprime example $\mathbb{Z}_2\times\mathbb{Z}_3=\mathbb{Z}_6$ confirms the
+rule. It is cyclic, has trivial multiplier, and carries no torsion row.
+
+
+The dimension of a projective irreducible is not the gauge rank. In the twisted
+regular module each simple of dimension $d$ appears $d$ times. Hence $N$
+regular probes give multiplicity $Nd$ and gauge factor $U(Nd)$ at each
+projective node. For maximal $\mathbb Z_n\times\mathbb Z_n$ torsion this is
+one $U(nN)$ node, not $U(N)$.
+
+The rectangular case can be reconstructed from the commutator pairing
+\begin{equation}
+ \beta((a,b),(c,e))=\exp[2\pi i(ae-bc)/d].
+ \label{eq:V11-pairing}
+\end{equation} An element is in its radical
+precisely when $a$ and $b$ are both divisible by $d$. There are
+$(n/d)(m/d)$ such elements, giving $nm/d^2$ blocks of dimension $d$.
+For $(n,m)=(2,4)$, the radical is $\{(0,0),(0,2)\}$, so there are two
+two-dimensional simples. Each occurs twice in the twisted regular module,
+or $2N$ times in $N$ copies. This calculation uses the maximal class;
+changing its order changes the radical. With the Chan--Paton centralizer
+interpretation, one regular D3 probe therefore gives $U(2)\times U(2)$.
+
+The interaction retains a phase as well as the new ranks. With the Chapter~9
+field matrices $P,S,(PS)^{-1}$ and $PS=\omega SP$, the ordered trace ratio
+in the daughter cubic is $q=\omega^{-1}$. Reversing the order inverts it.
+For $n=2$ this distinction reduces to the sign $q=-1$; for $n=3$ it matters.
+Finally, the fixed projective group irreducible and an irreducible block of
+the F-term algebra are different objects. In the Pauli example a generic
+size-two F-term block stays irreducible when two scales are nonzero, but
+splits on a singular axis when at most one remains. The projective group
+irrep remains two-dimensional throughout.
+
+\section[Patterns and large N]{Cross-catalog patterns and the large-\texorpdfstring{$N$}{N} reading}
+\label{sec:V11-patterns}
+
+Read across, the catalog makes the volume's structural laws legible as a small set
+of correlations.
+\begin{itemize}
+\item \textbf{Chirality $\Leftrightarrow$ complex $\mathbf{3}$.} The $Q$ column of
+  Table~\ref{tab:V11-c3} is the chirality column; nothing else (not abelian-ness,
+  not the order, not the number of nodes) predicts it.
+\item \textbf{Isolation $\Leftrightarrow$ no fixed line.} An entry is isolated iff
+  no nontrivial element has eigenvalue $1$ on $Q$; for cyclic groups this is the
+  coprime-weight condition.
+\item \textbf{The $SU(2)$ miracle, and its absence for $SU(3)$.} Axis 1 is a
+  complete classification with a Cartan shortcut; axis 2 is a catalog read off
+  character tables, with no shortcut and no finite list.
+\item \textbf{Torsion needs a Schur multiplier.} Axis 4 hangs only off the groups
+  with a nontrivial Schur multiplier $H^2(\Gamma,U(1))$ (for the abelian products
+  this is $\gcd(n,m)>1$), a strict subset of axis 2.
+\end{itemize}
+
+Chapter~10 gives the ordinary, untwisted $\mathbb C^3/\Gamma$ rows a second
+reading. For irreducible dimensions $d_i$, set $K=N|\Gamma|$.
+The regular-representation identity and the dimension-weighted McKay relation give
+$\sum_i(Nd_i)^2=N^2|\Gamma|=K^2/|\Gamma|$ and
+$\sum_{ij}a_{ij}(Nd_i)(Nd_j)=3K^2/|\Gamma|$.
+Under the D3 orbifold projection these are, respectively, the gauge-component
+and chiral-component counts at regular ranks $N_i=Nd_i$ in the daughter
+of a parent $U(K)$ theory. With that spectrum, the same relation
+gives the one-loop nonabelian coefficient
+$3Nd_i-\tfrac12\sum_j(a_{ij}+a_{ji})Nd_j=0$ in the convention
+$T(\square)=1/2$. This counts the adjoint part of a self-arrow correctly;
+its gauge singlet does not contribute.
+
+Planar comparison additionally needs the matched action. Put $m=|\Gamma|$.
+Restricting the parent trace gives $\sum_i d_i\operatorname{Tr}_{Nd_i}$,
+so the bare restricted action has $g_{\mathrm{bare},i}^2=g_p^2/d_i$.
+The matched action $S_D=S_P|_{\rm inv}/m$ instead gives
+$g_i^2=mg_p^2/d_i$ and $g_i^2Nd_i=g_p^2K$. Thus the 't~Hooft
+couplings agree only after the action matching.
+
+For a neutral trace the corresponding daughter operator is
+$O_D=K^{-1}\sum_i d_i\operatorname{Tr}(\mathrm{loop}_i)$.
+The connected $k$-point functions are compared after multiplying by
+$(K^2/m)^{k-1}$ on the daughter side and $(K^2)^{k-1}$ on the parent side.
+Their perturbative planar coefficients agree at fixed finite $m$, fixed $k$
+and matched 't~Hooft coupling in the symmetric vacuum; the oriented genus
+expansion allows relative $O(N^{-2})$ corrections. Extending this to
+nonperturbative equivalence requires unbroken parent projection and daughter
+symmetries. Twisted operators, independent double-trace couplings, abelian
+masses and strong-coupling vacua need separate analysis. The orientifold and
+torsion refinements do not inherit this conclusion without their own argument.
+
+\section[Extending the atlas]{How to extend the atlas, and what is not in it}
+\label{sec:V11-extend}
+
+The catalog is finite by choice, and the rule that bounds it is the honest content
+of the chapter. On the $SU(3)$ side we stopped at $|\Gamma|\le60$ and the
+selected $\Delta/\Sigma$ families. Groups of type $C$ have the structure
+$(\mathbb Z_m\times\mathbb Z_p)\rtimes\mathbb Z_3$, with $p$ dividing $m$
+and the action fixed by their defining matrices. The case $p=m$ gives
+$\Delta(3m^2)$, whose selected rows are already included. Further $C$-type
+groups outside those rows are deferred, including the order-$21$ Frobenius
+group $\mathbb Z_7\rtimes\mathbb Z_3$ in the cyclic-normal-subgroup branch
+$p=1$. The exceptional
+groups above the cutoff begin with $\Sigma(108)=\Sigma(36\times3)$, the faithful
+$SU(3)$ lift of the order-$36$ projective group (its appearance as ``$\Sigma(36)$''
+in the literature is a $PSU(3)$-versus-$SU(3)$ naming hazard, recorded in the
+sources). To extend the atlas one runs the same recipe with the new generators;
+one must specify the defining representation, resolve tensor multiplicities
+and project the interactions. A group name or a dimension list alone does
+not complete those steps.
+
+Three boundaries are firmly outside this volume. The toric and dimer combinatorics
+that organize the abelian $\mathbb{C}^3/\Gamma$ orbifolds are named here but
+developed in Volume~VI. The classification theorems for the finite subgroups of
+$SU(2)$ and $SU(3)$ are cited, not proved (Volume~IV). And the strong-coupling
+dynamics that make these catalogs interesting as physics, $a$-maximization, Seiberg
+duality, the cascades, the holographic spectra, belong to Part~III. What this
+chapter delivers is the construction made into a reference, with the selected orbifolds
+of Volume~VI, their quiver data, and a route back to the corresponding calculations.
+
+\section*{Status and sources}
+\addcontentsline{toc}{section}{Status and sources}
+\markboth{Status and sources}{Status and sources}
+
+{\footnotesize
+\noindent This apparatus records the sources, conventions and limits of the
+catalog. The label \ec{WS} denotes a physical-worldsheet derivation, never
+ordinary gauge-theory algebra. \ec{MATH} requires stated mathematical hypotheses
+and a proof or a cited theorem; a successful numerical evaluation is not a proof
+of a family. The limits of the source support are stated with each construction. No anomaly-matching tag is assigned to a
+rank cancellation without an independent comparison.
+
+The conventions used are the supersymmetry count, the orientifold
+Chan--Paton units and signs, arrow orientation, the
+projected cubic, orbifold actions, McKay multiplicities
+(McKay multiplicities), gauge ranks and discrete torsion, with
+the quiver node labels used in the preceding chapters. The direct computations give cyclic arrows, tensor indices and maximal-torsion radicals for the stated examples. A vanishing numerical entry in a cubic-Casimir column leaves the cubic trace to be derived from the representation. The worldsheet lift and compact completion require separate data.
+
+\medskip\noindent\textsf{\textcolor{RoyalBlue}{\textbf{\S\ref{sec:V11-intro}--\ref{sec:V11-recipe}\enspace Framing and the recipe.}}}\enspace
+The recipe is the volume's construction, restated and walked on $dP_0$. The two
+readings of completeness (relative to a stated rule; the theory fixed by $\Gamma$
+\emph{plus} its embedding, not the abstract group) are the stated distinction. The physical projection and decoupling premises are inherited from
+VI.1--VI.2 and VI.6; their unresolved source or classification debts remain open.
+
+\medskip\noindent\textsf{\textcolor{RoyalBlue}{\textbf{\S\ref{sec:V11-ade}\enspace Axis 1: the ADE catalog.}}}\enspace
+The complete $\mathbb{C}^2/\Gamma$ list as families; $a=2\delta-\widehat C$, marks
+$=$ null vector of $\widehat C$, $\sum_i m_i^2=|\Gamma|$. \ec{MATH} the McKay
+correspondence \parencite{McKay:1980}; the physical $\mathcal{N}{=}2$ quiver interpretation is imported from
+Chapter~3 and is separate from the theorem. The finite arithmetic illustrates the McKay correspondence in the low-rank examples.
+
+\medskip\noindent\textsf{\textcolor{RoyalBlue}{\textbf{\S\ref{sec:V11-c3}\enspace Axis 2: the $\mathbb{C}^3/\Gamma$ directed quivers.}}}\enspace
+The $|\Gamma|\le60$ $\Delta/\Sigma$ main line. The physical quiver interpretation is imported from Chapter~6; its
+classification debt is retained. The finite character calculations do not
+derive the open-string spectrum. Chirality $\Leftrightarrow$ complex $\mathbf{3}$ and abelian $\ne$
+isolated are non-abelian $\ne$ irreducible $\mathbf{3}$ (the
+$\Delta(6)=S_3$ degenerate base) is the stated distinction. The abelian weights give the McKay spectra directly. The $\Delta(48)$, $S_4=\Delta(24)$ and $\Delta(54)$ spectra are compared numerically with the corresponding representations. The $SU(3)$ finite-subgroup classification is cited to
+the finite-subgroup classification for $SU(3)$ (\textcite{Grimus:2010ak,Ludl:2011gn}; for type $C$, Ludl,
+arXiv:1101.2308v3, \S3, equations (9), (10), (18) and the cases following (18);
+for the $\Sigma(36\times3)$ order and central quotient, Grimus--Ludl,
+arXiv:1006.0098v2, Table~1 and equation (7); the $\Delta(6n^2)$ series
+\textcite{Escobar:2008vc}); the non-abelian gauge theories to
+\textcite{Hanany:1998sd}.
+
+\medskip\noindent\textsf{\textcolor{RoyalBlue}{\textbf{\S\ref{sec:V11-orient}\enspace Axis 3: orientifold fixtures.}}}\enspace
+The algebraic fixed-node dimensions use VI.8 equations
+\texttt{eq:V8-dims} and \texttt{eq:V8-split}; the $A_1$ lift debt is
+VI.8 equations \texttt{eq:V8-A1gaugeA,B}. The $dP_0$ tensor correlation,
+charge-cube indices and conditional ranks are VI.8 equations
+\texttt{eq:V8-tensorcorrelation}, \texttt{eq:V8-Asymanti} and
+\texttt{eq:V8-dP0rank}. The representation calculation leaves the physical RR map undetermined. The conditional $A_1$ and unspecified product-orbifold
+rows carry no \ec{WS} classification here. Foundations are deferred to orientifold and crosscap amplitudes.
+
+\medskip\noindent\textsf{\textcolor{RoyalBlue}{\textbf{\S\ref{sec:V11-torsion}\enspace Axis 4: discrete torsion.}}}\enspace
+Discrete torsion \parencite{Vafa:1994rv}; membership $\gcd(n,m)>1$ since
+$H^2(\mathbb{Z}_n\times\mathbb{Z}_m)=\mathbb{Z}_{\gcd}$ (the tabulated dimensions
+are the maximal alternating class); projective collapse by clock-and-shift.
+The worldsheet torsion choice is imported from Chapter~9, while the
+radical and representation dimensions are separate algebraic statements.
+The $U(Nd)$ multiplicity is VI.9 equation \texttt{eq:V9-rankconv}; the
+inverse phase is fixed by \texttt{eq:V9-Wq} and \texttt{eq:V9-z3clockshift}. The Schur-multiplier calculation uses the chosen maximal alternating class.
+
+\medskip\noindent\textsf{\textcolor{RoyalBlue}{\textbf{\S\ref{sec:V11-patterns}--\ref{sec:V11-extend}\enspace Patterns, large-$N$, and boundaries.}}}\enspace
+The planar / neutral-sector inheritance \parencite{Lawrence:1998ja,Bershadsky:1998cb}
+and its limits are Chapter~10 equations \texttt{eq:V10-gconvention},
+\texttt{eq:V10-inherit}, \texttt{eq:V10-neutralNA} and
+\texttt{eq:V10-fixed}; the dynamics are routed to
+Part~III, the toric/dimer machinery to Volume~VII, and the classifications
+to Volume~III. Further $C$-type groups outside the selected $\Delta$ rows
+are deferred. The $\Sigma(36)$-versus-$\Sigma(108)$ distinction is fixed by
+the central quotient specified above.
+}
+
+\section*{References}
+\printbibliography[heading=none]

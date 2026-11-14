@@ -1,0 +1,677 @@
+\chapter{Four-form flux and supersymmetric backgrounds}
+\label{ch:XA3}
+
+\section{Which background data the geometry leaves open}
+\label{sec:XA3-background}
+
+In the previous chapter a split elliptic fiber supplied the root curves of a seven-brane gauge algebra. Knowing the curves tells us what charges wrapped membranes can carry. It does not tell us whether there is an internal field strength that couples to those charges. In this chapter we hold the geometry fixed and ask which four-form field strengths it can support. We then change the geometry to see which parts of a flux calculation must be done again.
+
+We use the M-theory description on a smooth Calabi--Yau fourfold $Y$, with the complex orientation. When $Y$ is elliptically fibered, $\pi:Y\to B$, with a zero section $Z$, the ordinary M/F-theory dictionary relates the three-dimensional circle description to a four-dimensional one. Denote the internal curvature of the three-form by $F_4$. The dimensionless real cohomology class we will use is $G=[F_4/(2\pi\ell_p)^3]\in H^4(Y,\mathbb R)$. This normalization keeps both the flux periods and the induced brane charge dimensionless.
+
+The class $G$ is less data than the three-form background. For instance, a flat change of the three-form leaves its curvature unchanged, while its holonomy on closed three-cycles can change. Refined descriptions of algebraic flux can likewise contain information that disappears upon taking the real cohomology class. Here we compute intersections and charge using $G$, and make a stronger algebraic pushforward calculation in one case. Neither operation reconstructs holonomy or a seven-brane sheaf.
+
+A quantized flux can still violate transversality, couple to Cartan fields, or fail a supersymmetry test. The smooth elliptic model over $\mathbb P^3$ separates the transversality periods. The resolved quadric model supplies an integral witness for a flux candidate, and two products of K3 surfaces separate Hodge type from Kähler primitivity. We use the circle and resolution dictionaries from the preceding chapters and the elliptic geometry of Volume III. The charged zero-mode calculation comes after the background data have been chosen.
+
+\section{The shifted integral lattice}
+\label{sec:XA3-shift}
+
+Why need a flux period be half integral rather than integral? A membrane amplitude includes both the coupling to the three-form and a fermion determinant. Compare two ways of sweeping a membrane between the same configurations. The difference of sweeps gives a closed four-cycle $M$. With membrane tension $T_{\rm M2}=1/((2\pi)^2\ell_p^3)$, its curvature phase is $\exp(2\pi i\int_M G)$. The determinant can contribute a sign. In the spin M-theory setting, the sign is $(-1)^{\int_M\lambda}$, with $\lambda=p_1(TY)/2$ when the spacetime factors outside $Y$ are trivial for the comparison. Cancellation requires
+\begin{equation}
+ \exp\left(2\pi i\int_M G\right)(-1)^{\int_M\lambda}=1,
+ \qquad
+ \int_M (G-\lambda/2)\in\mathbb Z.
+ \label{eq:XA3-membrane}
+\end{equation}
+The two possible signs in the representative half shift differ by the integral class $\lambda$. We use the convention $G-\lambda/2$. For a complex tangent bundle with Chern roots $x_i$, the Pontryagin class of the underlying real bundle satisfies
+\begin{equation}
+ p_1=\sum_i x_i^2=\left(\sum_i x_i\right)^2-2\sum_{i<j}x_ix_j=c_1^2-2c_2.
+\end{equation}
+Consequently $c_1(Y)=0$ gives $\lambda=-c_2(Y)$ and the flux law reads
+\begin{equation}
+ G+\tfrac12 c_2(Y)=\alpha_{\mathbb R},\qquad \alpha\in H^4(Y,\mathbb Z).
+ \label{eq:XA3-shift}
+\end{equation}
+Here $\alpha_{\mathbb R}$ denotes the image under the coefficient map, which forgets torsion. The lattice under discussion is the image of integral cohomology in real cohomology. Equation~\eqref{eq:XA3-shift} makes no choice of flat three-form data. It defines a translate of a lattice, and the translate need not contain the origin.
+
+Take a smooth sextic $Y_6\subset\mathbb P^5$, with $H$ the restriction of the hyperplane. This example needs no elliptic interpretation. The Euler sequence and the normal bundle $\mathcal O(6)$ give, through degree four,
+\begin{align}
+ c(TY_6)&=\frac{(1+H)^6}{1+6H},\\
+ c_1&=(6-6)H=0,\\
+ c_2&=(15-36+36)H^2=15H^2,\\
+ c_4&=(15-120+540-1296+1296)H^4=435H^4.
+ \label{eq:XA3-sexticchern}
+\end{align}
+To see that the shift is nontrivial, it is not enough to point to the odd coefficient 15: the generator $H^2$ could itself have been even in the full lattice. Instead intersect $Y_6$ with four hyperplanes. Their intersection in $\mathbb P^5$ is a line and the sextic cuts it in six points counted with multiplicity. If $H^2=2\xi$ modulo torsion, we would have
+\begin{equation}
+ 6=\int_{Y_6}H^4=4\int_{Y_6}\xi^2\in4\mathbb Z.
+ \label{eq:XA3-indivisible}
+\end{equation}
+This contradiction also rules out divisibility of $15H^2$ by two, since $15H^2$ and $H^2$ agree modulo twice the lattice. Thus $G=0$ fails the shift. In contrast,
+\begin{equation}
+ G=\tfrac12 H^2\quad\Longrightarrow\quad
+ G+\tfrac12c_2=8H^2.
+ \label{eq:XA3-sexticwitness}
+\end{equation}
+The product of two hyperplane divisors is integral, so the right side is an actual integral witness. Testing only the $H^2$ period would miss the failure of $G=0$: the period of $c_2/2$ on that test is already $45$. The square test diagnoses what the sampled period misses.
+
+The witness is a statement about the lattice, not about a supersymmetric configuration. At the hyperplane polarization $J=H$ it gives
+\begin{equation}
+ \int_{Y_6}H\,(J\wedge G)=\tfrac12\int_{Y_6}H^4=3.
+\end{equation}
+In particular $J\wedge G$ is nonzero. In the elliptic examples we must first ask how much of a quantized class can be seen by the four-dimensional transversality periods, then impose the separate supersymmetry conditions.
+
+\section{Four-dimensional transversality}
+\label{sec:XA3-transversality}
+
+Which curvature components can lift from the circle description without violating four-dimensional Poincaré invariance? With a section, the ordinary M/F-theory identification requires two kinds of vanishing period:
+\begin{equation}
+ \int_Y G\,\pi^*D_a\,\pi^*D_b=0,
+ \qquad
+ \int_Y G\,Z\,\pi^*D_a=0
+ \quad\text{for all base divisors }D_a,D_b .
+ \label{eq:XA3-trans}
+\end{equation}
+The base/base test probes the flux integrated over the whole fiber. The section/base test can detect a four-form pulled back entirely from the base, which the first test misses. The two tests impose different restrictions in the ordinary circle dictionary; neither tests the couplings with a Cartan divisor.
+
+Start with the smooth Weierstrass fourfold over $\mathbb P^3$ and use $H$ also for its pullback. In the ordinary projective-bundle cubic the three coordinate divisors are $r,r+8H,r+12H$; $r$ is the divisor of the cubic coordinate $W$. Near the section $[W:x:y]=[0:0:1]$ we can set $y=1$. The local equation solves for $W$ as $x^3$ times a unit. Thus $r|_Y=3Z$, including the multiplicity. Adjunction on the section in the Calabi--Yau gives $N_{Z/Y}=K_Z=\mathcal O(-4H)|_Z$. It follows that
+\begin{equation}
+ H^4=0,\qquad \int_Y ZH^3=1,\qquad Z^2=-4HZ .
+ \label{eq:XA3-Z}
+\end{equation}
+The first equality is pulled back from the base; the second integrates over the actual section. The last accounts for its nontrivial normal bundle. The period map on the span of $H^2$ and $ZH$ is therefore
+\begin{equation}
+ \begin{pmatrix}\int GH^2\\ \int GZH\end{pmatrix}
+ =
+ \begin{pmatrix}0&1\\1&-4\end{pmatrix}
+ \begin{pmatrix}a\\b\end{pmatrix}
+ =\begin{pmatrix}b\\ a-4b\end{pmatrix},
+ \qquad G=aH^2+bZH.
+ \label{eq:XA3-smoothmoments}
+\end{equation}
+The class $4H^2+ZH$ has moments $(1,0)$ and the class $H^2$ has moments $(0,1)$. Each fails only one constraint. Imposing both forces $(a,b)=(0,0)$ in this span, with no conclusion about the complement in $H^4$.
+
+We also need the topology of the smooth example for the charge comparison. Let $K_0=3r+24H$ be the cubic class. The relative Euler sequence and hypersurface adjunction give
+\begin{equation}
+ c(TY)=\left.\frac{(1+H)^4(1+r)(1+r+8H)(1+r+12H)}
+ {1+K_0}\right|_Y.
+ \label{eq:XA3-smoothchern}
+\end{equation}
+The numerator has first Chern class $K_0$, so division cancels the first-order term and leaves its second-order term unchanged. This gives
+\begin{equation}
+ c_2=182H^2+52Hr+3r^2=182H^2+48HZ.
+\end{equation}
+Here we used both identities for $r$ and $Z$; in particular the shift is even by an explicit divisor expression. To find the Euler number, let $s_j$ denote the degree-$j$ numerator term in \eqref{eq:XA3-smoothchern}. In degree four the terms $-K_0^3s_1$ and $K_0^4$ cancel because $s_1=K_0$. The combination to expand is
+\begin{equation}
+ c_4=s_4-K_0s_3+K_0^2s_2 .
+ \label{eq:XA3-c4step}
+\end{equation}
+For example the highest power of $r$ comes from $-3r\cdot r^3+(3r)^2\cdot3r^2=24r^4$. The degree-four term, retaining only terms with $H$ degree at most three, is
+\begin{equation}
+ c_4=48696H^3r+9362H^2r^2+784Hr^3+24r^4
+     =23328H^3Z.
+ \label{eq:XA3-smoothEuler}
+\end{equation}
+For example, $r^3=27Z^3=432H^2Z$ on $Y$. Integration of the reduced expression gives $\chi=23328$. This is the smooth model; the singularity resolved in the gauge model changes the answer.
+
+Now consider the degree-two gauge divisor $S\subset\mathbb P^3$ from the preceding chapter. For the compact calculation assume a smooth projective crepant member of the ordinary split Tate family in the specified phase-I resolution. The following calculation is conditional on that hypothesis; it does not prove smoothness, flatness or regularity at every stratum for a specified tuple of coefficient polynomials. To see which data enter the intersection numbers, temporarily write the gauge divisor class as $dH$. Put $X=r+8H$ and $Y_0=r+12H$ for the coordinate divisor classes of $x$ and $y$; $Y_0$ here is not a fourfold. Over $W=1$, use the split Tate form
+\begin{equation}
+ y^2+b_5xy+b_3w^2y=x^3+b_4wx^2+b_2w^3x+b_0w^5,
+ \label{eq:XA3-tate}
+\end{equation}
+where $w=0$ defines $S$. The blowups are ordinary coordinate blowups. Their new coordinate names, total exceptional classes, center classes and multiplicities in the current hypersurface are as follows:
+\begin{center}
+\begin{tabular}{@{}ccclc@{}}
+\toprule
+Step & Coordinate & Total class & Center classes & Multiplicity\\
+\midrule
+1 & $e_1$ & $A$ & $X,Y_0,dH$ & 2\\
+2 & $e_4$ & $B$ & $Y_0-A,A$ & 1\\
+3 & $e_2$ & $C$ & $X-A,B$ & 1\\
+4 & $e_3$ & $D$ & $Y_0-A-B,C$ & 1\\
+\bottomrule
+\end{tabular}
+\end{center}
+The four substitutions can be read off from which coordinates vanish at each center. In the first one put $x=e_1x_1$, $y=e_1y_1$ and $w=e_1w_1$. Divide by the common factor $e_1^2$ to find
+\begin{align}
+ y_1^2+b_5x_1y_1+b_3e_1 w_1^2y_1
+ &=e_1(x_1^3+b_4w_1x_1^2)\notag\\
+ &\quad+b_2 e_1^2w_1^3x_1+b_0e_1^3w_1^5 .
+ \label{eq:XA3-transform1}
+\end{align}
+The first two terms on the left are the order-two part of the original equation along the first center. At the second center $(y_1,e_1)$ the terms $b_5x_1y_1$ and $e_1x_1^3$ are already linear. Under $y_1=e_4 y_2$ and $e_1=e_4 a_2$, division by one factor $e_4$ gives
+\begin{align}
+ e_4y_2^2+b_5x_1y_2+b_3e_4 a_2w_1^2y_2
+ &=a_2(x_1^3+b_4w_1x_1^2)\notag\\
+ &\quad+b_2e_4a_2^2w_1^3x_1+b_0e_4^2a_2^3w_1^5 .
+ \label{eq:XA3-transform2}
+\end{align}
+Here $a_2$ temporarily denotes the strict first exceptional coordinate, not a coefficient of the Tate equation. The third center $(x_1,e_4)$ again has order one. Put $x_1=e_2x_3$ and $e_4=e_2a_4$. After division the leading terms relevant to the last center are $a_4 y_2^2+b_5x_3y_2$ and $a_2 b_4 e_2 w_1x_3^2$. Their order along $(y_2,e_2)$ is one. Put $y_2=e_3y$ and $e_2=e_3a_3$. Up to renaming $(a_2,a_3,a_4,w_1)$ as the final strict $(e_1,e_2,e_4,e_0)$, the composite map on the original affine coordinates is
+\begin{equation}
+ (x_{\rm old},y_{\rm old},w_{\rm old})
+ = (xe_1 e_4 e_2^2 e_3^2,\ 
+    ye_1 e_4^2 e_2^2 e_3^3,\ 
+    e_0e_1e_2e_3e_4).
+ \label{eq:XA3-compositemap}
+\end{equation}
+In the last step it is the strict $y$ coordinate, not the strict $x$ coordinate, that occurs in the center. Keeping track of this choice fixes which normal classes enter the intersection calculation.
+
+The proper hypersurface class and its strict Cartan divisors are
+\begin{align}
+ K&=K_0-2A-B-C-D=-K_{\rm amb},\\
+ (D_1,D_2,D_3,D_4)&=(A-B,C-D,D,B-C).
+ \label{eq:XA3-tower}
+\end{align}
+The equality with the ambient anticanonical class follows because each multiplicity equals the codimension of the center minus one. The strict divisors subtract later exceptional divisors precisely when the corresponding coordinate occurs in the later center. The first center is disjoint from the section, and all later centers lie over the first. Thus $Z$ remains disjoint from the four Cartans and its normal-bundle relation survives. Figure~\ref{fig:XA3-tower} shows why the order of the pushforwards is the reverse of the coordinate substitutions.
+
+\begin{figure}[htbp]
+ \centering\input{chapter-XIV.3/figures/tower.tex}
+ \caption{Ambient blowups above the affine Weierstrass chart. The upper row constructs the proper transform. To integrate a quartic on the final hypersurface, insert $K$ and push down in the opposite order. At the last step the normal divisors are $Y_0-A-B$ and $C$.}
+ \label{fig:XA3-tower}
+\end{figure}
+
+For a quartic $P$ in the divisor classes, insert $K$ to integrate $P$ in the ambient fivefold. A blowup $f$ in a smooth complete intersection of $k$ divisors $z_1,\ldots,z_k$ has exceptional divisor $E$. Its normal bundle is the tautological line of degree $-1$ on the projective normal fibers. Restricting all but one copy of $E$ to that divisor and integrating over the normal fibers gives
+\begin{equation}
+ f_* E^n=(-1)^{k-1} z_1\cdots z_k\,h_{n-k}(z_1,\ldots,z_k)
+ \quad(n>0),\qquad f_*1=1.
+ \label{eq:XA3-push}
+\end{equation}
+Here $h_m$ is the complete homogeneous polynomial of degree $m$, with $h_0=1$ and $h_m=0$ for $m<0$. The vanishing for $n<k$ expresses the shortage of fiber degree. In particular for the last step $f_*D=0$, $f_*D^2=-(Y_0-A-B)C$. In the unblown projective bundle the coordinate divisors have no common zero, so $r(r+8H)(r+12H)=0$; the fiber integral of $r^2$ is one.
+
+As a test sensitive to the small resolution, compute the period of $D_2D_4H^2$. Set $T=X-A$, $L_4=Y_0-A-B$, and $M=K_0-2A-B$. Before the fourth push, the integrand is $H^2(B-C)(C-D)(M-C-D)$. The coefficient of $D$ is killed; the remaining terms give the first line of
+\begin{align}
+ f_{D*}(K D_2D_4 H^2)&=H^2(B-C)C(M-C-L_4),
+ \label{eq:XA3-lastpush}\\
+ f_{C*} f_{D*}(K D_2D_4 H^2)&=H^2 TB(M-L_4-T).
+ \label{eq:XA3-lastpush-c}
+\end{align}
+In the second line one uses $f_{C*}C^2=-TB$ and $f_{C*}C^3=-TB(T+B)$; terms linear in $C$ have disappeared. The remaining parenthesis is $K_0-X-Y_0=r+4H$, independent of $B$. The next push kills the entire expression because it is linear in $B$. Hence the quartic period is zero.
+
+One can diagnose the center error without recomputing the whole table. Formally change just $L_4$ to $T-C$, keeping the same Cartan polynomials and the same $K$. Equation~\eqref{eq:XA3-lastpush} becomes $H^2(B-C)C(M-T)$. The $C$ and $B$ pushes now give, successively,
+\begin{align}
+ H^2TB(M-T)
+ &\longmapsto H^2T(Y_0-A)A
+ \longmapsto H^2XY_0(dH).
+ \label{eq:XA3-wrongcenter}
+\end{align}
+The first arrow uses the term $-B$ in $M$ and $f_{B*}B^2=-(Y_0-A)A$; the second uses the coefficient $+1$ of $A^3$ and kills lower powers of $A$. The projective-bundle integral is $d$, since the coefficient of $r^2H^3$ is $d$. A changed center therefore changes a specific period even though the divisor polynomials have been kept fixed. The calculation is a diagnostic of the tower, not an identification with a different physical phase.
+
+The characteristic classes can be obtained in the same tower. The factor in the ambient Chern class at one blowup is $(1+E)\prod_j(1+z_j-E)/(1+z_j)$. Its first two positive-degree pieces are $(1-k)E$ and $E\sum_j z_j+k(k-3)E^2/2$. Consequently the change to the degree-two term is
+\begin{equation}
+ \Delta c_2=(1-k)E c_1^{\rm old}+E\sum_j z_j+\tfrac12 k(k-3)E^2 .
+ \label{eq:XA3-correction}
+\end{equation}
+The second Chern class on the hypersurface is the final ambient one restricted to it, since the final ambient $c_1$ is $K$. In this notation the whole polynomial can be organized as
+\begin{align}
+ c_2 &=182H^2+52Hr+3r^2+A(X+Y_0+dH-2K_0)\notag\\
+     &\quad+B(Y_0-K_0+2A)-B^2\notag\\
+     &\quad+C(X-K_0+A+2B)-C^2+D(Y_0-K_0+A+2C)-D^2 .
+ \label{eq:XA3-resolvedc2}
+\end{align}
+This formula retains the total exceptional transforms. Substituting strict Cartans before doing the push would change the blowup formula. In the quadric case, pushforward of $Kc_2^2$ gives $2736$. Adjunction to degree four and pushforward give $\int_Y c_4=6768$. A characteristic-number check independent of the phase-specific quartic table uses the resolved $SU(5)$ Euler polynomial
+\begin{equation}
+ \chi(d)=23328-12000d+2100d^2-120d^3.
+ \label{eq:XA3-Euler}
+\end{equation}
+It gives $\chi(2)=6768$. The quartic calculation in \eqref{eq:XA3-wrongcenter} is why agreement on $\chi$ alone cannot justify reusing a period from another tower. We now use the computed periods to impose the Cartan conditions.
+
+\section{Gauge-preserving flux and its alternatives}
+\label{sec:XA3-cartan}
+
+How can an algebraic surface carry flux without inducing a Cartan background? An intersection with a fibral Cartan divisor measures the coupling to the corresponding Cartan gauge field. A first set of tests comes from pairing with classes on $B$:
+\begin{equation}
+ \int_Y G D_i\pi^*D_a=0,\qquad i=1,\ldots,4.
+ \label{eq:XA3-mixed}
+\end{equation}
+These are necessary in the ordinary F-limit dictionary for the absence of a Cartan gauge background. The full geometric test uses the pushforward of the restriction from $D_i$ to $S$, which can have components not detected by restrictions of base divisors.
+
+Keep the smooth phase-I quadric hypothesis. Start with the surface product $V=D_2D_4$ and use the six classes
+\begin{equation}
+ U=(H^2,ZH,HD_1,HD_2,HD_3,HD_4),\qquad
+ P_{ij}=\int_Y U_iU_j,\quad v_i=\int_Y U_iV .
+ \label{eq:XA3-U}
+\end{equation}
+The first block of $P$ is the smooth section matrix. The mixed blocks vanish: $Z$ is disjoint from the Cartans, and the degree of the Cartan image is too low for three generic base hyperplanes to meet it. To obtain the last block, intersect $S$ with the two hyperplanes. Each point of the intersection sees the generic transverse $A_4$ resolution, with self-intersections $-2$ and adjacent intersections $+1$. There are $d$ such points. Thus
+\begin{equation}
+ P=P_0\oplus(-d\mathcal C),\qquad
+ P_0=\begin{pmatrix}0&1\\1&-4\end{pmatrix},\qquad
+ \mathcal C=\begin{pmatrix}
+ 2&-1&0&0\\-1&2&-1&0\\0&-1&2&-1\\0&0&-1&2
+ \end{pmatrix}.
+ \label{eq:XA3-blocks}
+\end{equation}
+This also follows by reducing the quartics in the ambient tower. The determinant of $P_0$ is $-1$. The determinants of the consecutive Cartan blocks obey $\Delta_n=2\Delta_{n-1}-\Delta_{n-2}$ with $\Delta_0=1$, $\Delta_1=2$, so $\det\mathcal C=5$. Both blocks are invertible over $\mathbb Q$.
+
+Define $b_i=\tfrac12\int_Y U_i c_2$. On the quadric the inputs to the linear system are
+\begin{equation}
+ v=(0,0,8,-8,8,-8)^t,\qquad b=(24,-5,-4,4,40,12)^t.
+ \label{eq:XA3-bv}
+\end{equation}
+For an example of how to obtain them, replace the $H^2$ factor of \eqref{eq:XA3-lastpush} by $H(A-B)$. The first two pushes again leave $TB(r+4H)$ multiplied by this factor. Now the $-B$ in $D_1=A-B$ supplies a quadratic power of $B$. The result no longer vanishes:
+\begin{equation}
+ H(A-B)TB(r+4H)\longmapsto HT(Y_0-A)A(r+4H)
+ \longmapsto dH^2XY_0(r+4H).
+ \label{eq:XA3-VCartan}
+\end{equation}
+Here $\pi_*r^3=-20H$, so the last expression integrates to $d(24-20)=4d$. The second component of $b$ can instead be computed directly on the section. Restrict the smooth expression to $Z$, where $Z|_Z=-4H$, obtaining $c_2|_Z=(182-192)H^2=-10H^2$. It follows that $\int_Y ZHc_2/2=-5$. For the first component of $b$, pushing $Kc_2 H^2$ down the four blowups and dropping terms with $H$ degree above three gives
+\begin{equation}
+ 228H^3r^2+9H^2r^3 .
+ \label{eq:XA3-c2moment}
+\end{equation}
+The remaining bundle push is $228-9\cdot20=48$. Half of this is the first component of $b$. In contrast to the normal-bundle argument for $ZH$, this computation does not rely on restricting to a section. The other entries follow from \eqref{eq:XA3-resolvedc2} and the same pushforward.
+
+There are two different linear problems. To project $V$ to the null space of the six periods, subtract $(P^{-1}v)\cdot U$. For the quadric this means subtracting a class with Cartan coefficients $(-8,4,-4,8)/5$. The fractions are expected because $P$ is invertible over $\mathbb Q$. This construction produces a vanishing set of periods but is not a proof of shifted integrality.
+
+Instead start with an integral ansatz $\alpha=x\cdot U-2V$ and set $G_*=\alpha-c_2/2$. The six vanishing periods require
+\begin{equation}
+ Px=b+2v=(24,-5,12,-12,56,-4)^t.
+ \label{eq:XA3-compensator}
+\end{equation}
+The first row sets $x_Z=24$ and the second sets $x_H=-5+4x_Z=91$, with $x_H,x_Z$ the coefficients of $H^2,ZH$. For the Cartans, write $t_i$ for the four remaining coefficients. Dividing the Cartan block by $-2$, one has
+\begin{align}
+ 2t_1-t_2&=-6,& -t_1+2t_2-t_3&=6,\\
+ -t_2+2t_3-t_4&=-28,&-t_3+2t_4&=2 .
+\end{align}
+The first two equations give $t_2=2t_1+6$ and $t_3=3t_1+6$; the third gives $t_4=4t_1+34$. The final equation reduces to $5t_1+62=2$. Thus the shifted witness is
+\begin{align}
+ x&=(91,24,-12,-18,-30,-14)^t,\\
+ \alpha&=91H^2+24ZH-12HD_1-18HD_2\notag\\
+       &\quad-30HD_3-14HD_4-2D_2D_4 .
+ \label{eq:XA3-alpha}
+\end{align}
+Every product on the right uses integral divisors on the smooth fourfold. The occurrence of $ZH$ uses the actual section; it does not assert that $r/3$ is integral in the ambient space. This is why \eqref{eq:XA3-alpha} is a witness rather than a list of sample periods. The Gram matrix of the 21 unordered divisor products from $H,Z,D_1,\ldots,D_4$ has numerical rank seven under the quartic pairing. Even $c_2$ periods on these 21 products do not establish evenness on the full lattice.
+
+The Cartan correction changes something measurable even after transversality. Starting from $G_*$, add $V$ or add $HD_1$. Both additions are integral, leave the shift satisfied, and preserve the first two moments. Their changes to the four Cartan moments are
+\begin{align}
+ \delta_V(\text{Cartan moments})&=(8,-8,8,-8),\\
+ \delta_{HD_1}(\text{Cartan moments})&=(-4,2,0,0).
+ \label{eq:XA3-cartanfails}
+\end{align}
+The first uses the column $v$ and the second the first Cartan column of $P$. Thus the two requirements are independent even within this small collection of divisor products.
+
+The stronger pushforward test has a direct calculation in this example. Write the quadric as a Segre surface, with ruling divisor classes $u,v_S$; the subscript distinguishes $v_S$ from the vector in \eqref{eq:XA3-U}. They satisfy $u^2=v_S^2=0$, $\int_S uv_S=1$, and $H|_S=u+v_S$. For a strict ambient exceptional divisor $T_i$ with map $p_i:T_i\to S$, the restriction of the flux to its fourfold Cartan and the pushforward can be computed together:
+\begin{equation}
+ \rho_i=(p_i)_*\bigl((G_*^{\rm amb}|_{T_i})(K|_{T_i})\cap[T_i]\bigr)
+ \ \in\mathrm{CH}^1(S)_{\mathbb Q}.
+ \label{eq:XA3-rho}
+\end{equation}
+The ambient polynomial $G_*^{\rm amb}$ uses $r/3$ as a rational lift of $Z$. Insertion of $K$ cuts $T_i$ by the hypersurface and represents the same restricted cycle for this purpose. The projection formula identifies $\int_S\rho_i(H|_S)$ with $\int_Y G_*D_iH$.
+
+Represent the Segre equation as the determinant of a two-by-two matrix of projective coordinates. Transposition interchanges the rulings and preserves the equation. It lifts to the projective bundle and the blowup centers in the table, and leaves the classes $T_i,K,G_*^{\rm amb}$ invariant. The individual Tate coefficients need not be fixed: the ambient intersection depends on the invariant class $K$. Therefore $\rho_i$ is invariant under exchange of the two rulings. A symmetric divisor class has the form $c_i(u+v_S)$, and the projection formula now gives
+\begin{equation}
+ 2c_i=\int_S c_i(u+v_S)^2=\int_Y G_*D_iH=0.
+ \label{eq:XA3-symmetry}
+\end{equation}
+So the pushforward vanishes in rational Chow for this class. The inference uses the symmetry of the actual ambient representative. An arbitrary class can have an antisymmetric restriction that this moment does not see, and the calculation does not settle flat or refined gauge data.
+
+We can see the missing direction using only the inclusion $\iota:S\hookrightarrow\mathbb P^3$. The coefficient of $H^2$ in $\iota_*(a u+b v_S)$ is its degree paired with $H$, so
+\begin{equation}
+ \iota_*(a u+b v_S)=(a+b)H^2,\qquad
+ \left(\int_S (a u+b v_S)u,\int_S(a u+b v_S)v_S\right)=(b,a).
+ \label{eq:XA3-gysin}
+\end{equation}
+In particular $u-v_S$ vanishes under the inclusion pushforward and still has ruling periods $(-1,1)$. Figure~\ref{fig:XA3-rulings} shows both intersections: a probe of one ruling meets the component of the opposite ruling. The kernel of the pushforward is not a kernel for the local field.
+
+\begin{figure}[htbp]
+ \centering\input{chapter-XIV.3/figures/rulings.tex}
+ \caption{The two rulings on the quadric. The class $u-v_S$ has periods $-1$ and $+1$ on the two ruling probes; their sum is its intersection with the inherited hyperplane. This is the antisymmetric direction omitted by that single test.}
+ \label{fig:XA3-rulings}
+\end{figure}
+
+For a concrete gauge interpretation, put the local ruling class along $T_{\rm diag}=\operatorname{diag}(-2,-2,-2,3,3)$. On an off-diagonal generator $E_{ij}$ the commutator with $T_{\rm diag}$ gives $(t_i-t_j)E_{ij}$. Within the two blocks there are $3\cdot2+2\cdot1=8$ neutral roots. Each direction between blocks has $3\cdot2=6$ roots of charge $+5$ or $-5$. A background along this generator has centralizer algebra
+\begin{equation}
+ \mathfrak{su}(3)\oplus\mathfrak{su}(2)\oplus\mathfrak u(1).
+\end{equation}
+This is a local gauge-algebra calculation. It gives neither a compact lift of the ruling flux nor a massless abelian gauge field. Even when the compact Cartan pushforwards vanish, we have still to test the Hodge and Kähler conditions on the flux.
+
+\section{Hodge type and primitivity}
+\label{sec:XA3-susy}
+
+What can change when the flux class is fixed but the geometry is varied? Quantization sees the integral lattice. Supersymmetry sees how that class decomposes at the chosen complex structure and how it pairs with the chosen Kähler class. For the leading smooth M-theory supersymmetry conditions used here, an internal flux must obey
+\begin{equation}
+ G\in H^{2,2}(Y),\qquad J\wedge G=0 .
+ \label{eq:XA3-susy}
+\end{equation}
+The second condition is called primitivity. It is an equality of degree-six cohomology classes, not a condition that the integral vector have relatively prime coefficients. We first construct a class whose primitivity can be turned off without changing its Hodge type or charge. Then we compare two equal-charge classes of different Hodge type.
+
+For the first control take a product $Y=X_1\times X_2$. The first factor is the resolved sectioned elliptic K3 with affine equation
+\begin{equation}
+ y^2=x^3-\Phi(t)^2x,\qquad
+ \Phi(t)=t^4-1,\qquad 4f^3+27g^2=-4\Phi^6 .
+ \label{eq:XA3-isotrivial}
+\end{equation}
+Here $\Phi$ is a homogeneous quartic written on a base chart. On the double cover $s^2=\Phi(t)$, the substitution $x=s^2X$, $y=s^3Y'$ makes the fiber equation $Y'^2=X^3-X$ away from the branch points. At the simple zeros of $\Phi$, the minimal resolved fibers have type $I_0^*$. The change $t\mapsto -t$ exchanges the fibers at $1$ and $-1$. Let $E_1,E_2$ be corresponding nonidentity outer curves in these fibers and $\xi=E_1-E_2$ their divisor-class difference on the surface. The curves are disjoint, each has square $-2$ by adjunction on K3, and neither meets the zero section. The fiber class $F$ pairs to zero with either. Therefore
+\begin{equation}
+ \int_{X_1}\xi^2=-4,\qquad
+ F\cdot\xi=Z_1\cdot\xi=0,\qquad E_1\cdot\xi=-2.
+ \label{eq:XA3-xi}
+\end{equation}
+To arrange $J_1\cdot\xi=0$, average a Kähler class with its pullback by the fiber-exchanging involution. Positivity is preserved by averaging. The volumes of both outer curves are now equal and positive.
+
+Take $X_2$ to be a smooth $(2,2,2)$ hypersurface in $(\mathbb P^1)^3$ and $h_1,h_2,h_3$ the restricted factor hyperplanes. Each square vanishes. For $i\ne j$, the only surviving term after multiplication by the hypersurface class $2(h_1+h_2+h_3)$ uses the third hyperplane, so $\int_{X_2}h_i h_j=2$. The class $J_2=h_1+h_2+h_3$ is ample, and $J_2\cdot h_i=4$ for each $i$. Set
+\begin{equation}
+ \beta=m(h_1-h_2)+n(h_1-h_3),\qquad G_{m,n}=\xi\boxtimes\beta ,
+ \label{eq:XA3-beta}
+\end{equation}
+with integers $m,n$ and $\boxtimes$ denoting the product of the two pullbacks. Both factors of the tensor are integral $(1,1)$ classes. On the product $c_2/2=12([\mathrm{pt}]_1+[\mathrm{pt}]_2)$, since each K3 has $c_2=24[\mathrm{pt}]$ and $c_1=0$. Hence the flux obeys the shifted law. For the product Kähler class $J=J_1+J_2$,
+\begin{equation}
+ J\wedge G_{m,n}=(J_1\xi)\boxtimes\beta+\xi\boxtimes(J_2\beta).
+ \label{eq:XA3-factorwise}
+\end{equation}
+These terms belong to different Künneth summands. The first vanishes by symmetry of $J_1$. The second vanishes because the coefficients of $\beta$ sum to zero and the three $J_2\cdot h_i$ are equal. This gives a primitive class at the specified polarization.
+
+The elliptic projection of the product has base $\mathbb P^1\times X_2$. In a base/base or section/base moment the first-factor insertion either has the wrong degree or pairs $\xi$ with $F$ or $Z_1$. Both relevant pairings vanish. But a Cartan probe $E_1\pi^*h_1$ for $(m,n)=(1,0)$ gives
+\begin{equation}
+ \int_Y G_{1,0}\,(E_1\pi^*h_1)
+ =(-2)\bigl(\int_{X_2}(h_1-h_2)h_1\bigr)=4.
+ \label{eq:XA3-K3Cartan}
+\end{equation}
+Thus even a primitive algebraic flux passing transversality can be Cartan sensitive. This product has reduced holonomy; we are comparing cohomological tests here.
+
+Now keep $G_{1,0}$ fixed and use the ample $J_2'=h_1+2h_2+h_3$. The intersections with $(h_1,h_2,h_3)$ become $(6,4,6)$. Thus $J_2'\beta=2[\mathrm{pt}]_2$, and the second term in \eqref{eq:XA3-factorwise} becomes $2\xi\boxtimes[\mathrm{pt}]_2$. Its nonvanishing cannot be removed by the other Künneth summand. There has been no change to the algebraic tensor, its Hodge type, or its square. That square is controlled by a different calculation:
+\begin{align}
+ \int_{X_2}\beta^2
+ &=4\bigl((m+n)(-m)+(m+n)(-n)+mn\bigr)\notag\\
+ &=-4(m^2+mn+n^2),\\
+ \tfrac12\int_Y G_{m,n}^2&=8(m^2+mn+n^2).
+ \label{eq:XA3-K3charge}
+\end{align}
+In particular one must retain the mixed term $mn$ when changing flux along both directions.
+
+To test Hodge type independently, take two copies of the square Kummer K3. The quartic double cover in \eqref{eq:XA3-isotrivial} has branch cross ratio $-1$, so its elliptic curve is square, like the fiber. The product of the two square elliptic curves gives the abelian surface of the Kummer construction. In unit real coordinates $z_i=x_i+i y_i$ on the two covering tori, the real and imaginary parts of the holomorphic two-form are
+\begin{align}
+ a&=dx_1\wedge dx_2-dy_1\wedge dy_2,\\
+ b&=dx_1\wedge dy_2+dy_1\wedge dx_2.
+ \label{eq:XA3-tori}
+\end{align}
+With orientation $dx_1\,dy_1\,dx_2\,dy_2$, the square of either form contains twice the volume form. For $a$, the minus sign in the cross term cancels the sign from moving $dy_1$ past $dx_2$. Every term in $ab$ repeats a one-form, so $ab=0$. These two real forms generate the integral transcendental lattice of the square abelian surface: they span the real holomorphic period plane and their coefficients in the integral exterior basis generate a saturated rank-two sublattice there. The Kummer lattice relation multiplies their intersection form by two. On each Kummer factor we can therefore take integral classes $p,q$ with
+\begin{equation}
+ p^2=q^2=4,\qquad p\cdot q=0,\qquad \Omega=p+iq.
+ \label{eq:XA3-KummerT}
+\end{equation}
+Here the squared classes denote their integrated pairings; $\Omega$ is a choice of normalization for the holomorphic two-form.
+
+On the product consider
+\begin{align}
+ G_+&=p_1p_2+q_1q_2=\Re(\Omega_1\overline\Omega_2),\\
+ G_-&=p_1p_2-q_1q_2=\Re(\Omega_1\Omega_2).
+ \label{eq:XA3-Kummer}
+\end{align}
+The first tensor is of type $(2,2)$ and the second is of type $(4,0)+(0,4)$. The positive and negative relative signs are what select these types. Both squares integrate to $4\cdot4+4\cdot4=32$ because the cross-pairing vanishes. They are both shifted integral, since the product again has the integral $c_2/2$. An unnormalized holomorphic period distinguishes them. For $\Omega_4=\Omega_1\Omega_2$, the two elementary periods are
+\begin{equation}
+ \int\Omega_4 p_1p_2=4\cdot4=16,\qquad
+ \int\Omega_4 q_1q_2=(4i)(4i)=-16.
+ \label{eq:XA3-period}
+\end{equation}
+It follows that $\int\Omega_4G_+=0$ and $\int\Omega_4G_-=32$. The second flux has the same charge as the first and still fails the Hodge test. For a product Kähler class the wedge on each K3 with its holomorphic or antiholomorphic two-form vanishes by type. The distinction exhibited here is therefore Hodge type, even though both fluxes satisfy the wedge test at such a product polarization.
+
+Return to the compact quadric in phase I. The class $G_*$ is algebraic by construction and has type $(2,2)$ under the smooth projective hypothesis. To test primitivity in the displayed divisor span, let
+\begin{equation}
+ J=aH+bZ+\sum_{i=1}^4 j_iD_i .
+\end{equation}
+Pair $JG_*$ with each $D_i$. The $H$ contribution vanishes by \eqref{eq:XA3-compensator} and the $Z$ contribution by disjointness. The remaining intersections, using the quartic pairing on the same tower, are
+\begin{equation}
+ \mathcal W_{ik}=\int_Y G_*D_iD_k
+  =56\begin{pmatrix}
+  0&0&0&0\\
+  0&1&0&-1\\
+  0&0&-1&1\\
+  0&-1&1&0
+  \end{pmatrix}.
+ \label{eq:XA3-W}
+\end{equation}
+For example the second and third rows require $j_2-j_4=0$ and $-j_3+j_4=0$. These are necessary equations, whether or not the divisor span exhausts all of $H^{1,1}(Y)$. It is useful to see where one nonzero entry comes from. With brackets denoting integration over $Y$, insert $K$ and push down the tower for $D_2^2=(C-D)^2$:
+\begin{align}
+ (\langle D_2^2U_i\rangle)_i&=(-4,0,12,8,-20,-8),\\
+ \langle D_2^2V\rangle&=-32,\qquad
+ \langle D_2^2c_2\rangle=136 .
+ \label{eq:XA3-Wexample}
+\end{align}
+The first entry $-4$ also follows from the transverse $A_4$ surface, and the second vanishes by section disjointness. Inserting $x$ into the first row gives $60$. Then subtract $2(-32)$ and $136/2$ to find $56$. The Cartan/Cartan block is sensitive to different periods from the $HD_i$ block: the vanishing of \eqref{eq:XA3-mixed} does not set \eqref{eq:XA3-W} to zero.
+
+There is an effective curve on which the required equalities are incompatible with strict positivity. At a generic point of the matter curve $b_5=0$, use the component of the split second Cartan with intersections
+\begin{equation}
+ (D_0,D_1,D_2,D_3,D_4)\cdot C_{\rm fib}=(0,0,-1,0,1).
+ \label{eq:XA3-effectiverow}
+\end{equation}
+Here $D_0$ is the affine component divisor. The row is affine first, with the strict $e_1,e_2,e_3,e_4$ order of \eqref{eq:XA3-tower}. It is the second component in the split of $D_2$, distinct from the component shared with the split of $D_4$. The curve is fibral and is away from the section, so both $H$ and $Z$ integrate to zero on it. It follows that
+\begin{equation}
+ \int_{C_{\rm fib}}J=-j_2+j_4=0
+ \label{eq:XA3-zeroarea}
+\end{equation}
+for any primitive $J$ in the stated span. An interior Kähler class integrates strictly positively over every nonzero effective holomorphic curve. Figure~\ref{fig:XA3-positivity} shows the resulting obstruction. It requires only one curve and necessary primitivity equations; it does not require a presentation of the full Kähler cone.
+
+\begin{figure}[htbp]
+ \centering\input{chapter-XIV.3/figures/positivity.tex}
+ \caption{Necessary conditions in the $(j_2,j_4)$ projection of the displayed divisor span. The effective component with area $j_4-j_2$ selects a strict half-plane. The Cartan equations for primitivity place $J$ on its excluded boundary. The shaded half-plane is only one necessary Kähler inequality.}
+ \label{fig:XA3-positivity}
+\end{figure}
+
+In the F-theory limit the base pullback is on a limiting face, where fibral curve areas can vanish. The four-dimensional D-term condition with vanishing charged-field expectation values uses the pairing with the pulled-back base Kähler class. The displayed class already passes $\int_Y G_*D_i\pi^*J_B=0$, since $J_B$ is proportional to the base hyperplane. This is different from setting the whole class $JG_*$ to zero at a finite interior point. The obstruction \eqref{eq:XA3-zeroarea} neither proves nor disproves F-limit supersymmetry. We can still evaluate the compact charge of the class without making either inference.
+
+\section{D3 charge in a compact completion}
+\label{sec:XA3-charge}
+
+How much of the compact brane charge can a flux carry? The M-theory equation for the three-form has an electric membrane source, a quadratic term in the four-form and a curvature term. Integrate its internal eight-form part on a smooth compact fourfold without boundary. The integral of the total derivative is zero, so with the complex orientation the leading equation is
+\begin{equation}
+ N_{\rm M2}+Q(G)=\int_Y I_8,\qquad
+ Q(G)=\tfrac12\int_Y G^2,\qquad
+ I_8=\frac{p_2-p_1^2/4}{48}.
+ \label{eq:XA3-I8}
+\end{equation}
+The count $N_{\rm M2}$ uses positive charge for a membrane filling the external spacetime. On the complex tangent bundle with $c_1=0$, $p_1=-2c_2$ and $p_2=c_2^2+2c_4$. Substitution cancels the $c_2^2$ term and gives
+\begin{equation}
+ \int_Y I_8=\frac{1}{24}\int_Y c_4=\frac{\chi(Y)}{24}.
+ \label{eq:XA3-curvature}
+\end{equation}
+Under the ordinary elliptic M/F-theory identification $N_{\rm M2}$ becomes $N_{\rm D3}$. In the stated supersymmetric charge budget we need $N_{\rm D3}\geq0$, with branes rather than antibranes. When the flux is primitive $(2,2)$, the Kähler Hodge-star identity for real primitive middle-degree forms gives $*G=G$ for the harmonic representative. Consequently
+\begin{equation}
+ Q(G)=\tfrac12\int_Y G\wedge *G=\tfrac12\|G\|^2\geq0 .
+ \label{eq:XA3-positiveQ}
+\end{equation}
+This positivity argument uses the supersymmetry conditions. One can compute the signed intersection $\int G^2$ without them.
+
+Why is the formal remainder integral even when neither term is integral separately? In the strict compact Calabi--Yau case, $h^{0,0}=h^{0,4}=1$ and $h^{0,i}=0$ for $0<i<4$, so the degree-four Todd genus gives
+\begin{equation}
+ \frac{3\int_Y c_2^2-\chi}{720}=\chi(Y,\mathcal O_Y)=2 .
+ \label{eq:XA3-Todd}
+\end{equation}
+Insert $G=\alpha-c_2/2$ into the charge equation. The $c_2^2/8$ term cancels against the same term from $\chi/24$, leaving
+\begin{equation}
+ N_{\rm D3}=-60-\frac12\int_Y(\alpha^2-\alpha c_2).
+ \label{eq:XA3-integralN}
+\end{equation}
+The spin Wu formula says that $\lambda=-c_2$ is characteristic for the free middle pairing: $\int_Y \alpha^2\equiv\int_Y\alpha\lambda\pmod 2$. The sign disappears modulo two, so the bracket in \eqref{eq:XA3-integralN} is even. Integrality of the remainder is a consequence of the shift and the Todd identity; its sign remains to be tested. The constant 60 uses the strict Calabi--Yau Todd genus and will not be used on the K3 product.
+
+For the smooth elliptic model of \S\ref{sec:XA3-transversality} the available curvature charge is $23328/24=972$. The only flux in the displayed transverse span is zero, and zero is allowed by its shift. The sextic is a separate M-theory comparison: $\chi=435\cdot6=2610$ and $Q(H^2/2)=\tfrac12\cdot\tfrac14\cdot6=3/4$, giving a formal $N_{\rm M2}=108$. This integral value is compatible with the earlier failure of primitivity; the budget tests something else.
+
+For the compact phase-I quadric, use $Px=b+2v$ to simplify the square before doing the remaining quartics:
+\begin{align}
+ \langle G_*^2\rangle
+ &=x^tPx-4x^tv-2x^tb+4\langle V^2\rangle
+    +2\langle Vc_2\rangle+\tfrac14\langle c_2^2\rangle\notag\\
+ &=-x^tPx+4\langle V^2\rangle+2\langle Vc_2\rangle
+    +\tfrac14\langle c_2^2\rangle .
+ \label{eq:XA3-square}
+\end{align}
+The remaining pairings are computed by inserting $K$ and using \eqref{eq:XA3-push}. The projective-bundle relation first gives $\pi_*r^3=-20H$ and then $\pi_*r^4=304H^2$, $\pi_*r^5=-4160H^3$. These follow by successively multiplying $r^3=-20Hr^2-96H^2r$ by $r$ and pushing. For the quadric the polynomials after the four blowup pushes, retaining only terms with $H$ degree at most three, are
+\begin{align}
+ KV^2&\longmapsto -96H^3r^2-4H^2r^3,\\
+ KVc_2&\longmapsto 96H^3r^2+4H^2r^3,\\
+ Kc_2^2&\longmapsto 88704H^3r^2+13700H^2r^3\notag\\
+ &\hspace{4.1em}+988Hr^4+27r^5 .
+ \label{eq:XA3-budgetpush}
+\end{align}
+For the first line one can start with $K(B-C)^2(C-D)^2$. Write $L_4$ and $M$ as in \eqref{eq:XA3-lastpush}. Only the powers $D^0,D^2,D^3$ survive the last blowup push. Their combined result is
+\begin{equation}
+ (B-C)^2C\bigl[C(M-C)-L_4(M+C)+L_4(L_4+C)\bigr].
+ \label{eq:XA3-Vsquarelast}
+\end{equation}
+The formula shows how higher powers of a normal class enter a quadratic flux calculation even when the mixed transversality period was zero. The projective-bundle integrals give $\langle V^2\rangle=-16$, $\langle Vc_2\rangle=16$ and $\langle c_2^2\rangle=2736$. The dot product of \eqref{eq:XA3-compensator} with \eqref{eq:XA3-alpha}'s vector is 512, so the flux square is $-512-64+32+684=140$. A cross-check uses the projected surface of \S\ref{sec:XA3-cartan}:
+\begin{align}
+ V_\perp&=V-(P^{-1}v)\cdot U,\\
+ \langle V_\perp^2\rangle&=-16-v^tP^{-1}v=\frac{112}{5},\\
+ \langle G_*V_\perp\rangle&=-2\langle V^2\rangle+x^tv-\tfrac12\langle Vc_2\rangle\notag\\
+ &=-56 .
+ \label{eq:XA3-normcheck}
+\end{align}
+The equality of the direct square and $(25/4)\langle V_\perp^2\rangle$ is a numerical check in the computed pairings. It does not identify a full basis of $H^4$ or transport a class between phases. In the compact quadric the charge and formal remainder are
+\begin{equation}
+ Q(G_*)=70,\qquad N_{\rm D3}^{\rm form}=\frac{6768}{24}-70=212.
+ \label{eq:XA3-quadricbudget}
+\end{equation}
+Odd rescalings preserve the affine shift: for an integer $k$,
+\begin{equation}
+ kG_*+c_2/2=k\alpha+\frac{1-k}{2}c_2 .
+ \label{eq:XA3-rescaling}
+\end{equation}
+At $k=3$ the witness is $3\alpha-c_2$. The Cartan and transversality periods are still zero, but the charge is multiplied by nine and the formal remainder is $282-630=-348$. Thus a rescaling can preserve every tested linear equation while failing the budget.
+
+Now replace the quadric with a smooth degree-one gauge plane. Work with the same phase-I tower and smooth projective crepant premise for this different compact model. The first center has $d=1$, so the normal divisor $dH$ and the Chern polynomial both change. The independent Euler polynomial gives $\chi(1)=13308$, and the quartic reduction yields $\langle c_2^2\rangle=4916$. This time $c_2$ cannot be twice an integral class on the free lattice. Indeed if $c_2=2z$, then $\lambda=-2z$ and the characteristic property for $z$ forces $\langle z^2\rangle$ to be even. This would give $8\mid\langle c_2^2\rangle$, whereas $4916\equiv4\pmod8$. In particular zero flux and even multiples of any shifted-integral candidate are excluded by the shift on this plane model.
+
+The section block has not changed, but the Cartan block is now $-\mathcal C$. In the Cartan rows the new $b$ is $(-3,1,24,5)^t$ and the new $v$ is $(4,-4,4,-4)^t$. Applying the old coefficients to the new block gives the error
+\begin{equation}
+ (-\mathcal C)
+ \begin{pmatrix}-12\\-18\\-30\\-14\end{pmatrix}
+ -\begin{pmatrix}5\\-7\\32\\-3\end{pmatrix}
+ =
+ \begin{pmatrix}1\\1\\-4\\1\end{pmatrix}.
+ \label{eq:XA3-stale}
+\end{equation}
+Both section-block equations still hold. The old compensator therefore fails a test that the two transverse moments cannot detect. To repair it, solve the new Cartan equations with right side $(5,-7,32,-3)^t$. Substitution of $t_2=2t_1+5$ from the first row gives $t_3=3t_1+3$ and $t_4=4t_1+33$, and the fourth row gives $5t_1=-60$. The new coefficient vector is $(91,24,-12,-19,-33,-15)^t$. With $x^tPx=1126$, $\langle V^2\rangle=-4$ and $\langle Vc_2\rangle=4$, \eqref{eq:XA3-square} gives
+\begin{equation}
+ \langle G_{\rm plane}^2\rangle=-1126-16+8+1229=95,
+ \qquad N_{\rm D3}^{\rm form}(k)=\frac{1109-95k^2}{2}.
+ \label{eq:XA3-plane}
+\end{equation}
+Both the half-integral charge and half-integral curvature term matter. The new unit flux leaves 507, and tripling leaves 127, unlike tripling in the quadric. At $k=5$ the plane budget is also exceeded. Figure~\ref{fig:XA3-budget} compares the two budgets only at odd multiples, where the shift is satisfied by \eqref{eq:XA3-rescaling}. The change of topology modifies both the shift and the budget. Neither positive remainder is a certificate of supersymmetry.
+
+\begin{figure}[htbp]
+ \centering\input{chapter-XIV.3/figures/budget.tex}
+ \caption{Formal D3 remainder for odd rescalings of the separately solved quadric and plane candidates. The horizontal axis is the zero-budget line. The points at $k=3$ fall on opposite sides; both models exceed the budget at $k=5$.}
+ \label{fig:XA3-budget}
+\end{figure}
+
+For the K3 product, Euler characteristics multiply to $24\cdot24=576$ and the curvature charge is 24. At the product polarization of \S\ref{sec:XA3-susy}, the algebraic choices $(m,n)=(1,0),(1,1),(2,0)$ in \eqref{eq:XA3-K3charge} give
+\begin{equation}
+ (Q,N_{\rm D3}^{\rm form})=(8,16),\ (24,0),\ (32,-8).
+ \label{eq:XA3-productbudget}
+\end{equation}
+The third flux is still primitive at that polarization. The two Kummer tensors, by contrast, both give $(16,8)$ even though only one is of type $(2,2)$. When we pass to a local description the curvature term and the flux contribution no longer supply a compact charge budget by themselves.
+
+\section{Local flux and extension data}
+\label{sec:XA3-extension}
+
+Can a traceless local spectral class specify the compact flux? To see which information it actually fixes, consider the local spectral description of a $K_S$-valued Higgs field on the quadric. Its spectral coordinate lives in $K_S$, not in the geometric normal bundle $N_{S/B}$ of the wrapped brane. Compactify the $K_S$ fibers to projective lines with projection $\pi_{\rm loc}$ and zero section $\sigma$. The zero section has normal bundle $K_S$, so its self-intersection in the local projective bundle satisfies
+\begin{equation}
+ \sigma^2=-\sigma\pi_{\rm loc}^* c_1(S).
+ \label{eq:XA3-coverring}
+\end{equation}
+Assume a smooth finite cover $p:C\to S$ cut out by the local degree-five spectral equation. In the compactified bundle, its divisor class is $C=5\sigma+\pi_{\rm loc}^*\eta$; the coefficient of $\sigma$ measures the degree over a generic point of $S$. At the infinity section the cover equation reduces to the local coefficient $b_0|_S$. Its divisor class is $\eta$. In the Tate model $b_0w^5$ has class $6c_1(B)$, so $[b_0]=6c_1(B)-5S$. Adjunction gives $c_1(B)|_S=c_1(S)+c_1(N_{S/B})$. Hence
+\begin{equation}
+ \eta=(6c_1(B)-5S)|_S=6c_1(S)+c_1(N_{S/B}).
+ \label{eq:XA3-eta}
+\end{equation}
+For the quadric $c_1(S)=2u+2v_S$ and $N_{S/B}=\mathcal O(2,2)$, so
+\begin{equation}
+ \eta=14(u+v_S),\qquad
+ \delta=\eta-5c_1(S)=4(u+v_S).
+ \label{eq:XA3-delta}
+\end{equation}
+The class $\delta$ records where the cover meets the zero section, as seen by multiplying $C$ by $\sigma$ and using \eqref{eq:XA3-coverring}.
+
+\begin{figure}[htbp]
+ \centering\input{chapter-XIV.3/figures/cover.tex}
+ \caption{The degree-five spectral projection, drawn over a small patch of $S$ away from branch points. A generic projective-line fiber meets five sheets. The sheet meeting the zero section contributes to the intersection divisor of class $\delta$. Pushing a pullback from the base counts all five sheets.}
+ \label{fig:XA3-cover}
+\end{figure}
+
+A spectral line bundle $\mathcal L$ on this smooth finite cover gives the local rank-five bundle $p_*\mathcal L$. The first Chern class must vanish for the local $SU(5)_\perp$ description. With $r_{\rm ram}$ the ramification class, Grothendieck--Riemann--Roch gives
+\begin{equation}
+ c_1(p_*\mathcal L)=p_*\bigl(c_1(\mathcal L)-r_{\rm ram}/2\bigr)=0 ,
+ \label{eq:XA3-coverbundletrace}
+\end{equation}
+This condition on $\gamma=c_1(\mathcal L)-r_{\rm ram}/2$ is separate from finding a line bundle with that Chern class. To construct a traceless $\gamma$, first use the intersection ring before pushing down:
+\begin{align}
+ \sigma C&=5\sigma^2+\sigma\pi_{\rm loc}^*\eta
+           =\sigma\pi_{\rm loc}^*\delta,\\
+ \sigma^2 C&=-\sigma\pi_{\rm loc}^*(c_1(S)\delta).
+ \label{eq:XA3-zero-intersections}
+\end{align}
+A fiber meeting five cover sheets does not imply five copies of the zero-section intersection. The latter counts only the points of the cover with zero spectral coordinate. Since $\pi_{{\rm loc}*}\sigma=1$, the zero-section intersection and a pulled-back divisor have respective traces
+\begin{equation}
+ p_*(\sigma|_C)=\pi_{{\rm loc}*}(\sigma C)=\delta,
+ \qquad p_*(p^*\delta)=5\delta .
+ \label{eq:XA3-trace}
+\end{equation}
+The second operation counts the generic degree, as in Figure~\ref{fig:XA3-cover}. Thus $\gamma_0=5\sigma|_C-p^*\delta$ is traceless. To see why the same factor of five matters in the square, expand into the zero-section square, the cross term and the pulled-back square. The first pairing uses \eqref{eq:XA3-zero-intersections}; the other two use the projection formula:
+\begin{align}
+ \int_C(\sigma|_C)\,p^*\delta&=\int_S\delta^2,\\
+ \int_C(p^*\delta)^2&=5\int_S\delta^2 .
+ \label{eq:XA3-coverpairs}
+\end{align}
+There is one factor of the map degree in the last line. Each intersection on $S$ is counted across the cover once, not independently for the two inserted divisors. With these pairings,
+\begin{align}
+ \int_C\gamma_0^2
+ &=\int_S\bigl(-25c_1(S)\delta-10\delta^2+5\delta^2\bigr)\notag\\
+ &=-5\int_S\eta\delta=-560.
+ \label{eq:XA3-coversquare}
+\end{align}
+In the final step $(u+v_S)^2$ integrates to 2. If we add $p^*(u+v_S)$ to $\gamma_0$, the correction is seen on all five sheets:
+\begin{equation}
+ p_*(\gamma_0+p^*(u+v_S))=5(u+v_S).
+ \label{eq:XA3-tracefails}
+\end{equation}
+Being pulled back from the base does not make the correction traceless. Conversely, the negative local self-intersection in \eqref{eq:XA3-coversquare} is not a negative compact D3 charge. It is a divisor intersection on the cover, whereas the charge uses the square of a degree-four class on $Y$. Comparing the two needs a map that carries the actual flux and controls its pairing.
+
+The calculation of $\gamma_0$ gives a traceless class. Constructing a line bundle would also require the integrality of $r_{\rm ram}/2+\gamma_0$; here the half shift involves ramification. These are conditions on local spectral data. Likewise $\iota_*(u-v_S)=0$ in \eqref{eq:XA3-gysin} concerns a different map, from the gauge surface into the base. It does not compute $p_*\gamma$ on the cover or extend a cover class to the fourfold.
+
+A local patch can exchange charge through its boundary; the step of dropping the integral of a total derivative in \eqref{eq:XA3-I8} required compactness. To compare a local background with a compact one, one needs a restriction or gluing map and a background that obeys the global constraints with that restriction. Neither the local square in \eqref{eq:XA3-coversquare} nor the compact square in \eqref{eq:XA3-square} supplies this matching. In particular the reference trivial bulk bundle of the previous chapter is not an assertion that $G=0$ is allowed for a compact gauge model. To compute zero modes one must choose and verify a compatible bundle, sheaf or Higgs background, including the data seen by the matter curves. The class $G_*$ in this chapter is not identified with such an object.
+
+\section{Exercises}
+\label{sec:XA3-exercises}
+
+\begin{enumerate}
+ \item In the smooth model use $G=7H^2+2ZH$. Give the base/base and section/base moments in that order. Then give a nonzero change $(\Delta a,\Delta b)$ whose own base/base moment is zero but whose own section/base moment is nonzero, and report those two change moments.
+ \item In the phase-I calculation change the gauge divisor from the quadric to a plane. Keep the integral-witness coefficient of $V$ equal to $-2$. Solve for the four Cartan coefficients, then compute the four residual Cartan moments obtained by using the old quadric coefficients on the plane instead. For $k=7$ report the formal charge remainder. Would $k=5$ also preserve shifted integrality?
+ \item Use $(m,n)=(1,-1)$ in the algebraic K3 product. Give the charge and the coefficient of $\xi\boxtimes[\mathrm{pt}]_2$ in $JG$ first with $J_2=h_1+h_2+h_3$, then with $J_2'=h_1+2h_2+h_3$. State whether the change of polarization changes the Hodge type.
+ \item For the integral Kummer tensor $2p_1p_2+q_1q_2$, calculate the integrated square, the period with $\Omega_4$ and the formal remainder. Does the tensor have type $(2,2)$?
+ \item For the quadric ruling class $u-2v_S$, give its two ruling periods (first $u$, then $v_S$) and its ambient pushforward in units of $H^2$. Now project rationally to the inherited-trivial direction: subtract the component along $u+v_S$ so that the new coefficients sum to zero. Repeat the two period measurements and the pushforward. This subtraction is a specified rational operation, with no assertion of a canonical integral projection.
+ \item Explain why an integral witness, vanishing mixed moments, a finite Kähler obstruction and a formal compact remainder do not decide the F-theory limit or determine the data for a matter sheaf.
+\end{enumerate}
+
+Use \path{benchmark/tasks.json} for the JSON fields and \path{benchmark/PROTOCOL.md} for submission. Written explanations, including Exercise 6, are assessed by a reader.
+
+\begin{keybox}{Take-home message of this chapter}
+A flux calculation has several independent steps. The integral witness tests the shifted lattice. Intersection periods test transversality and Cartan couplings. Hodge type and Kähler primitivity test the class at a particular geometry, and the square measures its charge in a compact budget. The quadric class constructed here passes the lattice and Cartan tests and has a nonnegative formal remainder. In the displayed divisor span, its finite resolved Kähler obstruction comes from one effective curve. The F-theory limit and the choice of a compatible local sheaf require further data.
+\end{keybox}
+
+\section*{Status and sources}
+\noindent\textcolor{RoyalBlue}{\textbf{\S\ref{sec:XA3-background}. Background data.}}
+\textbf{[GEO-E]} The dimensionless curvature convention and distinction from refined background data use \cite[(9.1)--(9.5), (9.35)--(9.45)]{Weigand:2018rez}. No flat or torsion classification is used.
+
+\smallskip\noindent\textcolor{RoyalBlue}{\textbf{\S\ref{sec:XA3-shift}. Shifted lattice.}}
+\textbf{[GEO-E]} The membrane sign uses \cite[(1.2), (2.3)--(2.5)]{Witten:1996md}, with $p_1/2=-c_2$ on the Calabi--Yau.
+\textbf{[MATH]} Sextic adjunction, the indivisibility test and the witness are in \eqref{eq:XA3-sexticchern}--\eqref{eq:XA3-sexticwitness}.
+
+\smallskip\noindent\textcolor{RoyalBlue}{\textbf{\S\ref{sec:XA3-transversality}. Transversality and resolution.}}
+\textbf{[GEO-E]} The ordinary sectioned M/F-theory conditions use \cite[(9.8)]{Weigand:2018rez} and \cite[(4.3)]{Marsano:2011hv}.
+\textbf{[MATH]} The smooth Weierstrass construction uses \cite[\S2.2]{Sethi:1996es}.
+\textbf{[MATH]} The phase-I blowups and strict divisors use \cite[(3.1)--(3.10), Appendix A]{Hayashi:2013lra}; \cite[\S\S4--5]{Esole:2011sm} gives related small-resolution context. The pushforwards and Chern factors use \cite[Theorem 3.3 and Lemma 3.4]{Esole:2017kyr}. Its Table 10, printed p.~29 (PDF p.~30), checks $\chi$ but not the phase-specific quartics.
+
+\smallskip\noindent\textcolor{RoyalBlue}{\textbf{\S\ref{sec:XA3-cartan}. Cartan tests.}}
+\textbf{[GEO-E]} The inherited moments and stronger restriction use \cite[(9.13), (9.38)--(9.45)]{Weigand:2018rez}.
+\textbf{[MATH]} Equations \eqref{eq:XA3-compensator}--\eqref{eq:XA3-gysin} give the witness, the rational-Chow symmetry argument and the independent local ruling calculation.
+
+\smallskip\noindent\textcolor{RoyalBlue}{\textbf{\S\ref{sec:XA3-susy}. Hodge and Kähler tests.}}
+\textbf{[GEO-E]} The leading supersymmetry conditions and the base-limit pairing use \cite[\S2 and Appendix I]{Gukov:1999ya} and \cite[(9.8)--(9.13)]{Weigand:2018rez}.
+\textbf{[MATH]} The elliptic K3 uses \cite[(2.9)--(2.13)]{Sen:1996vd}, the $(2,2,2)$ surface \cite[\S3.1]{Dasgupta:1999ss}, and the Kummer lattice relation \cite[(36)]{Aspinwall:2005ad}. The affine-first effective row is the second row-component in the splitting of the second Cartan in \cite[(3.13), p.~16]{Hayashi:2013lra}.
+
+\smallskip\noindent\textcolor{RoyalBlue}{\textbf{\S\ref{sec:XA3-charge}. Compact charge.}}
+\textbf{[GEO-E]} The charge equation and self-duality argument use \cite[\S2 and Appendix I]{Gukov:1999ya}.
+\textbf{[MATH]} The strict Calabi--Yau Todd identity is \cite[(2.20), p.~14]{Marsano:2011hv}; the spin Wu congruence is \cite[(3.5), p.~8]{Witten:1996md}. The remainder \eqref{eq:XA3-integralN} follows by substituting the shifted class into the charge equation. The compact characteristic numbers and charge calculations are displayed above. The other resolved phase example in \cite[(4.18)]{Marsano:2011hv} provides a normalization comparison, not a phase identification.
+
+\smallskip\noindent\textcolor{RoyalBlue}{\textbf{\S\ref{sec:XA3-extension}. Local data.}}
+\textbf{[MATH]} The Tate coefficient class uses \cite[(2.25)]{Marsano:2011hv}. The local cover ring and trace use \cite[Appendix D, (D.1)--(D.11), (D.13)--(D.14), (D.18)--(D.25), (D.27)--(D.29), pp.~59--62 (PDF pp.~60--63)]{Marsano:2011hv}. The value $-560$ is the worked quadric intersection in \eqref{eq:XA3-coversquare}.
+\textbf{[GEO-E]} The role of boundary charge and missing global data uses \cite[(2.16)]{Gukov:1999ya} and \cite[(9.35)--(9.45)]{Weigand:2018rez}. No compact spectral correspondence is asserted.
+
+\printbibliography[heading=subbibliography]

@@ -1,0 +1,20 @@
+\begin{tikzpicture}[font=\small,>=Latex]
+\draw[->] (-6.2,0)--(6.2,0) node[right] {$x$};
+\draw[->] (0,-.1)--(0,1.7) node[above] {$8\rho$};
+\draw[black,thick] (-3.628,.735)--(0,1.47)--(3.628,.735);
+\draw[blue,thick] (-5.683,1.152)--(0,1.152)--(1.895,.384);
+\draw[red,thick] (-1.895,.384)--(0,1.152)--(5.683,1.152);
+\fill[black] (-3.628,.735) circle (1.5pt);\fill[black] (3.628,.735) circle (1.5pt);
+\fill[blue] (-5.683,1.152) circle (1.5pt);\fill[blue] (1.895,.384) circle (1.5pt);
+\fill[red] (-1.895,.384) circle (1.5pt);\fill[red] (5.683,1.152) circle (1.5pt);
+\node[black] at (-4.5,1.72) {$m=0$};\node[blue] at (-2.2,1.72) {$m=1/2$};\node[red] at (3.2,1.72) {$m=-1/2$};
+\begin{scope}[shift={(0,-3)}]
+\draw[->] (-6.2,0)--(6.2,0) node[right] {$x$};
+\draw[->] (0,-.1)--(0,1.35) node[above] {$z/\pi$};
+\draw[densely dotted] (-6,1)--(6,1);
+\draw[black,thick] plot[domain=-3.628:0,samples=60] (\x,{-\x/(7.256+\x)}) plot[domain=0:3.628,samples=60] (\x,{\x/(7.256-\x)});
+\draw[blue,thick] plot[domain=-5.683:0,samples=60] (\x,{-\x/(5.683)}) plot[domain=0:1.895,samples=60] (\x,{\x/(5.683-2*\x)});
+\draw[red,thick] plot[domain=-1.895:0,samples=60] (\x,{-\x/(5.683+2*\x)}) plot[domain=0:5.683,samples=60] (\x,{\x/(5.683)});
+\node[left] at (0,1) {$1$};
+\end{scope}
+\end{tikzpicture}

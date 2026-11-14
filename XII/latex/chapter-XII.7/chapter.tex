@@ -1,0 +1,891 @@
+\chapter{Beyond hypersurfaces: complete intersections}
+\label{GE-IX-B-7-chapter}
+
+\section{Two equations for the same physical question}
+
+The deformation of a local threefold separates choices of vacuum from changes of mass and coupling in the four-dimensional theory. For a hypersurface, Chapter~3 made this distinction in two steps. First the Jacobi algebra removed changes of coordinates from the polynomial perturbations. Then the holomorphic three-form, through its periods, converted geometric weights to mass dimensions.
+
+A threefold in five complex coordinates can require two equations. Perturbing the first equation and perturbing the second now give different directions, but the same coordinate change acts on both. There is also freedom to change the generators of the pair of equations without changing their common zero set. We will keep these freedoms together and compute the resulting space of deformations for two quadrics. The answer has two independent constant terms, a feature that a scalar Jacobi algebra would miss. Following a mass deformation will let us eliminate one coordinate, track its residue and tune a local quartic singularity. Replacing one square by a cube will then show how even the mass count can change. We use the residue and period conventions of Chapter~3; the new ingredients are the rank test and the deformation module.
+
+\section{Finding the isolated threefold}
+
+We begin with the germ at the origin of the common zero set in $\mathbb C^5$. Is it smooth away from the origin, so that the deformation problem is localized there? To keep the comparison visible, write both examples in one notation:
+\begin{equation}\label{GE-IX-B-7-pair}
+  \begin{aligned}
+  X_0&=\{f_1=f_2=0\},\qquad
+  f_1=\sum_{i=1}^5 h_i,\qquad f_2=\sum_{i=1}^5 i h_i,\\
+  h_i&=x_i^{m_i},\qquad (m_1,\ldots,m_5)=(2,2,2,2,n).
+  \end{aligned}
+\end{equation}
+Here $i$ in the sum is an integer and $n=2$ or $3$. When $n=2$ the equations are a pair of diagonal quadrics. Their independence as polynomials is not by itself a dimension count. For these examples, the first nonzero ordinary homogeneous part of $f_1$ is a quadric of rank five or four. An analytic factorization into nonunits would factor this part into two linear forms, giving rank at most two. Thus $f_1$ is irreducible in the regular local ring of the ambient space. This ring is factorial, so $f_1$ is prime. The leading quadratic coefficients of $f_2$ are not proportional to those of $f_1$, so $f_2$ is nonzero modulo $(f_1)$. The two equations form a regular sequence, and
+\begin{equation}\label{GE-IX-B-7-dimension}
+  \dim_{\mathbb C} X_0=5-2=3.
+\end{equation}
+
+At a regular point the differentials of the equations are independent: they impose two independent linear restrictions on a tangent vector. The $i$th column of the Jacobian $Df$ and the minor from columns $i<j$ are
+\begin{equation}\label{GE-IX-B-7-minor}
+  \frac{\partial f}{\partial x_i}=m_i x_i^{m_i-1}
+           \begin{pmatrix}1\\ i\end{pmatrix},
+  \qquad
+  \Delta_{ij}=m_i m_j(j-i)x_i^{m_i-1}x_j^{m_j-1}.
+\end{equation}
+The factor $j-i$ matters: two nonzero coordinates in different columns suffice for rank two. The rank drops precisely where at most one coordinate is nonzero, so the ambient critical locus consists of the five axes. We must intersect it with the fiber. If only $x_i$ can be nonzero, $f_1=0$ reduces to $x_i^{m_i}=0$. Thus no point of these axes except the origin is singular on $X_0$. We have an isolated complete-intersection singularity (ICIS). For a direct check, the point
+\begin{equation}\label{GE-IX-B-7-regular-point}
+  p_0=(1,\mathrm i\sqrt{2},1,0,0),\qquad
+  f(p_0)=\begin{pmatrix}1-2+1\\1-4+3\end{pmatrix}
+        =\begin{pmatrix}0\\0\end{pmatrix}
+\end{equation}
+has nonzero minor $\Delta_{13}$. Scaling its first three coordinates together places such regular points arbitrarily close to the origin.
+
+The argument detects a concrete failure. Change the coefficient of $x_2^2$ in $f_2$ from $2$ to $1$, leaving all other coefficients fixed. On
+\begin{equation}\label{GE-IX-B-7-repeated}
+  x=(a,\mathrm i a,0,0,0),\qquad a\ne 0,
+\end{equation}
+both equations vanish and the first two nonzero Jacobian columns are parallel. The rank is one, and a singular line now passes through the origin. This particular collision is between two square terms; the form of the singular locus need not be a line for a different collision involving the cube.
+
+For the original distinct slopes, the same minors describe a useful constant slice of the family. Let $X_s$ denote the fiber $f(x)=s$, where $s=(s_1,s_2)^T$. The derivatives do not change when we change $s$. Restricting $f$ to the $i$th axis gives
+\begin{equation}\label{GE-IX-B-7-critical-values}
+  (s_1,s_2)=(x_i^{m_i},i x_i^{m_i}),\qquad
+  \text{critical values: }\quad s_2=i s_1,\quad i=1,\ldots,5.
+\end{equation}
+Each full line occurs locally over $\mathbb C$, since the power map has local roots. Away from these lines a nonempty fiber is smooth. For instance, in the quadratic case $p=(1,1,2,0,0)$ lies in $X_{(6,15)}$, whose slope $15/6=5/2$ lies between $2$ and $3$. Multiplying $p$ by $\varepsilon$ puts the example in an arbitrarily small smoothing fiber with $s=\varepsilon^2(6,15)$. Figure~\ref{GE-IX-B-7-fig-pencil} shows the critical-value lines in this constant slice. Allowing other coefficients later will give a larger base, whose discriminant is a different problem.
+
+\begin{figure}[H]
+  \centering
+  \input{chapter-XII.7/figures/constant_slice.tex}
+  \caption{The real plane in the complex constant-value slice $f=s$. The five solid lines are the real parts of $s_2=i s_1$; the dashed ray reaches the smooth example at $(6,15)$. The opposite half of each critical line is also present. This figure describes the constant slice, not the discriminant of the full deformation family.}
+  \label{GE-IX-B-7-fig-pencil}
+\end{figure}
+
+
+The rank calculation has involved three different spaces. It is useful to trace a single point through them before constructing the larger deformation family. Let $q_i(a)$ be the point whose only nonzero coordinate is $x_i=a$. For $a\ne0$ its Jacobian has rank one, while its value is
+\begin{equation}\label{GE-IX-B-7-axis-map-expanded}
+ q_i(a)\in\mathbb C^5,\qquad
+ f(q_i(a))=(a^{m_i},i a^{m_i}),\qquad
+ q_i(a)\in X_s\ \Longleftrightarrow\ s=(a^{m_i},i a^{m_i}).
+\end{equation}
+The ambient critical locus is the union of the axes containing these points. Its image lies in the two-dimensional space of constants $s$. A singular point of $X_s$ must both be critical and lie over that particular $s$. At $s=0$ these conditions require $a=0$. At a nonzero value on the $i$th line, the equation $a^{m_i}=s_1$ has finitely many nearby solutions; for a square there are two, and for the cube there are three. Thus a whole critical axis does not become a singular axis in each fiber. Most of its points belong to other fibers.
+
+The word isolated refers to the central fiber near its singular point. It does not say that the ambient map $f\colon\mathbb C^5\to\mathbb C^2$ has an isolated critical point. Nor does it say that the central value is isolated among critical values. The five critical-value lines accumulate at zero, precisely as needed for singular nearby fibers. The constant slice still contains regular nearby values, such as multiples of $(6,15)$, because the union of five lines does not fill the two-dimensional value space.
+
+One can also check the distinction on the central fiber itself. At the point $p_0$ in \eqref{GE-IX-B-7-regular-point}, the nonzero $x_1$ and $x_3$ columns have different slopes, and explicitly
+\begin{equation}\label{GE-IX-B-7-central-minor-expanded}
+ \Delta_{13}(p_0)=4(3-1)x_1x_3\big|_{p_0}=8\ne0,
+ \qquad \dim_{\mathbb C}\ker Df(p_0)=5-2=3.
+\end{equation}
+The dimension of this tangent space agrees with the dimension of the complete intersection. At the origin both derivative rows vanish, so the Zariski tangent space has dimension five even though the germ has dimension three. This excess tangent dimension detects the singularity. The calculation concerns geometry on a specified fiber, which is also where the residue three-form will live.
+
+
+\section{Independent changes of the defining equations}
+
+Which infinitesimal changes of the pair change the threefold? Let $R=\mathbb C\{x_1,\ldots,x_5\}$ be the ring of convergent power series at the origin, let $I=(f_1,f_2)$, and let $A=R/I$ be the ring on $X_0$. An equation perturbation is a column $v=v_1 e_1+v_2 e_2\in R^2$, where $e_1,e_2$ denote the first and second equation slots. Use a formal parameter $\epsilon$ with $\epsilon^2=0$ and write
+\begin{equation}\label{GE-IX-B-7-equivalence}
+  F(x)=f(x)+\epsilon v(x),\qquad
+  x\longmapsto x+\epsilon b(x),\qquad
+  F\longmapsto (1+\epsilon C(x))F .
+\end{equation}
+The last operation is invertible to first order. Each new equation is a combination of the old ones, so the common zero set is unchanged. The coordinate change gives another description of the same germ. Expanding both operations gives
+\begin{equation}\label{GE-IX-B-7-dual-numbers}
+  (1+\epsilon C) F(x+\epsilon b)
+       = f(x)+\epsilon\bigl(v(x)+Df(x)b(x)+C(x) f(x)\bigr).
+\end{equation}
+
+To see the coordinate operation without suppressing its coefficients, specialize temporarily to the quadratic pair and translate only $x_2$. Put $b=(0,c,0,0,0)^T$, where $c$ is constant. Since $\epsilon^2=0$, the two terms involving $x_2$ expand as
+\begin{equation}\label{GE-IX-B-7-translation-expanded}
+ (x_2+\epsilon c)^2=x_2^2+2\epsilon c x_2,
+ \qquad
+ 2(x_2+\epsilon c)^2=2x_2^2+4\epsilon c x_2.
+\end{equation}
+Consequently the perturbation $2c x_2 e_1+4c x_2 e_2$ is a coordinate translation. Its two entries cannot be chosen independently. Choosing $c=1/2$ gives the relation $[x_2e_1]=-2[x_2e_2]$, and leaves one linear direction rather than killing both. The same operation works with a holomorphic function in place of $c$; terms involving a derivative of that function would be of order $\epsilon^2$ and disappear here.
+
+Equation changes have a different origin. Let $E_{12}$ denote the matrix with its only nonzero entry, equal to one, in row one and column two. Then
+\begin{equation}\label{GE-IX-B-7-shear-expanded}
+ (1+\epsilon a E_{12})
+ \begin{pmatrix}f_1\\f_2\end{pmatrix}
+ =\begin{pmatrix}f_1+\epsilon a f_2\\f_2\end{pmatrix},
+ \qquad (1+\epsilon a E_{12})^{-1}=1-\epsilon a E_{12}.
+\end{equation}
+Here $a=a(x)$ may again be a convergent power series. If the second equation vanishes, the added term in the first vanishes as well. This change therefore preserves the ideal and the common zero set. It accounts for all multiples of $f_2e_1$. Choosing the other three matrix entries separately accounts for $f_1e_1,f_1e_2,f_2e_2$. In a single equation these operations are multiplication by a unit. With two equations they also mix the equation slots.
+
+
+For each coordinate there is one function $b_i$, which multiplies the whole $i$th column of $Df$. For the equation changes each entry of $C$ is independent: the possible $Cf$ generate all four vectors $f_k e_j$. We obtain the tangent space to deformations of the germ in the form of an $A$-module,
+\begin{equation}\label{GE-IX-B-7-tjurina}
+  T^1=\frac{R^2}{\operatorname{im}_R Df+I R^2}
+      =\frac{A^2}{\operatorname{im}_A Df}.
+\end{equation}
+This is a deformation of the germ without a marked point required to stay on every fiber. In particular, a constant term can change the value of an equation at the ambient origin. The second form first restricts coefficients to the threefold, then divides by coordinate changes. The first form makes both redundancies explicit in the ambient ring. For an isolated complete-intersection germ, the semiuniversal deformation theorem says that representatives of a basis of $T^1$ can be inserted in $f+\sum_\alpha\lambda_\alpha v_\alpha$ to obtain a miniversal family. The first-order argument identifies which directions should enter that theorem; it does not prove the theorem itself.
+
+
+The quotient can be pictured as a calculation with two simultaneous output entries. Coordinate changes enter along columns, while equation changes enter through the defining ideal in each slot:
+\begin{equation}\label{GE-IX-B-7-quotient-map-expanded}
+ \begin{aligned}
+ R^5\oplus\operatorname{Mat}_{2\times2}(R)&\longrightarrow R^2
+                 \longrightarrow T^1\longrightarrow0,\\
+ (b,C)&\longmapsto Df\,b+Cf .
+ \end{aligned}
+\end{equation}
+The cokernel retains precisely the output vectors that these operations cannot produce. This notation does not require a choice of a basis of $T^1$; that basis comes from solving the relations. The five inputs in $b$ refer to ambient coordinates, while the two outputs refer to equations. Confusing those roles is the source of the incorrect scalar quotient.
+
+For example, the ideal of all partial derivatives of the quadratic pair contains $2x_i$ for every $i$. Its scalar quotient would be
+\begin{equation}\label{GE-IX-B-7-wrong-scalar-expanded}
+ R/(\partial_i f_1,\partial_i f_2)_{i=1}^5
+       =R/(x_1,\ldots,x_5)\simeq\mathbb C .
+\end{equation}
+It retains just one constant and no linear monomials. But changing the constant in $f_1$ and changing it in $f_2$ are two independent perturbations. Every generator of $\operatorname{im}Df+IR^2$ vanishes at the origin, so no nonzero constant vector belongs to that submodule. Already in grade zero the correct quotient must retain both $e_1$ and $e_2$. This gives a quick diagnostic before doing any longer reduction.
+
+
+In the single-equation calculation, weighted Euler places the entire defining ideal in the derivative ideal. For coordinate weights $w_i$ and common equation degree $d=d_1=d_2$, the equal-degree pair also satisfies an Euler equation. It is now a vector equation,
+\begin{equation}\label{GE-IX-B-7-euler}
+  \sum_i w_i x_i\frac{\partial f}{\partial x_i}=d f,
+  \qquad d=d_1=d_2.
+\end{equation}
+It puts the single vector $(f_1,f_2)^T$ in the derivative image. It does not put all $Cf$ there. The quadratic example shows what would go wrong: the first coordinate column only gives the relation
+\begin{equation}\label{GE-IX-B-7-column-relation}
+   [x_1e_1]=-[x_1e_2]
+   \qquad \text{modulo }\operatorname{im}_R Df .
+\end{equation}
+It does not kill either term individually. Restrict the derivative-only quotient to the $x_1$ axis and project the equation slots with the row $(-1,1)$. The first column is annihilated and the others vanish along that axis. The image of $x_1^k e_2$ is $x_1^k$ for every $k\geq 1$. Thus the ambient derivative-only quotient is infinite-dimensional, despite isolation of the singularity on the fiber. Taking a scalar ideal of all partial derivatives would make the opposite error. It would kill $x_1$ directly and would forget which equation changed.
+
+
+There is a second diagnostic for the defining-ideal part of the quotient. In the quadratic case the Euler relation is obtained with $b_i=x_i/2$, so $Df\,b=f$. On the $x_1$ axis, however, the row $(-1,1)$ used above evaluates the separate equation generator as
+\begin{equation}\label{GE-IX-B-7-euler-separate-expanded}
+ (-1,1)f\big|_{x_2=\cdots=x_5=0}=0,
+ \qquad
+ (-1,1)(f_2e_1)\big|_{x_2=\cdots=x_5=0}=-x_1^2.
+\end{equation}
+The first identity is compatible with $f$ being in the derivative image. The nonzero second value shows that $f_2e_1$ is not in that image, since the row annihilates every derivative column after restriction. Thus Euler removes the simultaneous rescaling of the pair, but cannot replace the four equation-generator relations. After quotienting by $I$, the surviving powers on the axis are truncated. This is how the deformation problem becomes localized on the isolated fiber even though the ambient derivative-only module was infinite.
+
+
+The two-component description also tells us how to translate between choices of equations. If $B$ is an invertible constant matrix and $f'=Bf$, then the ideal $I$ is unchanged, $Df'=B Df$, and
+\begin{equation}\label{GE-IX-B-7-transport}
+  f+\epsilon v\longmapsto Bf+\epsilon Bv,
+  \qquad [v]\longmapsto[Bv].
+\end{equation}
+For $B=\bigl(\begin{smallmatrix}2&1\\-1&3\end{smallmatrix}\bigr)$, the representative $x_2 e_2$ becomes $x_2(e_1+3e_2)$. The representative changes even though it describes the same direction after transport. Equal equation weights ensure that this change preserves the polynomial grade. We will see how the same operation changes the residue used to normalize the physical periods.
+
+\section{The nine deformation directions}
+
+We now reduce the quadratic pair in \eqref{GE-IX-B-7-pair}. What are the independent perturbations after the two redundancies have been removed? Give every variable weight one and both equations weight two. The relations are homogeneous, so it is enough to solve one grade at a time. There is no constant in any Jacobian column or equation, leaving $e_1$ and $e_2$ in grade zero. In grade one each column gives its own relation $x_i e_1+i x_i e_2=0$. There are five independent classes $x_i e_2$, one for each variable.
+
+In grade two, for $i\ne j$, multiplying each linear relation by the other variable gives
+\begin{equation}\label{GE-IX-B-7-mixed}
+  x_i x_j(e_1+i e_2)=0,\qquad x_i x_j(e_1+j e_2)=0
+   \quad\Longrightarrow\quad x_i x_j e_1=x_i x_j e_2=0.
+\end{equation}
+Only pure squares remain. Use $u_i=[x_i^2 e_2]$ for these square classes. The derivative columns already give $[x_i^2 e_1]=-i u_i$. The four ideal generators now give three independent rows:
+\begin{equation}\label{GE-IX-B-7-square-classes}
+  [f_1e_2]=\sum_i u_i,\qquad
+  [f_2e_2]=-[f_1e_1]=\sum_i i u_i,\qquad
+  [f_2e_1]=-\sum_i i^2u_i .
+\end{equation}
+Here the expressions are reduced by the Jacobian columns before imposing the ideal. Setting the rows to zero, the first three columns of the moment matrix have determinant $2$:
+\begin{equation}\label{GE-IX-B-7-moments}
+  \begin{pmatrix}1&1&1&1&1\\1&2&3&4&5\\1&4&9&16&25\end{pmatrix}
+  \begin{pmatrix}u_1\\u_2\\u_3\\u_4\\u_5\end{pmatrix}=0,
+  \qquad
+  \begin{pmatrix}u_1\\u_2\\u_3\end{pmatrix}
+     =\begin{pmatrix}-1&-3\\3&8\\-3&-6\end{pmatrix}
+       \begin{pmatrix}u_4\\u_5\end{pmatrix}.
+\end{equation}
+
+The moment equations can be solved by ordinary elimination. Subtract the first row from the second and subtract the second row from the third in \eqref{GE-IX-B-7-moments}. One obtains
+\begin{equation}\label{GE-IX-B-7-elimination-expanded}
+ \begin{aligned}
+ u_1+u_2+u_3&=-u_4-u_5,\\
+ u_2+2u_3&=-3u_4-4u_5,\\
+ 2u_2+6u_3&=-12u_4-20u_5.
+ \end{aligned}
+\end{equation}
+The last row minus twice the middle row gives $2u_3=-6u_4-12u_5$. Back substitution gives the other two lines of the solution in \eqref{GE-IX-B-7-moments}. This calculation identifies representatives, not only their number. In particular, a perturbation of a discarded square still contributes to the retained coefficients.
+
+For a concrete reduction, consider a vector containing constants, a linear term, a mixed quadratic and two pure squares,
+\begin{equation}\label{GE-IX-B-7-vector-example-expanded}
+ v=3e_1-2e_2+7x_2e_1+x_1x_3(e_1+2e_2)
+                  +x_2^2e_1+2x_3^2e_2 .
+\end{equation}
+First use the linear column to replace $7x_2e_1$ by $-14x_2e_2$. The mixed quadratic vanishes in both slots. In the remaining square part, $x_2^2e_1=-2u_2$, so the moment solution gives
+\begin{equation}\label{GE-IX-B-7-vector-reduction-expanded}
+ \begin{aligned}
+ [x_2^2e_1+2x_3^2e_2]
+   &=-2u_2+2u_3\\
+   &=-2(3u_4+8u_5)+2(-3u_4-6u_5)\\
+   &=-12u_4-28u_5.
+ \end{aligned}
+\end{equation}
+The complete answer is therefore
+\begin{equation}\label{GE-IX-B-7-vector-normal-expanded}
+ [v]=3[e_1]-2[e_2]-14[x_2e_2]-12u_4-28u_5 .
+\end{equation}
+This vector would shift the five corresponding coefficients in the local family. A representative is allowed to have entries in both equations even though most of the chosen basis happens to occupy only the second slot. The reduction, rather than the appearance of a representative, determines which coefficients it changes.
+
+A useful check is to start with an actual redundancy. For example,
+\begin{equation}\label{GE-IX-B-7-zero-example-expanded}
+ [x_2^2(e_1+2e_2)]=-2u_2+2u_2=0,
+ \qquad [f_2e_1]=-\sum_i i^2u_i=0 .
+\end{equation}
+The first vanishes because it is a coordinate-change column times $x_2/2$. The second vanishes by an equation change, using the third moment row. Both must reduce to zero, but they use different relations. This distinction is useful when repeating the method for the cube.
+
+
+The nonzero determinant shows that the two retained square representatives are free of further grade-two relations. In grade three any term involving two different variables already vanishes. Multiplying the first moment row by $x_j$ leaves just one term,
+\begin{equation}\label{GE-IX-B-7-truncation}
+  0=x_j\sum_i u_i=x_j^3e_2\qquad\text{in } T^1 .
+\end{equation}
+The derivative relation kills $x_j^3 e_1$ as well. All higher monomials are multiples of the cubic ones.
+
+
+Let us separate spanning from independence in this calculation. At grade one there are ten vectors $x_i e_a$. The five derivative relations have disjoint monomial supports, so their rank is five. At grade two, every mixed monomial is eliminated by two independent column relations because the slopes differ. For each pure square the derivative relation leaves one class $u_i$. The ideal then imposes the three moment rows, whose rank is three. Hence
+\begin{equation}\label{GE-IX-B-7-grade-count-expanded}
+ \dim T^1_0=2,\qquad
+ \dim T^1_1=10-5=5,\qquad
+ \dim T^1_2=5-3=2,\qquad T^1_g=0\ (g\geq3).
+\end{equation}
+The displayed eliminations show spanning, while these relation ranks show that no retained coefficient can be removed. Truncation has a further consequence for analytic perturbations. A convergent series has infinitely many monomials, but every term of degree at least three belongs to the submodule of redundancies. Its class is represented by its degree-at-most-two part, reduced by the same finite linear algebra. This is why a finite polynomial basis controls the analytic deformation problem here.
+
+
+The basis and the corresponding local family are therefore
+\begin{equation}\label{GE-IX-B-7-basis}
+  \mathcal B_2=\{e_1,e_2,\ x_i e_2\ (1\leq i\leq 5),\ x_4^2e_2,x_5^2e_2\},
+  \qquad \sum_g \dim T^1_g\,t^g=2+5t+2t^2 ,
+\end{equation}
+\begin{equation}\label{GE-IX-B-7-miniversal}
+  F_1=f_1+U_1,\qquad
+  F_2=f_2+U_2+\sum_{i=1}^5 M_i x_i+K_4 x_4^2+K_5 x_5^2 .
+\end{equation}
+Each symbol $U_i$, $M_i$ or $K_i$ is a coefficient of one representative, not a change of coordinates on the ambient space. Figure~\ref{GE-IX-B-7-fig-module} keeps track of the three groups. The right column anticipates their coefficient dimensions; we will derive it from the residue.
+
+\begin{figure}[H]
+  \centering
+  \input{chapter-XII.7/figures/module_spectrum.tex}
+  \caption{The basis of the two-quadric deformation module, arranged by monomial weight in the frame $w_i=1$. Each listed vector represents one class in the quotient. Its associated coefficient has dimension $2-g$ when the representative has weight $g$, as derived below.}
+  \label{GE-IX-B-7-fig-module}
+\end{figure}
+
+A scalar ring can give the right total and still give the wrong answer. The ideal generated by $I$ and the Jacobian minors describes the rank-drop scheme on $X_0$. For these quadrics its minors kill mixed monomials, and $f_1,f_2$ impose two scalar square relations. Cubics then vanish just as in \eqref{GE-IX-B-7-truncation}, but there is only one constant and there are three independent squares. Its graded count is
+\begin{equation}\label{GE-IX-B-7-scalar-grades}
+  \operatorname{Hilb}_{R/(I,\,\Delta_{ij})}(t)=1+5t+3t^2,
+  \qquad \operatorname{Hilb}_{T^1}(t)=2+5t+2t^2 .
+\end{equation}
+Both totals are nine. Only the vector module distinguishes the two constant equation shifts. The scalar ring is useful for studying where rank drops; its graded basis does not parametrize the family in \eqref{GE-IX-B-7-miniversal}.
+
+The dimension $\tau=\dim_{\mathbb C}T^1$ is the Tjurina number. The Milnor number $\mu$ is instead the rank of the middle homology of a smooth local Milnor fiber. They agree for the positive-dimensional quasihomogeneous isolated complete intersections considered here. Thus $\mu=\tau=9$ for the two quadrics. One can obtain the same topological count without finding a deformation basis. For this weighted threefold, the Euler characteristic of the Milnor fiber $\mathcal F$ is given by the coefficient formula
+\begin{equation}\label{GE-IX-B-7-milnor}
+  \chi(\mathcal F)=\frac{d_1d_2}{\prod_i w_i}
+       [t^3]\frac{\prod_i(1+w_i t)}{(1+d_1 t)(1+d_2 t)}
+       =4(10-40+60-32)=-8
+\end{equation}
+
+
+at $w_i=1$, $d_1=d_2=2$. Here $[t^3]$ means the coefficient of $t^3$ about $t=0$. The local Milnor fiber has the homotopy type of a bouquet of three-spheres, so $\chi(\mathcal F)=1-\mu$. This recovers $\mu=9$ as a homology rank. It counts possible topological charge directions, not stable wrapped particles.
+
+To repeat the independent Euler calculation, expand numerator and denominator separately to the needed order. Only the cubic coefficient matters:
+\begin{equation}\label{GE-IX-B-7-euler-series-expanded}
+ \begin{aligned}
+ (1+t)^5&=1+5t+10t^2+10t^3+O(t^4),\\
+ (1+2t)^{-2}&=1-4t+12t^2-32t^3+O(t^4),\\
+ [t^3]\frac{(1+t)^5}{(1+2t)^2}
+     &=10-4\cdot10+12\cdot5-32=-2.
+ \end{aligned}
+\end{equation}
+Multiplication by four gives $\chi=-8$. For a bouquet of $\mu$ three-spheres the single connected component contributes $1$ to Euler characteristic and each three-sphere contributes $-1$, giving $1-\mu$. The two calculations count different objects before the weighted-ICIS theorem relates them. The agreement is a check of the length, while the explicit module remains necessary to recover the grading and the equation slots.
+
+
+\section{The residue sets the physical scale}
+
+A geometric weight tells us how a deformation scales relative to the defining equations. How do we turn that weight into a mass dimension? In the direct IIB construction, the scale comes from periods of a holomorphic three-form. With two equations the residue must remove both normal directions.
+
+Fix a smooth fiber $X_{\boldsymbol\lambda}$ of $F=(F_1,F_2)^T$. The differentials in this section are taken in the ambient coordinates with the coefficients fixed on that fiber. Suppose $\Delta_{ij}=\det\bigl(\partial(F_1,F_2)/\partial(x_i,x_j)\bigr)$ is nonzero for $i<j$. The complementary coordinates $x_k,x_l,x_m$ in increasing order are local coordinates along the fiber. In the ambient order $dx_1\wedge\cdots\wedge dx_5$, the ordered residue is represented by
+\begin{equation}\label{GE-IX-B-7-residue-chart}
+  \Omega_{ij}=(-1)^{i+j-3}
+  \frac{dx_k\wedge dx_l\wedge dx_m}{\Delta_{ij}}
+  \bigg|_{X_{\boldsymbol\lambda}} .
+\end{equation}
+To derive the formula, wedge the complementary differentials with $d_x F_1\wedge d_x F_2$. The only surviving term of the latter is $\Delta_{ij}dx_i\wedge dx_j$. Bringing $(i,j,k,l,m)$ back to the ambient order gives the displayed sign. For the ambient representative $\widetilde\Omega_{ij}$ this gives
+\begin{equation}\label{GE-IX-B-7-residue-wedge}
+  d_x F_1\wedge d_x F_2\wedge\widetilde\Omega_{ij}
+      =dx_1\wedge\cdots\wedge dx_5.
+\end{equation}
+The condition fixes the restriction of $\widetilde\Omega_{ij}$ to the tangent space. Indeed, choose ordered normal vectors $N_a$ with $d_x F_b(N_a)=\delta_{ba}$. Evaluating \eqref{GE-IX-B-7-residue-wedge} on those two normals and three tangent vectors leaves the desired evaluation of $\Omega$. Changing a normal lift by a tangent vector adds a volume evaluation with four tangent vectors in a three-dimensional space, which vanishes. This is why different chart formulas describe the same form on the fiber even though their ambient representatives differ.
+
+On the quadratic fiber $f(p)=(6,15)^T$ considered earlier, a tangent frame at $p$ is
+\begin{equation}\label{GE-IX-B-7-frame}
+  T_1=(2,-4,1,0,0)^T,\qquad
+  T_2=(0,0,0,1,0)^T,\qquad T_3=(0,0,0,0,1)^T .
+\end{equation}
+The first Jacobian row gives $4-8+4=0$ on $T_1$ and the second gives $4-16+12=0$. The last two vectors are tangent because $x_4=x_5=0$ at $p$. On charts $(1,2)$, $(1,3)$ and $(2,3)$ the minors are $4,16,8$. Evaluating the signed complementary differentials on the frame gives $1,4,2$, respectively. Thus
+\begin{equation}\label{GE-IX-B-7-residue-overlap}
+  \Omega(T_1,T_2,T_3)=\frac14=\frac4{16}=\frac28 .
+\end{equation}
+
+The signs in the chart formula can be checked directly on this frame. In chart $(1,3)$ the complement is $(2,4,5)$ and $(-1)^{1+3-3}=-1$. The restriction of $dx_2\wedge dx_4\wedge dx_5$ evaluates to $-4$ on $(T_1,T_2,T_3)$. Thus its signed value is $4$. In chart $(2,3)$ the complement is $(1,4,5)$, the sign is positive and the numerator evaluates to $2$. The three chart calculations are
+\begin{equation}\label{GE-IX-B-7-chart-table-expanded}
+ \begin{array}{c|ccc}
+ (i,j)&(1,2)&(1,3)&(2,3)\\ \hline
+ (-1)^{i+j-3}&+1&-1&+1\\
+ (dx_k\wedge dx_l\wedge dx_m)(T_1,T_2,T_3)&1&-4&2\\
+ \Delta_{ij}(p)&4&16&8
+ \end{array}
+\end{equation}
+The entries differ because each chart solves for a different pair of normal coordinates. Their ratios agree because the resulting form is evaluated on the same tangent vectors. In particular, comparing numerator coefficients alone would not compare the same residue. The nonzero minor is part of the chart, not an optional multiplicative constant.
+
+
+Now change the equations to $F'=BF$. Their conormal wedge is multiplied by $\det B$, so their ordered residue becomes
+\begin{equation}\label{GE-IX-B-7-residue-change}
+  \Omega'=\frac{\Omega}{\det B}.
+\end{equation}
+In the determinant-seven frame of \eqref{GE-IX-B-7-transport} this gives $1/28$ on the same tangent frame. Swapping the equations instead reverses the sign. These are changes of the representative three-form, not changes of the fiber. An independently fixed physical normalization would compensate the common factor.
+
+We now let the coefficients vary again. Write the weight of $x_i$ as $w_i$, the weight of equation $F_j$ as $d_j$, and the monomial weight of a representative $p_\alpha e_j$ as $Q_\alpha$. For its term to scale with $F_j$, its coefficient must carry weight $d_j-Q_\alpha$. Under the combined action,
+\begin{equation}\label{GE-IX-B-7-combined}
+  x_i\longmapsto t^{w_i}x_i,\qquad
+  \lambda_\alpha\longmapsto t^{d_j-Q_\alpha}\lambda_\alpha,
+  \qquad F_j\longmapsto t^{d_j}F_j .
+\end{equation}
+A coefficient that is held fixed at a generic nonzero value with nonzero weight breaks coordinate scaling on that fiber. A weight-zero coefficient is different: if only such coefficients are nonzero, the equations remain homogeneous with the coefficients held fixed.
+
+Under the combined action, each relative differential $d_x F_j$ scales with its equation. In \eqref{GE-IX-B-7-residue-wedge} the volume form contributes $\sum_i w_i$ and the two conormals contribute $d_1+d_2$. The weight left for the residue is
+\begin{equation}\label{GE-IX-B-7-weight}
+   Q_\Omega=\sum_i w_i-d_1-d_2 .
+\end{equation}
+For the two quadrics this is $5-2-2=1$. Using degree-one equations instead, with $w_i=1/2$, gives $Q_\Omega=1/2$. This common rescaling of all algebraic weights cannot change a ratio of weights.
+
+The next step uses the physical local limit. The proposed construction first sends the IIB string coupling to zero at fixed string length and then sends the string length $\ell_s$ to zero. The selected four-dimensional sector is assumed to survive this low-energy limit. The deformation calculation does not establish this decoupling. In that sector a D3-brane wrapped on a suitable three-cycle $\gamma$ has central charge proportional to the period of $\Omega$. For a BPS particle the mass is the modulus of its central charge. Thus we assign the period mass dimension one:
+\begin{equation}\label{GE-IX-B-7-period}
+  Z_\gamma\ \propto\ \int_\gamma\Omega,\qquad
+  [Z_\gamma]=1,\qquad [\Omega]=1 .
+\end{equation}
+When the scaling transports both fiber and cycle, the period scales with the form. We can therefore divide geometric weights by the positive residue weight to obtain
+\begin{equation}\label{GE-IX-B-7-coefficient-dimension}
+  [\lambda_\alpha]=\frac{d_j-Q_\alpha}{Q_\Omega}.
+\end{equation}
+
+It is helpful to perform this conversion with a coefficient already present in the equations. Take the term $M_2x_2$ in $F_2$ of the quadratic family. In the integer-weight frame it must transform as a quadratic term, so
+\begin{equation}\label{GE-IX-B-7-mass-scaling-expanded}
+ x_2\longmapsto t x_2,\qquad
+ M_2\longmapsto tM_2,\qquad
+ M_2x_2\longmapsto t^2M_2x_2,
+ \qquad \Omega\longmapsto t\Omega.
+\end{equation}
+The period and $M_2$ therefore scale by the same power, giving $[M_2]=1$. For a constant $U_2$, no coordinate factor supplies any of the equation weight, and $U_2\mapsto t^2U_2$, giving dimension two. For $K_4x_4^2$ the monomial already supplies the full weight, so $K_4$ has dimension zero.
+
+The degree-one frame gives exactly the same conclusion without assigning the coordinates unit weight. There the two equation weights are one, each coordinate has weight $1/2$, and the residue has weight $1/2$. Thus
+\begin{equation}\label{GE-IX-B-7-frame-ratios-expanded}
+ [U_2]=\frac{1}{1/2}=2,\qquad
+ [M_2]=\frac{1-1/2}{1/2}=1,\qquad
+ [K_4]=\frac{1-1}{1/2}=0.
+\end{equation}
+Equation weight one is a convenient algebraic convention; it is not a declaration that every coefficient has mass dimension one. The residue fixes the conversion because a transported period is the physical quantity whose mass dimension is prescribed. Multiplying $\Omega$ by a fixed nonzero constant rescales both its pointwise evaluations and its periods, while leaving these scaling ratios unchanged. The value $1/4$ computed above is its evaluation on the tangent frame $(T_1,T_2,T_3)$, rather than a cycle integral. Changing equation generators and changing units of mass are correspondingly distinct operations.
+
+There are also two uses of scaling in these formulas. On the total family, $x$ and the coefficients transform together, sending one fiber to another. On a fixed fiber with $M_2\ne0$, coordinate scaling alone changes the relative coefficient of $M_2x_2$ and the quadrics. Only in the homogeneous slice with all positive-weight coefficients set to zero does this scaling act with those coefficients held fixed. Keeping these operations distinct makes the dimension calculation meaningful even when an individual smooth deformed fiber has no scaling symmetry.
+
+
+The rule sets dimensions. It does not fix an overall period prefactor or guarantee that a stable BPS particle exists on every cycle.
+
+\section{Vacuum parameters, masses, and couplings}
+
+Which coefficients label a vacuum of the four-dimensional theory, and which change the theory? In the IIB parameter dictionary, a coefficient of dimension greater than one is a local Coulomb-branch expectation value, with the same dimension as its Coulomb operator. A dimension-one coefficient is a mass. To understand the remaining positive dimensions, recall the chiral deformation of the action. The four supercharges in its top component contribute two units of mass dimension, while the spacetime measure contributes minus four:
+\begin{equation}\label{GE-IX-B-7-pairing}
+  \delta S=\lambda\int d^4x\,\widetilde Q^4\mathcal O
+             +\text{complex conjugate},
+  \qquad
+  [\lambda]+[\mathcal O]+2-4=0 .
+\end{equation}
+Here $\mathcal O$ is the Coulomb chiral operator and $\widetilde Q^4\mathcal O$ denotes its chiral top component. When $1<[\mathcal O]<2$, the coefficient has $0<[\lambda]<1$ and is a relevant coupling. For example, a dimension-$3/2$ operator has a dimension-$7/2$ top component, so its coupling has dimension $1/2$. The cubic example below realizes this pairing. A dimension-two operator allows a dimensionless coefficient in this counting; the argument does not prove that a dimensionless direction is exactly marginal. Negative coefficient dimensions label formal irrelevant directions of the geometric family. They do not specify independent ultraviolet-complete deformations.
+
+In the quadratic example $d_j=2$ and $Q_\Omega=1$. The three grades in Figure~\ref{GE-IX-B-7-fig-module} now acquire their physical dimensions:
+\begin{equation}\label{GE-IX-B-7-quad-dimensions}
+  [U_a]=\frac{2-0}{1}=2,\qquad
+  [M_i]=\frac{2-1}{1}=1,\qquad
+  [K_4]=[K_5]=\frac{2-2}{1}=0 .
+\end{equation}
+For example, the shift $U_2$ and the coefficient $K_4$ both change the second equation. Their weights differ because $U_2$ multiplies a constant and $K_4$ multiplies a square. Setting the normalization by the residue rather than by the equation alone makes this difference a difference in physical role. Counting directions yields
+\begin{equation}\label{GE-IX-B-7-quad-spectrum}
+  \begin{gathered}
+  r=2,\qquad \{\Delta_{\rm Coulomb}\}=\{2,2\},\\
+  \#\{\text{mass coordinates}\}=5,\qquad
+  \#\{\text{dimensionless coefficients}\}=2 .
+  \end{gathered}
+\end{equation}
+The rank $r$ is the dimension of the Coulomb branch, not the dimension nine of the whole deformation base. The five coefficients $M_i$ provide mass coordinates in this local description; the module does not identify them with a preferred basis of the flavor Cartan. Likewise the dimension pairing does not select a preferred pairing of the two $U$ coefficients with the two $K$ coefficients.
+
+We can see what the dimensionless coefficients do directly in the equations. Set all $U_a$ and $M_i$ to zero and vary $K_4,K_5$. Then $F_1=f_1$ and the slopes of $F_2$ are
+\begin{equation}\label{GE-IX-B-7-slope-shift}
+  (1,2,3,4,5)\longmapsto (1,2,3,4+K_4,5+K_5).
+\end{equation}
+The equations remain quadratic, and sufficiently small changes leave the slopes distinct. The rank calculation in \eqref{GE-IX-B-7-minor} then proves that the central singularity remains isolated. This explains geometrically why this slice has a fixed-coefficient scaling symmetry. It does not by itself determine a quantum conformal manifold.
+
+\section{Following a mass deformation}
+
+What does one of the five mass coefficients actually do to the two-equation geometry? We can answer this without changing the underlying example. Turn on $M=M_5$, retain the two Coulomb coordinates $U=U_1$ and $V=U_2$, and set the other masses and the two dimensionless coefficients to zero. With $y=x_5$, the resulting slice of \eqref{GE-IX-B-7-miniversal} is
+\begin{equation}\label{GE-IX-B-7-mass-pair-r2}
+ \begin{aligned}
+ F_1&=\sum_{i=1}^4x_i^2+y^2+U,\\
+ F_2&=\sum_{i=1}^4i x_i^2+5y^2+My+V.
+ \end{aligned}
+\end{equation}
+The coefficient $M$ has mass dimension one. We will fix a nonzero value of $M$ and study which choices of the vacuum coordinates leave a singular fiber. This is a deformation of the original pair, rather than a replacement of one exponent by another.
+
+The fifth quadratic terms have the same ratio in both equations. Subtracting five times the first equation from the second removes them. To keep the remaining terms visible, define
+\begin{equation}\label{GE-IX-B-7-mass-ab-r2}
+ a_i=i-5,\qquad A=\sum_{i=1}^4x_i^2,\qquad
+ B=\sum_{i=1}^4a_i x_i^2,\qquad C=V-5U.
+\end{equation}
+The ordered change $(F_1,F_2)\mapsto(F_1,G)$ has determinant one and gives
+\begin{equation}\label{GE-IX-B-7-mass-eliminate-r2}
+ G=F_2-5F_1=My+B+C,
+ \qquad y=-\frac{B+C}{M}.
+\end{equation}
+For $M\ne0$ this solves for an actual ambient coordinate. Substitution in $F_1$ gives a hypersurface in four coordinates,
+\begin{equation}\label{GE-IX-B-7-mass-h-r2}
+ H(x;U,C,M)=A+\frac{(B+C)^2}{M^2}+U=0,
+ \qquad \operatorname{Res}_{y}(F_1,F_2)=M^2H.
+\end{equation}
+Projection to $x_1,\ldots,x_4$ and the graph in \eqref{GE-IX-B-7-mass-eliminate-r2} are inverse maps of these fibers. The hypersurface retains the full geometry of this fixed-mass slice. It also retains the vacuum parameters in both its quadratic and constant coefficients. The chart contains inverse powers of $M$ and therefore does not extend to the original $M=0$ singularity.
+
+The inverse powers are compatible with the ultraviolet dimensions already assigned. Each $x_i$ has dimension one, $B,C,U$ have dimension two, and every term of $H$ has dimension two. One can keep the singular points inside an arbitrarily small representative of the original germ by taking
+\begin{equation}\label{GE-IX-B-7-mass-small-r2}
+ x_i=M\xi_i,\qquad y=M\eta,\qquad
+ U=M^2u,\qquad C=M^2c.
+\end{equation}
+At bounded $\xi_i,\eta,u,c$, all five coordinates approach the original origin as $M\to0$. We use these ratios to locate the nearby fibers; this observation does not make the elimination chart regular at $M=0$.
+
+Elimination also explains how the two-component deformation module becomes a scalar one on this slice. Use $g=G$ as the fifth ambient coordinate. The first equation then reads
+\begin{equation}\label{GE-IX-B-7-mass-g-chart-r2}
+ F_1=H-\frac{2(B+C)}{M^2}g+\frac{g^2}{M^2},
+ \qquad G=g.
+\end{equation}
+An original infinitesimal perturbation $v=(v_1,v_2)^T$ becomes $(v_1,v_2-5v_1)^T$ in this equation basis. Write $w_2=v_2-5v_1$ and evaluate the perturbations on the unperturbed graph. The perturbed second equation sets $g=-\epsilon w_2+O(\epsilon^2)$, so the first becomes
+\begin{equation}\label{GE-IX-B-7-mass-module-map-r2}
+ F_1+\epsilon v_1
+ =H+\epsilon\left(v_1+\frac{2(B+C)}{M^2}(v_2-5v_1)\right)
+       +O(\epsilon^2).
+\end{equation}
+Thus the remaining scalar normal direction is the displayed combination of both slots. A perturbation of the first equation survives even when the second original slot is zero. Conversely, after the coordinate $g$ and its equation have been removed, scalar coordinate changes add derivatives of $H$. The local deformation quotient is therefore the hypersurface quotient by $H$ and its derivatives. It is obtained by this elimination, not by retaining just one slot of the old module.
+
+We can now find every singular fiber in the $(U,C)$ plane at fixed $M$. Differentiating the actual hypersurface gives
+\begin{equation}\label{GE-IX-B-7-mass-critical-r2}
+ H_i=2x_i\left(1+\frac{2a_i(B+C)}{M^2}\right),
+ \qquad i=1,\ldots,4.
+\end{equation}
+If two coordinates $x_i,x_j$ were nonzero at a critical point, the parentheses would require $a_i=a_j$. The four slopes are distinct. Every critical point therefore lies either at the origin of the $x$ chart or on a single $x_i$ axis. This exhausts the possibilities, rather than selecting a few particularly symmetric critical points.
+
+At $x=0$ the remaining equation and its original-coordinate location are
+\begin{equation}\label{GE-IX-B-7-mass-d0-r2}
+ D_0=M^2U+C^2=0,
+ \qquad (x_1,x_2,x_3,x_4,y)=(0,0,0,0,-C/M).
+\end{equation}
+This point is the original ambient origin only when $C=0$. Its Hessian in the four-variable chart is diagonal, with entries $2(1+2a_i C/M^2)$. When none vanishes the local quadratic form is nondegenerate, so the singularity is an ordinary node.
+
+For $x_i\ne0$, \eqref{GE-IX-B-7-mass-critical-r2} first fixes $B+C=-M^2/(2a_i)$. Imposing $H=0$ then gives
+\begin{equation}\label{GE-IX-B-7-mass-di-r2}
+ \begin{gathered}
+ D_i=a_i^2U-a_i C-\frac{M^2}{4}=0,\\
+ x_i^2=-U-\frac{M^2}{4a_i^2},\qquad
+ x_{j\ne i}=0,\qquad y=\frac{M}{2a_i}.
+ \end{gathered}
+\end{equation}
+If the displayed square is nonzero there are two distinct points over $\mathbb C$. At either point the axial and transverse Hessian entries are
+\begin{equation}\label{GE-IX-B-7-mass-node-hessian-r2}
+ H_{ii}=\frac{8a_i^2x_i^2}{M^2},\qquad
+ H_{jj}=2\left(1-\frac{a_j}{a_i}\right)\quad(j\ne i),
+ \qquad H_{jk}=0\quad(j\ne k).
+\end{equation}
+All four diagonal entries are nonzero. The generic fiber on $D_i$ therefore has two ordinary nodes. This count concerns singular points of that fiber, rather than stable particles in the associated four-dimensional theory.
+
+There is a direct check in the original pair. Its minors are
+\begin{equation}\label{GE-IX-B-7-mass-original-minors-r2}
+ \Delta_{ij}=4(j-i)x_ix_j,\qquad
+ \Delta_{i5}=2x_i(M-2a_i y),\qquad i,j\leq4.
+\end{equation}
+The first minors again exclude two nonzero $x$ coordinates, and the second give $y=M/(2a_i)$ on the nonzero-axis branch. On that nonzero-axis branch, a finite multiplier $dF_2=\lambda dF_1$ gives the same result, with $\lambda=i$. One must separate the original origin: there $dF_1=0$ and $dF_2=M\,dy$, so the rank is one although no finite $\lambda$ exists. It belongs to the fiber at $U=V=0$ and is already included by \eqref{GE-IX-B-7-mass-d0-r2}. The minors and the hypersurface gradient both cover this exception.
+
+The reduced discriminant of this fixed-mass slice is consequently the union $D_0\cup D_1\cup\cdots\cup D_4$. In the dimensionless variables of \eqref{GE-IX-B-7-mass-small-r2}, its components take a useful form,
+\begin{equation}\label{GE-IX-B-7-mass-tangents-r2}
+ D_0:\quad u=-c^2,\qquad
+ D_i:\quad u=\frac{c}{a_i}+\frac{1}{4a_i^2},\qquad
+ (c_i^*,u_i^*)=\left(-\frac{1}{2a_i},-\frac{1}{4a_i^2}\right).
+\end{equation}
+Each line is tangent to the parabola at the displayed point. These are precisely the points where the axis square in \eqref{GE-IX-B-7-mass-di-r2} vanishes and the two axis nodes meet the $x$-origin node. Figure~\ref{GE-IX-B-7-fig-mass-r2} displays this collision in a real slice. Intersections of two distinct lines instead give two node pairs; their $D_0$ value is $M^4(a_i-a_j)^2/(16a_i^2a_j^2)\ne0$. The description determines the reduced set of singular fibers. It assigns no discriminant scheme multiplicities.
+
+\begin{figure}[H]
+ \centering
+ \input{chapter-XII.7/figures/mass_discriminant.tex}
+ \caption{A real slice of the reduced discriminant at fixed nonzero $M$. The solid parabola is the component with a node at $x=0$; the dashed tangent lines are the four components with a pair of axis nodes. A black point labels the tangency associated with that index $i$, where the three nodes coalesce into the quartic local singularity derived below. The equations define complex curves; the drawing shows only their real plane and this restricted mass slice.}
+ \label{GE-IX-B-7-fig-mass-r2}
+\end{figure}
+
+\section{The residue near a selected node}
+
+The eliminated equation still controls the normalization of the three-form. How does the original ordered residue compare with the hypersurface residue, and which small parameter does a local period measure? Fix $M\ne0$ throughout. Define $\Omega_H$ with the same normal-first convention used earlier,
+\begin{equation}\label{GE-IX-B-7-mass-residue-convention-r2}
+ dH\wedge\Omega_H=dx_1\wedge\cdots\wedge dx_4,
+ \qquad
+ dF_1\wedge dG\wedge\Omega=dx_1\wedge\cdots\wedge dx_4\wedge dy.
+\end{equation}
+The second equality retains $\Omega$ because the equation change to $(F_1,G)$ has determinant one. In coordinates $(x,g)$, the ambient volume is $M^{-1}d^4x\wedge dg$, while $dF_1\wedge dg=dH\wedge dg$ on $g=0$. Moving $dg$ past the three-form gives
+\begin{equation}\label{GE-IX-B-7-mass-residue-sign-r2}
+ dH\wedge dg\wedge\Omega_H=-d^4x\wedge dg,
+ \qquad \boxed{\ \Omega=-\frac1M\Omega_H\ }.
+\end{equation}
+The sign follows from the equation and ambient orders. The factor $1/M$ is the Jacobian for removing $y$. Neither is supplied merely by recognizing the resulting hypersurface.
+
+The coordinate charts give an independent way to recover both factors. Substituting the graph into \eqref{GE-IX-B-7-mass-original-minors-r2} gives
+\begin{equation}\label{GE-IX-B-7-mass-residue-chart-r2}
+ \begin{aligned}
+ \left.\Delta_{i5}\right|_{G=0}&=M H_i,\\
+ \Omega&=\frac{(-1)^i\,dx_1\wedge\cdots\widehat{dx_i}\cdots\wedge dx_4}{M H_i},\\
+ \Omega_H&=\frac{(-1)^{i-1}\,dx_1\wedge\cdots\widehat{dx_i}\cdots\wedge dx_4}{H_i}.
+ \end{aligned}
+\end{equation}
+These formulas are used only where the denominator is nonzero. They agree with the wedge calculation on every such chart. A reversal of the solved sign of $y$ would satisfy the even equation $F_1$ but fail $G=0$; a missing factor $1/M$ would instead preserve the zero set and change its periods. The graph and residue are separate parts of the construction.
+
+Choose the node at $U=C=0$ and approach it through the smoothing path $C=0$. Write
+\begin{equation}\label{GE-IX-B-7-mass-node-units-r2}
+ \begin{gathered}
+ x_i=\sqrt M\,q_i,\qquad U=M\varepsilon,\qquad
+ B(q)=\sum_{i=1}^4a_iq_i^2,\\
+ h=\frac HM=\sum_{i=1}^4q_i^2+\frac{B(q)^2}{M}+\varepsilon.
+ \end{gathered}
+\end{equation}
+A branch of $\sqrt M$ is chosen locally for this fixed nonzero mass. Since $d^4x=M^2d^4q$ and $dH=M\,dh$ along a fixed fiber, \eqref{GE-IX-B-7-mass-residue-sign-r2} becomes
+\begin{equation}\label{GE-IX-B-7-mass-node-form-r2}
+ \Omega=-\operatorname{Res}_{h=0}\frac{d^4q}{h}.
+\end{equation}
+The two factors of $M$ in the coordinate volume cancel the equation factor and the elimination Jacobian. The resulting coefficient $\varepsilon=U/M$ has ultraviolet mass dimension one, while $q_i$ has dimension $1/2$. These statements retain $[U]=2$ and $[M]=1$; they do not change the ultraviolet assignment of $U$.
+
+There is an explicit compact cycle on which to measure this scale. Take $M>0$, set $\varepsilon=-t$ with $t>0$, and assume $t/M\ll1$. The real locus
+\begin{equation}\label{GE-IX-B-7-mass-node-sphere-r2}
+ \sum q_i^2+\frac{B(q)^2}{M}=t,
+ \qquad
+ q_i=\sqrt t\,w_i,
+ \qquad
+ \sum w_i^2+\frac tM B(w)^2=1
+\end{equation}
+is a smooth deformation of a three-sphere. Along each real radial direction its left side is strictly increasing with the radius. The cycle shrinks to the node as $t\to0$, and the quartic term is a controlled correction to its shape. Under this substitution the residue contributes an overall factor $t$, since its four coordinate differentials give $t^2$ and the equation gives $t$.
+
+To find the leading coefficient, first set the quartic correction to zero. For the homogeneous node $h_0=\sum q_i^2-t$, let $E=\sum q_i\partial_{q_i}$ be the radial vector and let $d^4q$ be the oriented Euclidean volume form. On the sphere, $dh_0(E)=2t$, so its residue and integral are
+\begin{equation}\label{GE-IX-B-7-mass-node-integral-r2}
+ \Omega_{h_0}=\frac{\iota_E d^4q}{2t},\qquad
+ \int_{S^3_{\sqrt t}}\Omega_{h_0}
+ =\frac{\operatorname{Area}(S^3_{\sqrt t})}{2\sqrt t}
+ =\pi^2t.
+\end{equation}
+The orientation is the boundary orientation with the outward radial normal first. The factor $2\sqrt t$ in the denominator is the radial derivative of $h_0$. The sign for the original complete intersection is the minus sign in \eqref{GE-IX-B-7-mass-node-form-r2}.
+
+The correction is regular in the small ratio $\kappa=t/M$. Indeed, write $w=rn$ with $n\in S^3$ and put $b=B(n)$. The level equation and positive radial solution are
+\begin{equation}\label{GE-IX-B-7-mass-node-radial-r2}
+ \begin{gathered}
+ r^2+\kappa b^2r^4=1,\qquad
+ r^2=\frac{2}{1+\sqrt{1+4\kappa b^2}},\\
+ \frac{r^3}{\partial_r(r^2+\kappa b^2r^4)}
+ =\frac{r^2}{2+4\kappa b^2r^2}=\frac12+O(\kappa).
+ \end{gathered}
+\end{equation}
+The expansion is uniform on the compact unit sphere for sufficiently small positive $\kappa$. If $\Gamma_t$ is the deformed real vanishing cycle with the same outward orientation, the original form therefore has the period
+\begin{equation}\label{GE-IX-B-7-mass-node-period-r2}
+ \Pi(t)=\int_{\Gamma_t}\Omega
+       =-\pi^2t\left[1+O\!\left(\frac tM\right)\right].
+\end{equation}
+This is a local period with a stated residue normalization. Under the IIB premise of \eqref{GE-IX-B-7-period}, it is proportional to a central charge, with the same unspecified overall physical prefactor as before. The calculation shows which small scale a shrinking cycle measures. It does not infer a stable particle on every cycle or identify the complete infrared theory of the mass-deformed rank-two construction.
+
+\section{Tuning the quartic local singularity}
+
+At a tangency in Figure~\ref{GE-IX-B-7-fig-mass-r2}, two axis nodes meet the node at $x=0$. What singularity replaces them? The tuned coordinates for index $i$ are
+\begin{equation}\label{GE-IX-B-7-quartic-point-r2}
+ U_i^*=-\frac{M^2}{4a_i^2},\qquad
+ C_i^*=-\frac{M^2}{2a_i},\qquad
+ V_i^*=C_i^*+5U_i^*,\qquad
+ y_i^*=\frac{M}{2a_i}.
+\end{equation}
+There is one vanishing Hessian entry, in the $x_i$ direction. To determine the singularity one must retain the first nonzero term in that direction. Set $z=x_i$ for this original, unrescaled axial coordinate. At the tuned values, the actual polynomial is
+\begin{equation}\label{GE-IX-B-7-quartic-tuned-r2}
+ H_*=\sum_{j\ne i}\left(1-\frac{a_j}{a_i}\right)x_j^2
+       +\frac{1}{M^2}\left(a_i z^2+\sum_{j\ne i}a_jx_j^2\right)^2.
+\end{equation}
+Its restriction to the axis is $a_i^2z^4/M^2$, which is nonzero for fixed $M$. The transverse quadratic coefficients are nonzero because the slopes are distinct. Thus the collision has retained a quartic axial term rather than another ordinary node.
+
+We can remove the mixed terms by constructing analytic coordinates. Order the three indices different from $i$ increasingly and assign each mixed square to its earlier index. Define
+\begin{equation}\label{GE-IX-B-7-quartic-square-extraction-r2}
+ \begin{aligned}
+ P_j={}&1-\frac{a_j}{a_i}
+       +\frac{2a_i a_jz^2+a_j^2x_j^2
+           +2a_j\!\sum_{\substack{k>j\\k\ne i}}a_kx_k^2}{M^2},\\
+ H_*={}&\frac{a_i^2z^4}{M^2}+\sum_{j\ne i}x_j^2P_j,
+ \qquad Z_j=x_j\sqrt{P_j}.
+ \end{aligned}
+\end{equation}
+Every $P_j(0)=1-a_j/a_i$ is nonzero. Choose analytic square roots in a neighborhood of the selected point. The derivative of $(x_{j\ne i},z)\mapsto(Z_j,z)$ there is diagonal, with entries $\sqrt{1-a_j/a_i}$ and $1$. It is invertible, so these are genuine local analytic coordinates. In them the polynomial is exactly three squares plus $a_i^2z^4/M^2$. No global polynomial coordinate change is required.
+
+Follow one endpoint in detail. For $i=4$ we have $a_4=-1$ and
+\begin{equation}\label{GE-IX-B-7-quartic-four-r2}
+ (U^*,C^*,V^*)=\left(-\frac{M^2}{4},\frac{M^2}{2},-\frac{3M^2}{4}\right),
+ \qquad H_*=-3x_1^2-2x_2^2-x_3^2+\frac{B^2}{M^2}.
+\end{equation}
+The transverse coefficients are $-3,-2,-1$, while the coefficient of $z^4=x_4^4$ is $1/M^2$. With a fixed branch of $\sqrt M$, introduce a separately named canonical coordinate
+\begin{equation}\label{GE-IX-B-7-quartic-canonical-r2}
+ \zeta=\frac{z}{\sqrt M},\qquad
+ W=Z_1^2+Z_2^2+Z_3^2+\zeta^4.
+\end{equation}
+This is the $H_1$ hypersurface polynomial of the local IIB classification. Here the equivalence to it has been obtained from the original mass-deformed pair, including the transverse coordinate change. The local residue in these coordinates is its canonical residue multiplied by a nonvanishing analytic function. The constant term of that function is nonzero, so the leading homogeneous residue has the same scaling weight.
+
+The local deformation algebra is now especially small:
+\begin{equation}\label{GE-IX-B-7-quartic-jacobi-r2}
+ \frac{\mathbb C\{Z_1,Z_2,Z_3,\zeta\}}
+      {(\partial_{Z_1}W,\partial_{Z_2}W,\partial_{Z_3}W,\partial_\zeta W)}
+ \simeq\frac{\mathbb C\{\zeta\}}{(\zeta^3)},
+ \qquad \{1,\zeta,\zeta^2\}.
+\end{equation}
+This length three concerns the selected local germ. The original two-quadrics deformation module still has length nine. The mass deformation and choice of singular fiber have led us to a new local expansion point.
+
+Which original parameters supply the three new local directions? Restore one further original mass coefficient $N=M_4$, multiplying $z=x_4$ in $F_2$, and vary $U,C$ about the tuned values. It is useful first to keep a general axis $i$, with $N x_i$ in the second equation. Its exactly eliminated hypersurface is
+\begin{equation}\label{GE-IX-B-7-quartic-perturbed-r2}
+ H_{\delta}=A+
+  \frac{(B+C_i^*+\delta C+Nz)^2}{M^2}+U_i^*+\delta U.
+\end{equation}
+At first order in $\delta U,\delta C,N$, the effective scalar perturbation of \eqref{GE-IX-B-7-mass-module-map-r2} restricts to the axis as
+\begin{equation}\label{GE-IX-B-7-quartic-tangent-r2}
+ \begin{aligned}
+ \delta H\big|_{x_{j\ne i}=0}
+ &=\delta U+\frac{2}{M^2}
+       \left(a_i z^2-\frac{M^2}{2a_i}\right)(\delta C+Nz),\\
+ [\delta H]
+ &=\left(\delta U-\frac{\delta C}{a_i}\right)
+       -\frac{N}{a_i}z+\frac{2a_i\delta C}{M^2}z^2.
+ \end{aligned}
+\end{equation}
+The transverse variables vanish in the local quotient and the cubic term is a multiple of $z^3$, hence zero there. The square-root change leaves the axis fixed, so this restriction computes the same tangent classes as the analytic normal form. In the unrescaled basis $(1,z,z^2)$, the coefficient map has determinant
+\begin{equation}\label{GE-IX-B-7-quartic-map-rank-r2}
+ \det\frac{\partial(\lambda_0,\lambda_1,\lambda_2)}
+                 {\partial(\delta U,\delta C,N)}
+ =\det\begin{pmatrix}
+ 1&-1/a_i&0\\
+ 0&0&-1/a_i\\
+ 0&2a_i/M^2&0
+ \end{pmatrix}
+ =\frac{2}{M^2}\ne0.
+\end{equation}
+The original two constant directions and one original mass direction therefore cover all three local infinitesimal deformations. Setting $N=0$ would miss the odd direction. The even slice used to draw the discriminant was enough to reach the quartic singularity, but it was not its full local deformation family.
+
+For the selected $i=4$ example the unrescaled coefficients are $\lambda_0=\delta U+\delta C$, $\lambda_1=N$ and $\lambda_2=-2\delta C/M^2$. The canonical coordinate in \eqref{GE-IX-B-7-quartic-canonical-r2} changes them. Writing tildes for its coefficients gives
+\begin{equation}\label{GE-IX-B-7-quartic-canonical-coeff-r2}
+ \begin{aligned}
+ [\delta H]&=\widetilde\lambda_0+
+           \widetilde\lambda_1\zeta+\widetilde\lambda_2\zeta^2,\\
+ \widetilde\lambda_0&=\delta U+\delta C=\delta V-4\delta U,\\
+ \widetilde\lambda_1&=\sqrt M\,N,\qquad
+ \widetilde\lambda_2=-\frac{2\delta C}{M}
+             =-\frac{2(\delta V-5\delta U)}{M}.
+ \end{aligned}
+\end{equation}
+These are tangent coordinates at fixed nonzero $M$. At finite parameter displacement the squared expression in \eqref{GE-IX-B-7-quartic-perturbed-r2} contributes nonlinear shifts, including a constant $(\delta C)^2/M^2$. The displayed linear combinations must not be used as an exact finite-parameter discriminant equation.
+
+The remaining physical step applies the same local IIB period premise to this selected homogeneous limit. It assumes that the sector associated with the quartic singularity is retained in the appropriate local low-energy limit. The analytic coordinate reduction alone does not prove its decoupling from the rest of the original rank-two system. Under this premise, the degree-one weights and leading residue weight are
+\begin{equation}\label{GE-IX-B-7-quartic-local-weights-r2}
+ (q_{Z_1},q_{Z_2},q_{Z_3},q_\zeta)
+       =\left(\frac12,\frac12,\frac12,\frac14\right),\qquad
+ Q_{\Omega,\mathrm{local}}=\frac32+\frac14-1=\frac34.
+\end{equation}
+Requiring a local residue period to have mass dimension one gives
+\begin{equation}\label{GE-IX-B-7-quartic-local-roles-r2}
+ [\widetilde\lambda_0]_{\mathrm{local}}=\frac43,\qquad
+ [\widetilde\lambda_1]_{\mathrm{local}}=1,\qquad
+ [\widetilde\lambda_2]_{\mathrm{local}}=\frac23.
+\end{equation}
+Thus the constant class is the local Coulomb direction, the odd class is a mass direction, and the quadratic class is a relevant coupling. The Coulomb and coupling dimensions add to two. These are dimensions under the new homogeneous action about the tuned point, with $M$ fixed. They do not replace the original ultraviolet dimensions of $U,V,N$ or the factors of $M$ in \eqref{GE-IX-B-7-quartic-canonical-coeff-r2}.
+
+There is a useful independent distinction between a local Coulomb direction and a parameter at its boundary. For a threefold hypersurface with these weights, the sourced strict local normalizability criterion is
+\begin{equation}\label{GE-IX-B-7-quartic-normalizable-r2}
+ \widehat c=4-2\sum q_i=\frac12,\qquad
+ Q_{\phi}<\frac{\widehat c}{2}=\frac14,
+ \qquad Q_{1}=0,\quad Q_\zeta=\frac14,\quad Q_{\zeta^2}=\frac12.
+\end{equation}
+Only the constant representative satisfies the strict inequality. The odd representative lies exactly at the mass boundary; counting it as a normalizable Coulomb mode would give the wrong local rank. In this selected local description the two original Coulomb-coordinate variations supply both a Coulomb direction and a relevant coupling, while the restored original mass supplies the odd local mass direction. This is the physical use of the tangent map. It identifies the parameter roles of the local $H_1$ geometry under the stated IIB premise, without specifying the complete infrared decomposition, stable spectrum or flavor group of the original construction.
+
+\section{Changing one exponent}
+
+What changes when the fifth power in the pair is a cube? Write $y=x_5$. The first four variables still occur quadratically and $y$ occurs through $y^3$. The rank criterion still isolates the origin because the columns have the same distinct slopes. For the module calculation, choose the smallest common positive integer weights of this form:
+\begin{equation}\label{GE-IX-B-7-n3-weights}
+  (w_1,w_2,w_3,w_4,w_y)=(3,3,3,3,2),\qquad
+  (d_1,d_2)=(6,6),\qquad Q_\Omega=14-12=2 .
+\end{equation}
+The difference is in the derivative with respect to $y$. Up to nonzero scalar factors, the columns now give
+\begin{equation}\label{GE-IX-B-7-n3-relations}
+  x_i(e_1+i e_2)=0\quad(i\leq 4),\qquad
+  y^2(e_1+5e_2)=0 .
+\end{equation}
+For $i,j\leq4$ and $i\ne j$, the same subtraction used for the quadrics kills $x_i x_j$ in both components. Multiplying the $i$th relation by $y^2$ and the last by $x_i$ kills $x_i y^2$ in both components. But the $y$ column begins at $y^2$. It does not kill $x_i y$. The surviving representative $x_i y e_2$ has weight five, below the equation weight six, so no ideal relation can remove it. Similarly, $ye_1$ and $ye_2$ both survive in weight two.
+
+
+To transfer the quadratic calculation systematically, first list the monomial shapes left after column reduction. Distinct $x_i$ still cannot occur in the same surviving monomial. A monomial involving $x_i$ and $y$ can contain at most one $y$, since $x_i y^2$ vanishes. The derivative relation removes the first slot whenever $x_i$ occurs, but for pure powers of $y$ it starts only at $y^2$. Before imposing the defining ideal, the candidates therefore have the shapes
+\begin{equation}\label{GE-IX-B-7-n3-shapes-expanded}
+ \begin{gathered}
+ e_1,e_2,\quad ye_1,ye_2,\quad y^b e_2\ (b\geq2),\\
+ x_i^a e_2,\quad x_i^a y e_2\quad (a\geq1,\ 1\leq i\leq4).
+ \end{gathered}
+\end{equation}
+These are possible classes, not yet a basis. The ideal relations will remove most of the large powers. This intermediate list makes visible exactly what changed when the square became a cube: the derivative starts one power later, so one extra power of $y$ can accompany the $x_i$ terms, and the two slots at $y$ remain independent.
+
+For example, work at weight five, where the possible mixed terms are $x_i y e_1,x_i y e_2$. Multiplying the $i$th derivative relation by $y$ gives just one relation per $i$. For the specific vector $x_2y(e_1+e_2)$ it gives
+\begin{equation}\label{GE-IX-B-7-n3-mixed-example-expanded}
+ [x_2y(e_1+e_2)]=-2[x_2ye_2]+[x_2ye_2]
+                 =-[x_2ye_2].
+\end{equation}
+The defining equations have weight six, so they cannot supply a relation at weight five using holomorphic multipliers of nonnegative weight. The relation involving the $y$ derivative has weight four, but multiplication by $x_2$ raises it to weight seven, not five. Thus this reduction leaves a nonzero class. At weight seven the extra relation is available, and subtraction gives
+\begin{equation}\label{GE-IX-B-7-n3-mixed-kill-expanded}
+ \begin{aligned}
+ [x_2y^2(e_1+2e_2)]&=0,\\
+ [x_2y^2(e_1+5e_2)]&=0
+ \quad\Longrightarrow\quad 3[x_2y^2e_2]=0.
+ \end{aligned}
+\end{equation}
+Over $\mathbb C$ the factor three is invertible. Both slots of $x_2y^2$ vanish, while $x_2y$ survives. This is the step that would be lost if one merely reused the quadratic list of representatives.
+
+
+In weights six and eight the remaining relations can again be written with moment rows. Let $u_i=[x_i^2e_2]$ for $i\leq4$ and $u_5=[y^3e_2]$. These classes have weight six and their $y$ multiples have weight eight:
+\begin{equation}\label{GE-IX-B-7-n3-moments}
+    \sum_{i=1}^5 i^a u_i=0,\qquad
+    \sum_{i=1}^5 i^a y u_i=0,\qquad a=0,1,2 .
+\end{equation}
+The equation generators have weight six. Their only multipliers at weights six and eight are a constant and $y$, respectively. After the derivative relations have been imposed, there are therefore precisely the three moment rows in each of these grades, and the same Vandermonde minor as before leaves two classes in each. To see that the list stops, multiply the first moment row by $x_i$ or by $y^2$. The mixed monomials vanish and leave
+\begin{equation}\label{GE-IX-B-7-n3-cutoff}
+   x_i^3 e_2=0\quad(i\leq4),\qquad y^5e_2=0.
+\end{equation}
+The corresponding $e_1$ classes vanish by \eqref{GE-IX-B-7-n3-relations}.
+
+
+At weight six the moment matrix is identical to the quadratic matrix because it acts on the five terms $h_i$, not on their exponents separately. Its solution can therefore be reused, now with $u_5=[y^3e_2]$. For example,
+\begin{equation}\label{GE-IX-B-7-n3-square-example-expanded}
+ \begin{aligned}
+ [x_1^2e_1]&=-u_1=u_4+3u_5,\\
+ [x_3^2e_1+y^3e_2]&=-3u_3+u_5
+                         =9u_4+19u_5.
+ \end{aligned}
+\end{equation}
+Multiplication by $y$ gives the corresponding reduction at weight eight. This multiplication would not be legitimate as a new independent basis construction without checking the relations at the new grade. Here it works because the only equation multipliers of weight two are multiples of $y$, so the weight-eight ideal relations are exactly the $y$ multiples of the three moment rows. Their coefficients still have rank three.
+
+The cutoffs in \eqref{GE-IX-B-7-n3-cutoff} also give $x_i^3ye_2=0$ by multiplication by $y$. Combining them with the mixed relations reduces the intermediate list to the following possible surviving pure or singly mixed powers,
+\begin{equation}\label{GE-IX-B-7-n3-finite-shapes-expanded}
+ \begin{gathered}
+ x_i e_2,\ x_i y e_2,\ x_i^2 e_2,\ x_i^2y e_2,\\
+ y^2e_2,\ y^3e_2,\ y^4e_2,
+ \end{gathered}
+\end{equation}
+together with the two constants and two linear $y$ classes. The five weight-six powers reduce to two representatives, and so do the five weight-eight powers. All other shapes are killed by a mixed relation or the power cutoffs. This proves exhaustion rather than inferring it from a finite list of low grades.
+
+
+We can now count all grades and convert each one using $[\lambda]=(6-g)/2$. Table~\ref{GE-IX-B-7-tab-n3} gives the representatives so that the count and dimension can be read independently.
+\begin{table}[H]
+  \centering
+  \begin{tabular}{@{}clcc@{}}
+    \toprule
+    Weight $g$ & Representatives & Count & $[\lambda]$ \\
+    \midrule
+    $0$ & $e_1,e_2$ & $2$ & $3$ \\
+    \midrule
+    $2$ & $ye_1,ye_2$ & $2$ & $2$ \\
+    \midrule
+    $3$ & $x_i e_2$ for $i\leq4$ & $4$ & $3/2$ \\
+    \midrule
+    $4$ & $y^2 e_2$ & $1$ & $1$ \\
+    \midrule
+    $5$ & $x_i y e_2$ for $i\leq4$ & $4$ & $1/2$ \\
+    \midrule
+    $6$ & $x_4^2e_2,y^3e_2$ & $2$ & $0$ \\
+    \midrule
+    $8$ & $x_4^2ye_2,y^4e_2$ & $2$ & $-1$ \\
+    \bottomrule
+  \end{tabular}
+  \caption{The cubic example. The representative weight uses the integer frame in \eqref{GE-IX-B-7-n3-weights}. The last column uses the same period normalization as for the quadratic pair.}
+  \label{GE-IX-B-7-tab-n3}
+\end{table}
+The result is the weighted Hilbert polynomial and count
+\begin{equation}\label{GE-IX-B-7-n3-hilbert}
+  \operatorname{Hilb}_{T^1}(t)=2+2t^2+4t^3+t^4+4t^5+2t^6+2t^8,
+  \qquad \tau=\mu=17.
+\end{equation}
+For the topological calculation, the prefactor of \eqref{GE-IX-B-7-milnor} is $2/9$, and the numerator through third order has coefficients $1,14,78,216$. This gives
+\begin{equation}\label{GE-IX-B-7-n3-euler}
+  \chi(\mathcal F)=\frac29(216-12\cdot78+108\cdot14-864)=-16 .
+\end{equation}
+The Coulomb and mass assignments follow from the last column of Table~\ref{GE-IX-B-7-tab-n3}:
+\begin{equation}\label{GE-IX-B-7-n3-spectrum}
+  r=2+2+4=8,\qquad
+  \#\{\text{mass coordinates}\}=1,\qquad
+  \#\{[\lambda]=1/2\}=4 .
+\end{equation}
+In particular, the four $x_i y$ classes are relevant couplings, paired in dimension with the four Coulomb directions of dimension $3/2$. The single mass coordinate now comes from $y^2e_2$. This is why raising one exponent need not increase every type of parameter along with the total number of deformations.
+
+The conversion can also be checked directly in the cubic equations. Write $L_i$ for the coefficient of $x_i e_2$ and $H_i$ for the coefficient of $x_i y e_2$. The monomials have weights three and five, respectively. Keeping the equation at weight six requires
+\begin{equation}\label{GE-IX-B-7-n3-pair-transfer-expanded}
+ \operatorname{wt}(L_i)=6-3=3,\qquad
+ \operatorname{wt}(H_i)=6-5=1,\qquad
+ [L_i]=\frac32,\quad [H_i]=\frac12.
+\end{equation}
+Their dimensions add to two, as required by the chiral action deformation. The common variable label $i$ is useful for this calculation but does not fix a canonical physical pairing when several operators have the same dimension. Similarly, $ye_a$ has monomial weight two and coefficient dimension two, whereas $y^2e_2$ has weight four and coefficient dimension one. The latter is the mass direction. A monomial's ordinary polynomial degree would give the wrong answer because $x_i$ and $y$ now have different weights.
+
+For the highest representatives $x_4^2ye_2$ and $y^4e_2$, the monomial weight is eight. Their coefficient dimension is $(6-8)/2=-1$. These terms belong to the miniversal geometric family even though their coefficient dimensions are negative. The calculation retains them so that the deformation basis is complete. The physical role statement is narrower: they are formal irrelevant directions under the imported scaling dictionary, without an independent ultraviolet-complete deformation assigned to each one.
+
+
+A final comparison explains when the one-equation method really does return. Outside the source family $n\geq2$, replace the fifth square by a linear term in both equations. Now the first equation solves for $x_5$, and the second becomes
+\begin{equation}\label{GE-IX-B-7-node-control}
+   x_5=-\sum_{i=1}^4 x_i^2,\qquad
+   \sum_{i=1}^4(i-5)x_i^2=0.
+\end{equation}
+The remaining quadric is nondegenerate in four variables, hence equivalent over $\mathbb C$ to the ordinary node of Chapter~2. In the unreduced pair the fifth Jacobian column is $(1,5)^T$, so $e_1=-5e_2$. The other columns give $(i-5)x_i e_2=0$, leaving one constant class, as in the hypersurface calculation. Here a reduction to one equation is justified by actual elimination. For the original two quadrics at zero mass no such linear coordinate was available. The fixed nonzero mass in \eqref{GE-IX-B-7-mass-eliminate-r2} supplied a different route to elimination within that same family.
+
+The two-equation examples supply local deformation data for the atlas in Chapter~9. The conformal anomaly coefficients require an additional calculation and are treated in the planned atlas of four-dimensional SCFTs.
+
+\section{Exercises}
+
+In the following exercises, use the equation and ambient coordinate orders of this chapter. Use \path{benchmark/tasks.json} to find the question IDs and \path{benchmark/PROTOCOL.md} for submission. Include explanations and proofs.
+
+\begin{enumerate}
+\item \textbf{Rank and the fiber.}
+For the two quadrics, compute the minor $\Delta_{24}$ as a numerical multiple of $x_2x_4$. Give the set of slopes of the critical-value lines in the constant slice. Explain why rank drop in the ambient space does not give a singular line on the central fiber with distinct slopes. Then change the slope of $x_2^2$ in the second equation to $1$. Find a nonzero singular point and give the rank of the Jacobian there.
+
+\item \textbf{Change the generators.}
+Take $B=\bigl(\begin{smallmatrix}2&1\\-1&3\end{smallmatrix}\bigr)$ and transport $x_2e_2$ to the new equation basis. Give the two components of its representative in units of $x_2$, the determinant of $B$, and the residue of $BF$ evaluated on the same frame as in \eqref{GE-IX-B-7-frame}. Now swap the two equations of $BF$. Predict what happens to the transported vector and to the residue. Explain why checking only the dimension of the deformation module would not verify the transport.
+
+\item \textbf{Two ways to get the wrong module.}
+For the two quadrics, compare the scalar quotient by all partial derivatives with the scalar quotient by the defining ideal and the maximal minors. Explain why neither supplies the two-equation miniversal family. In particular, use the constants and squares to show why equal total dimension in one of these comparisons does not suffice. This exercise is assessed as a written explanation.
+
+\item \textbf{Change a basis in the cubic fixture.}
+List the nonzero graded dimensions of $T^1$ in the frame \eqref{GE-IX-B-7-n3-weights}, and give the full coefficient dimensions with multiplicities, including negative dimensions. In weight six change to the ordered basis $(x_2^2 e_2,y^3e_2)$. Use the moment relations to give the two coordinates of $x_4^2 e_2$ in this basis. Explain which derivative relations distinguish $x_i y$ from $x_i y^2$.
+\end{enumerate}
+
+
+\section*{Further written practice}
+
+Use the same quotient to reduce
+\begin{equation}\label{GE-IX-B-7-transfer-practice-expanded}
+ v_2=x_3e_1+x_1^2e_1+2x_5^2e_2,
+ \qquad
+ v_3=x_3ye_1+x_1^2ye_1+2y^4e_2 .
+\end{equation}
+The first vector belongs to the quadratic example, and the second to the cubic example. Give the coordinates of their classes in the bases used in this chapter, keeping separate terms of different weights. Explain why the same numerical square-reduction coefficients recur, while the physical coefficient dimensions attached to those coordinates change. This practice asks for a written reduction; it adds no new numerical submission to the preceding exercises.
+
+
+For the mass-deformed family, carry out the following two written calculations using the fixed nonzero $M$ convention.
+\begin{enumerate}
+\item Choose $i=2$ in \eqref{GE-IX-B-7-quartic-point-r2}. Find the original five-coordinate singular point and the transverse quadratic coefficients. Construct the three square-root factors in \eqref{GE-IX-B-7-quartic-square-extraction-r2}, and derive the tangent map from $(\delta U,\delta V,N)$ when $N x_2$ is restored in $F_2$. Keep its unrescaled axial coordinate distinct from a coordinate in which the fourth-power coefficient is one.
+\item On the node smoothing path, derive \eqref{GE-IX-B-7-mass-node-form-r2} directly from the coordinate volume and the equation degree. Compare the resulting leading period with what would follow if the elimination factor $1/M$ were omitted. Explain why $U/M$ can measure a local mass scale while the original Coulomb coordinate $U$ retains ultraviolet dimension two. State which additional physical premise is needed to interpret a local period as a central charge.
+\end{enumerate}
+
+\section*{Status and sources}
+\label{GE-IX-B-7-status}
+
+\noindent\textcolor{RoyalBlue}{\textsf{\S\S7.1--7.2. Geometry and scope.}}
+The defining family is ICIS (1) in \cite{IXBSevenWang}, arXiv:1606.06306v1, \S3.3, printed page~12 (PDF page~13), and the explicit quadratic pair is also displayed in \cite{IXBSevenChen}, arXiv:1604.07843v1, PDF page~4 immediately before (2.9). The isolation and constant-value slice in \eqref{GE-IX-B-7-minor}--\eqref{GE-IX-B-7-critical-values} are exact local calculations \ec{MATH}. The singular-line control is the collision of the first two square slopes, including when the fifth monomial is cubic. The critical-value equations are the reduced set in the constant slice.
+
+\medskip\noindent\textcolor{RoyalBlue}{\textsf{\S\S7.3--7.4. Module and length.}}
+For the analytic quotient and miniversal family in \eqref{GE-IX-B-7-tjurina}, see \cite{IXBSevenGreuel}, arXiv:1903.03661v1, pages~15--17 (Theorem~1.22 and Remark~1.24). The coordinate and equation equivalences and the computed graded quotients are \ec{MATH}. Equation (2.9) of \cite{IXBSevenWang}, PDF page~6, prints an ambient polynomial numerator with a derivative-column denominator. Literally over that ambient ring this quotient lacks the defining-ideal relations; the intrinsic cokernel is over $R/I$. The nine representatives and quadratic coefficient dimensions agree with (2.9)--(2.10) of \cite{IXBSevenChen}, PDF page~4. The Milnor number and the quasihomogeneous equality with the Tjurina number use the discussion after Definition~2.22 and Theorem~2.26(2) of \cite{IXBSevenGreuel}, pages~42--45. The independent Euler calculation uses \cite{IXBSevenGreuelHamm}, Satz~3.7(c) and Korollar~3.8(b), printed pages~74 and~76, read as indexed text of the original scan. These are topological and algebraic counts \ec{MATH}, not particle counts.
+
+\medskip\noindent\textcolor{RoyalBlue}{\textsf{\S7.5. Residue and physical scale.}}
+The ordered three-form and coefficient dimension are anchored in \cite{IXBSevenWang}, PDF page~6, (2.11)--(2.12), and \cite{IXBSevenChen}, PDF page~3, (2.4)--(2.8). The chart formula, change of equation basis and relative scaling in \eqref{GE-IX-B-7-residue-chart}--\eqref{GE-IX-B-7-weight} are \ec{MATH}. The local string and low-energy limits are a \ec{DEC} premise, following \cite{IXBSevenWang}, \S2.2, PDF pages~4--5. The identification of the residue period with central-charge scaling in \eqref{GE-IX-B-7-period} is \ec{GEO-E}, without an absolute normalization or a stability statement.
+
+\medskip\noindent\textcolor{RoyalBlue}{\textsf{\S7.6 and \S7.10. Parameter roles and the cubic comparison.}}
+The roles of the coefficients and the chiral dimension pairing use \cite{IXBSevenWang}, (2.1)--(2.2), PDF pages~3--4, and \cite{IXBSevenChen}, the discussion following (2.8), PDF page~3. These role identifications are \ec{GEO-E}. The quadratic dimensions, cubic graded quotient, residue arithmetic and linear elimination control are \ec{MATH}. Equation (3.10) of \cite{IXBSevenWang}, PDF page~13, corroborates the cubic Coulomb/mass sub-spectrum only. The four coefficients of dimension $1/2$, the dimensionless coefficients and the negative dimensions come from the module calculation with (2.12). The sources discuss physical marginality; the result used here is the computed zero dimension and the persistence of an isolated homogeneous pencil for small changes of its two slopes. No global flavor group or conformal anomaly is deduced.
+
+\medskip\noindent\textcolor{RoyalBlue}{\textsf{\S\S7.7--7.9. Mass deformation and the selected local singularity.}}
+The starting mass and constant directions are the representatives in \cite{IXBSevenChen}, arXiv:1604.07843v1, PDF page~4, (2.9)--(2.10). The elimination, scalar normal-direction map, reduced discriminant of the fixed-mass slice, signed residue conversion, node-period calculation, analytic square extraction and tangent coefficient maps in \eqref{GE-IX-B-7-mass-pair-r2}--\eqref{GE-IX-B-7-quartic-canonical-coeff-r2} are \ec{MATH}. The finite-multiplier exception at the original origin is included by the direct minors. The reduced discriminant assigns no scheme multiplicities. The map in \eqref{GE-IX-B-7-quartic-canonical-coeff-r2} is at fixed $M\ne0$ and first order; it distinguishes $z=x_4$ from $\zeta=z/\sqrt M$. The local hypersurface residue and coefficient rule use \cite{IXBSevenXieYau}, arXiv:1510.01324v1, PDF pages~6--9, (2.4)--(2.8); its (2.17) identifies the canonical polynomial as $H_1$. The strict normalizability input is \cite{IXBSevenShapereVafa}, arXiv:hep-th/9910182v2, PDF page~5, (2.4)--(2.5), with the threefold discussion on PDF pages~6--7. It is the strict criterion, not the nonstrict Coulomb threshold printed on PDF page~8 of \cite{IXBSevenXieYau}, that is used in \eqref{GE-IX-B-7-quartic-normalizable-r2}. The selected local parameter roles are conditional \ec{GEO-E}; sector decoupling retains its \ec{DEC} status. No complete infrared factorization, stable BPS spectrum, global charge embedding, flavor group or anomaly value is inferred.
+
+\printbibliography[heading=subbibliography,title={References}]

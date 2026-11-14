@@ -1,0 +1,842 @@
+\chapter{D-brane effective actions: DBI and Chern--Simons/WZ couplings}
+\label{FI-II-3-chapter}
+
+\section{One brane, two responses}
+\label{FI-II-3-opening}
+
+Imagine bending a D-brane and threading a compact part of it with magnetic
+flux. The bend changes its proper area. The flux changes both its energy and
+the Ramond--Ramond (RR) fields to which it couples. These are two distinct
+responses of the same worldvolume. The Dirac--Born--Infeld (DBI) action
+measures the local cost of the induced geometry and gauge field; the
+Wess--Zumino (WZ) action measures oriented RR source charge. A later brane
+construction may use a gauge coupling, a dissolved lower brane charge, or a
+three-dimensional Chern--Simons level. This chapter shows which part of the
+worldvolume action supplies each quantity and tracks the factors that make
+the answers comparable.
+
+We use mostly-plus spacetime signature and write
+\(\lambda=2\pi\alpha'\). A D\(p\)-brane has spatial dimension \(p\)
+and a \((p+1)\)-dimensional worldvolume. The string coupling is the
+constant asymptotic value \(g_s=e^{\Phi}\) where a constant-dilaton
+calculation is made. Orientations and the choice of gauge-field coordinate
+will be stated where they affect an answer. Chapter 1 introduced the endpoint
+gauge field and transverse massless scalars; Chapter 2 described a brane as
+a source for closed strings. Here those data become coefficients in a
+low-energy action. Chapter 5 will revisit the global meaning of the charge
+read from flux.
+
+The disk-derived abelian action and its RR normalization are inputs. We
+derive the consequences that can be obtained by expanding a determinant,
+integrating a normalized form, or reducing a leading local term. We use the
+abelian action for slowly varying field strength and slowly varying scalar
+gradients; the quadratic approximation also requires small fields. These
+conditions matter whenever a seemingly simple coefficient is exported to a
+brane construction.
+
+\section{Pullback geometry and the gauge-invariant field}
+\label{FI-II-3-pullback}
+
+What metric does a bent brane feel? Let \(\xi^a\), \(a=0,\ldots,p\),
+be worldvolume coordinates and \(X^M(\xi)\) its embedding into spacetime.
+For the string-frame bulk metric \(G_{MN}\), the induced tensor is the pullback
+\begin{equation}\label{FI-II-3-eq-pullback}
+ P[G]_{ab}=G_{MN}(X)\,\partial_aX^M\partial_bX^N .
+\end{equation}
+The same operation applies to the bulk two-form \(B\):
+\(P[B]_{ab}=B_{MN}(X)\partial_aX^M\partial_bX^N\).
+The notation is geometric rather than cosmetic. The bulk fields are
+evaluated on the moving brane, and their indices are contracted with its
+tangent vectors. Figure~\ref{FI-II-3-fig-pullback} keeps these two maps
+visible.
+
+Choose local static gauge \(X^a=\xi^a\), and denote the physical
+transverse coordinates by \(X^i=\lambda\Phi^i\). The endpoint scalar
+\(\Phi^i\) is therefore a position divided by a length squared. Splitting
+the bulk indices into tangent and normal directions gives the expansion
+\begin{equation}\label{FI-II-3-eq-induced-general}
+ P[G]_{ab}=G_{ab}+G_{ai}\partial_bX^i
+ +G_{ib}\partial_aX^i+G_{ij}\partial_aX^i\partial_bX^j .
+\end{equation}
+In orthogonal flat coordinates \(G_{ai}=0\) and \(G_{ij}=\delta_{ij}\),
+so the familiar metric becomes
+\begin{equation}\label{FI-II-3-eq-induced-flat}
+ P[G]_{ab}=\eta_{ab}+\partial_aX^i\partial_bX_i
+ =\eta_{ab}+\lambda^2\partial_a\Phi^i\partial_b\Phi_i .
+\end{equation}
+Thus the kinetic term of a transverse scalar will arise from proper
+worldvolume area. It is not a separate geometrical guess.
+
+For example, take a flat 1+1 portion of the brane and one transverse
+coordinate \(X=u\xi^1\). The tangent along \(\xi^1\) has squared
+length \(1+u^2\), and a coordinate segment \(d\xi^1\) has proper
+length \(\sqrt{1+u^2}\,d\xi^1\). If instead
+\(X=v\xi^0\), then \(P[G]_{00}=-1+v^2\), giving the
+proper-time factor \(\sqrt{1-v^2}\) for \(|v|<1\). These are
+different signs from the same pullback rule. Both slopes are dimensionless
+derivatives of a physical coordinate; replacing \(X\) by \(\Phi\)
+without the factor \(\lambda\) would spoil the kinetic normalization.
+
+The slope and motion can be combined without assuming that the induced
+metric stays diagonal. For \(X=v\xi^0+u\xi^1\), its mixed component
+is \(P[G]_{01}=uv\). Keeping it gives
+\begin{equation}\label{FI-II-3-eq-moving-slope}
+ P[G]_{ab}=\begin{pmatrix}-1+v^2&uv\\uv&1+u^2\end{pmatrix},
+ \qquad -\det P[G]=1+u^2-v^2 .
+\end{equation}
+The two \(u^2v^2\) terms cancel between the diagonal product and
+the square of the mixed entry. Dropping \(P[G]_{01}\) would leave a
+spurious quartic term. At \(u=3/4\), \(v=1/2\), the proper area
+density is \(\sqrt{1+9/16-1/4}=\sqrt{21}/4\). A spatial slope
+increases area; temporal motion decreases proper time. Both effects
+will appear in one DBI square root.
+
+The endpoint also carries an abelian connection one-form \(A\), with
+\(F=dA\). Why does a bulk \(B\)-field enter with this endpoint field?
+Under a local bulk gauge transformation \(\delta B=d\zeta\), the
+open-string boundary term changes by the pullback of \(\zeta\). Its
+cancellation requires the boundary connection to transform as
+\begin{equation}\label{FI-II-3-eq-B-shift}
+ \delta A=-\frac{P[\zeta]}{\lambda},\qquad
+ \delta F=-\frac{dP[\zeta]}{\lambda} .
+\end{equation}
+Pullback commutes with the exterior derivative. Consequently the
+worldvolume two-form entering the action is
+\begin{equation}\label{FI-II-3-eq-calF}
+ \mathcal F=P[B]+\lambda F,\qquad
+ \delta\mathcal F=P[d\zeta]-dP[\zeta]=0 .
+\end{equation}
+This is a local gauge statement. On overlapping patches, the potentials
+have transition data, and a bare integral of \(F\) need not by itself be
+a complete global charge. We return to the restricted charge calculation
+below and leave the global completion to Chapter 5.
+
+The cancellation can also be seen directly in coordinates. On a
+planar patch let \(\zeta=h\xi^1d\xi^2\), with constant \(h\).
+Then \(d\zeta=h\,d\xi^1\wedge d\xi^2\). The boundary shift
+\(\delta A=-(h/\lambda)\xi^1d\xi^2\) has curvature
+\(\lambda d(\delta A)=-h\,d\xi^1\wedge d\xi^2\).
+The local \(B\)-component rises by \(h\) and the local
+\(\lambda F\)-component falls by \(h\). This is a calculation
+with potentials on a patch. It does not assert that one \(\zeta\)
+or \(A\) exists over a compact flux cycle.
+
+There is a simple numerical check of the transformation. On a flat
+\((\xi^1,\xi^2)\) patch take \(B_{12}=b_0\) and
+\(\lambda F_{12}=f_0\). A gauge shift that changes the local
+\(B_{12}\) component by \(\Delta\) changes \(\lambda F_{12}\)
+by \(-\Delta\). The two entries separately depend on the potential
+choice, while \(\mathcal F_{12}=b_0+f_0\) does not. For example,
+\((b_0,f_0)=(3/5,-1/5)\) and a shift \(\Delta=2/5\) give
+\((1,-3/5)\); both have \(\mathcal F_{12}=2/5\). This small
+example will prevent us from treating \(F\) as the sole observable when
+we later restore \(B\).
+
+\begin{figure}[htbp]
+\centering
+\input{chapter-III.3/figures/pullback.tex}
+\caption{A worldvolume coordinate patch bends into a transverse physical
+coordinate \(X^i=\lambda\Phi^i\). Tangent vectors
+\(\partial_aX^M\) pull bulk tensors onto the brane. The endpoint
+connection contributes \(\lambda F\) to the local invariant two-form
+\(P[B]+\lambda F\); the drawing fixes no global flux quantization.}
+\label{FI-II-3-fig-pullback}
+\end{figure}
+
+The pullback, rather than a flat metric inserted by hand, is what the DBI
+square root must contain. In a curved or time-dependent background every
+tensor in the next section is evaluated on the embedding. Our explicit
+determinants use the flat local frame, where the role of each sign can be
+seen without concealing it in coordinates.
+
+\section{DBI at quadratic order}
+\label{FI-II-3-dbi}
+
+How does a single action produce the scalar and Maxwell kinetic terms?
+In the book RR charge frame define
+\begin{equation}\label{FI-II-3-eq-units}
+ \mu_p=\frac{1}{(2\pi)^p(\alpha')^{(p+1)/2}},\qquad
+ \tau_p=\frac{\mu_p}{g_s},\qquad \lambda=2\pi\alpha'.
+\end{equation}
+Here \(\mu_p\) is the RR source coefficient and \(\tau_p\) the
+physical tension at constant dilaton. The sourced slowly varying abelian
+DBI action uses this string-frame metric and is
+\begin{equation}\label{FI-II-3-eq-DBI}
+ S_{\rm DBI}=-\mu_p\int d^{p+1}\xi\,e^{-\Phi}
+ \sqrt{-\det\bigl(P[G]_{ab}+\mathcal F_{ab}\bigr)} .
+\end{equation}
+At \(e^{\Phi}=g_s\), its prefactor is \(\tau_p\). Multiplying
+\(\tau_p\) by another \(e^{-\Phi}\) would count the same asymptotic
+dilaton twice. Equation~\eqref{FI-II-3-eq-DBI} is a disk-level
+worldvolume premise, not a theorem obtained from the determinant algebra
+that follows. In particular, slowly varying means that derivative
+corrections in \(F\) and second derivatives of the embedding are being
+set aside.
+
+Set \(B=0\) and use the flat static-gauge metric from
+\eqref{FI-II-3-eq-induced-flat}. Write
+\(H_{ab}=\partial_aX^i\partial_bX_i\) and
+\(M^a{}_b=\eta^{ac}(H_{cb}+\lambda F_{cb})\). Then
+\begin{equation}\label{FI-II-3-eq-det-series}
+ \sqrt{-\det(\eta+H+\lambda F)}
+ =\sqrt{\det(1+M)}
+ =1+\frac12\operatorname{tr}M
+ +\frac18(\operatorname{tr}M)^2
+ -\frac14\operatorname{tr}(M^2)+\cdots .
+\end{equation}
+The tensor \(H\) is already quadratic in scalar first derivatives.
+The antisymmetry of \(F\) gives
+\(\operatorname{tr}(\eta^{-1}F)=0\), while contraction with the
+mostly-plus metric gives
+\(\operatorname{tr}[(\eta^{-1}F)^2]=-F_{ab}F^{ab}\).
+Keeping only terms quadratic in \(\partial X\) or \(\lambda F\)
+therefore yields
+\begin{equation}\label{FI-II-3-eq-dbi-quadratic}
+ \sqrt{-\det(\eta+H+\lambda F)}
+ =1+\frac12\partial_aX^i\partial^aX_i
+   +\frac{\lambda^2}{4}F_{ab}F^{ab}
+   +O\bigl((\partial X)^4,F^4,(\partial X)^2F^2\bigr).
+\end{equation}
+Odd powers of a lone antisymmetric \(F\) cannot contribute to this
+quadratic result; the scalar term first enters through
+\(\operatorname{tr}H\). When this square root is multiplied by
+\(-\tau_p\), a time derivative of a scalar has positive kinetic
+energy, as does an electric field.
+
+The determinant formula can be reconstructed without memorizing a
+square-root identity. Write
+\(\det(1+M)=\exp\{\operatorname{tr}\log(1+M)\}\), expand
+\(\log(1+M)=M-M^2/2+O(M^3)\), and expand the outer exponential.
+This gives
+\begin{equation}\label{FI-II-3-eq-logdet}
+ \begin{aligned}
+ \log\sqrt{\det(1+M)}
+ &=\frac12\operatorname{tr}M-\frac14\operatorname{tr}M^2+O(M^3),\\
+ \sqrt{\det(1+M)}
+ &=1+\frac12\operatorname{tr}M
+ +\frac18(\operatorname{tr}M)^2\\
+ &\hspace{1.5em}-\frac14\operatorname{tr}M^2+O(M^3).
+ \end{aligned}
+\end{equation}
+Now count \(H\) as second order in \(\partial X\) and
+\(\lambda F\) as first order in field strength. At the required
+order, \(\operatorname{tr}M=\operatorname{tr}(\eta^{-1}H)\)
+and \(\operatorname{tr}M^2=\lambda^2\operatorname{tr}
+[(\eta^{-1}F)^2]\). A cross term with one \(H\) and one
+\(F\) is cubic in these small quantities and also vanishes as
+the contraction of symmetric and antisymmetric tensors. This
+order counting explains the scalar one-half and gauge one-quarter
+coefficients even though the fields enter the same square root.
+At higher order the gauge and induced-metric terms do mix.
+
+An exact small-block calculation tests both signs and shows what the
+series omitted. Put \(u=\partial_1X\) and
+\(e=\lambda F_{01}\) on a 1+1 subspace. The two-form has
+\(F_{10}=-F_{01}\), so
+\begin{equation}\label{FI-II-3-eq-electric-matrix}
+ \bigl(P[G]+\lambda F\bigr)_{0,1}
+ =\begin{pmatrix}-1&e\\-e&1+u^2\end{pmatrix},\qquad
+ \det\bigl(P[G]+\lambda F\bigr)=-(1+u^2-e^2).
+\end{equation}
+At the deliberately nonunit values \(u=3/5\), \(e=2/5\), the
+quantity under the square root is \(1+9/25-4/25=6/5\).
+The quadratic series instead gives
+\(1+u^2/2-e^2/2=11/10\); the exact value is
+\(\sqrt{6/5}\). The difference is a higher-field correction, not a
+failed electric sign. Since \(F_{ab}F^{ab}=-2F_{01}^2\) here,
+\eqref{FI-II-3-eq-dbi-quadratic} indeed contributes \(-e^2/2\)
+inside the square root.
+
+The exact block also explains the signs in the action. At fixed
+\(u=0\), \(\sqrt{1-e^2}=1-e^2/2+O(e^4)\).
+Multiplication by \(-\tau_p\) gives \(+\tau_p e^2/2\) in
+the Lagrangian, as expected from \(-F^2/(4g^2)\). At fixed
+\(e=0\), \(\sqrt{1+u^2}=1+u^2/2+O(u^4)\), so the
+Lagrangian contains \(-\tau_p u^2/2\), the spatial-gradient
+part of scalar kinetics. The sign of energy cannot be read from
+one square-root coefficient without the overall negative action
+and Lorentzian contraction.
+
+A magnetic component checks the other sign without appealing to
+analytic continuation. On a flat 2+1 block set
+\(b=\lambda F_{12}\) as well as the preceding \(u,e\). Direct
+expansion along the first row gives
+\begin{equation}\label{FI-II-3-eq-threeblock}
+ \det\begin{pmatrix}
+ -1&e&0\\-e&1+u^2&b\\0&-b&1
+ \end{pmatrix}
+ =-(1+u^2+b^2-e^2),\qquad
+ \sqrt{-\det}=1+\frac{u^2+b^2-e^2}{2}+O(4).
+\end{equation}
+For \((u,e,b)=(3/5,2/5,4/5)\), the exact radicand is
+\(1+9/25+16/25-4/25=46/25\), positive and larger than
+the pure-slope result. The \(b^2\) contribution is the local
+magnetic energy. Figure~\ref{FI-II-3-fig-determinant} displays the
+tensor entries whose relative signs produce it.
+
+\begin{figure}[htbp]
+\centering
+\input{chapter-III.3/figures/determinant.tex}
+\caption{The flat \((0,1,2)\) block used in
+\eqref{FI-II-3-eq-threeblock}. A physical transverse slope raises the
+\(11\) metric entry, while electric and magnetic two-form entries
+occur in antisymmetric pairs. Its determinant is
+\(-[1+u^2+b^2-e^2]\); the picture is a sign guide, not an
+independent action derivation.}
+\label{FI-II-3-fig-determinant}
+\end{figure}
+
+The square root also has a domain visible in this elementary example:
+for the static slope block it is real only while
+\(e^2\leq 1+u^2+b^2\). We use the expansion strictly near zero
+fields, not as an exact effective description at a critical electric
+field. The next question is which gauge coupling its Maxwell term defines.
+
+\section{The trace normalization}
+\label{FI-II-3-trace}
+
+Why do two familiar D3 gauge couplings differ by a factor of two?
+For one brane, take \(A\) to be the connection to which a unit-charge
+endpoint couples. Its field strength is \(F=dA\). The gauge term of
+\eqref{FI-II-3-eq-dbi-quadratic} is
+\begin{equation}\label{FI-II-3-eq-abelian-kinetic}
+ S_{U(1),2}=-\frac{\tau_p\lambda^2}{4}
+ \int d^{p+1}\xi\,F_{ab}F^{ab}
+ =-\frac{1}{4g_{U(1),\mathrm{int}}^2}\int F_{ab}F^{ab},
+ \quad g_{U(1),\mathrm{int}}^2=\frac{1}{\tau_p\lambda^2}.
+\end{equation}
+The subscript ``int'' recalls that periods of this connection are
+normalized for integer endpoint charge. It is a coordinate choice with
+physical content when flux is integrated; we will not silently replace
+it by a rescaled generator component.
+
+For a stack, only the leading quadratic matrix kinetic term is needed
+here. Write a Hermitian matrix connection \(A=A^aT^a\), where \(a\)
+is a gauge-generator index, with
+\(\operatorname{Tr}_{\!f}(T^aT^b)=\delta^{ab}/2\).
+The book component convention is
+\(S_{\rm YM}=-\int F^a_{\mu\nu}F^{a\,\mu\nu}/(4g_{\rm book}^2)\).
+Here \(\mu,\nu=0,\ldots,p\) are worldvolume indices, distinct from
+the generator index \(a\).
+At this order the disk coefficient is
+\begin{equation}\label{FI-II-3-eq-trace-step}
+ -\frac{\tau_p\lambda^2}{4}\operatorname{Tr}_{\!f}F_{\mu\nu}F^{\mu\nu}
+ =-\frac{\tau_p\lambda^2}{8}F^a_{\mu\nu}F^{a\,\mu\nu},\qquad
+ \frac{1}{g_{\rm book}^2}=\frac{\tau_p\lambda^2}{2}.
+\end{equation}
+The factor of one half comes entirely from the fundamental trace,
+before any dimensional reduction or duality. Substituting
+\eqref{FI-II-3-eq-units} gives
+\begin{equation}\label{FI-II-3-eq-book-g}
+ g_{\rm book}^2=\frac{2}{\tau_p\lambda^2}
+ =2(2\pi)^{p-2}g_s(\alpha')^{(p-3)/2},\qquad
+ g_{U(1),\mathrm{int}}^2=\frac{g_{\rm book}^2}{2}.
+\end{equation}
+This leading trace statement is sufficient to compare kinetic
+coefficients. It does not postulate an exact nonabelian DBI determinant
+with a particular trace prescription.
+
+Dimensions provide a second check. Since
+\(\tau_p\sim(\alpha')^{-(p+1)/2}\) and
+\(\lambda^2\sim(\alpha')^2\), the coupling has
+\begin{equation}\label{FI-II-3-eq-coupling-dimension}
+ [g_{\rm book}^2]
+ =[\tau_p^{-1}\lambda^{-2}]
+ =\mathrm{length}^{p+1-4}
+ =\mathrm{length}^{p-3} .
+\end{equation}
+The D3
+coupling is dimensionless; the D6 coupling has dimension
+\(\mathrm{length}^3\). Integrating a D6 zero mode across a
+physical length will give a six-dimensional coupling of dimension
+\(\mathrm{length}^2\). This catches a common indexing error:
+seven worldvolume dimensions come from \(p=6\), not \(p=7\).
+Dimensions do not fix the numerical factor of two; the trace does.
+
+For a rank-one matrix, the normalized Lie-algebra generator is
+\(T=1/\sqrt2\). If \(a\) is the integer-charge identity connection,
+write \(A=A^0T=a\mathbf 1\); hence \(A^0=\sqrt2\,a\) and
+\(F^0=\sqrt2\,f\). Indeed,
+\begin{equation}\label{FI-II-3-eq-rankone-coordinate}
+ -\frac{(F^0)^2}{4g_{\rm book}^2}
+ =-\frac{2f^2}{4g_{\rm book}^2}
+ =-\frac{f^2}{4g_{U(1),\mathrm{int}}^2}.
+\end{equation}
+The two displayed couplings refer to different coordinates on the
+same quadratic action. A unit-charged endpoint couples to \(a\), and
+\(\int f/(2\pi)\), rather than \(\int F^0/(2\pi)\), is the
+integer period used in the WZ example.
+
+Check the conversion backward. Begin with the integer connection
+\(a\) and set \(A^0=\sqrt2a\). Its component action becomes
+\(-2f^2/(4g_{\rm book}^2)\). Equality with the single-brane
+disk term \(-\tau_p\lambda^2 f^2/4\) requires
+\(2/g_{\rm book}^2=\tau_p\lambda^2\), exactly
+\eqref{FI-II-3-eq-trace-step}. Starting from the connection whose
+holonomy and flux are specified makes the factor of two transparent.
+It prevents a generator normalization from turning an integer
+period into \(\sqrt2\) times an integer.
+
+At \(p=3\), \(g_{\rm book}^2=4\pi g_s\) and
+\(g_{U(1),\mathrm{int}}^2=2\pi g_s\). Choose the nonunit
+\(g_s=3/2\): the two values are \(6\pi\) and \(3\pi\),
+and their ratio is two. A reader who obtains \(3\pi\) for the
+book component coupling has likely omitted the half-trace, while a
+reader who obtains \(6\pi\) for the unit-charge connection has
+silently changed the flux coordinate. This distinction is particularly
+important when Chapters 4 and 5 use the same field both in a Yang--Mills
+term and in a charge integral.
+
+Different primary accounts distribute the asymptotic dilaton among
+symbols differently. In the book frame, \(\mu_p\) is the RR charge
+coefficient and \(\tau_p=\mu_p/g_s\). A convention with shifted
+dilaton \(\phi_\infty=0\) and rescaled RR potentials
+\(C_{\rm source}=g_s C_{\rm book}\) can write equal-looking source
+tension and charge coefficients
+\(T_{p,\rm source}=\mu_{p,\rm source}=\mu_{p,\rm book}/g_s\).
+Myers states the string-frame metric and dilaton profile before this
+normalization, and gives the equal tension/charge coefficients later.
+The WZ product \(\mu_{p,\rm source}C_{\rm source}\) then equals
+\(\mu_{p,\rm book}C_{\rm book}\). This algebra translates the
+restricted RR-potential units; it does not change a physical RR charge.
+Likewise, if a printed final expression drops \(g_s\) while the
+same source has \(\tau_p=\mu_p/g_s\), the dimensional identity
+\(g^2=1/(\tau_p\lambda^2)\) and the explicit tension fix the
+comparison. The cylinder discussion of Chapter 2 fixes a source in
+its own RR kinetic frame, not an unqualified absolute \(\mu_p\).
+
+\section{WZ couplings and lower charge}
+\label{FI-II-3-wz}
+
+How can a D\(p\)-brane become a source for a lower RR potential
+without ceasing to be a D\(p\)-brane? Let
+\(C=\sum_q C_q\) denote the RR potential polyform in the book charge
+frame. The sourced leading abelian WZ term selects the worldvolume
+top-form from
+\begin{equation}\label{FI-II-3-eq-WZ}
+ S_{\rm WZ}=\mu_p\int_{W_{p+1}}
+ \bigl[P[C]\wedge e^{\mathcal F}\bigr]_{p+1},\qquad
+ \mathcal F=P[B]+\lambda F .
+\end{equation}
+The orientation of \(W_{p+1}\) is part of this integral. Expanding
+the exponential by degree makes the first three source channels clear:
+\begin{equation}\label{FI-II-3-eq-WZ-ladder}
+ \bigl[P[C]e^{\mathcal F}\bigr]_{p+1}
+ =P[C_{p+1}]+P[C_{p-1}]\wedge\mathcal F
+ +\frac12P[C_{p-3}]\wedge\mathcal F\wedge\mathcal F+\cdots .
+\end{equation}
+Each factor of a two-form lowers the potential degree by two, so
+every term remains a \((p+1)\)-form on the same brane. The one-half
+in the third term is the exponential coefficient; it will matter for
+the D4 Chern--Simons reduction. Figure~\ref{FI-II-3-fig-ladder}
+shows the degree count and the selected orientation, rather than
+depicting actual separated lower branes.
+
+For \(p=4\), the first three degrees are concrete:
+\(C_5\), \(C_3\wedge\mathcal F\), and
+\(C_1\wedge\mathcal F^2/2\). They couple, respectively, to
+a five-form potential, a three-form with one two-form insertion,
+and a one-form with two insertions. The last is the term later
+reduced on \(M_3\times C\). Form-degree counting alone does not
+assign an integer lower charge. That also needs \(\mu_p\), the
+period of the connection, and the product orientation.
+In the restricted \(B=0\) frame, the D4 terms can be written with
+their coefficients exposed:
+\begin{equation}\label{FI-II-3-eq-D4-degree-terms}
+ S_{\mathrm{D4,WZ}}=\mu_4\int_{W_5}
+ \left[C_5+\lambda C_3\wedge F
+       +\frac{\lambda^2}{2}C_1\wedge F\wedge F+\cdots\right].
+\end{equation}
+The first flux term is linear in the integer-charge connection;
+the second is quadratic and carries the factor that will survive
+the wrapped reduction.
+
+Set \(B=0\) and take an oriented compact two-cycle \(\Sigma\)
+inside the brane. Suppose the unit-charge connection has integral
+period \(\int_\Sigma F/(2\pi)=n\). From the charge units in
+\eqref{FI-II-3-eq-units},
+\begin{equation}\label{FI-II-3-eq-charge-ratio}
+ \frac{\mu_p\lambda}{\mu_{p-2}}
+ =\frac{(2\pi\alpha')(2\pi)^{p-2}(\alpha')^{(p-1)/2}}
+ {(2\pi)^p(\alpha')^{(p+1)/2}}
+ =\frac{1}{2\pi}.
+\end{equation}
+Suppose \(W_{p+1}=W_{p-1}\times\Sigma\) with the indicated
+product orientation. For the factorized action below, the external
+RR potential pulled back to the brane is itself pulled back from
+\(W_{p-1}\), or we extract its compact zero-mode coupling; the
+contributing \(F\) has its two legs on \(\Sigma\). Integrating that
+internal flux over the stated product fiber gives
+\begin{equation}\label{FI-II-3-eq-lower-charge}
+ \mu_p\lambda\int_{W_{p-1}\times\Sigma}
+ P[C_{p-1}]\wedge F
+ =\mu_{p-2}\left(\frac{1}{2\pi}\int_\Sigma F\right)
+ \int_{W_{p-1}}P[C_{p-1}]
+ =n\mu_{p-2}\int_{W_{p-1}}P[C_{p-1}].
+\end{equation}
+The lower charge is a worldvolume flux source. The computation
+identifies its RR coupling, not a new localized geometric position
+for \(n\) lower branes. It also shows why the charge coefficient
+has no extra \(g_s^{-1}\): the WZ coefficient is \(\mu_p\), whereas
+the constant-dilaton DBI tension is \(\mu_p/g_s\). A nonuniform
+external test potential along \(\Sigma\) instead weights the local
+flux distribution: two flux profiles with the same integral \(n\)
+can have different couplings to that probe. Their total integrated
+lower charge remains \(n\).
+
+The ratio is independent of \(p\), provided \(p\geq2\) so
+the lower potential exists in this sequence of WZ form degrees. For D2,
+\(\mu_2\lambda/\mu_0=1/(2\pi)\): one oriented unit of
+flux gives one D0 source unit. For D4, the same arithmetic gives
+D2 source charge from \(C_3\wedge F\). Its next term has a
+different coefficient because two factors of \(F\) bring the
+exponential factor \(1/2!\). This is why the exponential must be
+expanded before comparing a D4 term to a normalized
+Chern--Simons action. The mnemonic that each flux lowers the RR
+potential degree by two does not determine all coefficients.
+
+For example, take \(n=-3\) on a positively oriented parent
+D\(p\)-brane. Its induced D\((p-2)\) source is \(-3\) in
+\(\mu_{p-2}\) units. Reverse the parent brane orientation while
+holding the two-cycle and the displayed flux-coordinate convention
+fixed. The WZ integral changes sign, giving \(+3\). Reversing
+the cycle orientation at the same time would also change the
+written period; therefore sign statements need the orientation data,
+not just a bare integer.
+
+\begin{figure}[htbp]
+\centering
+\input{chapter-III.3/figures/flux_ladder.tex}
+\caption{The first three top-form channels in the oriented WZ
+integral. Every step adds one worldvolume two-form and drops the RR
+potential degree by two. The coefficient \(1/2\) in the third row
+comes from the exponential. For the lower-charge computation the
+two-form is \(\lambda F\) with \(B=0\), and the cycle orientation
+defines \(n=\int_\Sigma F/(2\pi)\).}
+\label{FI-II-3-fig-ladder}
+\end{figure}
+
+The preceding integral has a precise boundary. With nonzero \(B\),
+the action uses \(P[B]+\lambda F\). Curvature terms and the global
+restriction on allowed flux can also alter how a lower charge is
+assigned. The formula \(n\) is therefore a local, restricted
+flux/Chern-character statement in the source frame, not a universal
+Page-charge or K-theory classification. Chapter 5 will supply the
+global distinctions. The RR normalization may be checked against
+closed-string source calculations, but a cylinder charge product alone
+does not replace the explicit \(\mu_p\) convention used here.
+
+\section{Wrapped and interval reductions}
+\label{FI-II-3-reductions}
+
+The two action pieces now answer two different engineering questions.
+What kinetic coupling remains when a D6 gauge field is constant along
+an interval? What topological coefficient remains when a D4 wraps a
+two-cycle carrying RR flux? Both are integrations, but the first
+integrates a positive physical length and the second an oriented
+period. Figure~\ref{FI-II-3-fig-reductions} separates the geometries.
+
+For the interval calculation, take a flat unwarped D6 worldvolume
+\(M_6\times I\), constant dilaton, and physical interval coordinate
+\(s\in[0,L]\). The physical length \(L\) is measured with the
+same constant-dilaton string-frame metric used in
+\eqref{FI-II-3-eq-DBI}; the stretched D2 below uses that same length.
+Let the seven-dimensional gauge zero mode be
+independent of \(s\), with no mixed field-strength component in the
+term being reduced. The leading book-trace kinetic term is
+\begin{equation}\label{FI-II-3-eq-interval-integral}
+ S_{7,2}=-\frac{1}{4g_7^2}
+ \int_{M_6}d^6x\int_0^L ds\,F^a_{\mu\nu}F^{a\,\mu\nu}
+ =-\frac{1}{4g_6^2}\int_{M_6}d^6x\,F^a_{\mu\nu}F^{a\,\mu\nu},
+ \quad \frac1{g_6^2}=\frac{L}{g_7^2}.
+\end{equation}
+Here \(g_7\) labels the coupling in seven worldvolume dimensions,
+while \(g_6\) labels that of the six-dimensional zero mode; neither
+subscript is a brane value of \(p\). For D6, set \(p=6\) in
+\eqref{FI-II-3-eq-book-g}, obtaining
+\begin{equation}\label{FI-II-3-eq-D6-g7}
+ g_7^2=2(2\pi)^4g_s(\alpha')^{3/2},\qquad
+ g_6^2=\frac{2(2\pi)^4g_s(\alpha')^{3/2}}{L}.
+\end{equation}
+If \(L=5/2\) in the chosen length units, then
+\(g_6^2/g_7^2=1/L=2/5\). A shorter interval raises the
+six-dimensional coupling because less seven-dimensional kinetic
+volume is integrated. The formula says nothing by itself about
+warping, varying dilaton, endpoints, or the ultraviolet completion
+at \(L=0\).
+
+The zero-mode assumption is doing work. If the gauge field depends
+on \(s\), the coefficient in
+\eqref{FI-II-3-eq-interval-integral} does not by itself give the
+kinetic coefficient of an arbitrary six-dimensional field. One must
+decompose the seven-dimensional field into profiles along the
+interval and integrate each profile with the physical metric and
+dilaton measure. For the constant profile in the flat frame, that
+integral is exactly \(L\). This bulk coefficient alone supplies
+neither a boundary condition nor a localized degree of freedom at
+the two ends. It is the piece of a D6 interval construction that
+leading DBI can determine without specifying junction dynamics.
+
+There is a useful tension check using a different brane. A D2
+stretched along the same physical interval has energy per unit
+unwrapped spatial length, or action coefficient per 1+1 worldsheet
+volume,
+\begin{equation}\label{FI-II-3-eq-D2-tension}
+ T_{\mathrm{D2},I}=L\tau_2
+ =\frac{L}{(2\pi)^2g_s(\alpha')^{3/2}}.
+\end{equation}
+Combining this actual D2 tension with
+\eqref{FI-II-3-eq-D6-g7} and
+\eqref{FI-II-3-eq-interval-integral} cancels the interval and string
+units:
+\begin{equation}\label{FI-II-3-eq-D2-relation}
+ T_{\mathrm{D2},I}\,g_6^2
+ =\frac{L}{(2\pi)^2g_s(\alpha')^{3/2}}
+   \frac{2(2\pi)^4g_s(\alpha')^{3/2}}{L}
+ =2(2\pi)^2=8\pi^2.
+\end{equation}
+At \(L=5/2\), dividing by \(\pi^2\) still gives eight.
+This equality is a leading flat-space DBI relation between the
+specified D2 object and the zero-mode coupling. It is not an exact
+statement about an arbitrarily curved six-dimensional theory.
+
+For the second reduction, take a positively oriented D4 worldvolume
+\(M_3\times C\), where \(C\) is an oriented two-cycle and the
+product fixes the \(M_3\) orientation. We now use a Hermitian
+matrix connection \(A\) pulled back from \(M_3\), independent of
+the point on \(C\), with
+\begin{equation}\label{FI-II-3-eq-CS-convention}
+ F=dA+iA\wedge A,\qquad
+ \omega_3(A)=\operatorname{Tr}_{\!f}
+ \left(A\wedge dA+\frac{2i}{3}A\wedge A\wedge A\right),\qquad
+ d\omega_3=\operatorname{Tr}_{\!f}F\wedge F.
+\end{equation}
+This is the convention for the Chern--Simons form in the present
+reduction. Chapter 1's endpoint matrix convention is
+\(D_{\rm III.1}=d-i[A_{\rm III.1},\cdot]\), whereas the matrix
+coordinate here has \(D=d+i[A,\cdot]\). They describe the same
+adjoint derivative when \(A=-A_{\rm III.1}\); the corresponding
+curvature coordinate changes sign as well. The sign in
+\(\omega_3\) cannot be copied between these coordinates while
+keeping \(F=dA+iA^2\) fixed. For the rank-one case the cubic
+term vanishes, but the sign choice remains essential for the
+matrix expression.
+
+Define the normalized RR one-form and its curvature by
+\(\mathcal C_1=\mu_0C_1\) and
+\(\mathcal F_2=d\mathcal C_1\). The quadratic WZ term of the D4 is
+\begin{equation}\label{FI-II-3-eq-D4-WZ}
+ S_{\mathrm{D4},F^2}
+ =\frac{\mu_4\lambda^2}{2}
+  \int_{M_3\times C}C_1\wedge\operatorname{Tr}_{\!f}F\wedge F
+ =\frac{1}{8\pi^2}
+  \int_{M_3\times C}\mathcal C_1\wedge
+                \operatorname{Tr}_{\!f}F\wedge F .
+\end{equation}
+To see the half-factor rather than simply memorize it, insert the
+charge units:
+\begin{equation}\label{FI-II-3-eq-D4-half}
+ \frac{\mu_4\lambda^2}{2\mu_0}
+ =\frac{1}{(2\pi)^4(\alpha')^{5/2}}
+  \frac{(2\pi\alpha')^2}{2}
+  (\alpha')^{1/2}
+ =\frac{1}{2(2\pi)^2}=\frac{1}{8\pi^2}.
+\end{equation}
+Omitting the exponential's \(1/2\) would double the eventual bare
+Chern--Simons level.
+
+Assume the restricted RR curvature class has the integral oriented
+period \(K=\int_C\mathcal F_2/(2\pi)\in\mathbb Z\). With the
+connection pulled back from \(M_3\), its \(\omega_3\) is also
+independent of \(C\), as required by the displayed product reduction.
+For nonzero \(K\),
+\(\mathcal C_1\) is generally a collection of local potentials on
+patches of \(C\), not a globally defined one-form. The inherited
+patch or extension descent pairs this RR flux with the local
+Chern--Simons form. With the positive D4 wrapping orientation fixed
+above, the resulting three-dimensional term is
+\begin{equation}\label{FI-II-3-eq-CS-level}
+ S_{\rm CS}=\frac{1}{8\pi^2}
+ \left(\int_C\mathcal F_2\right)\int_{M_3}\omega_3
+ =\frac{K}{4\pi}\int_{M_3}\omega_3 .
+\end{equation}
+This descent equation specifies the restricted orientation and
+normalization used in later brane constructions. It should not be
+obtained by a global integration by parts in
+\eqref{FI-II-3-eq-D4-WZ}: a global \(\mathcal C_1\) would
+contradict a nonzero flux period on closed \(C\). Patch transitions
+or an extension supply the missing data. The chapter uses that
+descent input; it does not prove a general global pairing theorem.
+
+To locate the missing step, cover the oriented cycle by patches
+\(U_N,U_S\) on which one-form potentials
+\(\mathcal C_{1,N},\mathcal C_{1,S}\) exist. Each satisfies
+\(d\mathcal C_{1,N}=d\mathcal C_{1,S}=\mathcal F_2\) locally,
+but their difference on the overlap is transition data. The
+integral \(\int_C\mathcal F_2\) measures the obstruction to
+choosing a single potential on the whole closed cycle. The formal
+identity
+\begin{equation}\label{FI-II-3-eq-local-descent}
+ \mathcal C_1\wedge d\omega_3
+ =\mathcal F_2\wedge\omega_3-d(\mathcal C_1\wedge\omega_3)
+\end{equation}
+holds on one patch, where both forms exist. Adding patch integrals
+also adds overlap or extension terms. Discarding the local total
+derivatives alone would not establish a global sign. The adopted
+descent statement fixes that sign with positive wrapped orientation;
+this patch picture explains the qualification and is not a new
+proof of the global descent.
+
+For a concrete oriented period \(K=-2\), a positive wrapped D4
+produces bare level \(-2\) in \eqref{FI-II-3-eq-CS-level}.
+Reverse the wrapped D4 charge while keeping the orientation of
+\(M_3\), the cycle convention, and the RR flux fixed: the WZ source
+changes sign, and the bare level is \(+2\). This discrete sign
+contrasts with the positive length \(L\), which changes the
+continuous inverse gauge coupling in
+\eqref{FI-II-3-eq-interval-integral}. The interval relation feeds
+the D6 constructions of X.4; the flux descent
+feeds the M2-brane and three-dimensional gauge-theory examples of
+Volume VIII, Chapter~5. The dynamics of those constructions requires
+their additional ingredients.
+
+\begin{figure}[htbp]
+\centering
+\input{chapter-III.3/figures/reductions.tex}
+\caption{Two independent reductions. Left: a flat D6 has a gauge zero
+mode constant along the physical interval \(0\leq s\leq L\), so
+integrating its kinetic density multiplies \(1/g_7^2\) by \(L\).
+Right: a positively oriented D4 wraps \(M_3\times C\), and the
+oriented RR period \(K=\int_C\mathcal F_2/(2\pi)\) fixes the bare
+level. The ordered local tangent basis \((e_1,e_2)\) marks the positive
+orientation of the two-cycle \(C\); together with the stated \(M_3\)
+orientation it gives the positive D4 product orientation. Reversing
+D4 charge reverses the level while holding the
+\(M_3\) orientation fixed.}
+\label{FI-II-3-fig-reductions}
+\end{figure}
+
+\section{Exercises}
+\label{FI-II-3-exercises}
+
+The first five exercises ask for exact submitted coefficients or
+integers as well as written reasoning. The public companion supplies
+the JSON field names and grades those submitted values. The last
+exercise is a written interpretation question.
+\begin{enumerate}
+\item \textbf{E1, determinant signs.} On a flat 2+1 worldvolume
+take one physical slope \(u=\partial_1X\),
+\(e=\lambda F_{01}\), and \(b=\lambda F_{12}\).
+Compute the determinant of \(P[G]+\lambda F\) and submit the
+coefficients of \(u^2,e^2,b^2\) in its square root through
+quadratic order. Explain why the electric coefficient has its sign.
+
+\item \textbf{E2, two gauge coordinates.} For D3 at \(g_s=3/2\),
+submit \(g_{\rm book}^2/\pi\),
+\(g_{U(1),\mathrm{int}}^2/\pi\), and their ratio. Use
+\(\operatorname{Tr}_{\!f}(T^aT^b)=\delta^{ab}/2\), and explain
+in writing how \(A^0T=a\mathbf1\) preserves the integer-charge
+connection.
+
+\item \textbf{E3, orientation.} With \(B=0\), take a positively
+oriented D\(p\)-brane and an oriented two-cycle with
+\(\int_\Sigma F/(2\pi)=-3\). Submit the induced
+D\((p-2)\) charge in \(\mu_{p-2}\) units, then the charge after
+reversing parent-brane orientation while holding the flux-coordinate
+convention fixed. Show the charge-ratio step.
+
+\item \textbf{E4, interval and tension.} A flat D6 has an
+interval-constant gauge zero mode on a physical interval of length
+\(L=5/2\). Submit \(g_6^2/g_7^2\) and
+\(T_{\mathrm{D2},I}g_6^2/\pi^2\) in the book trace convention.
+Calculate the actual stretched D2 tension before canceling units.
+
+\item \textbf{E5, flux descent.} A positive D4 wraps
+\(M_3\times C\) with \(K=-2\) in the oriented RR convention
+of \eqref{FI-II-3-eq-CS-level}. Submit the bare Chern--Simons
+level, then the level after reversing wrapped charge with
+\(M_3\)'s orientation held fixed. Identify the factor of one-half
+in the WZ exponential.
+
+\item \textbf{E6, written interpretation.} Explain why a nonzero
+\(B\)-field, curvature terms, or restrictions on allowed worldvolume
+flux can change a naive lower-charge interpretation. Explain also why
+a nontrivial RR period requires patch or extension descent instead of
+a global \(\mathcal C_1\) integration by parts. No detailed global
+charge formula is requested.
+\end{enumerate}
+
+\begin{keybox}{Take-home message}
+DBI turns the pullback metric and invariant two-form into local scalar
+and gauge kinetic terms. WZ turns oriented worldvolume flux into RR
+source charge. With \(\lambda=2\pi\alpha'\), an integer-charge
+single-brane connection and a half-trace matrix component differ by a
+factor of two in their displayed couplings. A flat D6 interval gives
+\(1/g_6^2=L/g_7^2\) and a stretched D2 tension
+\(8\pi^2/g_6^2\); an oriented D4 RR period gives a bare
+three-dimensional Chern--Simons level. A reader should now be able to
+expand an induced determinant, translate the two gauge coordinates,
+integrate a restricted lower-charge flux, and track the orientation
+of a flux descent.
+\end{keybox}
+
+\section*{Status and sources}
+\addcontentsline{toc}{section}{Status and sources}
+\markboth{Status and sources}{Status and sources}
+
+The pullback, local \(B\)-gauge compensation and abelian DBI premise
+in Sections~\ref{FI-II-3-pullback} and \ref{FI-II-3-dbi} follow
+\textcite[physical PDF pp.~78--80, eqs.~(199), (204)--(207)]{FI_II_03_Johnson2000Primer}
+and \textcite[physical PDF p.~2, eqs.~(1)--(2)]{FI_II_03_Myers1999Dielectric}.
+The determinant series, nonunit electric/magnetic blocks and signs are
+\ec{MATH} deductions under their flat, slowly varying premises.
+The original full Dirichlet sigma-model derivation is identified by
+\textcite{FI_II_03_Leigh1989DBI} as a proof pointer, but its primary text was
+not used as an exact equation anchor here. The Born--Infeld analysis
+\textcite[physical PDF pp.~2--3]{FI_II_03_CallanMaldacena1997BI} supplies
+abelian context in its \(\alpha'=1\) units, not the present
+normalization.
+
+The RR charge and physical tension in
+\eqref{FI-II-3-eq-units} follow
+\textcite[physical PDF p.~109, eqs.~(274)--(275)]{FI_II_03_Johnson2000Primer}
+(cited physical input). The first equality of that source's equation (276) gives
+the single-brane abelian kinetic coefficient; its printed final
+expression omits \(g_s\) relative to equation (275). The book
+half-trace component translation in Section~\ref{FI-II-3-trace}
+is explicit \ec{MATH} algebra using the stated tension and trace conventions. Myers\textquotesingle{}
+string-frame metric and dilaton/kinetic convention on physical PDF
+pp.~4--5, and his equal tension/charge units on physical PDF p.~7,
+are source-local physical inputs. The algebraic conversion
+\(C_{\rm source}=g_sC_{\rm book}\) above relates those RR-potential
+units; it is not itself a further source declaration. The cylinder and
+minimal RR charge product
+in \textcite[physical PDF pp.~5--6, eqs.~(9)--(15)]{FI_II_03_Polchinski1995RR}
+provide an independent RR context but do not by themselves fix the
+book's absolute \(\mu_p\).
+
+The WZ exponential and first lower-source terms in
+Section~\ref{FI-II-3-wz} follow
+\textcite[physical PDF pp.~112--113, eqs.~(284)--(287)]{FI_II_03_Johnson2000Primer}
+and \textcite[physical PDF p.~2, eq.~(3)]{FI_II_03_Myers1999Dielectric}
+(cited physical input). The charge ratio and oriented integral are \ec{MATH}
+under the stated \(B=0\), integral-period and product-orientation
+conditions. They are not a full global charge classification.
+
+The flat constant-mode interval algebra and actual D2 tension in
+Section~\ref{FI-II-3-reductions} are \ec{MATH} consequences of
+the displayed tension and dimensional-reduction conventions. The D4 term uses the same WZ source, while its oriented flux-to-Chern--Simons descent is restricted to the stated patch and extension. Its Hermitian connection has
+\(F=dA+iA^2\) and
+\(\omega_3=\operatorname{Tr}_{\!f}(A\,dA+2iA^3/3)\). Chapter 1\textquotesingle{}s separate endpoint connection
+coordinate uses the opposite commutator sign and must be translated
+before comparison. The nonzero RR period prevents a global-potential
+integration by parts. Global Freed--Witten, curvature and K-theory
+refinements, a full disk proof, exact nonabelian DBI, derivative
+corrections, and warped interval dynamics are outside the results
+established here. No universal global descent follows from this local calculation.
+
+The cited physical inputs in this apparatus retain their stated source and
+regime and are cited physical inputs. The
+mathematical checks do not establish those physical premises.
+
+\printbibliography[heading=subbibliography]

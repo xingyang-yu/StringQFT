@@ -1,0 +1,1129 @@
+\chapter{Elliptic fibrations and the Kodaira classification}
+\label{FI-III-8-chapter}
+
+\section{The curve and the construction}
+\label{FI-III-8-opening}
+
+An elliptic curve can vary from point to point in a compactification. Most
+fibers are smooth tori. At special base points a cycle can shrink and the
+fiber becomes singular. Such degenerations are central to the geometric
+description of seven-branes. Their resolved curves also supply part of the
+geometric information used to identify nonabelian gauge algebras. To use
+this description, we must first learn what the equation of the varying
+curve actually determines.
+
+There are several objects in this question. A cubic equation defines a
+possibly singular Weierstrass model. A regular surface over a transverse
+base curve can have a reducible special fiber even when the cubic at the
+same base point is irreducible. Along a discriminant divisor in a larger
+base, the components can be permuted. Finally, relating that geometry to a
+physical gauge algebra requires a compactification and a physical
+interpretation of the resolved geometry. We will follow these objects in
+this order. An order of vanishing alone cannot replace all four steps.
+
+The first calculation uses a family whose two Weierstrass coefficients
+are both nonzero at the degeneration. A cancellation in the discriminant
+makes the distinction between a coefficient order and a fiber type visible.
+A further tuning changes the discriminant order without changing the
+central cubic. We then examine minimality, selected Tate forms and covers
+over the function field of a divisor. These calculations prepare the
+F-theory constructions in Volume X-A. They also identify which geometric
+information is complementary to the seven-brane charge transport of
+X.2.
+
+By the end of the chapter, the reader should be able to compute an exact
+discriminant order through cancellations; apply a selected Kodaira or Tate
+row with its hypotheses; distinguish a divisorial nonminimality from a
+point blowup; factor the displayed covers over the correct field; and
+explain why the resulting local algebra leaves the global gauge group
+undetermined. Chapter 7 supplies the K3 setting in which these questions
+already arise. Chapters 1 and 2 supply the local complex geometry and the
+line-bundle language.
+
+We derive the cubic discriminant, the local cancellation examples, the
+weighted bundle change and the selected cover factorizations. The Kodaira
+surface classification and the relation between covers and resolved
+components are cited results. We do not prove the classification or the
+existence of a global resolution. The physical gauge-algebra dictionary is
+an additional input. Keeping that boundary visible lets the same local
+calculation serve several later constructions without asserting a full
+compactification from a polynomial.
+
+\section{An elliptic curve varies}
+\label{FI-III-8-cubic}
+
+The first question is where a fiber stops being smooth. Work over the
+complex numbers and in characteristic zero throughout. An elliptic
+fibration with section is a family of genus-one curves together with a
+chosen point in each fiber. The section fixes the origin of the group law
+on a smooth fiber. On a local base patch, trivialize the relevant line
+bundles and write the short Weierstrass equation as
+\begin{equation}\label{FI-III-8-weierstrass}
+ y^2=P(x),\qquad P(x)=x^3+fx+g.
+\end{equation}
+Here $x,y$ are affine fiber coordinates, while $f,g$ are functions of the
+base coordinates in this trivialization. They are coefficients of the
+family, not additional fiber coordinates. The local formula does not
+assert that a genus-one fibration without a section admits this model.
+
+It is necessary to include the point at infinity. Let $[X:Y:Z]$ be
+homogeneous coordinates on the local projective plane, with $x=X/Z$ and
+$y=Y/Z$ on $Z\ne0$. The projective cubic is
+\begin{equation}\label{FI-III-8-projective}
+ F(X,Y,Z)=Y^2Z-X^3-fXZ^2-gZ^3=0,
+ \qquad O=[0:1:0].
+\end{equation}
+On $Z=0$, the equation forces $X=0$, so $O$ is the only point omitted by
+the affine chart. At that point $\partial F/\partial Z=Y^2=1$ in the
+$Y=1$ chart. The projective curve is therefore smooth at $O$, independently
+of $f$ and $g$. A singularity of the fiber, if present, occurs in the
+finite chart. This is why the section can remain well defined when the
+finite cubic degenerates.
+
+For the affine equation, put $H(x,y)=y^2-P(x)$. At a singular point both
+partial derivatives vanish. The complete condition is
+\begin{equation}\label{FI-III-8-common-root}
+ H=H_x=H_y=0
+ \quad\Longleftrightarrow\quad
+ y=0,\qquad P(x)=0,\qquad P'(x)=3x^2+f=0.
+\end{equation}
+Thus smoothness is a repeated-root question for a cubic. If $r$ is that
+common root, substituting $f=-3r^2$ into $P(r)=0$ gives
+\begin{equation}\label{FI-III-8-repeated-root}
+ f=-3r^2,\qquad g=2r^3,
+ \qquad 4f^3+27g^2=-108r^6+108r^6=0.
+\end{equation}
+The vanishing combination detects the collision even if neither
+coefficient vanishes. To verify its normalization and the converse,
+eliminate the common root by a resultant.
+
+For a monic cubic and its derivative, the Sylvester determinant gives
+\begin{equation}\label{FI-III-8-resultant}
+ \operatorname{Res}(P,P')=
+ \det\begin{pmatrix}
+ 1&0&f&g&0\\
+ 0&1&0&f&g\\
+ 3&0&f&0&0\\
+ 0&3&0&f&0\\
+ 0&0&3&0&f
+ \end{pmatrix}
+ =4f^3+27g^2\equiv\Delta.
+\end{equation}
+One can evaluate this determinant without expanding all permutations.
+Subtract three times the first row from the third, and three times the
+second row from the fourth. The first two columns then reduce the
+determinant to
+\begin{equation}\label{FI-III-8-resultant-reduction}
+ \det\begin{pmatrix}
+ -2f&-3g&0\\
+ 0&-2f&-3g\\
+ 3&0&f
+ \end{pmatrix}
+ =(-2f)(-2f^2)+3g(9g)=4f^3+27g^2.
+\end{equation}
+A resultant is zero precisely when the polynomials have a common root over
+the algebraic closure. Equations~\eqref{FI-III-8-common-root} and
+\eqref{FI-III-8-resultant}, together with the infinity check, therefore
+establish that the projective cubic is smooth precisely when $\Delta\ne0$.
+This test concerns the fiber. It does not test regularity of the total
+space of the family.
+
+There are three frequently encountered scalars. If $r_i$ are the roots of
+$P$, its monic polynomial discriminant is
+$\operatorname{disc}(P)=\prod_{i<j}(r_i-r_j)^2$. The sign in the
+resultant relation is $(-1)^{3(3-1)/2}=-1$. Consequently
+\begin{equation}\label{FI-III-8-normalizations}
+ \operatorname{disc}(P)=-\Delta,
+ \qquad \Delta_{\rm EC}=-16\Delta
+ =16\operatorname{disc}(P).
+\end{equation}
+Here $\Delta_{\rm EC}$ denotes the conventional elliptic-curve
+normalization. This chapter uses $\Delta=4f^3+27g^2$ in every order and
+coefficient calculation. Multiplication by a nonzero constant preserves a
+vanishing order, but it changes every quoted coefficient. A sign error
+can be invisible in a table of orders and still spoil a worked expansion.
+
+Now take a base coordinate $t$ and the concrete family
+\begin{equation}\label{FI-III-8-family}
+ f(t)=-12+3t,\qquad g(t)=16-6t.
+\end{equation}
+Both functions are units at $t=0$. Expanding the two terms of the
+discriminant separately gives
+\begin{equation}\label{FI-III-8-binomial}
+ \begin{aligned}
+ 4(-12+3t)^3&=-6912+5184t-1296t^2+108t^3,\\
+ 27(16-6t)^2&=6912-5184t+972t^2.
+ \end{aligned}
+\end{equation}
+The constant and linear terms cancel. The remaining polynomial is
+\begin{equation}\label{FI-III-8-family-delta}
+ \Delta(t)=-324t^2+108t^3=108t^2(t-3).
+\end{equation}
+For example, at $t=1$ the coefficients are $f=-9$, $g=10$, and
+$\Delta=-216\ne0$. The cubic has three distinct roots, since
+$P(x)=(x-2)(x^2+2x-5)$ there. At $t=0$, however,
+\begin{equation}\label{FI-III-8-central-cubic}
+ P_0(x)=x^3-12x+16=(x-2)^2(x+4).
+\end{equation}
+The singular point is $(x,y)=(2,0)$. Translate $x=2+\xi$, retaining $y$
+as the second affine coordinate. Its local equation becomes
+\begin{equation}\label{FI-III-8-node}
+ y^2=\xi^2(6+\xi),\qquad
+ y^2-6\xi^2=0\quad\hbox{to quadratic order}.
+\end{equation}
+The tangent cone has the distinct lines $y=\sqrt6\,\xi$ and
+$y=-\sqrt6\,\xi$. The central fiber is a nodal cubic. Its two local
+branches are not two irreducible projective components: $x+4$ is not a
+square in $\mathbb C[x]$, so $y^2-(x-2)^2(x+4)$ does not factor into two
+polynomials linear in $y$. The repeated root of $P_0$ produces a node of
+one cubic, rather than a pair of smooth projective curves.
+
+\begin{figure}[htbp]
+ \centering\input{chapter-IV.8/figures/cubic_family.tex}
+ \caption{Real affine slices of the same complex projective family
+ $y^2=x^3+(-12+3t)x+16-6t$. The left panel has $t=1$ and
+ $\Delta=-216$; the right has $t=0$ and a node at $(2,0)$. The finite
+ plots show both signs of $y$. Their unbounded branches meet the
+ projective point $O=[0:1:0]$, which is outside these affine plots and
+ is smooth in both fibers. The horizontal arrow specializes the base
+ parameter; it is not a resolution map. These are Weierstrass curves,
+ not the resolved $I_2$ component configuration.}
+ \label{FI-III-8-fig-family}
+\end{figure}
+
+Figure~\ref{FI-III-8-fig-family} shows this distinction in a real slice.
+The complex curve has more information than the drawing, but the
+collision and the two nodal tangents can already be seen. At a smooth
+base value the fiber is a compact complex genus-one curve after adding
+$O$. The affine plot alone is neither the compact torus nor its full
+complex topology. In particular, the number of visible real arcs cannot
+be used to count complex resolved components.
+
+For the displayed family, the total affine surface has equation
+$y^2-x^3+(12-3t)x-16+6t=0$. Its $t$ derivative is $-3x+6$, which also
+vanishes at $(x,y,t)=(2,0,0)$. The surface model is singular there. A
+regular surface over the same base requires another model. This is the
+first point at which Chapter 3's distinction between a singular space and
+its resolution becomes necessary. The discriminant has located the bad
+fiber; it has not drawn the fiber of that regular model.
+
+\section{Orders and minimal models}
+\label{FI-III-8-orders}
+
+How much can the order of a discriminant zero tell us? The answer uses
+both a valuation and a geometric hypothesis. In a local coordinate $t$
+transverse to a smooth base locus, write a nonzero function as a power of
+$t$ times a unit. Define
+\begin{equation}\label{FI-III-8-valuation}
+ h(t)=t^m h_0(t),\quad h_0(0)\ne0
+ \quad\Longrightarrow\quad
+ \operatorname{ord}_t h=m,\qquad \operatorname{ord}_t0=\infty.
+\end{equation}
+The local ring in this transverse direction is a discrete valuation ring.
+The rule for a sum is an inequality, not an equality. Applied to the
+Weierstrass discriminant it says
+\begin{equation}\label{FI-III-8-order-inequality}
+ \operatorname{ord}_t\Delta\geq
+ \min\{3\operatorname{ord}_t f,\,2\operatorname{ord}_t g\}.
+\end{equation}
+When the two candidate leading orders agree, their coefficients can
+cancel. Our first example has minimum zero and actual order two. The
+physical lesson is that the locus and strength of the degeneration depend
+on the relation between the coefficients, not merely on their individual
+zeros.
+
+To see a second cancellation without changing the central curve, introduce
+a constant $c$ and replace only $g$:
+\begin{equation}\label{FI-III-8-tuned-family}
+ f=-12+3t,\qquad g=16-6t+ct^2.
+\end{equation}
+The cubic power of $f$ is unchanged. The complete square of $g$ is
+\begin{equation}\label{FI-III-8-g-square}
+ g^2=256-192t+(36+32c)t^2-12ct^3+c^2t^4.
+\end{equation}
+Multiplying by $27$ and adding the first line of
+\eqref{FI-III-8-binomial} gives the full polynomial
+\begin{equation}\label{FI-III-8-full-tuned-delta}
+ \Delta=(-324+864c)t^2+(108-324c)t^3+27c^2t^4.
+\end{equation}
+There is no higher tail: $f^3$ has degree three in $t$ and $g^2$ has degree
+four. This matters when a leading coefficient is tuned away. An expression
+for just the first two coefficients would leave the rest of the family
+unspecified.
+
+The order-two coefficient vanishes at a unique value of $c$:
+\begin{equation}\label{FI-III-8-tuning-value}
+ -324+864c=0\quad\Longrightarrow\quad c=\frac38.
+\end{equation}
+Substitution gives
+\begin{equation}\label{FI-III-8-order-three}
+ \left.\Delta\right|_{c=3/8}
+ =-\frac{27}{2}t^3+\frac{243}{64}t^4
+ =-\frac{27}{2}t^3\left(1-\frac9{32}t\right).
+\end{equation}
+Thus the exact order is three, with coefficient $-27/2$. The value
+$c=1/3$, for comparison, leaves $-36t^2$ and still has order two. The
+fraction $3/8$ is fixed by the cancellation. Both $c=0$ and $c=3/8$
+have the same central equation~\eqref{FI-III-8-central-cubic}. The
+central nodal curve therefore cannot distinguish these two degenerations.
+
+We now state the setting in which an order triple can be read as a
+Kodaira fiber type. Consider a proper flat genus-one surface fibration
+with a section over a smooth complex curve. Assume that the generic fiber
+is smooth, so its discriminant is not identically zero. Use a regular
+relatively minimal surface model. Relative minimality means that no
+fiber contains an exceptional smooth rational curve of self-intersection
+$-1$ which can be contracted in the surface. It excludes \emph{vertical}
+$(-1)$-curves. A section maps onto the base and is horizontal; it is not
+excluded by this condition. Under these hypotheses the cited Kodaira
+classification identifies the special fiber from the minimal
+Weierstrass data. We use selected rows in
+Table~\ref{FI-III-8-tab-kodaira}. We do not prove that classification.
+
+\begin{table}[htbp]
+\centering\small
+\begin{tabular}{ccccp{.27\textwidth}}
+\hline
+Fiber & $\operatorname{ord}f$ & $\operatorname{ord}g$ & $\operatorname{ord}\Delta$
+ & Monodromy or scope \\
+\hline
+$I_n$, $n\geq1$ & $0$ & $0$ & $n$ & split (surface) \\
+\hline
+$\mathrm{II}$ & $\geq1$ & $1$ & $2$ & irreducible cusp \\
+\hline
+$\mathrm{III}$ & $1$ & $\geq2$ & $3$ & split (surface) \\
+\hline
+$\mathrm{IV}$ & $\geq2$ & $2$ & $4$ & split (surface) \\
+\hline
+$I_0^*$ & $\geq2$ & $\geq3$ & $6$ & split (surface) \\
+\hline
+$\mathrm{II}^*$ & $\geq4$ & $5$ & $10$ & split (surface) \\
+\hline
+Nonminimal input & $\geq4$ & $\geq6$ & $\geq12$ & change of model required \\
+\hline
+\end{tabular}
+\caption{Selected order rows of the cited surface classification, with
+ the exact discriminant order shown. The last line is a boundary for the
+ Weierstrass input, not an additional fiber of a regular relatively
+ minimal surface. Over a positive-dimensional divisor the residue field
+ need not be algebraically closed. The split, semi-split and non-split
+ refinements in Tables~\ref{FI-III-8-tab-tate} and
+ \ref{FI-III-8-tab-algebra} then carry additional information.}
+\label{FI-III-8-tab-kodaira}
+\end{table}
+
+A useful horizontal control is a section of self-intersection $-1$ on an
+elliptic surface. Its intersection with a generic fiber is one, whereas a
+vertical curve maps to a point on the base. Contracting that section is
+not a contraction within a fiber. Thus its self-intersection does not
+contradict relative minimality. Replacing the required phrase by ``no
+$(-1)$-curves anywhere'' would rule out legitimate sectioned examples.
+Regularity, relative minimality and the location of a curve are separate
+conditions.
+
+Under the surface hypotheses, our $c=0$ and $c=3/8$ data give $I_2$ and
+$I_3$, respectively. These are fibers of the regular relatively minimal
+model. The $I_2$ fiber consists of two rational components meeting at two
+points; $I_3$ has three rational components in a cycle. In both cases each
+component has multiplicity one. Figure~\ref{FI-III-8-fig-components}
+records their incidences. The central Weierstrass nodal cubic is the same
+in the two families, but its surrounding surface and the resolved fiber
+are different. Calling the nodal cubic itself an $I_2$ configuration
+would identify objects with different numbers of irreducible components.
+
+\begin{figure}[htbp]
+ \centering\input{chapter-IV.8/figures/resolved_components.tex}
+ \caption{Incidence graphs of cited resolved transverse fibers, conditional
+ on a regular relatively minimal model. A vertex represents a whole
+ rational component, not a point on the original cubic; an edge represents
+ an intersection. In $I_2$ the two edges are two distinct intersections.
+ All $I_2$ and $I_3$ multiplicities are one. In $I_0^*$ the central
+ component has multiplicity two, the four outer ones multiplicity one.
+ The section meets $C_0$, leaving $C_1,C_2,C_3$ as the three outer
+ components relevant to the cubic-cover permutation. They can form three,
+ two or one orbits. The drawings are not a construction of a global
+ resolution and are distinct from Figure~\ref{FI-III-8-fig-family}.}
+ \label{FI-III-8-fig-components}
+\end{figure}
+
+For an example on the other side of the table, take
+\begin{equation}\label{FI-III-8-IIstar}
+ f=2t^4,\quad g=3t^5,
+ \qquad\Delta=32t^{12}+243t^{10}
+ =t^{10}(243+32t^2).
+\end{equation}
+The unit $243+32t^2$ has nonzero constant term. The exact triple is
+$(4,5,10)$ and the cited row is $\mathrm{II}^*$, subject to the stated
+surface hypotheses. Increasing the exponent of $g$ by one gives
+\begin{equation}\label{FI-III-8-nonminimal}
+ f=2t^4,\quad g=3t^6,
+ \qquad\Delta=(32+243)t^{12}=275t^{12}.
+\end{equation}
+The second triple is $(4,6,12)$. It reaches the nonminimal threshold on
+the original model. It cannot be assigned the same relatively minimal
+fiber by continuing the preceding row beyond its hypotheses.
+
+Why does a formal removal of common factors require care globally?
+Let $\mathcal L$ be the Weierstrass line bundle on a fixed smooth base
+$B$. The weights of the local fiber coordinates imply
+\begin{equation}\label{FI-III-8-bundles}
+ x\sim\mathcal L^2,\qquad y\sim\mathcal L^3,
+ \qquad f\in H^0(B,\mathcal L^4),\qquad
+ g\in H^0(B,\mathcal L^6).
+\end{equation}
+The symbol $\sim$ here describes the transition weight in local
+trivializations. Suppose a Cartier divisor $D$ has local equation $s=0$
+and $f=s^4\widetilde f$, $g=s^6\widetilde g$. The change
+$x=s^2\widetilde x$, $y=s^3\widetilde y$ gives, away from $s=0$,
+\begin{equation}\label{FI-III-8-removal}
+ \widetilde y^2=\widetilde x^3+
+ \frac f{s^4}\widetilde x+\frac g{s^6},
+ \qquad\widetilde\Delta=\frac\Delta{s^{12}}.
+\end{equation}
+This expression extends a different Weierstrass model across $D$. Since
+$s$ is a local representative of the divisor section, the transformed
+coefficients have weights
+\begin{equation}\label{FI-III-8-LminusD}
+ \widetilde f\in H^0\bigl(B,(\mathcal L(-D))^4\bigr),\quad
+ \widetilde g\in H^0\bigl(B,(\mathcal L(-D))^6\bigr),\quad
+ \widetilde{\mathcal L}=\mathcal L(-D).
+\end{equation}
+For example, removing $t^4,t^6$ from
+\eqref{FI-III-8-nonminimal} gives $\widetilde f=2$,
+$\widetilde g=3$, $\widetilde\Delta=275$ locally. The substitution is
+singular at $t=0$; it is not an invertible coordinate transformation on
+the original special fiber. If the original Calabi--Yau construction used
+$\mathcal L=K_B^{-1}$, then $\mathcal L(-D)$ need not equal $K_B^{-1}$.
+Local removal does not preserve that fixed-base construction automatically.
+This is the line-bundle issue from Chapter 2 in an explicit degeneration.
+
+A point in a base of complex dimension two poses a different problem.
+Use local coordinates $(z,u)$ and take
+\begin{equation}\label{FI-III-8-point-model}
+ f=z^4,\qquad g=u^6,\qquad \Delta=4z^{12}+27u^{12}.
+\end{equation}
+At the origin, orders in the maximal ideal $(z,u)$ give $(4,6,12)$.
+There is no common divisor of $z^4$ and $u^6$ in this local ring: the
+prime factors $z$ and $u$ are distinct. The fixed-base divisor removal
+above cannot be applied there. Blow up the base point and examine only
+the chart $u=zh$, where $h$ is the new exceptional-direction coordinate.
+The pullbacks and formal fiber scaling are
+\begin{equation}\label{FI-III-8-point-chart}
+ f=z^4,\quad g=z^6h^6,\quad
+ x=z^2x',\quad y=z^3y',\qquad
+ (y')^2=(x')^3+x'+h^6.
+\end{equation}
+After dividing by $z^6$, the transformed coefficients and discriminant
+are
+\begin{equation}\label{FI-III-8-point-delta}
+ f'=1,\qquad g'=h^6,\qquad\Delta'=4+27h^{12}.
+\end{equation}
+At a generic point of the exceptional locus $z=0$, this discriminant is
+nonzero. At its twelve simple complex zeros in the $h$ chart, further
+local analysis is needed. We have computed one chart, not constructed a
+global resolved compactification. The base has changed as well as the
+fiber equation. For a blowup of a smooth surface at a point, its canonical
+bundle obeys
+\begin{equation}\label{FI-III-8-canonical-blowup}
+ K_{B'}=\pi^*K_B+E,
+\end{equation}
+where $E$ is the exceptional divisor. Thus an arbitrary point blowup or
+its inverse cannot be described as preserving the canonical bundle
+without a corresponding calculation. A tensor-branch interpretation
+requires still more physical information.
+
+Finally, when $B$ has higher dimension and $D$ is a smooth discriminant
+divisor, the generic point of $D$ has a residue field such as
+$\mathbb C(u)$. A transverse parameter still gives a discrete valuation.
+To use the surface classification in this direction, we assume a flat
+sectioned model, smooth generic fiber and an available regular relatively
+minimal resolved transverse model. This is a conditional transverse use
+of the theorem. It is not an existence theorem for a global resolution
+of the higher-dimensional total space. In particular, the point
+calculation above cannot be promoted to a classification of all
+codimension-two fibers. With this boundary fixed, we can ask which local
+coefficient forms retain the information that orders alone discard.
+
+\section{Reading a Tate model}
+\label{FI-III-8-tate}
+
+The purpose of a Tate form is to organize local equations so that certain
+orders and residual polynomials become accessible. It is not a universal
+global coordinate system. Work near a smooth divisor $D=\{t=0\}$ in a
+base patch. The Tate equation is
+\begin{equation}\label{FI-III-8-tate-equation}
+ y^2+a_1xy+a_3y=x^3+a_2x^2+a_4x+a_6.
+\end{equation}
+The subscripts denote the Weierstrass weights of the coefficients. Each
+$a_i$ is a base function after local trivialization. Bounds on its
+$t$ order specify a local ansatz. Additional cancellations and residual
+conditions determine which generic fiber that ansatz actually produces.
+The existence of such a convenient form over one patch does not establish
+its existence everywhere on $D$ or across intersections of divisors.
+
+Table~\ref{FI-III-8-tab-tate} copies the selected coefficient bounds and
+discriminant orders from the source Tate table. We display the output as
+a conditional local Lie algebra rather than a global gauge group. The
+surface and resolved-transverse hypotheses of the previous section still
+apply to the fiber interpretation. The physical interpretation of the
+last column is stated separately in Section~\ref{FI-III-8-physics}.
+
+\begin{table}[htbp]
+\centering\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{cccccccc}
+\hline
+Fiber & $a_1$ & $a_2$ & $a_3$ & $a_4$ & $a_6$ & $\Delta$ & Monodromy; local algebra \\
+\hline
+$\mathrm{IV}$ & $1$ & $1$ & $1$ & $2$ & $2$ & $4$ & non-split; $\mathfrak{sp}(1)$ \\
+\hline
+$\mathrm{IV}$ & $1$ & $1$ & $1$ & $2$ & $3$ & $4$ & split; $\mathfrak{su}(3)$ \\
+\hline
+$I_0^*$ & $1$ & $1$ & $2$ & $2$ & $3$ & $6$ & non-split; $\mathfrak g_2$ \\
+\hline
+$I_0^*$ & $1$ & $1$ & $2$ & $2$ & $4$ & $6$ & semi-split; $\mathfrak{so}(7)$ \\
+\hline
+$I_0^*$ & $1$ & $1$ & $2$ & $2$ & $4$ & $6$ & split; $\mathfrak{so}(8)$ \\
+\hline
+\end{tabular}
+\caption{Selected local Tate ansatze. Entries in the $a_i$ columns are
+ lower bounds on $\operatorname{ord}_t a_i$; the displayed
+ $\operatorname{ord}_t\Delta$ is the exact generic order required for the
+ indicated type. The two final rows have identical bounds and require
+ different residual factorization. The split $I_0^*$ row in particular
+ needs the finite square test derived below. The last column uses the
+ additional physical dictionary, not coefficient orders alone.}
+\label{FI-III-8-tab-tate}
+\end{table}
+
+To read the two final rows, set
+\begin{equation}\label{FI-III-8-tate-orders}
+ \begin{aligned}
+ a_1&=O(t),& a_2&=t\alpha+O(t^2),&a_3&=O(t^2),\\
+ a_4&=t^2\beta+O(t^3),&a_6&=O(t^4).
+ \end{aligned}
+\end{equation}
+Here $\alpha$ and $\beta$ are the leading restrictions to $D$. For the
+explicit examples $D$ has local coordinate $u$ and its function field is
+$\mathbb C(u)$. The notation $O(t^m)$ means membership in the $m$th
+power of the transverse ideal, with coefficients allowed in that field.
+We require
+\begin{equation}\label{FI-III-8-nondegenerate-tate}
+ \beta(\alpha^2-4\beta)\ne0\quad\hbox{in }\mathbb C(u).
+\end{equation}
+This will ensure that the leading cubic is separable and that its root at
+zero does not coincide with another root. A zero at an isolated value of
+$u$ is a separate exceptional locus, not a zero of the rational function
+as an element of the field.
+
+We first remove the terms linear in $y$. Define the new coordinate
+$y_c=y+(a_1x+a_3)/2$. This translation is invertible in characteristic
+zero and gives the exact equation
+\begin{equation}\label{FI-III-8-complete-square}
+ y_c^2=x^3+\left(a_2+\frac{a_1^2}{4}\right)x^2
+ +\left(a_4+\frac{a_1a_3}{2}\right)x
+ +\left(a_6+\frac{a_3^2}{4}\right).
+\end{equation}
+The added terms have orders at least two, three and four, respectively.
+They do not change the leading orders one and two of the first two
+coefficients. Substitute $x=tX$. The right hand side is
+\begin{equation}\label{FI-III-8-leading-cubic}
+ t^3\bigl[X^3+\alpha X^2+\beta X\bigr]+O(t^4)
+ =t^3X(X^2+\alpha X+\beta)+O(t^4).
+\end{equation}
+Every correction from completing the square contributes at least $t^4$:
+$a_1^2x^2$ has order four, $a_1a_3x$ order four, and the constant
+terms order four. This establishes which cubic the stated bounds expose.
+
+Equation~\eqref{FI-III-8-leading-cubic} is a leading-polynomial
+calculation, not a claim that one can introduce $y_c/t^{3/2}$ as a
+single-valued coordinate. No fractional-power change of fiber coordinate
+is used. The residual polynomial in $X$ is the object used in the cited
+component-cover criterion. We have derived that polynomial from the
+Tate ansatz; we have not constructed the resolution by this substitution.
+
+The root $X=0$ is already defined over $\mathbb C(u)$. The remaining
+quadratic has roots
+\begin{equation}\label{FI-III-8-quadratic-roots}
+ X_\pm=\frac{-\alpha\pm\sqrt{\alpha^2-4\beta}}2.
+\end{equation}
+The cubic has three factors over the field precisely when the square
+root belongs to the field. If it does not, it has the one linear factor
+and one irreducible quadratic. Condition~\eqref{FI-III-8-nondegenerate-tate}
+excludes repeated roots in both cases. The finite residual square test
+obtained from the original Tate coefficients is therefore
+\begin{equation}\label{FI-III-8-finite-residue}
+ \left.\frac{a_2^2-4a_4}{t^2}\right|_{t=0}
+ =\alpha^2-4\beta.
+\end{equation}
+The power of $t$ in this formula follows from
+$a_2^2-4a_4=t^2(\alpha^2-4\beta)+O(t^3)$. Dividing by $t^4$
+would generically produce a pole, not a restriction to $D$. The precise
+source-text discrepancy is recorded in the chapter-end apparatus.
+
+To compare this factor test with a short Weierstrass cover, translate the
+residual variable by $X=Y-\alpha/3$. The variable $Y$ here belongs to
+the residual cubic; it is not the original fiber coordinate $y$ or $y_c$.
+Direct expansion gives
+\begin{equation}\label{FI-III-8-translate-cubic}
+ X^3+\alpha X^2+\beta X=Y^3+pY+q,
+ \qquad p=\beta-\frac{\alpha^2}3,\quad
+ q=\frac{2\alpha^3}{27}-\frac{\alpha\beta}3.
+\end{equation}
+This is an invertible translation over $\mathbb C(u)$. It preserves the
+number and degrees of irreducible factors. It also fixes the sign
+translation between the quadratic residual and the short-cubic
+scalar. Indeed,
+\begin{equation}\label{FI-III-8-p-cube}
+ 4p^3=4\beta^3-4\alpha^2\beta^2
+ +\frac43\alpha^4\beta-\frac4{27}\alpha^6,
+\end{equation}
+while
+\begin{equation}\label{FI-III-8-q-square}
+ 27q^2=\frac4{27}\alpha^6-\frac43\alpha^4\beta
+ +3\alpha^2\beta^2.
+\end{equation}
+Adding these expressions cancels the two highest powers of $\alpha$ and
+leaves
+\begin{equation}\label{FI-III-8-residual-discriminant}
+ 4p^3+27q^2=-\beta^2(\alpha^2-4\beta),\qquad
+ \operatorname{disc}_X\bigl(X(X^2+\alpha X+\beta)\bigr)
+ =\beta^2(\alpha^2-4\beta).
+\end{equation}
+The leading cubic has nonzero discriminant precisely under
+\eqref{FI-III-8-nondegenerate-tate}. The sign matches
+\eqref{FI-III-8-normalizations}; calling the quadratic discriminant
+itself the book short-Weierstrass discriminant would lose the factor
+$-\beta^2$.
+
+A full worked split case is $\alpha=u+1$, $\beta=u$. The residual and
+factorization are
+\begin{equation}\label{FI-III-8-tate-split}
+ \alpha^2-4\beta=(u+1)^2-4u=(u-1)^2,
+ \qquad X(X^2+(u+1)X+u)=X(X+1)(X+u).
+\end{equation}
+Its polynomial discriminant is $u^2(u-1)^2$, nonzero as a rational
+function. At $u=0$ or $u=1$ roots collide, so the generic conclusion
+does not apply at those points. At the ordinary value $u=2$, the roots
+are $0,-1,-2$, their squared difference product is $4$, and the book
+scalar is $-4$. The translated coefficients are $p=-1$, $q=0$, giving
+the same scalar. This numerical specialization checks the normalization;
+the explicit rational factors establish the generic splitting.
+
+For a semi-split example choose $\alpha=0$, $\beta=-u$. Then
+\begin{equation}\label{FI-III-8-tate-semisplit}
+ X(X^2-u),\qquad\alpha^2-4\beta=4u,
+ \qquad\operatorname{disc}_X=4u^3,\qquad4p^3+27q^2=-4u^3.
+\end{equation}
+A rational square has even valuation at $u=0$, whereas $4u$ has valuation
+one. The quadratic is therefore irreducible over $\mathbb C(u)$.
+The cubic has two irreducible factors, and its leading discriminant is
+nonzero away from $u=0$. At the closed point $u=1$ the polynomial
+becomes $X(X-1)(X+1)$ over $\mathbb C$. That pointwise factorization
+does not change the generic semi-split answer. The next section explains
+why the field in this statement is part of the geometry. The pitfall in
+using the last two Tate rows is now explicit: the coefficient bounds
+coincide, while the residual square class can differ.
+
+\section{Covers over the divisor}
+\label{FI-III-8-covers}
+
+The physical question behind a split label is whether resolved fiber
+components can be distinguished consistently as one moves along the
+discriminant divisor. A picture over one closed complex point cannot
+answer that question. Let $u$ vary along a smooth divisor $D$, let $t$
+be its transverse coordinate, and work at the generic point of $D$.
+For our examples the residue field and a convenient arithmetic subfield
+are
+\begin{equation}\label{FI-III-8-fields}
+ K=\mathbb C(u),\qquad K_0=\mathbb Q(u)\subset K.
+\end{equation}
+A function in $K$ is a ratio of polynomials in $u$ with complex
+coefficients. It need not have a rational square or cube root. The
+complex constants are algebraically closed; the rational function field
+is not. An algebraic cover specified by a polynomial in an indeterminate
+$\psi$ records the multivalued roots over $D$.
+
+For a separable polynomial, its irreducible factors over $K$ specify the
+connected generic parts of the finite cover. We count distinct factors
+only in the separable examples below. The identification of this cover
+with permutations of particular resolved components is part of the cited
+Kodaira/Tate analysis. It is not a consequence of factoring an arbitrary
+polynomial. The relevant leading discriminants must be nonzero in $K$.
+Their zeros at special $u$ mark exceptional loci outside the generic
+analysis.
+
+Two field comparisons prevent misleading answers. First,
+\begin{equation}\label{FI-III-8-constant-extension}
+ \psi^2-2\ \hbox{is irreducible over }\mathbb Q(u),\qquad
+ \psi^2-2=(\psi-\sqrt2)(\psi+\sqrt2)
+ \ \hbox{over }\mathbb C(u).
+\end{equation}
+Thus factorization over $K_0$ alone is insufficient. Second, after fixing
+an ordinary complex value $u=u_0$, a nondegenerate quadratic or cubic
+always factors over $\mathbb C$. Such a specialization discards the
+question of whether roots can be chosen as rational functions of $u$.
+We will justify every nonsplitting statement over $K$ itself.
+
+The needed obstruction is elementary. At a point $u=a$, let
+$v_a(R)$ be the order of a rational function $R$, negative for a pole.
+If $R=A/B$ with common factors removed, then
+\begin{equation}\label{FI-III-8-power-valuation}
+ v_a(R^m)=m\bigl(v_a(A)-v_a(B)\bigr)\in m\mathbb Z.
+\end{equation}
+A simple zero or pole is therefore impossible for a rational $m$th power
+with $m>1$. This argument works with complex coefficients. It is the
+extra mathematical step needed when exact polynomial arithmetic is
+performed over $K_0$.
+
+For type $\mathrm{IV}$ take the short Weierstrass ansatz
+\begin{equation}\label{FI-III-8-IV-family}
+ f=t^2F(u),\qquad g=t^2q(u),\qquad
+ \Delta=t^4\bigl(27q(u)^2+4t^2F(u)^3\bigr).
+\end{equation}
+Here $F$ and $q$ are nonzero in $K$. The exact generic orders are
+$(2,2,4)$, so the cited $\mathrm{IV}$ row applies under the geometric
+hypotheses already stated. In a chosen trivialization its cover is
+\begin{equation}\label{FI-III-8-IV-cover}
+ \psi^2-q(u)=0.
+\end{equation}
+It has two factors if $q$ is a square in $K$, and one if it is not.
+The assumption $q\ne0$ ensures separability. The exceptional zeros of
+$q$ must not be silently included in this generic row.
+
+Take $F=1$ and first set $q=(u+2)^2$. The complete discriminant and the
+cover factorization are
+\begin{equation}\label{FI-III-8-IV-split}
+ \Delta=t^4\bigl(27(u+2)^4+4t^2\bigr),\qquad
+ \psi^2-(u+2)^2=(\psi-u-2)(\psi+u+2).
+\end{equation}
+For $u\ne-2$ the two roots are distinct. There are two generic cover
+components, so the branch is split. At $u=0$, for example, the leading
+coefficient of $\Delta/t^4$ is $432$, and the cover roots are $\pm2$.
+At $u=-2$ the leading coefficient vanishes and the roots coincide.
+The generic label has reached its boundary; a statement about that point
+needs another calculation.
+
+Next take $q=u^2+2$, retaining $F=1$. Now
+\begin{equation}\label{FI-III-8-IV-nonsplit}
+ \Delta=t^4\bigl(27(u^2+2)^2+4t^2\bigr),\qquad
+ \psi^2-u^2-2=0.
+\end{equation}
+The roots of $u^2+2$ in the complex $u$ plane are
+$a_\pm=\pm i\sqrt2$. Each is simple, since its derivative $2a_\pm$
+is nonzero. If $R(u)^2=u^2+2$ in $K$, then
+\begin{equation}\label{FI-III-8-IV-obstruction}
+ 2v_{a_+}(R)=v_{a_+}(u^2+2)=1,
+\end{equation}
+which is impossible. A quadratic over a field is reducible precisely
+when it has a root there, so this cover is irreducible over $K$.
+It is non-split. Its leading discriminant coefficient is nonzero outside
+$u=\pm i\sqrt2$. At $u=0$ the two complex roots are $\pm\sqrt2$.
+Those numerical roots coexist with generic irreducibility. The
+obstruction concerns varying $u$, not solving a quadratic at one point.
+
+For $I_0^*$, use a different transverse scaling:
+\begin{equation}\label{FI-III-8-Istar-family}
+ f=t^2A(u),\qquad g=t^3B(u),\qquad
+ \Delta=t^6d(u),\qquad d(u)=4A(u)^3+27B(u)^2.
+\end{equation}
+The assumption is $d\ne0$ in $K$. Its exact generic discriminant order
+is six. The cited component cover is
+\begin{equation}\label{FI-III-8-Istar-cover}
+ \psi^3+A(u)\psi+B(u)=0.
+\end{equation}
+Its three, two or one irreducible factors distinguish split, semi-split
+and non-split branches. A separable cubic with two factors must have a
+linear factor and an irreducible quadratic. This is exactly the pattern
+exposed by the semi-split Tate example, after the translation to a short
+cubic.
+
+For a split example choose the cubic through its rational roots:
+\begin{equation}\label{FI-III-8-Istar-split-expand}
+ \begin{aligned}
+ (\psi-u)(\psi-1)(\psi+u+1)
+ &=\bigl(\psi^2-(u+1)\psi+u\bigr)(\psi+u+1)\\
+ &=\psi^3-(u^2+u+1)\psi+u(u+1).
+ \end{aligned}
+\end{equation}
+The sum of the three roots $u,1,-u-1$ is zero, as a short cubic
+requires. Thus $A=-(u^2+u+1)$ and $B=u(u+1)$, and direct substitution
+or the squared root differences gives
+\begin{equation}\label{FI-III-8-Istar-split-delta}
+ d(u)=-(u-1)^2(u+2)^2(2u+1)^2.
+\end{equation}
+This is the book scalar, with the minus sign relative to the polynomial
+discriminant. It is nonzero generically. The roots collide at $u=1,-2$
+or $-1/2$, so those values are excluded. At $u=0$, the roots are
+$0,1,-1$, $A=-1$, $B=0$ and $d=-4$. Although $g$ vanishes on that
+slice, the exact discriminant order remains six; the cover is still
+separable there. One coefficient alone is not the generic condition.
+
+The semi-split example is
+\begin{equation}\label{FI-III-8-Istar-semi}
+ \psi(\psi^2-u)=\psi^3-u\psi,
+ \qquad A=-u,\quad B=0,\quad d=-4u^3.
+\end{equation}
+The root $\psi=0$ is rational. If the quadratic had a rational root
+$R$, then $2v_0(R)=v_0(u)=1$. It therefore stays irreducible even over
+$K=\mathbb C(u)$. The count is two, with a nonzero leading scalar away
+from $u=0$. The zero function $B$ has infinite order in the transverse
+parameter; this is compatible with the $\operatorname{ord}g\geq3$
+entry of the row. A local classification table can allow an infinite
+coefficient order while requiring a finite exact discriminant order.
+
+Finally take
+\begin{equation}\label{FI-III-8-Istar-nonsplit}
+ \psi^3-u=0,\qquad A=0,\quad B=-u,\quad d=27u^2.
+\end{equation}
+A reducible cubic over a field must have a linear factor. Such a factor
+would give $R^3=u$ for a rational function $R$, implying
+\begin{equation}\label{FI-III-8-cube-obstruction}
+ 3v_0(R)=1.
+\end{equation}
+No such integer valuation exists. The cubic is irreducible over $K$.
+It has one generic component and is non-split, with $u=0$ excluded.
+The derivative is $3\psi^2$; it has no common root with $\psi^3-u$
+when $u$ is nonzero in the field. Thus the cubic is separable, as the
+nonzero scalar also shows. At $u=1$ the specialized polynomial has the
+three complex cube roots of unity. Those roots do not supply a rational
+function $u^{1/3}$ on $D$.
+
+
+
+Figure~\ref{FI-III-8-fig-components} makes the component information
+visible. In the resolved $I_0^*$ fiber a section distinguishes one outer
+component. The other three are the ones whose permutation is encoded
+by the cited cubic cover. Three rational roots leave them individually
+distinguished. A rational root and an irreducible quadratic leave one
+fixed and exchange the other two. An irreducible cubic gives one orbit
+of three. Counting these orbits is a geometric operation; assigning the
+result a physical Lie algebra requires the next step.
+
+These examples establish more than a factor count over rational
+coefficients, and less than a full classification of all degenerations.
+The explicit factors establish the split cases over $\mathbb C(u)$.
+Valuations at simple complex zeros establish the nonsplit factors there.
+All leading scalars are nonzero functions, with the exceptional points
+listed. This is the information needed before using the local dictionary
+in Volume X-A. At an intersection of discriminant divisors, or at a zero
+of a leading scalar, a generic-divisor answer cannot be reused as a
+matter calculation. The nearby Chapter 7 K3 examples provide a useful
+surface comparison: their base is a curve, so a discriminant component is
+a closed point and carries no along-divisor function-field variation of
+this kind.
+
+\section{From fiber geometry to physics}
+\label{FI-III-8-physics}
+
+What does a cover factorization contribute to a QFT construction? It
+identifies a component-permutation pattern in the geometric setting for
+which the cover criterion holds. In an appropriate F-theory
+compactification, a suitable flat resolved generic-divisor geometry and
+the cited gauge-algebra dictionary turn that pattern into a local
+nonabelian Lie algebra. The physical dictionary is an additional premise.
+Neither a polynomial discriminant nor an incidence graph derives the
+physical spectrum of a compactification by itself.
+
+Table~\ref{FI-III-8-tab-algebra} applies this dictionary to the exact
+examples already calculated. The three $I_0^*$ examples have the same
+Kodaira discriminant order six. Nevertheless they lead to three different
+conditional algebras. The two type-$\mathrm{IV}$ examples similarly have
+the same order four and different conditional algebras. This is a
+concrete failure of the proposed shortcut from an order triple to a unique
+physical answer.
+
+\begin{table}[htbp]
+\centering\small
+\begin{tabular}{cccp{.25\textwidth}}
+\hline
+Fiber & Generic cover factors & Monodromy & Local algebra \\
+\hline
+$\mathrm{IV}$ & $2$ & split & $\mathfrak{su}(3)$ \\
+\hline
+$\mathrm{IV}$ & $1$ & non-split & $\mathfrak{sp}(1)\simeq\mathfrak{su}(2)$ \\
+\hline
+$I_0^*$ & $3$ & split & $\mathfrak{so}(8)$ \\
+\hline
+$I_0^*$ & $2$ & semi-split & $\mathfrak{so}(7)$ \\
+\hline
+$I_0^*$ & $1$ & non-split & $\mathfrak g_2$ \\
+\hline
+\end{tabular}
+\caption{The cited local F-theory Lie-algebra dictionary for the selected
+ generic fibers, under its compactification and resolved-geometry
+ premises. Factor counts refer to separable covers over $\mathbb C(u)$,
+ not to closed-point factors over $\mathbb C$. No entry specifies a global
+ gauge group, finite quotient or matter spectrum.}
+\label{FI-III-8-tab-algebra}
+\end{table}
+
+The component permutation is often described as a folding of the resolved
+configuration. The split $I_0^*$ case preserves the three outer labels
+individually. The semi-split case identifies a pair under transport, and
+the non-split case puts all three in one orbit. The cited physical
+interpretation gives the three algebras in the table. This use of the
+component graph differs from constructing an arbitrary invariant
+subalgebra by drawing fewer vertices. The geometry, its component
+transport and the physical compactification must all match the stated
+setting.
+
+There is another monodromy in the same elliptic fibration. Away from the
+discriminant, a smooth complex fiber has the rank-two integral cycle
+lattice $H_1(E_b,\mathbb Z)$. Choosing an oriented basis identifies the
+intersection-preserving transport around a loop in the base complement
+with an element of $SL(2,\mathbb Z)$. This transport acts on one-cycles
+of a smooth fiber. X.2 fixes the charge-column
+convention needed when that action is expressed in seven-brane charges.
+We introduce no new matrix convention here.
+
+Component monodromy instead follows the irreducible components of a
+resolved singular fiber as $u$ varies along the discriminant divisor.
+The base paths and the transported objects differ.
+Figure~\ref{FI-III-8-fig-monodromies} separates them. A loop in the
+$u$ plane around a simple zero of $u$ changes a local choice of
+$\sqrt u$ to $-\sqrt u$ in the semi-split cover. That exchange concerns
+two component labels. A loop in the transverse $t$ plane around $t=0$
+acts on the cycles of a smooth nearby elliptic fiber. The two operations
+can belong to one geometry, but neither is the definition of the other.
+
+\begin{figure}[htbp]
+ \centering\input{chapter-IV.8/figures/two_monodromies.tex}
+ \caption{Two different transports in a local base with divisor
+ $D=\{t=0\}$. Left: the $u$ coordinate runs along $D$; a loop about an
+ exceptional point permutes the cover roots $+\sqrt u$ and $-\sqrt u$.
+ The points shown above the base are cover sheets, not elliptic
+ one-cycles. Right: at a fixed ordinary $u_*$, a loop in the punctured
+ transverse $t$ disc transports $H_1(E,\mathbb Z)$ and gives an
+ $SL(2,\mathbb Z)$ action after choosing a basis. The lower arrow records
+ a separate conditional F-theory interpretation of the resolved
+ component orbits. The figure does not identify the permutation with a
+ cycle-transport matrix or assert a global resolution.}
+ \label{FI-III-8-fig-monodromies}
+\end{figure}
+
+To see exactly what remains unknown globally, take the split
+$\mathrm{IV}$ example with $q=(u+2)^2$. Its explicit rational factors
+establish the split cover, and the conditional local algebra is
+$\mathfrak{su}(3)$. This algebra alone admits a simply connected group
+$SU(3)$ and a quotient by its center. Choosing a global gauge group
+requires the charge and representation content that distinguishes these
+possibilities. Global section information and its relation to charge
+quantization can constrain the choice. The local function $q$ has not
+specified those global data. With several factors, a common finite
+quotient can also correlate them, so deciding one factor in isolation
+still need not decide the whole group.
+
+Now take the non-split $\mathrm{IV}$ example with $q=u^2+2$. Its
+simple-zero obstruction gives the conditional local algebra
+$\mathfrak{sp}(1)$. The order triple is the same as in the split example,
+but the algebra changes. Neither example determines representations
+localized at the excluded special points. A collision of roots or a zero
+of the leading scalar announces a new geometric question; it does not
+supply a matter multiplet or its multiplicity. Those conclusions need
+codimension-two geometry, a physical compactification and the relevant
+spectrum calculation. Written Exercise E6 asks the reader to keep these
+three levels of reasoning separate.
+
+The distinction is useful for later construction work. XIV,
+Chapters 3 and 5 use the generic-divisor tools before examining more
+singular loci. X.2 supplies the complementary
+seven-brane transport language. Chapters 2, 3 and 7 of the present volume
+supply bundles, resolutions and K3 surfaces. Passing between these
+subjects requires the object that each operation actually uses: a minimal
+Weierstrass equation, a regular transverse fiber, a cover over a function
+field or a chosen physical compactification. Preserving those objects
+prevents an ADE label from carrying more physical information than the
+construction has supplied.
+
+\section{Exercises}
+\label{FI-III-8-exercises}
+
+Use $\Delta=4f^3+27g^2$ throughout. Exercises E1--E5 accept bounded
+scientific submissions through the companion questions. The public
+\texttt{questions.json} specifies the exact fields and bounds.
+Each submission has exactly the keys \texttt{task} and \texttt{answer}.
+Write rational coefficients as strings such as \texttt{"3/8"}, and
+orders as JSON integers. E6 is a written reasoning problem; it has no
+numerical acceptance criterion. The algebra names in the submission
+interface are identifiers for the conditional local algebras in
+Table~\ref{FI-III-8-tab-algebra}.
+
+\begin{enumerate}
+\item \textbf{E1. A cancellation with unit coefficients.}
+For $f=-12+3t$ and $g=16-6t$, expand both terms of the discriminant
+separately and add them. Submit \texttt{ord\_f}, \texttt{ord\_g},
+\texttt{ord\_delta}, \texttt{delta\_t2} and \texttt{delta\_t3}.
+The last two entries are rational strings. Explain in writing why
+nonzero $f(0)$ and $g(0)$ do not imply a smooth fiber. Locate the finite
+singular point and distinguish its local branches from projective
+components. These written explanations are not part of the bounded
+submission.
+
+\item \textbf{E2. A further tuning.}
+Replace $g$ in E1 by $16-6t+(3/8)t^2$. Compute the entire discriminant,
+including its highest-degree term. Submit \texttt{ord\_delta},
+\texttt{delta\_t2} and \texttt{delta\_t3}. Include the canceled
+coefficient. As a written check, state why no powers beyond degree four
+can occur, and explain how the central cubic can stay unchanged while
+the cited resolved fiber type changes. The submitted fields test the
+specified order and coefficients; they do not certify that explanation.
+
+\item \textbf{E3. Two type-IV covers.}
+For $f=t^2F(u)$ with generic nonzero $F$ and $g=t^2q(u)$, compare
+$q=(u+2)^2$ and $q=u^2+2$, in that order. Factor their covers over
+$\mathbb C(u)$ or prove the required irreducibility. Exact arithmetic
+may use $\mathbb Q(u)$, but justify the extension to complex constants.
+Submit \texttt{cover\_components}, \texttt{split} and
+\texttt{algebra}, each an array of length two. The split entries are
+booleans; the algebra entries use \texttt{su3} or \texttt{sp1}.
+The algebra interpretation assumes the physical premises of
+Section~\ref{FI-III-8-physics}. State in writing the exceptional values
+of $u$ and explain why factorization at $u=0$ does not settle the generic
+question.
+
+\item \textbf{E4. Three cubic covers.}
+For $I_0^*$ candidates $f=t^2A(u)$, $g=t^3B(u)$, compare
+$(\psi-u)(\psi-1)(\psi+u+1)$, $\psi(\psi^2-u)$ and
+$\psi^3-u$, in that order. Expand the first cover to recover $A,B$.
+For each cover check that the leading book scalar is a nonzero rational
+function, locate its zeros and establish the generic factor count over
+$\mathbb C(u)$. Submit arrays \texttt{cover\_components},
+\texttt{monodromy} and \texttt{algebra}, each of length three.
+Use \texttt{split}, \texttt{semi-split} or \texttt{non-split} for
+monodromy, and \texttt{so8}, \texttt{so7} or \texttt{g2} for the
+conditional algebras. The valuation arguments and exceptional-locus
+explanations are written parts, beyond these three submitted arrays.
+
+\item \textbf{E5. The nonminimal boundary.}
+Compute the exact discriminants for $(f,g)=(2t^4,3t^5)$ and
+$(2t^4,3t^6)$, in that order. Submit \texttt{boundary\_orders} and
+\texttt{nonminimal\_orders} as arrays of three orders each.
+Use the boolean \texttt{boundary\_\allowbreak nonminimal} for the first threshold
+test and \texttt{second\_\allowbreak nonminimal} for the second. The threshold is
+$(\operatorname{ord}f,\operatorname{ord}g,\operatorname{ord}\Delta)
+\geq(4,6,12)$ componentwise on the original model. In writing, compare
+fixed-base removal along a common divisor with the point model
+$f=z^4,g=u^6$. Reconstruct the $u=zh$ chart and state what its
+transformed discriminant does and does not establish globally.
+
+\item \textbf{E6. What geometry determines.}
+Explain, using one split and one non-split fiber example, why a Kodaira
+order triple alone does not determine the generic-divisor local F-theory
+algebra. Identify the further global information needed before asserting
+a global gauge group. Separate a cited classification statement, an
+algebraic calculation and a physical premise. Discuss the excluded
+special points, the possible finite quotient and the absence of a matter
+calculation. Explain why the semi-split component exchange is not itself
+an $SL(2,\mathbb Z)$ matrix on elliptic cycles. This is a written task.
+\end{enumerate}
+
+\section{Take-home message}
+\label{FI-III-8-takehome}
+
+\begin{keybox}{Take-home message}
+The book discriminant is the cubic resultant $4f^3+27g^2$.
+Cancellations can raise its order while leaving the central nodal cubic
+unchanged. A Kodaira label describes the fiber of a regular relatively
+minimal surface under its stated hypotheses. A Tate ansatz exposes
+further residual factorization, which must be evaluated over the generic
+divisor field. In the selected examples this factorization separates the
+split, semi-split and non-split branches. The conditional local
+F-theory algebras use a further physical dictionary. They determine
+neither the global gauge group nor matter. Component permutation along
+the divisor and cycle transport around it retain different objects and
+paths.
+\end{keybox}
+
+\section*{Status and sources}
+\addcontentsline{toc}{section}{Status and sources}
+
+\noindent\textcolor{RoyalBlue}{\textsf{\S8.1--8.2: cubic and discriminant.}}
+The sectioned short-Weierstrass equation and scalar use the normalization defined above. The resultant calculation, infinity check, unit-coefficient cancellation and central node are mathematical calculations
+\ec{MATH}. They are direct calculations, not a resolution theorem.
+The inspected equation and order anchors are \cite{FI_III_08_KMSS2011}, arXiv v1,
+physical PDF pp.~5--6, equations~(2.2)--(2.4), with the cubic in its
+later equations~(2.7), (5.3), (6.1) and (A.1). Its printed
+(2.1) on physical p.~5 has $x^2$, not $x^3$. We have not silently
+quoted that printed equation as the cubic. The later explicit cubic
+forms supply the working object. The sign relation to the monic
+polynomial discriminant and the factor $-16$ are stated explicitly in
+\eqref{FI-III-8-normalizations}.
+
+\medskip\noindent\textcolor{RoyalBlue}{\textsf{\S8.3: orders and minimality.}}
+The full tuned polynomial and the orders in the $\mathrm{II}^*$ and nonminimal examples are direct calculations \ec{MATH}. Their classification is cited from
+\cite{FI_III_08_KMSS2011}, v1, physical p.~6, Table~1, not proved here. The
+surface and conditional higher-base hypotheses concern the cited classification \ec{MATH},
+read with \cite{FI_III_08_Weigand2018}, v1, physical pp.~26--29,
+Section~4.1--4.2 and Table~4.1. The resolved $I_n$ and $I_0^*$
+component pictures also use \cite{FI_III_08_Aspinwall1996K3}, v5, physical
+pp.~78--81, equations~(138)--(140), Figure~9 on physical p.~80 and
+Table~4 on physical p.~81. The printed page labels in that edition
+are offset from the physical PDF pages. Its source-specific
+$j$ normalization is not imported. Kodaira's original paper was not
+inspected; the theorem is cited through these inspected accounts.
+
+The bundle transformation is a mathematical result \ec{MATH}, with the source comparison
+\cite{FI_III_08_Weigand2018}, v1, physical pp.~27--28,
+equations~(4.10)--(4.12). The fixed-base statement changes
+$\mathcal L$ to $\mathcal L(-D)$; the local $(z^4,u^6)$ point
+calculation is a distinct base blowup. Neither is a global resolution
+existence claim. Relative minimality excludes only vertical
+$(-1)$-curves. We do not use the blanket canonical-bundle-preserving
+blowdown wording on physical p.~26 of \cite{FI_III_08_Weigand2018}; the point
+blowup formula is \eqref{FI-III-8-canonical-blowup}.
+
+\medskip\noindent\textcolor{RoyalBlue}{\textsf{\S8.4: Tate ansatze.}}
+The quoted classification table and the finite-residue calculation are separate mathematical results \ec{MATH}. The five rows in Table~\ref{FI-III-8-tab-tate} are copied from
+\cite{FI_III_08_KMSS2011}, v1, physical p.~23, Table~2, with the qualifications
+on physical pp.~22--24. Its global-form obstruction is stated on
+physical pp.~21--22. The source prints group names; here these entries
+are used only for conditional local Lie algebras, with the monodromy
+column retained. Under the quoted $I_0^*$ semi-split/split orders, the
+leading cubic, quadratic residue, translation and nonzero discriminant
+are calculated in \eqref{FI-III-8-leading-cubic}--\eqref{FI-III-8-tate-semisplit}.
+
+There is a second literal source discrepancy. The SO(8) asterisk condition
+on physical pp.~23--24 of that v1 prints
+$(a_2^2-4a_4)/z^4|_{z=0}$, where its $z$ is our transverse $t$.
+For its own orders $a_2=z\alpha+O(z^2)$,
+$a_4=z^2\beta+O(z^3)$, this quotient has a generic $z^{-2}$ pole.
+In the explicit split example it is $(u-1)^2/z^2$.
+Equation~\eqref{FI-III-8-finite-residue} derives the finite $z^2$
+denominator from the leading quadratic. We report the printed
+inconsistency and the separate derivation; we do not attribute a
+published erratum to the authors. Neither source-text discrepancy is
+used to alter the stated scientific problem.
+
+\medskip\noindent\textcolor{RoyalBlue}{\textsf{\S8.5: generic covers.}}
+The type-$\mathrm{IV}$ criterion is a cited result \ec{MATH}, cited from
+\cite{FI_III_08_KMSS2011}, v1, physical p.~17, Section~5,
+equation~(5.3). The $I_0^*$ cover uses its equations~(6.1)--(6.2)
+and \cite{FI_III_08_Weigand2018}, v1, physical p.~27, Table~4.1.
+The selected quadratic and cubic factor counts, separability and
+valuation arguments are mathematical calculations \ec{MATH}. Their field is
+$\mathbb C(u)$, with $\mathbb Q(u)$ used only for exact arithmetic
+of the displayed rational-coefficient examples. The nonsquare and
+noncube conclusions include independent arguments over complex
+constants in the text. No general factorization theorem over the
+geometric field is inferred from finite rational-coefficient tests.
+
+\medskip\noindent\textcolor{RoyalBlue}{\textsf{\S8.6: physical interpretation.}}
+The conditional local F-theory gauge-algebra map \ec{GEO-E} is given in
+\cite{FI_III_08_KMSS2011}, v1, physical pp.~5--6 and~17, and
+\cite{FI_III_08_Weigand2018}, v1, physical pp.~26--29, Table~4.1 and
+Section~4.2. No independent covering dictionary route is claimed here.
+The global-group limitation \ec{GEO-E} is discussed in \cite{FI_III_08_KMSS2011}, physical p.~5, footnote~2. A local algebra,
+a global quotient, a matter spectrum and a QFT decoupling limit are
+separate questions. The cycle-transport interface points to Chapter~X.2; no new seven-brane matrix convention is
+introduced. Volume~XIV, Chapters~3 and~5, uses these constructions.
+
+\medskip\noindent\textcolor{RoyalBlue}{\textsf{Exercises and limits.}}
+Five bounded exercises consume submitted coefficients, orders, cover
+counts and conditional labels. Written E6 and the written portions of
+E1--E5 test interpretation outside numerical grading. Exact algebra and
+bounded answer checks do not certify the surface theorem, a global
+resolution or the physical compactification premise. The mathematical calculations and cited theorems remain separate from the physical interpretations.
+
+\clearpage
+\printbibliography[heading=subbibliography]

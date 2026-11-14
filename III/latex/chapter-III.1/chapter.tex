@@ -1,0 +1,886 @@
+\chapter{Boundary conditions and Chan--Paton factors}
+\label{FI-II-1-chapter}
+
+\section{An endpoint turns a string into a brane probe}
+\label{FI-II-1-opening}
+
+A closed string has no distinguished point at which it can be attached to a
+surface. An open string has two such points. If they may move along some
+spacetime directions but must remain at specified positions in the others,
+the surface they sweep out is a D-brane worldvolume. The same boundary data
+that locate the brane also decide which string vibrations can move on it.
+They will eventually give a vector field along the worldvolume and scalars
+that record motion normal to it.
+
+There is a second piece of information at each end: which brane receives it.
+For a stack, the ordered pair of endpoint labels is a matrix index. A string
+from brane 1 to brane 2 is then a different state from one going from 2 to 1.
+When the branes meet, the states that had to span the gap become light and
+complete a larger matrix algebra. We will follow that chain through five
+concrete operations: solve the boundary problem, count the first physical
+oscillators, multiply endpoint matrices, compare stretched-string and
+quadratic field-theory masses, and impose one geometric projection.
+
+The setting is a flat ten-dimensional type-II background with parallel,
+oriented D$p$-branes of the same kind. Both endpoints have matching Neumann
+and Dirichlet directions. There is no background $B$ field, flux, Wilson
+line, compact winding or mixed ND coordinate. Time is Neumann. For ordinary
+BPS branes, $p$ is odd in type IIB and even in type IIA. The massless
+spectrum below uses the sourced GSO projection; solving a classical wave
+equation alone does not derive that projection.
+
+After this chapter one should be able to solve an unequal fixed-endpoint
+coordinate, obtain the position-scalar normalization, count the eight
+first-level bosonic modes for D1, D3 and D9, construct an oriented
+$U(2)$ endpoint algebra, and calculate a local $\mathbb Z_2$ invariant
+matrix spectrum. Volume II, Chapter~1 supplied the free strip normalization,
+and Volume II, Chapter~4 supplies the RNS origin of the GSO premise.
+Chapter 2 will treat boundary states, while Chapters 3 and 4 will give brane effective actions
+and nonabelian field dynamics. The orbifold example points ahead to
+Volume VI, Chapter~2.
+
+\section{Neumann and Dirichlet data}
+\label{FI-II-1-boundary}
+
+Which boundary condition lets a string endpoint travel along a hypersurface
+while holding its normal coordinate fixed? In conformal gauge take
+$0\leq\sigma\leq\pi$, $\eta_{ab}=\operatorname{diag}(-1,+1)$, and
+$T=1/(2\pi\alpha')$. A dot and a prime mean $\partial_\tau$ and
+$\partial_\sigma$. For the free coordinate action,
+\begin{equation}\label{FI-II-1-eq-strip-action}
+ S_X=\frac{1}{4\pi\alpha'}\int d\tau\int_0^\pi d\sigma\,
+       (\dot X^\mu\dot X_\mu-X^{\prime\mu}X'_\mu),
+ \qquad \eta_{\mu\nu}=\operatorname{diag}(-1,+1,\ldots,+1).
+\end{equation}
+Varying $X$ and integrating by parts in both coordinates gives a bulk wave
+equation and a spatial boundary term. We fix the temporal end slices in the
+variation, so their terms vanish:
+\begin{equation}\label{FI-II-1-eq-variation}
+ \delta S_X=-\frac{1}{2\pi\alpha'}\int d\tau\int_0^\pi d\sigma\,
+ \delta X_\mu(\ddot X^\mu-X^{\prime\prime\mu})
+ -\frac{1}{2\pi\alpha'}\int d\tau\,
+ [\delta X_\mu X^{\prime\mu}]_{\sigma=0}^{\sigma=\pi}.
+\end{equation}
+The first term sets $\ddot X-X''=0$. At either spatial end the second term
+can vanish in two different ways. A freely varied endpoint coordinate has
+$X'=0$, called Neumann or NN when imposed at both ends. A fixed coordinate
+has $\delta X=0$, called Dirichlet or DD at both ends. The choice applies
+to each target coordinate separately:
+\begin{equation}\label{FI-II-1-eq-boundary-conditions}
+ \partial_\sigma X^a\big|_{0,\pi}=0\quad(a=0,\ldots,p),
+ \qquad X^I(\tau,0)=Y_0^I,\quad X^I(\tau,\pi)=Y_1^I
+ \quad(I=p+1,\ldots,9).
+\end{equation}
+The $p+1$ tangent coordinates include time. The $9-p$ normal positions
+$Y_0^I,Y_1^I$ specify the two branes on which the endpoints lie. Figure
+\ref{FI-II-1-fig-separation} keeps their identities fixed while changing
+only the separation.
+
+To see why these conditions produce different oscillator bases, solve one
+spatial eigenvalue problem before assembling the full wave. Put
+$X(\tau,\sigma)=q(\tau)f(\sigma)$ for a nonzero frequency $n$. The bulk
+equation separates into $\ddot q+n^2q=0$ and $f''+n^2f=0$, with general
+spatial solution $A\cos(n\sigma)+B\sin(n\sigma)$. At $\sigma=0$, NN
+requires $B=0$ while DD fluctuations require $A=0$. The second endpoint
+then quantizes $n$ to a positive integer in either case:
+\begin{equation}\label{FI-II-1-eq-spatial-eigenfunctions}
+ f_{\rm NN,n}(\sigma)=\cos(n\sigma),\qquad
+ f_{\rm DD,n}(\sigma)=\sin(n\sigma),\qquad
+ n=1,2,\ldots.
+\end{equation}
+The zero-frequency equation is different: $f''=0$ gives $A+B\sigma$.
+NN sets $B=0$ and leaves a freely moving constant coordinate; fixed DD
+data determine both $A=Y_0$ and $B=(Y_1-Y_0)/\pi$. This limiting
+calculation explains why the DD affine piece must be written separately
+from its positive-frequency sine series. It is not the $n\to0$ value of
+$\sin(n\sigma)$ with an arbitrary free coefficient.
+
+\begin{figure}[H]\centering
+\input{chapter-III.1/figures/separation.tex}
+\caption{Two parallel branes $D_p^{(1)}$ and $D_p^{(2)}$ with the same
+worldvolume $x$ direction and normal $y$ direction. Panel (a) has
+$\Delta Y=Y_2-Y_1\ne0$; the oriented $(1,2)$ string runs from
+$\sigma=0$ to $\sigma=\pi$. Panel (b) moves the same two branes to
+$Y_1=Y_2$. Dashed overlap distinguishes their labels, even though the
+geometric gap vanishes. This drawing fixes endpoint order and geometry;
+the mass calculation follows below.}\label{FI-II-1-fig-separation}
+\end{figure}
+
+The bulk equation is linear, so solve it by separating the endpoint profile
+from the oscillations. A Neumann coordinate admits the constant spatial mode
+and the cosine harmonics. Their time-dependent coefficients yield
+\begin{equation}\label{FI-II-1-eq-NN-mode}
+ X^a(\tau,\sigma)=x^a+2\alpha' p^a\tau
+ +i\sqrt{2\alpha'}\sum_{n\ne0}\frac{\alpha_n^a}{n}
+       e^{-in\tau}\cos(n\sigma),
+ \qquad \alpha_{-n}^a=(\alpha_n^a)^\dagger.
+\end{equation}
+Indeed $\partial_\sigma\cos(n\sigma)=-n\sin(n\sigma)$ vanishes at
+$0,\pi$, whereas the spatial constant is the only zero-frequency
+Neumann solution with unconstrained temporal drift. Its normalization is
+fixed by the conserved tangent momentum. With
+$\Pi^a=\dot X^a/(2\pi\alpha')$, orthogonality of the cosine modes gives
+\begin{equation}\label{FI-II-1-eq-NN-momentum}
+ P^a=\int_0^\pi d\sigma\,\Pi^a
+ =\frac{1}{2\pi\alpha'}\int_0^\pi d\sigma\,(2\alpha' p^a)
+ =p^a.
+\end{equation}
+Thus the coefficient $2\alpha'p^a$ is a physical normalization, not a
+choice that can be halved when the interval is $[0,\pi]$.
+
+For a normal DD coordinate, the spatial zero-frequency solution is instead
+an affine segment. A convenient real sine expansion writes
+\begin{equation}\label{FI-II-1-eq-DD-mode}
+ X^I(\tau,\sigma)=Y_0^I+\frac{Y_1^I-Y_0^I}{\pi}\sigma
+ +\sum_{n=1}^{\infty}q_n^I(\tau)\sin(n\sigma),
+ \qquad \ddot q_n^I+n^2q_n^I=0.
+\end{equation}
+The sine terms vanish at both ends. The affine piece satisfies $X''=0$
+and fixes both positions. A term $c^I\tau$ would change the endpoint
+positions and is therefore forbidden by the fixed DD data. In particular,
+there is no independent normal momentum zero mode. Integrated normal
+oscillator momentum can still be nonzero at an instant: fixed endpoints
+exert a force and break normal translation invariance. The affine slope on
+a noncompact normal line is a physical stretch, not winding around a circle.
+
+Take the explicit one-coordinate data $\alpha'=2$, $Y_0=-\pi$ and
+$Y_1=4\pi$. The unique zero-frequency normal profile is
+\begin{equation}\label{FI-II-1-eq-DD-example}
+ X_{\rm cl}(\sigma)=-\pi+\frac{4\pi-(-\pi)}{\pi}\sigma
+ =-\pi+5\sigma,\quad X_{\rm cl}(0)=-\pi,
+ \quad X_{\rm cl}(\pi)=4\pi.
+\end{equation}
+Its derivative is five and its physical length is $5\pi$. The classical
+string tension therefore contributes the rest energy
+\begin{equation}\label{FI-II-1-eq-stretch-energy}
+ E_{\rm stretch}=T|Y_1-Y_0|
+ =\frac{|Y_1-Y_0|}{2\pi\alpha'}
+ =\frac{5\pi}{4\pi}=\frac54.
+\end{equation}
+Squaring gives $25/16$ for the corresponding classical contribution to
+$M^2$. The worldsheet constraint gives the same coefficient: the affine
+piece enters the spatial integral as
+\begin{equation}\label{FI-II-1-eq-stretch-integral}
+ \frac{1}{4\pi\alpha'}\int_0^\pi d\sigma\,(X'_{\rm cl})^2
+ =\frac{|Y_1-Y_0|^2}{4\pi^2\alpha'},
+ \qquad \Delta M^2=\frac{|Y_1-Y_0|^2}{(2\pi\alpha')^2}.
+\end{equation}
+The first quantity is the $L_0$ contribution in these strip conventions;
+its conversion to $M^2$ divides by $\alpha'$. This result describes
+parallel matching NN/DD ends. A coordinate with one N and one D end has
+different oscillators and belongs to another chapter. The distinction
+between NN drift and DD stretch will also matter when the separation is
+read as a scalar expectation value.
+
+For more than one normal coordinate, the classical profile is a straight
+segment in the normal Euclidean space. If two endpoints differ by
+$\Delta Y^{p+1}=3\ell$ and $\Delta Y^{p+2}=4\ell$, with all other normal
+differences zero, the string length is $5\ell$, not $7\ell$. Both normal
+slopes enter the constraint quadratically:
+\begin{equation}\label{FI-II-1-eq-two-normal-stretch}
+ |\Delta Y|^2=(3\ell)^2+(4\ell)^2=25\ell^2,
+ \qquad \Delta M^2=\frac{25\ell^2}{(2\pi\alpha')^2}.
+\end{equation}
+This geometric check is useful later when several scalar expectation
+values differ. A vector of displacements produces one stretch mass
+through its norm. It does not create a separate additive mass for each
+coordinate before squaring.
+
+The boundary conditions also control how worldsheet energy and target
+momentum cross an endpoint. In the free theory the momentum density and
+its normal flux obey a local continuity equation,
+\begin{equation}\label{FI-II-1-eq-endpoint-flux}
+ \Pi_\mu^\tau=\frac{\dot X_\mu}{2\pi\alpha'},\qquad
+ \Pi_\mu^\sigma=-\frac{X'_\mu}{2\pi\alpha'},\qquad
+ \partial_\tau\Pi_\mu^\tau+\partial_\sigma\Pi_\mu^\sigma=0.
+\end{equation}
+Integrating the last equation shows exactly why tangent momentum is
+conserved: the NN endpoint condition sets both tangent fluxes to zero.
+In a DD direction the slope can exert a force on each fixed endpoint,
+so the string alone need not conserve its integrated normal momentum,
+\begin{equation}\label{FI-II-1-eq-normal-force}
+ \frac{d}{d\tau}\int_0^\pi d\sigma\,\Pi_I^\tau
+ =-\left[\Pi_I^\sigma\right]_0^\pi
+ =\frac{X'_I(\pi)-X'_I(0)}{2\pi\alpha'}.
+\end{equation}
+For the static affine profile both endpoint slopes coincide, making the
+net force on the string zero, while the individual endpoint forces are
+opposite and nonzero. An oscillator can make the two slopes unequal and
+transfer normal momentum to the branes. This is why absence of a DD
+\emph{zero-mode charge} is stronger than the false statement that every
+normal momentum integral must vanish instantaneously.
+
+One can also check the energy result directly without naming a mode
+operator. The static Hamiltonian density is $T(X')^2/2$ in conformal
+gauge, but a static stretched string satisfying the constraints also has
+a target-time contribution. With static gauge $X^0=\ell\tau/\pi$ and
+$X^I=\Delta Y^I\sigma/\pi$, the Virasoro constraint fixes
+$\ell=|\Delta Y|$. Integrating the target-time momentum then yields
+\begin{equation}\label{FI-II-1-eq-static-target-energy}
+ E=\frac{1}{2\pi\alpha'}\int_0^\pi d\sigma\,\dot X^0
+ =\frac{|\Delta Y|}{2\pi\alpha'}=T|\Delta Y|.
+\end{equation}
+Thus the tension argument and the constrained strip solution agree. The
+chosen target-time gauge is a check on the static classical string, not a
+new condition imposed on the quantum oscillators.
+
+\section{Light states on one brane}
+\label{FI-II-1-light}
+
+Which of these open-string vibrations becomes a field living on the brane?
+In the critical type-II NS sector the zero-point energy is
+$E_{\rm NS}=-\tfrac12$. We use a positive intercept
+$a_{\rm NS}=-E_{\rm NS}=+\tfrac12$ in a \emph{subtractive} mass formula.
+For equal endpoints, the sourced GSO projection removes the NS vacuum
+and retains the first state made by one $\psi_{-1/2}$ oscillator:
+\begin{equation}\label{FI-II-1-eq-NS-level}
+ \alpha'M^2=N_{\rm NS}-a_{\rm NS},\qquad
+ N_{\rm NS}(\psi_{-1/2}^{\mu}|0;k\rangle)=\frac12,
+ \qquad M^2=0.
+\end{equation}
+The eight transverse bosonic polarizations at this level are a physical
+spectrum premise of the type-II theory. The finite calculation here is the
+way those eight modes split under the brane's tangent and normal rotations.
+It does not supply a derivation of the GSO projection or the consistency of
+the complete open/closed theory. The bosonic-string intercept $a=1$ of
+Volume II, Chapter~1 cannot be substituted into this NS formula.
+
+For $p\geq1$ choose a nonzero null momentum tangent to the brane.
+Transversality and the gauge equivalence of a massless vector remove the
+longitudinal and temporal components of $A_a$. The tangent vector has
+$(p+1)-2=p-1$ local propagating polarizations. Every normal coordinate
+provides one scalar polarization. Consequently
+\begin{equation}\label{FI-II-1-eq-polarization-split}
+ \begin{gathered}
+ \underbrace{8}_{SO(8)\text{ transverse}}
+ =\underbrace{(p-1)}_{A_a\text{ local modes}}
+ +\underbrace{(9-p)}_{\Phi^I\text{ normal modes}},\\
+ 1\leq p\leq9,\qquad k_a k^a=0,\qquad k_a\ne0.
+ \end{gathered}
+\end{equation}
+The hypothesis of nonzero null worldvolume momentum is essential to this
+light-cone count. It applies to the massless self-endpoint or coincident
+sector. The separated off-diagonal vector in Section
+\ref{FI-II-1-enhancement} is massive and obtains a longitudinal mode from
+a scalar; applying $p-1$ to it would count the wrong representation.
+
+The two subtractions in $p+1-2$ have different origins. Choose a null
+worldvolume momentum with $k^a=(\omega,\omega,0,\ldots,0)$ in a local
+Lorentz frame. The massless vector polarization obeys $k_a\epsilon^a=0$;
+the gauge shift $\epsilon^a\sim\epsilon^a+c k^a$ removes its remaining
+component in the lightlike plane. Only $\epsilon^2,\ldots,\epsilon^p$
+remain, giving $p-1$ independent directions:
+\begin{equation}\label{FI-II-1-eq-null-quotient}
+ \epsilon^a\in\mathbb C^{p+1},\qquad
+ k\cdot\epsilon=0,\qquad
+ \epsilon\sim\epsilon+c k
+ \quad\Longrightarrow\quad
+ \dim_{\mathbb C}\mathcal P_A=(p+1)-1-1=p-1.
+\end{equation}
+For $p=1$ there are no indices between 2 and $p$. This is the concrete
+reason a D1 connection can influence charges and holonomies while
+carrying no local photon wave. It is not a declaration that the connection
+itself vanishes.
+
+The D3 example makes the geometry visible. A D3 spans $x^{0,1,2,3}$ and
+has six real normal coordinates $x^{4},\ldots,x^{9}$. Its gauge field has
+two local polarizations and its six scalars have one each:
+\begin{equation}\label{FI-II-1-eq-D3-count}
+ p=3:\qquad (p-1,9-p)=(2,6),\qquad 2+6=8.
+\end{equation}
+Figure~\ref{FI-II-1-fig-polarizations} labels those directions. Its arrows
+only record the field split, not an additional dynamical equation.
+
+\begin{figure}[H]\centering
+\input{chapter-III.1/figures/polarizations.tex}
+\caption{The D3 tangent and normal split for the first GSO-surviving NS
+level at nonzero null worldvolume momentum. The two arrows on the sheet
+count local vector polarizations, while $I=4,\ldots,9$ lists six scalar
+polarizations. The normal arrow represents the position-scalar dictionary;
+it is schematic mode bookkeeping rather than a proof of interactions.}
+\label{FI-II-1-fig-polarizations}\end{figure}
+
+The edge cases sharpen the meaning of ``local.'' A D1 has a gauge
+connection $A_a$ but no propagating photon in two-dimensional Maxwell
+theory; its eight physical bosonic modes are transverse scalars. A D9 has
+no normal coordinate and eight vector polarizations. In the theories in
+which these ordinary branes occur, the same arithmetic reads
+\begin{equation}\label{FI-II-1-eq-edge-counts}
+ p=1:\ (0,8),\qquad p=3:\ (2,6),\qquad p=9:\ (8,0),
+ \qquad N_A+N_\Phi=8\text{ in each case}.
+\end{equation}
+This is a kinematic count. D0 and D($-1$) require different treatment of
+a worldvolume null momentum and are not covered by this equation. The
+oriented D9 vector statement by itself also does not construct a globally
+consistent space-filling ten-dimensional vacuum.
+
+A constant transverse scalar has a direct geometric measurement: it moves
+the brane. The normalization is fixed by the physical separation of
+endpoint positions, equivalently by the T-dual Wilson-line dictionary. If
+$Y^I$ is a position with units of length, then
+\begin{equation}\label{FI-II-1-eq-position-scalar}
+ Y^I=2\pi\alpha'\Phi^I,\qquad
+ [\alpha']=L^2,\quad [Y^I]=L,\quad [\Phi^I]=L^{-1}.
+\end{equation}
+Fix a reference length $\ell_0$, hence an inverse-length unit
+$\ell_0^{-1}$. A D3 at $Y^4=3\pi\alpha'/\ell_0$ has
+$\Phi^4=3/(2\ell_0)$; moving it to $5\pi\alpha'/\ell_0$ shifts
+$\Phi^4$ by $1/\ell_0$. It is the \emph{difference}
+of such diagonal values that a stretched string measures. This is the
+field content from which Chapter 4 will build a leading Yang--Mills
+worldvolume action; this chapter fixes neither that action's complete
+nonlinear extension nor a numerical Yang--Mills coupling.
+
+The position map can be tested against a directly measurable gap. Move
+one D3 from $3\pi\alpha'/\ell_0$ to $5\pi\alpha'/\ell_0$ while
+leaving another at the first position. The gap is
+$2\pi\alpha'/\ell_0$, so the scalar difference and first-level mass
+are $1/\ell_0$ at tension $T=1/(2\pi\alpha')$:
+\begin{equation}\label{FI-II-1-eq-position-test}
+ |\Delta\Phi^4|=\frac{2\pi\alpha'/\ell_0}{2\pi\alpha'}
+ =\frac{1}{\ell_0},
+ \qquad T|\Delta Y^4|=\frac{1}{\ell_0}=M.
+\end{equation}
+This agreement tests a normalization with units, not a choice of symbol.
+It also explains why the scalar expectation value is naturally measured
+in inverse length even though the brane displacement is measured in
+length. Multiple normal scalar differences combine by their Euclidean
+norm in the free flat background.
+
+\section{Chan--Paton endpoints}
+\label{FI-II-1-cp}
+
+How can one oscillator carry several distinct brane fields? Label the two
+ends of an \emph{oriented} open string by $i$ at $\sigma=0$ and $j$ at
+$\sigma=\pi$. If there are $N$ available same-kind branes, its state has
+an oscillator factor and an ordered matrix factor:
+\begin{equation}\label{FI-II-1-eq-cp-space}
+ |\mathrm{osc};i,j\rangle
+ =|\mathrm{osc}\rangle\otimes E_{ij},\qquad
+ E_{ij}=|i\rangle\langle j|\in\operatorname{End}(\mathbb C^N).
+\end{equation}
+The first index is the row, the second the column. This convention also
+fixes the later quiver arrow: the component $E_{ij}$ is drawn from $i$ to
+$j$. An endpoint label is not an extra target-space direction; it
+specifies which open-string sector is being quantized.
+
+The algebra records joining. Compose a string $i\to j$ with a string
+$k\to l$. The intermediate end must match, since
+\begin{equation}\label{FI-II-1-eq-matrix-joining}
+ E_{ij}E_{kl}=|i\rangle\langle j|k\rangle\langle l|
+ =\delta_{jk}E_{il}.
+\end{equation}
+For a cyclically ordered disc boundary, the CP factors multiply in that
+order and the boundary closes with a trace:
+\begin{equation}\label{FI-II-1-eq-disc-trace}
+ \operatorname{Tr}(E_{i_1j_1}E_{i_2j_2}\cdots E_{i_rj_r})
+ =\delta_{j_1i_2}\delta_{j_2i_3}\cdots\delta_{j_ri_1}.
+\end{equation}
+This trace is a sourced rule for oriented disc interactions, beyond the
+bare fact that vector spaces carry matrices. It is compatible with
+cyclicity: the starting point around the boundary is arbitrary. It does
+not determine every interaction coefficient or the global form of a gauge
+group.
+
+A two-brane example displays every orientation. The four matrix units
+are
+\begin{equation}\label{FI-II-1-eq-U2-units}
+ E_{11}=\begin{pmatrix}1&0\\0&0\end{pmatrix},\quad
+ E_{12}=\begin{pmatrix}0&1\\0&0\end{pmatrix},\quad
+ E_{21}=\begin{pmatrix}0&0\\1&0\end{pmatrix},\quad
+ E_{22}=\begin{pmatrix}0&0\\0&1\end{pmatrix}.
+\end{equation}
+For example $E_{12}E_{21}=E_{11}$ and its trace is one, while
+$E_{12}E_{11}=0$. Also
+$E_{12}E_{21}E_{11}=E_{11}$, so a three-factor closed chain has trace
+one. Figure~\ref{FI-II-1-fig-cp} displays the same four sectors and their
+joining condition.
+
+\begin{figure}[H]\centering
+\input{chapter-III.1/figures/cp_joining.tex}
+\caption{The four oriented endpoint sectors for the same two rank-one
+brane labels used in Figure~\ref{FI-II-1-fig-separation}. A loop is a
+same-brane sector; the arrows $1\to2$ and $2\to1$ are distinct. The
+matrix product on the right implements endpoint matching, and its trace
+closes an oriented disc boundary.}\label{FI-II-1-fig-cp}\end{figure}
+
+A unitary change of endpoint basis acts by $|i\rangle\mapsto
+U|i\rangle$, so a matrix-valued field transforms as
+\begin{equation}\label{FI-II-1-eq-cp-adjoint}
+ M\longmapsto UMU^{-1},\qquad U\in U(N).
+\end{equation}
+For the massless vector on coincident oriented branes, Hermitian matrix
+fields span the Lie algebra $\mathfrak u(N)$ in the physicist's Hermitian
+generator convention. A single $E_{12}$ is \emph{not} Hermitian. Its
+conjugate $E_{21}=E_{12}^\dagger$ pairs with it. One possible Hermitian
+basis is
+\begin{equation}\label{FI-II-1-eq-U2-hermitian}
+ \begin{gathered}
+ T^0=\frac{E_{11}+E_{22}}2,\quad
+ T^3=\frac{E_{11}-E_{22}}2,\\
+ T^1=\frac{E_{12}+E_{21}}2,\quad
+ T^2=\frac{-iE_{12}+iE_{21}}2,\qquad
+ \operatorname{Tr}_{f}(T^aT^b)=\frac{\delta^{ab}}2.
+ \end{gathered}
+\end{equation}
+For the relative diagonal matrix $H=E_{11}-E_{22}$,
+\begin{equation}\label{FI-II-1-eq-relative-charges}
+ [H,E_{12}]=2E_{12},\qquad [H,E_{21}]=-2E_{21},
+ \qquad [H,E_{11}]=[H,E_{22}]=0.
+\end{equation}
+The opposite charges remember the opposite string orientations. When the
+branes are separated, the diagonal sectors remain self-endpoint states;
+the off-diagonal sectors must span the gap. The next section converts that
+geometric statement into an exact first-level mass in this flat setup.
+
+The action of a finite diagonal basis change makes these relative charges
+transparent. Let $U=\operatorname{diag}(e^{i\theta_1},e^{i\theta_2})$.
+Conjugation gives the two opposite phases
+\begin{equation}\label{FI-II-1-eq-finite-CP-phase}
+ UE_{12}U^{-1}=e^{i(\theta_1-\theta_2)}E_{12},\qquad
+ UE_{21}U^{-1}=e^{-i(\theta_1-\theta_2)}E_{21}.
+\end{equation}
+If $\theta_1=\theta_2$, both phases are one: the common center acts
+trivially on this adjoint pair. Taking
+$\theta_1=\vartheta,\theta_2=-\vartheta$ instead reproduces the
+$\pm2$ eigenvalues of $H$ by differentiating at $\vartheta=0$.
+The integer two reflects the normalization $H=\operatorname{diag}(1,-1)$;
+halving $H$ would give charges $\pm1$ without changing the strings.
+
+Joining also knows about order. The product
+$E_{12}E_{21}E_{12}=E_{12}$ is an open chain, and its trace vanishes;
+attaching $E_{21}$ closes it and gives trace one. By contrast,
+$E_{12}E_{12}=0$ because its middle endpoints cannot meet. These are
+small calculations, but they prevent a common mistake in quiver drawings:
+an arrow is not an unoriented adjacency line. The ordered matrix product
+and a later gauge-invariant cycle both use the same row-to-column
+orientation.
+
+The rule works without restricting us to two labels. With three labels,
+$E_{12}E_{23}E_{31}=E_{11}$ and the trace is one. Reordering the second
+and third factors gives $E_{12}E_{31}=0$ before any trace is taken. A
+unitary basis change preserves the nonzero cyclic product because
+adjacent inverse matrices cancel:
+\begin{equation}\label{FI-II-1-eq-disc-basis-invariance}
+ \begin{aligned}
+ \operatorname{Tr}(UM_1U^{-1}UM_2U^{-1}\cdots UM_rU^{-1})
+ &=\operatorname{Tr}(UM_1M_2\cdots M_rU^{-1})\\
+ &=\operatorname{Tr}(M_1M_2\cdots M_r).
+ \end{aligned}
+\end{equation}
+This is the elementary compatibility between the endpoint-basis action
+and a disc boundary trace. A trace can also vanish for reasons beyond
+endpoint mismatch, such as a matrix coefficient cancellation; the
+Kronecker product in \eqref{FI-II-1-eq-disc-trace} isolates the simple
+matrix-unit case.
+
+The familiar oriented local $U(N)$ algebra should not be confused with
+the $SO(32)$ algebra of the separately orientation-projected type-I
+construction. A D9 stack in the oriented calculation illustrates the
+local CP algebra, while its global RR tadpole question is a further
+condition. Counting matrices alone settles neither orientifold projection
+nor a complete vacuum.
+
+\section{Coincidence and enhancement}
+\label{FI-II-1-enhancement}
+
+Why does moving two parallel branes together add light vectors? For an
+$(i,j)$ string let $\Delta Y^I=Y_j^I-Y_i^I$ and let $M$ be the mass
+measured from conserved momentum along the common worldvolume. The affine
+DD contribution from Section~\ref{FI-II-1-boundary} adds to the NS level.
+In the same type-II GSO sector as Section~\ref{FI-II-1-light},
+\begin{equation}\label{FI-II-1-eq-separated-mass}
+ M_{ij}^2=\frac{|\Delta Y|^2}{(2\pi\alpha')^2}
+       +\frac{N_{\rm NS}-\tfrac12}{\alpha'},
+ \qquad |\Delta Y|^2=\sum_{I=p+1}^{9}(Y_j^I-Y_i^I)^2.
+\end{equation}
+This formula assumes the same flat parallel boundary conditions on both
+ends and no additional Wilson-line or background contribution. The first
+GSO-surviving level has $N_{\rm NS}=\tfrac12$, so
+\begin{equation}\label{FI-II-1-eq-first-mass}
+ M_{ij,\mathrm{first}}^2
+ =\frac{|Y_j-Y_i|^2}{(2\pi\alpha')^2}
+ =|\Phi_j-\Phi_i|^2,
+ \qquad \Phi_i^I=\frac{Y_i^I}{2\pi\alpha'}.
+\end{equation}
+The second equality uses the physical position-scalar normalization.
+The first equality is a free-string statement; the rightmost expression
+makes contact with a leading worldvolume field theory. A higher NS level
+still carries its oscillator term and does not become massless merely
+because the branes coincide.
+
+For a numerical case, take $\alpha'=3/2$ and $|\Delta Y|=9\pi$. Then
+$2\pi\alpha'=3\pi$ and the stretch contribution is
+\begin{equation}\label{FI-II-1-eq-numeric-stretch}
+ \frac{|\Delta Y|^2}{(2\pi\alpha')^2}
+ =\frac{(9\pi)^2}{(3\pi)^2}=9.
+\end{equation}
+At $N_{\rm NS}=\tfrac12$ the mass squared is nine. At the next listed
+NS level $N_{\rm NS}=\tfrac32$ the oscillator term is
+$(\tfrac32-\tfrac12)/(\tfrac32)=2/3$, hence
+\begin{equation}\label{FI-II-1-eq-numeric-levels}
+ M^2_{1/2}=9,\qquad M^2_{3/2}=9+\frac23=\frac{29}{3},
+ \qquad M^2_{1/2}\big|_{\Delta Y=0}=0.
+\end{equation}
+The first string and the next oscillator level answer different questions;
+subtracting the bosonic intercept would give a false threshold. The
+particular $9\pi$ example is an algebraic comparison, not an assertion
+that a low-energy field theory controls physics at that separation.
+
+We can independently see the same quadratic mass in the leading reduced
+Yang--Mills description. This comparison needs its own sign and trace
+conventions. Use Hermitian matrices, $D_a=\partial_a-i[A_a,\,\cdot\,]$,
+$F_{ab}=\partial_aA_b-\partial_bA_a-i[A_a,A_b]$ and the fundamental trace
+$\operatorname{Tr}_f$ with the generator normalization of
+\eqref{FI-II-1-eq-U2-hermitian}. Write only the terms needed for the
+quadratic mass:
+\begin{equation}\label{FI-II-1-eq-leading-action}
+ S_{\rm quad}\subset
+ -\kappa\int d^{p+1}x\,\operatorname{Tr}_f
+ \left(\frac14 F_{ab}F^{ab}
+       +\frac12D_a\Phi^I D^a\Phi^I\right),\qquad \kappa>0.
+\end{equation}
+The trace and $D_a$ sign here are book conventions. A source convention
+with $D_a^{\rm src}=\partial_a+i[A_a^{\rm src},\,\cdot\,]$ translates by
+$A_a=-A_a^{\rm src}$ and $\Phi^I=\Phi^I_{\rm src}$. Changing its
+Hermitian generator trace from $\operatorname{Tr}(T_nT_m)=N\delta_{nm}$
+to $\operatorname{Tr}_f(T^aT^b)=\delta^{ab}/2$ also rescales the
+\emph{component coefficients} of a fixed matrix. We compare matrix
+expressions, not same-named components in inequivalent bases. Neither
+translation nor a squared-mass match fixes $\kappa$ or a numerical
+$g_{\rm YM}$.
+
+Set a constant diagonal background
+$\bar\Phi^I=\operatorname{diag}(\phi_1^I,\phi_2^I)$ and expand the
+off-diagonal vector as $A_a^{\rm off}=W_aE_{12}+W_a^*E_{21}$. The matrix
+commutator gives the mass directly:
+\begin{equation}\label{FI-II-1-eq-vev-commutator}
+ [\bar\Phi^I,E_{12}]=(\phi_1^I-\phi_2^I)E_{12},\qquad
+ [\bar\Phi^I,E_{21}]=-(\phi_1^I-\phi_2^I)E_{21}.
+\end{equation}
+After the scalar fluctuation supplying the longitudinal mode is put in
+unitary gauge, the background part of $D_a\Phi^I$ is
+$-i[A_a^{\rm off},\bar\Phi^I]$. Taking the trace and retaining terms
+quadratic in $W$ gives
+\begin{equation}\label{FI-II-1-eq-vector-quadratic}
+ \operatorname{Tr}_f\!\left((D_a\Phi^I)(D^a\Phi^I)\right)_{W^2}
+ =2\sum_I|\phi_1^I-\phi_2^I|^2W_a^*W^a,
+ \quad
+ \operatorname{Tr}_f(F_{ab}F^{ab})_{W^2}=2f_{ab}^*f^{ab},
+\end{equation}
+where $f_{ab}=\partial_aW_b-\partial_bW_a$. Thus the common coefficient
+$\kappa$ multiplies both the kinetic and mass terms,
+\begin{equation}\label{FI-II-1-eq-quadratic-ratio}
+ \mathcal L_{W^2}=-\frac{\kappa}{2}f_{ab}^*f^{ab}
+ -\kappa\sum_I|\phi_1^I-\phi_2^I|^2W_a^*W^a,
+ \qquad m_W^2=\sum_I|\phi_1^I-\phi_2^I|^2.
+\end{equation}
+The ratio is the standard complex Proca mass normalization. Substituting
+$\phi_i^I=Y_i^I/(2\pi\alpha')$ reproduces
+\eqref{FI-II-1-eq-first-mass}, including the numerical example $m_W^2=9$.
+A squared mass cannot determine the signed covariant derivative, which is
+why the source-to-book sign translation was stated before this comparison.
+
+The scalar fluctuation mentioned in the calculation deserves a closer
+look. If $\Phi^I=\bar\Phi^I+\varphi^I$, then at linear order the
+off-diagonal derivative is
+\begin{equation}\label{FI-II-1-eq-Goldstone-mixing}
+ (D_a\Phi^I)_{12}
+ =\partial_a\varphi_{12}^I
+   +i(\phi_1^I-\phi_2^I)W_a+O(\text{quadratic fluctuations}).
+\end{equation}
+The combination of $\varphi_{12}^I$ parallel to
+$\phi_1^I-\phi_2^I$ is the mode absorbed into the massive vector;
+scalar directions orthogonal to the displacement are not its
+longitudinal polarization. For a single nonzero separation component
+$\Delta\phi$, the quadratic term is proportional to
+$|\partial_a\varphi_{12}+i\Delta\phi W_a|^2$.
+An off-diagonal infinitesimal gauge transformation shifts the scalar by
+the background commutator, so a unitary-gauge choice removes precisely
+that parallel mode. The remaining vector then has the mass read from
+\eqref{FI-II-1-eq-quadratic-ratio}.
+
+This also reconciles the polarization statements. At nonzero null
+momentum a massless vector in $p+1$ dimensions has $p-1$ local modes.
+Moving off coincidence, one scalar direction becomes longitudinal and
+the massive vector has $p$ modes, as expected for a nonzero mass in the
+same dimension. The total number of physical bosonic modes in the
+first-level multiplet is preserved by this rearrangement:
+\begin{equation}\label{FI-II-1-eq-massive-count}
+ (p-1)+(9-p)=8\quad(1\leq p\leq9),
+ \qquad p+(8-p)=8\quad(1\leq p\leq8,\ |\Delta Y|>0).
+\end{equation}
+This count is a bookkeeping comparison under the same first-level
+spectrum premise. It does not turn the separated vector into an extra
+massless polarization.
+
+At $Y_1=Y_2$ the four $E_{ij}$ first-level sectors all have zero stretch
+mass. Their Hermitian vector components span $T^0,T^1,T^2,T^3$:
+\begin{equation}\label{FI-II-1-eq-enhanced-basis}
+ \Delta Y\ne0:\quad E_{11},E_{22}\text{ massless},\ 
+ E_{12},E_{21}\text{ massive};
+ \qquad \Delta Y=0:\quad \dim_{\mathbb R}\mathfrak u(2)=4.
+\end{equation}
+The two off-diagonal complex orientations are conjugate pieces of
+Hermitian fields, not two unrelated Hermitian generators per $E_{ij}$.
+For separated branes their massive vectors include longitudinal modes
+from normal scalar components. At coincidence the massless vector and
+scalar split of Section~\ref{FI-II-1-light} applies again. This is the
+local enhancement mechanism illustrated in Figure~\ref{FI-II-1-fig-separation}.
+Chapter 4 will treat the interacting reduced theory; no complete
+nonabelian brane action is deduced from this one quadratic comparison.
+
+\section{From flat branes to a projection}
+\label{FI-II-1-projection}
+
+How does a geometric quotient act on the matrix fields just constructed?
+Consider a flat type-IIB D3 spanning unaffected $\mathbb R^{1,3}$, with
+three complex transverse coordinates in
+$\mathbb C^2/\mathbb Z_2\times\mathbb C$. Its generator acts by
+\begin{equation}\label{FI-II-1-eq-geometric-action}
+ g:(z_1,z_2,z_3)\longmapsto(-z_1,-z_2,z_3).
+\end{equation}
+The first two signs have product $+1$, so the action on $\mathbb C^2$
+lies in $SU(2)$. This is not the reflection of only one complex normal
+coordinate. The D3 has six real normals, grouped into three complex
+scalar fields $\Phi_1,\Phi_2,\Phi_3$. The third is a spectator under
+$g$.
+
+Give the two-dimensional CP space one regular representation of
+$\mathbb Z_2$:
+\begin{equation}\label{FI-II-1-eq-gamma}
+ \gamma(g)=\begin{pmatrix}1&0\\0&-1\end{pmatrix},
+ \qquad \gamma(g)^2=\mathbf1,
+ \qquad \chi(1)=2,\quad\chi(g)=0.
+\end{equation}
+Here $\chi(h)=\operatorname{Tr}\gamma(h)$ is the character of this CP
+representation; $\gamma(1)=\mathbf1$.
+The two CP labels here are the two irreducible character sectors of
+\emph{one} regular representation. They should not be read as two
+arbitrary regular bulk branes. The source projection algebra initially
+uses D5 branes with four orbifold-normal real coordinates. We apply that
+algebra to this explicitly different D3 probe and its three complex
+normal fields; a D9 would not possess these normal scalars.
+
+A vector tangent to the unaffected D3 has geometric sign $+1$. The
+normal complex fields have signs $r_1=r_2=-1$ and $r_3=+1$. Invariance of
+an open state combines the geometric action with conjugation on its CP
+factor:
+\begin{equation}\label{FI-II-1-eq-invariance}
+ A_a=\gamma(g)A_a\gamma(g)^{-1},\qquad
+ \Phi_\alpha=r_\alpha\gamma(g)\Phi_\alpha\gamma(g)^{-1},
+ \qquad (r_1,r_2,r_3)=(-1,-1,+1).
+\end{equation}
+To evaluate this rather than merely name a projection, write a generic
+$2\times2$ matrix $M=(m_{ij})$ and CP eigenvalues
+$(\lambda_0,\lambda_1)=(+1,-1)$. The $(i,j)$ component acquires the
+factor $r\lambda_i\lambda_j^{-1}$. Its entry survives exactly when this
+factor equals one:
+\begin{equation}\label{FI-II-1-eq-entry-rule}
+ (r\gamma M\gamma^{-1})_{ij}
+ =r\lambda_i\lambda_j^{-1}m_{ij},\qquad
+ m_{ij}\ne0\ \Longrightarrow\ r\lambda_i\lambda_j^{-1}=1.
+\end{equation}
+For $r=+1$, the two diagonal factors are $+1$ and the two off-diagonal
+factors are $-1$; for $r=-1$ the retained entries exchange places. The
+four invariant binary masks, in the row/column order $(0,1)$, are
+\begin{equation}\label{FI-II-1-eq-masks}
+ \mathcal M_A=\mathcal M_{\Phi_3}
+ =\begin{pmatrix}1&0\\0&1\end{pmatrix},\qquad
+ \mathcal M_{\Phi_1}=\mathcal M_{\Phi_2}
+ =\begin{pmatrix}0&1\\1&0\end{pmatrix}.
+\end{equation}
+A one means that the corresponding complex matrix entry remains a field;
+a zero means that invariance sets it to zero. For example, $A_{01}$ is
+odd under CP conjugation and is removed, whereas $(\Phi_1)_{01}$ gets
+one minus sign from geometry and one from CP, so it survives. The
+spectator $(\Phi_3)_{00}$ survives because both signs are positive.
+
+There is a direct way to recover every mask without guessing which
+entries are even. Since $g^2=1$ and $r^2=1$, the linear operator
+$Q_r(M)=r\gamma M\gamma^{-1}$ obeys $Q_r^2=1$. Its invariant projector
+is therefore
+\begin{equation}\label{FI-II-1-eq-projection-operator}
+ \mathcal P_r(M)=\frac12\left(M+r\gamma M\gamma^{-1}\right),
+ \qquad \mathcal P_r^2=\mathcal P_r.
+\end{equation}
+Apply it to an arbitrary matrix and carry the entries through:
+\begin{equation}\label{FI-II-1-eq-projection-example}
+ M=\begin{pmatrix}a&b\\c&d\end{pmatrix},\quad
+ \gamma M\gamma^{-1}
+ =\begin{pmatrix}a&-b\\-c&d\end{pmatrix},\quad
+ \mathcal P_{+}(M)=\begin{pmatrix}a&0\\0&d\end{pmatrix},\quad
+ \mathcal P_{-}(M)=\begin{pmatrix}0&b\\c&0\end{pmatrix}.
+\end{equation}
+The vector and spectator scalar use $\mathcal P_+$; the two flipped
+scalars use $\mathcal P_-$. The computation explains the four masks as
+two instances of one idempotent map. It also shows why the representation
+matters: changing $\gamma$ changes the invariant subspaces even if the
+geometric signs remain fixed.
+
+The surviving spaces also behave correctly under ordinary matrix
+multiplication. Multiplying two off-diagonal matrices of the form
+$\mathcal P_-(M)$ produces a diagonal matrix, while a diagonal matrix
+times an off-diagonal matrix remains off-diagonal. In terms of geometric
+signs this is simply $(-1)(-1)=+1$ and $(+1)(-1)=-1$:
+\begin{equation}\label{FI-II-1-eq-mask-products}
+ \begin{pmatrix}0&b\\c&0\end{pmatrix}
+ \begin{pmatrix}0&b'\\c'&0\end{pmatrix}
+ =\begin{pmatrix}bc'&0\\0&cb'\end{pmatrix},\qquad
+ \begin{pmatrix}a&0\\0&d\end{pmatrix}
+ \begin{pmatrix}0&b\\c&0\end{pmatrix}
+ =\begin{pmatrix}0&ab\\dc&0\end{pmatrix}.
+\end{equation}
+These identities make the projected node-and-arrow drawing consistent
+with the CP joining rule. They are an algebraic closure check, not a
+calculation of a superpotential or an orbifold scattering amplitude.
+
+The invariant Hermitian vector matrices are diagonal, giving the local
+Lie algebra $\mathfrak u(1)\oplus\mathfrak u(1)$. The two flipped complex
+scalars supply oppositely oriented off-diagonal entries for each
+$\alpha=1,2$; the spectator has two diagonal entries. Figure
+\ref{FI-II-1-fig-projection} records that matrix information as a
+projected two-node diagram using the arrow convention of Section
+\ref{FI-II-1-cp}.
+
+\begin{figure}[H]\centering
+\input{chapter-III.1/figures/projected_quiver.tex}
+\caption{The local $\mathbb Z_2$ invariant mask for one regular CP
+representation on the stated flat D3 probe. Loops denote diagonal vector
+and spectator-scalar entries. The vector labels $A_0,A_1$ use node indices
+$0,1$; the Lorentz index $a$ of $A_a$ is suppressed. Each direction has
+two complex scalar
+entries, one from $\Phi_1$ and one from $\Phi_2$. An arrow $i\to j$
+means row $i$, column $j$. The diagram records invariant open fields;
+it is not a complete orbifold vacuum or a catalogue of all quiver data.}
+\label{FI-II-1-fig-projection}\end{figure}
+
+Three operations should remain separate. The geometric quotient specifies
+$g$ on target coordinates. The equation
+\eqref{FI-II-1-eq-invariance} projects open-string states. A quotient of
+vacua by gauge transformations is a later dynamical and geometric question.
+The local masks alone establish neither an orbifold boundary CFT nor RR
+tadpole cancellation, anomaly freedom or a global gauge-group form.
+Chapter 6 of Volume II develops the closed orbifold setting, Chapter 2
+studies boundary states, and Volume VI, Chapter~2 constructs
+the fuller quiver theory. Here the point is the explicit bridge from an
+endpoint matrix to a projected matrix field.
+
+\section{Exercises}
+\label{FI-II-1-exercises}
+
+For each exercise submit the stated exact answer through the chapter's
+reader interface and accompany it with written working. The bounded
+checker evaluates the requested numerical or matrix fields; the
+explanations require a reader or instructor.
+\begin{enumerate}
+\item \textbf{Endpoint modes (E1).} Take $\alpha'=2$, tangent momentum
+$p=3/2$, and $y(0)=-\pi$, $y(\pi)=4\pi$. Submit the NN coefficient
+multiplying $\tau$ and the DD coefficient multiplying $\sigma$.
+Show both endpoint substitutions and explain why the DD coordinate cannot
+carry an independent momentum zero mode. Use the fields
+\texttt{nn\_drift} and \texttt{dd\_slope}.
+\item \textbf{Spectrum and quadratic comparison (E2).} For two parallel
+same-kind branes with $\alpha'=3/2$ and $|\Delta Y|=9\pi$, compute
+$M^2$ for $N_{\rm NS}=1/2$ and $3/2$, the first-level value at
+coincidence, and the leading reduced-SYM off-diagonal quadratic mass
+squared. Show the stretch and oscillator terms separately. Explain the
+scope of comparing the last quantity at finite separation. Submit the four
+mass-squared values in the named fields \texttt{first\_mass\_squared},
+\texttt{next\_mass\_squared}, \texttt{coincident\_mass\_squared}, and
+\texttt{ym\_offdiagonal\_mass\_squared}, in that order.
+\item \textbf{Ordered CP states (E3).} Write the four exact $2\times2$
+$E_{ij}$ matrices for $(1,1),(1,2),(2,1),(2,2)$, and compute the
+commutator eigenvalues of $E_{12}$ and $E_{21}$ under
+$H=\operatorname{diag}(1,-1)$. Explain the sign reversal by string
+orientation. Submit \texttt{basis} and \texttt{relative\_charges}.
+\item \textbf{Polarizations (E4).} At the first ten-dimensional type-II
+NS level with nonzero null worldvolume momentum, submit for D1, D3 and
+D9 the local vector count, normal scalar count and total. Explain why
+the D1 connection exists even though its local vector count vanishes.
+Submit objects \texttt{D1}, \texttt{D3}, \texttt{D9}, each with
+\texttt{vector}, \texttt{scalars}, \texttt{total}.
+\item \textbf{One open-state projection (E5).} For the D3 probe of
+Section~\ref{FI-II-1-projection}, use
+$g:(z_1,z_2,z_3)\mapsto(-z_1,-z_2,z_3)$ and
+$\gamma(g)=\operatorname{diag}(1,-1)$. Submit binary $2\times2$
+masks for vector, $\Phi_1$, $\Phi_2$ and $\Phi_3$ entries.
+Explain why these masks are an open-state projection rather than a
+quotient of the vacuum space. Submit \texttt{vector}, \texttt{phi1},
+\texttt{phi2}, \texttt{phi3}.
+\end{enumerate}
+
+\section{Take-home message}
+\label{FI-II-1-takehome}
+\begin{keybox}{Take-home message}
+A free open string has NN momentum drift along a D-brane and a fixed DD
+stretch between branes. The first GSO-surviving type-II NS level gives a
+worldvolume vector and normal position scalars with
+$Y^I=2\pi\alpha'\Phi^I$. Oriented endpoints supply matrix units whose
+joining is matrix multiplication. For parallel branes their off-diagonal
+first-level mass is $|\Delta Y|/(2\pi\alpha')$, so coincidence restores
+the full local $U(N)$ adjoint spectrum. A geometric orbifold acts on that
+spectrum together with a CP representation; its invariant matrix entries
+are an open-state calculation, while the complete orbifold theory needs
+further input.
+\end{keybox}
+
+\section*{Status and sources}
+\addcontentsline{toc}{section}{Status and sources}
+\markboth{Status and sources}{Status and sources}
+
+The flat boundary action, NN/DD conditions, modes and fixed-endpoint
+stretch in Section~\ref{FI-II-1-boundary} follow
+\textcite[physical PDF pp.~57--60, 66, eqs.~(3.1)--(3.5)]{FI_II_01_Tong:2009np}
+and the type-II D$p$ endpoint premise in
+\textcite[physical PDF p.~3, eq.~(4)]{FI_II_01_Polchinski:1995mt}.
+The boundary variation, explicit affine example, tension and $L_0$ mass
+translation are algebraic \ec{WS} and \ec{MATH} statements under flat
+matching boundary conditions. Tong's following bosonic tachyon discussion
+is not imported into the type-II NS spectrum. The absence of a normal
+momentum zero mode does not mean that the spatial integral of every normal
+oscillator momentum vanishes.
+
+The sourced GSO projection and eight first-level NS polarizations in
+Section~\ref{FI-II-1-light} are \ec{WS} premises from
+\textcite[physical PDF pp.~87--88, eqs.~(231)--(234)]{FI_II_01_Johnson:2000ch}.
+The source's physical p.~87 prose assigns $a=-1/2$ immediately before a
+subtractive mass equation, in conflict with its p.~88 massless level. We
+use $E_{\rm NS}=-1/2$ and $a_{\rm NS}=-E_{\rm NS}=+1/2$. The $(p-1)+(9-p)$ split is \ec{MATH} under nonzero null brane
+momentum and the sourced massless state, not a separated massive-vector
+count. The position normalization follows
+\textcite[physical PDF p.~63, eq.~(172)]{FI_II_01_Johnson:2000ch} in its T-dual
+setting and \textcite[physical PDF pp.~2, 6]{FI_II_01_Myers:1999ps} for physical
+transverse displacement. GSO, RR identification and complete open/closed
+consistency are cited premises, not proofs supplied by this chapter.
+
+The oriented endpoint factors and cyclic disc trace of Section
+\ref{FI-II-1-cp} follow
+\textcite[physical PDF pp.~33--34, eqs.~(88)--(90)]{FI_II_01_Johnson:2000ch};
+$E_{ij}$ multiplication, the $U(2)$ matrices and commutator charges are
+\ec{MATH}. The local enhancement in Section~\ref{FI-II-1-enhancement}
+uses \textcite[physical PDF pp.~65--67, eqs.~(174)--(175)]{FI_II_01_Johnson:2000ch}
+and \textcite[physical PDF p.~3]{FI_II_01_Myers:1999ps}. The type-II NS intercept
+replaces the bosonic intercept of the former pages. The leading reduced
+Yang--Mills derivative and scalar commutator premise are
+\textcite[physical PDF pp.~6--8, eqs.~(13)--(14), (18), (20), (23)]{FI_II_01_Myers:1999ps}.
+Our Hermitian $D=\partial-i[A,\cdot]$ uses
+$A_{\rm book}=-A_{\rm Myers}$ and $\Phi_{\rm book}=\Phi_{\rm Myers}$;
+component coefficients change with generator normalization.
+The quadratic trace ratio is \ec{MATH} under that leading-action premise.
+It fixes no numerical coupling and makes no large-separation EFT claim.
+The oriented D9 statement is local; the distinct type-I projection and
+space-filling consistency issue are described in
+\textcite[physical PDF p.~8]{FI_II_01_Polchinski:1995mt}.
+
+The combined geometric and CP projection in Section
+\ref{FI-II-1-projection} follows the algebra of
+\textcite[physical PDF pp.~8--9, 11, eqs.~(3.1)--(3.3), (3.8)]{FI_II_01_Douglas:1996sw}.
+That source begins with D5 branes and four orbifold-normal real directions;
+our stated flat IIB D3 with six real normals is a specialization of the
+projection rule, not an identification of their full setups. The four
+masks and $SU(2)$ sign product are \ec{MATH} in this local setup. No full
+orbifold boundary CFT, vacuum quotient, RR charge proof, tadpole or anomaly
+claim follows from them. The metric, tension, orbifold and gauge-group conventions are as stated in the chapter.
+
+\printbibliography[heading=subbibliography]

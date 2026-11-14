@@ -1,0 +1,1198 @@
+\chapter{Hilbert series and the stratification of moduli spaces}
+\label{VIIB-7-chapter}
+
+\section{One five-dimensional Higgs branch, two cones}
+\label{VIIB-7-two-cones}
+
+At infinite coupling the massless five-dimensional $SU(2)$ theory with two
+fundamental hypermultiplets has a Higgs branch with two irreducible
+components. One is the closure of the minimal nilpotent orbit of
+$\mathfrak{sl}_3$; the other is the corresponding closure for
+$\mathfrak{sl}_2$. They meet only at the origin. A single cone would miss
+the possibility of moving away from the origin in two different ways.
+The web construction supplies this physical branch identification. Our
+task is to find what follows mathematically once it is accepted.
+
+Write $X_2=\overline{\mathcal O}_{\min}(\mathfrak{sl}_3)$ and
+$X_1=\overline{\mathcal O}_{\min}(\mathfrak{sl}_2)$. At zero masses and
+zero Coulomb vev the sourced statement is
+\begin{equation}\label{VIIB-7-eq-e3-union}
+ \mathcal H_{\infty}(SU(2),N_f=2)=X_2\cup_{\{0\}}X_1,
+ \qquad \dim_{\mathbb C}(X_2,X_1,\{0\})=(4,2,0).
+\end{equation}
+Here the subscript is the five-dimensional coupling limit. The symbols
+$X_2$ and $X_1$ label components, not values of a flavor number. Each
+component has its own three-dimensional magnetic quiver. The affine
+$A_2$ triangle produces $X_2$ as a Coulomb branch, while the two-node
+doubled-edge affine $A_1$ quiver produces $X_1$. Chapter~6 explains the
+web decomposition from which these quivers are proposed; the later
+sections here compute inside the resulting three-dimensional theories.
+
+The scheme structure matters for counting. Let $A=\mathbb C[X_2]$ and
+$B=\mathbb C[X_1]$. With a reduced common origin, evaluation at zero
+gives the coordinate ring of the union as a fiber product:
+\begin{equation}\label{VIIB-7-eq-fiber-product}
+ \mathbb C[X_2\cup_{\{0\}}X_1]
+ =A\times_{\mathbb C}B
+ =\{(f,g)\in A\oplus B:f(0)=g(0)\}.
+\end{equation}
+The defining exact sequence makes the overlap correction explicit:
+\begin{equation}\label{VIIB-7-eq-fiber-sequence}
+ 0\longrightarrow A\times_{\mathbb C}B
+ \longrightarrow A\oplus B
+ \xrightarrow{(f,g)\mapsto f(0)-g(0)}\mathbb C
+ \longrightarrow0.
+\end{equation}
+Consequently, in the book grading $x=t^2$, the Hilbert series obeys
+\begin{equation}\label{VIIB-7-eq-e3-hilbert}
+ H_{\mathcal H_\infty}(t)=H_{X_2}(t)+H_{X_1}(t)-1.
+\end{equation}
+The subtraction removes one copy of the constant function. It does not
+remove a whole positive-dimensional branch.
+
+One can see the component dimensions without reading a Hilbert-series
+denominator. A minimal nilpotent matrix for $\mathfrak{sl}_r$ can be
+written $M=uv^{\mathsf T}$ with $u,v\in\mathbb C^r$ and
+$v^{\mathsf T}u=0$, modulo
+$(u,v)\sim(\lambda u,\lambda^{-1}v)$. Away from zero this gives
+\begin{equation}\label{VIIB-7-eq-minimal-dimension}
+ \dim_{\mathbb C}\overline{\mathcal O}_{\min}(\mathfrak{sl}_r)
+ =2r-1-1=2r-2.
+\end{equation}
+For $r=3$ and $r=2$ this reproduces four and two. The matrix is
+traceless and satisfies $M^2=u(v^{\mathsf T}u)v^{\mathsf T}=0$.
+At $M=0$ the orbit parametrization collapses; this is precisely the
+singular point shared by the two components. The dimension count
+therefore explains both why the open pieces differ in size and why
+their intersection must be treated separately when counting functions.
+
+The minimal-orbit character series determine both components. For
+$\mathfrak{sl}_3$, the $k$th graded piece is the representation $[k,k]$
+of dimension $(k+1)^3$. For $\mathfrak{sl}_2$, the corresponding dimension
+is $2k+1$. Thus
+\begin{equation}\label{VIIB-7-eq-e3-components}
+ H_{X_2}(t)=\sum_{k\geq0}(k+1)^3x^k
+ =\frac{1+4x+x^2}{(1-x)^4},\qquad
+ H_{X_1}(t)=\sum_{k\geq0}(2k+1)x^k
+ =\frac{1+x}{(1-x)^2}.
+\end{equation}
+Inserting these series into the fiber-product formula yields a concrete
+first check of the geometry:
+\begin{equation}\label{VIIB-7-eq-e3-coefficients}
+ H_{\mathcal H_\infty}(t)
+ =1+11t^2+32t^4+71t^6+134t^8+O(t^{10}).
+\end{equation}
+For instance the degree-two coefficient is $8+3=11$, while the constant
+coefficient is $1+1-1=1$. These numbers count operators on the reduced
+union; they do not tell us by themselves that there are two components.
+The first nonconstant terms also separate the two tangent spaces:
+\begin{equation}\label{VIIB-7-eq-e3-tangents}
+ \dim A_2=8,\qquad \dim B_2=3,\qquad
+ \dim(A\times_{\mathbb C}B)_2=8+3.
+\end{equation}
+There is no positive-degree overlap to subtract, because the reduced
+intersection is a point. Were the intersection a nonreduced scheme,
+its Hilbert series could carry positive-degree terms; the simple
+minus-one rule would then be wrong. That is a geometric hypothesis,
+not a convention about the constant coefficient.
+
+\begin{figure}[H]\centering
+\input{chapter-X.7/figures/e3_fork.tex}
+\caption{The sourced infinite-coupling $E_3$ Higgs branch. The two
+upper nodes denote distinct open symplectic leaves of complex
+dimensions four and two; their closures meet at the lower origin.
+The component magnetic quivers are separate; the drawing does not
+combine them into one gauge theory.}
+\label{VIIB-7-fig-e3-fork}
+\end{figure}
+
+The origin is a useful warning about what a Hilbert series cannot see.
+The series records dimensions of homogeneous vector spaces in a ring;
+it does not record their multiplication, their Poisson bracket, or the
+way their symplectic leaves meet. Conversely, the union statement alone
+does not determine the coefficients without the two graded component
+rings and the reduced-overlap assumption. This is why we will first
+learn to count operators and then return to the leaf geometry. The
+finite-coupling branch is a different physical limit and is not assigned
+the union in \eqref{VIIB-7-eq-e3-union}.
+
+\section{Magnetic flux and the monopole Hilbert sum}
+\label{VIIB-7-monopole}
+
+Which operators does a magnetic-quiver Hilbert series count? In a
+three-dimensional $\mathcal N=4$ theory with compact gauge group $G$,
+a bare monopole insertion specifies magnetic flux on a small sphere
+around the insertion. Choose a maximal torus $T\subset G$. Conjugacy
+classes of homomorphisms $U(1)\to G$ are represented by the
+cocharacter lattice of $T$, modulo the Weyl group. The flux belongs to the cocharacter lattice
+$\Lambda_{\mathrm{cochar}}(G)$, modulo the Weyl group. The compact group,
+not merely its Lie algebra, fixes that lattice:
+\begin{equation}\label{VIIB-7-eq-flux-lattice}
+ m\in\Lambda_{\mathrm{cochar}}(G)/W_G,
+ \qquad \Lambda_{\mathrm{cochar}}(G)=\operatorname{Hom}(U(1),T).
+\end{equation}
+All three-dimensional examples below are at zero real and complex
+masses and zero FI parameters, where available. A theory is good when
+$\Delta(m)>1/2$ for every nonzero bare magnetic sector; it is ugly
+when $\Delta(m)\geq1/2$ with saturation, which signals a free sector.
+Bad theories lie outside the use of the formula here.
+In a good or ugly theory, the ultraviolet monopole $R$ charge supplies
+the protected grading used in the monopole formula. We use
+$t^{2\Delta}$ so that a residual complex scalar has degree two. This is
+the book grading throughout the chapter; any comparison with formulas
+written in $t^\Delta$ requires replacing their variable by $t^2$.
+
+For weights $\rho$ of full hypermultiplet representations and positive
+roots $\alpha$ of $G$, the charge entering the sum is
+written below. Each full hypermultiplet contributes the weights of $R$
+once, not those of $R\oplus\overline R$ twice, as in Chapter~5:
+\begin{equation}\label{VIIB-7-eq-delta}
+ 2\Delta(m)=\sum_{\text{full hypers }R}\ \sum_{\rho\in R}|\rho(m)|
+               -2\sum_{\alpha>0}|\alpha(m)|.
+\end{equation}
+The matter term counts charged zero modes; the negative root term
+accounts for the vector multiplet. Neither can be dropped in a
+nonabelian example. A bare flux can also be multiplied by invariant
+polynomials in the complex scalar of its residual centralizer
+$H_m\subset G$. If its independent Casimirs have ordinary polynomial
+degrees $d_i(H_m)$, their contribution is
+\begin{equation}\label{VIIB-7-eq-dressing}
+ P_G(t;m)=\prod_{i=1}^{\operatorname{rank}H_m}
+ \frac{1}{1-t^{2d_i(H_m)}}.
+\end{equation}
+The Hilbert sum is therefore
+\begin{equation}\label{VIIB-7-eq-monopole-sum}
+ H_G(t,\boldsymbol w)=
+ \sum_{m\in\Lambda_{\mathrm{cochar}}(G)/W_G}
+ t^{2\Delta(m)}\boldsymbol w^{J(m)}P_G(t;m).
+\end{equation}
+The optional fugacity $\boldsymbol w$ records an integral topological
+charge when the theory has one. It is not a universal $U(1)$ fugacity:
+compact $SU(2)$ has no continuous topological $U(1)$ of the type used
+for $U(1)$ gauge theory.
+
+It is useful to inspect what one summand actually counts. At fixed
+$m$, a term $t^{2\Delta(m)}$ marks a bare monopole. Multiplication by
+the geometric factors in $P_G$ counts all gauge-invariant polynomial
+dressings of that same flux. For compact $SU(2)$ with four doublets,
+the first three Weyl representatives already show the structure:
+\begin{equation}\label{VIIB-7-eq-sector-sample}
+ (k,2\Delta(k),H_k)=(0,0,SU(2)),\ (1,4,U(1)),\
+ (2,8,U(1)).
+\end{equation}
+The $k=1$ bare operator first appears at degree four, while its
+first dressing appears at degree six. The $k=0$ scalar invariant first
+appears at degree four rather than degree two. These are statements
+about sectors of one theory, not about three different quivers.
+
+The simplest nonabelian diagnostic is the residual group. For compact
+$SU(2)$, choose the integral coroot representative
+$m=\operatorname{diag}(k,-k)$ with $k\geq0$. At $k=0$, the full group
+survives and its quadratic Casimir has book degree four. At $k>0$,
+the centralizer is $U(1)$ and its linear scalar has book degree two:
+\begin{equation}\label{VIIB-7-eq-su2-residual}
+ P_{SU(2)}(t;0)=\frac{1}{1-t^4},\qquad
+ P_{SU(2)}(t;k>0)=\frac{1}{1-t^2}.
+\end{equation}
+This split is the reason a nonabelian flux sum cannot be obtained by
+putting a single common denominator in front of all sectors.
+
+The two factors can be derived directly from scalar invariance. At
+zero flux, a complex Cartan scalar $\varphi$ is still identified by
+the $SU(2)$ Weyl reflection $\varphi\mapsto-\varphi$. Hence only its
+even powers survive, and the invariant polynomial algebra is
+\begin{equation}\label{VIIB-7-eq-zero-invariants}
+ \mathbb C[\varphi]^{\mathbb Z_2}
+ =\mathbb C[\varphi^2],
+ \qquad \deg\varphi^2=4.
+\end{equation}
+For positive coroot flux the unbroken group is the Cartan $U(1)$.
+The chosen positive Weyl chamber no longer acts as a reflection
+inside this residual scalar algebra, so
+\begin{equation}\label{VIIB-7-eq-positive-invariants}
+ \mathbb C[\varphi]^{U(1)}=\mathbb C[\varphi],
+ \qquad \deg\varphi=2.
+\end{equation}
+These are precisely the denominators in
+\eqref{VIIB-7-eq-su2-residual}. The example shows what dressing
+means in an operator count: one fixes a monopole sector first, then
+adjoins scalar polynomials invariant under its own residual gauge
+group.
+
+The distinction also clarifies the relation between the formula and
+the physical branch of a higher-dimensional theory. The input to
+\eqref{VIIB-7-eq-monopole-sum} is a compact three-dimensional group
+and its hypermultiplet representation. A web can motivate those data,
+but the web's Higgs branch is not defined by the sum. Only after the
+magnetic-quiver correspondence is supplied may the resulting graded
+ring be compared with that branch. This order prevents a successful
+coefficient match from being mistaken for an independent derivation
+of the web correspondence.
+
+\begin{figure}[H]\centering
+\input{chapter-X.7/figures/flux_dressing.tex}
+\caption{The same compact $SU(2)$ theory in two flux sectors. The zero
+sector retains a quadratic invariant of book degree four. A nonzero
+integral coroot breaks the residual group to $U(1)$ and permits a
+degree-two scalar. The arrows mark sector change, not a physical flow.}
+\label{VIIB-7-fig-flux}
+\end{figure}
+
+The sum is a protected count for the specified three-dimensional gauge
+theory under the stated charge hypotheses. A proposed equality between
+that Coulomb branch and a five-dimensional Higgs branch uses an
+additional brane or magnetic-quiver argument. It does not follow by
+manipulating \eqref{VIIB-7-eq-monopole-sum}. In particular a compact
+quotient must be imposed before counting: an ineffective diagonal
+$U(1)$ leaves a common magnetic flux with zero charged matter and
+therefore infinitely many degree-zero terms. Sections~\ref{VIIB-7-a2}
+and \ref{VIIB-7-subtraction} show this removal in actual quivers.
+
+\section{The A-series ring and Molien counting}
+\label{VIIB-7-a-ring}
+
+Consider compact $U(1)$ with $n$ charge-one full hypermultiplets. Its
+integer flux $m$ has no root contribution, and every flux leaves the
+same residual $U(1)$ scalar $\Phi$. Equation~\eqref{VIIB-7-eq-delta}
+becomes
+\begin{equation}\label{VIIB-7-eq-u1-delta}
+ m\in\mathbb Z,\qquad 2\Delta(m)=n|m|,\qquad
+ P_{U(1)}(t;m)=\frac{1}{1-t^2}.
+\end{equation}
+If $w$ records topological flux, the zero sector and the two geometric
+tails can be summed separately:
+\begin{equation}\label{VIIB-7-eq-u1-tails}
+ H_{n}(t,w)=\frac{1}{1-t^2}
+ \left(1+\sum_{m\geq1}(wt^n)^m
+          +\sum_{m\geq1}(w^{-1}t^n)^m\right).
+\end{equation}
+Combining the tails gives the all-degree rational answer
+\begin{equation}\label{VIIB-7-eq-u1-rational}
+ H_n(t,w)=\frac{1-t^{2n}}
+ {(1-t^2)(1-wt^n)(1-w^{-1}t^n)}.
+\end{equation}
+The three denominator factors invite generators of degrees $2,n,n$;
+the numerator invites one degree-$2n$ relation. The sourced physical
+ring presentation identifies these as the scalar and unit monopoles:
+\begin{equation}\label{VIIB-7-eq-u1-ring}
+ \mathbb C[\mathcal C_{U(1),n}]
+ =\mathbb C[\Phi,V_+,V_-]/(V_+V_--\Phi^n),
+ \qquad \deg(\Phi,V_+,V_-)=(2,n,n).
+\end{equation}
+The generator degrees and the single relation can be read together:
+\begin{table}[H]\centering
+\begin{tabular}{ccl}
+Object & Book degree & Operator meaning \\
+\hline
+$\Phi$ & $2$ & residual complex scalar \\
+$V_+$ & $n$ & unit positive-flux monopole \\
+$V_-$ & $n$ & unit negative-flux monopole \\
+$V_+V_--\Phi^n$ & $2n$ & one relation, not another generator \\
+\end{tabular}
+\caption{The three generators account for the denominator of
+\eqref{VIIB-7-eq-u1-rational}; the relation accounts for its numerator.
+For $n=2$ all generators have degree two and the relation degree four.}
+\label{VIIB-7-tab-a-generators}
+\end{table}
+
+The rational function by itself is only a count. The operator product
+$V_+V_-=\Phi^n$ is part of the gauge-theory ring identification, not a
+logical consequence of equal coefficients.
+
+An independent invariant-ring calculation reveals the surface behind
+this presentation. Let $\mathbb Z_n$ act on $\mathbb C[x,y]$ by
+$(x,y)\mapsto(\omega x,\omega^{-1}y)$, with $\omega^n=1$ and
+$\deg x=\deg y=1$. An invariant monomial $x^a y^b$ has
+$a-b\equiv0\pmod n$. Removing $\min(a,b)$ copies of $xy$ leaves a
+pure power whose exponent is divisible by $n$. Thus every invariant has
+a normal form built from
+\begin{equation}\label{VIIB-7-eq-cyclic-generators}
+ X=x^n,\qquad Y=y^n,\qquad Z=xy,
+ \qquad \deg(X,Y,Z)=(n,n,2).
+\end{equation}
+The only reduction needed between these generators is
+\begin{equation}\label{VIIB-7-eq-cyclic-relation}
+ XY=Z^n,
+ \qquad \mathbb C[x,y]^{\mathbb Z_n}
+ \simeq\mathbb C[X,Y,Z]/(XY-Z^n).
+\end{equation}
+One may choose normal monomials $Z^cX^a$ or $Z^cY^b$, counting the
+shared pure powers of $Z$ once. This directly gives
+\begin{equation}\label{VIIB-7-eq-cyclic-normalcount}
+ H_{\mathbb C^2/\mathbb Z_n}(t,w)
+ =\frac{1}{1-t^2}\left(1+\frac{wt^n}{1-wt^n}
+                         +\frac{w^{-1}t^n}{1-w^{-1}t^n}\right).
+\end{equation}
+Here $w$ marks powers of $X$ against powers of $Y$; its agreement with
+the monopole fugacity makes the dictionary transparent. Equivalently,
+the finite-group Molien projection enforces the same congruence:
+\begin{equation}\label{VIIB-7-eq-molien}
+ H_{\mathbb C^2/\mathbb Z_n}(t)
+ =\frac1n\sum_{j=0}^{n-1}
+ \frac{1}{(1-\omega^jt)(1-\omega^{-j}t)}.
+\end{equation}
+This is a second counting method, while the physical map from
+$(X,Y,Z)$ to $(V_+,V_-,\Phi)$ still uses the sourced operator statement.
+
+To derive the Molien projector rather than merely quote it, expand
+each factor before the group average. The sum over roots of unity
+then eliminates precisely the noninvariant monomials:
+\begin{equation}\label{VIIB-7-eq-root-filter}
+ \frac1n\sum_{j=0}^{n-1}\omega^{j(a-b)}
+ =\begin{cases}1,&a-b\in n\mathbb Z,\\0,&a-b\notin n\mathbb Z.\end{cases}
+\end{equation}
+Thus \eqref{VIIB-7-eq-molien} and the normal-form argument impose
+the same condition by different routes. The normal form goes further:
+it provides an explicit set of generators and the reduction
+$XY\mapsto Z^n$. This is why it can support the invariant-ring
+isomorphism in \eqref{VIIB-7-eq-cyclic-relation}, while the numerical
+Molien output alone cannot.
+
+For $n=3$, the first coefficients and the relation degree are
+\begin{equation}\label{VIIB-7-eq-u1-n3}
+ H_3(t,1)=1+t^2+2t^3+t^4+2t^5+3t^6+2t^7+3t^8+O(t^9),
+ \qquad \deg(V_+V_-)=6.
+\end{equation}
+The degree-three pair is precisely the two unit monopoles. At degree
+six, the naive monomials $V_+V_-$ and $\Phi^3$ collapse to one because
+of \eqref{VIIB-7-eq-u1-ring}. This is a more informative check than
+matching the pole order alone: it locates the relation at the first
+degree where it can act. The resulting $A_{n-1}$ Kleinian surface has
+complex dimension two. The affine $A_2$ quiver in
+Section~\ref{VIIB-7-a2} carries the same Dynkin letter for a different
+reason and has a four-complex-dimensional Coulomb branch.
+
+The refinement makes the first cancellation explicit. With
+$n=3$, the degree-six invariant monomials before reduction include
+$X Y$, $Z^3$, $X^2$ and $Y^2$. The relation identifies the first two,
+while the last pair retain opposite topological charge:
+\begin{equation}\label{VIIB-7-eq-n3-degree-six}
+ [t^6]H_3(t,w)=1+w^2+w^{-2}.
+\end{equation}
+At degree three the coefficient is $w+w^{-1}$, and at degree five
+it is again $w+w^{-1}$ after multiplying each unit monopole by
+$\Phi$. The unrefined sequence therefore hides a useful selection
+rule: a polynomial in $\Phi$ stays at zero topological charge,
+whereas $V_+$ and $V_-$ occupy opposite charge sectors. The cyclic
+normal form accounts for these charges without assuming an operator
+product in the gauge theory.
+
+There is also a simple geometric consistency check. The quotient
+map $(x,y)\mapsto(x^n,y^n,xy)$ is generically finite onto the
+hypersurface $XY=Z^n$. One polynomial relation among three complex
+coordinates leaves complex dimension two:
+\begin{equation}\label{VIIB-7-eq-a-dimension}
+ \dim_{\mathbb C}\mathbb C[X,Y,Z]/(XY-Z^n)=3-1=2.
+\end{equation}
+This agrees with the rank-one Coulomb branch and the order-two pole
+of \eqref{VIIB-7-eq-u1-rational} at $t=1$ after setting $w=1$.
+Dimension agreement is a check, whereas the normal-form argument
+establishes the invariant-ring presentation.
+The same check illustrates the limits of counting: two nonisomorphic
+graded rings can share a Hilbert series and a dimension. Here the
+explicit cyclic monomial reduction proves the algebraic quotient
+presentation, while the identification of its generators with
+physical monopole operators is supplied separately. A reader can
+therefore use the coefficient calculation as a diagnostic without
+silently promoting it into a claim about operator multiplication.
+
+\section{A nonabelian sum and the D-series surface}
+\label{VIIB-7-d-ring}
+
+The difference between zero and nonzero flux becomes decisive for compact
+$SU(2)$ with $n>2$ fundamental full hypermultiplets. The compact group
+fixes an integral coroot lattice: after Weyl reflection we take
+$m=\operatorname{diag}(k,-k)$, $k=0,1,2,\ldots$. A fundamental has weights
+$+k$ and $-k$; the positive root evaluates to $2k$. Therefore the two
+terms of \eqref{VIIB-7-eq-delta} are
+\begin{equation}\label{VIIB-7-eq-su2-weight-root}
+ \sum_{\text{hypers, weights}}|\rho(m)|=2nk,
+ \qquad 2\sum_{\alpha>0}|\alpha(m)|=4k.
+\end{equation}
+Their difference is
+\begin{equation}\label{VIIB-7-eq-su2-delta}
+ 2\Delta(k)=2(n-2)k.
+\end{equation}
+For $n>2$ every positive flux has positive degree. This is the range
+used here; changing the matter content can make the ultraviolet
+charge assignment unsuitable for the same sum.
+
+Keeping the residual centralizers distinct, the full unrefined series
+is
+\begin{equation}\label{VIIB-7-eq-su2-sum}
+ H_{SU(2),n}(t)=\frac{1}{1-t^4}
+   +\sum_{k=1}^{\infty}\frac{t^{2(n-2)k}}{1-t^2}.
+\end{equation}
+The positive-flux sectors form a geometric series, so
+\begin{equation}\label{VIIB-7-eq-su2-resummed}
+ H_{SU(2),n}(t)=\frac{1}{1-t^4}
+ +\frac{t^{2n-4}}{(1-t^2)(1-t^{2n-4})}.
+\end{equation}
+Putting this over a common denominator gives the complete-intersection
+form
+\begin{equation}\label{VIIB-7-eq-dn-ci}
+ H_{SU(2),n}(t)=
+ \frac{1-t^{4n-4}}
+ {(1-t^4)(1-t^{2n-4})(1-t^{2n-2})}.
+\end{equation}
+Its three generator degrees and one relation degree match the sourced
+$D_n$ surface presentation. The pole at $t=1$ has order two, hence
+complex dimension two. This is a compact-$SU(2)$ Coulomb surface; its
+$D_n$ name describes the Kleinian singularity, not the number of
+magnetic gauge nodes.
+
+The familiar weighted-hypersurface model makes the relation visible.
+With coordinates $z,x,y$ of book degrees $4,2n-4,2n-2$, one may
+write the $D_n$ surface in the form
+\begin{equation}\label{VIIB-7-eq-dn-surface}
+ y^2+zx^2+z^{\,n-1}=0.
+\end{equation}
+Every term has degree $4n-4$. Removing one relation from the freely
+generated polynomial ring therefore gives exactly
+\eqref{VIIB-7-eq-dn-ci}. This comparison checks degree compatibility;
+the sourced monopole-operator presentation supplies the
+gauge-theoretic identification with this hypersurface. There is no
+need to guess an equation merely from the factorized numerator.
+
+For $n=4$, the bare first monopole has degree four, the zero-flux
+Casimir has degree four, and the third generator has degree six.
+Their relation has degree twelve:
+\begin{equation}\label{VIIB-7-eq-d4-generators}
+ (\deg A,\deg B,\deg C;\deg R)=(4,4,6;12).
+\end{equation}
+Expansion of \eqref{VIIB-7-eq-su2-sum} now reads
+\begin{equation}\label{VIIB-7-eq-d4-coefficients}
+ H_{SU(2),4}(t)=1+2t^4+t^6+3t^8+2t^{10}+4t^{12}+O(t^{14}).
+\end{equation}
+At degree four, one operator is the zero-flux quadratic Casimir and one
+is the first bare monopole. The degree-six coefficient comes from
+dressing that monopole with one residual $U(1)$ scalar. At degree
+twelve, the relation removes one monomial from the complete
+intersection's naive polynomial count. Thus the first few coefficients
+can be read sector by sector, not merely copied from a rational function.
+For example, at degree eight the contributions are the second power
+of the zero-sector Casimir, the twice-dressed $k=1$ monopole and the
+bare $k=2$ monopole:
+\begin{equation}\label{VIIB-7-eq-d4-degree-eight}
+ [t^8]H_{SU(2),4}=1_{k=0}+1_{k=1}+1_{k=2}=3.
+\end{equation}
+At degree ten the zero sector contributes nothing; the $k=1$ and
+$k=2$ sectors contribute one dressing each. This sector reading
+explains why the coefficient sequence is not the polynomial-ring
+sequence of three independent generators.
+
+Replacing the zero-sector factor by $(1-t^2)^{-1}$ would produce a
+degree-two operator that the compact $SU(2)$ invariant ring does not
+have. More precisely, the altered series differs by
+\begin{equation}\label{VIIB-7-eq-wrong-dressing}
+ \frac{1}{1-t^2}-\frac{1}{1-t^4}
+ =\frac{t^2}{1-t^4}.
+\end{equation}
+The error is already visible at degree two, well before the $D_4$
+relation. It is caused by treating the unbroken nonabelian scalar as
+though it were a gauge-invariant linear scalar.
+
+\begin{figure}[H]\centering
+\input{chapter-X.7/figures/d_objects.tex}
+\caption{Two objects carrying the $D_4$ name. The compact $SU(2)$ theory
+with four fundamentals has a Kleinian $D_4$ Coulomb surface of
+quaternionic dimension one. The affine $D_4$ quiver Coulomb branch is
+the reduced one-$SO(8)$-instanton space of quaternionic dimension five.
+The diagram compares objects, not a deformation between them.}
+\label{VIIB-7-fig-d-objects}
+\end{figure}
+
+The affine $D_n$ quiver gives the contrast. Its Coulomb branch is the
+reduced one-$SO(2n)$-instanton space, or minimal nilpotent orbit closure
+in this example, with quaternionic dimension $2n-3$. For $n=4$ this is
+five, whereas the compact $SU(2)$ surface has quaternionic dimension
+one:
+\begin{equation}\label{VIIB-7-eq-d-distinction}
+ \dim_{\mathbb H}\mathcal C_{SU(2),N_f=4}=1,
+ \qquad \dim_{\mathbb H}\mathcal C_{\widehat D_4}=5.
+\end{equation}
+The source also compares relevant Higgs branches under mirror symmetry;
+one must keep track of which branch is being named. Substituting an
+$SO(3)$ flux lattice into the compact $SU(2)$ sum would change the
+theory, and doublets would not define ordinary $SO(3)$ matter. Neither
+the Dynkin label nor a Hilbert-series resemblance licenses that change.
+
+\section{The affine A2 quiver and its missing center}
+\label{VIIB-7-a2}
+
+An affine triangle has three unitary gauge circles joined pairwise by
+one bifundamental hypermultiplet. The common diagonal $U(1)$ acts
+trivially on all three edges. The effective compact group and a
+primitive integral flux slice are
+\begin{equation}\label{VIIB-7-eq-a2-group}
+ G_{\widehat A_2}=U(1)^3/U(1)_{\mathrm{diag}},
+ \qquad (m_0,m_1,m_2)\sim(m_0+c,m_1+c,m_2+c),
+ \qquad m_0=0.
+\end{equation}
+The same quotient removes one neutral complex scalar. Thus each flux
+sector has exactly two independent degree-two residual scalars, giving
+the dressing factor $(1-t^2)^{-2}$. The triangle's three charged edges
+give
+\begin{equation}\label{VIIB-7-eq-a2-degree}
+ 2\Delta(m_1,m_2)=|m_1|+|m_1-m_2|+|m_2|,
+ \qquad P_{\widehat A_2}(t;m_1,m_2)=\frac{1}{(1-t^2)^2}.
+\end{equation}
+The center removal is simultaneously a statement about magnetic flux
+and residual scalar dressings. Removing only one of them is not a
+definition of the same effective gauge theory.
+
+The primitive quotient can be described without choosing a favorite
+node. A triple of integral fluxes represents a class in
+$\mathbb Z^3/\mathbb Z(1,1,1)$. Subtracting its first entry produces
+the unique representative $(0,m_1-m_0,m_2-m_0)$:
+\begin{equation}\label{VIIB-7-eq-a2-lattice-map}
+ [(m_0,m_1,m_2)]\longmapsto(m_1-m_0,m_2-m_0)\in\mathbb Z^2.
+\end{equation}
+This map is an isomorphism of integer lattices, not only of real
+vector spaces. Dually, the three complex vector-multiplet scalars
+lose their common diagonal combination, leaving two independent
+degree-two invariants. If one first removes the common flux but
+retains all three scalars, the mismatch in
+\eqref{VIIB-7-eq-a2-extra-scalar} follows. If one keeps all fluxes,
+the infinite orbit of common shifts cannot be repaired by a scalar
+normalization.
+
+\begin{figure}[H]\centering
+\input{chapter-X.7/figures/affine_a2.tex}
+\caption{The affine $A_2$ triangle and a primitive flux slice. All three
+circles are gauge nodes and every line is one bifundamental hyper. The
+common flux shift and its neutral scalar are both removed by the
+diagonal quotient; fixing $m_0=0$ leaves $(m_1,m_2)\in\mathbb Z^2$.}
+\label{VIIB-7-fig-a2}
+\end{figure}
+
+The degree function has hexagonal level sets. For $j\geq1$, the number
+of integer pairs with $2\Delta=2j$ is $6j$. One way to see it is to
+walk around the six sides of the hexagon with vertices
+$(j,0),(j,j),(0,j),(-j,0),(-j,-j),(0,-j)$; each side has $j$
+new lattice points after corners are counted once. Hence the undressed
+sum is
+\begin{equation}\label{VIIB-7-eq-a2-shell}
+ \sum_{m_1,m_2\in\mathbb Z}t^{2\Delta(m_1,m_2)}
+ =1+\sum_{j\geq1}6j t^{2j}
+ =1+\frac{6t^2}{(1-t^2)^2}.
+\end{equation}
+For $j=1$, these are exactly the six nearest primitive fluxes:
+\begin{equation}\label{VIIB-7-eq-a2-first-shell}
+ (m_1,m_2)=(1,0),(1,1),(0,1),(-1,0),(-1,-1),(0,-1).
+\end{equation}
+Dressing the zero flux
+by two scalar directions contributes two degree-two operators, so
+the total degree-two coefficient is $6+2=8$. At the next shell,
+there are twelve bare fluxes. The degree-four coefficient receives
+their twelve operators, twelve first dressings of the six earlier
+fluxes, and three quadratic monomials in the two zero-flux scalars:
+\begin{equation}\label{VIIB-7-eq-a2-degree-four}
+ [t^4]H_{\widehat A_2}=12+6\cdot2+3=27.
+\end{equation}
+This sector decomposition is a direct check of the first two
+nontrivial character dimensions before invoking the all-degree
+identity.
+Multiplying by the two-scalar dressing gives
+\begin{equation}\label{VIIB-7-eq-a2-hilbert}
+ H_{\widehat A_2}(t)
+ =\frac{1+4t^2+t^4}{(1-t^2)^4}.
+\end{equation}
+This is an all-degree equality, not just a coefficient fit. In terms of
+$x=t^2$, the identity
+\begin{equation}\label{VIIB-7-eq-a2-character}
+ \frac{1+4x+x^2}{(1-x)^4}
+ =\sum_{k\geq0}(k+1)^3x^k
+ =\sum_{k\geq0}\dim_{SU(3)}[k,k]x^k
+\end{equation}
+recognizes the graded coordinate ring of the reduced one-$SU(3)$-
+instanton space, equivalently the minimal $\mathfrak{sl}_3$ orbit
+closure. The series begins
+\begin{equation}\label{VIIB-7-eq-a2-coefficients}
+ H_{\widehat A_2}(t)=1+8t^2+27t^4+64t^6+125t^8+O(t^{10}).
+\end{equation}
+There are no odd powers. The pole order four in
+\eqref{VIIB-7-eq-a2-hilbert} agrees with complex dimension four.
+
+The representation comparison uses the $SU(3)$ dimension formula
+\begin{equation}\label{VIIB-7-eq-su3-weyl}
+ \dim[p,q]=\frac{(p+1)(q+1)(p+q+2)}{2}.
+\end{equation}
+For $p=q=k$ this gives $(k+1)^3$. Chapter~5 used the corresponding generating
+identity; in the present grading the identity is
+\begin{equation}\label{VIIB-7-eq-cube-generating}
+ \sum_{k\geq0}(k+1)^3x^k=\frac{1+4x+x^2}{(1-x)^4}.
+\end{equation}
+The shell enumeration and representation calculation therefore agree
+for every grade. The further statement that this particular
+three-dimensional Coulomb branch is the one-instanton space is the
+sourced interpretation of the fixed quiver, not a new conclusion
+about arbitrary affine graphs.
+
+If the common scalar alone were erroneously retained while the flux
+slice $m_0=0$ were still imposed, the result would be
+\begin{equation}\label{VIIB-7-eq-a2-extra-scalar}
+ H_{\mathrm{extra\ scalar}}(t)
+ =\frac{H_{\widehat A_2}(t)}{1-t^2}
+ =1+9t^2+36t^4+\cdots.
+\end{equation}
+The degree-two error is immediate. Retaining the entire unremoved
+common flux is worse: every integer shift $c$ has zero bare degree,
+so the constant term diverges. These are distinct errors. By contrast,
+removing a second $U(1)$ would erase a genuine flux and scalar
+direction. The effective rank of the triangle is two, exactly the
+quaternionic dimension of its Coulomb branch.
+
+The $A_2$ in this section is an affine quiver label. It produces the
+four-dimensional complex minimal-orbit cone just used as one component
+of the $E_3$ union. The $n=3$ theory of
+Section~\ref{VIIB-7-a-ring} produces the complex surface
+$\mathbb C^2/\mathbb Z_3$. A shared Lie-theoretic letter does not
+identify their Coulomb rings. This distinction will also matter for
+$D$-type labels in a Hasse edge.
+
+\section{Symplectic leaves and the Hasse diagram}
+\label{VIIB-7-hasse}
+
+A Hilbert series assigns one number to each graded piece of a
+coordinate ring. A singular symplectic variety carries additional
+local information. At a smooth point its Poisson bracket is
+nondegenerate along a symplectic leaf; at singular points the rank can
+drop. A symplectic leaf is a maximal connected immersed submanifold
+tangent to the Hamiltonian vector fields, the image of the Poisson
+tensor. Its induced Poisson structure is nondegenerate, and its
+dimension equals the Poisson rank. The closure order of leaves is
+\begin{equation}\label{VIIB-7-eq-leaf-order}
+ L'\preceq L \quad\Longleftrightarrow\quad
+ L'\subseteq\overline L.
+\end{equation}
+A cover $L\succ L'$ means that no other leaf lies strictly between
+them. Near a generic point of $L'$, a transverse slice $S_{L,L'}$
+describes the singular directions normal to that leaf. Its expected
+quaternionic dimension is the drop
+\begin{equation}\label{VIIB-7-eq-slice-dimension}
+ \dim_{\mathbb H}S_{L,L'}
+ =\dim_{\mathbb H}L-\dim_{\mathbb H}L'.
+\end{equation}
+The dimension check is necessary, but it does not identify the slice:
+many singularities share a dimension. A Hasse diagram records the
+cover relations and attaches the local slice type to each edge.
+
+Before drawing a branching diagram, let us find the leaves of one
+surface already encountered in Section~\ref{VIIB-7-a-ring}. Use the
+traceless matrix convention
+\begin{equation}\label{VIIB-7-eq-a1-poisson-matrix}
+ M=\begin{pmatrix}z&x\\y&-z\end{pmatrix},\qquad
+ X=\{(x,y,z)\in\mathbb C^3: f=xy+z^2=0\}.
+\end{equation}
+This is the $n=2$ surface, with the sign of one generator changed from
+$XY=Z^2$. Restrict the Lie-Poisson bracket of matrix entries, displayed
+below in~\eqref{VIIB-7-eq-lie-poisson}. Its three independent brackets are
+\begin{equation}\label{VIIB-7-eq-a1-brackets}
+ \{z,x\}=x,\qquad \{z,y\}=-y,\qquad \{x,y\}=2z.
+\end{equation}
+They give a bracket on the surface because the defining relation is
+preserved. For example, the Leibniz rule gives
+\begin{equation}\label{VIIB-7-eq-a1-casimir}
+ \{f,x\}=x\{y,x\}+2z\{z,x\}=-2xz+2zx=0,
+ \qquad \{f,y\}=\{f,z\}=0.
+\end{equation}
+Thus Hamiltonian motion stays on $f=0$. In the coordinate order
+$(x,y,z)$ the matrix of brackets is
+\begin{equation}\label{VIIB-7-eq-a1-poisson-tensor}
+ P=\begin{pmatrix}0&2z&-x\\-2z&0&y\\x&-y&0\end{pmatrix}.
+\end{equation}
+At $p=(1,0,0)$, a point on the surface, $P$ has rank two. More generally,
+its three principal two-by-two minors are $4z^2,x^2,y^2$. At any nonzero
+point at least one is nonzero, while a three-by-three antisymmetric matrix
+has determinant zero. Hence
+\begin{equation}\label{VIIB-7-eq-a1-ranks}
+ \operatorname{rank}P_p=2\quad(p\ne0),\qquad
+ \operatorname{rank}P_0=0.
+\end{equation}
+The surface is smooth away from zero: $df=(y,x,2z)$ vanishes only there.
+Its smooth locus is connected, and the Hamiltonian directions span its
+two-dimensional complex tangent space. It is consequently one symplectic
+leaf; the origin is the other. The Hasse diagram has precisely one cover,
+\begin{equation}\label{VIIB-7-eq-a1-hasse}
+ X\setminus\{0\}\ \succ\ \{0\},\qquad
+ \dim_{\mathbb H}L=1\ \longrightarrow\ 0.
+\end{equation}
+At the zero-dimensional leaf there are no tangent directions to remove,
+so the transverse cone is $X$ itself. At a nonzero point the local surface
+is smooth and the transverse slice to its open leaf is a point. These
+are different local questions on the same variety. Figure~\ref{VIIB-7-fig-a1-leaves}
+records the calculation before we use it on a reducible union.
+
+\begin{figure}[H]\centering
+\input{chapter-X.7/figures/a1_leaves.tex}
+\caption{The $A_1$ surface supplies the smallest Hasse example. The
+Poisson tensor has complex rank two everywhere on the connected open
+leaf and rank zero at the origin. Node labels give quaternionic leaf
+dimensions. The edge is labelled by the transverse $A_1$ cone at the
+lower leaf; it does not represent a trajectory of a vacuum in time.}
+\label{VIIB-7-fig-a1-leaves}
+\end{figure}
+
+The two-cone $E_3$ example makes the distinction tangible. Each
+minimal orbit closure has an open symplectic leaf and the zero leaf.
+The two open leaves lie in different components and neither contains
+the other in its closure. The union consequently has precisely the
+three leaves
+\begin{equation}\label{VIIB-7-eq-e3-leaves}
+ \mathcal L(\mathcal H_\infty)
+ =\{X_2\setminus\{0\},\,X_1\setminus\{0\},\,\{0\}\},
+ \qquad \dim_{\mathbb H}=(2,1,0).
+\end{equation}
+Its Hasse graph is a fork with two covers, each open leaf descending
+to the origin. The two full component cones are the corresponding
+origin slices:
+\begin{equation}\label{VIIB-7-eq-e3-slices}
+ S_{X_2\setminus\{0\},\,0}=X_2,\qquad
+ S_{X_1\setminus\{0\},\,0}=X_1.
+\end{equation}
+These are unequal slices, of quaternionic dimensions two and one.
+There is no edge directly between the two open leaves.
+
+The Poisson structure can be assembled as carefully as the graded
+ring. On each minimal nilpotent orbit closure, matrix-coordinate
+functions inherit the Lie-Poisson bracket from the ambient
+$\mathfrak{sl}_r^*$:
+\begin{equation}\label{VIIB-7-eq-lie-poisson}
+ \{M_{ij},M_{kl}\}
+ =\delta_{jk}M_{il}-\delta_{il}M_{kj},
+ \qquad r=3\ \text{or}\ 2.
+\end{equation}
+The maximal ideal of the origin is Poisson, because all right-hand
+sides vanish there. Therefore the fiber product in
+\eqref{VIIB-7-eq-fiber-product} inherits the componentwise bracket
+\begin{equation}\label{VIIB-7-eq-fiber-poisson}
+ \{(f_2,f_1),(g_2,g_1)\}
+ =(\{f_2,g_2\}_{X_2},\{f_1,g_1\}_{X_1}).
+\end{equation}
+The resulting ring is reduced and Poisson, but reducible. Calling it a
+single irreducible normal orbit closure would discard its defining
+geometry. Its Hilbert series \eqref{VIIB-7-eq-e3-coefficients} cannot
+recover this fork without the product and bracket data.
+
+One multiplication rule already detects the two branches. Let
+$f\in A$ and $g\in B$ vanish at their respective origins. Then
+$(f,0)$ and $(0,g)$ are valid functions on the fiber product, but
+\begin{equation}\label{VIIB-7-eq-cross-product}
+ (f,0)(0,g)=(0,0).
+\end{equation}
+Positive-degree functions supported on different components
+annihilate one another. The Hilbert series adds their vector-space
+dimensions and sees no such cross product. The zero divisors in
+\eqref{VIIB-7-eq-cross-product} encode reducibility directly, while
+the componentwise Poisson bracket in
+\eqref{VIIB-7-eq-fiber-poisson} ensures that each open branch carries
+its own symplectic geometry. This is a concrete reason to draw the
+fork after calculating the series.
+
+There is a second reason to draw rather than guess a Hasse graph. The
+same five-dimensional electric gauge theory can have a different
+Higgs-branch stratification at finite and infinite coupling. For
+massless $SU(3)$ with six fundamentals and Chern--Simons level zero,
+the finite-coupling source diagram has a three-leaf chain of
+quaternionic dimensions $10,5,0$. Its two edges carry different
+minimal-orbit slices:
+\begin{equation}\label{VIIB-7-eq-finite-chain}
+ 10\xrightarrow{\ d_4,\ \dim_{\mathbb H}5\ }5
+   \xrightarrow{\ a_5,\ \dim_{\mathbb H}5\ }0.
+\end{equation}
+Here $d_4$ denotes the minimal nilpotent $SO(8)$ orbit closure, with
+quaternionic dimension five. It is not the compact-$SU(2)$
+$D_4$ Kleinian surface of Section~\ref{VIIB-7-d-ring}, which has
+quaternionic dimension one. Likewise $a_5$ is the minimal nilpotent
+$SU(6)$ orbit closure, not a generic $A_5$ Kleinian surface.
+
+\begin{figure}[H]\centering
+\input{chapter-X.7/figures/finite_hasse.tex}
+\caption{Finite-coupling $5d$ $SU(3)$, $N_f=6$, level-zero chain. Node
+numbers are quaternionic leaf dimensions; each edge names a transverse
+minimal-orbit slice and its quaternionic dimension. This is the
+three-leaf finite-coupling source diagram, separate from the
+infinite-coupling five-leaf graph in Figure~\ref{VIIB-7-fig-infinite}.}
+\label{VIIB-7-fig-finite}
+\end{figure}
+
+At infinite coupling the sourced diagram has five leaves: a top leaf
+of quaternionic dimension twelve, a central leaf of dimension five,
+two distinct side leaves of dimension one, and the origin. It has six
+covers. The central route and each side route satisfy the dimension
+drops
+\begin{equation}\label{VIIB-7-eq-infinite-drops}
+ 12=7+5,\quad 5=5+0,\qquad
+ 12=11+1,\quad 1=1+0.
+\end{equation}
+The top-to-central slice is $d_5$, the minimal $SO(10)$ orbit closure;
+central-to-origin is $a_5$. Each top-to-side slice is an $e_6$ minimal
+orbit closure, and each side-to-origin slice is $a_1$. The two side
+leaves have equal dimensions and equal labels on their edges, but
+they are distinct leaves in the source geometry. Merging them would
+turn six covers into four and lose an actual branch of the poset.
+
+\begin{figure}[H]\centering
+\input{chapter-X.7/figures/infinite_hasse.tex}
+\caption{Infinite-coupling $5d$ $SU(3)$, $N_f=6$, level-zero Hasse graph
+redrawn from the sourced five-leaf, six-cover object. Numbers denote
+quaternionic leaf dimensions. The central $d_5$ route and two separate
+$e_6$ routes have different slice dimensions, although all begin at
+the same top leaf.}
+\label{VIIB-7-fig-infinite}
+\end{figure}
+
+A Hasse edge is a local statement about a generic point on the lower
+leaf. In a magnetic-quiver construction, assigning a higher-dimensional
+Higgs branch to a three-dimensional Coulomb branch remains a physical
+premise. The Hilbert count can check graded dimensions of a proposed
+component or slice, and rank arithmetic can check a dimension drop;
+neither alone establishes the physical coupling transition or the
+local analytic isomorphism. The two diagrams above are kept separate
+because the extra infinite-coupling leaves are part of the physics,
+not a relabelling of the finite chain.
+The coupling distinction is the same one encountered in Chapter~6
+when a web admits different maximal subweb decompositions; a
+stratification attaches local geometry to each resulting branch.
+
+\section{What quiver subtraction can and cannot decide}
+\label{VIIB-7-subtraction}
+
+Chapter~6 and the examples here use subtraction with different inputs.
+Keeping the geometric roles visible avoids reversing the answer. In the
+framed $\mathfrak{sl}_5$ example of Section~6.6,
+the two input quivers describe an ambient orbit closure and a lower orbit
+closure. Their aligned rank difference, with the stated retained framing,
+describes the proposed transverse slice. Here we instead start with an
+ambient magnetic quiver and an embedded elementary slice quiver. After
+subtracting that slice, the specified rebalancing produces a quiver for
+the lower leaf closure. The two directions can be summarized as
+\begin{equation}\label{VIIB-7-eq-subtraction-roles}
+ \begin{aligned}
+ \text{Chapter 6:}\quad &(Q_{\rm ambient},Q_{\rm lower})
+          \longmapsto Q_{\rm slice},\\
+ \text{this section:}\quad &(Q_{\rm ambient},D_{\rm slice})
+          \longmapsto Q_{\rm lower}\quad\text{after rebalancing}.
+ \end{aligned}
+\end{equation}
+These arrows specify the roles in the selected examples, not an invertible
+identity between arbitrary quivers. In particular, the framed example
+retains physical fundamental matter, so its surviving diagonal circle
+acts on that matter. The unframed graphs below instead remove an
+ineffective common diagonal; the added rebalancing node changes the rank
+sum before that quotient. The same dimension identity
+\begin{equation}\label{VIIB-7-eq-subtraction-dim-roles}
+ \dim_{\mathbb H}\mathcal C(Q_{\rm ambient})
+ =\dim_{\mathbb H}\mathcal S+
+   \dim_{\mathbb H}\overline L_{\rm lower}
+\end{equation}
+checks both constructions, but does not determine which input describes
+the slice. That role must be fixed before manipulating node ranks.
+
+Can a graph operation propose the slice on a Hasse edge? For the
+particular unitary quivers below, an aligned subquiver has a
+nonnegative rank vector $D$ inside a larger graph with rank vector
+$Q$. Subtracting node ranks gives a remainder $S=Q-D$; one then
+restores balance to obtain a candidate quiver for the lower leaf.
+This operation uses an assumed inclusion of leaves and a specified
+embedding of the subquiver. It is not a theorem that arbitrary rank
+subtraction produces a transverse slice. In the selected source
+example the subtraction and its physical interpretation can both be
+examined, with their roles kept distinct.
+
+First take finite-coupling five-dimensional $SU(3)$ with $N_f=6$ and
+level zero. Order the magnetic gauge nodes along a length-five
+horizontal chain as $(L_2,L_1,C,R_1,R_2)$, with two upper tips
+$(U_L,U_R)$ attached to $C$. All seven nodes are gauge circles, no
+magnetic flavor squares are present, and the effective group removes
+one common diagonal $U(1)$. In this order the source graph and the
+embedded affine-$D_4$ slice have ranks
+\begin{equation}\label{VIIB-7-eq-finite-ranks}
+ Q_{\mathrm{fin}}=(1,2,3,2,1,1,1),\qquad
+ D_{\widehat D_4}=(0,1,2,1,0,1,1).
+\end{equation}
+The original effective gauge rank is
+\begin{equation}\label{VIIB-7-eq-finite-qdim}
+ \dim_{\mathbb H}\mathcal C(Q_{\mathrm{fin}})
+ =(1+2+3+2+1+1+1)-1=10.
+\end{equation}
+The embedded slice has effective rank
+\begin{equation}\label{VIIB-7-eq-finite-slice-dim}
+ \dim_{\mathbb H}\mathcal C(D_{\widehat D_4})
+ =(1+2+1+1+1)-1=5.
+\end{equation}
+The slice's affine-$D_4$ name here denotes the minimal $SO(8)$ orbit
+closure. Its five quaternionic dimensions exactly match the upper
+edge of the finite Hasse chain.
+
+Nodewise subtraction leaves five unit ranks on the horizontal chain,
+with zero upper tips:
+\begin{equation}\label{VIIB-7-eq-finite-subtract}
+ S_{\mathrm{fin}}=Q_{\mathrm{fin}}-D_{\widehat D_4}
+ =(1,1,1,1,1,0,0).
+\end{equation}
+The fixed finite graph has horizontal edges
+$L_2L_1,L_1C,CR_1,R_1R_2$ and upper edges $CU_L,CU_R$.
+Applying the balance formula to the full graph gives, in the same
+node order as \eqref{VIIB-7-eq-finite-ranks},
+\begin{equation}\label{VIIB-7-eq-finite-balances}
+ b(Q_{\mathrm{fin}})=(0,0,0,0,0,1,1),\qquad
+ b(S_{\mathrm{fin}})=(-1,0,0,0,-1,1,1).
+\end{equation}
+The two upper tips have zero rank in the remainder and are then
+discarded. Its five positive-rank nodes consequently form a chain,
+with precisely the two deficient ends shown in the balance vector.
+The two end nodes of this chain are underbalanced by one. Introduce
+one unit gauge node and join it to both ends; the resulting six-node
+cycle is balanced affine $A_5$. Its effective gauge rank is
+\begin{equation}\label{VIIB-7-eq-finite-rebalance}
+ Q'_{\mathrm{fin}}=(1,1,1,1,1,1)_{\widehat A_5},
+ \qquad \dim_{\mathbb H}\mathcal C(Q'_{\mathrm{fin}})=6-1=5.
+\end{equation}
+The last five dimensions form the lower leaf closure, while the
+subtracted $D_{\widehat D_4}$ proposes the transverse $d_4$ slice.
+Its own lower-to-origin $a_5$ edge is a separate statement. The finite
+chain is thus arithmetically consistent:
+\begin{equation}\label{VIIB-7-eq-finite-arithmetic}
+ \dim_{\mathbb H}\mathcal C(Q_{\mathrm{fin}})
+ =\dim_{\mathbb H}(d_4)+\dim_{\mathbb H}\mathcal C(Q'_{\mathrm{fin}})
+ =5+5=10.
+\end{equation}
+
+\begin{figure}[H]\centering
+\input{chapter-X.7/figures/finite_subtraction.tex}
+\caption{Finite-coupling rank subtraction in the fixed seven-node
+magnetic graph. The upper row keeps node order
+$(L_2,L_1,C,R_1,R_2;U_L,U_R)$ across $Q$, the embedded $d_4$ slice
+and the remainder. The lower cycle is the rebalanced affine-$A_5$
+quiver. Circles are gauge nodes; gray zeros mark omitted positions. Every flavor vector is
+zero; the six fundamentals belong to the electric theory.}
+\label{VIIB-7-fig-finite-subtraction}
+\end{figure}
+
+Balance makes the added node intelligible rather than cosmetic. For
+a simply laced unitary gauge node $i$ with no flavor square, write
+\begin{equation}\label{VIIB-7-eq-balance}
+ b_i=\sum_{j\sim i}r_j-2r_i.
+\end{equation}
+Along the five-unit remainder chain, the two ends have $b=-1$
+and the three interior nodes have $b=0$. Joining a new unit node to
+both ends raises each deficient balance to zero; the new node sees
+two unit neighbors and also has zero balance. A single extra edge
+or a single-sided attachment would fail this check. The rank sum
+and the balance calculation are deterministic properties of these
+graphs; the identification of the corresponding slice with the
+five-dimensional transverse geometry is the sourced physical step.
+
+The infinite-coupling graph is a different eight-node object. Retain
+the same five horizontal labels, but now an upper rank-two node $U$
+joins the central rank-three node and branches to two unit tips
+$(U_L,U_R)$. Its ranks are
+\begin{equation}\label{VIIB-7-eq-infinite-ranks}
+ Q_{\infty}=(1,2,3,2,1,2,1,1),
+ \qquad \dim_{\mathbb H}\mathcal C(Q_{\infty})=13-1=12.
+\end{equation}
+The graph has zero flavor squares and one effective diagonal quotient.
+It must not be silently replaced by the seven-node finite graph.
+Its horizontal edges are unchanged, but the upper edges are
+$CU,UU_L,UU_R$ rather than $CU_L,CU_R$. This extra rank-two upper
+node changes both the effective dimension and the central slice
+type. In the eight-node order,
+\begin{equation}\label{VIIB-7-eq-infinite-balance}
+ b(Q_\infty)=(0,0,0,0,0,1,0,0).
+\end{equation}
+The arithmetic says that the graph is not merely the finite graph
+with an extra free unit node: the new node sits inside the connected
+charge network and changes the balance data.
+The source's central $d_5$ slice is embedded with
+\begin{equation}\label{VIIB-7-eq-d5-embed}
+ D_{\widehat D_5}=(0,1,2,1,0,2,1,1),
+ \qquad \dim_{\mathbb H}\mathcal C(D_{\widehat D_5})=8-1=7.
+\end{equation}
+Subtracting this vector gives
+\begin{equation}\label{VIIB-7-eq-infinite-central}
+ Q_\infty-D_{\widehat D_5}=(1,1,1,1,1,0,0,0).
+\end{equation}
+The same end-to-end unit-node rebalancing produces affine $A_5$,
+with lower-leaf dimension five. Thus the central cover passes the
+independent dimension test $12-5=7$, now for a $d_5$ rather than a
+$d_4$ slice.
+
+Two other embeddings inside the same infinite graph account for the
+side leaves. Each is a balanced affine-$E_6$ graph of effective rank
+eleven, obtained by omitting a different unit upper tip:
+\begin{equation}\label{VIIB-7-eq-e6-embeddings}
+ D_{\widehat E_6}^{(L)}=(1,2,3,2,1,2,0,1),\qquad
+ D_{\widehat E_6}^{(R)}=(1,2,3,2,1,2,1,0).
+\end{equation}
+Their two remainders are different unit tips,
+\begin{equation}\label{VIIB-7-eq-e6-remainders}
+ Q_\infty-D_{\widehat E_6}^{(L)}=(0,0,0,0,0,0,1,0),\qquad
+ Q_\infty-D_{\widehat E_6}^{(R)}=(0,0,0,0,0,0,0,1).
+\end{equation}
+Adding one unit node with two edges to the remaining tip produces an
+affine-$A_1$ doubled-edge quiver. After its diagonal quotient, its
+Coulomb branch has quaternionic dimension one. Each $e_6$ upper
+slice therefore has dimension eleven, and each distinct lower arm
+has a final $a_1$ slice of dimension one:
+\begin{equation}\label{VIIB-7-eq-infinite-arithmetic}
+ 12=7+5=11+1,\qquad 5=5+0,\qquad 1=1+0.
+\end{equation}
+The affine-$A_1$ lower arm also admits a short operator check. Fixing
+one of its two unit fluxes to zero, the double edge gives
+$2\Delta(m)=2|m|$ and one residual scalar. Its series is
+\begin{equation}\label{VIIB-7-eq-a1-arm}
+ H_{\widehat A_1}(t)=
+ \frac{1}{1-t^2}\sum_{m\in\mathbb Z}t^{2|m|}
+ =\frac{1+t^2}{(1-t^2)^2}
+ =1+3t^2+5t^4+\cdots.
+\end{equation}
+It has a pole of order two, as required for a quaternionic
+one-dimensional arm. In this special $a_1$ case, the minimal
+$SU(2)$ orbit closure is also the $A_1$ Kleinian surface. That
+coincidence must not be extended to the $d_4$ and $d_5$ upper
+minimal-orbit slices, whose dimensions already rule out the
+corresponding Kleinian surfaces.
+These equations account for all six covers of the infinite graph:
+one $d_5$, one $a_5$, two $e_6$, and two $a_1$. They do not collapse
+the two side arms simply because their dimensions agree.
+
+\begin{figure}[H]\centering
+\input{chapter-X.7/figures/infinite_subtraction.tex}
+\caption{The separate infinite-coupling eight-node graph and its
+three source-aligned embedded slices. The top panel fixes node names; gray zeros mark omitted positions in
+each aligned embedding. The central $d_5$
+embedding leaves a five-unit chain and the two $e_6$ embeddings
+leave opposite unit tips. The lower graphs are respectively affine
+$A_5$ and two distinct affine $A_1$ arms.}
+\label{VIIB-7-fig-infinite-subtraction}
+\end{figure}
+
+Quiver subtraction is useful precisely because it forces such
+specific tests: an embedding must be nodewise nonnegative, the
+remainder must have the advertised balance restoration, and the
+effective rank must equal the proposed dimension drop. For a
+five-dimensional theory the existence of the magnetic-quiver
+description, the inclusion of the selected Higgs leaves, and the
+identification of the local transverse slice remain physical or
+geometric inputs. The general subtraction prescription remains conjectural under orbit
+and embedding hypotheses. The finite and infinite diagrams used here are
+the particular source examples just transcribed. A Hilbert
+series can support a particular protected fingerprint, but it does
+not turn those inputs into a theorem. Six-dimensional applications
+need their own tensor-branch and brane assumptions, as in Chapter~4.
+
+\section{Exercises}
+\label{VIIB-7-exercises}
+
+\begin{enumerate}
+\item For compact three-dimensional $U(1)$ with three charge-one full
+hypermultiplets, sum the positive and negative flux tails. Give the
+unrefined series through book degree eight, or an exact rational
+series, and the degree of the relation $V_+V_-=\Phi^3$. Explain which
+part of the ring identification cannot be deduced from coefficients
+alone.
+
+\item For compact $SU(2)$ with four fundamental full hypermultiplets,
+keep the zero-flux and positive-flux dressings separate. Find their
+Casimir degrees, the Hilbert series through book degree twelve (or
+exactly), and the degree of the sourced $D_4$ relation. Show the
+first coefficient that would change if zero flux were dressed as
+$U(1)$.
+
+\item For the affine $A_2$ triangle, specify its compact effective
+group, fix a primitive flux coordinate, and count the hexagonal
+shells. Give the series through book degree eight (or exactly), and
+the number of independent degree-two residual scalars. State the
+effect of keeping a neutral diagonal scalar.
+
+\item Accept the sourced infinite-coupling, massless five-dimensional
+$SU(2)$, $N_f=2$ two-cone union at the reduced origin. Calculate its
+Hilbert series through book degree eight (or exactly), state the
+number of irreducible components and the complex dimension of the
+intersection, and explain why the same statement has not been made
+at finite coupling.
+
+\item Draw the three-leaf Hasse fork for that $E_3$ union and label
+both component slices. Explain why the compact-$SU(2)$ $D_n$
+Coulomb surface and the affine-$D_n$ quiver Coulomb branch are
+different objects. Identify the physical premise needed to assign
+a proposed five- or six-dimensional Higgs branch to a magnetic
+quiver. This exercise calls for a diagram and written reasoning.
+\end{enumerate}
+
+\section{Take-home message}
+\label{VIIB-7-takehome}
+
+\begin{keybox}{Take-home message}
+The monopole sum counts a graded three-dimensional Coulomb ring once
+its compact flux lattice, matter weights and residual Casimirs are
+fixed. Cyclic normal forms, nonabelian dressing and the primitive
+affine-$A_2$ quotient show how much information a Hilbert series can
+check. A reducible five-dimensional Higgs branch needs component
+rings and their intersection; its Hasse graph needs Poisson leaves and
+local slices. In the sourced $SU(3)$ example, finite coupling gives a
+$10\to5\to0$ chain, while infinite coupling gives a distinct
+five-leaf graph with $d_5$ and two $e_6$ upper routes. Rank subtraction
+checks these named graphs under their physical embedding assumptions.
+\end{keybox}
+
+\section*{Status and sources}
+\addcontentsline{toc}{section}{Status and sources}
+
+\noindent\textbf{Section 7.1.} The massless, infinite-coupling $E_3$
+Higgs-branch identification is a brane-web construction \ec{GEO-E},
+using \cite{Cabrera:2018jxt}, Section~2.1 and Figures~1--3.
+The reduced-origin fiber product, its exact sequence and the resulting
+Hilbert-series identity are conditional algebra \ec{MATH}; they do
+not establish the physical identification or its finite-coupling analogue.
+
+\noindent\textbf{Section 7.2.} The protected monopole count and its
+good/ugly ultraviolet grading use \cite{Cremonesi:2013lqa}, Section~2,
+Eqs.~(2.4)--(2.5) \ec{CONJ+}. The specified compact group, integral
+cocharacters and residual Casimirs are inputs to that formula; no
+bad-theory generalization is asserted.
+
+\noindent\textbf{Section 7.3.} Geometric resummation, the cyclic
+invariant-monomial normal form and the roots-of-unity projection are
+exact algebra \ec{MATH}. The separate Coulomb-ring/OPE identification
+uses \cite{Cremonesi:2013lqa}, Section~3.1 \ec{CONJ+}; a Hilbert-series
+match alone does not supply it. Sections~6.1--6.3 of that source give
+the separate abelian mirror and Molien comparisons.
+
+\noindent\textbf{Section 7.4.} The compact $SU(2)$ sum is evaluated
+exactly, conditional on the monopole formula \ec{MATH}. Its $D_n$
+Coulomb-ring presentation is sourced from \cite{Cremonesi:2013lqa},
+Section~3.3, Eqs.~(3.9)--(3.12) \ec{CONJ+}. The distinct affine-$D_n$
+quiver's reduced one-$SO(2n)$-instanton interpretation uses its
+Section~3.4 \ec{CONJ+}; it is not the $D_n$ surface.
+
+\noindent\textbf{Section 7.5.} The primitive quotient, hexagonal
+shell count and all-degree rational/representation identities are
+conditional calculations \ec{MATH}. Identifying the affine-$A_2$
+Coulomb branch with the reduced one-$SU(3)$-instanton space uses
+\cite{Cremonesi:2013lqa}, Section~3.2, Eqs.~(3.5)--(3.8) \ec{CONJ+}.
+
+\noindent\textbf{Section 7.6.} The Poisson fiber algebra and its
+three-leaf fork follow from the stated component rings and reduced
+intersection \ec{MATH}, after the physical premise of Section~7.1.
+The finite $SU(3)$, $N_f=6$ stratification and its subtraction use
+\cite{Bourget:2019aer}, Figure~4, Appendix~A.2, Eq.~(A.3), and
+Figure~22. Its separate infinite-coupling stratification uses
+Figures~13--14. These source-specific physical/slice identifications
+remain conditional \ec{CONJ+}.
+
+\noindent\textbf{Section 7.7.} Rank subtraction, balance and the
+stated dimension checks are exact arithmetic on the displayed source
+graphs \ec{MATH}. Their transverse-slice interpretation is
+source-specific \ec{CONJ+}, with the general proposal in
+\cite{Cabrera:2018ann}, Section~3, Conjecture~1, and the worked graphs
+in \cite{Bourget:2019aer} at the locations just given. The particular
+orbit example in Section~2 of the former source has narrower scope.
+These calculations do not establish a universal higher-dimensional
+Higgs/Coulomb dictionary, full quantum-field-theory equivalence or a
+metric identification.
+
+\clearpage
+\printbibliography[heading=subbibliography]

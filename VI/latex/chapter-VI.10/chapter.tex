@@ -1,0 +1,1108 @@
+
+\chapter{Large-\texorpdfstring{$N$}{N} inheritance from \texorpdfstring{$\mathcal{N}{=}4$}{N=4} SYM}
+\label{ch:V10-largeN}
+
+\section{Orbifold daughters of \texorpdfstring{$\mathcal{N}{=}4$}{N=4}: statement and scope}
+\label{sec:V10-intro}
+
+The quivers built in this volume retain only fields invariant under a finite group
+$\Gamma$. At regular D3-brane ranks, the same projection acts directly on
+$\mathcal{N}{=}4$ super Yang--Mills. It gives a comparison between daughter
+ribbon diagrams and diagrams of a parent with a known planar expansion.
+The comparison concerns connected, properly normalized neutral single-trace
+observables at matched couplings. It does not determine every operator or vacuum.
+
+The rank vector and action normalization come first. We then follow group labels
+through ribbon diagrams and work out the degree count and leading gauge beta
+coefficient for three quivers. A sphere diagram admits the planar comparison;
+a handle can carry group holonomy that obstructs the same simple comparison.
+The diagrammatic result is perturbative. Its extension to nonperturbative
+large-$N$ equivalence requires the relevant projection and daughter symmetries
+to remain unbroken.
+
+\begin{keybox}{Take-home message of this chapter}
+An orbifold quiver gauge theory is a daughter of $\mathcal{N}{=}4$
+$U(K)$ theory with $K=N|\Gamma|$. At regular ranks $N_i=N\dim R_i$ and
+matched couplings, corresponding connected planar diagrams of neutral
+single-trace operators agree after the operator normalization below.
+Handles give relative $O(1/N^2)$ terms in the normalized connected
+expansion. A statement about the full large-$N$ vacuum also needs
+unbroken projection symmetries.
+\end{keybox}
+
+\noindent The road is short to state. We compute three things and learn how they fit. These are the
+projected action and its matched 't~Hooft coupling (\S\ref{sec:V10-projection}--%
+\ref{sec:V10-couplings}); the double-line argument that the daughter's planar neutral diagrams
+are the parent's (\S\ref{sec:V10-inheritance}--\ref{sec:V10-twisted}); and the consequences,
+the $1/|\Gamma|$ degree count and the vanishing one-loop gauge coefficient (\S\ref{sec:V10-count}--%
+\ref{sec:V10-beta}), tested on $dP_0$, $\mathbb{C}^3/(\mathbb{Z}_2\times\mathbb{Z}_2)$, and
+$\Delta(27)$ (\S\ref{sec:V10-dP0}--\ref{sec:V10-D27}). The geometry of the same parentage, the
+holographic bridge, and the honest gap close the volume (\S\ref{sec:V10-modifications}--%
+\ref{sec:V10-gap}).
+
+\section{Projection and coupling matching}
+\label{sec:V10-projection}
+
+The construction is Chapter~6's; we recall only what the inheritance argument needs, in the
+field-theory language that the rest of the chapter speaks. Place $K$ D3-branes in flat space
+and take the decoupling limit. The worldvolume theory is $\mathcal{N}{=}4$ super Yang--Mills
+with gauge group $U(K)$. In $\mathcal{N}{=}1$ language its matter is three adjoint chiral
+multiplets $\Phi^1,\Phi^2,\Phi^3$, rotated into one another by an $SU(3)\subset SU(4)_R$
+flavour symmetry, with the cubic superpotential
+\begin{equation}
+  W_{\text{parent}} \;=\; \sqrt{2}\,g_p\,\operatorname{Tr}\Phi^1[\Phi^2,\Phi^3]
+  \;=\; \tfrac{\sqrt 2 g_p}{3}\,\varepsilon_{abc}\operatorname{Tr}\bigl(\Phi^a\Phi^b\Phi^c\bigr),
+  \label{eq:V10-parentW}
+\end{equation}
+in canonical chiral-field normalization. The kinetic action below uses fields with the coupling extracted; a field rescaling relates the two conventions. The two cubic forms agree because $\varepsilon_{abc}\operatorname{Tr}(\Phi^a\Phi^b\Phi^c)
+=3\operatorname{Tr}\Phi^1[\Phi^2,\Phi^3]$ by the cyclicity of the trace. This is the most
+symmetric four-dimensional gauge theory, exactly conformal, with a known planar expansion.
+
+Now orbifold. Let $\Gamma\subset SU(3)$ act on the three transverse complex planes through the
+defining representation $Q$, and embed $\Gamma$ in the gauge group by the Chan--Paton
+representation $\gamma_g$. The orbifold projection keeps the fields invariant under the combined
+action of $\Gamma$ on the spacetime (flavour) index and on the Chan--Paton indices. Concretely,
+a field $\Phi$ transforming in a representation $\rho_{\text{flavour}}(g)$ of the $SU(3)$
+flavour and as $\gamma_g\Phi\gamma_g^{-1}$ on the matrix indices survives if and only if
+\begin{equation}
+  \Phi \;=\; \rho_{\text{flavour}}(g)\,\gamma_g\,\Phi\,\gamma_g^{-1}
+  \qquad\text{for all } g\in\Gamma.
+  \label{eq:V10-projcond}
+\end{equation}
+The gauge field is a flavour singlet, $\rho_{\text{flavour}}=1$, so it survives where
+$A_\mu=\gamma_g A_\mu\gamma_g^{-1}$, the commutant of $\Gamma$. The three $\Phi^a$ are the
+flavour $\mathbf{3}=Q$, so they survive where $\Phi^a=Q(g)^a{}_b\,\gamma_g\Phi^b\gamma_g^{-1}$,
+the McKay condition. For the regular embedding the Chan--Paton space decomposes as
+\begin{equation}
+\begin{gathered}
+  V \;=\; \bigoplus_i \mathbb{C}^{N_i}\otimes R_i ,\qquad N_i = N\dim R_i ,\\[2pt]
+  K \;=\; \sum_i N_i \dim R_i \;=\; N\sum_i (\dim R_i)^2 \;=\; N|\Gamma|,
+\end{gathered}
+  \label{eq:V10-K}
+\end{equation}
+where $R_i$ runs over the irreducibles of $\Gamma$ and the last equality is the order formula
+\begin{equation}
+  |\Gamma| \;=\; \sum_i (\dim R_i)^2.
+  \label{eq:V10-order}
+\end{equation}
+To see the order formula directly, the character of the regular action on
+$\mathbb C[\Gamma]$ is $m$ at the identity and zero elsewhere. Its inner
+product with $\chi_i$ is therefore $d_i$. The regular representation contains
+$d_i$ copies of $R_i$, and its dimension is $\sum_i d_i^2=m$.
+Solving \eqref{eq:V10-projcond} on this decomposition gives the surviving gauge group as the
+commutant of $\Gamma$ in $U(K)$,
+\begin{equation}
+  G \;=\; \prod_i U(N_i) \;=\; \prod_i U(N\dim R_i),
+  \label{eq:V10-gauge}
+\end{equation}
+one unitary factor per node, and the surviving matter from projecting the three adjoints. An
+adjoint of $U(K)$ is $V\otimes V^\ast$, which decomposes under $\Gamma$ as
+$\bigoplus_{i,j}(\mathbb{C}^{N_i}\otimes\mathbb{C}^{N_j\,\ast})\otimes(R_i\otimes R_j^\ast)$;
+tensoring in the flavour $Q$ and keeping the trivial $\Gamma$-summand leaves a chiral
+bifundamental for each McKay arrow, with multiplicity
+\begin{equation}
+  Q\otimes R_i \;=\; \bigoplus_j a_{ij}\,R_j ,\qquad
+  a_{ij} \;=\; \dim\operatorname{Hom}_\Gamma\!\bigl(R_j,\,Q\otimes R_i\bigr),
+  \label{eq:V10-mckay}
+\end{equation}
+the McKay adjacency of Chapter~6. The arrow $i\to j$ carries $X_{ij}\in(\square_i,
+\overline{\square}_j)$, fundamental of $U(N_i)$ and antifundamental of $U(N_j)$. The daughter is
+therefore exactly the quiver we have been drawing all along, with gauge group \eqref{eq:V10-gauge}, a
+chiral bifundamental for each arrow, and (as \S\ref{sec:V10-dP0} derives) a cubic superpotential
+descended from \eqref{eq:V10-parentW}. The new content of the chapter is the \emph{reading}. The
+same quiver is the orbifold daughter of a known parent, and the rest of the chapter exploits
+that parentage diagram by diagram.
+
+\subsection*{Matching the coupling}
+\label{sec:V10-couplings}
+
+Inheritance is a statement about diagrams that carry the same weight in the parent and the
+daughter, and weight in a large-$N$ expansion is fixed by the action. Before the diagrammatics
+we must say which daughter action the projection produces and how its coupling relates to the
+parent's, because the orbifold-equivalence literature is sensitive to exactly this point. A
+careless identification $g_i=g$ can hide factors of $|\Gamma|$. We derive the matching from the
+action rather than assert it.
+
+Write the parent gauge kinetic term with its coupling out front,
+\begin{equation}
+  S_{\text{parent}} \;=\; \frac{1}{g_p^2}\int\! d^4x\;
+  \operatorname{Tr}_{K}\!\bigl(F_{\mu\nu}F^{\mu\nu}\bigr) + \cdots,
+  \label{eq:V10-Sparent}
+\end{equation}
+the trace running over the full $K\times K$ Chan--Paton space and the dots standing for the
+matter and Yukawa terms that descend the same way. The orbifold projection sets the
+off-commutant components of $F$ to zero and block-diagonalizes the survivor. Under
+\eqref{eq:V10-gauge} the field strength splits into one block $F_i$ per node,
+\begin{equation}
+  \operatorname{Tr}_{K}\!\bigl(F^2\bigr)
+  \;\longrightarrow\;
+  \sum_i (\dim R_i)\operatorname{Tr}_{N_i}\!\bigl(F_i^2\bigr),
+  \label{eq:V10-traceproject}
+\end{equation}
+because the full trace over $V=\bigoplus_i\mathbb{C}^{N_i}\otimes R_i$ restricts, on a
+gauge field that acts only on the $\mathbb{C}^{N_i}$ multiplicity factors and as the identity on
+$R_i$, to $\sum_i (\dim R_i)\operatorname{Tr}_{N_i}(F_i^2)$, the $\dim R_i$ counting the identical
+$R_i$-copies of each block. Put $m=|\Gamma|$ and $d_i=\dim R_i$.
+There are two distinct actions. The bare restriction
+$S_{\rm bare}=S_{\rm parent}|_{\rm inv}$ has
+$g_{i,\rm bare}^2=g_p^2/d_i$, hence
+$g_{i,\rm bare}^2N_i=\lambda/m$. To compare with the original parent
+at $\lambda=g_p^2K$, divide the entire restricted action by $m$,
+\begin{equation}
+  S_{\text{daughter}}=\frac1m S_{\text{parent}}|_{\rm inv}
+  =\sum_i\frac{d_i}{m g_p^2}\int d^4x\,
+  \operatorname{Tr}_{N_i}(F_i^2)+\cdots.
+  \label{eq:V10-Sdaughter}
+\end{equation}
+This changes the physical coupling. The same factor multiplies the matter
+and interaction terms in the convention with the coupling extracted.
+Keeping fundamental traces at every node gives
+\begin{equation}
+  \frac1{g_i^2}=\frac{d_i}{m g_p^2},\qquad
+  g_i^2=\frac{m g_p^2}{d_i}.
+  \label{eq:V10-gconvention}
+\end{equation}
+The node 't~Hooft coupling is
+\begin{equation}
+  \lambda_i=g_i^2N_i,
+  \label{eq:V10-thooft}
+\end{equation}
+and the regular ranks give
+\begin{equation}
+  \lambda_i=\frac{m g_p^2}{d_i}(Nd_i)=m g_p^2N.
+  \label{eq:V10-thooftmatch}
+\end{equation}
+Thus the expansion parameter agrees with the parent's at every node,
+\begin{equation}
+  \lambda_i=\lambda=g_p^2K,\qquad K=mN.
+  \label{eq:V10-thooftparent}
+\end{equation}
+For $\mathbb Z_3$ this means $g_i^2=3g_p^2$; for
+$\mathbb Z_2\times\mathbb Z_2$, $g_i^2=4g_p^2$. For $\Delta(27)$ the
+singlet nodes have $g_i^2=27g_p^2$ and the triplet nodes have
+$g_i^2=9g_p^2$, while both have $\lambda_i=27Ng_p^2$.
+A change of trace convention cannot turn the bare restriction into this
+matched theory without changing the complete action coefficient.
+
+\begin{keybox}{Matching the daughter couplings}
+The comparison in this chapter uses
+$S_D=S_P|_{\rm inv}/m$, $g_i^2=mg_p^2/d_i$, and
+$\lambda_i=\lambda_P$. The bare restriction $S_P|_{\rm inv}$ instead
+has $\lambda_i=\lambda_P/m$. For an abelian daughter, the first gauge
+contraction in a normalized neutral Wilson loop has weight $g_i^2N$;
+the parent's is $g_p^2mN$. Their ratio is $1$ for the matched action
+and $1/m$ for the bare restriction. At fixed $m>1$ and fixed $\lambda_P$,
+the latter discrepancy persists as $N\to\infty$. It disappears only
+in the trivial projection $m=1$.
+\end{keybox}
+
+The regular ranks are not an optional decoration. The cancellations that make inheritance work,
+and the one-loop fixed-point condition of \S\ref{sec:V10-beta}, both rely on the regular relation
+$N_i=N\dim R_i$ and on the representation identities of Chapter~6 that it activates. A general
+(fractional) rank assignment is a different theory, possibly anomalous (Chapter~7) and certainly
+not in the regular-brane inheritance class; we return to that point when we state what
+inheritance does not do.
+
+\section{Planar inheritance and the neutral sector}
+\label{sec:V10-inheritance}
+
+The central statement is combinatorial, and the right language for it is 't~Hooft's
+double-line (ribbon) notation. In a $U(K)$ theory every adjoint field carries a pair of
+indices, one fundamental and one antifundamental, so its propagator is drawn as two oriented
+lines running in opposite directions. A connected vacuum diagram is then a ribbon graph. Gluing
+the lines at the vertices turns it into a closed oriented surface, and the powers of $K$ and the
+coupling are read off from that surface. Writing $V$ for the number of vertices, $E$ for
+propagators, and $F$ for closed index loops (faces), a connected ribbon diagram of the parent
+carries the weight
+\begin{equation}
+  g_p^{\,2(E-V)}\,K^{\,F} \;=\; \lambda^{\,E-V}\,K^{\,V-E+F} \;=\; \lambda^{\,E-V}\,K^{\,2-2h},
+  \label{eq:V10-euler}
+\end{equation}
+where each vertex brings a factor $g_p^{-2}$, each propagator a $g_p^{2}$, each index loop a
+factor $K$ from the free sum over the index circulating in it, and the Euler relation
+$V-E+F=2-2h$ identifies $h$ as the number of handles of the surface. Planar diagrams ($h=0$)
+scale as $K^2$; each handle costs $1/K^2$. This is the parent's genus expansion.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[>=Latex,line width=0.7pt]
+  \draw[RoyalBlue,->] (-3.6,0.25)--(-1.5,0.25);
+  \draw[RoyalBlue,<-] (-3.6,-0.25)--(-1.5,-0.25);
+  \node[font=\scriptsize] at (-2.55,0.65) {$i$};
+  \node[font=\scriptsize] at (-2.55,-0.65) {$\bar j$};
+  \node[font=\footnotesize,align=center,text width=3cm] at (-2.55,-1.3)
+    {parent ribbon\\two color strands};
+  \draw[->,thick] (-1.1,0)--(0.1,0);
+  \node[font=\scriptsize] at (-0.5,0.4) {project};
+  \draw[RoyalBlue,->] (0.6,0.25)--(3.6,0.25);
+  \draw[RoyalBlue,<-] (0.6,-0.25)--(3.6,-0.25);
+  \draw[OrangeRed,rounded corners] (1.7,-0.48) rectangle (2.5,0.48);
+  \node[font=\scriptsize,OrangeRed] at (2.1,0) {$g$};
+  \node[font=\scriptsize] at (2.1,0.8) {$\gamma_g$};
+  \node[font=\scriptsize] at (2.1,-0.8) {$\gamma_g^{-1}$};
+  \node[font=\footnotesize,align=center,text width=4cm] at (2.1,-1.6)
+    {one sum $m^{-1}\sum_g$ per ribbon\\the same $g$ acts by $\rho_f(g)$ on flavor};
+\end{tikzpicture}
+\caption{One projector acts on the whole propagator. The two color strands carry
+$\gamma_g$ and $\gamma_g^{-1}$, and its flavor carries $\rho_f(g)$, all with the
+same group element. Independent strand averages would remove allowed diagonal
+blocks of a $\mathbb Z_3$ gauge field. The matched action supplies an additional
+factor $m$ to each projected propagator and $1/m$ to each interaction vertex.}
+\label{fig:V10-doubleline}
+\end{figure}
+
+The projector acts on an entire matrix field, including its flavor index,
+\begin{equation}
+ (P\Phi)^a{}_i{}^j=\frac1m\sum_{g\in\Gamma}
+ \rho_f(g)^a{}_b(\gamma_g)_i{}^k\Phi^b{}_k{}^\ell
+ (\gamma_g^{-1})_\ell{}^j.
+ \label{eq:V10-projector}
+\end{equation}
+There is one group variable per propagator. Interaction vertices are already
+invariant under the simultaneous color and flavor action. For a gauge field in
+the $\mathbb Z_3$ example, the block $(r,s)$ receives
+$3^{-1}\sum_{t=0}^2\omega^{t(r-s)}=\delta_{rs}$, retaining all three diagonal
+blocks. Averaging the two strands independently would instead give
+$\delta_{r0}\delta_{s0}$ and discard two gauge factors.
+
+Around a closed color face the edge matrices multiply in their oriented order.
+For the regular embedding their trace is
+\begin{equation}
+ \operatorname{Tr}_V\gamma_H=K\delta_{H,e},\qquad
+ H=\prod_{e\in\partial f}^{\longrightarrow}g_e^{\sigma_{fe}},
+ \quad \sigma_{fe}=\pm1.
+ \label{eq:V10-faceproject}
+\end{equation}
+Thus the nonzero terms have identity holonomy around every face. The elementary
+regular-character average is
+\begin{equation}
+ \frac1m\sum_g\operatorname{Tr}_V\gamma_g=N,\qquad
+ \operatorname{Tr}_V\gamma_g=mN\delta_{g,e}.
+ \label{eq:V10-facesum}
+\end{equation}
+The face constraints couple adjacent edge variables. Counting them together is
+the step that fixes the coupling comparison.
+
+Consider the planar theta graph, two cubic vertices joined by three edges
+with the sphere cyclic ordering. It has $V=2$, $E=3$, $F=3$.
+Orient the edges from the first vertex to the second. The face holonomies
+can be taken as $g_1g_2^{-1}$, $g_2g_3^{-1}$, and $g_3g_1^{-1}$.
+All three traces are nonzero exactly when $g_1=g_2=g_3$. There are $m$
+allowed edge assignments, for an arbitrary finite group, and the three
+projectors contribute $m^{-3}$. At the bare restricted coupling the group
+factor relative to the parent is consequently
+\begin{equation}
+ \frac1{m^3}\sum_{g_1,g_2,g_3}
+ \delta_{g_1g_2^{-1},e}\delta_{g_2g_3^{-1},e}
+ \delta_{g_3g_1^{-1},e}=\frac1{m^2}.
+ \label{eq:V10-theta}
+\end{equation}
+For gauge edges the flavor factor is unity. For matter edges the same
+flat assignment can be removed at the vertices by the flavor symmetry of
+the parent interaction. The matched propagators multiply this result by
+$m^3$ and the two vertices by $m^{-2}$, leaving $1/m$. The parent graph
+weighs $g_p^2K^3=\lambda K^2$, so the daughter weighs
+$\lambda K^2/m$. The ratio is precisely the ratio of gauge degrees of freedom.
+
+The general sphere count follows by fixing a reference vertex and transporting
+labels to the other $V-1$ vertices along a spanning tree. Every flat edge
+assignment has the form $g_{uv}=h_u^{-1}h_v$. The $m^V$ vertex assignments
+have one common left multiplication redundancy, leaving $m^{V-1}$ distinct
+flat connections. Hence the projector sum contributes
+$m^{V-1-E}$. Euler's relation gives $V-E+F=2$, so this is also
+$m^{1-F}$. The matched action multiplies it by $m^{E-V}$,
+\begin{equation}
+ \frac{A_{D,\rm bare}}{A_P}=m^{V-1-E},\qquad
+ \frac{A_D}{A_P}=m^{V-1-E}m^{E-V}=\frac1m.
+ \label{eq:V10-planarcount}
+\end{equation}
+For an abelian gauge graph this can also be read directly as
+$mN^F/(mN)^F=m^{1-F}$ before coupling matching. After removing the
+degree ratio $1/m$, the bare answer retains $m^{-(E-V)}$. It changes
+with perturbative order and cannot be repaired by a fixed operator factor.
+At fixed $m>1$ it stays different in the large-$N$ limit.
+On a handle, flat connections can retain noncontractible holonomies; the
+sphere reduction then no longer determines the coefficient.
+
+Now mark $k$ vertices as neutral trace insertions, and write $V$ for the
+remaining interaction vertices. There are $m^{V+k-1}$ flat assignments,
+but only the $V$ interaction vertices carry action factors. For the same
+normalization $K^{-1}\operatorname{Tr}$ on both sides, the ratio of the
+connected planar correlators is therefore $m^{k-1}$, since
+$m^{V+k-1-E}m^{E-V}=m^{k-1}$. For abelian $\Gamma$, the daughter trace is
+$O_D=m^{-1}\sum_i N^{-1}\operatorname{Tr}_N(\mathrm{loop}_i)$.
+The coefficient comparison is explicitly
+\begin{equation}
+ \begin{gathered}
+ \mathcal C_{k,P}=(K^2)^{k-1}\langle O_P\cdots O_P\rangle_{\rm conn},\qquad
+ \mathcal C_{k,D}=(K^2/m)^{k-1}\langle O_D\cdots O_D\rangle_{\rm conn},\\
+ \mathcal C_{k,D}^{(h=0)}=\mathcal C_{k,P}^{(h=0)},\qquad
+ \mathcal C_{k,D}=\mathcal C_{k,P}+O(N^{-2}).
+ \end{gathered}
+ \label{eq:V10-inherit}
+\end{equation}
+For $k=1$ the normalized expectation values already match; for $k=2$
+the daughter's raw connected correlator is $m$ times the parent's.
+For nonabelian groups the same perturbative count uses the weighted restricted
+trace below. It does not assert a nonperturbative nonabelian equivalence.
+These statements hold order by order at fixed finite $m$, fixed $k$ and
+fixed $\lambda$ in the symmetric perturbative vacuum. Neutral insertions
+allow the vertex flavor transformations used above. Charged insertions,
+independent double-trace interactions and symmetry-breaking vacua require
+a different argument.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[>=Latex,line width=0.7pt]
+  \begin{scope}[xshift=-3.3cm]
+    \draw[RoyalBlue] (0,0) circle (1.05);
+    \draw[RoyalBlue] (0,0) circle (0.62);
+    \foreach \a in {0,60,...,300}{\draw[gray] (\a:0.62) -- (\a:1.05);}
+    \node[font=\scriptsize] at (0,0) {face $H=e$};
+    \node[font=\footnotesize] at (0,-1.5) {planar ($h=0$)};
+    \node[font=\footnotesize] at (0,-1.92) {contractible face constraints};
+  \end{scope}
+  \begin{scope}[xshift=3.3cm]
+    \draw[RoyalBlue] (-0.95,0) .. controls (-0.95,1.1) and (0.95,1.1) .. (0.95,0);
+    \draw[RoyalBlue] (-0.95,0) .. controls (-0.95,-1.1) and (0.95,-1.1) .. (0.95,0);
+    \draw[RoyalBlue] (-0.35,0.12) .. controls (0,-0.28) .. (0.35,0.12);
+    \draw[RoyalBlue] (-0.22,0.0) .. controls (0,0.2) .. (0.22,0.0);
+    \node[font=\scriptsize] at (0,0.62) {handle};
+    \node[font=\footnotesize] at (0,-1.5) {nonplanar ($h{=}1$)};
+    \node[font=\footnotesize] at (0,-1.92) {noncontractible holonomy};
+  \end{scope}
+\end{tikzpicture}
+\caption{Topology in the double-line expansion. On the sphere the projector
+constraints reduce to contractible face conditions, allowing planar neutral
+matching. A handle admits noncontractible group holonomies. The usual oriented
+ribbon-graph weight suppresses genus one by $N^{-2}$ at fixed $\Gamma$; topology
+alone does not determine its coefficient.}
+\label{fig:V10-genus}
+\end{figure}
+
+The genus estimate in \eqref{eq:V10-euler} supplies the power of the
+first possible oriented correction. It does not compute that correction.
+For a connected graph with trace insertions, the corresponding boundary
+factors must be removed before comparing coefficients; this is the
+normalization built into $\mathcal C_k$ in \eqref{eq:V10-inherit}.
+The next question is which insertions are neutral.
+
+\subsection*{Neutral versus twisted operators}
+\label{sec:V10-twisted}
+
+Inheritance is selective. It applies to the neutral sector, and the selection rule is the
+orbifold \emph{quantum symmetry}. We treat the abelian case first, where it is a group of
+phases, then say carefully what replaces it for non-abelian $\Gamma$.
+
+\paragraph*{Abelian $\Gamma$.}
+For an abelian $\mathbb{Z}_n$ daughter the irreducibles are the $n$ characters and the nodes are
+labelled by $i\in\mathbb{Z}_n$. The quantum symmetry is the dual group $\widehat{\mathbb{Z}_n}
+\cong\mathbb{Z}_n$, generated by the cyclic shift of nodes $i\mapsto i+1$. A gauge-invariant
+single-trace operator built at node $i$, say a product of bifundamentals closing into a loop at
+$i$, can be combined across nodes in two ways. The \emph{neutral} (untwisted) combination is the
+uniform sum
+\begin{equation}
+  O_{\text{neutral}} \;=\; \sum_i \operatorname{Tr}\bigl(\text{loop}_i\bigr),
+  \label{eq:V10-neutral}
+\end{equation}
+invariant under $i\mapsto i+1$. The \emph{twisted} combinations carry a nontrivial dual phase,
+\begin{equation}
+  O_{\text{tw},\,q} \;=\; \sum_i \omega^{\,qi}\,\operatorname{Tr}\bigl(\text{loop}_i\bigr),
+  \qquad \omega=e^{2\pi i/n},\quad q=1,\dots,n-1.
+  \label{eq:V10-twisted}
+\end{equation}
+Acting with the generator $g:i\mapsto i+1$ of the quantum $\mathbb{Z}_n$ multiplies each by a
+definite phase,
+\begin{equation}
+  g\cdot O_{\text{neutral}} \;=\; O_{\text{neutral}} ,\qquad
+  g\cdot O_{\text{tw},\,q} \;=\; \omega^{-q}\,O_{\text{tw},\,q},
+  \label{eq:V10-qcharge}
+\end{equation}
+so $O_{\text{neutral}}$ has quantum charge $0$ and $O_{\text{tw},\,q}$ has charge $q$. (The
+reader can check \eqref{eq:V10-qcharge} directly. Shifting $i\to i+1$ inside
+\eqref{eq:V10-twisted} relabels the sum and pulls out $\omega^{-q}$.) Inheritance is the
+charge-zero statement. The neutral operators \eqref{eq:V10-neutral} are exactly the ones whose
+face phases cancel in \eqref{eq:V10-faceproject}, and they descend from the parent single traces
+$\operatorname{Tr}(\Phi^a\cdots)$; equation \eqref{eq:V10-inherit} applies cleanly to them. The
+twisted operators \eqref{eq:V10-twisted} have no parent single-trace ancestor of the same form. Their face phases do \emph{not} cancel, the $g$-sums in \eqref{eq:V10-faceproject} no longer
+collapse to $g=e$, and their correlators are a separate problem. They are precisely the operators
+that distinguish the daughter from the parent, the field-theory image of the orbifold's twisted
+sectors.
+
+\begin{keybox}{Operator normalization}
+The statement ``the daughter correlator equals the projected parent correlator''
+\eqref{eq:V10-inherit} is normalization-sensitive, so we fix the convention once. Neutral daughter
+operators are restrictions of the normalized parent trace,
+\begin{equation}
+  O_D \;=\; \frac{1}{|\Gamma|}\sum_i O_i,
+  \label{eq:V10-opnorm}
+\end{equation}
+where $O_i=N^{-1}\operatorname{Tr}_{N_i}(\text{loop}_i)$ uses the same
+rank unit $N$ at every node. It follows from the normalized parent trace
+$K^{-1}\operatorname{Tr}_K$ for a projected parent word. Equation
+\eqref{eq:V10-opnorm} is the abelian, unit-dimension form; for non-abelian $\Gamma$ the node sum
+carries the $\dim R_i$ weights of \eqref{eq:V10-neutralNA} (made explicit for $\Delta(27)$ in
+\eqref{eq:V10-D27neutral}). For connected correlators, the leading large-$N$ power is also removed
+as in $\mathcal C_k$. The connected factors in \eqref{eq:V10-inherit} are part of the comparison, in addition to these single-operator normalizations.
+\end{keybox}
+
+\paragraph*{Non-abelian $\Gamma$.}
+Here the simple ``replace phases by characters'' shortcut is too quick, and we state the correct
+structure. For a non-abelian $\Gamma$ there is in general \emph{no} ordinary dual group of
+one-dimensional characters indexing the operators; the quantum symmetry is not $\mathbb{Z}_n$ and
+the twisted sectors are not labelled by a phase $\omega^{qi}$. What survives is the decomposition
+of the group algebra $\mathbb{C}[\Gamma]$, and it is cleanest stated through its central
+idempotents. The center of $\mathbb{C}[\Gamma]$ is spanned by the projectors onto the
+isotypic components,
+\begin{equation}
+  e_i \;=\; \frac{\dim R_i}{|\Gamma|}\sum_{g\in\Gamma}\overline{\chi_i(g)}\,g,
+  \qquad e_i e_j = \delta_{ij}\,e_i ,\qquad \sum_i e_i = 1,
+  \label{eq:V10-idempotent}
+\end{equation}
+The coefficients are class functions, so $e_i$ is central. By Schur's lemma
+it acts as a scalar on each $R_j$. Taking that trace and using character
+orthogonality gives $\operatorname{Tr}_{R_j}e_i=d_i\delta_{ij}$,
+so the scalar is $\delta_{ij}$. This proves orthogonality and completeness
+on every irreducible and hence on the faithful regular representation.
+The neutral combination is always the one weighted by
+the parent-trace weights, namely the node sum weighted by $\dim R_i$,
+\begin{equation}
+  O_{\text{neutral}} \;=\; \sum_i \dim R_i \;\operatorname{Tr}\bigl(\text{loop}_i\bigr),
+  \label{eq:V10-neutralNA}
+\end{equation}
+which follows by restricting a parent trace on
+$V=\bigoplus_i\mathbb C^{N_i}\otimes R_i$. It is the identity-sector
+combination because the regular character annihilates nonidentity
+group elements. The $e_i$ in \eqref{eq:V10-idempotent} instead project
+onto irreducible representation blocks. Their Fourier transform relates
+representation labels to conjugacy-class sums, but an individual
+nontrivial $e_i$ is not itself a twisted sector. Closed-string twisted
+sectors for a non-abelian orbifold are indexed by nonidentity conjugacy
+classes, with centralizer conditions on states. This distinction matters
+when the gauge-theory operator basis is related to the closed-string
+sector basis.
+
+\begin{keybox}{Warning: ``quantum symmetry'' is not always a dual group}
+For an abelian $\mathbb{Z}_n$ orbifold the node-shift symmetry gives
+characters $\omega^{qi}$. For non-abelian $\Gamma$, ordinary one-dimensional
+characters do not furnish a dual group labelling every twisted sector.
+The central idempotents \eqref{eq:V10-idempotent} are an irreducible-block
+basis of the group-algebra center, while twisted closed-string sectors
+are organized by conjugacy classes. The neutral trace
+\eqref{eq:V10-neutralNA} is the identity-sector combination used here.
+\end{keybox}
+
+\section[Two consequences: degree count and beta coefficient]{Two consequences, the degree count and the vanishing one-loop gauge coefficient}
+\label{sec:V10-count}
+
+The projected gauge and chiral-field component counts are each $1/|\Gamma|$ of
+the parent counts at regular ranks. We verify both halves, gauge and matter. The parent has $K^2$ gauge generators and,
+with its three adjoints, $3K^2$ matter components. At the regular ranks the daughter gauge count
+is
+\begin{equation}
+  \sum_i N_i^2 \;=\; \sum_i (N\dim R_i)^2 \;=\; N^2\sum_i(\dim R_i)^2 \;=\; N^2|\Gamma|,
+  \label{eq:V10-gaugecount}
+\end{equation}
+using the order formula \eqref{eq:V10-order}, and the rank-weighted matter count is
+\begin{equation}
+  \sum_{i,j} a_{ij}\,N_i N_j
+  \;=\; N^2\sum_i \dim R_i \sum_j a_{ij}\dim R_j
+  \;=\; N^2\sum_i \dim R_i\,(3\dim R_i)
+  \;=\; 3N^2|\Gamma|,
+  \label{eq:V10-mattercount}
+\end{equation}
+where the regular-rank McKay identity $\sum_j a_{ij}\dim R_j=3\dim R_i$ of Chapter~6 collapses
+the inner sum. Writing both as fractions of the parent counts $K^2=N^2|\Gamma|^2$,
+\begin{equation}
+  \sum_i N_i^2 \;=\; \frac{K^2}{|\Gamma|} ,\qquad
+  \sum_{i,j} a_{ij}\,N_i N_j \;=\; \frac{3K^2}{|\Gamma|},
+  \label{eq:V10-count}
+\end{equation}
+the daughter gauge and matter degrees of freedom are each exactly $1/|\Gamma|$ of the parent's.
+These counts are necessary checks on the projection. They do not by themselves establish equality of planar amplitudes; that comparison also uses the action and group constraints above. One consequence will reappear at the
+holographic bridge: a daughter free-energy density (or central charge) of order $\sum_i N_i^2=
+N^2|\Gamma|=K^2/|\Gamma|$, the parent's $K^2$ divided by $|\Gamma|$.
+
+\subsection*{One-loop beta functions at regular ranks}
+\label{sec:V10-beta}
+
+Inheritance has an immediate dynamical corollary: the coefficient of the one-loop non-abelian gauge beta function
+vanishes at regular ranks. For an $\mathcal{N}{=}1$ gauge factor $U(N_i)$ with
+chiral matter, the one-loop beta-function coefficient is the gauge contribution minus the matter
+contribution. Throughout, $b_i$ is the coefficient of the interacting non-abelian $SU(N_i)$
+factor; the fate of the abelian $U(1)\subset U(N_i)$ pieces (anomalous, massive, or decoupled) is
+the subject of Chapter~7 and is not part of the planar-inheritance statement. With the bifundamentals counted by the adjacency, the coefficient at node $i$ is
+\begin{equation}
+  b_i \;=\; 3\,N_i \;-\; \tfrac12\sum_j\bigl(a_{ij}+a_{ji}\bigr)\,N_j,
+  \label{eq:V10-beta}
+\end{equation}
+the factor $3$ from $3T(\text{adj})=3N_i$ of the $U(N_i)$ vector multiplet, and the factor
+$\tfrac12$ from the index $T(\text{fund})=\tfrac12$ of each chiral bifundamental, summed over the
+arrows in and out of node $i$. The symmetrized adjacency $a+a^{\mathsf T}$ appears because both
+orientations of an arrow contribute matter charged under $U(N_i)$: an outgoing arrow $i\to j$
+gives $a_{ij}N_j$ fundamentals and an incoming arrow $j\to i$ gives $a_{ji}N_j$ antifundamentals,
+each with index $\tfrac12$. (The factor $\tfrac12$ is the index normalization that makes
+$b_i=3N_i-\sum_{\text{chirals}}T_r N_r$ with $T_{\text{fund}}=\tfrac12$. The reader can confirm
+it reproduces the familiar $b=3N-N_f$ for $SU(N)$ with $N_f$ fundamental \emph{flavours}, each
+flavour a fundamental plus an antifundamental, $2\cdot\tfrac12\cdot N_f$.) Now evaluate at
+the regular ranks $N_j=N\dim R_j$. The two rank-weighted row sums of Chapter~6 are
+\begin{equation}
+  \sum_j a_{ij}\,\dim R_j \;=\; 3\dim R_i ,\qquad
+  \sum_j a_{ji}\,\dim R_j \;=\; 3\dim R_i,
+  \label{eq:V10-tworows}
+\end{equation}
+the first from tensoring $R_i$ with the three-dimensional $Q$ (the outgoing arrows), the second
+from the regular-representation identity $Q\otimes\mathbb{C}[\Gamma]=\mathbb{C}[\Gamma]^{\oplus3}$
+(the incoming arrows). Their sum is
+\begin{equation}
+  \sum_j \bigl(a_{ij}+a_{ji}\bigr)\dim R_j \;=\; 3\dim R_i + 3\dim R_i \;=\; 6\dim R_i.
+  \label{eq:V10-rowsum}
+\end{equation}
+Substituting \eqref{eq:V10-rowsum} into \eqref{eq:V10-beta} at $N_j=N\dim R_j$,
+\begin{equation}
+  b_i \;=\; 3\,N\dim R_i \;-\; \tfrac12\,N\,(6\dim R_i) \;=\; 3N\dim R_i - 3N\dim R_i \;=\; 0,
+  \label{eq:V10-fixed}
+\end{equation}
+for every node. The leading beta function vanishes: the one-loop gauge coefficient vanishes at regular ranks. This cancellation
+is consistent with the parent projection but is not, by itself, an infrared
+fixed-point calculation. The vanishing
+is sharp in the ranks. The reader can check that a \emph{fractional} rank changes this coefficient:
+for a formal $dP_0$ rank test $(N,N,2N)$, equation \eqref{eq:V10-beta} gives at node $0$, with the
+symmetric adjacency row sum, a nonzero $b_0$, because \eqref{eq:V10-rowsum} used the regular
+relation $N_j=N\dim R_j$ that the deformation breaks. This rank test is only a diagnostic of the coefficient; the altered chiral
+quiver may fail anomaly cancellation and need not define a consistent theory.
+The vanishing coefficient follows specifically in the regular direction.
+
+It is, however, only the one-loop statement. The exact superconformal $R$-symmetry, the anomalous
+dimensions, and the precise location of the fixed point under the exact (NSVZ) beta function are
+dynamical questions reserved for Part~III: one-loop vanishing follows from the representation
+identities \eqref{eq:V10-tworows}, but an exact fixed point needs the anomalous dimensions and
+$R$-charges that $a$-maximization fixes. Table~\ref{tab:V10-inherits} records what the leading
+large-$N$ analysis controls and what it does not.
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{ll}
+\toprule
+observable & inherited at leading large $N$?\\
+\midrule
+planar neutral single-trace correlators & yes (Eq.~\ref{eq:V10-inherit})\\
+\midrule
+one-loop beta functions at regular ranks & yes ($b_i=0$, Eq.~\ref{eq:V10-fixed})\\
+\midrule
+charged traces / double-trace couplings & no (separate analysis)\\
+\midrule
+$U(1)$ factor fates (decouple / massive) & no (Chapter~7)\\
+\midrule
+finite-$N$ corrections & no (not controlled by inheritance)\\
+\midrule
+nonsupersymmetric daughter stability & no (may be unstable)\\
+\bottomrule
+\end{tabular}
+\caption{What basic planar inheritance does and does not control. The top two rows are the
+content of this chapter; the lower rows are explicitly outside it and routed to Chapter~7 and
+Part~III.}
+\label{tab:V10-inherits}
+\end{table}
+
+\section[Worked abelian examples]{Worked abelian examples: \texorpdfstring{$dP_0$}{dP0} and \texorpdfstring{$\mathbb{C}^3/(\mathbb{Z}_2\times\mathbb{Z}_2)$}{C3/(Z2xZ2)}}
+\label{sec:V10-dP0}
+
+The two abelian daughters make the inheritance concrete from opposite ends: $dP_0=\mathbb{C}^3/
+\mathbb{Z}_3$ is chiral and isolated, $\mathbb{C}^3/(\mathbb{Z}_2\times\mathbb{Z}_2)$ non-chiral and
+non-isolated, and both inherit the planar neutral sector of $\mathcal{N}{=}4$ at their regular ranks.
+
+\subsection*{\texorpdfstring{$dP_0$}{dP0} from block matrices}
+
+This is the same $dP_0=\mathbb{C}^3/\mathbb{Z}_3$ of Chapters~7 and~8, but the physical question differs. There we tested its anomaly and folded it under an orientifold; here we read it as a
+large-$N$ orbifold daughter and watch the planar neutral sector descend from the parent. It is the
+cleanest illustration of the chiral isolated case, and it is
+worth doing in full, from the parent block matrices to the daughter superpotential, because it is
+where the projection is most transparent and where a careless reading produces a superpotential
+with arrows that do not exist.
+
+\paragraph*{Parent and projection.}
+The parent is $\mathcal{N}{=}4$ with gauge group $U(3N)$, since $|\Gamma|=3$ and the three
+one-dimensional irreducibles each carry $N_i=N$, so $K=3N$. Write the $3N\times3N$ matrices in
+$3\times3$ blocks of $N\times N$, labelled by the nodes $0,1,2$. The generator embeds as
+$\gamma_\theta=\operatorname{diag}(\mathds{1}_N,\,\omega\mathds{1}_N,\,\omega^2\mathds{1}_N)$,
+$\omega=e^{2\pi i/3}$, so a block $(\Phi)_{rs}$ ($r,s\in\{0,1,2\}$) picks up
+$\gamma_\theta\Phi\gamma_\theta^{-1}=\omega^{\,r-s}(\Phi)_{rs}$. The three transverse adjoints
+$\Phi^a$ carry flavour weight $\omega$ each (the $\mathbf{3}$ of the $\mathbb{Z}_3$ acts as
+$\omega\mathds{1}$), so the projection condition \eqref{eq:V10-projcond} reads
+\begin{equation}
+  (\Phi^a)_{rs} \;=\; \omega\cdot\omega^{\,r-s}\,(\Phi^a)_{rs}
+  \qquad\Longrightarrow\qquad
+  r-s \equiv -1 \pmod 3,
+  \label{eq:V10-dP0proj}
+\end{equation}
+that is $s=r+1$. The surviving block of each $\Phi^a$ is the single super-diagonal
+$(\Phi^a)_{r,\,r+1}$, which we call $X^a_{r,\,r+1}$, an $N\times N$ matrix from node $r$ to node
+$r+1$. The gauge field, flavour-neutral, survives where $r=s$, the diagonal blocks, giving
+\begin{equation}
+  G \;=\; U(N)_0\times U(N)_1\times U(N)_2,
+  \label{eq:V10-dP0gauge}
+\end{equation}
+and three flavours of bifundamental on each of the three super-diagonal arrows. With weights
+$(1,1,1)$ the adjacency is
+\begin{equation}
+  a_{ij} \;=\; 3\,\delta_{j,\,i+1},
+  \label{eq:V10-dP0adj}
+\end{equation}
+a single directed triangle $0\to1\to2\to0$, each edge traversed three times (once per flavour
+$a$). The surviving block pattern is exactly this triangle, and the reader should note what is
+\emph{absent}. There is no $X_{r,\,r-1}$ block, because \eqref{eq:V10-dP0proj} forces $s=r+1$, not
+$s=r-1$. The quiver has arrows $0\to1$, $1\to2$, $2\to0$ and \emph{no} reverse arrows $0\to2$,
+$2\to1$, $1\to0$.
+
+\paragraph*{The superpotential as a single triangle, no reverse arrows.}
+The parent cubic \eqref{eq:V10-parentW} projects onto the gauge-invariant cubic words, the
+oriented three-cycles of the triangle. Restricting each $\Phi^a$ in
+\begin{equation}
+  W_{\text{parent}}\;\propto\;\varepsilon_{abc}\operatorname{Tr}\bigl(\Phi^a\Phi^b\Phi^c\bigr)
+  \label{eq:V10-epscubic}
+\end{equation}
+to its surviving block $X^a_{r,r+1}$ and contracting the gauge indices around the only closed
+length-three path leaves the $dP_0$ superpotential
+\begin{equation}
+  W_{dP_0} \;=\; \varepsilon_{abc}\,\operatorname{Tr}\bigl(X^a_{01}\,X^b_{12}\,X^c_{20}\bigr),
+  \label{eq:V10-dP0W}
+\end{equation}
+in the holomorphic toric normalization. To track the physical
+coupling separately, use coupling-extracted parent fields $\Phi=g_p X_P$
+and invariant blocks $\Phi_{r,r+1}=g_D X_{r,r+1}^{\rm can}$ with
+$g_D^2=3g_p^2$. The parent's cubic coefficient in those extracted fields is
+$\sqrt2/g_p^2$ multiplying $\operatorname{Tr}\Phi^1[\Phi^2,\Phi^3]$.
+Division of the restricted action by $3$ gives the canonical daughter
+coefficient $\sqrt2 g_D$ multiplying the epsilon triangle. Equation
+\eqref{eq:V10-dP0W} absorbs that coefficient into the holomorphic convention;
+it does not set $g_D=g_p$. The single $\varepsilon$-antisymmetrized triangle descends from
+\eqref{eq:V10-epscubic} and is identical to the form fixed in Chapter~6. Its multiple terms come
+from the \emph{flavour} antisymmetrization over $(a,b,c)$, not from any reverse quiver arrow.
+Expanding the $\varepsilon$, with the path order $0\to1\to2\to0$ held \emph{fixed} and the
+antisymmetrization carried in the flavour labels, gives the six sign-weighted words
+\begin{equation}
+\begin{aligned}
+  W_{dP_0} \;=\;& \operatorname{Tr}\,X^1_{01}\bigl(X^2_{12}X^3_{20}-X^3_{12}X^2_{20}\bigr)
+  + \operatorname{Tr}\,X^2_{01}\bigl(X^3_{12}X^1_{20}-X^1_{12}X^3_{20}\bigr)\\
+  &+ \operatorname{Tr}\,X^3_{01}\bigl(X^1_{12}X^2_{20}-X^2_{12}X^1_{20}\bigr),
+\end{aligned}
+  \label{eq:V10-dP0Wexpand}
+\end{equation}
+each product is a composable $0\to1\to2\to0$ path: the antisymmetrization is in flavour, never a
+matrix commutator of fields on different edges. Each of the nine fields $X^a_{r,r+1}$ then appears
+in exactly two terms with opposite sign, the toric ``two-terms-per-field'' structure of
+Chapter~6. A word such as
+$\operatorname{Tr}(X_{02}X_{21}X_{10})$ \emph{cannot} occur, for the simple reason that the fields
+$X_{02},X_{21},X_{10}$ do not exist. There are no arrows $0\to2$, $2\to1$, $1\to0$. The
+$F$-terms are read off by differentiating \eqref{eq:V10-dP0W} as in Chapter~6,
+$\partial W/\partial X^a_{01}=\varepsilon_{abc}X^b_{12}X^c_{20}$ and cyclically, the relations
+that reconstruct the $\mathbb{C}^3/\mathbb{Z}_3$ geometry.
+
+\paragraph*{Counts and operators.}
+The beta-function check is immediate. Each node has three incoming and three outgoing
+bifundamentals, so
+\begin{equation}
+  \tfrac12\sum_j\bigl(a_{ij}+a_{ji}\bigr)N_j \;=\; \tfrac12(3+3)N \;=\; 3N ,\qquad
+  b_i \;=\; 3N - 3N \;=\; 0.
+  \label{eq:V10-dP0beta}
+\end{equation}
+The inheritance count \eqref{eq:V10-count} reads
+\begin{equation}
+  \sum_i N_i^2 \;=\; 3N^2 \;=\; \frac{K^2}{3} ,\qquad
+  \sum_{i,j} a_{ij}N_iN_j \;=\; 9N^2 \;=\; \frac{3K^2}{3},
+  \label{eq:V10-dP0count}
+\end{equation}
+the $U(N)^3$ daughter being a clean one-third slice of the $U(3N)$ parent. Finally the two
+sectors. A neutral operator is the symmetric node sum, for instance a projected mesonic single trace
+\begin{equation}
+  O_{\text{neutral}} \;=\; \sum_{i=0}^{2}
+  \operatorname{Tr}\bigl(X^a_{i,i+1}X^b_{i+1,i+2}X^c_{i+2,i}\bigr),
+  \label{eq:V10-dP0neutral}
+\end{equation}
+which descends from the parent single trace $\operatorname{Tr}(\Phi^a\Phi^b\Phi^c)$ and inherits
+its planar correlators; the twisted partners
+\begin{equation}
+  O_{\text{tw},\,q} \;=\; \sum_{i=0}^{2} \omega^{\,qi}\,
+  \operatorname{Tr}\bigl(X^a_{i,i+1}X^b_{i+1,i+2}X^c_{i+2,i}\bigr),
+  \qquad q=1,2,
+  \label{eq:V10-dP0twisted}
+\end{equation}
+carry quantum $\mathbb{Z}_3$ charge $q$ and are the operators that see the orbifold. The reader
+can check that the quantum $\mathbb{Z}_3$ generator $i\mapsto i+1$ fixes
+\eqref{eq:V10-dP0neutral} and rotates \eqref{eq:V10-dP0twisted} by $\omega^{-q}$, exactly the
+charges \eqref{eq:V10-qcharge}.
+
+\subsection*{The non-chiral \texorpdfstring{$\mathbb{C}^3/(\mathbb{Z}_2\times\mathbb{Z}_2)$}{C3/(Z2xZ2)} daughter}
+\label{sec:V10-Z2Z2}
+
+The same $\mathbb{C}^3/(\mathbb{Z}_2\times\mathbb{Z}_2)$ ran through Chapters~7 and~9 (fixed-line
+tadpoles, then discrete torsion); here the question is its large-$N$ inheritance, and the
+non-chiral non-isolated case is the instructive contrast, showing that ``orbifold
+daughter'' does not mean ``chiral''. Here $\Gamma=\mathbb{Z}_2\times\mathbb{Z}_2$ has four
+one-dimensional irreducibles, so the parent is $U(4N)$, $K=4N$, and the daughter is
+\begin{equation}
+  G \;=\; U(N)^4,
+  \label{eq:V10-Z2gauge}
+\end{equation}
+one node per irreducible. The three nontrivial elements are $\operatorname{diag}(1,-1,-1)$ and
+its two partners; the defining $\mathbf{3}$ restricts to three real characters, so each character
+equals its conjugate and the adjacency is symmetric,
+\begin{equation}
+  a \;=\; a^{\mathsf T} \;=\; J-\mathds{1} \quad\text{on four nodes},
+  \label{eq:V10-Z2adj}
+\end{equation}
+the doubled complete graph $K_4$ ($J$ the all-ones matrix), the same adjacency built in
+Chapters~6 and~7. The matter is therefore non-chiral, every arrow paired with its reverse, because
+the defining $Q$ is real (self-conjugate) here so $a_{ij}=a_{ji}$; the daughter is no less an
+orbifold daughter for being non-chiral. The inheritance count \eqref{eq:V10-count} still holds,
+\begin{equation}
+  \sum_i N_i^2 \;=\; 4N^2 \;=\; \frac{K^2}{4} ,\qquad
+  \sum_{i,j} a_{ij}N_iN_j \;=\; 12N^2 \;=\; \frac{3K^2}{4},
+  \label{eq:V10-Z2count}
+\end{equation}
+and the one-loop coefficient still vanishes: each node connects to the other three with one
+arrow in and one out, so
+\begin{equation}
+  \tfrac12\sum_j\bigl(a_{ij}+a_{ji}\bigr)N_j \;=\; \tfrac12\cdot 2\cdot 3N \;=\; 3N ,\qquad
+  b_i \;=\; 3N - 3N \;=\; 0.
+  \label{eq:V10-Z2beta}
+\end{equation}
+The difference from $dP_0$ is entirely in the chirality of the matter and the fixed-line structure
+of the geometry (Chapter~7), not in the large-$N$ parentage: the planar neutral correlators of
+the $U(N)^4$ theory obey the same perturbative planar neutral comparison with the $U(4N)$ parent. The representation trace of each face
+thinned by $|\Gamma|=4$. The neutral sector is again the uniform node sum, and because $\Gamma$ is
+abelian the three twisted sectors are labelled by the nontrivial characters of
+$\mathbb{Z}_2\times\mathbb{Z}_2$, the dual group.
+
+\section{Worked non-abelian example: \texorpdfstring{$\Delta(27)$}{Delta(27)}}
+\label{sec:V10-D27}
+
+The same $\Delta(27)$ whose rank-weighted anomaly we computed in Chapter~7 returns here for a
+different representation structure for the non-abelian inheritance check. The abelian examples might suggest that the
+node labels must be group elements. They need not be. For a non-abelian $\Gamma$ the nodes are the irreducible representations, and the inheritance
+rank arithmetic is identical with $\dim R_i$ in place of the unit cyclic weights. Take the trihedral
+$\Delta(27)$, with nine one-dimensional irreducibles $1_{r,s}$ and a conjugate pair
+$\mathbf{3},\overline{\mathbf{3}}$. The regular ranks are
+\begin{equation}
+  N_{1_{r,s}} = N ,\qquad N_{\mathbf{3}} = N_{\overline{\mathbf{3}}} = 3N,
+  \label{eq:V10-D27ranks}
+\end{equation}
+so the parent size is
+\begin{equation}
+  K \;=\; \sum_i N_i\dim R_i \;=\; 9\,(N)(1) + (3N)(3) + (3N)(3) \;=\; 27N \;=\; N|\Gamma|,
+  \label{eq:V10-D27K}
+\end{equation}
+matching $|\Gamma|=\sum_i(\dim R_i)^2=9\cdot1+2\cdot9=27$. The parent is $\mathcal{N}{=}4$
+$U(27N)$, and the daughter is the product
+\begin{equation}
+  G \;=\; \Bigl(\prod_{r,s} U(N)_{1_{r,s}}\Bigr)\times U(3N)_{\mathbf{3}}\times
+          U(3N)_{\overline{\mathbf{3}}},
+  \label{eq:V10-D27gauge}
+\end{equation}
+nine $U(N)$ factors and two $U(3N)$ factors. The McKay arrows
+$1_{r,s}\to\mathbf{3}\to\overline{\mathbf{3}}\to 1_{r,s}$ make the quiver chiral, and the cubic
+superpotential descends from the parent exactly as for $dP_0$, now with the
+$\varepsilon$-contraction labelled by the $\Gamma$-intertwiners rather than a single triangle.
+The inheritance arithmetic is unchanged. The gauge count is
+\begin{equation}
+  \sum_i N_i^2 \;=\; 9\,(N)^2 + (3N)^2 + (3N)^2 \;=\; 27N^2 \;=\; \frac{K^2}{27},
+  \label{eq:V10-D27count}
+\end{equation}
+one twenty-seventh of the parent, and the one-loop coefficient vanishes node by node because the
+regular-rank row sum \eqref{eq:V10-rowsum} holds for every irreducible,
+$b_i=3N_i-\tfrac12 N(6\dim R_i)=0$. The non-abelian feature shows up exactly where
+\S\ref{sec:V10-twisted} said it would. There is no quantum $\mathbb{Z}_n$ phase here, so the
+neutral operator is the $\dim R_i$-weighted node sum \eqref{eq:V10-neutralNA}, which for
+$\Delta(27)$ reads explicitly, the nine singlets weighted by $1$ and the two triplets by their
+dimension $3$,
+\begin{equation}
+  O_{\text{neutral}} \;=\; \sum_{r,s}\operatorname{Tr}\bigl(\text{loop}_{1_{r,s}}\bigr)
+  \;+\; 3\operatorname{Tr}\bigl(\text{loop}_{\mathbf{3}}\bigr)
+  \;+\; 3\operatorname{Tr}\bigl(\text{loop}_{\overline{\mathbf{3}}}\bigr),
+  \label{eq:V10-D27neutral}
+\end{equation}
+the $\dim R_i$ weighting following from the regular trace; the twisted closed-string sectors
+are indexed by nonidentity conjugacy classes, related by a finite character transform to the central idempotents \eqref{eq:V10-idempotent} of
+$\mathbb{C}[\Delta(27)]$ rather than by a character $\omega^{qi}$. The lesson is that the
+parentage is a property of the orbifold projection, not of the abelian-ness of $\Gamma$. An ordinary regular-rank
+$\mathbb{C}^3/\Gamma$ quiver, abelian or not, has the perturbative planar neutral
+comparison with its $\mathcal{N}{=}4$ parent under the stated conditions. Table~\ref{tab:V10-examples} collects the three.
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{lcccc}
+\toprule
+$\Gamma$ & $|\Gamma|$ & parent & daughter $G$ & chiral?\\
+\midrule
+$\mathbb{Z}_3$ ($dP_0$) & $3$ & $U(3N)$ & $U(N)^3$ & yes\\
+$\mathbb{Z}_2\times\mathbb{Z}_2$ & $4$ & $U(4N)$ & $U(N)^4$ & no\\
+$\Delta(27)$ & $27$ & $U(27N)$ & $U(N)^9\times U(3N)^2$ & yes\\
+\bottomrule
+\end{tabular}
+\caption{The three worked daughters. Each has $K=N|\Gamma|$, gauge count $\sum_i N_i^2=
+K^2/|\Gamma|$, matter count $3K^2/|\Gamma|$, and $b_i=0$ at the regular ranks; the abelian cases
+have dual quantum groups $\widehat{\mathbb Z_3}=\mathbb Z_3$ and
+$\widehat{\mathbb Z_2\times\mathbb Z_2}=\mathbb Z_2\times\mathbb Z_2$, respectively.
+The latter is noncyclic. The nonabelian twisted sectors are indexed by conjugacy classes.}
+\label{tab:V10-examples}
+\end{table}
+
+\section{Boundaries and bridges}
+\label{sec:V10-modifications}
+
+\subsection*{Orientifolds and discrete torsion}
+
+The order of this block was $7\to8\to9\to10$, and a reader who has come through the orientifold
+and discrete-torsion chapters should ask whether their modified daughters inherit too. The honest
+answer is that the ordinary perturbative inheritance described above is the \emph{reference case}, and each
+modification requires its own projection and its own equivalence statement; we state the
+boundary, not a theorem.
+
+For an \emph{orientifold} daughter (Chapter~8) the parent is still $\mathcal{N}{=}4$ $U(K)$, but
+the surviving theory is now the simultaneous projection by $\Gamma$ \emph{and} the orientifold
+$\Omega$, folding $U(K)$ to an $SO$ or $USp$ factor and the bifundamentals to the folded matter
+content. Large-$N$ equivalence in this case is a separate result. It requires an orientifold
+projection compatible with the planar limit and a restriction to the
+\emph{neutral, orientifold-even} sector, because a crosscap gives a nonorientable contribution. The closed ribbon
+surface has Euler characteristic $\chi=2-2h-c$ with $c$ crosscaps, so
+one crosscap has relative order $1/N$, while one oriented handle has
+relative order $1/N^2$ at fixed couplings. The projection and
+parity conditions must be treated separately. The possible orientifold equivalence concerns suitable even-sector planar correlators,
+subject to its own symmetry assumptions; the odd sector,
+and the global anomalies that Chapter~8 flagged for $SO/USp$, are genuinely new data not fixed by
+the oriented parent.
+
+For a \emph{discrete-torsion} daughter (Chapter~9) the quotient is still $\mathbb{C}^3/\Gamma$,
+so one still has an orbifold daughter, but the parent projection now carries \emph{projective}
+Chan--Paton phases. The embedding $\gamma_g$ is a projective representation with cocycle
+$\alpha\in H^2(\Gamma,U(1))$, and the superpotential is the $q$-deformed cubic of Chapter~9. The
+node content, the McKay adjacency, and the superpotential are all the torsion-twisted data, not
+the ordinary ones, so the inheritance count and the one-loop check must be run with the
+\emph{projective} irreducibles and the $q$-deformed vertices. The single projective irreducible
+of $\mathbb{Z}_2\times\mathbb{Z}_2$ with its nontrivial class, for instance, has dimension $2$,
+so the torsion daughter is a single $U(2N)$ factor rather than $U(N)^4$, an entirely different
+large-$N$ theory from the untorsioned one. Here $N$ counts bulk regular probes, the unit of this
+chapter, so the single projective node has rank $2N$; Chapter~9 writes the same node $U(m)$ in its
+multiplicity normalization, with $m=2N$ the multiplicity of the projective irreducible (its rank
+convention box). A diagrammatic comparison would require the projective action and its vertex phases to be treated explicitly; the ordinary count above does not establish it.
+
+\begin{keybox}{Inheritance with the modifications of Chapters 8 and 9}
+Ordinary oriented $\mathbb{C}^3/\Gamma$ daughters inherit the parent's planar neutral sector, as
+described above. This is the reference case. \emph{Orientifold} daughters need their own
+orientifold large-$N$ equivalence and a restriction to the parity-even neutral sector; the
+crosscap and the $SO/USp$ global anomalies are new data. \emph{Discrete-torsion} daughters are
+still orbifold daughters, but with projective Chan--Paton phases and a $q$-deformed
+superpotential; the inheritance count must use the projective irreducibles (e.g.
+$\mathbb{Z}_2\times\mathbb{Z}_2$ with torsion gives a single $U(2N)$ for $N$ bulk probes, not
+$U(N)^4$; Chapter~9 calls the same node $U(m)$, $m=2N$). Combining \emph{both} modifications at
+once, an orientifold of a discrete-torsion daughter, requires compatible real and projective
+Chan--Paton data simultaneously and is beyond this volume. The projector structure changes with the projective representation and must be checked in that theory.
+\end{keybox}
+
+\subsection*{The holographic bridge}
+\label{sec:V10-ads}
+
+There is a second, geometric statement of the same parentage, and it is the natural exit toward
+the later volumes. A stack of $N$ regular D3-branes at the tip of $\mathbb{C}^3/\Gamma$ has a
+near-horizon geometry that is, schematically, $AdS_5\times S^5/\Gamma$, the parent's
+$AdS_5\times S^5$ with the five-sphere quotiented by the same $\Gamma\subset SU(3)\subset SO(6)$.
+The untwisted supergravity modes descend from the parent $S^5$ harmonics and give the neutral
+operators their holographic duals. For a nonfree action, twisted sectors can be
+localized at fixed loci on $S^5$. The $\mathbb Z_3$ action
+$(z_1,z_2,z_3)\mapsto\omega(z_1,z_2,z_3)$ is free on $S^5$, since a
+fixed vector would obey $z=0$. Its twisted strings instead wind noncontractible
+cycles of $S^5/\mathbb Z_3$; they are not fixed-locus supergravity modes. The central charge scales as the
+parent's divided by $|\Gamma|$. The parent $\mathcal{N}{=}4$ $U(K)$ has $c\sim K^2$, and the
+daughter inherits
+\begin{equation}
+  c_{\text{daughter}} \;\sim\; \frac{K^2}{|\Gamma|} \;=\; N^2|\Gamma|,
+  \label{eq:V10-centralcharge}
+\end{equation}
+exactly the $1/|\Gamma|$ slice of the degree count \eqref{eq:V10-count}, now read holographically
+as the ratio of the $S^5/\Gamma$ volume to the $S^5$ volume. The preserved supersymmetry is fixed
+by where $\Gamma$ sits, $\mathcal{N}{=}1$ for $\Gamma\subset SU(3)$ and $\mathcal{N}{=}2$ for the
+surface case $\Gamma\subset SU(2)$. For a non-isolated quotient the twisted modes are supported on
+the fixed locus, a curve rather than a point, and their spectrum depends on that locus; this is
+the holographic face of the localized-versus-fixed-line distinction of Chapter~7. We state all of
+this as a bridge only. The holographic dictionary itself, the matching of Kaluza--Klein spectra
+to operators, the twisted-sector states, and the precise central-charge computations, belongs to
+Part~III and Volume~VI.
+
+\subsection*{What inheritance does not prove}
+\label{sec:V10-gap}
+
+The chapter has established a perturbative planar comparison, and it is important to
+state precisely how far the claim reaches. Planar inheritance is the statement
+\eqref{eq:V10-inherit}: at large $N$, regular ranks, and matched couplings, the \emph{planar}
+correlators of the \emph{neutral} sector of an orbifold daughter equal the projected planar
+correlators of the $\mathcal{N}{=}4$ parent, up to $O(1/N^2)$. The full physical equivalence also depends on the realization of
+projection symmetries in the vacuum.
+
+\begin{keybox}{Common misconception: inheritance proves equivalence}
+Planar inheritance does \emph{not} prove that the daughter equals the parent at finite $N$. It is
+leading order in $1/N^2$ and applies to the neutral sector only. It does not establish the
+stability of the twisted sector, the exact conformality of nonsupersymmetric daughters,
+$a$-maximization results, Seiberg or toric dualities, duality-cascade dynamics, or the
+cancellation of compact tadpoles. Those are separate statements with their own evidence; some are
+true, some fail, and inheritance decides none of them.
+\end{keybox}
+
+Spelling out the boundary: finite-$N$ corrections are not controlled, because the lift of
+\S\ref{sec:V10-inheritance} breaks at the first handle (Figure~\ref{fig:V10-genus}). The twisted
+operators of \S\ref{sec:V10-twisted} are a separate sector with no neutral parent ancestor; their
+dynamics, including the possibility of twisted-sector tachyons in nonsupersymmetric quotients,
+must be analyzed on their own. The $U(1)$ factors of each $U(N_i)$ have the fates worked out in
+Chapter~7, decoupling or becoming massive by Green--Schwarz couplings; they are not captured by
+the simplest planar inheritance. And the exact infrared dynamics are the business of Part~III and Volume~VII: the superconformal
+$R$-charges that $a$-maximization fixes, the network of Seiberg and toric dualities, the duality
+cascades that relate different ranks, and the conformal manifold of marginal couplings. A nonperturbative equivalence requires unbroken projection symmetry in the
+parent and the relevant daughter symmetry in the selected vacuum. If either is
+spontaneously broken, the perturbative graph map does not establish equality of
+physical observables. The general field-theory result is routed forward as a
+foundation stub. What this chapter gives is its diagrammatic
+core for the neutral sector, and the honest fence around how much that control buys. With it, Volume~VI closes, having built the theories, tested them, and named the
+structure that makes their large-$N$ dynamics tractable. The dynamics themselves begin in the
+volumes that follow.
+
+\section*{Status and sources}
+\addcontentsline{toc}{section}{Status and sources}
+\markboth{Status and sources}{Status and sources}
+{\footnotesize
+\noindent This section is for source tracking and internal consistency, not part of the first
+reading. The evidence-code tags (\ec{WS} physical-worldsheet derivation in the untwisted string, \ec{MATH} a mathematical theorem with stated hypotheses and proof status), the convention pointers, and the anchors are collected here, keyed by
+section. This chapter is a teaching chapter on planar inheritance closing
+Volume~V. It reads the $\mathbb{C}^3/\Gamma$ quiver of Chapter~6 as the orbifold daughter of
+$\mathcal{N}{=}4$, explains the perturbative planar inheritance of its neutral sector by a double-line
+argument, and routes the dynamics forward, after the orbifold conformal field theories of
+\textcite{Kachru:1998ys}, the chiral orbifold daughters of \textcite{Lawrence:1998ja}, and the
+large-$N$ inheritance argument of \textcite{Bershadsky:1998cb} and \textcite{Bershadsky:1998mb};
+the holographic bridge is the near-horizon of \textcite{Maldacena:1997re}. The nonperturbative symmetry condition is stated in
+Kovtun, Unsal and Yaffe, \href{https://arxiv.org/abs/hep-th/0411177}{hep-th/0411177},
+v1, \S4.2, pp.~12--13, (4.18)--(4.20), and \S5.3, pp.~18--19, (5.18); the warning about leading double-trace running in nonsupersymmetric
+orbifolds is supported by Dymarsky, Klebanov and Roiban,
+\href{https://arxiv.org/abs/hep-th/0505099}{hep-th/0505099v2}, \S2, pp.~2--3, (1)--(5).
+For the non-abelian worldsheet orbifold-sector distinction, see Ginsparg,
+\href{https://arxiv.org/abs/hep-th/9108028}{hep-th/9108028}, v1, \S8, pp.~119--120, (8.17), where twisted
+sectors are indexed by conjugacy classes and projected by centralizers.
+Bershadsky--Johansen, hep-th/9803249v2, pp.~2--6, (2), (7),
+(10)--(15) and the paragraph after (15), provides the common-element
+propagator projector and the residual loop-dependent group factor.
+The theta and spanning-tree calculations above make the matched rescaling explicit.
+The finite graph and coefficient identities are \ec{MATH} only conditional
+on the stated ribbon rules and matter indices. The planar physical
+interpretation, symmetry realization, conformality and holographic bridge
+retain unassigned primary classification. The imported physical-worldsheet
+sector statement from Ginsparg is \ec{WS}; it is not a topological twist.
+The representation order and idempotent identities are proved by the regular
+representation and character orthogonality. The orientifold and torsion
+paragraphs are boundary statements, with setup-specific equivalence sources
+still deferred; they do not assert those equivalences. No numerical check
+supplies the missing physical premises.
+
+It reuses the gauge/rank data, the McKay adjacency and arrow orientation (McKay multiplicities,
+fundamental-at-tail arrows) as the projected matter, the superpotential inheritance from the parent cubic
+(superpotential normalization), the supercharge count set by $\Gamma$, and the orbifold/quantum-symmetry
+action (orbifold action) that labels twisted versus untwisted operators. No new convention is
+introduced; the coupling matching is a tagged prose claim derived from the projected action, not
+a convention entry. Finite group calculations use the character tables of Chapter~6.
+
+\medskip\noindent\textsf{\textcolor{RoyalBlue}{\textbf{\S\ref{sec:V10-intro}\enspace Orbifold daughters, statement and scope.}}}\enspace
+Framing. The place of the chapter in Volume~VI, the parentage idea, the road map, and the explicit
+scope guard that the dynamics (no $a$-maximization, Seiberg/toric duality, cascades,
+nonsupersymmetric stability, or detailed holographic spectra) are Part~III / Volume~VII.
+
+
+\medskip\noindent\textsf{\textcolor{RoyalBlue}{\textbf{\S\ref{sec:V10-projection}\enspace Projection and coupling matching.}}}\enspace
+The parent $\mathcal{N}{=}4$ $U(K)$ with $K=N|\Gamma|$ \eqref{eq:V10-K}, the projection condition
+\eqref{eq:V10-projcond}, the daughter gauge group \eqref{eq:V10-gauge}, and the projected matter
+$Q\otimes R_i=\bigoplus_j a_{ij}R_j$ \eqref{eq:V10-mckay}, a one-page recap of Chapter~6 in the
+field-theory language. The trace restriction \eqref{eq:V10-traceproject}
+is an algebraic identity. The matched action is $S_D=S_P|_{\rm inv}/m$,
+so $g_i^2=mg_p^2/d_i$ and $\lambda_i=\lambda_P$.
+Lawrence--Nekrasov--Vafa, hep-th/9803015v2, \S2, pp.~3--6,
+(2.1)--(2.2), gives $\tau_i=d_i\tau/m$ immediately before (2.2);
+(2.7) supplies the inherited cubic via intertwiners
+(\textcite{Lawrence:1998ja}). The brane premise also uses
+\textcite{Kachru:1998ys}. The conditional rank identity is \ec{MATH};
+the field-theory and decoupling interpretations retain unassigned primary
+classification here. The bare and matched couplings are explicit in the cyclic and nonabelian examples.
+
+\medskip\noindent\textsf{\textcolor{RoyalBlue}{\textbf{\S\ref{sec:V10-inheritance}\enspace Planar inheritance and the neutral sector.}}}\enspace
+The ribbon weight \eqref{eq:V10-euler}, the orbifold projector on a double line
+(Figure~\ref{fig:V10-doubleline}, \eqref{eq:V10-projector}), the regular-character trace identity
+\eqref{eq:V10-faceproject}--\eqref{eq:V10-facesum}, with edge constraints retained, the planar neutral comparison giving the inheritance statement
+\eqref{eq:V10-inherit}, and the handle obstruction (Figure~\ref{fig:V10-genus}); then
+(\S\ref{sec:V10-twisted}) the neutral sum \eqref{eq:V10-neutral} versus the twisted combinations
+\eqref{eq:V10-twisted} for abelian $\mathbb{Z}_n$, the quantum charges \eqref{eq:V10-qcharge}, and
+for non-abelian $\Gamma$ the central-idempotent formulation
+\eqref{eq:V10-idempotent}--\eqref{eq:V10-neutralNA} with the explicit warning that there is no dual
+group of characters, plus the operator-normalization convention. are field-theory planar and representation-theoretic statements, not worldsheet derivations (orbifold action;
+\textcite{Bershadsky:1998cb}, \textcite{Bershadsky:1998mb}, \textcite{Lawrence:1998ja}). This files
+the new orientifold large-$N$ equivalence (the conditional nonperturbative large-$N$ orbifold/orientifold equivalence as a
+field-theory theorem; home Part~III / the large-$N$ volume; VI.10 explains its
+perturbative diagrammatic core for the neutral sector and routes the general proof). the
+$1/|\Gamma|$ projection of the gauge and matter degrees of freedom at regular ranks, and that the
+uniform $\mathbb{Z}_n$ sum is quantum-invariant while the $\omega^{qi}$-weighted sum is charged,
+for the stated representations.
+The finite identities are separate from the projector sums and planar amplitude argument.
+The new \texttt{planar-theta} and \texttt{connected-k3} tasks evaluate
+\eqref{eq:V10-theta} and the factors in \eqref{eq:V10-inherit}, respectively;
+the general graph argument is the derivation in the body.
+
+\medskip\noindent\textsf{\textcolor{RoyalBlue}{\textbf{\S\ref{sec:V10-count}\enspace Two consequences, the degree count and the vanishing one-loop gauge coefficient.}}}\enspace
+The gauge count \eqref{eq:V10-gaugecount}, the matter count \eqref{eq:V10-mattercount}, and the
+$1/|\Gamma|$ slice \eqref{eq:V10-count}; then (\S\ref{sec:V10-beta}) the one-loop coefficient
+\eqref{eq:V10-beta} with the $\tfrac12$ index normalization (the $3N-N_f$ cross-check), the
+regular-rank row sum \eqref{eq:V10-rowsum}, and the vanishing $b_i=0$ \eqref{eq:V10-fixed}
+(Table~\ref{tab:V10-inherits}), with the fractional-rank departure noted and $b_i$ taken for the
+non-abelian $SU(N_i)$ factor (U(1) fates $\to$ Chapter~7). use field-theory perturbation theory and the \ec{MATH} McKay identity (McKay multiplicities; the
+Chapter~6 identities). The factor $\tfrac12$ on the symmetrized adjacency is kept throughout.
+$\sum_i N_i^2=K^2/|\Gamma|$, $\sum_{ij}a_{ij}N_iN_j=3K^2/|\Gamma|$, and $b_i=0$ at
+regular ranks for every fixture via $\sum_j(a_{ij}+a_{ji})\dim R_j=6\dim R_i$, with a fractional
+rank giving $b_i\neq0$; the dimensional-form checks are in
+the dimensional and consistency checks.
+
+\medskip\noindent\textsf{\textcolor{RoyalBlue}{\textbf{\S\ref{sec:V10-dP0}--\ref{sec:V10-D27}\enspace Worked examples.}}}\enspace
+$dP_0$ in full (parent $U(3N)$ as $3\times3$ blocks, the block-projection \eqref{eq:V10-dP0proj}
+keeping only the super-diagonal $s=r+1$, the daughter $U(N)^3$, the triple triangle, the parent
+cubic $\varepsilon_{abc}\operatorname{Tr}(\Phi^a\Phi^b\Phi^c)$ to the single
+$\varepsilon$-antisymmetrized $dP_0$ triangle \eqref{eq:V10-dP0W} with NO reverse-arrow term, the
+flavour-antisymmetrized expansion \eqref{eq:V10-dP0Wexpand}, $b_i=0$, the neutral/twisted
+operators \eqref{eq:V10-dP0neutral}--\eqref{eq:V10-dP0twisted});
+$\mathbb{C}^3/(\mathbb{Z}_2\times\mathbb{Z}_2)$ (parent $U(4N)$, daughter $U(N)^4$, doubled $K_4$,
+non-chiral with the real-$Q$ symmetry $a=a^{\mathsf T}$); and $\Delta(27)$ (regular ranks
+\eqref{eq:V10-D27ranks}, $K=27N$ \eqref{eq:V10-D27K}, daughter \eqref{eq:V10-D27gauge}, the
+non-abelian inheritance with conjugacy-class twisted sectors). use projected field content and finite representation calculations (superpotential normalization, quiver gauge groups and ranks; \textcite{Lawrence:1998ja}). The $dP_0$ superpotential matches the
+Chapter~6 convention (superpotential normalization, McKay multiplicities) exactly, the single triangle, multiple terms from
+flavour antisymmetrization, no nonexistent reverse arrows. the parent-cubic to
+$dP_0$-triangle projection ($K=3N$), the $U(N)^4$ count ($K=4N$), and the $\Delta(27)$ count
+($K=27N$, $\sum(\dim R_i)^2=27$), from the stated representations.
+Expanding the parent commutator into projected paths gives the six signed words in \eqref{eq:V10-dP0Wexpand} with their matrix order preserved.
+
+\medskip\noindent\textsf{\textcolor{RoyalBlue}{\textbf{\S\ref{sec:V10-modifications}\enspace Boundaries and bridges.}}}\enspace
+Three boundary statements collected into one closing section. \emph{Orientifolds and discrete
+torsion}. The orientifold daughter needs its own orientifold large-$N$ equivalence and a
+parity-even neutral restriction (the crosscap and $SO/USp$ global anomalies are new data); the
+discrete-torsion daughter is still an orbifold daughter but with projective Chan--Paton phases and
+a $q$-deformed superpotential (the $\mathbb{Z}_2\times\mathbb{Z}_2$ torsion daughter has a single
+$U(2N)$ node in the stated multiplicity convention, unlike the untwisted $U(N)^4$), Q9 is a scoped physical boundary, routing to Chapters~8/9 and orientifold large-$N$ equivalence. \emph{The holographic
+bridge} (\S\ref{sec:V10-ads}). The near-horizon $AdS_5\times S^5/\Gamma$, untwisted from $S^5$
+modes, twisted at fixed loci only for nonfree actions and winding sectors for the free $\mathbb Z_3$ action, the central charge $c\sim K^2/|\Gamma|=N^2|\Gamma|$
+\eqref{eq:V10-centralcharge}, the supersymmetry set by $\Gamma\subset SU(3)/SU(2)$, Q8 is a source-based brane/holographic bridge
+(spinor and supersymmetry counting; \textcite{Maldacena:1997re}; \textcite{Kachru:1998ys}), reusing
+the finite-subgroup classification for $SU(3)$/the threefold derived McKay correspondence for the geometry. \emph{What inheritance does not prove}
+(\S\ref{sec:V10-gap}). The precise reach of \eqref{eq:V10-inherit} is a normalized connected
+perturbative planar neutral comparison with relative $O(1/N^2)$ corrections; the honest fence around finite-$N$ equivalence, twisted-sector stability,
+nonsupersymmetric conformality, $a$-maximization, Seiberg/toric duality, cascades, and compact
+tadpoles, Q9 is a scoped physical boundary. This files (large-$N$ inheritance proves neither
+finite-$N$ equivalence nor exact conformality nor stability; it is planar and neutral-sector
+only).
+\par}
+
+\section*{References}
+\addcontentsline{toc}{section}{References}
+\nocite{Kachru:1998ys,Bershadsky:1998cb,Bershadsky:1998mb,Maldacena:1997re,Lawrence:1998ja,Johnson:2003gi}
+\printbibliography[heading=none]

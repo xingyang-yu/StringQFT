@@ -1,0 +1,1053 @@
+\chapter{Multiple branes: non-abelian worldvolume structure}
+\label{FI-II-4-chapter}
+
+\section{From endpoints to a matrix field}
+\label{FI-II-4-opening}
+
+Put two parallel D-branes on top of each other. An open string can start and
+end on either one. Its endpoints therefore have more information than the
+endpoints of the single-brane strings in Chapter 1. In particular, the string
+that goes from brane 1 to brane 2 cannot be described by a second copy of the
+abelian gauge field. It supplies an off-diagonal component. At coincidence
+these components are light, and the leading low-energy fields assemble into
+a Hermitian matrix connection and Hermitian transverse scalar matrices.
+
+This chapter asks three linked questions. How do endpoint labels produce
+matrix multiplication? Why does the leading action force static flat-space
+scalar vacua to commute? How does a physical separation then give a mass to
+an off-diagonal worldvolume vector? The first two questions lead to the
+classical configuration space used in later brane-probe constructions. The
+last connects that field theory to the energy of a stretched string. A
+separate D0 example shows how a background Ramond--Ramond (RR) field changes
+the leading scalar energy.
+
+Through the spatial-vector calculation take identical parallel type-II D\(p\)-branes
+in flat noncompact space, with no background \(B\)-field or RR flux. The
+low-energy spectrum and its maximally supersymmetric \(U(N)\) Yang--Mills
+interaction are string-theoretic inputs. They have sixteen real supercharges.
+We derive the bosonic consequences of that leading action. Its fermions are
+needed for supersymmetry but are not derived here. Chapter 3 supplied the
+single-brane kinetic normalization; the matrix theory below uses the book's
+fundamental trace normalization. The result is a leading field theory, not a
+formula for the complete nonabelian Born--Infeld action.
+
+\section{Ordered endpoints and the gauge algebra}
+\label{FI-II-4-endpoints}
+
+Why is the extra endpoint information an algebra rather than merely a list
+of \(N^2\) particles? Label an oriented open-string state by its initial
+and final branes, \((i,j)\), and associate to it the matrix unit \(E_{ij}\).
+The first index is a row, the second a column. An ordered joining of a
+\(j\)-ending string to a \(j\)-starting string has precisely the matrix
+product
+\begin{equation}\label{FI-II-4-eq-units}
+ (E_{ij})_{ab}=\delta_{ia}\delta_{jb},\qquad
+ E_{ij}E_{kl}=\delta_{jk}E_{il}.
+\end{equation}
+The Kronecker delta tests whether the intermediate endpoint agrees. It is
+the physical origin of the index contraction in a matrix interaction.
+Figure~\ref{FI-II-4-fig-endpoints} draws that contraction without assigning
+a distance to an endpoint label.
+
+The rule applies unchanged to more than two branes. For example, a
+\((1,2)\) string followed by a \((2,3)\) string has a matching
+intermediate endpoint and contributes a \((1,3)\) matrix component.
+A \((1,2)\) string followed by a \((3,1)\) string cannot be joined in
+this order:
+\begin{equation}\label{FI-II-4-eq-three-endpoints}
+ E_{12}E_{23}=E_{13},\qquad E_{12}E_{31}=0.
+\end{equation}
+This is why the repeated index is an endpoint condition rather than an
+arbitrary summation convention. A general matrix field
+\(M=\sum_{i,j}M_{ij}E_{ij}\) retains all allowed ordered pairs. Its
+product with another field automatically sums only over compatible
+intermediate branes. The same contraction is what lets a local action
+use traces of matrix products without separately listing every string
+joining.
+
+\begin{figure}[htbp]
+\centering
+\input{chapter-III.4/figures/endpoints.tex}
+\caption{Ordered Chan--Paton labels. The two successive oriented strings
+\((1,2)\) and \((2,1)\) join at endpoint 2 and give \(E_{12}E_{21}=E_{11}\).
+Reversing their order gives \(E_{22}\). The labels identify branes, while
+their physical separation is specified later by scalar eigenvalues.}
+\label{FI-II-4-fig-endpoints}
+\end{figure}
+
+For two branes the multiplication is concrete:
+\begin{equation}\label{FI-II-4-eq-u2-products}
+ E_{12}=\begin{pmatrix}0&1\\0&0\end{pmatrix},\quad
+ E_{21}=\begin{pmatrix}0&0\\1&0\end{pmatrix},\quad
+ E_{12}E_{21}=E_{11},\quad E_{21}E_{12}=E_{22}.
+\end{equation}
+The last two answers differ. An interaction that retains the endpoint
+ordering must therefore retain noncommutative matrix multiplication. The
+Hermitian combinations \(E_{12}+E_{21}\) and
+\(i(E_{12}-E_{21})\), together with \(E_{11}\) and \(E_{22}\), span the
+real vector space of Hermitian \(2\times2\) fields. In general there are
+\(N^2\) real Hermitian matrix components for each vector or scalar field.
+
+Equivalently, any Hermitian \(U(2)\) component may be written
+\begin{equation}\label{FI-II-4-eq-hermitian-component}
+ H=h_1E_{11}+h_2E_{22}+wE_{12}+w^*E_{21},
+ \qquad h_1,h_2\in\mathbb R,\quad w\in\mathbb C.
+\end{equation}
+The two complex-looking off-diagonal entries are conjugates, not two
+independent complex fields. They carry opposite endpoint orientations
+while forming one Hermitian matrix. This accounting is useful when a
+later quadratic action is written using \(w\): a trace contains both
+orientations and produces a factor of two. At a separated background,
+the same pair is often called a charged \(W\) field. That name describes
+its relative \(U(1)\) charge and mass, not an extra field added by hand.
+
+At coincidence the massless vector states are collected into
+\(A_\mu=A_\mu^\dagger\), \(\mu=0,\ldots,p\). A change of endpoint basis
+by \(U\in U(N)\) acts by conjugation on an adjoint scalar \(\Phi_i\), and
+the corresponding connection transforms inhomogeneously:
+\begin{equation}\label{FI-II-4-eq-gauge}
+ \Phi_i\longmapsto U\Phi_iU^{-1},\qquad
+ A_\mu\longmapsto UA_\mu U^{-1}-i(\partial_\mu U)U^{-1}.
+\end{equation}
+For our Hermitian sign convention, this makes
+\(D_\mu\Phi_i=\partial_\mu\Phi_i-i[A_\mu,\Phi_i]\) transform by
+conjugation. For constant \(U\), the second term in the connection law
+vanishes. Localizing the endpoint-basis change requires it.
+
+It is useful to test the sign in that local law. Set
+\(U=\mathbf1_N+i\vartheta+O(\vartheta^2)\), with Hermitian
+\(\vartheta(x)\). To first order, the field variations read
+\begin{equation}\label{FI-II-4-eq-infinitesimal}
+ \delta_\vartheta\Phi_i=i[\vartheta,\Phi_i],\qquad
+ \delta_\vartheta A_\mu=\partial_\mu\vartheta
+                      +i[\vartheta,A_\mu].
+\end{equation}
+In \(\delta(D_\mu\Phi_i)\), the derivative of the first variation
+contains \(i[\partial_\mu\vartheta,\Phi_i]\). The variation of the
+connection term contains its negative. The remaining terms combine by
+the Jacobi identity:
+\begin{equation}\label{FI-II-4-eq-covariance}
+ \delta_\vartheta(D_\mu\Phi_i)=i[\vartheta,D_\mu\Phi_i].
+\end{equation}
+Thus the displayed transformation has the sign needed by the covariant
+derivative that will appear in the action. A source using
+\(D=\partial+i[A,\cdot]\) prints the opposite sign for its matrix
+connection; its formulas require translation before comparison.
+
+The diagonal subgroup already shows what separation will do. Let
+\(U\) have diagonal entries \(e^{i\theta_1}\) and
+\(e^{i\theta_2}\). Then
+\begin{equation}\label{FI-II-4-eq-roots}
+ UE_{12}U^{-1}=e^{i(\theta_1-\theta_2)}E_{12},\qquad
+ UE_{21}U^{-1}=e^{-i(\theta_1-\theta_2)}E_{21}.
+\end{equation}
+Thus the two off-diagonal components carry opposite relative
+\(U(1)\) charges. For a common phase \(\theta_1=\theta_2\), both charges
+vanish: the central \(U(1)\) acts trivially on adjoints. This does not
+erase the center-of-mass scalar coordinates. Conjugation cannot change a
+matrix trace, and a common physical translation will change that trace.
+
+The product itself gives another useful \(U(2)\) check:
+\begin{equation}\label{FI-II-4-eq-commutator-units}
+ [E_{12},E_{21}]=E_{11}-E_{22},\qquad
+ [E_{11}-E_{22},E_{12}]=2E_{12}.
+\end{equation}
+An interaction of the two opposite endpoint orientations therefore
+returns a diagonal field. Repeating the interaction can produce an
+off-diagonal field again. The three components close under commutators;
+one cannot retain only the diagonal fields when the off-diagonal strings
+are light. The diagonal sum \(E_{11}+E_{22}=\mathbf1_2\), on the other
+hand, commutes with all four matrix units. This finite calculation
+distinguishes the relative algebra from the central direction without
+discarding either field from the original \(U(2)\) multiplet.
+
+The endpoint algebra alone does not derive which open-string states survive
+the type-II projections or why their leading interaction has sixteen
+supercharges. Those are the flat parallel-brane spectrum and low-energy
+premises. Once supplied, the algebra explains why the fields must be
+matrix-valued. It also tells us why a stack cannot be described by \(N\)
+independent copies of Chapter 3. The next step is to determine the terms
+that those matrices inherit from the ten-dimensional field strength.
+
+\section{Reducing the leading ten-dimensional action}
+\label{FI-II-4-reduction}
+
+Which scalar terms are fixed by the leading gauge action? Use mostly-plus
+ten-dimensional signature. Capital indices \(M,N=0,\ldots,9\) split into
+worldvolume indices \(\mu,\nu=0,\ldots,p\) and transverse indices
+\(i,j=p+1,\ldots,9\). The starting bosonic term is
+\begin{equation}\label{FI-II-4-eq-parent}
+ S_{10,\mathrm{bos}}=-\frac{1}{2g_{10}^2}\int d^{10}x\,
+ \operatorname{Tr}_{f}(F_{MN}F^{MN}),
+ \qquad \operatorname{Tr}_{f}(T^aT^b)=\frac{\delta^{ab}}2.
+\end{equation}
+For fields independent of the transverse spectator coordinates, write their
+formal integration volume as \(V_\perp=\int d^{9-p}x\) and define the
+reduced book coupling by \(g^2=g_{10}^2/V_\perp\). Thus integrating the
+displayed parent term gives \(S_{p+1}=\int d^{p+1}x\,\mathcal L_{p+1}\)
+with coefficient \(1/g^2\). This volume is a normalization device for the
+dimensional reduction, not a physical compactification assumption. Since
+\(A_M\) has inverse-length dimension, \([g_{10}^2]=L^6\),
+\([V_\perp]=L^{9-p}\), and \([g^2]=L^{p-3}\). The
+half-trace convention makes the component quadratic term
+\(-F^a_{MN}F^{aMN}/(4g^2)\). We do not identify this coefficient with an
+untranslated coupling printed in a source that uses a different trace or
+connection sign.
+
+Take Hermitian \(A_M\) and define
+\begin{equation}\label{FI-II-4-eq-fieldstrength}
+ D_M=\partial_M-i[A_M,\,\cdot\,],\qquad
+ F_{MN}=\partial_MA_N-\partial_NA_M-i[A_M,A_N].
+\end{equation}
+Reduction means retaining fields independent of each transverse
+coordinate: \(\partial_i=0\). Set \(A_i=\Phi_i\). The mixed component is
+then a covariant derivative, while the transverse component is a
+commutator:
+\begin{equation}\label{FI-II-4-eq-blocks}
+ F_{\mu i}=\partial_\mu\Phi_i-i[A_\mu,\Phi_i]
+       =D_\mu\Phi_i,\qquad
+ F_{ij}=-i[\Phi_i,\Phi_j].
+\end{equation}
+The operation is dimensional reduction of a leading gauge theory. It is
+not a derivation of the D-brane spectrum from a ten-dimensional gauge
+field.
+
+Count both placements of the mixed indices. With repeated transverse
+indices an \emph{ordered} sum, antisymmetry of \(F\) gives
+\begin{equation}\label{FI-II-4-eq-contraction}
+ \operatorname{Tr}_{f}F_{MN}F^{MN}=
+ \operatorname{Tr}_{f}\!\left(F_{\mu\nu}F^{\mu\nu}
+ +2D_\mu\Phi_iD^\mu\Phi_i-[\Phi_i,\Phi_j]^2\right).
+\end{equation}
+The factor 2 is the pair \((\mu,i)\) and \((i,\mu)\). The last minus
+sign follows from \((-i)^2=-1\). In particular it is not permissible to
+replace the ordered \((i,j)\) sum by \(i<j\) without changing its
+coefficient.
+
+For a small matrix test, choose two of the available transverse
+directions, \(r\) and \(s\), and set
+\(\Phi_r=a\sigma_1\), \(\Phi_s=b\sigma_2\), with real constants
+\(a,b\). The Pauli matrices obey \([\sigma_1,\sigma_2]=2i\sigma_3\).
+Only the \((r,s)\) and \((s,r)\) entries of the transverse block are
+nonzero:
+\begin{equation}\label{FI-II-4-eq-two-scalar-block}
+ F_{rs}=-i[\Phi_r,\Phi_s]=2ab\sigma_3,
+ \qquad F_{sr}=-2ab\sigma_3.
+\end{equation}
+Since \(\operatorname{Tr}_{f}\sigma_3^2=2\), each ordered square has
+trace \(8a^2b^2\), and both together contribute
+\begin{equation}\label{FI-II-4-eq-two-scalar-contraction}
+ \operatorname{Tr}_{f}(F_{rs}^2+F_{sr}^2)=16a^2b^2,
+ \qquad \mathcal L_{\rm scalar,static}=-\frac{8a^2b^2}{g^2}.
+\end{equation}
+This explicit pair checks both the ordered factor and the fact that a
+noncommuting static configuration has a negative Lagrangian potential
+term. If one counted \((r,s)\) only once while retaining the
+coefficient in \eqref{FI-II-4-eq-reduced}, the energy would be wrong by
+a factor of two. A diagonal pair has \(F_{rs}=0\), even if its two
+eigenvalue vectors describe separated branes. Thus the energy measures
+failure of matrices to commute, rather than spatial separation itself.
+
+Substitution into the parent density produces three terms with fixed
+relative coefficients:
+\begin{equation}\label{FI-II-4-eq-reduced}
+ \mathcal L_{p+1}=-\frac{1}{2g^2}\operatorname{Tr}_{f}F_{\mu\nu}F^{\mu\nu}
+ -\frac1{g^2}\operatorname{Tr}_{f}D_\mu\Phi_iD^\mu\Phi_i
+ +\frac{1}{2g^2}\operatorname{Tr}_{f}[\Phi_i,\Phi_j]^2.
+\end{equation}
+For a time-dependent single diagonal component, the middle term is
+positive because \(D_0\Phi_iD^0\Phi_i=-\dot\Phi_i^2\). The last
+term is nonpositive as a Lagrangian potential term because a commutator
+of Hermitian matrices is anti-Hermitian. Both signs are needed in the
+vacuum argument below.
+
+The temporal block makes the kinetic sign explicit. In a background
+with \(A_0=0\), take a diagonal scalar
+\(\Phi_i(t)=\operatorname{diag}(u(t),v(t))\). Then
+\begin{equation}\label{FI-II-4-eq-diagonal-time}
+ \operatorname{Tr}_{f}(D_0\Phi_iD^0\Phi_i)
+ =-\dot u^{\,2}-\dot v^{\,2},\qquad
+ \mathcal L_{\rm kin}=\frac{\dot u^{\,2}+\dot v^{\,2}}{g^2}.
+\end{equation}
+Thus the reduced sign gives a positive time kinetic energy before the
+vacuum matrices are diagonalized. Its relative coefficient to the
+vector term is fixed by the two mixed blocks of
+\eqref{FI-II-4-eq-contraction}. Changing the overall trace convention
+would rescale both coefficients; changing only one would break the
+reduction.
+
+The number of scalars is \(9-p\). A D3 stack has six matrices
+\(\Phi_4,\ldots,\Phi_9\); its transverse block contains thirty ordered
+\((i,j)\) terms with \(i\ne j\), or fifteen unordered pairs. More
+explicitly,
+\begin{equation}\label{FI-II-4-eq-p3-count}
+ \sum_{i,j=4}^{9}\operatorname{Tr}[\Phi_i,\Phi_j]^2
+ =2\sum_{4\le i<j\le9}\operatorname{Tr}[\Phi_i,\Phi_j]^2.
+\end{equation}
+At \(p=8\) only \(\Phi_9\) survives, so its sole commutator
+\([\Phi_9,\Phi_9]\) vanishes. At \(p=9\) no transverse scalar is present.
+These small cases are useful checks on any general formula for the
+potential. Figure~\ref{FI-II-4-fig-blocks} records the index split; its
+two off-diagonal blocks explain the coefficient 2 in
+\eqref{FI-II-4-eq-contraction}.
+
+Another normalization check uses a diagonal \(U(2)\) fluctuation. In
+one transverse direction write
+\(\Phi=\operatorname{diag}(\phi_1,\phi_2)\) and define
+\(\phi_{\rm cm}=(\phi_1+\phi_2)/2\),
+\(\delta=\phi_1-\phi_2\). These are simply linear coordinates on the
+same two-dimensional space of diagonal matrices. Their kinetic trace
+splits as
+\begin{equation}\label{FI-II-4-eq-diagonal-kinetic}
+ \operatorname{Tr}_{f}(\partial_\mu\Phi\partial^\mu\Phi)
+ =2\,\partial_\mu\phi_{\rm cm}\partial^\mu\phi_{\rm cm}
+  +\frac12\,\partial_\mu\delta\partial^\mu\delta.
+\end{equation}
+The cross terms cancel when \(\phi_{1,2}=\phi_{\rm cm}\pm\delta/2\)
+are substituted. Both the common and the relative position have kinetic
+energy; the center is not an algebraic redundancy. Multiplying the fields
+by \(\lambda=2\pi\alpha'\) turns their eigenvalues into physical transverse
+coordinates. This explicit split will be useful when the relative
+coordinate enters the off-diagonal mass, while the common coordinate
+does not.
+
+\begin{figure}[htbp]
+\centering
+\input{chapter-III.4/figures/blocks.tex}
+\caption{Index blocks of the antisymmetric ten-dimensional field strength.
+With rows \(\mu,i\) and columns \(\nu,j\), the mixed blocks contain
+\(F_{\mu j}=D_\mu\Phi_j\) and
+\(F_{i\nu}=-D_\nu\Phi_i\), so both contribute to the ordered contraction. The transverse
+block contains \(-i[\Phi_i,\Phi_j]\). The diagram is a counting aid for
+the explicitly derived action.}
+\label{FI-II-4-fig-blocks}
+\end{figure}
+
+Chapter 3's abelian expansion supplies a useful normalization control.
+For \(N=1\), every commutator in \eqref{FI-II-4-eq-reduced} vanishes and
+\(D_\mu\Phi_i=\partial_\mu\Phi_i\). The resulting quadratic scalar
+and Maxwell terms are the single-brane terms in the book field coordinate.
+The endpoint premise and the reduction have different logical roles:
+string theory supplies the matrix multiplet and its leading interaction;
+the displayed algebra fixes the signs and coefficients used below.
+
+The transverse index count also tells us which sector a later D-brane
+construction may use. A D3 stack has six independent scalar directions
+in which eigenvalues can separate. A D8 stack has one such direction but
+no two-scalar commutator potential to restrict it. Both cases have
+worldvolume spatial vector components, so the later quadratic mass
+argument can still use a separation. The D9 case has neither a
+transverse scalar nor the corresponding separation mass. Keeping the
+index domain visible prevents a ten-dimensional parent notation from
+silently assigning geometry to a direction that was never reduced.
+
+\section{Positive energy and classical positions}
+\label{FI-II-4-vacua}
+
+Can two separated branes cost no scalar potential energy? Restrict to
+constant scalar fields, zero worldvolume field strength, and the flat
+noncompact sector just specified. For any Hermitian pair,
+\(C_{ij}=[\Phi_i,\Phi_j]\) obeys \(C_{ij}^\dagger=-C_{ij}\). The
+potential energy from \eqref{FI-II-4-eq-reduced} is therefore
+\begin{equation}\label{FI-II-4-eq-positive}
+ V=-\frac1{2g^2}\sum_{i,j}\operatorname{Tr}_{f}C_{ij}^{2}
+  =\frac1{2g^2}\sum_{i,j}\operatorname{Tr}_{f}(C_{ij}^\dagger C_{ij})
+  \ge0.
+\end{equation}
+For a finite matrix \(C\), \(\operatorname{Tr}C^\dagger C\) is the sum
+of squared absolute values of its entries. Thus zero energy forces
+\(C_{ij}=0\) for every pair, and a commuting tuple conversely has zero
+scalar potential:
+\begin{equation}\label{FI-II-4-eq-flatness}
+ V=0\quad\Longleftrightarrow\quad
+ [\Phi_i,\Phi_j]=0\quad\hbox{for all available }i,j.
+\end{equation}
+This is a statement about classical constant scalar configurations in
+the stated sector. It does not classify gauge backgrounds with Wilson
+lines, fluxes or boundary data.
+
+For two matrices in \(U(2)\), the positivity can be resolved into
+ordinary three-vectors. Write
+\(\Phi_r=a_0\mathbf1_2+\vec a\cdot\vec\sigma\) and
+\(\Phi_s=b_0\mathbf1_2+\vec b\cdot\vec\sigma\), with real vectors
+\(\vec a,\vec b\). The Pauli product gives
+\begin{equation}\label{FI-II-4-eq-pauli-cross}
+ [\Phi_r,\Phi_s]=2i(\vec a\times\vec b)\cdot\vec\sigma,
+ \qquad \operatorname{Tr}_{f}(C_{rs}^\dagger C_{rs})
+       =8|\vec a\times\vec b|^2.
+\end{equation}
+The pair \((s,r)\) contributes the same norm. If these are the only
+nonzero commutators, their energy is
+\begin{equation}\label{FI-II-4-eq-pauli-energy}
+ V=\frac{8}{g^2}|\vec a\times\vec b|^2.
+\end{equation}
+The trace pieces \(a_0,b_0\) disappear from this energy because they
+commute with everything. Zero energy requires the two traceless vectors
+to be parallel or one to vanish. A common unitary basis can then align
+their Pauli directions with \(\sigma_3\), yielding two diagonal
+positions. This \(U(2)\) calculation is a finite example of the general
+diagonalization argument, while making the independence of the trace
+position explicit.
+
+Finite Hermitian commuting matrices can be diagonalized by the same
+unitary transformation. One can see the required step without assuming
+nondegenerate eigenvalues. Diagonalize \(\Phi_{p+1}\); every commuting
+\(\Phi_j\) preserves each of its eigenspaces. Diagonalize the next
+Hermitian matrix separately inside those invariant subspaces. Continue
+through the finite tuple. At each step the previous matrices stay scalar
+on the subspaces being refined. The result is
+\begin{equation}\label{FI-II-4-eq-diagonal}
+ \Phi_i=\operatorname{diag}(\phi_{1i},\ldots,\phi_{Ni}),\qquad
+ \vec\phi_a=(\phi_{a,p+1},\ldots,\phi_{a9})\in\mathbb R^{9-p}.
+\end{equation}
+The proof also explains why an accidental degeneracy causes no missing
+vacuum: it increases the freedom to choose a basis within a common
+eigenspace, while simultaneous diagonalization still exists.
+
+For example, if all \(N\) eigenvalue vectors are different, a unitary
+matrix that preserves every diagonal \(\Phi_i\) may assign a separate
+phase to each common eigenvector. If two of those vectors coincide, any
+\(U(2)\) rotation inside their shared eigenspace preserves the whole
+tuple. More generally, partition the labels by equality of the full
+position vectors, not by equality of one coordinate. A block with
+\(m_a\) equal vectors admits an arbitrary \(U(m_a)\) change of basis.
+This gives the stabilizer stated below and explains why eigenvalue
+crossings are special points of the quotient rather than additional
+independent positions.
+
+The physical transverse position of brane \(a\) is
+\(\vec X_a=\lambda\vec\phi_a\), with \(\lambda=2\pi\alpha'\).
+A permutation matrix exchanges diagonal entries without changing the
+physical gauge orbit. For generic distinct position vectors the residual
+diagonal conjugations form \(U(1)^N\); if \(m_a\) positions coincide at
+each distinct vector, the stabilizer is \(\prod_aU(m_a)\). Hence the
+constant classical scalar vacuum set is
+\begin{equation}\label{FI-II-4-eq-symmetric}
+ \mathcal M_{\mathrm{scalar,cl}}=
+ (\mathbb R^{9-p})^N/S_N=\operatorname{Sym}^N(\mathbb R^{9-p}),
+ \qquad 0\le p\le8.
+\end{equation}
+The expression is an unordered set of position vectors. It is not an
+everywhere free, smooth quotient: coincident vectors have larger
+stabilizers. Nor is \eqref{FI-II-4-eq-symmetric} by itself a theorem
+about a quantum moduli space.
+
+The center matters even though its gauge action is trivial on adjoints.
+Decompose each scalar into a trace coordinate and a traceless part:
+\begin{equation}\label{FI-II-4-eq-center}
+ \Phi_i=\phi_{{\rm cm},i}\mathbf1_N+\widehat\Phi_i,
+ \qquad \phi_{{\rm cm},i}=\frac1N\operatorname{Tr}_{f}\Phi_i,
+ \qquad \operatorname{Tr}_{f}\widehat\Phi_i=0.
+\end{equation}
+Conjugation leaves \(\phi_{{\rm cm},i}\) unchanged. A spacetime
+translation \(X_{ai}\mapsto X_{ai}+c_i\), however, changes it by
+\(c_i/\lambda\). Quotienting by gauge transformations does not quotient
+by physical translations. Consequently the center-of-mass coordinates
+remain in \eqref{FI-II-4-eq-symmetric}. This distinction will also
+separate the relative W mass from the common displacement in the next
+section.
+
+For a concrete \(U(2)\) example with two transverse directions, take
+\begin{equation}\label{FI-II-4-eq-vacuum-example}
+ \Phi_8=\operatorname{diag}(0,3),\qquad
+ \Phi_9=\operatorname{diag}(1,2),\qquad
+ [\Phi_8,\Phi_9]=0.
+\end{equation}
+The two position vectors are \((0,1)\lambda\) and \((3,2)\lambda\).
+Exchanging both vectors is a single gauge permutation. Exchanging only
+the entries of \(\Phi_8\) while leaving \(\Phi_9\) fixed instead changes
+their pairing and generally describes a different configuration. In a
+one-matrix comparison, \(\operatorname{diag}(0,3)\) and
+\(\operatorname{diag}(3,0)\) are conjugate, whereas
+\(\operatorname{diag}(1,2)\) has the same trace but a different
+\(\operatorname{Tr}\Phi^2\):
+\begin{equation}\label{FI-II-4-eq-trace-control}
+ \operatorname{Tr}\operatorname{diag}(0,3)^2=9,\qquad
+ \operatorname{Tr}\operatorname{diag}(1,2)^2=5.
+\end{equation}
+Equal traces alone therefore do not determine a conjugacy class. In the
+two-matrix problem, the paired eigenvalue vectors, rather than two
+independent unordered eigenvalue lists, are the coordinates of the
+quotient. Figure~\ref{FI-II-4-fig-vacua} shows this pairing and the
+single simultaneous permutation.
+
+There is an invariant that tests the pairing directly. For the two
+matrices in \eqref{FI-II-4-eq-vacuum-example}, the original paired
+configuration has \(\operatorname{Tr}_{f}(\Phi_8\Phi_9)=6\). If we
+swap the entries of \(\Phi_8\) alone, leaving \(\Phi_9\) fixed, the
+trace changes to 3:
+\begin{equation}\label{FI-II-4-eq-pairing-invariant}
+ \operatorname{Tr}_{f}\!\left[
+ \operatorname{diag}(0,3)\operatorname{diag}(1,2)\right]=6,
+ \quad
+ \operatorname{Tr}_{f}\!\left[
+ \operatorname{diag}(3,0)\operatorname{diag}(1,2)\right]=3.
+\end{equation}
+The trace of a product is invariant under simultaneous conjugation.
+Therefore no single gauge transformation relates these two ordered
+\emph{pairs}, despite the fact that each individual matrix has the same
+unordered eigenvalues in both descriptions. If instead both matrices
+are swapped together, the trace stays 6 and the two geometric points
+are merely relabeled. This test is useful whenever a later brane
+construction assigns several scalar coordinates to each brane: the
+gauge quotient permutes complete position vectors, not the coordinates
+within them independently.
+
+The example also illustrates the role of degeneracy. If the two
+position vectors become equal, every matrix in the tuple is a scalar
+multiple of \(\mathbf1_2\). Conjugation by the entire \(U(2)\) then
+fixes the tuple. At distinct vectors only diagonal phases in the common
+eigenbasis survive. The change in stabilizer is an algebraic signature
+of coincidence. It does not, on its own, establish a quantum statement
+about the local geometry near that coincidence.
+
+\begin{figure}[htbp]
+\centering
+\input{chapter-III.4/figures/vacua.tex}
+\caption{A commuting \(U(2)\) pair is two points in the physical
+\((X^8,X^9)\) plane. The labels 1 and 2 may be exchanged together by one
+gauge permutation; the two geometric points remain. The average position
+is a physical translation coordinate, not removed by the central gauge
+transformation.}
+\label{FI-II-4-fig-vacua}
+\end{figure}
+
+At \(N=1\) the potential vanishes without a commutativity condition. At
+\(p=8\) one scalar also makes it identically zero for any Hermitian
+matrix, which can then be diagonalized. At \(p=9\) there is no scalar
+vacuum coordinate of this kind. These limits guard against reading a
+transverse-position theorem into a system with no transverse direction.
+The next question is dynamical: when two eigenvalue vectors differ, what
+does the leading action say about a charged vector fluctuation?
+
+\section{Separation and the massive spatial vector}
+\label{FI-II-4-mass}
+
+Take two separated branes with \(1\le p\le8\). A string stretched from
+one to the other has a geometric length. The field-theory candidate for
+its light vector mode is an off-diagonal fluctuation. To compare masses,
+we must normalize that fluctuation's kinetic term as well as its scalar
+coupling. Choose the constant background
+\begin{equation}\label{FI-II-4-eq-background}
+ \overline\Phi_i=\begin{pmatrix}\phi_{1i}&0\\0&\phi_{2i}\end{pmatrix},
+ \quad \Delta\phi_i=\phi_{1i}-\phi_{2i},\quad
+ \Delta X_i=\lambda\Delta\phi_i.
+\end{equation}
+For each transverse direction the adjoint operator acts on a matrix
+unit by
+\begin{equation}\label{FI-II-4-eq-root-action}
+ [\overline\Phi_i,E_{12}]=\Delta\phi_iE_{12},\qquad
+ [\overline\Phi_i,E_{21}]=-\Delta\phi_iE_{21}.
+\end{equation}
+This eigenvalue gives the candidate mass scale, but it alone does not
+identify a propagating degree of freedom or fix its kinetic normalization.
+
+Choose a spatial worldvolume direction \(a\in\{1,\ldots,p\}\) and write
+its off-diagonal fluctuation as
+\(\delta A_a=w_aE_{12}+w_a^*E_{21}\). In a background gauge suitable
+for extracting a physical transverse vector polarization, set
+\(\delta A_0=0\) for this quadratic calculation and suppress the
+Goldstone fluctuation along \(\Delta\vec\phi\). A polarization with
+\(\partial^a w_a=0\) then has an ordinary electric kinetic term. The
+trace of that term is
+\begin{equation}\label{FI-II-4-eq-vector-kinetic}
+ \operatorname{Tr}_{f}(\delta F_{0a}\delta F^{0a})
+ =-2|\dot w_a|^2,\qquad
+ \mathcal L_{\rm kin}=\frac{2}{g^2}|\dot w_a|^2.
+\end{equation}
+The full ordered \(F_{\mu\nu}F^{\mu\nu}\) sum contains both \((0,a)\)
+and \((a,0)\), producing the second equality. At nonzero spatial
+momentum its magnetic partner supplies the usual gradient term. This
+calculation uses an actual worldvolume spatial component; it is why the
+domain starts at \(p=1\).
+
+For a D3 vector this gradient can be displayed rather than inferred.
+Take a wave traveling along \(x^1\) and a polarization in the
+\(x^2\) direction, so \(w_2=w_2(t,x^1)\) and the other spatial
+components vanish in this quadratic mode. Then
+\(\delta F_{12}=\partial_1w_2E_{12}
++\partial_1w_2^*E_{21}\). Both ordered magnetic placements contribute,
+and their trace gives
+\begin{equation}\label{FI-II-4-eq-vector-gradient}
+ \mathcal L_{\rm electric+magnetic}^{(2)}
+ =\frac{2}{g^2}\left(|\partial_0w_2|^2
+                       -|\partial_1w_2|^2\right).
+\end{equation}
+Together with the scalar-background term below, a plane wave
+\(w_2\propto e^{-i\omega t+ikx^1}\) obeys
+\(\omega^2=k^2+|\Delta\vec\phi|^2\). Thus the ratio computed at rest
+is the mass in the relativistic dispersion of an actual D3 spatial
+polarization. The construction also shows exactly where a second
+spatial direction was used for this convenient nonzero-momentum test;
+the rest-frame mass argument itself only needs one.
+
+The scalar covariant derivative in the same background is
+\(D_a\overline\Phi_i=-i[\delta A_a,\overline\Phi_i]\). Its two
+off-diagonal entries have opposite signs, and the trace is positive:
+\begin{equation}\label{FI-II-4-eq-vector-mass-term}
+ \operatorname{Tr}_{f}(D_a\overline\Phi_i)^2
+ =2(\Delta\phi_i)^2|w_a|^2,\qquad
+ \mathcal L_{\rm mass}=-\frac{2}{g^2}
+ \sum_i(\Delta\phi_i)^2|w_a|^2.
+\end{equation}
+The identical prefactors in \eqref{FI-II-4-eq-vector-kinetic} and
+\eqref{FI-II-4-eq-vector-mass-term} are decisive. Their ratio gives
+the physical quadratic mass of this spatial-vector polarization:
+\begin{equation}\label{FI-II-4-eq-w-mass}
+ m_W^2=\sum_i(\Delta\phi_i)^2
+       =\frac{|\Delta\vec X|^2}{(2\pi\alpha')^2}.
+\end{equation}
+
+At zero spatial momentum, the quadratic Lagrangian for that component
+can be read directly from the two traces:
+\begin{equation}\label{FI-II-4-eq-quadratic-w}
+ \mathcal L_w^{(2)}=\frac{2}{g^2}
+ \left(|\dot w_a|^2-|\Delta\vec\phi|^2|w_a|^2\right)
+ +\cdots.
+\end{equation}
+Rescaling \(w_a\) to a canonical real pair multiplies both displayed
+terms by the same factor, leaving \(m_W^2=|\Delta\vec\phi|^2\).
+The ellipsis includes the spatial-gradient and constraint terms of the
+full quadratic action.
+This ratio is more informative than the adjoint eigenvalue alone: it
+checks that the field has a time derivative, and it checks the coefficient
+of the restoring term in the same convention.
+
+The scalar fluctuation in the direction of separation is linked to this
+vector by the gauge transformation. Write an infinitesimal Hermitian
+parameter with \(\vartheta_{12}=t\). At the diagonal background,
+\begin{equation}\label{FI-II-4-eq-goldstone}
+ (\delta_\vartheta\Phi_i)_{12}
+   =i[\vartheta,\overline\Phi_i]_{12}
+   =-i\,\Delta\phi_i\,t.
+\end{equation}
+For \(\Delta\vec\phi\ne0\), its component parallel to
+\(\Delta\vec\phi\) can be shifted by a broken-generator gauge
+transformation. A gauge in which that component is removed exposes the
+massive vector. Scalar components orthogonal to the separation vector
+do not shift under this particular transformation. Their physical
+spectrum requires the remaining scalar quadratic terms and constraints;
+it is not fixed merely by labeling them with the same matrix unit.
+The mass in \eqref{FI-II-4-eq-w-mass} therefore belongs to an isolated
+physical spatial-vector polarization in the stated \(p\)-domain. The
+background centralizer counts unbroken gauge generators; it does not
+replace this quadratic physical-mode calculation.
+
+The same formula appears from the leading stretched open-string ground
+state in the flat supersymmetric setting. With
+\(T_{\rm F1}=1/(2\pi\alpha')\), the energy of a straight string of
+length \(|\Delta\vec X|\) is
+\begin{equation}\label{FI-II-4-eq-string-mass}
+ m_{\rm stretch}=T_{\rm F1}|\Delta\vec X|
+ =\frac{|\Delta\vec X|}{2\pi\alpha'},\qquad
+ m_{\rm stretch}^2=m_W^2.
+\end{equation}
+The match uses the sourced open-string ground-state premise and the
+position coordinate inherited from Chapter 1. It does not mean that the
+Yang--Mills truncation is controlled at arbitrary separation: if the
+stretched mode is above the low-energy window, the equality is a formal
+comparison of its leading mass formula rather than a reason to retain it
+in a low-energy effective theory.
+
+A D3 example fixes all factors. Take \(\alpha'=3/2\) in a common length
+unit and \(|\Delta\vec X|=5\). Then \(\lambda=3\pi\), and
+\begin{equation}\label{FI-II-4-eq-d3-number}
+ |\Delta\vec\phi|=\frac5{3\pi},\qquad
+ m_W^2=\frac{25}{9\pi^2},\qquad
+ \pi^2m_W^2=\frac{25}{9}.
+\end{equation}
+Choose coordinates so that only the ninth transverse scalar differs.
+After removing a common shift, the same example can be written
+\(\overline\Phi_9=\operatorname{diag}(5/(6\pi),-5/(6\pi))\).
+For a spatial component \(w_a\), the trace computations now become
+numbers rather than vector notation:
+\begin{equation}\label{FI-II-4-eq-d3-traces}
+ \mathcal L_w^{(2)}
+ =\frac{2}{g^2}|\dot w_a|^2
+  -\frac{2}{g^2}\frac{25}{9\pi^2}|w_a|^2+\cdots.
+\end{equation}
+The coefficient of \(|w_a|^2\) alone is not \(m_W^2\); the kinetic
+coefficient must be divided out. In this coordinate the broken scalar
+fluctuation is the off-diagonal component of \(\Phi_9\), since
+\eqref{FI-II-4-eq-goldstone} is nonzero only for \(i=9\).
+The other five transverse scalars have different gauge-shift behavior.
+The example thus checks the ratio and identifies exactly which scalar
+is the broken-generator direction without claiming a full scalar
+spectrum.
+
+At rest, a massive spatial vector admits the polarization used in the
+quadratic calculation whenever \(p\ge1\). A D3 has several spatial
+directions, making that choice especially transparent. In one spatial
+dimension the rest-frame component still has a time derivative, but
+there is no separate transverse spatial polarization at nonzero
+momentum. The mass ratio remains the rest-frame quadratic result;
+the constraint analysis organizes the physical mode away from rest.
+
+The D8 limit supplies a useful single-direction control. Its one scalar
+may have a diagonal background
+\(\overline\Phi_9=\operatorname{diag}(d/2,-d/2)\). There is no
+commutator potential involving two different scalar directions, but
+the spatial vector still couples through \(D_a\overline\Phi_9\).
+The same trace ratio gives
+\begin{equation}\label{FI-II-4-eq-d8-control}
+ m_W^2=d^2,\qquad |\Delta X^9|=\lambda|d|.
+\end{equation}
+Thus absence of a scalar commutator potential does not mean that a
+separated stack has no heavy off-diagonal vector. The potential asks
+whether scalar matrices commute; the mass term asks whether a charged
+vector commutes with a chosen scalar background. These are different
+commutators serving different physical questions. In the D9 limit
+there is no \(\overline\Phi_9\) to supply the latter background.
+For distinct eigenvalue vectors the common centralizer of the background
+is \(U(1)^2\), with Lie algebra dimension 2. At coincidence
+\(\Delta\vec\phi=0\), the mass vanishes and the centralizer grows to
+\(U(2)\). Figure~\ref{FI-II-4-fig-mass} makes the two orientations of
+the stretched string and the separation vector explicit.
+
+\begin{figure}[htbp]
+\centering
+\input{chapter-III.4/figures/mass.tex}
+\caption{Two parallel D3-branes separated in a transverse direction.
+The two oriented strings carry \(E_{12}\) and \(E_{21}\). Their length is
+\(|\Delta X|\), while a common displacement \(c\) moves both branes and
+leaves that length and the quadratic mass unchanged. The drawing shows
+the geometry used in the kinetic-to-mass comparison.}
+\label{FI-II-4-fig-mass}
+\end{figure}
+
+Indeed, \(\overline\Phi_i\mapsto\overline\Phi_i+c_i\mathbf1_2/\lambda\)
+changes both positions, but the commutator in
+\eqref{FI-II-4-eq-root-action} and the difference in
+\eqref{FI-II-4-eq-w-mass} stay fixed. This is another way to see why
+discarding the trace position from the vacuum set would confuse a physical
+translation with a gauge identification. The root eigenvalue is relative;
+the center-of-mass position is absolute up to spacetime translation
+symmetry, not gauge equivalence.
+
+The limit \(p=0\) requires a separate warning. Its worldvolume has only
+\(A_0\), with \(F_{00}=0\). In particular,
+\begin{equation}\label{FI-II-4-eq-d0-constraint}
+ \frac{\partial^2\mathcal L}{\partial\dot A_0^2}=0,
+ \qquad A_0\text{ imposes a gauge constraint rather than a Proca equation}.
+\end{equation}
+One can see the constraint in the leading scalar kinetic term. Here
+\(D_0\Phi_i=\dot\Phi_i-i[A_0,\Phi_i]\), so a variation of
+\(A_0\) has no integration by parts in time. Cyclicity of the trace
+instead yields the matrix Gauss condition
+\begin{equation}\label{FI-II-4-eq-gauss}
+ \delta_{A_0}\mathcal L\propto
+ \operatorname{Tr}_{f}\delta A_0
+ \sum_i[\Phi_i,D_0\Phi_i],\qquad
+ \sum_i[\Phi_i,D_0\Phi_i]=0.
+\end{equation}
+An off-diagonal \(A_0\) can appear algebraically when the scalars are
+separated, but an algebraic quadratic coefficient is not a particle
+mass. Solving \eqref{FI-II-4-eq-gauss} and quotienting gauge orbits are
+necessary before counting physical off-diagonal D0 oscillations.
+The algebraic centralizer still changes from \(U(1)^2\) to \(U(2)\)
+when the D0 positions coincide. Its off-diagonal scalar spectrum,
+however, needs the constraint and gauge quotient; the spatial-vector
+derivation cannot be applied to \(A_0\). At \(p=9\) there is no
+transverse \(\Delta\vec X\) and hence no separation problem of this
+kind. These endpoint cases keep a useful mass formula within its actual
+domain. The next section uses D0-branes for a different purpose: a
+static matrix energy in a specified RR background.
+
+\section{A dielectric D0 example and its boundary}
+\label{FI-II-4-dielectric}
+
+Can a background favor matrices that do not commute? The flat-background
+argument in \eqref{FI-II-4-eq-positive} says no for its own potential.
+A constant RR four-form adds a cubic coupling, so that conclusion need
+not survive. We now use a separate leading static D0 example in the
+source's rescaled RR units. Let \(i,j,k=1,2,3\) denote three selected
+transverse directions and take
+\begin{equation}\label{FI-II-4-eq-rr-background}
+ F^{(4)}_{tijk}=-2f\,\epsilon_{ijk},\qquad
+ \epsilon_{123}=+1,\qquad \lambda=2\pi\alpha'.
+\end{equation}
+Here \(f\) is a source-local background parameter. The source uses
+\(T_0=\mu_0\) after its RR potential rescaling. That equality is not a
+redefinition of the book's general RR charge. The flat stack and its
+leading Yang--Mills term remain the starting point; only this example
+adds the specified RR field.
+
+In these units the relevant truncated static potential, relative to the
+commuting configuration, is
+\begin{equation}\label{FI-II-4-eq-myers-potential}
+ \frac{V}{T_0\lambda^2}=
+ -\frac14\sum_{i,j=1}^3\operatorname{Tr}_{f}[\Phi_i,\Phi_j]^2
+ +\frac{2if}{3}\sum_{i,j,k=1}^3
+ \epsilon_{ijk}\operatorname{Tr}_{f}(\Phi_i\Phi_j\Phi_k).
+\end{equation}
+The first term is the positive commutator energy of the leading action;
+the second is the background-induced cubic interaction. The ordered
+indices and the source's RR sign are essential. Nothing in this
+calculation asserts an all-order matrix action or stability against every
+fluctuation.
+
+For \(N=2\), insert the Pauli ansatz \(\Phi_i=q\sigma_i\), where
+\(\sigma_i\sigma_j=\delta_{ij}\mathbf1_2+i\epsilon_{ijk}\sigma_k\)
+and \(\operatorname{Tr}_{f}\mathbf1_2=2\). The commutator and its
+square for unequal indices are
+\begin{equation}\label{FI-II-4-eq-pauli-comm}
+ [\Phi_i,\Phi_j]=2iq^2\epsilon_{ijk}\sigma_k,
+ \qquad \operatorname{Tr}_{f}[\Phi_i,\Phi_j]^2=-8q^4
+ \quad(i\ne j).
+\end{equation}
+There are six ordered unequal pairs, so their sum is
+\begin{equation}\label{FI-II-4-eq-pauli-quartic}
+ \sum_{i,j=1}^3\operatorname{Tr}_{f}[\Phi_i,\Phi_j]^2
+ =6(-8q^4)=-48q^4.
+\end{equation}
+For the cubic, the Pauli product gives
+\(\operatorname{Tr}_{f}(\sigma_i\sigma_j\sigma_k)
+=2i\epsilon_{ijk}\). Six nonzero permutations consequently yield
+\begin{equation}\label{FI-II-4-eq-pauli-cubic}
+ \sum_{i,j,k=1}^3\epsilon_{ijk}
+ \operatorname{Tr}_{f}(\Phi_i\Phi_j\Phi_k)
+ =6(2iq^3)=12iq^3.
+\end{equation}
+Inserting both trace sums produces a one-variable leading potential:
+\begin{equation}\label{FI-II-4-eq-q-potential}
+ \frac{V(q)}{T_0\lambda^2}
+ =-\frac14(-48q^4)+\frac{2if}{3}(12iq^3)
+ =12q^4-8fq^3.
+\end{equation}
+The relative minus sign in the cubic comes from \(i^2=-1\). It is the
+reason the background can lower the energy of a noncommuting ansatz.
+
+Differentiate the actual polynomial rather than inferring a radius from
+the commutator alone:
+\begin{equation}\label{FI-II-4-eq-stationary}
+ \frac{1}{T_0\lambda^2}\frac{dV}{dq}
+ =48q^3-24fq^2=24q^2(2q-f),\qquad
+ q=0\ \text{or}\ q=\frac f2.
+\end{equation}
+At the nonzero branch, when \(f\ne0\), the energy relative to \(q=0\)
+is
+\begin{equation}\label{FI-II-4-eq-energy}
+ \frac{V(f/2)-V(0)}{T_0\lambda^2}
+ =12\frac{f^4}{16}-8f\frac{f^3}{8}
+ =-\frac{f^4}{4}.
+\end{equation}
+For \(f=0\) the two named branches merge at \(q=0\); there is no
+separate nonzero branch. Lower energy within this ansatz is a precise
+leading-order comparison, not a full fluctuation or quantum stability
+theorem.
+
+The one-variable curve gives a slightly sharper statement inside its
+own ansatz. Its second derivative at the nonzero branch is
+\begin{equation}\label{FI-II-4-eq-ansatz-curvature}
+ \left.\frac{1}{T_0\lambda^2}\frac{d^2V}{dq^2}
+ \right|_{q=f/2}
+ =\left.(144q^2-48fq)\right|_{q=f/2}=12f^2.
+\end{equation}
+For \(f\ne0\) the branch is thus a local minimum in the single
+amplitude \(q\) that we varied. If \(f\) changes sign, the stationary
+amplitude \(q=f/2\) changes sign too, while its energy difference
+depends on \(f^4\) and its squared radius on \(f^2\). These are direct
+properties of the displayed polynomial. They do not test matrix
+fluctuations outside the Pauli ansatz, fermionic effects, higher-order
+terms or the global conditions required to realize the background.
+
+To interpret the matrices geometrically, define the source's
+mean-squared radius about a zero center by
+\begin{equation}\label{FI-II-4-eq-radius-definition}
+ R^2=\frac{\lambda^2}{2}\operatorname{Tr}_{f}
+ \sum_{i=1}^3\Phi_i^2.
+\end{equation}
+Since each \(\sigma_i^2=\mathbf1_2\), the trace sum is \(6q^2\), and
+therefore
+\begin{equation}\label{FI-II-4-eq-radius-result}
+ \frac{R^2}{\lambda^2}=3q^2,\qquad
+ \left.\frac{R^2}{\lambda^2}\right|_{q=f/2}=\frac{3f^2}{4}.
+\end{equation}
+This radius is a collective second moment of matrices. It is not
+obtained by assigning three simultaneous eigenvalues to each D0-brane.
+Each Pauli matrix separately has eigenvalues \(\pm1\), but the
+eigenvectors of \(\sigma_1\) do not diagonalize \(\sigma_2\). The
+obstruction is already visible in
+\([\sigma_1,\sigma_2]=2i\sigma_3\). There is therefore no pair of
+ordinary points \((X^1,X^2,X^3)\) whose coordinates are the three
+matrix eigenvalues in the manner of
+\eqref{FI-II-4-eq-diagonal}. The positive quantity in
+\eqref{FI-II-4-eq-radius-result} describes the size of this
+noncommuting ansatz in the source's definition. It does not turn that
+ansatz into the commuting position quotient of the previous section.
+
+This distinction explains the dielectric interpretation. A background
+RR coupling changes which matrix configuration is favored by the
+leading energy. The Pauli matrices respond collectively even though a
+rank-one scalar has no such cubic coupling. The calculation gives a
+scale for that response, while its radius definition and energy
+comparison remain conditional on the chosen background and truncation.
+The zero-center premise matters. Adding \(c_i\mathbf1_2\) leaves
+commutators and the potential invariant but changes the uncentered
+\(\operatorname{Tr}\sum_i\Phi_i^2\). The radius above describes the
+noncommuting part with the center fixed at the origin. More explicitly,
+\begin{equation}\label{FI-II-4-eq-center-shift-radius}
+ \Phi_i\longmapsto\Phi_i+c_i\mathbf1_2
+ \quad\Longrightarrow\quad
+ \frac{\lambda^2}{2}\operatorname{Tr}_{f}
+ \sum_i(\Phi_i+c_i\mathbf1_2)^2
+ =R^2+\lambda^2\sum_i c_i^2.
+\end{equation}
+The cross term vanishes for the Pauli ansatz because each
+\(\operatorname{Tr}\sigma_i=0\). The shifted formula is a relation
+between an uncentered second moment and the radius of the matrix
+configuration about its chosen center. It does not change the stationary
+polynomial. Keeping these two geometric quantities separate prevents a
+free translation from being mistaken for a change in the dielectric
+configuration.
+
+A useful numerical check sets \(f=3\):
+\begin{equation}\label{FI-II-4-eq-dielectric-number}
+ q=\frac32,\qquad
+ \frac{V}{T_0\lambda^2}=-\frac{81}{4},\qquad
+ \frac{R^2}{\lambda^2}=\frac{27}{4}.
+\end{equation}
+At \(N=1\), both the commutator and the antisymmetric cubic trace vanish.
+That limit confirms that the effect is a matrix interaction rather than
+an abelian scalar displacement.
+
+The same conclusion can be checked term by term. For a one-dimensional
+matrix representation, all \(\Phi_i\) are ordinary numbers, so
+\([\Phi_i,\Phi_j]=0\). The cubic summand is symmetric under exchanging
+two factors, while \(\epsilon_{ijk}\) changes sign. Its complete
+ordered sum therefore cancels. At \(N=2\), by contrast, the Pauli
+matrices distinguish the order of the three factors, and the six terms
+in \eqref{FI-II-4-eq-pauli-cubic} add with the same sign. This is the
+precise matrix feature the RR coupling uses.
+
+The calculation ends where the source's control ends. Higher-order
+commutator corrections occur beyond a universal symmetrized-trace
+Born--Infeld prescription. The truncated polynomial cannot certify an
+exact radius, a full stability spectrum, a general curved-background
+solution or a global RR completion. It does exhibit a concrete mechanism:
+the RR cubic term competes with the positive quartic energy and gives a
+nonzero stationary matrix configuration at the displayed order. That
+mechanism will reappear when later chapters discuss matrix and brane-probe
+constructions, but the present result remains this finite D0 example.
+
+\section{Exercises}
+\label{FI-II-4-exercises}
+
+The first four tasks have exact submitted answers in the chapter companion.
+Show the intermediate field-theory or matrix steps on paper. The final task
+is a written interpretation exercise.
+
+\begin{enumerate}
+\item \textbf{E1, ordered reduction.} Starting with
+\(\mathcal L=-\operatorname{Tr}_{f}F_{MN}F^{MN}/(2g^2)\) and
+\(F_{ij}=-i[\Phi_i,\Phi_j]\), split the ordered contraction.
+After factoring \(1/g^2\), submit the coefficients of
+\(\operatorname{Tr}_{f}F_{\mu\nu}^2\),
+\(\operatorname{Tr}_{f}(D_\mu\Phi_i)^2\), and
+\(\operatorname{Tr}_{f}[\Phi_i,\Phi_j]^2\). Explain the mixed-index
+factor and the Hermitian commutator sign.
+
+\item \textbf{E2, conjugacy and positions.} For one Hermitian \(U(2)\)
+scalar take \(A=\operatorname{diag}(0,3)\),
+\(A_{\rm swap}=\operatorname{diag}(3,0)\), and
+\(B=\operatorname{diag}(1,2)\). All three have trace 3. Submit
+\(\operatorname{Tr}A^2\), \(\operatorname{Tr}B^2\), and whether each of
+\(A_{\rm swap}\) and \(B\) is separately conjugate to \(A\). Explain
+why this one-matrix test does not allow independent permutations of
+different matrices in a commuting tuple.
+
+\item \textbf{E3, separated D3-branes.} Two parallel D3-branes have
+\(|\Delta X|=5\) and \(\alpha'=3/2\), with
+\(X=2\pi\alpha'\Phi\). Starting from the temporal kinetic and scalar
+covariant-derivative terms of a spatial off-diagonal vector, compute
+\(\pi^2m_W^2\) and the dimension of the unbroken \(U(1)^2\) Lie
+algebra. Explain why this formal nonunit-\(\alpha'\) mass comparison
+alone is not a controlled low-energy window at arbitrary separation,
+and why it supplies no propagating mass for D0 \(A_0\).
+
+\item \textbf{E4, the RR Pauli ansatz.} In the leading D0 setup
+\(F^{(4)}_{tijk}=-2f\epsilon_{ijk}\), set \(f=3\) and
+\(\Phi_i=q\sigma_i\). Compute the ordered quartic and cubic traces,
+then submit the nonzero stationary \(q\), the relative
+\(V/(T_0\lambda^2)\), and \(R^2/\lambda^2\) using the zero-center
+radius in \eqref{FI-II-4-eq-radius-definition}.
+
+\item \textbf{E5, written interpretation.} A proposed argument says
+that the symmetrized-trace nonabelian Born--Infeld action is exact at
+every order because its leading scalar potential agrees with Yang--Mills.
+Locate the logical gap using the higher-order discussion in Myers, physical
+PDF p.~25. State which leading-order calculation in this chapter survives
+and which all-order conclusion does not follow.
+\end{enumerate}
+
+\begin{keybox}{Take-home message}
+Ordered endpoints produce matrix multiplication and a leading \(U(N)\)
+worldvolume multiplet. Reduction of the half-trace ten-dimensional action
+fixes the scalar kinetic term and positive commutator energy. Its constant
+flat classical vacua are unordered physical positions, including their
+center of mass. For separated D3-branes the ratio of a spatial vector's
+mass and kinetic coefficients equals the squared stretched-string mass;
+the D0 gauge field instead enforces a constraint. In a specified RR
+background, a cubic term admits a noncommuting D0 stationary ansatz at
+leading order. A reader should now be able to multiply endpoint matrices,
+reduce the ordered field-strength contraction, identify the classical
+position quotient, calculate a D3 W mass, and evaluate the Pauli ansatz.
+\end{keybox}
+
+\section*{Status and sources}
+\addcontentsline{toc}{section}{Status and sources}
+\markboth{Status and sources}{Status and sources}
+
+Section~\ref{FI-II-4-endpoints} takes the coincident-stack spectrum as a cited physical premise from
+\textcite[physical PDF p.~3]{FI_II_04_Myers1999Dielectric} and
+\textcite[physical PDF pp.~198--199]{FI_II_04_Tong2009String}. The
+sixteen-supercharge leading multiplet is a cited physical premise from
+\textcite[physical PDF pp.~202--203]{FI_II_04_Tong2009String}. Ordered endpoint
+multiplication and relative charges are \ec{MATH} in the stated tension, gauge-group and endpoint conventions.
+
+Section~\ref{FI-II-4-reduction} takes the leading matrix action from
+\textcite[physical PDF p.~199, eq.~(7.39)]{FI_II_04_Tong2009String} and
+\textcite[physical PDF p.~8, eq.~(24)]{FI_II_04_Myers1999Dielectric} (cited physical input).
+The Hermitian block split, ordered coefficients, and
+rank-one/D8/D9 controls are \ec{MATH}. The book has
+\(D=\partial-i[A,\cdot]\),
+\(-\operatorname{Tr}_{f}F^2/(2g^2)\), and
+\(\lambda^2\tau_p=2/g^2\). The source worldvolume connection obeys
+\(A_{\rm source}=-A_{\rm book}\); the declared physical scalar
+dictionary \(X=\lambda\Phi\) stays fixed. No disk-amplitude proof is supplied.
+
+Section~\ref{FI-II-4-vacua} uses
+\textcite[physical PDF p.~19, eqs.~(61)--(64)]{FI_II_04_Myers1999Dielectric}
+and \textcite[physical PDF pp.~200--201,
+eqs.~(7.40)--(7.42)]{FI_II_04_Tong2009String} (cited physical input). Positive energy,
+finite Hermitian diagonalization and the Weyl action, and the
+classical flat noncompact zero-field scalar quotient are
+\ec{MATH}, as are center preservation, degeneracy stabilizers and the special-rank and dimension checks.
+No quantum, Wilson-line or flux classification follows.
+
+Section~\ref{FI-II-4-mass} uses the position dictionary in
+\textcite[physical PDF p.~200, eq.~(7.42)]{FI_II_04_Tong2009String} and the
+separated-brane mass frame in
+\textcite[physical PDF p.~201, eq.~(7.43)]{FI_II_04_Tong2009String} (cited physical input). The D3 spatial-vector
+kinetic/mass ratio, centralizer change, D0 velocity-Hessian
+obstruction, and p9 control are \ec{MATH}. The
+stretched-string equality is a scoped (cited physical input) match; arbitrary
+separation does not establish effective-field-theory control or a D0
+vector-particle spectrum.
+
+Section~\ref{FI-II-4-dielectric} uses the specified RR field and
+leading potential in \textcite[physical PDF pp.~20--22,
+eqs.~(65)--(79)]{FI_II_04_Myers1999Dielectric} (cited physical input). Pauli traces and the
+stationary branch, zero-center radius, and rank-one limit are \ec{MATH} within that truncation. Myers' RR units have
+\(T_0=\mu_0\), with \(C_{\rm source}=g_sC_{\rm book}\) and
+\(T_{\rm source}=\mu_{\rm source}=\mu_{\rm book}/g_s\); its \(f\)
+remains source-local. The higher-order limitation is
+\textcite[physical PDF p.~25]{FI_II_04_Myers1999Dielectric} (cited physical input). The quadratic approximation
+does not establish exact nonabelian DBI, a quantum vacuum theorem, disk
+proof or a matrix-theory definition.
+
+The cited physical inputs in this apparatus retain their stated source and
+regime and are cited physical inputs. The
+mathematical checks do not establish those physical premises.
+
+\printbibliography[heading=subbibliography]

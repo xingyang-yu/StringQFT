@@ -1,0 +1,797 @@
+\chapter{Closed B-model and Kodaira--Spencer theory}
+\label{chap:xii6}
+
+A closed B-string can change the complex structure of its target. This statement
+has a direct field-theory meaning. A marginal state specifies a first-order
+change in the antiholomorphic derivative; consistency of the changed derivative
+then supplies a nonlinear equation for a target-space field. The field takes
+values in the holomorphic tangent bundle, so its interaction involves the
+commutator of vector fields. The matrix commutator of the open B-model is
+replaced by a geometric operation.
+
+We shall construct the relative classical Kodaira--Spencer functional on a
+smooth compact K\"ahler Calabi--Yau threefold $X$, with a chosen nowhere-zero
+holomorphic volume form $\Om$. Its dynamical field is an exact deformation
+relative to a fixed harmonic background. This separation is the central
+physical point. On a small family of complex tori, the field equation vanishes
+identically while the background response is a nonzero cubic. The cubic
+therefore measures an interaction without obstructing the moduli.
+
+The reader needs the B-twist and its Dolbeault state space from V.1, the
+residual-state projector from XVIII.1, and the Hodge-frame conventions of V.5.
+We recall each ingredient when it enters. Compact K\"ahler Hodge theory and the
+$\partial\bp$ lemma are mathematical inputs. The worldsheet measure, sewing
+and regulated loop comparison are additional physical inputs; we distinguish
+them from the classical calculation. The chapter ends by explaining the
+one-loop determinant and the nodal origin of the holomorphic anomaly.
+
+\section{A closed-string state changes holomorphicity}
+\label{sec:xii6graph}
+
+The geometric B-model state space consists of Dolbeault polyvectors. A
+polyvector has an antiholomorphic form slot and a holomorphic vector slot,
+\begin{equation}
+ \PV^{p,q}(X)=\Omega^{0,q}(X,\wedge^p T^{1,0}X),\qquad
+ H_Q\simeq\bigoplus_{p,q}H^{0,q}(X,\wedge^pT^{1,0}X).
+\end{equation}
+Here the identification with physical topological states uses the ordinary
+zero-center B-twist and its quantum R-symmetry conditions. In particular a
+marginal complex-structure state lies in $H^{0,1}(X,T^{1,0}X)$. A representative
+is a Beltrami differential. In a holomorphic volume chart we write
+\begin{equation}
+ \Om=dz^1\wedge dz^2\wedge dz^3,\qquad
+ e_a=d\bar z^a,\quad v_i=\partial_i,\quad
+ \mu=\mu_a{}^i e_a\otimes v_i.
+\end{equation}
+The local question is operational: which functions should count as
+holomorphic after switching on $\mu$? Replace the old antiholomorphic tangent
+space by its graph under $\mu$. Its basis and its action on functions are
+\begin{equation}
+ E_a=\partial_{\bar a}+\mu_a{}^i\partial_i,\qquad
+ D_\mu f=\bp f+\mu_a{}^i e_a\partial_i f.
+\end{equation}
+A new holomorphic function is annihilated by all $E_a$. Figure~\ref{fig:xii6graph}
+shows this graph in a complexified tangent space. It is a picture of tangent
+subspaces, rather than a worldsheet embedded in $X$.
+
+Commuting two graph derivatives gives the obstruction to a common local
+holomorphic coordinate system. The terms containing two derivatives of $f$
+cancel because those derivatives are symmetric while $e_a\wedge e_b$ is
+antisymmetric. Thus
+\begin{equation}
+ D_\mu^2 f=\sum_{a<b}\left(
+ \partial_{\bar a}\mu_b{}^i-\partial_{\bar b}\mu_a{}^i
+ +\mu_a{}^j\partial_j\mu_b{}^i-\mu_b{}^j\partial_j\mu_a{}^i
+ \right)e_a\wedge e_b\,\partial_i f.
+\end{equation}
+We define the bracket by these ordinary vector commutators and form wedges.
+For two degree-one fields its components are
+\begin{equation}
+ [\mu,\nu]_{ab}{}^i=
+ \mu_a{}^j\partial_j\nu_b{}^i-\mu_b{}^j\partial_j\nu_a{}^i
+ +\nu_a{}^j\partial_j\mu_b{}^i-\nu_b{}^j\partial_j\mu_a{}^i.
+\end{equation}
+Consequently the integrability condition is the Maurer--Cartan equation,
+\begin{equation}\label{eq:xii6MC}
+ F_\mu\equiv\bp\mu+\frac12[\mu,\mu]=0.
+\end{equation}
+Integrability must be accompanied by transversality to the conjugate graph.
+That condition ensures that the two graphs split the complexified real tangent
+space. A sufficiently small smooth Beltrami differential satisfies it; the
+formal equation alone does not impose it.
+
+The simplest example already distinguishes integrability from transversality.
+On a complex torus with $z=x+iy$ and real periods $2\pi$, take a constant $u$.
+Then
+\begin{equation}
+ E=\partial_{\bar z}+u\partial_z,\qquad
+ \zeta=z-u\bar z,\qquad E\zeta=0.
+\end{equation}
+If $u=s+it$, the real transformation and its determinant are
+\begin{equation}
+ \begin{pmatrix}\Re\zeta\\\Im\zeta\end{pmatrix}
+ =\begin{pmatrix}1-s&-t\\-t&1+s\end{pmatrix}
+ \begin{pmatrix}x\\y\end{pmatrix},\qquad
+ \det=1-|u|^2.
+\end{equation}
+For $|u|<1$ this gives an actual nearby complex torus. The differential
+$d\zeta=dz-u\,d\bar z$ is periodic, while $\zeta$ changes by a lattice vector
+under a period of $x$ or $y$. A coordinate on the covering space need not be a
+single-valued function on the quotient.
+
+Linearizing \eqref{eq:xii6MC} at the origin and allowing infinitesimal
+coordinate changes gives
+\begin{equation}
+ \bp\mu_1=0,\qquad \mu_1\sim\mu_1+\bp\epsilon,\qquad
+ [\mu_1]\in H^{0,1}(X,T^{1,0}X).
+\end{equation}
+At finite $\mu$, the infinitesimal transformation
+$\delta\mu=\bp\epsilon+[\mu,\epsilon]$ gives
+$\delta F_\mu=[F_\mu,\epsilon]$ by the derivation property and Jacobi
+identity. This is covariance of the integrability equation. The action we
+construct below uses a smaller field domain, and its allowed parameters must
+preserve that domain. Keeping these two statements separate will prevent us
+from varying the wrong fields.
+
+\input{figures/F1.tex}
+
+\section{Residual states and the constrained propagator}
+\label{sec:xii6hodge}
+
+A propagator solves a differential equation after removing its zero modes.
+The closed B-model adds a volume-form constraint to this familiar statement.
+Contract the holomorphic vector slot with $\Om$ using the explicit map
+\begin{equation}
+ J(e_I\otimes v_{j_1}\wedge\cdots\wedge v_{j_p})
+ =\bigl(\iota_{j_p}\cdots\iota_{j_1}\Om\bigr)\wedge e_I,
+ \qquad J\colon\PV^{p,q}\longrightarrow\Omega^{3-p,q}.
+\end{equation}
+Holomorphic differential forms occur first. All resulting form products use
+ordinary total-degree exterior signs. For example
+\begin{equation}
+ J(v_1)=dz^2\wedge dz^3,\quad
+ J(v_2)=-dz^1\wedge dz^3,\quad
+ J(v_3)=dz^1\wedge dz^2.
+\end{equation}
+The product of two polyvectors wedges their antiholomorphic and vector slots
+separately, without an additional shifted sign. These conventions fix the
+sign of the interaction rather than leaving it implicit in a prime symbol.
+The geometric antighost constraint is volume preservation,
+\begin{equation}
+ \partial J\mu=0
+ \quad\Longleftrightarrow\quad
+ \sum_i\partial_i\mu_a{}^i=0.
+\end{equation}
+The worldsheet identification of BRST with $\bp$ and of the additional
+constraint with $\partial$ on contracted forms is a physical input from the
+B-model. The Hodge consequences can then be calculated directly.
+
+Choose a compatible Ricci-flat K\"ahler metric and define the positive
+Laplacian and its Green operator by
+\begin{equation}
+ L_\partial=\partial\partial^\dagger+\partial^\dagger\partial,
+ \qquad G_\partial L_\partial=L_\partial G_\partial=1-P,
+ \qquad h_\partial=\partial^\dagger G_\partial.
+\end{equation}
+Here $P$ projects to harmonic forms and $G_\partial$ vanishes on that space.
+Commutation with $\partial$ gives
+\begin{equation}\label{eq:xii6homotopy}
+ \partial h_\partial+h_\partial\partial=1-P,\qquad h_\partial P=0.
+\end{equation}
+On the constrained space $\ker\partial$, Hodge theory has the particularly
+useful splitting
+\begin{equation}
+ \ker\partial=\mathcal H_\partial\oplus\im\partial,\qquad
+ \mu=x+a,\quad Jx\in\mathcal H_\partial^{2,1},\quad
+ a'=Ja\in\im\partial.
+\end{equation}
+The full form space also has an $\im\partial^\dagger$ summand. It is absent
+in this equation because we have already restricted to $\ker\partial$.
+Figure~\ref{fig:xii6hodge} keeps that domain visible. We hold $x$ fixed and
+propagate only $a$. These nonharmonic target-space modes are eigenmodes of a
+geometric Laplacian, not massive string oscillators.
+
+The inverse and its failure on zero modes can be seen without a spectral
+approximation. On the flat torus write a Fourier wave as
+\begin{equation}
+ w_{m,n}=e^{i(m\cdot x+n\cdot y)},\quad
+ \partial_j=\tfrac12(\partial_{x_j}-i\partial_{y_j}),\quad
+ \partial_{\bar j}=\tfrac12(\partial_{x_j}+i\partial_{y_j}).
+\end{equation}
+Both integer vectors matter. Direct differentiation gives
+\begin{equation}
+ \partial w_{m,n}=w_{m,n}\alpha,\quad
+ \bp w_{m,n}=w_{m,n}\beta,\qquad
+ \alpha_j=\frac{im_j+n_j}{2},\quad
+ \beta_j=\frac{im_j-n_j}{2}.
+\end{equation}
+With an orthonormal exterior basis, set $h_\alpha=\iota_{\bar\alpha}/|\alpha|^2$
+for a nonzero mode. The contraction rule for a one-form $\alpha$ is
+\begin{equation}
+ \iota_{\bar\alpha}(\alpha\wedge\eta)
+ =|\alpha|^2\eta-\alpha\wedge\iota_{\bar\alpha}\eta,
+ \qquad
+ (\alpha\wedge)h_\alpha+h_\alpha(\alpha\wedge)=1.
+\end{equation}
+For instance $m=(1,0,0)$ and $n=(1,0,0)$ give
+$\alpha_1=(1+i)/2$, $\beta_1=(-1+i)/2$, and $|\alpha|^2=1/2$.
+The two symbols have the same norm but different coefficients, so replacing
+one by the other before differentiation loses information.
+
+Define the homotopy to vanish at $(m,n)=0$. The preceding exterior identity
+then holds on every nonzero integer mode and yields
+\begin{equation}
+ \{\partial,h\}=1-P_0
+\end{equation}
+on all smooth periodic forms. Smooth Fourier coefficients decrease faster
+than any power; the multiplier $h$ is of order $|m,n|^{-1}$, so the resulting
+series remains smooth. This is an all-mode argument. At zero mode, averaging
+any periodic derivative gives zero,
+\begin{equation}
+ \left\langle\partial_j f\right\rangle=0,\qquad
+ \partial\eta=c\ne0\text{ constant}\quad\Longrightarrow\quad 0=c,
+\end{equation}
+which rules out a global inverse on constants. The harmonic background cannot
+be fed into the propagator.
+
+Our normalization is $L_{\bp}=\{\bp,\bp^\dagger\}=L_\partial$ on K\"ahler
+forms. A source convention $\Delta=2L_{\bp}$ gives an anticommutator of
+$\partial$ with $\partial^\dagger/\Delta$ equal to $(1-P)/2$. It cannot
+simultaneously give $1-P$ under that literal normalization. We use
+\eqref{eq:xii6homotopy} with its explicitly defined $L$ throughout.
+
+\input{figures/F2.tex}
+
+\section{The cubic action and its allowed variations}
+\label{sec:xii6action}
+
+We now seek a functional whose Euler equation is integrability. The
+volume-preserving constraint makes the bracket a $\partial$ derivative. This
+is why a cubic pairing can produce the nonlinear term of
+\eqref{eq:xii6MC}. Let $B=J(\mu\mu)$. In a volume chart, differentiating its
+coefficients produces two kinds of terms: divergences of each vector and
+crossed derivatives between the two vectors. The divergences vanish when
+$\partial J\mu=0$. The crossed terms give
+\begin{equation}\label{eq:xii6tian}
+ J[\mu,\nu]=-\partial J(\mu\nu),\qquad
+ \partial J\mu=\partial J\nu=0.
+\end{equation}
+For example the coefficient of $dz^k\wedge e_a\wedge e_b$ in $B$, with
+$a<b$, is $2\epsilon_{ijk}\mu_a{}^i\mu_b{}^j$. Applying $\partial$ to
+this expression and contracting the two epsilon tensors reproduces the
+bracket above with a minus sign. We can display the general calculation before testing its sign. Define
+$\operatorname{div}V$ by $\mathcal L_V\Om=(\operatorname{div}V)\Om$,
+where $V$ is a holomorphic-type vector field with smooth coefficients and
+$\mathcal L_V=\partial\iota_V+\iota_V\partial$ in this calculation.
+Cartan's contraction commutator gives
+\begin{align}
+ \partial(\iota_W\iota_V\Om)
+ &=\mathcal L_W\iota_V\Om-\iota_W\partial\iota_V\Om\\
+ &=-\iota_{[V,W]}\Om
+ +(\operatorname{div}W)\iota_V\Om
+ -(\operatorname{div}V)\iota_W\Om.
+\end{align}
+Set $V=\mu_a$ and $W=\nu_b$, multiply by $e_a\wedge e_b$, and
+antisymmetrize in $a,b$. The last two terms vanish separately when the
+fields preserve $\Om$; the first is exactly the negative vector bracket
+in \eqref{eq:xii6tian}. The same calculation with $W=\epsilon$ will give
+the mixed identity below. Thus the constraint removes explicit divergence
+terms rather than changing the definition of the bracket. A small nonzero
+example now fixes the contraction sign concretely.
+
+Take a local polynomial field, which is not periodic on the torus,
+\begin{equation}
+ \mu=z^3e_1\otimes v_2+z^2e_2\otimes v_3.
+\end{equation}
+Its divergence vanishes, and direct vector differentiation gives
+\begin{equation}
+ \frac12[\mu,\mu]=(z^3v_3-z^2v_2)e_1\wedge e_2,\qquad
+ B=2z^2z^3 dz^1\wedge e_1\wedge e_2.
+\end{equation}
+Consequently
+\begin{equation}
+ \partial B=-2(z^3dz^1\wedge dz^2+z^2dz^1\wedge dz^3)
+ \wedge e_1\wedge e_2=-J[\mu,\mu].
+\end{equation}
+This is the Tian identity in our contraction and product conventions. A source
+prime notation with the opposite printed sign must be translated together
+with its product and inverse conventions. It cannot be substituted for $J$
+term by term.
+
+Since $a'$ is exact, write $a'=\partial\phi$, where $\phi$ is a smooth
+global $(1,1)$ form. For fixed $x$ and symbolic $\kappa_{\rm KS}\ne0$, define
+\begin{equation}\label{eq:xii6primitive}
+ I[\phi;x]\equiv\frac{S_{\rm KS}}{\kappa_{\rm KS}}
+ =-\frac12\int_X\partial\phi\wedge\bp\phi
+ +\frac16\int_X J(\mu\mu)\wedge J\mu,\qquad \mu=x+a.
+\end{equation}
+The coefficients are fixed by the variation. The primitive $\phi$ is not a
+new physical field with a separately imposed gauge condition. Every smooth
+$\delta\phi$ is permitted when deriving the Euler equation.
+
+We display both kinetic variations because their total-degree signs are
+load-bearing. Compactness removes boundary terms. Since $\phi$ and
+$\delta\phi$ have degree two,
+\begin{align}
+ \int_X\partial\delta\phi\wedge\bp\phi
+ &=-\int_X\delta\phi\wedge\partial\bp\phi
+ =\int_X\delta\phi\wedge\bp\partial\phi,\\
+ \int_X\partial\phi\wedge\bp\delta\phi
+ &=-\int_X\bp\delta\phi\wedge\partial\phi
+ =\int_X\delta\phi\wedge\bp\partial\phi.
+\end{align}
+In the second line exchanging the two degree-three forms supplies the first
+minus sign; integration by parts supplies the second. Both original integrals
+therefore equal $\int\delta\phi\wedge\bp\partial\phi$, and
+\begin{equation}
+ \delta I_2=-\int_X\delta\phi\wedge\bp a'.
+\end{equation}
+The trilinear pairing $T(\mu,\nu,\rho)=\int J(\mu\nu)\wedge J\rho$ is
+symmetric on these bosonic degree-one fields. In components it has one
+holomorphic and one antiholomorphic epsilon tensor; exchanging two slots
+reverses both tensors. Its three variations are thus equal, giving
+\begin{equation}
+ \delta I_3=\frac12\int_X B\wedge\partial\delta\phi
+ =\frac12\int_X\delta\phi\wedge\partial B.
+\end{equation}
+Combining the two terms with \eqref{eq:xii6tian} yields
+\begin{equation}\label{eq:xii6variation}
+ \delta I=\int_X\delta\phi\wedge
+ \left(-\bp a'+\frac12\partial B\right)
+ =-\int_X\delta\phi\wedge JF_\mu.
+\end{equation}
+The harmonic background is $\bp$-closed. Arbitrary $(1,1)$ variations pair
+nondegenerately with the $(2,2)$ form $JF_\mu$, so stationarity gives precisely
+$F_\mu=0$. Restricting $\delta\phi$ by a propagator gauge before this step
+would change the variational problem.
+
+There is no dependence on an arbitrary choice of primitive. If
+$\phi\mapsto\phi+\chi$ with $\partial\chi=0$, the cubic is unchanged and
+the kinetic change contains
+\begin{equation}
+ \int_X\partial\phi\wedge\bp\chi
+ =-\int_X\phi\wedge\partial\bp\chi=0.
+\end{equation}
+Also $\bp a'=-\partial\bp\phi$ is $\partial$-exact, so
+$h_\partial\bp a'$ is a primitive of $\bp a'$. It differs from
+$-\bp\phi$ by a $\partial$-closed form. Pairing that difference with
+$a'=\partial\phi$ integrates to zero. We may therefore rewrite the same
+relative functional as
+\begin{equation}
+ I[a;x]=\frac12\int_X a'\wedge h_\partial\bp a'
+ +\frac16\int_XJ(\mu\mu)\wedge J\mu.
+\end{equation}
+This construction fixes its own classical signs. It does not identify every
+scalar term with every printed source-prime convention or fix an absolute
+physical coupling.
+
+The constrained domain also determines which coordinate variations are
+allowed. For an $\Om$-preserving parameter, $\partial J\epsilon=0$, take
+$V=\mu_a$ and $W=\epsilon$ in the Cartan calculation. Multiplication by
+$e_a$ gives the mixed identity and the induced field variation,
+\begin{equation}
+ J[\mu,\epsilon]=-\partial J(\mu\epsilon),\qquad
+ J\delta\mu=\bp J\epsilon-\partial J(\mu\epsilon).
+\end{equation}
+The first term is $\bp$-exact and $\partial$-closed. The compact K\"ahler
+$\partial\bp$ lemma makes it $\partial$-exact; the second term already is.
+Hence $J\delta\mu\in\im\partial$ and the harmonic $x$ stays fixed.
+An unrestricted parameter need not work. At $\mu=0$ the periodic parameter
+$\epsilon=e^{ix_1}v_1$ gives
+\begin{equation}
+ \delta\mu=\frac{i}{2}e^{ix_1}e_1v_1,\qquad
+ \partial_1\delta\mu_1{}^1=-\frac14e^{ix_1}\ne0.
+\end{equation}
+It violates volume preservation. Equation covariance alone therefore does not
+establish a symmetry of this constrained action domain.
+
+The Hodge inverse also organizes perturbative solutions. For a harmonic first
+order field $x$, the quadratic equation reads
+\begin{equation}
+ \bp a_2'=\frac12\partial J(xx),\qquad
+ a_2'=\frac12\bp^\dagger G_{\bp}\partial J(xx).
+\end{equation}
+The $\partial\bp$ lemma makes the source $\bp$-exact, so it has no harmonic
+component; the homotopy identity then verifies the solution. Jacobi organizes
+higher formal orders. General analytic convergence requires the imported
+complex-deformation theorem rather than this quadratic calculation.
+
+A nonharmonic example makes the correction visible. Put $w_j=e^{ix_j}$ and
+\begin{equation}
+ \mu_1=\frac{iu}{2}w_1e_1v_2+\frac{iv}{2}w_2e_2v_3
+ =\bp(uw_1v_2+vw_2v_3).
+\end{equation}
+Thus $\mu_1$ is a pure-gauge linear direction, not a harmonic modulus.
+Its vector derivative produces a nonzero source,
+\begin{equation}
+ \frac12[\mu_1,\mu_1]=-
+ \frac{iuv}{8}w_1w_2e_1\wedge e_2v_3.
+\end{equation}
+An ansatz proportional to $(-e_1+e_2)v_3$ gives
+\begin{align}
+ \mu_2&=\frac{uv}{8}w_1w_2(-e_1+e_2)v_3,\\
+ \bp\mu_2&=\frac{iuv}{8}w_1w_2e_1\wedge e_2v_3,
+ \qquad \bp\mu_2+\tfrac12[\mu_1,\mu_1]=0.
+\end{align}
+The coefficient is independent of $z^3$, so the divergence vanishes.
+Contracting the antiholomorphic symbol $(i/2,i/2,0)$ with $(-1,1,0)$
+shows flat $\bp^\dagger$-coclosedness. Figure~\ref{fig:xii6recursion}
+shows this second-order calculation. It establishes neither a nonzero
+harmonic obstruction nor an all-order solution for this chosen ansatz.
+
+\input{figures/F3.tex}
+
+\section{A nonzero cubic on an unobstructed torus family}
+\label{sec:xii6torus}
+
+A cubic action often makes a student expect a quadratic obstruction equation
+for every coordinate appearing in it. Here that inference would confuse the
+fixed background with the dynamical field. Let
+\begin{equation}
+ x=u e_1v_1+v e_2v_2+r e_3v_3,\qquad a=0
+\end{equation}
+on the flat complex three-torus. All coefficients are constant, so
+\begin{equation}
+ \bp x=0,\qquad [x,x]=0,\qquad F_x=0.
+\end{equation}
+For $|u|,|v|,|r|<1$, the three coordinate transformations from the first
+section have nonzero real determinants. Their product is
+\begin{equation}
+ \det_{\mathbb R}\frac{\partial\zeta}{\partial z}
+ =(1-|u|^2)(1-|v|^2)(1-|r|^2)>0.
+\end{equation}
+Here the notation denotes the full real-linear transformation, including its
+$\bar z$ dependence. The transformed lattice supplies a genuine nearby complex
+torus. Thus this is an actual small family, beyond a formal solution of MC.
+
+To evaluate the action we must retain both wedge slots. Their signs combine
+to make the bosonic products commute. The square and its contraction are
+\begin{align}
+ xx&=2uv\,e_{12}v_{12}+2ur\,e_{13}v_{13}+2vr\,e_{23}v_{23},\\
+ J(xx)&=2uv\,dz^3\wedge e_{12}
+       -2ur\,dz^2\wedge e_{13}
+       +2vr\,dz^1\wedge e_{23}.
+\end{align}
+Meanwhile
+\begin{equation}
+ Jx=u\,dz^{23}\wedge e_1-v\,dz^{13}\wedge e_2
+       +r\,dz^{12}\wedge e_3.
+\end{equation}
+Only complementary index pairs survive in $J(xx)\wedge Jx$. Each of the
+three terms contributes $2uvr\,\Om\wedge e_{123}$, giving
+\begin{equation}
+ J(xx)\wedge Jx=6uvr\,\Om\wedge e_{123},\qquad
+ V=\int_X\Om\wedge e_{123}=-8i(2\pi)^6.
+\end{equation}
+The factorial in the action removes precisely these six ordered contributions.
+The relative background response is therefore
+\begin{equation}\label{eq:xii6cubic}
+ \frac{S_{\rm KS}(0;x)}{\kappa_{\rm KS}V}=uvr,\qquad
+ \frac{1}{\kappa_{\rm KS}V}\partial_u\partial_v\partial_r
+ S_{\rm KS}(0;x)=1.
+\end{equation}
+This calculation uses the chosen complex orientation and symbolic coupling.
+It does not supply an absolutely normalized physical Yukawa coupling.
+
+Why does the nonzero cubic not obstruct this family? For every allowed exact
+variation the answer is already contained in the Euler formula,
+\begin{equation}
+ \left.\delta_a S_{\rm KS}\right|_{a=0}
+ =-\kappa_{\rm KS}\int_X\delta\phi\wedge JF_x=0.
+\end{equation}
+Changing a harmonic source asks a different question. Its derivatives are
+\begin{equation}
+ \frac{1}{\kappa_{\rm KS}V}
+ (\partial_uS,\partial_vS,\partial_rS)=(vr,ur,uv).
+\end{equation}
+Setting these derivatives to zero would incorrectly restrict the background
+to $vr=ur=uv=0$. Nothing in our variational domain imposes such equations.
+Figure~\ref{fig:xii6torus} makes this distinction alongside the open-B example.
+
+In XVIII.5, constant fields take values in $\operatorname{End}(E)$ and their
+matrix commutators can remain nonzero. A quadratic obstruction can then exist
+already for constant coefficients. Here constant holomorphic vector fields
+commute, while the two epsilon tensors in the cubic pairing still give a
+nonzero number. The interaction pairing and the obstruction bracket perform
+different operations. Even a cubic bare action can induce higher effective
+vertices when nonharmonic fields are eliminated. No conclusion that all
+higher-point amplitudes vanish follows from its polynomial degree.
+
+The example answers the classical cubic puzzle without constructing a
+four-dimensional superpotential. Such a construction must relate geometry to
+fluxes, branes and physical couplings. That is the separate task of XVIII.7;
+the torus calculation supplies none of those additional identifications.
+
+\input{figures/F4.tex}
+
+\section{Long tubes, sewing and the one-loop determinant}
+\label{sec:xii6loops}
+
+The fixed-worldsheet large-volume limit localizes the B-model on constant
+maps. Why should a target-space field theory with propagators remain? The
+limit is not uniform near a degeneration of the worldsheet. A long thin tube
+can carry intermediate states for an arbitrarily long proper time. The tube
+length and the large-volume limit must therefore be considered together.
+The geometric nonzero modes which appeared in our Hodge construction encode
+a surviving channel in the sourced sewing argument.
+
+In an ordinary spectral picture, integration over a tube length $\ell$ has
+the characteristic behavior
+\begin{equation}
+ \int_0^\infty d\ell\,e^{-\ell\lambda}=\lambda^{-1}
+ \quad(\lambda>0),\qquad
+ \lambda=0\quad\text{requires a residual-state treatment}.
+\end{equation}
+This explains the inverse and its zero-mode qualification. The actual
+worldsheet propagator also includes antighost insertions and the BRST-compatible
+measure. Those are physical ingredients of sewing, not consequences of the
+finite integral. Figure~\ref{fig:xii6tube} shows both channels.
+
+The dictionary at this stage can be displayed without identifying the full
+quantum theories,
+\begin{equation}
+ \begin{array}{c|c}
+ \text{closed B-model object}&\text{geometric representative}\\ \hline
+ \text{marginal state}&H^{0,1}(X,T^{1,0}X)\\
+ \text{BRST differential}&\bp\\
+ \text{volume-preserving constraint}&\partial J\mu=0\\
+ \text{residual channel}&P\\
+ \text{nonharmonic homotopy}&\partial^\dagger G_\partial\\
+ \text{cubic pairing}&\displaystyle\int J(\mu\mu)\wedge J\mu
+ \end{array}
+\end{equation}
+The state and operator entries are worldsheet inputs. Our calculation derives
+the relative classical functional and its Euler equation using them. The
+source tree comparison additionally chooses canonical coordinates and its
+own normalization. We recall what it compares using source-only notation.
+Let $A_0(x)$ be the source dynamical field solving the classical equation at
+fixed harmonic $x$, and let $S_0$ denote the source action evaluated on that
+solution. Its tree generating function obeys
+\begin{equation}
+ W_0^{\rm src}(x)=\lambda_{\rm src}^2
+ S_0^{\rm src}(x,A_0(x)),\qquad
+ \left.\frac{\delta S^{\rm src}}{\delta A}\right|_{A_0(x)}=0.
+\end{equation}
+The stationary condition cancels implicit field-variation terms when taking
+background derivatives. Differentiating that condition also cancels the terms
+containing second background derivatives of $A_0$ in the third derivative of
+the on-shell action. The remaining cubic is the source pairing of three
+deformed marginal representatives $\mu_i+\partial_iA_0$. In the source's
+canonical coordinates it gives
+\begin{equation}
+ \partial_i\partial_j\partial_kW_0^{\rm src}(x)=C_{ijk}^{\rm src}(x),
+ \qquad W_0^{\rm src}\big|_{x^0,x^1,x^2}=0.
+\end{equation}
+The matching third derivative and the absence of lower terms reconstruct the
+tree comparison locally in those coordinates. Further background derivatives
+insert further marginal states, so the four-point and five-point trees are
+organized by $\partial_l C_{ijk}^{\rm src}$ and
+$\partial_s\partial_l C_{ijk}^{\rm src}$. This is the sourced canonical-coordinate
+result, including its pairing and normalization conventions. Neither
+$\lambda_{\rm src}^2S_0^{\rm src}$ nor its cubic is silently identified with
+our $\kappa_{\rm KS}$-normalized functional. The explicit torus calculation
+establishes our relative cubic without completing that scalar-action translation.
+
+At one loop the source comparison involves holomorphic analytic torsion.
+For a holomorphic bundle $E$, the convention we recall is
+\begin{equation}
+ I(E)=\prod_q\left(\det{}' L_{(0,q)}(E)\right)^{(-1)^q q},
+ \qquad
+ F_1=\frac12\sum_p(-1)^p p\log I(\wedge^pT^*X).
+\end{equation}
+The displayed one-loop comparison fixes the moduli-dependent part, up to
+moduli-independent terms or normalization in the source regulator. It is not
+an absolute equality fixing that normalization. The primes remove zero
+eigenvalues. Work on a patch where the residual dimensions stay fixed; a
+jump changes the omitted spectral space. The infinite products require a
+regulator, and their moduli dependence is accompanied by zero-mode metrics
+and contact terms in the physical comparison. These are conditions on the
+sourced large-volume result. A finite matrix
+example can teach the prime and degree weight; it cannot replace that
+spectral and measure analysis.
+
+Consider the Hermitian complex
+\begin{equation}
+ C^0=\mathbb C\xrightarrow{d_0}C^1=\mathbb C^3
+ \xrightarrow{d_1}C^2=\mathbb C,\qquad
+ d_0=\begin{pmatrix}a\\0\\0\end{pmatrix},\quad
+ d_1=\begin{pmatrix}0&b&0\end{pmatrix},\quad a,b>0.
+\end{equation}
+Its composition vanishes. The three Laplacians follow from adjacent maps,
+\begin{equation}
+ L_0=d_0^\dagger d_0=a^2,\quad
+ L_1=d_0d_0^\dagger+d_1^\dagger d_1=
+ \operatorname{diag}(a^2,b^2,0),\quad
+ L_2=d_1d_1^\dagger=b^2.
+\end{equation}
+The first two directions of $C^1$ pair with $C^0$ and $C^2$ respectively.
+The third is neither exact nor mapped out, so
+\begin{equation}
+ H^0=0,\qquad H^1=\mathbb C[(0,0,1)],\qquad H^2=0.
+\end{equation}
+The ordinary alternating primed product cancels, whereas the degree-weighted
+one retains the ratio of the two nonzero scales,
+\begin{align}
+ \prod_{q=0}^2(\det{}'L_q)^{(-1)^q}
+ &=\frac{a^2b^2}{a^2b^2}=1,\\
+ \prod_{q=0}^2(\det{}'L_q)^{(-1)^q q}
+ &=(a^2b^2)^{-1}(b^2)^2=\frac{b^2}{a^2}.
+\end{align}
+Omitting the prime would insert a zero determinant. Omitting the degree
+weight would erase the ratio. The finite complex in the lower panel of
+Figure~\ref{fig:xii6tube} is only this example; it is not the BV state space
+of the closed B-model.
+
+There is a useful warning in the limit $a\to0$. At $a=0$, $d_0$ loses rank,
+$H^0$ becomes $\mathbb C$, and $H^1$ has two independent classes. Removing
+all zero eigenvalues at the new rank gives a weighted product $b^2$, rather
+than the divergent limit $b^2/a^2$. A primed determinant belongs to a
+specified residual space. A rank-changing limit cannot be evaluated by
+keeping the old residual space implicit.
+
+The classical bosonic functional has not supplied a regulated quantum master
+equation, all descendants, an integration cycle or a nonperturbative
+completion. These require additional fields and quantum definitions. The
+one-loop source comparison is useful precisely at its stated scope, and
+leads to a second physical question: how can topological amplitudes retain
+antiholomorphic dependence?
+
+\input{figures/F5.tex}
+
+\section{Nodal boundaries and the holomorphic anomaly}
+\label{sec:xii6anomaly}
+
+An insertion which is BRST-exact decouples only when the moduli-space integral
+has no surviving boundary contribution. Closed worldsheets have nodal
+boundaries. Moving an antiholomorphic variation through the BRST measure
+produces contributions from a pinched handle and from a surface splitting
+into two components. These are the two terms of the holomorphic anomaly.
+Their derivation uses protected marginal-state factorization, regulated sewing
+and the corresponding contact terms.
+
+We recall the local Hodge geometry because it affects the differential
+equation. On a regular patch of complex-structure moduli space, $t^i$ are
+local coordinates and $\mathcal L$ is the Hodge line with local holomorphic
+frame $\Om$. Its potential and moduli metric are
+\begin{equation}
+ K=-\log\!\left(i\int_X\Om\wedge\bar\Om\right),\qquad
+ G_{i\bar j}=\partial_i\partial_{\bar j}K,\qquad
+ G^{i\bar j}G_{k\bar j}=\delta^i{}_k.
+\end{equation}
+The positive volume pairing uses the chosen complex orientation. The
+connection on lower moduli indices and the Euler characteristic are
+\begin{equation}
+ \Gamma^k{}_{ij}=G^{k\bar l}\partial_iG_{j\bar l},\qquad
+ \chi(X)=\sum_{k=0}^{6}(-1)^k b_k(X).
+\end{equation}
+Here $b_k(X)$ are the real-cohomology Betti numbers. The amplitudes carry the
+Hodge weight specified below, or equivalently the line power
+$\mathcal L^{2-2g}$ in this frame convention. Under a holomorphic rescaling,
+\begin{equation}
+ \Om\mapsto e^h\Om,\quad K\mapsto K-h-\bar h,\quad
+ F_g\mapsto e^{(2-2g)h}F_g.
+\end{equation}
+Thus $F_g$ is a section of weight $w=2-2g$. The chosen derivative and the
+raised conjugate cubic are
+\begin{align}
+ D_iF_g&=(\partial_i+wK_i)F_g,\\
+ D_iD_jF_g&=(\partial_i+wK_i)D_jF_g-
+ \Gamma^k{}_{ij}D_kF_g,\\
+ \bar C_{\bar i}{}^{jk}&=e^{2K}G^{j\bar j}G^{k\bar k}
+ \bar C_{\bar i\bar j\bar k}.
+\end{align}
+Even when $w=0$, a second derivative has the Christoffel term because its
+first derivative carries a lower tensor index. The selected sign follows
+our existing Hodge frame; the source prints differing connection signs in
+separate passages, and no general equivalence of those operator conventions
+is assumed here.
+
+For $g\ge2$ the sourced anomaly equation is
+\begin{equation}\label{eq:xii6anomaly}
+ \partial_{\bar i}F_g=\frac12\bar C_{\bar i}{}^{jk}
+ \left(D_jD_kF_{g-1}+
+ \sum_{s=1}^{g-1}D_jF_s\,D_kF_{g-s}\right).
+\end{equation}
+The first term comes from pinching a handle. The resulting connected surface
+has genus $g-1$ and two marked insertions. The second comes from a separating
+node, with genera $s$ and $g-s$ and one insertion on each component. The
+sum is ordered; the overall $1/2$ accounts for interchange of the two branches.
+The two genus-two channels are drawn in Figure~\ref{fig:xii6anomaly}.
+
+For a single component, denote the supplied covariant jets by
+\begin{equation}
+ C=\bar C_{\bar t}{}^{tt},\qquad f_j=D_tF_j,\qquad h_j=D_tD_tF_j.
+\end{equation}
+They are values of compatible covariant source tensors, not a choice of globally
+constant amplitudes. At genus two there is one ordered separating term,
+while at genus three there are two,
+\begin{align}
+ \partial_{\bar t}F_2&=\frac{C}{2}(h_1+f_1^2),\\
+ \partial_{\bar t}F_3&=\frac{C}{2}(h_2+f_1f_2+f_2f_1)
+ =\frac{C}{2}(h_2+2f_1f_2).
+\end{align}
+For $(C,f_1,h_1)=(2,3,5)$ the first source is $14$. For
+$(C,f_1,f_2,h_2)=(2,3,5,7)$ the second is $37$. These short calculations
+exhibit the ordered multiplicity. They evaluate the right-hand side at
+specified jets; they do not solve for a function over moduli space.
+
+Genus one obeys a separate mixed trace equation. In the conventional compact
+CY marginal sector it takes the form
+\begin{equation}
+ \partial_i\partial_{\bar j}F_1
+ =\frac12\operatorname{Tr}(C_i\bar C_{\bar j})
+ -\frac{\chi(X)}{24}G_{i\bar j},
+\end{equation}
+where the trace is over the source chiral ground-state space, with its
+regulated index and contact-term content. Here $C_i$ is chiral multiplication,
+so this trace is not defined to be just a contraction of three-index Yukawa
+tensors. Substituting
+$g=1$ into \eqref{eq:xii6anomaly} does not produce this formula.
+
+Finally suppose two compatible local sections solve the same higher-genus
+inhomogeneous equation. Their difference satisfies
+\begin{equation}
+ \bp(F_g-\widetilde F_g)=0,\qquad
+ F_g=F_g^{\rm particular}+f_g^{\rm hol},\qquad
+ f_g^{\rm hol}\in\mathcal O(\mathcal L^{2-2g})\text{ locally}.
+\end{equation}
+This describes the local kernel, conditional on the existence of the
+particular solution. Boundary conditions, singular behavior and global
+compatibility must determine the remaining holomorphic section. A full
+nonholomorphic amplitude and a chosen holomorphic limit are different
+objects. The anomaly equation by itself does not select every amplitude.
+
+We have followed a closed-string state into a classical field equation,
+constructed a relative cubic action with that Euler equation, and exhibited
+an exact torus family on which the cubic survives without an obstruction.
+Worldsheet sewing adds the source-scoped tree, one-loop and nodal-boundary
+statements. The next chapter needs an additional geometry, flux and coupling
+map to reach a four-dimensional $\mathcal N=1$ superpotential. Neither the
+classical cubic nor the finite determinant supplies that map.
+
+\input{figures/F6.tex}
+
+\input{reading_guide.tex}
+
+\section*{Exercises}
+\label{nav:unified:008}
+\addcontentsline{toc}{section}{Exercises}
+\input{exercises/questions.tex}
+
+\section*{Sources and scope}
+\label{nav:unified:009}
+\addcontentsline{toc}{section}{Sources and scope}
+\footnotesize
+\noindent\textcolor{RoyalBlue}{\S\ref{sec:xii6graph}.}
+The B-state/BRST/antighost dictionary \ec{WS-T} assumes the ordinary
+B-twist and the worldsheet measure; \textcite{BCOV1993}, physical PDF
+pp.~18--20, 65--66, 73. Graph integrability, the infinitesimal quotient and
+the small transverse domain are \ec{MATH}, with the displayed local
+commutator and standard smooth complex-integrability input, source
+(5.1)--(5.2).
+
+\noindent\textcolor{RoyalBlue}{\S\ref{sec:xii6hodge}.}
+The all-mode Fourier homotopy and averaging obstruction are \ec{MATH}.
+The calculation assumes compact K\"ahler Hodge and $\partial\bp$ results.
+The torus has the real periods and complex orientation of XVIII.5. The literal comparison of BCOV PDF p.~67,
+$\Delta=2\{\bp,\bp^\dagger\}$, with the inverse identity on PDF p.~73
+exhibits a discrepancy if both equations use the same $\Delta$. No source erratum is inferred.
+
+\noindent\textcolor{RoyalBlue}{\S\ref{sec:xii6action}.}
+The explicit negative Tian identity is \ec{MATH}; the primitive-independent
+relative functional and unrestricted primitive variation at fixed $x$ are
+\ec{MATH}. The formal recursion is \ec{MATH}, conditional on the
+imported Hodge/$\partial\bp$ inputs; general analytic convergence is cited,
+not proved here. The nonharmonic second-order example is \ec{MATH}.
+\textcite{BCOV1993}, (5.6)--(5.15), PDF pp.~66--75, supplies the constrained
+construction and $\Om$-preserving parameter restriction. Our $J$ identity
+has the opposite explicit sign to the source's plus-sign priming shorthand.
+Full prime/product/trace/inverse scalar-action translation remains
+unidentified. The supplementary $\bp^\dagger$ propagator gauge is not
+imposed on arbitrary primitive variations.
+
+\noindent\textcolor{RoyalBlue}{\S\ref{sec:xii6torus}.}
+The small actual complex-torus family is \ec{MATH}; its relative cubic
+and exact-field stationarity are \ec{MATH}, by the displayed contraction
+and Jacobian calculations. \textcite{BCOV1993}, PDF pp.~71, 76, discusses the
+related torus and cubic puzzle. No absolute Yukawa, physical coupling or
+four-dimensional superpotential follows.
+
+\noindent\textcolor{RoyalBlue}{\S\ref{sec:xii6loops}.}
+Long-tube survival is \ec{WS-T}; the source-specific canonical-coordinate
+tree comparison and regulated one-loop torsion comparison are \ec{WS-T},
+\textcite{BCOV1993}, (5.21), (5.27), PDF pp.~64--65, 72--78, 83--85.
+Worldsheet measure, sewing, zero-mode metrics and contact terms are physical
+inputs. The finite complex and its weighted determinant are \ec{MATH},
+not the CY spectrum or the full BV complex.
+
+\noindent\textcolor{RoyalBlue}{\S\ref{sec:xii6anomaly}.}
+The nodal anomaly is \ec{WS-T}, \textcite{BCOV1993}, (3.6)--(3.10),
+PDF pp.~47--48; genus one is separate. The ordered source evaluations and
+local holomorphic kernel are \ec{MATH}. The Hodge connection follows the convention of Volume~V, Chapter~5.
+The differing signs at PDF pp.~35 and 48 leave general operator equivalence open. Finite source evaluations do not determine full
+amplitudes or global existence.
+
+Full regulated quantum KS/BV equivalence, nonperturbative
+completion, an original proof of the general deformation theorem, absolute
+physical normalization and DV transfer remain outside this chapter.

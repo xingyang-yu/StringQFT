@@ -1,0 +1,20 @@
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+ \fill[RoyalBlue!8] (2,1.5) circle (1.38);
+ \fill[RoyalBlue!19] (2,1.5) circle (.69);
+ \draw[RoyalBlue,thick] (2,1.5) circle (1.38);
+ \draw[RoyalBlue,dashed,thick] (2,1.5) circle (.69);
+ \node[RoyalBlue,anchor=east] at (.80,.63) {\(L=4\)};
+ \node[RoyalBlue] at (2,1.19) {\(L=2\)};
+ \fill (1.65,1.76) circle (2pt) node[above left] {\(z_1\)};
+ \fill (2.86,2.18) circle (2pt) node[above left] {\(z_2\)};
+ \draw[densely dotted,-{Stealth}] (1.65,1.76) to[bend right=10] (5.13,1.85);
+ \draw[densely dotted,-{Stealth}] (2.86,2.18) .. controls (4.4,3.05) and (7.15,2.93) .. (8.3,2.52);
+ \foreach \x/\i in {5.85/1,8.72/2}{
+   \draw[fill=teal!10,draw=teal!75!black,thick] (\x,2.07) ellipse (.78 and .53);
+   \draw[teal!75!black,dashed] (\x-.78,2.07) arc[start angle=180,end angle=0,x radius=.78,y radius=.18];
+   \draw[teal!75!black] (\x-.78,2.07) arc[start angle=180,end angle=360,x radius=.78,y radius=.18];
+   \node at (\x,1.22) {\(\mathbb P^1\times\{z_{\i}\}\)};
+   \node at (\x,.7) {period \(p\)};
+ }
+ \node at (2,-.14) {cutoffs in \(\mathbb C\)};
+\end{tikzpicture}

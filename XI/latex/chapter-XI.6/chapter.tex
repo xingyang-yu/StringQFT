@@ -1,0 +1,2267 @@
+\chapter{Solving the engineered theory with its mirror}
+\label{GE-IX-A-6-chapter}
+
+\section{A coupling that depends on the vacuum}
+
+A wrapped D2-brane on the fiber of local $F_0$ gives the $W$ boson
+of a four-dimensional gauge theory. The local limit keeps its mass
+finite and sends the string scale to infinity. This establishes
+which electric degree of freedom the geometry is meant to retain.
+It leaves a different problem: how does the coupling of the
+remaining photon vary over the Coulomb branch? The photon feels
+the gauge instantons even after the base has become large in
+string units. The same limit that suppresses worldsheet wrapping
+of the base enhances the contributions of curves of large fiber
+degree.
+
+We will compute the coupling on the mirror. The input is the local
+type IIA geometry $X=K_{F_0}$, with
+$F_0=\mathbb P^1_b\times\mathbb P^1_f$. Its mirror
+$\widehat X$ contains a punctured curve. The three-form periods on
+$\widehat X$ reduce to integrals on that curve. Two combinations
+survive in field-theory units. Their electric and magnetic
+periods, $a$ and $a_D$, determine the photon coupling through the
+derivative $da_D/da$. The finite singularities mark places where
+one combination of electric and magnetic charges can have zero
+central charge.
+
+We use the base and fiber limit of Chapter 2, the mirror periods
+of Volume V, and the rank-one special geometry of Volume 0.
+Our main task is to identify the cycles before normalizing their
+integrals. In this example the compactified mirror curve in the
+limit and the original Seiberg--Witten cubic are related by a
+degree-two map. A loop around a cut of either curve need not
+represent a compact three-cycle of $\widehat X$. Keeping track
+of that difference will fix the relative normalization of the
+two gauge periods.
+
+We then repeat the construction for an $A_2$ fibration. Its pure
+$SU(3)$ limit replaces the elliptic curve by a genus-two curve.
+We will compute all four local gauge periods, obtain the matrix
+of photon couplings, and follow a heavy-root limit back to the
+rank-one normalization just established.
+
+\section{From the two rulings to the mirror}
+\label{GE-IX-A-6-mirror}
+
+What information about the two rulings of $F_0$ enters the mirror
+equation? Label the five rays of $X$ by their height-one
+projections. The central ray gives the compact divisor $F_0$.
+The other four rays come in two opposing pairs
+(Figure~\ref{GE-IX-A-6-fig-toric}).
+In the order central, base pair, fiber pair the height and
+direction rows form the matrix
+\begin{equation}
+\label{GE-IX-A-6-rays}
+R=\begin{pmatrix}
+1&1&1&1&1\\
+0&1&-1&0&0\\
+0&0&0&1&-1
+\end{pmatrix}.
+\end{equation}
+The last two rows require equal entries within each pair of an
+integral relation. If those entries are $m$ and $n$, the height
+row then requires the central entry to be $-2m-2n$. In particular
+the two primitive curve relations are
+\begin{equation}
+\label{GE-IX-A-6-mori}
+\ell_b=(-2,1,1,0,0),\qquad
+\ell_f=(-2,0,0,1,1).
+\end{equation}
+The same coefficient $-2$ can be read on $F_0$ itself. If $b,f$
+denote the base and fiber classes, $b^2=f^2=0$ and $b\cdot f=1$.
+The normal bundle of the zero section is $K_{F_0}$, so both
+intersections with the compact divisor have degree $-2$:
+\begin{equation}
+\label{GE-IX-A-6-normal}
+K_{F_0}=-2b-2f,\qquad K_{F_0}\cdot b=K_{F_0}\cdot f=-2 .
+\end{equation}
+We will return to the fiber intersection when we count the
+pairing of electric and magnetic cycles.
+
+\begin{figure}[htbp]
+\centering
+\input{chapter-XI.6/figures/toric.tex}
+\caption{Height-one ray projections of local $F_0$ and the Laurent
+monomials at the corresponding points. In each pair, the sum of the
+two ray projections is twice the central projection. The height
+row in \eqref{GE-IX-A-6-rays} gives the central coefficient in
+each relation.}
+\label{GE-IX-A-6-fig-toric}
+\end{figure}
+
+The local toric mirror rule assigns a multiplicative relation to
+each row of \eqref{GE-IX-A-6-mori}. For monomials $Y_i$ with
+their coefficients kept separate, these relations become
+\begin{equation}
+ Y_{b,+}Y_{b,-}=Y_0^2,\qquad Y_{f,+}Y_{f,-}=Y_0^2 .
+\end{equation}
+Divide out the common monomial $Y_0$. With $z=Y_{b,+}/Y_0$ and
+$w=Y_{f,+}/Y_0$, the other two ratios are $z^{-1}$ and $w^{-1}$.
+Thus the mirror on the torus $T=(\mathbb C^*)^2$ is described by
+a Laurent polynomial with five coefficients. Its conic
+presentation and its degeneration locus are
+\begin{equation}
+\label{GE-IX-A-6-conic}
+ \widehat X=\{UV=H(z,w)\},\qquad
+ \Sigma=\{H(z,w)=0\}\subset T .
+\end{equation}
+Here $U,V\in\mathbb C$. Over $H\ne0$ the conic is $\mathbb C^*$,
+parametrized by $U$. Over $\Sigma$ it is the union of two axes.
+The phase circle in the generic fiber can shrink at their
+intersection. That circle will turn a surface bounded by a
+curve on $\Sigma$ into a closed three-cycle.
+
+The polynomial may be multiplied by a constant, and a constant
+rescaling of $z$ or $w$ changes the coefficients within its
+respective pair. The ratios invariant under these operations are
+\begin{equation}
+\label{GE-IX-A-6-zratios}
+ z_b=\frac{a_{b,+}a_{b,-}}{a_0^2},\qquad
+ z_f=\frac{a_{f,+}a_{f,-}}{a_0^2}.
+\end{equation}
+For example, the coefficient pair $(2,8)$ can be made into
+$(4,4)$ by setting $z=2\widetilde z$. Neither the resulting
+product 16 nor the corresponding ratio in
+\eqref{GE-IX-A-6-zratios} changes. Choose reciprocal pairs with
+equal coefficients and set the common magnitude in the fiber
+pair to one. In the real chart used below we write
+\begin{equation}
+\label{GE-IX-A-6-laurent}
+ H=K-w-w^{-1}-c(z+z^{-1}),\qquad
+ z_f=\frac{1}{K^2},\qquad z_b=\frac{c^2}{K^2}.
+\end{equation}
+The signs select the fiber degeneration near $w=+1$.
+They do not change the two products defining the algebraic
+coordinates.
+
+This quotient of coefficients gives a useful way to compare
+mirror equations written in different charts. For positive
+coefficients $A,B$ in a pair $Az+Bz^{-1}$, set
+\begin{equation}
+ z=\sqrt{B/A}\,\widetilde z,\qquad
+ Az+Bz^{-1}=\sqrt{AB}\,(\widetilde z+\widetilde z^{-1}).
+\end{equation}
+The ratio $B/A$ selects a coordinate on the torus; the product
+$AB$ survives as a complex structure parameter. For example,
+the two polynomials with base coefficients $(2,8)$ and $(1,16)$
+give the same $z_b$ at the same constant coefficient. Their
+critical equations look different before rescaling, but their
+critical values agree. With equal fiber coefficients of
+magnitude $F$, division of the whole polynomial by $F$ gives
+\begin{equation}
+ K=\frac{a_0}{F},\qquad c=\frac{\sqrt{AB}}{F},\qquad
+ z_f=\frac{F^2}{a_0^2},\qquad z_b=\frac{AB}{a_0^2}.
+\end{equation}
+Thus the curve calculation can be translated without guessing
+which individual coefficient is the base parameter. The
+remaining step is more than a coefficient rescaling: the
+physical mass is a flat period, whose relation to $z_b,z_f$
+contains the analytic correction computed below.
+
+The protected mirror identification is the physical input at
+this step. In type IIA, the complexified Kähler parameters of
+$X$ are vector multiplet parameters. On the type IIB mirror,
+their counterparts are complex structure parameters of
+$\widehat X$; the relevant integrals are periods of its
+holomorphic three-form. Changing the type while keeping the
+original $X$ does not exchange these moduli. In particular,
+type IIB on $X$ does not turn the original fiber Kähler
+period into a vector multiplet complex structure period.
+The calculation below uses both the change of type and the
+mirror map.
+
+\section{Keep the two singularities at finite distance}
+\label{GE-IX-A-6-scaling}
+
+Why does the base exponential have to vanish along with a
+particular displacement of the fiber coordinate? At a singular
+point of \eqref{GE-IX-A-6-conic}, $U=V=0$, $H=0$, and the two
+logarithmic derivatives of $H$ vanish. In the chart with $c\ne0$
+these derivatives require
+\begin{equation}
+ z-z^{-1}=0,\qquad w-w^{-1}=0.
+\end{equation}
+For $z=\sigma_b$ and $w=\sigma_f$, with $\sigma_b,\sigma_f=\pm1$,
+the critical value is $K-2\sigma_f-2c\sigma_b$. Multiplying these
+four values gives the principal discriminant in the torus:
+\begin{equation}
+\label{GE-IX-A-6-tordisc}
+ \frac{\prod_{\sigma_b,\sigma_f}
+ (K-2\sigma_f-2c\sigma_b)}{K^4}
+ = (1-4z_f-4z_b)^2-64z_f z_b .
+\end{equation}
+At $z_b=0$ the expression on the right has a double zero at
+$z_f=1/4$. A small nonzero $z_b$ splits that zero. If $z_b$
+is of order $\epsilon^4$, resolving the two nearby zeros requires
+probing the fiber coordinate on the scale $\epsilon^2$.
+
+Let $L=\Lambda_{\rm SW}^2$ and let $u$ be the scaled displacement,
+both with dimensions of mass squared. Initially take $u>L>0$
+and $\epsilon>0$. Choose
+\begin{equation}
+\label{GE-IX-A-6-scale}
+ K=2+\epsilon^2 u,\qquad c=\frac{\epsilon^2 L}{2},\qquad
+ w=e^{\epsilon p}.
+\end{equation}
+The dimensionless logarithm of $w$ becomes a variable $p$ of
+mass dimension one. With this choice the critical product factors as
+\begin{equation}
+\label{GE-IX-A-6-finitezeros}
+ K^4 D_{\rm tor}=\epsilon^4(u^2-L^2)
+ \big[(4+\epsilon^2u)^2-\epsilon^4L^2\big],
+ \qquad D_{\rm tor}=(1-4z_f-4z_b)^2-64z_fz_b .
+\end{equation}
+The $w=+1$ critical values stay at $u=\pm L$; the $w=-1$
+critical values move to $u=-4/\epsilon^2\pm L$.
+Meanwhile $w+w^{-1}=2+\epsilon^2p^2+O(\epsilon^4p^4)$.
+Consequently the limiting curve at finite $p$ and fixed $z\ne0$ is
+\begin{equation}
+\label{GE-IX-A-6-todalimit}
+ p^2=u-\frac L2(z+z^{-1}).
+\end{equation}
+This expansion is local to the scaling region. It does not
+approximate the curve uniformly at the punctures. Figure
+\ref{GE-IX-A-6-fig-degeneration} shows why setting $z_b=0$
+before scaling would miss the two finite singularities.
+
+\begin{figure}[htbp]
+\centering
+\input{chapter-XI.6/figures/degeneration.tex}
+\caption{The degenerations seen at two resolutions. At left the
+principal discriminant is tangent to the large-base boundary
+$z_b=0$ at $z_f=1/4$. At right the scaled $u$ plane retains the
+two critical points of the limiting curve. The other pair,
+at $-4/\epsilon^2\pm L$, leaves every fixed finite region.
+Axes and separations are schematic.}
+\label{GE-IX-A-6-fig-degeneration}
+\end{figure}
+
+To connect \eqref{GE-IX-A-6-scale} to the IIA limit, we need the
+flat coordinates, rather than just the algebraic $z_b,z_f$.
+Recall $T_i=-2\pi i t_i$ and $Q_i=e^{-T_i}$. The protected
+wrapped-brane dictionary in the real fiber frame of Chapter 2 uses
+\begin{equation}
+\label{GE-IX-A-6-inherited}
+ \epsilon=\frac{2\pi g_s}{M_s},\qquad
+ T_f=\epsilon a_W,\qquad
+ Q_b\sim C_{\rm IIA}e^{i\theta_b}(\epsilon\Lambda_{\rm IIA})^4 .
+\end{equation}
+Here $a_W=M_W$ is a mass; no normalization of $a$ has been used.
+The scale relation for $Q_b$ includes the inherited matching
+across the base Kaluza--Klein threshold. It does not follow by
+extrapolating the pure gauge beta function above that threshold.
+
+The local Picard--Fuchs system gives the correction from $z_i$
+to $Q_i$. With $\theta_i=z_i\partial_{z_i}$ and
+$\theta=\theta_b+\theta_f$, its two operators are
+\begin{equation}
+\label{GE-IX-A-6-localpf}
+ {\cal L}_i=\theta_i^2-z_i(2\theta)(2\theta+1),
+ \qquad i=b,f .
+\end{equation}
+Both operators annihilate the constant solution. Applying
+$\mathcal L_i$ to either bare logarithm $\log z_j$ gives $-2z_i$.
+Thus the two single logarithmic solutions with the usual
+large-radius asymptotics have the same analytic correction $g$.
+Its first coefficients satisfy $g_{10}=g_{01}=2$. At total
+degree $N=m+n>1$, the equations read
+\begin{equation}
+ m^2g_{mn}=(2N-2)(2N-1)g_{m-1,n},\qquad
+ n^2g_{mn}=(2N-2)(2N-1)g_{m,n-1}
+\end{equation}
+when the corresponding index is positive. For instance both
+equations give $g_{11}=12$. Iterating from the first coefficients gives
+\begin{equation}
+\label{GE-IX-A-6-flat}
+ g=2\sum_{m+n>0}
+ \frac{(2m+2n-1)!}{(m!)^2(n!)^2}z_b^m z_f^n,\qquad
+ -T_i=\log z_i+g,\qquad Q_i=z_i e^g .
+\end{equation}
+The identification of these large-radius normalized periods with
+the closed flat Kähler coordinates is part of the mirror
+dictionary. Their analytic term is essential: as $z_f$ tends
+to $1/4$, it is not small.
+
+The sum can be evaluated on the chosen real ray. Let
+$\langle\,\cdot\,\rangle$ denote averaging on a unit circle, and
+write $z=e^{i\vartheta}$. On the two unit circles $K>2+2c$,
+so the logarithm series is uniformly convergent. Its constant
+Laurent term gives
+\begin{equation}
+\label{GE-IX-A-6-average}
+ g=-2\left\langle\left\langle
+ \log\left(1-\frac{w+w^{-1}+c(z+z^{-1})}{K}\right)
+ \right\rangle_w\right\rangle_z .
+\end{equation}
+Only even powers within each reciprocal pair contribute to
+the constant term. At orders $2m$ and $2n$ the binomial
+factors cancel the pair factorials in the expansion, leaving
+the coefficients of \eqref{GE-IX-A-6-flat}.
+
+For each $z$ on its unit circle let $r>1$ solve
+$r+r^{-1}=K-c(z+z^{-1})$. The argument of the logarithm factors as
+\begin{equation}
+ \frac rK(1-w/r)(1-w^{-1}/r).
+\end{equation}
+The two logarithms of the last factors average to zero.
+The logarithm of $r/K$ therefore gives the full $w$ average.
+Combining this with \eqref{GE-IX-A-6-flat} gives
+\begin{equation}
+\label{GE-IX-A-6-exactTf}
+ T_f=2\langle\log r\rangle_z,\qquad
+ \frac{Q_b}{Q_f}=\frac{z_b}{z_f}=c^2,\qquad
+ \log r=2\,\operatorname{arsinh}
+ \left(\frac{\epsilon\sqrt{u-L\cos\vartheta}}{2}\right).
+\end{equation}
+For example, at $c=0$ the root is constant on the circle.
+The result reduces to $Q_f=r^{-2}$ and
+$z_f=Q_f/(1+Q_f)^2$. In the correlated limit the root
+varies around the circle. Its average gives a nontrivial
+function of the finite Coulomb parameter:
+\begin{equation}
+\label{GE-IX-A-6-finiteflat}
+ \lim_{\epsilon\to0}\frac{T_f}{\epsilon}
+    =2\left\langle\sqrt{u-L\cos\vartheta}\right\rangle_z,\qquad
+ \lim_{\epsilon\to0}\frac{Q_b}{\epsilon^4}=\frac{L^2}{4}.
+\end{equation}
+The first limit behaves as $2\sqrt{u}$ for $u/L$ large. At
+finite $u/L$ the average is the mass coordinate, so $u$
+is not simply $a_W^2/4$. The second limit matches
+\eqref{GE-IX-A-6-inherited} if
+\begin{equation}
+\label{GE-IX-A-6-scale-match}
+ L^2=4C_{\rm IIA}e^{i\theta_b}\Lambda_{\rm IIA}^4.
+\end{equation}
+This relation uses the specified Laurent chart and includes
+one theta phase. The contour calculation begins on the
+positive real scale ray; a complex scale can be reached by
+analytic continuation with a chosen branch of $L$. The sign
+of that branch interchanges the two finite singularities.
+We next identify the cycle whose integral produces the first
+limit in \eqref{GE-IX-A-6-finiteflat}.
+
+\section{How fast does the flat period converge?}
+\label{GE-IX-A-6-error}
+
+Before identifying that cycle, we can ask how the exact flat
+coordinate approaches its limiting value. This tests the
+scaling using a quantity that will become the electric mass,
+rather than just the zeros of the discriminant. Keep $u>L>0$
+fixed and define the angular moments
+\begin{equation}
+ A_j(u,L)=\frac1\pi\int_0^\pi
+             (u-L\cos\vartheta)^{j/2}\,d\vartheta .
+\end{equation}
+Reflection about $\pi$ makes this the same average as on the
+full unit circle. Each $A_j$ has mass dimension $j$ and is
+finite on this ray. The exact equation
+\eqref{GE-IX-A-6-exactTf} reads
+\begin{equation}
+ \frac{T_f}{\epsilon}
+  =\frac4{\pi\epsilon}\int_0^\pi
+    \operatorname{arsinh}
+       \left(\frac{\epsilon\sqrt{u-L\cos\vartheta}}2\right)
+           d\vartheta .
+\end{equation}
+The small parameter for this integral is controlled by its
+largest argument, $\epsilon\sqrt{u+L}/2$. Expanding the inverse
+hyperbolic sine gives
+\begin{equation}
+ \operatorname{arsinh}v=v-\frac{v^3}{6}
+                          +\frac{3v^5}{40}+O(v^7).
+\end{equation}
+For fixed $u,L$ the argument is bounded uniformly in
+$\vartheta$, so termwise averaging is justified for sufficiently
+small $\epsilon$. The first correction to the limiting period is
+\begin{equation}
+\label{GE-IX-A-6-finiteerror}
+ \frac{T_f}{\epsilon}
+       =2A_1-\frac{\epsilon^2}{12}A_3
+                  +\frac{3\epsilon^4}{320}A_5+O(\epsilon^6).
+\end{equation}
+All terms have mass dimension one. Since $A_3>0$, a small
+positive finite $\epsilon$ lowers this period relative to
+$2A_1$. The sign also follows without a series: for $v>0$,
+$\operatorname{arsinh}v<v$.
+
+There is a quantitative error estimate on the same ray.
+For $0\leq v\leq1$ the alternating series has decreasing
+terms. If $\epsilon\sqrt{u+L}/2\leq1$, retaining through
+the cubic term therefore gives
+\begin{equation}
+\label{GE-IX-A-6-errorbound}
+ 0\leq \frac{T_f}{\epsilon}
+           -\left(2A_1-\frac{\epsilon^2}{12}A_3\right)
+    \leq\frac{3\epsilon^4}{320}A_5
+    \leq\frac{3\epsilon^4}{320}(u+L)^{5/2}.
+\end{equation}
+This bound concerns the specified finite-$\epsilon$ mirror
+period. Interpreting it as a correction to a particular
+four-dimensional action at finite string scale would require
+the other sectors of that finite-scale compactification.
+
+As a numerical example take $u=3L$ and write
+$\eta=\epsilon\sqrt L$. The dimensionless moments are
+\begin{equation}
+ \frac{A_1}{\sqrt L}=1.7196932002\ldots,\qquad
+ \frac{A_3}{L^{3/2}}=5.3049853355\ldots .
+\end{equation}
+The limiting value of $T_f/(\epsilon\sqrt L)$ is therefore
+$3.4393864004\ldots$. Direct integration of the inverse
+hyperbolic sine and the two-term expression give
+\begin{equation}
+\begin{array}{c|cc}
+ \eta& T_f/(\epsilon\sqrt L)&
+ 2A_1/\sqrt L-\eta^2 A_3/(12L^{3/2})\\ \hline
+ 0.2&3.42195618&3.42170312\\
+ 0.1&3.43498163&3.43496558
+\end{array}
+\end{equation}
+Halving $\eta$ reduces the difference between these columns
+from $2.53066\times10^{-4}$ to $1.60531\times10^{-5}$,
+close to the factor of sixteen predicted for an
+order-$\eta^4$ remainder. The leading difference from the
+limiting period itself is instead of order $\eta^2$.
+
+The condition on the largest argument also clarifies the order
+of limits. At finite $\epsilon$, the weak-coupling region must
+still satisfy $\epsilon^2u\ll1$ for this expansion. In contrast,
+after taking $\epsilon\to0$ at fixed $u,L$, the limiting periods
+can be continued to arbitrarily large finite $u/L$. This is why
+the large loop used later belongs to the scaled curve, with the
+other two critical values already removed to infinity.
+
+\section{Which curve contours lift to compact three-cycles?}
+\label{GE-IX-A-6-relative}
+
+A one-cycle on $\Sigma$ can carry a three-form period only if
+we can close the three-cycle above it. What does closure require?
+At a point of $T$ write $d=|U|^2-|V|^2$. Shrink $d$ at fixed $H$
+and at fixed phases where they are defined. The squared radii
+along the deformation, with parameter $0\leq t\leq1$, are
+\begin{equation}
+ |U_t|^2,\ |V_t|^2
+  =\frac{\sqrt{(1-t)^2d^2+4|H|^2}\ \pm (1-t)d}{2}.
+\end{equation}
+This fixes the product. At $H=0$ the nonzero coordinate on
+either axis shrinks to zero. The resulting space over $T$ is
+$T\times S^1$ with the circle collapsed over each point of
+$\Sigma$. In particular a two-chain $D$ in $T$ whose boundary
+lies on $\Sigma$ carries a phase circle over its interior, and
+that circle closes at the boundary.
+
+This construction captures the compact three-cycle homology of
+the affine mirror. To see the count, the circle of phase $\arg U$
+has a continuous phase-zero section, including at the
+collapse. Projection to $T$ splits off this section.
+After taking the quotient by the section, the collapsed-circle
+space becomes the reduced suspension of $T/\Sigma$.
+Since $H_3(T)=0$, the ordinary integral homology is
+\begin{equation}
+\label{GE-IX-A-6-homology}
+ H_3(\widehat X;\mathbb Z)\simeq H_2(T,\Sigma;\mathbb Z).
+\end{equation}
+The punctured curve has $H_2(\Sigma)=0$, so the exact sequence of
+the pair gives
+\begin{equation}
+\label{GE-IX-A-6-relative-sequence}
+ 0\longrightarrow H_2(T)\longrightarrow H_2(T,\Sigma)
+ \mathop{\longrightarrow}^{\partial}
+ \ker\bigl[H_1(\Sigma)\longrightarrow H_1(T)\bigr]
+ \longrightarrow 0 .
+\end{equation}
+We omit $\mathbb Z$ from the remaining homology notation.
+The map on the right records the two windings of a curve
+contour in the ambient torus. A contour whose windings do not
+both vanish cannot be the boundary of a two-chain in $T$.
+
+We can find the windings at finite $\epsilon$. Project $\Sigma$
+onto the $z$ plane. The two reciprocal roots $w_\pm$ satisfy
+\begin{equation}
+\label{GE-IX-A-6-roots}
+ w_++w_- = K-c(z+z^{-1}),\qquad w_+w_-=1 .
+\end{equation}
+Set $x(z)=L(z+z^{-1})/2$. The sheets meet when
+$w_++w_-=\pm2$, at the two reciprocal pairs determined by
+$x(z)=u$ and $x(z)=u+4/\epsilon^2$. The compactified cover has four
+simple branch points, hence genus one. At each of $z=0,\infty$
+there are two punctures. The leading roots are
+\begin{equation}
+ \begin{array}{c|cc}
+ &\text{small root}&\text{large root}\\ \hline
+ z\longrightarrow0 & -z/c & -c/z\\
+ z\longrightarrow\infty & -1/(cz)&-cz
+ \end{array}
+\end{equation}
+where small and large refer to the magnitude of $w$.
+Let $\ell_{0,\pm}$ and $\ell_{\infty,\pm}$ be positively
+oriented loops about the ends where $w$ has local winding
+$\pm1$. The local coordinate at infinity is $1/z$. Therefore
+\begin{equation}
+\label{GE-IX-A-6-punctures}
+ W(\ell_{0,\pm})=(1,\pm1),\qquad
+ W(\ell_{\infty,\pm})=(-1,\pm1).
+\end{equation}
+Both components of every puncture winding have the same
+parity. This property will restrict the electric cycle.
+
+For $u>L$ define $t_*=\operatorname{arcosh}(u/L)$. The first pair
+of branch points is $z_{\rm in}=e^{-t_*}$,
+$z_{\rm out}=e^{t_*}$. On the unit circle and between those two
+points along the positive real axis, $w_+$ is the larger real
+root. The following two cycles use these paths:
+\begin{equation}
+\label{GE-IX-A-6-contours}
+ \begin{aligned}
+ A' &: |z|=1\ \text{counterclockwise on }w_+,\\
+ B' &: z_{\rm out}\to z_{\rm in}\ \text{on }w_+,\quad
+        z_{\rm in}\to z_{\rm out}\ \text{on }w_- .
+ \end{aligned}
+\end{equation}
+The two arcs of $B'$ join at $w=1$. In the complex $z$ plane
+the tangent to $A'$ at $z=1$ points up, and the $w_+$ tangent
+to $B'$ points left. They intersect once, positively.
+This gives a primitive basis $A',B'$ on the compactified
+curve. Their ambient windings are
+\begin{equation}
+\label{GE-IX-A-6-windings}
+ W(A')=(1,0),\qquad W(B')=(0,0),\qquad A'\cdot B'=1 .
+\end{equation}
+In particular $A'$ winds once in $z$, even though $w_+$ is
+positive along the whole contour. The lower unit-circle lift
+$A_-$ also has winding $(1,0)$. Taking both lifts of the disk
+inside the unit circle, with small holes at $z=0$, gives
+\begin{equation}
+ A'+A_-=\ell_{0,+}+\ell_{0,-}.
+\end{equation}
+The compact electric boundary uses the two lifts with
+opposite signs; the magnetic contour already has zero winding.
+
+\begin{figure}[htbp]
+\centering
+\input{chapter-XI.6/figures/relative.tex}
+\caption{Relative boundaries of the electric cylinder and the
+magnetic disk, drawn over the $z$ plane. At left, the electric
+boundary takes the difference of the two unit-circle lifts,
+while the magnetic contour runs between the two positive
+turning points and changes sheets. The other pair of branch
+points is farther inside and outside. At right, the fiber
+coordinate $\log w$ between its two root values fills
+the magnetic disk. The blue segment is the slice of the
+electric cylinder at $z=1$.}
+\label{GE-IX-A-6-fig-relative}
+\end{figure}
+
+We can solve the integer closure condition explicitly.
+Use $A',B'$ and three of the puncture loops
+$\ell_{0,+},\ell_{0,-},\ell_{\infty,+}$.
+The omitted loop is minus the sum of the other three.
+A contour with coefficients $(a_1,b_1,r_1,s_1,t_1)$ has zero
+winding exactly when
+\begin{equation}
+ \begin{pmatrix}1&0&1&1&-1\\0&0&1&-1&1\end{pmatrix}
+ \begin{pmatrix}a_1\\b_1\\r_1\\s_1\\t_1\end{pmatrix}=0,
+ \qquad
+ a_1=-2r_1,\quad t_1=s_1-r_1 .
+\end{equation}
+For example, a single $A'$ cannot be corrected with any
+integer combination of puncture loops. Two copies can be
+corrected by subtracting $\ell_{0,+}+\ell_{0,-}$.
+An integral basis of the kernel is
+\begin{equation}
+\label{GE-IX-A-6-boundaries}
+ \begin{aligned}
+ \gamma_e&=2A'-\ell_{0,+}-\ell_{0,-}=A'-A_-,\\
+ \gamma_m&=B',\\
+ \gamma_{\rm bg}&=\ell_{0,+}+\ell_{\infty,-}.
+ \end{aligned}
+\end{equation}
+Filling the punctures removes only the last direction and
+the explicit puncture terms. The two gauge boundaries thus
+project onto $2\mathbb ZA'\oplus\mathbb Z B'$, an index-two
+sublattice of the compact curve homology.
+
+The kernel calculation also tells us how to reduce a new
+contour to these three directions. For a zero-winding contour
+with coefficients $(a_1,b_1,r_1,s_1,t_1)$, the two equations
+above imply the integral decomposition
+\begin{equation}
+\label{GE-IX-A-6-decompose}
+ \gamma=-r_1\gamma_e+b_1\gamma_m+(r_1-s_1)\gamma_{\rm bg},
+ \qquad a_1=-2r_1,\quad t_1=s_1-r_1.
+\end{equation}
+For example, consider a contour whose windings cancel only
+after several puncture contributions are included:
+\begin{align}
+ \gamma&=6A'-B'-3\ell_{0,+}+2\ell_{0,-}
+                          +5\ell_{\infty,+},\\
+ W(\gamma)&=(6-3+2-5,\,-3-2+5)=(0,0),\\
+ \gamma&=3\gamma_e-\gamma_m-5\gamma_{\rm bg}.
+\end{align}
+Its compact projection is $6A'-B'$. Its relative period also
+contains a background component, which the compact projection
+forgets. Choosing a lift to $H_2(T,\Sigma)$ can in addition add
+the ambient torus class in \eqref{GE-IX-A-6-relative-sequence}.
+Thus zero winding determines which contour can bound, while
+the chosen relative lift determines its full period. The
+projection alone cannot decide whether a class has a finite
+period in field-theory units.
+
+For these boundaries, Figure~\ref{GE-IX-A-6-fig-relative} also
+gives the actual filling chains. The electric chain runs
+along the unit circle in $z$, with $\log w$ ranging from
+$-\log r$ to $+\log r$ over each $z$. The magnetic chain
+uses the positive real interval from $z_{\rm in}$ to
+$z_{\rm out}$, again filling between the two logarithms;
+the interval in $\log w$ shrinks to a point at each end.
+A phase circle in the conic fiber then gives the compact
+electric and magnetic three-cycles. We orient their
+boundaries as in \eqref{GE-IX-A-6-boundaries}.
+
+There are two crossings on the punctured curve, one for
+each sheet at $z=1$. On the lower sheet the orientations
+of both crossing arcs reverse, so the signs agree.
+To see how this count lifts, separate the interiors of the
+three-cycles at opposite values of $|U|^2-|V|^2$, proportional
+to $|H|$ and vanishing at the boundary. Near a boundary crossing
+the two chain interiors can approach along distinct rays
+$H\in e^{i\alpha_j}\mathbb R_{\ge0}$. In the normal coordinates
+$(U,V)$ the real two-planes of the lifts then have the form
+\begin{equation}
+ V=\rho_j e^{i\alpha_j}\overline U,\qquad \rho_j>0 .
+\end{equation}
+The difference of the two maps is anti-linear on $\mathbb C$.
+Its real determinant is
+$-|\rho_2e^{i\alpha_2}-\rho_1e^{i\alpha_1}|^2$.
+Each crossing contributes one transverse intersection with
+the same normal orientation factor. Hence the magnitude of
+the three-cycle pairing is two, in agreement with
+$|K_{F_0}\cdot f|$ in \eqref{GE-IX-A-6-normal}.
+Below we use the signed particle pairing $+2$ in
+electric-then-magnetic order. The pairing gives charge
+information without presuming that a stable particle occupies
+every homology class.
+
+To compute the periods, use $\Omega=dU/U\wedge d\log w\wedge
+d\log z$ and orient the phase circle first. Normalize the
+dimensionless three-period of the lift of $D$ as
+\begin{equation}
+\label{GE-IX-A-6-periodreduction}
+ \Pi_D=\frac{1}{(2\pi i)^2}\int_{\Gamma_D}\Omega
+      =\frac{1}{2\pi i}\int_D d\log w\wedge d\log z
+      =\frac{1}{2\pi i}\int_{\partial D}\log w\,\frac{dz}{z}.
+\end{equation}
+The last equality holds on the explicit gauge chains,
+where $\log w$ is single valued. A common branch shift
+adds a multiple of the total $z$ winding of the boundary,
+which is zero. The two integrals give
+\begin{equation}
+\label{GE-IX-A-6-gaugeperiods}
+ \Pi_e=2\langle\log r\rangle_z=T_f,\qquad
+ \Pi_m=\frac{2i}{\pi}\int_0^{t_*}\log w_+(e^t)\,dt .
+\end{equation}
+In the second integral, the upper root is followed in the
+decreasing $z$ direction. Both legs have the same contribution,
+and the integrand in $t=\log z$ is even. This gives the
+positive imaginary sign. As $\epsilon\to0$ the integration
+paths stay at finite nonzero $z$. On the magnetic segment
+$\log w_+(e^t)=2\operatorname{arsinh}
+(\epsilon\sqrt{u-L\cosh t}/2)$, so both periods in
+\eqref{GE-IX-A-6-gaugeperiods} are of order $\epsilon$.
+This time the first equality with $T_f$ comes from a compact
+three-cycle, rather than only a flat-coordinate solution.
+
+There are two further affine period directions.
+The winding map is onto, by \eqref{GE-IX-A-6-punctures}
+and \eqref{GE-IX-A-6-windings}. The punctured genus-one
+curve has first homology of rank five, and the kernel in
+\eqref{GE-IX-A-6-relative-sequence} has rank three. The
+remaining rank-one term $H_2(T)$ lifts the ambient torus.
+In the normalization of \eqref{GE-IX-A-6-periodreduction},
+its period is $2\pi i$ for the torus ordered $w,z$.
+
+For the third kernel direction in \eqref{GE-IX-A-6-boundaries},
+write $\zeta=w/z$. At the small-$z$, small-$w$ puncture,
+$\zeta\to-1/c$; at the large-$z$, large-$w$ puncture,
+$\zeta\to-c$. The two positive puncture loops have opposite
+$z$ windings. Fill them with an annulus in the $z$ plane,
+interpolating between their periodic logarithms of $\zeta$.
+Since $d\log\zeta\wedge d\log z=d\log w\wedge d\log z$,
+the integral is the difference of the two log averages.
+Each average equals the logarithm of the corresponding
+asymptotic constant, by Taylor expansion in its local
+puncture coordinate. Consequently
+\begin{equation}
+\label{GE-IX-A-6-background}
+ \Pi_{\rm bg}=\log(-1/c)-\log(-c)
+       =-2\log c=T_b-T_f\pmod{2\pi i}.
+\end{equation}
+The ambient torus accounts for the constant-period change
+between relative lifts. This is distinct from a common
+logarithm branch shift on one fixed gauge chain.
+
+At fixed $L$ the background logarithm is independent of
+$u$, and it grows as $\epsilon\to0$. Dividing by $\epsilon$
+makes it and the nonzero ambient constant divergent,
+while \eqref{GE-IX-A-6-gaugeperiods} gives the two finite
+directions. No fixed integral combination with a nonzero
+background coefficient can cancel a logarithm against the
+constant or the order-$\epsilon$ periods. This accounts for
+all four directions of the affine model. Modes belonging
+to a compact completion or a different noncompact boundary
+condition are not counted by \eqref{GE-IX-A-6-homology}.
+Their decoupling remains the separate condition of the
+local field-theory limit.
+
+\section{The cubic and its normalized differential}
+\label{GE-IX-A-6-cubic}
+
+How does the limiting curve \eqref{GE-IX-A-6-todalimit} give
+the original Seiberg--Witten periods? It is useful to keep
+the two curves distinct while comparing their cycles.
+On the compactification $E'$ of the limiting curve, define
+\begin{equation}
+\label{GE-IX-A-6-mapcoordinates}
+ x=\frac L2(z+z^{-1}),\qquad s=\frac L2(z-z^{-1}),
+ \qquad s^2=x^2-L^2,\qquad p^2=u-x .
+\end{equation}
+Eliminating $x$ and then solving for $z$ gives
+\begin{equation}
+ s^2=(p^2-u)^2-L^2,\qquad z=\frac{x+s}{L}.
+\end{equation}
+This is a birational presentation of $E'$ as the Toda
+quartic. To obtain the cubic, use instead $y=-ips$. Then
+\begin{equation}
+\label{GE-IX-A-6-swcubic}
+ y^2=(x^2-L^2)(x-u).
+\end{equation}
+Let $E$ be its smooth compactification. At a generic $(x,y)$ the two preimages are $(z,p)$ and
+$(z^{-1},-p)$. They cannot coincide on a smooth fiber.
+A finite fixed point would require $z=\pm1$ and $p=0$,
+which gives $u=\pm L$. The points over $z=0,\infty$ are
+exchanged. Thus on smooth fibers the map $\varphi:E'\to E$
+is an unramified cover of degree two. With origins chosen
+compatibly it is an isogeny, rather than a change of
+birational coordinates.
+
+We can detect the difference directly from the roots.
+The polynomial discriminants of the quartic and the
+monic cubic are
+\begin{equation}
+\label{GE-IX-A-6-disc}
+ \operatorname{disc}_p\bigl[(p^2-u)^2-L^2\bigr]
+       =256L^4(u^2-L^2),\qquad
+ \operatorname{disc}_x\bigl[(x^2-L^2)(x-u)\bigr]
+       =4L^2(u^2-L^2)^2 .
+\end{equation}
+For the cubic, the three root differences are $2L,u-L,u+L$.
+For the quartic, put $r_1^2=u+L$ and $r_2^2=u-L$. The
+pairs of opposite roots give squared differences $4r_1^2$
+and $4r_2^2$, and the cross differences give
+$(r_1^2-r_2^2)^4$. In the Weierstrass convention for
+$y^2$ equal to a monic cubic, the elliptic discriminant
+is 16 times the polynomial discriminant. The two finite
+zeros on the two presentations agree, but their orders
+differ. The $j$ invariant distinguishes the smooth
+curves as well. Using $(pz)^2=-(L/2)z(z^2-2uz/L+1)$
+to compute the invariant of $E'$ gives, for instance,
+\begin{equation}
+ j(E')\big|_{u=2L}=\frac{140608}{3},\qquad
+ j(E)\big|_{u=2L}=\frac{21952}{9}.
+\end{equation}
+
+\begin{figure}[htbp]
+\centering
+\input{chapter-XI.6/figures/isogeny.tex}
+\caption{Cycle transport under the degree-two map. The primitive
+$A'$ on the cover runs once around the electric cut of the
+cubic. One cubic $B$ traversal runs from $z=1$ to an inner
+turning point and back to the other sheet over $z=1$. A
+second traversal uses the outer turning point and closes
+the lifted contour. The compact electric boundary is a
+difference of lifts and projects to $2A$, even though
+$A'$ itself maps to $A$.}
+\label{GE-IX-A-6-fig-isogeny}
+\end{figure}
+
+Orient the electric cycle $A$ of $E$ along the two sheets
+over $[-L,L]$, and orient $B$ out from $x=L$ to $u$ on
+$y=+i\sqrt{u-x}\sqrt{x^2-L^2}$ and back on the other sheet.
+On the $A'$ unit circle we have
+\begin{equation}
+ z=e^{i\vartheta},\qquad x=L\cos\vartheta,\qquad
+ y=L p\sin\vartheta .
+\end{equation}
+For the first half of the circle $x$ decreases from $L$
+to $-L$ with $y>0$. In the second half $x$ increases
+with $y<0$. These two arcs trace $A$ once. At $x=L$,
+$y$ is a local coordinate: $A$ points along its positive
+real direction and $B$ along its positive imaginary
+direction. Thus $A\cdot B=+1$.
+
+Follow $B$ from the preimage $z=1,p>0$. Since $y=-ips$,
+the outgoing arc has $z<1$. At $x=u$ the square root
+$p$ changes sign. The return arc reaches $z=1,p<0$,
+a different point over the initial endpoint. Another
+traversal of $B$ passes through $z_{\rm out}$ and returns
+to $z=1,p>0$. Together these arcs trace the $B'$ of
+\eqref{GE-IX-A-6-contours}. Thus
+\begin{equation}
+\label{GE-IX-A-6-push}
+ \varphi_*A'=A,\qquad \varphi_*B'=2B,\qquad
+ \varphi_*(\gamma_e,\gamma_m)=(2A,2B)
+ \quad\text{after compact projection}.
+\end{equation}
+The last equality uses the relative winding constraint,
+not just the isogeny. The image of the gauge boundaries
+has intersection four on $E$, twice their intersection
+on $E'$ as required by the degree of the map.
+Neither the curve alone nor the particle lattice
+selected here specifies a maximal Wilson--'t Hooft line
+lattice.
+
+The three-form integrals in \eqref{GE-IX-A-6-gaugeperiods}
+have a differential limit. In the scaling region
+$\epsilon^{-1}\log w\to p$. To match the orientation
+on $E$, use the Seiberg--Witten form
+\begin{equation}
+\label{GE-IX-A-6-swform}
+ \lambda_{\rm SW}=\frac{\sqrt2}{2\pi}\frac{(x-u)\,dx}{y},
+ \qquad
+ \varphi^*\lambda_{\rm SW}
+      =\frac{\sqrt2}{2\pi i}p\,\frac{dz}{z}.
+\end{equation}
+The second equality follows from $dx=s\,dz/z$ and
+$(x-u)/y=p/(is)$. It fixes the relative sign of the forms,
+not just their absolute values. Put
+\begin{equation}
+ a=\oint_A\lambda_{\rm SW},\qquad
+ a_D=\oint_B\lambda_{\rm SW}.
+\end{equation}
+On the two gauge contours, \eqref{GE-IX-A-6-push}
+and \eqref{GE-IX-A-6-swform} now give
+\begin{equation}
+\label{GE-IX-A-6-commonperiod}
+ \lim_{\epsilon\to0}\frac{(\Pi_e,\Pi_m)}{\epsilon}
+        =\sqrt2\,(a,a_D).
+\end{equation}
+For the electric integral, one can also verify this directly:
+$\oint_{A'}p\,dz/(2\pi iz)$ is the average in
+\eqref{GE-IX-A-6-finiteflat} before the factor of two.
+The magnetic cycle $B'$ has no puncture term and gives
+two $B$ integrals. The two factors of two have different
+geometric origins, but give the same conversion in
+\eqref{GE-IX-A-6-commonperiod}.
+
+For the physical interpretation, choose the particle
+central-charge convention
+\begin{equation}
+\label{GE-IX-A-6-bps}
+ Z=n_m a_D+n_e a,\qquad M_{\rm BPS}=\sqrt2\,|Z|,
+ \qquad (n_m,n_e)_W=(0,\pm1).
+\end{equation}
+The protected mirror charge dictionary assigns a common
+conversion from three-periods to central charges. In the
+real weakly coupled chamber the electric period is $T_f$,
+and Chapter 2 gives $T_f/\epsilon=a_W=M_W$.
+Equations \eqref{GE-IX-A-6-commonperiod} and
+\eqref{GE-IX-A-6-bps} therefore fix the common conversion to
+$\Pi/(\sqrt2\,\epsilon)$ in the limit, with
+\begin{equation}
+ a_W=\sqrt2\,a\quad(u>L),\qquad M_W=\sqrt2\,|a|
+\end{equation}
+in the transported electric frame wherever the protected
+$W$ state is present. This comparison fixes the units of the
+light vector sector. It does not set a graviphoton
+normalization in an unspecified compact model.
+Using $A'$ alone would halve the electric period while
+leaving the magnetic one unchanged, and would give
+$da_D/d(a/2)=2\,da_D/da$. That is the derivative ratio in
+the primitive cover coordinates, not the coupling for
+the fixed particle charges. We use the common pair
+\eqref{GE-IX-A-6-commonperiod} to compute the coupling.
+
+\section{Electric and magnetic periods at weak coupling}
+\label{GE-IX-A-6-periods}
+
+The point of the period calculation is to vary the vacuum
+with the strong scale held fixed. In the electric patch
+rigid special geometry gives
+\begin{equation}
+\label{GE-IX-A-6-special}
+ a_D=\frac{\partial{\cal F}}{\partial a},\qquad
+ \tau=\frac{\partial^2{\cal F}}{\partial a^2}
+     =\frac{da_D/du}{da/du}.
+\end{equation}
+The ratio of the periods themselves is not the response
+of the photon to a change of vacuum.
+
+We can differentiate the form in \eqref{GE-IX-A-6-swform}
+at fixed $x,L$. Set $c_\lambda=\sqrt2/(2\pi)$.
+Since $y^2=(x^2-L^2)(x-u)$, the derivatives are
+\begin{equation}
+ \partial_u\lambda_{\rm SW}=-\frac{c_\lambda}{2}\frac{dx}{y},
+ \qquad
+ \partial_u^2\lambda_{\rm SW}
+      =-\frac{c_\lambda}{4}\frac{dx}{(x-u)y}.
+\end{equation}
+The first derivative is holomorphic on the compact smooth
+curve. The original form has a double pole and no residue
+at infinity, as follows by taking $x=v^{-2}$.
+The combination needed for a closed differential
+equation is exact along the fiber:
+\begin{equation}
+\label{GE-IX-A-6-pfidentity}
+ (u^2-L^2)\partial_u^2\lambda_{\rm SW}
+      +\frac14\lambda_{\rm SW}
+ =\frac{c_\lambda}{2}\,d_x\left(\frac{x^2-L^2}{y}\right).
+\end{equation}
+For example, putting the two terms on the left over the
+common denominator $(x-u)y$ gives the numerator
+$c_\lambda(x^2-2ux+L^2)/4$. Differentiating the primitive
+on the right gives the same expression.
+Integration over a closed transported cycle kills the exact form.
+Both periods $\Pi=a,a_D$ thus satisfy
+\begin{equation}
+\label{GE-IX-A-6-rigidpf}
+ (u^2-L^2)\Pi''+\frac14\Pi=0.
+\end{equation}
+The two indicial roots at infinity are both $1/2$ for
+powers of $u$. This explains why the magnetic period can
+have a logarithm multiplying the electric one.
+
+To determine the two solutions in the selected frame,
+integrate along the two sides of each cut. The signs of
+$y$ and of the path reverse together, giving equal
+contributions on the two sheets:
+\begin{align}
+ a&=\frac{\sqrt2}{\pi}\int_{-L}^L
+     \frac{\sqrt{u-x}\,dx}{\sqrt{L^2-x^2}},\label{GE-IX-A-6-intA}\\
+ a_D&=\frac{i\sqrt2}{\pi}\int_L^u
+     \frac{\sqrt{u-x}\,dx}{\sqrt{x^2-L^2}}.\label{GE-IX-A-6-intB}
+\end{align}
+Let $m=2L/(u+L)$ and define the complete elliptic
+integrals with parameter $m$,
+\begin{equation}
+ K(m)=\int_0^{\pi/2}\frac{d\phi}{\sqrt{1-m\sin^2\phi}},
+ \qquad
+ E(m)=\int_0^{\pi/2}\sqrt{1-m\sin^2\phi}\,d\phi .
+\end{equation}
+In \eqref{GE-IX-A-6-intA} take $x=-L+2L\sin^2\phi$.
+The Jacobian cancels the root in the denominator.
+In \eqref{GE-IX-A-6-intB} take $x=u-(u-L)\sin^2\phi$.
+The remaining integrand is proportional to
+$\sin^2\phi/\sqrt{1-(1-m)\sin^2\phi}$. Its integral is
+$[K(1-m)-E(1-m)]/(1-m)$, by subtraction of the
+defining integrals. This yields
+\begin{align}
+ a&=\frac{2\sqrt{2(u+L)}}{\pi}\,E(m),\label{GE-IX-A-6-closedA}\\
+ a_D&=\frac{2i\sqrt{2(u+L)}}{\pi}
+                 [K(1-m)-E(1-m)].\label{GE-IX-A-6-closedB}
+\end{align}
+The magnetic contour has positive imaginary period.
+For the derivative of \eqref{GE-IX-A-6-intB} the moving
+upper endpoint contributes zero because the numerator
+vanishes there. In the differentiated integrals, the same
+changes of variable give
+\begin{equation}
+\label{GE-IX-A-6-tau}
+ a'=\frac{\sqrt2}{\pi\sqrt{u+L}}K(m),\qquad
+ a_D'=\frac{i\sqrt2}{\pi\sqrt{u+L}}K(1-m),\qquad
+ \tau=i\frac{K(1-m)}{K(m)}.
+\end{equation}
+In particular at $u=3L$ one has $m=1/2$ and $\tau=i$.
+In the same vacuum $a_D/a\simeq0.373i$. The difference
+persists away from this example, as shown in
+Figure~\ref{GE-IX-A-6-fig-coupling}. Since $0<m<1$ on
+the real ray, both $K$ integrals are positive and
+$\operatorname{Im}\tau>0$.
+
+\begin{figure}[htbp]
+\centering
+\input{chapter-XI.6/figures/coupling.tex}
+\caption{Two different ratios of the same periods on the real ray
+$u>L$. The solid curve is the photon coupling
+$\operatorname{Im}(da_D/da)$ from \eqref{GE-IX-A-6-tau}.
+The dashed curve is $\operatorname{Im}(a_D/a)$.
+At $u/L=3$ the two values are $1$ and approximately $0.373$.
+The plotted range begins at $u/L=1.02$; both ratios tend to zero
+as $u/L\downarrow1$.}
+\label{GE-IX-A-6-fig-coupling}
+\end{figure}
+
+For the weak-coupling expansion use $t=L^2/u^2$.
+The electric period is proportional to the angular average
+of $\sqrt{u-L\cos\vartheta}$. Odd powers of $\cos\vartheta$
+average to zero. The first two even moments are $1/2$ and
+$3/8$. Multiplying by their binomial coefficients gives
+\begin{equation}
+\label{GE-IX-A-6-Aweak}
+ a=\sqrt{2u}\left(1-\frac{t}{16}
+                     -\frac{15t^2}{1024}+O(t^3)\right).
+\end{equation}
+The differential equation gives the same coefficients.
+If $a/\sqrt2=\sum_{n\ge0}c_n L^{2n}u^{r_n}$ with
+$r_n=1/2-2n$, the coefficient of $L^{2n}u^{r_n}$
+in \eqref{GE-IX-A-6-rigidpf} vanishes when
+\begin{equation}
+ 4n^2 c_n=r_{n-1}(r_{n-1}-1)c_{n-1}.
+\end{equation}
+With $c_0=1$ this reproduces the two terms in
+\eqref{GE-IX-A-6-Aweak}.
+
+The leading magnetic logarithm and its finite constant follow
+from the actual contour. In \eqref{GE-IX-A-6-closedB}, the
+standard endpoint expansions of the elliptic integrals are
+$K(1-m)=\log(4/\sqrt m)+O(m\log m)$ and
+$E(1-m)=1+O(m\log m)$. They give the leading magnetic
+factor $\log(8u/L)-2$. To find the first correction without
+reexpanding the elliptic integrals, let $h=\log(8u/L)$.
+For any solution $a$ of \eqref{GE-IX-A-6-rigidpf}, applying
+the operator to $a h$ gives
+\begin{equation}
+ (u^2-L^2)(2a'/u-a/u^2)
+ =\sqrt2\,L^2u^{-3/2}/4+O(L^4u^{-7/2}).
+\end{equation}
+At this order adding $\sqrt2\,bL^2u^{-3/2}$ contributes
+$4\sqrt2\,bL^2u^{-3/2}$. Thus $b=-1/16$, and the result is
+\begin{align}
+ a_D&=\frac{i}{\pi}\sqrt{2u}
+      \left[(1-t/16)(h-2)-t/16+O(t^2\log(u/L))\right],
+          \label{GE-IX-A-6-Bweak}\\
+ \tau&=\frac{i}{\pi}\left[h-\frac5{16}t+O(t^2)\right].
+          \label{GE-IX-A-6-tauweak}
+\end{align}
+Here the second line comes from differentiating the first
+line and dividing by $a'$. The coefficient of the
+magnetic logarithm is proportional to $a$ to all orders
+in the local expansion, as required by the repeated
+indicial root. The derivative ratio cancels the common
+factor.
+
+Inverting \eqref{GE-IX-A-6-Aweak} gives
+$u=a^2/2+L^2/(4a^2)+O(L^4/a^6)$. Hence the same
+coupling in the electric coordinate is
+\begin{equation}
+\label{GE-IX-A-6-electricweak}
+ \frac{\pi}{i}\tau
+   =\log\left(\frac{4a^2}{L}\right)
+       -\frac{3L^2}{4a^4}+O(L^4/a^8).
+\end{equation}
+Using $\operatorname{Im}\tau=4\pi/g^2$ on the real
+weakly coupled ray, this gives
+$8\pi^2/g^2=4\log(|a|/\Lambda_{\rm SW})+O(1)$,
+the pure $SU(2)$ beta coefficient in Chapter 2.
+The first power correction becomes $-3L^2/a_W^4$.
+Inserting \eqref{GE-IX-A-6-scale-match} then gives
+$-12 C_{\rm IIA}e^{i\theta_b}(\Lambda_{\rm IIA}/a_W)^4$
+in the displayed normalization of $\tau$. It agrees
+with the one-instanton pole of Chapter 2 after matching
+the leading logarithm. Chapter 7 will approach the
+instanton terms from the worldsheet sums.
+
+The specified contours and branch also delimit the
+freedom in $\mathcal F$. At fixed $L$ an additive
+constant, including a background-only term, has no
+effect on its derivatives. A linear term in $a$
+would add a constant to $a_D$ and spoil its selected
+vanishing at $u=L$. Adding $k a^2/2$ with integer $k$
+changes $a_D$ to $a_D+k a$. This is an integral change
+of particle frame with corresponding charge and
+monodromy transformations. It is not a freedom to
+change the coupling while keeping the frame fixed.
+A change in the definition of the strong scale can
+shift a finite logarithm constant. Here the scale
+relation and the contours fix both that definition
+and the constant in \eqref{GE-IX-A-6-Bweak}.
+
+\section{The response carried by the two periods}
+\label{GE-IX-A-6-response}
+
+The exact periods let us explain the difference between
+$a_D/a$ and $da_D/da$ throughout the real ray. This difference
+measures how much the magnetic response changes while the
+electric coordinate varies. The second-order equation
+\eqref{GE-IX-A-6-rigidpf} has no first-derivative term.
+Consequently its two solutions have a conserved Wronskian.
+In the present order of the periods, define
+\begin{equation}
+ \mathcal W=a\,a_D'-a_D\,a',\qquad
+ \mathcal W'=a\,a_D''-a_D\,a''=0.
+\end{equation}
+The cancellation follows by inserting
+$a''=-a/[4(u^2-L^2)]$ and the same equation for $a_D$.
+It holds on every smooth patch reached by the specified
+continuation. We can determine the constant in a region
+where the periods are simple. Their weak limits give
+\begin{equation}
+ a\sim\sqrt{2u},\qquad
+ a_D\sim\frac{i}{\pi}a(h-2),\qquad h'=\frac1u.
+\end{equation}
+Terms proportional to $a'$ cancel in the determinant, leaving
+\begin{equation}
+\label{GE-IX-A-6-wronskian}
+ \mathcal W=\lim_{u\to+\infty}\frac{i}{\pi}\frac{a^2}{u}
+               =\frac{2i}{\pi}.
+\end{equation}
+The inverse-power corrections vanish in this limit. Since the
+Wronskian is constant, its leading weak value fixes it exactly.
+Its nonzero value also shows that the two periods are
+independent solutions, even though their leading powers of
+$u$ coincide.
+
+Divide \eqref{GE-IX-A-6-wronskian} by $aa'$. On the ray
+$u>L$, both factors are strictly positive by their defining
+integrals, and we obtain
+\begin{equation}
+\label{GE-IX-A-6-ratiogap}
+ \tau-\frac{a_D}{a}=\frac{2i}{\pi aa'},\qquad
+ \operatorname{Im}\tau>
+             \operatorname{Im}\frac{a_D}{a}>0.
+\end{equation}
+Thus the two curves in Figure~\ref{GE-IX-A-6-fig-coupling}
+cannot coincide anywhere on this open ray. A quotient of
+periods compares the values already accumulated along two
+contours. The derivative quotient compares their responses
+to the same small variation of the vacuum. The constant
+Wronskian relates those comparisons without identifying them.
+
+For example the elliptic formulas give the following values,
+independent of the positive choice of $L$:
+\begin{equation}
+\begin{array}{c|ccc}
+ u/L&a/\sqrt L&\operatorname{Im}(a_D/a)&\operatorname{Im}\tau\\ \hline
+ 3&2.43201345&0.37273393&1.00000000\\
+ 5&3.15429652&0.53678596&1.17015938
+\end{array}
+\end{equation}
+Changing from $u/L=3$ to $5$ changes the elliptic parameter
+from $1/2$ to $1/3$. At the first point the equality
+$K(1-m)=K(m)$ fixes $\tau=i$. At the second point the
+complementary parameters differ, so this special value no
+longer holds. The ratio $a_D/a$ is smaller at both points
+by the exact positive amount in
+\eqref{GE-IX-A-6-ratiogap}.
+
+The same identity tells us how the two ratios change.
+Differentiating them and using the period equation yields
+\begin{align}
+ \frac{d}{du}\left(\frac{a_D}{a}\right)
+       &=\frac{\mathcal W}{a^2}=\frac{2i}{\pi a^2},\\
+ \frac{d\tau}{du}
+       &=\frac{a_D''a'-a_D'a''}{(a')^2}
+         =\frac{\mathcal W}{4(u^2-L^2)(a')^2}
+         =\frac{i}{2\pi(u^2-L^2)(a')^2}.
+ \label{GE-IX-A-6-taumonotone}
+\end{align}
+Both imaginary parts increase strictly with $u$ on the real
+ray. In the gauge kinetic normalization already chosen,
+$\operatorname{Im}\tau=4\pi/g^2$, this means that the photon
+coupling decreases as the vacuum moves toward weak coupling.
+For complex $u$, these derivatives remain local analytic
+identities, but there is no corresponding ordering of their
+complex values.
+
+Finally the scale dependence of this comparison is fixed by
+homogeneity. Substituting $x=L\xi$ into the period integrals
+gives, with $r=u/L$,
+\begin{equation}
+ a(u,L)=\sqrt L\,\mathfrak a(r),\qquad
+ a_D(u,L)=\sqrt L\,\mathfrak a_D(r),\qquad
+ a'=L^{-1/2}\mathfrak a'(r).
+\end{equation}
+The product $aa'$ in \eqref{GE-IX-A-6-ratiogap} is therefore
+dimensionless and depends only on $r$. Raising $L$ at fixed
+$u/L$ rescales both particle central charges by $\sqrt L$
+and leaves their dimensionless response unchanged. This
+separates a change of the physical mass scale from a change
+of vacuum within the same scaled family.
+
+\section{The two finite monodromies}
+\label{GE-IX-A-6-monodromy}
+
+A logarithm at weak coupling gives the monodromy around
+both finite singularities. To distinguish the singularities
+we need a contour that shrinks at one of them.
+Let $u=L+\delta$ with $\delta>0$ initially.
+In \eqref{GE-IX-A-6-intB} put $x=L+\delta v$.
+The length of the cut and the two square roots give
+\begin{equation}
+\label{GE-IX-A-6-shrinking}
+ a_D=\frac{i\sqrt2}{\pi}
+       \frac{\delta}{\sqrt{2L}}
+       \int_0^1\sqrt{\frac{1-v}{v}}\,dv+O(\delta^2)
+     =\frac{i\delta}{2\sqrt L}+O(\delta^2).
+\end{equation}
+The integral is $\pi/2$. In contrast, the electric contour
+does not vanish. In \eqref{GE-IX-A-6-intA} at $u=L$ the
+factor $\sqrt{L-x}$ cancels, leaving
+\begin{equation}
+ a(L)=\frac{\sqrt2}{\pi}\int_{-L}^L
+                \frac{dx}{\sqrt{x+L}}=\frac{4\sqrt L}{\pi}.
+\end{equation}
+The shrinking contour gives a local magnetic coordinate.
+
+The derivative of the electric integral is singular.
+Writing $q=L-x$, the endpoint contribution has the
+kernel $[q(q+\delta)]^{-1/2}/\sqrt{2L}$.
+For a cutoff $q_0$ fixed and small compared with $L$,
+\begin{equation}
+ \int_0^{q_0}\frac{dq}{\sqrt{q(q+\delta)}}
+   =2\operatorname{arsinh}\sqrt{q_0/\delta}
+   =-\log(\delta/L)+O(1).
+\end{equation}
+In $a'$ this gives the coefficient
+$-1/(2\pi\sqrt L)$ of $\log(\delta/L)$.
+By the local differential equation
+\eqref{GE-IX-A-6-rigidpf}, only the vanishing analytic
+solution can multiply the logarithm. Comparing its
+slope in \eqref{GE-IX-A-6-shrinking} gives
+\begin{equation}
+\label{GE-IX-A-6-local-log}
+ a=a_{\rm an}+\frac{i}{\pi}a_D\log(\delta/L)
+\end{equation}
+with $a_{\rm an}$ analytic at $\delta=0$. A
+counterclockwise loop adds $2\pi i$ to the
+logarithm, and hence sends $a$ to $a-2a_D$.
+
+For the complete based convention, let
+$\boldsymbol\Pi=(a_D,a)^{\mathsf T}$ at a real base
+point $u_0>L$. Both small loops are counterclockwise.
+The stem to $+L$ is approached from the right. The
+stem to $-L$ passes below $+L$, as in
+Figure~\ref{GE-IX-A-6-fig-loops}. Use a large
+counterclockwise loop enclosing both singularities
+in the finite, scaled $u$ plane. This loop is taken
+after the limit in \eqref{GE-IX-A-6-todalimit}; it
+does not surround the two displaced critical values
+of the finite-$\epsilon$ curve. The large loop
+changes $\sqrt u$ to $-\sqrt u$ and adds $2\pi i$
+to $\log u$. Equations \eqref{GE-IX-A-6-Aweak} and
+\eqref{GE-IX-A-6-Bweak} then give
+\begin{equation}
+\label{GE-IX-A-6-mplus-infty}
+ M_+=\begin{pmatrix}1&0\\-2&1\end{pmatrix},
+ \qquad
+ M_\infty=\begin{pmatrix}-1&2\\0&-1\end{pmatrix}.
+\end{equation}
+A positively oriented loop in the local coordinate $1/u$
+would give $M_\infty^{-1}$ instead.
+
+\begin{figure}[htbp]
+\centering
+\input{chapter-XI.6/figures/loops.tex}
+\caption{Based loops in the finite $u$ plane, with base point
+$u_0>L$. Each stem is traversed in both directions; the arrows on
+the circles indicate counterclockwise continuation. The lower
+stem fixes the meaning of the $-L$ matrix in the frame at
+$u_0$. The dashed outer loop is counterclockwise in $u$, not in
+$1/u$.}
+\label{GE-IX-A-6-fig-loops}
+\end{figure}
+
+In this cut system the large loop is homotopic to
+traversing the $+$ loop and then the lower-stem $-$ loop.
+The counterclockwise boundary of a thin neighborhood of the
+stems runs along the horizontal stem to $+L$ and returns along
+its other edge to the lower stem for $-L$. The period matrices are written as left actions on a
+column. To continue the functions along the second path,
+continue the entries of $M_+\boldsymbol\Pi$; the
+constant $M_+$ stays on the left. Thus the based path
+order gives $M_\infty=M_+M_-$. Solving for the second
+finite monodromy gives
+\begin{equation}
+\label{GE-IX-A-6-mminus}
+ M_- = M_+^{-1}M_\infty
+     = \begin{pmatrix}-1&2\\-2&3\end{pmatrix}.
+\end{equation}
+For example, reversing the order in the matrix product
+would give $\left(\begin{smallmatrix}-5&2\\-8&3\end{smallmatrix}\right)$
+instead of $M_\infty$. Moving the minus stem across
+the other singularity changes its matrix by conjugation.
+The path is part of the specification.
+
+A charge row $q=(n_m,n_e)$ with $qM=q$ gives an invariant
+combination $q\boldsymbol\Pi$. Here the primitive rows are
+\begin{equation}
+\label{GE-IX-A-6-vanishing}
+ q_+=(1,0),\qquad q_-=(1,-1).
+\end{equation}
+At a finite singularity the local solutions have
+analytic and logarithmic parts. The invariant solution
+is the analytic one because the other picks up the
+nonzero log shift. For any analytic solution
+\eqref{GE-IX-A-6-rigidpf} at $u=\pm L$ forces its
+constant term to vanish. Hence the two invariant
+combinations really are the vanishing $a_D$ and $a_D-a$,
+not just fixed charge labels. In the pure gauge theory
+the first is the monopole charge and the second the
+dyon charge, up to overall signs. This identification
+uses the light-particle interpretation of the
+Seiberg--Witten solution in the isolated protected
+sector. A vanishing period alone does not prove that
+a particle with that charge is present.
+
+Why does the first matrix in \eqref{GE-IX-A-6-mplus-infty}
+have a shear of magnitude two if the primitive cover
+cycle has a single nodal twist? In the cover basis
+$(B',A')$ the period vector for compact gauge boundaries
+is obtained by multiplying the second component by two.
+The two finite matrices in the primitive cover basis
+are therefore
+\begin{equation}
+ \widetilde M_+=
+     \begin{pmatrix}1&0\\-1&1\end{pmatrix},
+ \qquad
+ \widetilde M_-=
+     \begin{pmatrix}-1&4\\-1&3\end{pmatrix}.
+\end{equation}
+Here $M_\pm=S\widetilde M_\pm S^{-1}$ with $S=\operatorname{diag}(1,2)$.
+This is the same index-two effect we found from the
+windings in Section~\ref{GE-IX-A-6-relative}. The
+differential and the lattice are needed together to
+recover the period monodromies.
+
+It is useful to repeat the calculation after an integral
+change of magnetic frame. Keep the based paths fixed and
+let $k\in\mathbb Z$. The shear and its action are
+\begin{equation}
+ T_k=\begin{pmatrix}1&k\\0&1\end{pmatrix},\qquad
+ \boldsymbol\Pi^{(k)}=T_k\boldsymbol\Pi
+             =\begin{pmatrix}a_D+ka\\a\end{pmatrix}.
+\end{equation}
+Continuing this new column around the same loop gives
+$T_kM\boldsymbol\Pi$, so its matrix must be
+$M^{(k)}=T_kMT_k^{-1}$. Direct multiplication gives
+\begin{equation}
+\label{GE-IX-A-6-shears}
+ M_+^{(k)}=\begin{pmatrix}1-2k&2k^2\\-2&1+2k\end{pmatrix},
+ \qquad
+ M_-^{(k)}=\begin{pmatrix}-1-2k&2(k+1)^2\\-2&3+2k\end{pmatrix}.
+\end{equation}
+The central charge must describe the same state in either
+frame. Its row therefore changes by the inverse matrix:
+\begin{equation}
+ q^{(k)}=qT_k^{-1},\qquad
+ q_-^{(k)}=(1,-1-k),\qquad
+ q_-^{(k)}\boldsymbol\Pi^{(k)}=a_D-a.
+\end{equation}
+For a worked example take $k=-1$. Then $a_D^{(-1)}=a_D-a$
+and
+\begin{equation}
+ M_+^{(-1)}=\begin{pmatrix}3&2\\-2&-1\end{pmatrix},\qquad
+ M_-^{(-1)}=\begin{pmatrix}1&0\\-2&1\end{pmatrix},\qquad
+ q_-^{(-1)}=(1,0).
+\end{equation}
+The singularity at $-L$ now has the magnetic form of the
+shear, because its vanishing central charge is the first
+coordinate. The state and the singularity have not changed;
+the electric and magnetic labels have. By contrast,
+reversing a loop at a fixed frame replaces $M$ by $M^{-1}$.
+Its fixed charge row stays the same, while the sign of the
+logarithmic continuation reverses. Conjugating a matrix and
+inverting it answer different questions.
+
+\section{Two photons from an $A_2$ fibration}
+\label{GE-IX-A-6-su3-mirror}
+
+What changes when two independent fiber spheres can shrink?
+An $A_2$ surface fiber has two simple-root curves. Fibering that
+surface over a base $\mathbb P^1$ engineers the protected sector
+of pure $SU(3)$ theory. A generic Coulomb vacuum retains two
+photons. We therefore need four gauge periods and a symmetric
+$2\times2$ response matrix. The rank-one method still starts
+from a Laurent polynomial, but its compact curve will have genus
+two. We will carry one example from that polynomial to its periods
+and then recover the rank-one sector by making one root heavy.
+
+Use six monomials in the order
+$(z,z^{-1},1,t,t^2,t^3)$. Their height and exponent rows are
+\begin{equation}
+\label{GE-IX-A-6-su3-rays}
+ R_3=\begin{pmatrix}
+ 1&1&1&1&1&1\\
+ 1&-1&0&0&0&0\\
+ 0&0&0&1&2&3
+ \end{pmatrix}.
+\end{equation}
+The three integral relations that describe the base and the two
+fiber classes are
+\begin{equation}
+\label{GE-IX-A-6-su3-mori}
+\begin{split}
+ \ell_b&=(1,1,-2,0,0,0),\\
+ \ell_1&=(0,0,1,-2,1,0),\\
+ \ell_2&=(0,0,0,1,-2,1).
+\end{split}
+\end{equation}
+Indeed, multiplying each row by $R_3^t$ gives zero. The second
+difference in the last two rows is the $A_2$ chain. Its two
+compact surfaces supply the two magnetic gauge directions.
+The mirror equation is $UV=H$, where
+\begin{equation}
+ H=a(z+z^{-1})+b_0+b_1t+b_2t^2+b_3t^3 .
+\end{equation}
+The coefficient products invariant under rescaling the monomials
+are obtained directly from \eqref{GE-IX-A-6-su3-mori},
+\begin{equation}
+\label{GE-IX-A-6-su3-z}
+ z_b=\frac{a^2}{b_0^2},\qquad
+ z_{f_1}=\frac{b_0b_2}{b_1^2},\qquad
+ z_{f_2}=\frac{b_1b_3}{b_2^2}.
+\end{equation}
+As in the $F_0$ example, these are algebraic coordinates. A
+flat K\"ahler exponential requires the mirror map.
+
+To retain two finite Coulomb parameters, bring the cubic close
+to a triple root at $t=1$. Introduce an inverse-mass parameter
+$\eta$, a mass cubed $s\ne0$, and parameters $u,v$ of mass
+dimensions two and three. Choose the coefficient chart
+\begin{equation}
+\label{GE-IX-A-6-su3-chart}
+\begin{split}
+ a&=\frac{\eta^3s}{2},\qquad
+ b_0=1-\eta^2u+\eta^3v,\\
+ b_1&=-3+\eta^2u,\qquad b_2=3,\qquad b_3=-1.
+\end{split}
+\end{equation}
+The fiber polynomial has four monomials, $1,t,t^2,t^3$.
+At the triple root their coefficients are $(1,-3,3,-1)$.
+The departures of $b_0$ and $b_1$ in the displayed chart carry
+the two distinct vacuum coordinates: $u$ enters both at order
+$\eta^2$, while $v$ enters $b_0$ at order $\eta^3$.
+In particular,
+\begin{equation}
+\label{GE-IX-A-6-su3-zlimit}
+\begin{split}
+ z_b&=\frac{\eta^6s^2}{4}\bigl(1+O(\eta^2)\bigr),\\
+ z_{f_1}&=\frac13-\frac{\eta^2u}{9}
+                  +\frac{\eta^3v}{3}+O(\eta^4),\\
+ z_{f_2}&=\frac13-\frac{\eta^2u}{9}.
+\end{split}
+\end{equation}
+Thus $u$ is resolved at order $\eta^2$, while the difference of
+the two fiber coordinates resolves $v$ at order $\eta^3$.
+Setting both fiber coordinates to $1/3$ before this resolution
+would discard the Coulomb branch. The base exponent is six,
+as expected for pure $SU(3)$. No numerical identification of
+$\eta$ with the $F_0$ parameter $\epsilon$ is needed here.
+
+Set $t=1+\eta x$, keeping $x$ finite. The complete polynomial
+in this chart becomes
+\begin{equation}
+\label{GE-IX-A-6-su3-toda}
+ \frac{H}{\eta^3}
+ =\frac{s}{2}(z+z^{-1})-P(x),\qquad
+ P(x)=x^3-ux-v .
+\end{equation}
+This equality is exact. The limiting operation is still needed
+for the differential and for the interpretation of the surviving
+periods. Define
+\begin{equation}
+\label{GE-IX-A-6-su3-curve}
+ y=\frac{s}{2}(z-z^{-1}),\qquad
+ y^2=P(x)^2-s^2,\qquad z=\frac{P+y}{s}.
+\end{equation}
+The six simple roots of $(P-s)(P+s)$ are branch points of a
+double cover of the $x$-sphere. Riemann--Hurwitz gives
+$2g-2=2(-2)+6$, hence $g=2$. We write
+$s=\Lambda_3^3$ and $q=s^2=\Lambda_3^6$; the choice of sign of
+$s$ exchanges the two cubic factors.
+
+The logarithmic three-form reduction supplies
+$\log t\,d\log z$. In the zoomed chart,
+\begin{equation}
+\label{GE-IX-A-6-su3-differential}
+ \frac{\log t}{\eta}\frac{d\log z}{2\pi i}
+ \longrightarrow
+ \lambda_3=\frac{x\,d\log z}{2\pi i}
+ =\frac{x(3x^2-u)}{2\pi i\,y}\,dx .
+\end{equation}
+All terms have mass dimension one. We fix the common period unit
+so that a small electric period tends to a root $e_i$ of $P$ at
+weak coupling. Denote these small electric periods by $E_i$;
+their contours and orientations are specified next. In this
+eigenvalue convention the $W$ central charges and BPS masses are
+\begin{equation}
+\label{GE-IX-A-6-su3-mass}
+ Z_{ij}=E_i-E_j,\qquad M_{W_{ij}}=\sqrt2\,|E_i-E_j| .
+\end{equation}
+The protected mirror identification and the matching to the
+wrapped-brane mass fix this common physical unit. Polynomial
+algebra by itself fixes neither that identification nor isolation
+from bulk modes. The latter remains the local-limit assumption
+used in the preceding construction.
+
+\section{Four periods and a matrix of couplings}
+\label{GE-IX-A-6-su3-periods}
+
+Which genus-two cycles carry the gauge charges? Start in a real
+weak-coupling patch with three distinct real roots $e_i$ of $P$.
+For sufficiently small positive $s$, each root splits into a
+pair of branch points. Let their increasing order be
+$b_1<\cdots<b_6$, and place cuts on the three paired intervals.
+Orient $A_i$ counterclockwise on the sheet defined near an
+enclosing circle by
+\begin{equation}
+\label{GE-IX-A-6-su3-sheet}
+ y=P\sqrt{1-\frac{s^2}{P^2}},\qquad
+ \sqrt{1-\frac{s^2}{P^2}}\longrightarrow1
+ \quad(s\longrightarrow0).
+\end{equation}
+Then $E_i=\oint_{A_i}\lambda_3\to e_i$, because the limiting
+integrand is $xP'/P$. Each contour has $z$ winding $+1$.
+For example,
+\begin{equation}
+ \frac{1}{2\pi i}\oint_{A_i}d\log z
+ =\frac{1}{2\pi i}\oint_{A_i}\frac{P'}{y}\,dx=1 .
+\end{equation}
+This integer is fixed under a smooth deformation of the contour
+that avoids punctures. On the same small contour,
+$t=1+\eta x$ has zero winding for sufficiently small $\eta$.
+
+An individual $A_i$ therefore fails the zero-winding condition
+for a compact three-cycle boundary. To see which combinations
+can be corrected by puncture loops, first return to the finite
+$\eta$ Laurent curve. At $t=0$ there are two ordinary solutions
+for $z$, each with local winding $(n_z,n_t)=(0,1)$.
+At infinity, balance $z$ or $z^{-1}$ against the cubic term.
+Writing a local parameter as $h=1/t$ gives
+\begin{equation}
+\label{GE-IX-A-6-su3-punctures}
+\begin{array}{c|c|c}
+\text{end}&\text{leading relation}&(n_z,n_t)\\ \hline
+ t=0\text{, first}&z\to z_0\ne0&(0,1)\\
+ t=0\text{, second}&z\to z_1\ne0&(0,1)\\
+ t=\infty\text{, first}&z\sim t^{-3}&(3,-1)\\
+ t=\infty\text{, second}&z\sim t^3&(-3,-1)
+\end{array}
+\end{equation}
+Punctures can cancel electric $z$ winding only in multiples of
+three. Differences of two $A_i$ already have zero winding in
+both torus coordinates. They give the two simple-root electric
+boundaries
+\begin{equation}
+\label{GE-IX-A-6-su3-roots}
+ \alpha_1=A_1-A_2,\qquad \alpha_2=A_2-A_3 .
+\end{equation}
+On the compactified curve $A_1+A_2+A_3=0$. Thus, in its
+primitive electric basis $(A_1,A_2)$, the two root rows are
+\begin{equation}
+ C_e=\begin{pmatrix}1&-1\\1&2\end{pmatrix},\qquad
+ \det C_e=3 .
+\end{equation}
+This index-three projection is the $A_2$ root lattice inside the
+primitive electric period lattice. It follows from this curve's
+punctures. The degree-two elliptic map used earlier has no role
+in this genus-two calculation.
+
+\begin{figure}[htbp]
+\centering
+\input{chapter-XI.6/figures/su3_cuts.tex}
+\caption{The three weak-coupling cuts of the genus-two curve,
+shown schematically rather than to scale. The contours $A_i$
+encircle individual cuts on the specified sheet. A solid gap
+arrow travels from right to left on that sheet; the dashed
+return is on the opposite sheet. These define $\beta_1$ and
+$\beta_2$. Electric differences cancel the common $z$ winding.
+The canonical magnetic basis is $B_1=\beta_1+\beta_2$,
+$B_2=\beta_2$.}
+\label{GE-IX-A-6-su3-fig-cuts}
+\end{figure}
+
+For the magnetic directions use the gap cycles in
+Figure~\ref{GE-IX-A-6-su3-fig-cuts}. The first goes from $b_3$
+to $b_2$ on the specified sheet and returns on the other sheet;
+the second goes from $b_5$ to $b_4$ and returns. Between the
+first two cuts $P>s$, so the two lifts of $z$ are on the
+positive real ray. Between the next two cuts $P<-s$, so they
+are on the negative real ray. Each lift goes out and returns
+without winding around zero. With the stated orientations the
+intersections are
+\begin{equation}
+\label{GE-IX-A-6-su3-intersections}
+ (A_i\cdot\beta_j)=
+ \begin{pmatrix}1&0\\-1&1\\0&-1\end{pmatrix},\qquad
+ B_1=\beta_1+\beta_2,\quad B_2=\beta_2 .
+\end{equation}
+Consequently $A_i\cdot B_j=\delta_{ij}$ for $i,j=1,2$.
+The root electric boundaries paired with the two gap magnetic
+cycles have the expected Cartan form,
+\begin{equation}
+\label{GE-IX-A-6-su3-cartan}
+ (\alpha_i\cdot\beta_j)=
+ \begin{pmatrix}2&-1\\-1&2\end{pmatrix} .
+\end{equation}
+These are local particle-charge statements. Specifying the
+maximal allowed Wilson--'t Hooft lines, or the absolute global
+form of a compact completion, requires more information than
+these gauge periods.
+
+Define the four independent period coordinates by
+\begin{equation}
+\label{GE-IX-A-6-su3-four}
+ \mathbf E=\begin{pmatrix}E_1\\E_2\end{pmatrix},\qquad
+ \mathbf b=\begin{pmatrix}b^{\rm mag}_1\\b^{\rm mag}_2\end{pmatrix},
+ \qquad b^{\rm mag}_i=\oint_{B_i}\lambda_3 .
+\end{equation}
+The superscript distinguishes magnetic periods from branch
+points. The remaining electric period is $E_3=-E_1-E_2$.
+Indeed, at the two infinities
+$xP'/y=\pm(3+O(x^{-2}))$. The differential has no residue,
+and the sum of the three small-cut contours has zero period.
+
+There are two independent ways to change the vacuum. A ratio
+of two period components no longer even has the correct matrix
+type for their response. Use the two Jacobians, whose rows are
+cycles and whose columns are the coordinates $(u,v)$,
+\begin{equation}
+\label{GE-IX-A-6-su3-jacobians}
+ J_{ik}=\frac{\partial E_i}{\partial m_k},\qquad
+ D_{ik}=\frac{\partial b^{\rm mag}_i}{\partial m_k},\qquad
+ (m_1,m_2)=(u,v).
+\end{equation}
+Where $J$ is invertible, $d\mathbf b=D\,d\mathbf m$ and
+$d\mathbf E=J\,d\mathbf m$ give
+\begin{equation}
+\label{GE-IX-A-6-su3-tau}
+ \tau_3=D J^{-1},\qquad
+ db^{\rm mag}_i=(\tau_3)_{ij}\,dE_j .
+\end{equation}
+Special geometry identifies this symmetric matrix with the
+Hessian of the prepotential in the declared primitive period
+coordinates. Its imaginary part is positive in a physical
+patch. These coordinates retain the particle root sublattice
+in \eqref{GE-IX-A-6-su3-roots}; they do not replace it by all
+primitive electric cycles.
+
+We can compute the Jacobians without differentiating moving
+branch endpoints. From $\log z$ and \eqref{GE-IX-A-6-su3-curve},
+\begin{equation}
+ \partial_u\log z=-\frac{x}{y},\qquad
+ \partial_v\log z=-\frac1y .
+\end{equation}
+For either parameter, differentiate $x\,d\log z$ and integrate
+by parts. This gives the complete identities
+\begin{equation}
+\label{GE-IX-A-6-su3-holomorphic}
+\begin{split}
+ \partial_u\lambda_3&=\frac{x\,dx}{2\pi i\,y}
+          +d\left(-\frac{x^2}{2\pi i\,y}\right),\\
+ \partial_v\lambda_3&=\frac{dx}{2\pi i\,y}
+          +d\left(-\frac{x}{2\pi i\,y}\right).
+\end{split}
+\end{equation}
+The exact terms have single-valued meromorphic primitives on
+the smooth curve and integrate to zero on transported closed
+cycles. The two surviving forms, $x\,dx/y$ and $dx/y$, are a
+basis of holomorphic one-forms. The order in
+\eqref{GE-IX-A-6-su3-jacobians} is therefore directly visible in
+the integrands.
+
+Here is a complete numerical vacuum in units of an arbitrary
+reference mass. Take
+\begin{equation}
+ u=7,\qquad v=6,\qquad s=0.1,\qquad
+ P=(x+2)(x+1)(x-3).
+\end{equation}
+The ordered branch points are
+\begin{equation}
+\label{GE-IX-A-6-su3-branchvalues}
+\begin{split}
+ (b_1,b_2)&=(-2.019540319,-1.979497290),\\
+ (b_3,b_4)&=(-1.025491504,-0.975448386),\\
+ (b_5,b_6)&=(2.994988705,3.004988794).
+\end{split}
+\end{equation}
+For the $A$ integrals, circles $x=e_i+0.2e^{i\theta}$ enclose
+one pair each and avoid the other cuts. On them use
+\eqref{GE-IX-A-6-su3-sheet}. For a magnetic gap $[l,r]$, let
+$G(x)$ be the product of $x-b_k$ over the other four branch
+points and put $\sigma=\operatorname{sign}P((l+r)/2)$. The
+endpoint substitution
+\begin{equation}
+\label{GE-IX-A-6-su3-quadrature}
+ x=l+(r-l)\sin^2\frac\theta2,\qquad
+ y=\sigma\sqrt{(x-l)(r-x)}\sqrt{-G(x)}
+\end{equation}
+cancels the square-root endpoints. For a numerator $N(x)$ this
+right-to-left gap cycle gives
+\begin{equation}
+ \oint_{\beta}\frac{N(x)\,dx}{2\pi i\,y}
+ =-\frac1{\pi i}\int_0^\pi
+       \frac{N(x(\theta))}{\sigma\sqrt{-G(x(\theta))}}\,d\theta .
+\end{equation}
+Use $N=xP'$ for the period and $N=x,1$ for its two derivatives.
+Thus the same smooth real integrals determine both $\mathbf b$
+and $D$. Combining them with the three enclosing-circle
+integrals gives
+\begin{equation}
+\label{GE-IX-A-6-su3-values}
+\begin{split}
+ (E_1,E_2,E_3)&=(-1.999759552,-1.000234823,2.999994375),\\
+ \mathbf b&=-i\begin{pmatrix}6.881015151\\6.086481413\end{pmatrix},\\
+ J&=\begin{pmatrix}
+ -0.400501344&0.200322994\\
+ 0.250500191&-0.250323659
+ \end{pmatrix}.
+\end{split}
+\end{equation}
+The magnetic Jacobian obtained from the two gap integrals is
+\begin{equation}
+ D=i\begin{pmatrix}
+ -1.044322345&0.164634323\\
+ -0.097704191&-0.474282433
+ \end{pmatrix}.
+\end{equation}
+Its columns follow the same $(u,v)$ order as $J$. Finally the
+matrix response is
+\begin{equation}
+\label{GE-IX-A-6-su3-responsevalues}
+\begin{split}
+ \tau_3&=i\begin{pmatrix}
+ 4.397044385&2.861075031\\
+ 2.861075031&4.184269083
+ \end{pmatrix},\\
+ \operatorname{eig}(\operatorname{Im}\tau_3)
+ &=(1.427604400,7.153709068).
+\end{split}
+\end{equation}
+The off-diagonal entry measures the response of one magnetic
+coordinate to the other electric coordinate. The positive
+eigenvalues give positive photon kinetic terms in this patch.
+Their symmetry is also a useful check on the independently
+evaluated $A$ and $B$ integrals. Changing the order to $J^{-1}D$
+would not implement the chain rule in
+\eqref{GE-IX-A-6-su3-jacobians}.
+
+\section{Weak coupling and the split discriminant}
+\label{GE-IX-A-6-su3-degeneration}
+
+How does the genus-two solution resolve a classical gauge
+singularity? We can first approach weak coupling without crossing
+any discriminant. Choose a circle around one root $e_i$ of $P$
+with $|s/P|<1$ everywhere on it. The square root has the uniformly
+convergent binomial expansion
+\begin{equation}
+\label{GE-IX-A-6-su3-binomial}
+ \frac1y=\frac1P\left(1+\frac{s^2}{2P^2}
+                     +\frac{3s^4}{8P^4}+\cdots\right).
+\end{equation}
+Uniform convergence on this fixed circle permits termwise
+integration. The electric period becomes
+\begin{equation}
+ E_i=e_i+\frac{s^2}{2}
+          \operatorname*{Res}_{x=e_i}\frac{xP'}{P^3}
+             +O(s^4).
+\end{equation}
+The correction is simple enough to derive without solving a
+system of differential equations. A total derivative gives
+\begin{equation}
+ d\left(\frac{x}{P^2}\right)
+ =\left(\frac1{P^2}-\frac{2xP'}{P^3}\right)dx,
+ \qquad
+ \operatorname*{Res}_{e_i}\frac{xP'}{P^3}
+ =\frac12\operatorname*{Res}_{e_i}\frac1{P^2}.
+\end{equation}
+Writing $x=e_i+\xi$ and $A=P'(e_i)\ne0$ gives
+\begin{equation}
+ \frac1{P^2}
+ =\frac1{A^2\xi^2}
+     \left(1-\frac{P''(e_i)}{A}\xi+O(\xi^2)\right).
+\end{equation}
+It follows that the first instanton-order displacement is
+\begin{equation}
+\label{GE-IX-A-6-su3-electricweak}
+ E_i=e_i-\frac{s^2P''(e_i)}{4P'(e_i)^3}+O(s^4)
+ =e_i-\frac{3s^2e_i}{2(3e_i^2-u)^3}+O(s^4).
+\end{equation}
+The expansion parameter is $q=s^2=\Lambda_3^6$. Its coefficient
+is singular when two classical roots approach each other, so a
+small $q$ alone is not a uniform weak-coupling condition there.
+The enclosing-circle criterion states the actual local domain.
+
+For the vacuum just calculated, the three first corrections are
+\begin{equation}
+ (\Delta E_1,\Delta E_2,\Delta E_3)
+ =(0.000240000,-0.000234375,-0.000005625).
+\end{equation}
+They sum to zero. Comparing with
+\eqref{GE-IX-A-6-su3-values}, the omitted terms are approximately
+$4.48\times10^{-7},-4.48\times10^{-7},-8.04\times10^{-11}$,
+respectively. Halving $s$ reduces these remainders by about
+sixteen, as the next power $s^4$ predicts. The corresponding
+$W$ periods involve differences, for example
+\begin{equation}
+ E_1-E_2=-0.999524729+\cdots,\qquad
+ E_2-E_3=-4.000229198+\cdots .
+\end{equation}
+Together with \eqref{GE-IX-A-6-su3-mass}, this converts the curve
+calculation into protected particle masses. Chapter 7 compares
+such weak gauge quantities with the contributions of curves
+wrapping the base.
+
+To locate the quantum singularities, factor the sextic into its
+two cubics. The cubic discriminants and their resultant are
+\begin{equation}
+\label{GE-IX-A-6-su3-factors}
+ \Delta_\pm=4u^3-27(v\pm s)^2,\qquad
+ \operatorname{Res}_x(P-s,P+s)=(2s)^3 .
+\end{equation}
+The resultant is particularly transparent: at each of the three
+roots of $P-s$, the other factor has value $2s$. The
+discriminant of a product is the product of the two
+discriminants times the square of the resultant. Hence
+\begin{equation}
+\label{GE-IX-A-6-su3-discriminant}
+ \operatorname{Disc}_x(P^2-s^2)
+ =64s^6\,[4u^3-27(v+s)^2]\,[4u^3-27(v-s)^2].
+\end{equation}
+For $s\ne0$, a generic zero comes from a collision of roots
+within one cubic. It does not come from the two members of an
+individual weak-coupling cut, which belong to opposite cubics.
+For example, at $u=7,v=6,s=0.1$,
+\begin{equation}
+ \Delta_+=367.33,\qquad \Delta_-=432.13,
+\end{equation}
+so the period calculation lies on a smooth fiber. At fixed
+$u,v$, the reduced discriminant has the classical limit
+\begin{equation}
+ \frac{\operatorname{Disc}_x(P^2-s^2)}{64s^6}
+ \longrightarrow (4u^3-27v^2)^2 .
+\end{equation}
+The full sextic discriminant instead vanishes at $s=0$, when
+$y^2=P^2$ is singular for every vacuum. Dividing out its explicit
+scale factor is essential in comparing the classical loci.
+
+We can now resolve one ordinary quantum singularity locally.
+For fixed $s\ne0$, choose a double root at $x=r$ of $P-s$.
+The conditions $P'(r)=0$ and $P(r)=s$ give
+\begin{equation}
+\label{GE-IX-A-6-su3-node}
+ u_*=3r^2,\qquad v_*=-2r^3-s,\qquad
+ P-s=(x-r)^2(x+2r).
+\end{equation}
+An isolated ordinary node requires
+\begin{equation}
+ r\ne0,\qquad 2r^3+s\ne0 .
+\end{equation}
+The first condition keeps a third root away; the second keeps
+the other cubic nonsingular, since at this vacuum
+$\Delta_-=-108s(2r^3+s)$.
+
+Move transversely by $v=v_*+\delta$ at fixed $u=u_*$, and
+write $x=r+\xi$. The local polynomial and its branch points are
+\begin{equation}
+\label{GE-IX-A-6-su3-localnode}
+\begin{split}
+ P-s&=3r\xi^2+\xi^3-\delta,\\
+ y^2&=2s(3r\xi^2-\delta)
+          +O(\xi^3,\delta\xi^2,\delta^2),\\
+ \xi_\pm&=\pm\sqrt{\frac{\delta}{3r}}+O(\delta).
+\end{split}
+\end{equation}
+Let $\nu$ enclose the two colliding points and choose the local
+sheet $y\sim\sqrt{6sr}\,\xi$ when $\delta=0$. The period
+vanishes at the node because $xP'/y$ is regular there. Its
+first derivative is fixed by the holomorphic form in
+\eqref{GE-IX-A-6-su3-holomorphic},
+\begin{equation}
+ \left.\frac{\partial Z_\nu}{\partial\delta}\right|_{\delta=0}
+ =\frac1{2\pi i}\oint_\nu\frac{d\xi}{\sqrt{6sr}\,\xi}
+ =\frac1{\sqrt{6sr}}.
+\end{equation}
+Thus the protected vanishing central charge has the local
+behavior
+\begin{equation}
+\label{GE-IX-A-6-su3-vanishing}
+ Z_\nu=\oint_\nu\lambda_3
+ =\frac{\delta}{\sqrt{6sr}}+O(\delta^2).
+\end{equation}
+The dimensions agree: $\delta$ has mass dimension three and
+$\sqrt{sr}$ has dimension two. At $r=1,s=0.1$, the slope is
+$1/\sqrt{0.6}=1.290994449$. Direct small-contour integration at
+$\delta=10^{-4}$ gives $Z_\nu=0.0001291077392$, consistent with
+the linear result and a quadratic remainder.
+
+A dual cycle intersecting $\nu$ once has a logarithmic period.
+For an orientation in which its continuation adds $Z_\nu$, its
+singular part is $Z_\nu\log\delta/(2\pi i)$. This is the local
+primitive Picard--Lefschetz action. The physical interpretation
+as a light charged hypermultiplet uses the protected gauge-theory
+dictionary, as it did for the rank-one monopole. At $r=0$ the
+local equation is instead $y^2=x^3(x^3+2s)$; the ordinary-node
+expansion no longer applies. We do not need that higher
+collision to compute the smooth periods or the generic
+singularities considered here.
+
+\section{Recovering a rank-one sector}
+\label{GE-IX-A-6-su3-heavy}
+
+Can the rank-two curve reproduce the rank-one solution with its
+specific mass convention? Separate one classical eigenvalue
+from the other two. To avoid confusing the separation with the
+rank-one period $a$, call the heavy displacement $a_h$ and
+factor the cubic as
+\begin{equation}
+\label{GE-IX-A-6-su3-heavyfactor}
+ P(x)=(x+2a_h)\bigl[(x-a_h)^2-U\bigr].
+\end{equation}
+Its roots are $-2a_h,a_h\pm\sqrt U$, so the last pair remains
+at finite relative distance while the two other root
+differences grow like $3a_h$. Matching coefficients gives
+\begin{equation}
+ u=3a_h^2+U,\qquad v=-2a_h^3+2a_hU .
+\end{equation}
+The divergent $W$ masses remove the off-diagonal directions
+connecting the isolated eigenvalue to the nearby pair from the
+finite-energy sector. There remains an
+interacting rank-one sector and a spectator photon.
+
+Set $x=a_h+X$, $s=3a_hS$, and $y=3a_hY$, and take
+$a_h\to+\infty$ with $X,U,S$ fixed. The full curve reads
+\begin{equation}
+ Y^2=\left(1+\frac{X}{3a_h}\right)^2(X^2-U)^2-S^2
+ \longrightarrow (X^2-U)^2-S^2 .
+\end{equation}
+This gives the scale relation in the present polynomial chart,
+\begin{equation}
+\label{GE-IX-A-6-su3-scaleheavy}
+ \Lambda_2^4=S^2=\frac{\Lambda_3^6}{9a_h^2}.
+\end{equation}
+Here $\Lambda_2^2=S$ names the scale of this limiting quartic.
+Although $s$ grows in this trajectory, $s/a_h^3$ goes to zero.
+The heavy-root separation, rather than a requirement that
+$\Lambda_3$ stay fixed, controls the reduction. Equation
+\eqref{GE-IX-A-6-su3-scaleheavy} is not an independently fixed
+worldsheet threshold constant for every finite fibration.
+
+The differential also contains a potentially large term,
+\begin{equation}
+ \lambda_3=\frac{a_h\,d\log z}{2\pi i}
+                     +\frac{X\,d\log z}{2\pi i}.
+\end{equation}
+Each small electric contour in the nearby pair has $z$ winding
+one. Their difference cancels the first term. The magnetic gap
+cycle has zero winding and cancels it as well. On these gauge
+boundaries the finite differential is therefore
+\begin{equation}
+\label{GE-IX-A-6-su3-lambdaeff}
+ \lambda_{\rm eff}=\frac{X\,d\log z}{2\pi i}
+ =\frac{2X^2}{2\pi i\,Y}\,dX,
+ \qquad \frac S2(z+z^{-1})=X^2-U .
+\end{equation}
+Taking only the curve limit and keeping the $a_h$ term would
+miss why the light periods are finite.
+
+We can compare this result with the original cubic in
+\S\ref{GE-IX-A-6-cubic} without changing its labels or units.
+Use a subscript ``old'' only within this comparison and set
+\begin{equation}
+\label{GE-IX-A-6-su3-oldmap}
+ p=\sqrt2X,\qquad u_{\rm old}=2U,\qquad
+ L_{\rm old}=2S,\qquad z_{\rm old}=-z.
+\end{equation}
+Then $p^2=u_{\rm old}-(L_{\rm old}/2)
+(z_{\rm old}+z_{\rm old}^{-1})$. The map to the old cubic is
+explicitly
+\begin{equation}
+ x_{\rm old}=-2(X^2-U),\qquad
+ y_{\rm old}=2i\sqrt2\,XY,
+\end{equation}
+and substitution gives
+\begin{equation}
+ y_{\rm old}^2=(x_{\rm old}^2-L_{\rm old}^2)
+                        (x_{\rm old}-u_{\rm old}).
+\end{equation}
+Its normalized differential pulls back to
+\begin{equation}
+\label{GE-IX-A-6-su3-oldlambda}
+ \frac{\sqrt2}{2\pi}
+   \frac{(x_{\rm old}-u_{\rm old})\,dx_{\rm old}}{y_{\rm old}}
+ =2\lambda_{\rm eff}.
+\end{equation}
+This factor acts together with the cycle map. It cannot be
+inferred from the visual similarity of two quartics.
+
+On the reference slice $U>S>0$, let $A_R$ be the
+counterclockwise small contour around the right-hand cut of the
+limiting quartic. The left contour becomes $-A_R$ in compact
+homology. Thus the root electric period is twice a primitive
+period. Let $\beta_{\rm gap}$ retain the right-to-left gap
+orientation used in the genus-two example. The old positive
+magnetic convention uses $-\beta_{\rm gap}$. The degree-two map
+and its period consequences are
+\begin{equation}
+\label{GE-IX-A-6-su3-oldcycles}
+\begin{split}
+ A_R&\longmapsto A_{\rm old},\qquad
+ -\beta_{\rm gap}\longmapsto2B_{\rm old},\\
+ E_R-E_L&\longrightarrow
+           2\oint_{A_R}\lambda_{\rm eff}=a_{\rm old},\\
+ -\oint_{\beta_{\rm gap}}\lambda_{\rm eff}
+       &\longrightarrow a_{D,\rm old}.
+\end{split}
+\end{equation}
+In particular the physical root mass tends to
+$\sqrt2|a_{\rm old}|$, exactly the earlier $W$ mass.
+The sign of the magnetic gap is part of the comparison, just
+as the stems were part of the rank-one monodromy calculation.
+The spectator photon and the heavy periods remain outside this
+rank-one pair. This reduction exhibits one finite interacting
+sector of the genus-two solution; it does not identify the
+entire rank-two theory with pure $SU(2)$.
+
+\section{Exercises}
+
+Use the real reference branch of the chapter and the
+specified based paths. The first three exercises have
+bounded numerical or algebraic answers; the remaining
+exercises ask for written arguments.
+
+\begin{enumerate}
+\item \textbf{Change the Laurent chart.}
+  Start from
+  \[
+  H=2+2\epsilon^2 u-w-w^{-1}
+      -\frac{\epsilon^2 L}{2}z-\frac{2\epsilon^2 L}{z},
+  \qquad L>0 .
+  \]
+  Find the positive rescaling $z=\rho\widetilde z$
+  making the base coefficients equal. Determine the
+  multiplier $\kappa$ in $u'=\kappa u$ that puts the
+  polynomial into \eqref{GE-IX-A-6-scale}, and give
+  the new scale $L'$ in terms of $L$. Check by multiplying
+  the four critical values and calculating the two
+  coefficients of
+  \[
+    \lim_{\epsilon\to0}\frac{D_{\rm tor}}{\epsilon^4L^2}
+        =c_2(u/L)^2+c_0.
+  \]
+  Submit $\rho,\kappa,c_2,c_0$. Explain on paper why
+  agreement of the zero set alone would leave one
+  of the requested coefficients undetermined.
+
+\item \textbf{Extract the logarithmic coupling.}
+  Retain the first power correction in the weak periods.
+  Differentiate with respect to $u$ at fixed $L$ and
+  write $(\pi/i)\tau=c_h h+c_t L^2/u^2+\cdots$, where
+  $h=\log(8u/L)$. Then invert the electric period and
+  find the coefficient $c_a$ of $L^2/a^4$ in the
+  expansion at fixed $a$. Using the gauge kinetic
+  normalization of this chapter, find the coefficient
+  $b_0$ multiplying $\log(|a|/\Lambda_{\rm SW})$ in
+  $8\pi^2/g^2$. Submit $c_h,c_t,c_a,b_0$.
+
+\item \textbf{Change the magnetic frame.}
+  Keep the paths of Figure~\ref{GE-IX-A-6-fig-loops}
+  and use $\boldsymbol\Pi'=T\boldsymbol\Pi$ with
+  $T=\left(\begin{smallmatrix}1&2\\0&1\end{smallmatrix}\right)$.
+  Compute both matrices $M_+',M_-'$ in the new frame,
+  as well as the new row $q_-'$ for the same vanishing
+  dyon, with first component $+1$. Verify directly
+  that $q_-'\boldsymbol\Pi'$ equals
+  $q_-\boldsymbol\Pi$. Submit both matrices and the row.
+  On paper, explain why reversing a loop would be a
+  different operation from this change of basis.
+
+\item \textbf{Compare the three compactifications.}
+  Identify the vector multiplet moduli in type IIA on
+  $X$, type IIB on $\widehat X$, and type IIB on $X$.
+  Track the shrinking fiber parameter through the
+  actual mirror construction. Explain why type IIB on
+  $X$ does not substitute for the mirror period
+  calculation. State one claim about additional bulk
+  modes or line operators that the local calculation
+  leaves open. This is a written exercise.
+
+\item \textbf{Control a period limit.}
+  On the real ray $u=5L$, choose two values of
+  $\eta=\epsilon\sqrt L$ differing by a factor of two and
+  satisfying $\eta\sqrt6/2\leq1$. Compute the exact average
+  for $T_f/(\epsilon\sqrt L)$ and its two-term approximation
+  in \eqref{GE-IX-A-6-finiteerror}. Bound the difference using
+  \eqref{GE-IX-A-6-errorbound}. Explain why this error estimate
+  cannot be used for arbitrarily large $u$ at fixed $\epsilon$.
+  This is a written transfer exercise.
+
+\item \textbf{Separate a compact projection from its period.}
+  Decompose the zero-winding contour
+  $4A'+2B'-2\ell_{0,+}+\ell_{0,-}+3\ell_{\infty,+}$
+  in the basis \eqref{GE-IX-A-6-boundaries}. Determine its
+  compact projection and the part of its relative period
+  that diverges in field-theory units. State what remains
+  ambiguous if only its boundary, rather than its relative
+  lift, is specified. This is a written transfer exercise.
+
+\item \textbf{Transfer the weak-period calculation to another vacuum.}
+  Let $P=(x+3)(x+1)(x-4)$ and take a sufficiently small nonzero
+  $s$. Determine $u,v$ and all three coefficients of $s^2$ in
+  the electric periods. Verify their sum vanishes. Choose a
+  radius for each enclosing circle on which $|s/P|<1$, and
+  compare a contour evaluation with the first correction.
+  State why the physical $W$ central charges are differences
+  of these periods. This is a written transfer exercise.
+
+\item \textbf{Follow an ordinary genus-two degeneration.}
+  Set $r=2,s=1$ in \eqref{GE-IX-A-6-su3-node}.
+  Find the singular vacuum, show that the other cubic remains
+  nonsingular, and determine the leading branch-point splitting
+  and vanishing period under $v=v_*+\delta$. Then identify
+  which step fails at $r=0$. Explain why this strong-coupling
+  collision joins different branch points from the pair in a
+  weak-coupling electric cut. This is a written transfer exercise.
+\end{enumerate}
+
+\section*{Status and sources}
+\label{GE-IX-A-6-status}
+
+\noindent\textcolor{blue}{\S\ref{GE-IX-A-6-mirror}.}
+The $F_0$ ray relations and invariant products in
+\eqref{GE-IX-A-6-mori} and \eqref{GE-IX-A-6-zratios} are
+[MATH]. The local mirror hypersurface and use of its
+protected complex structure periods are [GEO-E], using
+the local mirror construction. See
+\parencite[arXiv:hep-th/9609239v2, Secs.~4.2--4.3,
+Eqs.~(4.2)--(4.3), (4.11)]{Katz:1996fh} and
+\parencite[arXiv:hep-th/0105045v1, Sec.~2, Eqs.~(2.4)--(2.6),
+and Sec.~6.2, pp.~31--32]{Aganagic:2001nx}.
+The toric rays are taken in the lattice of one-parameter subgroups.
+
+\smallskip\noindent\textcolor{blue}{\S\ref{GE-IX-A-6-scaling}.}
+The discriminant, scaled curve and flat-coordinate evaluation
+are [MATH]. For \eqref{GE-IX-A-6-localpf} and the closed mirror map, see
+\parencite[arXiv:hep-th/9609239v2, Eqs.~(4.11), (5.6)]{Katz:1996fh}
+and \parencite[arXiv:hep-th/0105045v1, Eqs.~(6.6)--(6.7)]{Aganagic:2001nx}.
+The interpretation of the flat periods is [GEO-E], with
+the brane-action normalization and the period matching and wrapped-brane premise
+in \eqref{GE-IX-A-6-inherited}. Bulk isolation is [DEC]. The explicit curve in
+\parencite[arXiv:hep-th/9609239v2, Sec.~5.1]{Katz:1996fh}
+uses $F_2$; Sec.~5.2 treats $F_0$ periods. Here the Laurent
+calculation starts with $F_0$.
+
+\smallskip\noindent\textcolor{blue}{\S\ref{GE-IX-A-6-error}.}
+The moment expansion and its real-ray remainder bound in
+\eqref{GE-IX-A-6-finiteerror}--\eqref{GE-IX-A-6-errorbound}
+are [MATH] consequences of the exact flat-period average
+in \eqref{GE-IX-A-6-exactTf}. They estimate that period,
+without introducing a finite-string-scale effective action.
+
+\smallskip\noindent\textcolor{blue}{\S\ref{GE-IX-A-6-relative}.}
+The relative homology, winding kernel, pairing and
+four affine period directions are [MATH], derived
+in \eqref{GE-IX-A-6-homology}--\eqref{GE-IX-A-6-background}
+for the stated affine hypersurface. For reduction to logarithmic periods, see
+\parencite[arXiv:hep-th/9609239v2, Eqs.~(4.8)--(4.10)]{Katz:1996fh}.
+Discarding the two background directions is a local
+period statement; bulk isolation remains [DEC].
+The general contour decomposition in
+\eqref{GE-IX-A-6-decompose} is [MATH] in the same winding kernel.
+
+\smallskip\noindent\textcolor{blue}{\S\ref{GE-IX-A-6-cubic}.}
+The degree-two map, pushforward of cycles and pullback
+of the differential are [MATH]. The Toda and cubic
+forms can be compared to
+\parencite[arXiv:hep-th/9609239v2, Eq.~(5.3)]{Katz:1996fh}
+and
+\parencite[arXiv:hep-th/9407087v1, Eqs.~(6.6), (6.19)]{Seiberg:1994rs}.
+For the distinction between isogenous presentations
+and their charge pairings, see
+\parencite[arXiv:2308.10225v3, Sec.~2, Eqs.~(2.46)--(2.53), (2.67)]{Closset:2023pmc}.
+The common physical period conversion from the protected
+mirror charge dictionary is [GEO-E].
+Equation \eqref{GE-IX-A-6-bps} uses the central-charge normalization stated there;
+the unit $W$ charge is in the text following Eq.~(6.30)
+of \parencite{Seiberg:1994rs}. For the joint limit of a curve and differential, see
+\parencite[arXiv:hep-th/9706110v2, Secs.~5.1--5.2]{Katz:1997eq}.
+
+\smallskip\noindent\textcolor{blue}{\S\ref{GE-IX-A-6-periods}.}
+The exact differential, elliptic integrals and weak
+series are [MATH]. Compare
+\parencite[arXiv:hep-th/9407087v1, Eqs.~(6.19)--(6.30)]{Seiberg:1994rs}.
+The protected photon coupling in the engineered sector
+is [GEO-E]; the matching of the perturbative log and
+first power correction with the worldsheet calculation
+is supporting [BPS:1/2|holo], at the displayed weak
+order only. The source for the one-instanton comparison
+is \parencite[arXiv:hep-th/9609239v2, Sec.~5, pp.~12--15]{Katz:1996fh}.
+
+\smallskip\noindent\textcolor{blue}{\S\ref{GE-IX-A-6-response}.}
+The conserved Wronskian, exact ratio difference,
+monotonicity on the real ray, and homogeneity are [MATH]
+consequences of the normalized periods and rigid equation
+in \S\ref{GE-IX-A-6-periods}. The physical coupling uses
+the same [GEO-E] identification and normalization already
+stated there. No additional statement about the populated
+particle spectrum is used.
+
+\smallskip\noindent\textcolor{blue}{\S\ref{GE-IX-A-6-monodromy}.}
+The two based monodromies and their vanishing
+covectors are [MATH]. The identification of the
+light monopole and dyon of the engineered sector
+is [GEO-E], using the protected construction and
+the pure-gauge solution in
+\parencite[arXiv:hep-th/9407087v1, Secs.~5.4--5.5, Fig.~1,
+Eqs.~(5.12)--(5.16) and Sec.~6]{Seiberg:1994rs}.
+The local scope leaves the full stable spectrum,
+absolute line lattice and compact embedding undetermined.
+The frame shears in \eqref{GE-IX-A-6-shears} are [MATH]
+conjugations of these same based monodromies; their charge
+rows transform contragrediently.
+
+\smallskip\noindent\textcolor{blue}{\S\ref{GE-IX-A-6-su3-mirror}.}
+The $A_2$ fibration engineering pure $SU(3)$ and its protected
+local mirror interpretation are [GEO-E], using the higher-rank
+local mirror construction. The source is
+\parencite[arXiv:hep-th/9609239v2, Sec.~6.1, pp.~19--21,
+Eqs.~(6.1)--(6.5)]{Katz:1996fh}.
+The six-monomial coefficient chart, algebraic-coordinate
+scaling, genus and limiting differential in
+\eqref{GE-IX-A-6-su3-rays}--\eqref{GE-IX-A-6-su3-differential}
+are [MATH]. The eigenvalue period normalization and BPS
+mass dictionary are [GEO-E], in the convention of
+\parencite[arXiv:hep-th/9505150v1, Secs.~4.1--4.2,
+Eqs.~(4.4), (4.9)--(4.12)]{Klemm:1995wp}.
+Bulk isolation remains [DEC]. No exact finite-scale mirror
+map or common base threshold with $F_0$ is asserted.
+
+\smallskip\noindent\textcolor{blue}{\S\ref{GE-IX-A-6-su3-periods}.}
+The puncture windings, electric index-three projection,
+root/coroot intersections, derivative identities and explicit
+period integrals are [MATH] calculations in the stated local
+chart. The geometric charge interpretation and special-geometry
+identification of $D J^{-1}$ are [GEO-E], following
+\parencite[arXiv:hep-th/9505150v1, Secs.~4.1--4.2,
+Eqs.~(4.7)--(4.10), (4.15)--(4.16)]{Klemm:1995wp}.
+The source's root/weight distinction does not select an
+absolute Wilson--'t Hooft line lattice for this local model.
+Numerical entries in \eqref{GE-IX-A-6-su3-values} and
+\eqref{GE-IX-A-6-su3-responsevalues} evaluate the displayed
+contours; they are not source quotations.
+
+\smallskip\noindent\textcolor{blue}{\S\ref{GE-IX-A-6-su3-degeneration}.}
+The contour expansion, residue coefficient, exact sextic
+resultant and generic-node normal form are [MATH]. The curve
+and its reduced discriminant agree with
+\parencite[arXiv:hep-th/9505150v1, Sec.~4.1,
+Eqs.~(4.4)--(4.5)]{Klemm:1995wp}; direct period asymptotics
+are developed in its Appendix~A, pp.~46--47.
+The local Picard--Lefschetz action is [MATH], as in
+\parencite[arXiv:hep-th/9505150v1, Sec.~4.2,
+Eq.~(4.17)]{Klemm:1995wp}. The light-particle interpretation
+is [GEO-E]. No full stability spectrum, cusp fixed-point
+classification or globally based $Sp(4,\mathbb Z)$ matrices
+are inferred.
+
+\smallskip\noindent\textcolor{blue}{\S\ref{GE-IX-A-6-su3-heavy}.}
+The heavy-root curve, scale relation, differential cancellation
+and comparison to the original cubic and particle basis are
+[MATH]. The protected finite gauge-sector interpretation is
+[GEO-E] under the same local-isolation [DEC] premise. The
+old differential and degree-two map retain precisely the
+conventions and source associations of
+\S\ref{GE-IX-A-6-cubic}; the right-to-left gap has the magnetic
+sign stated in \eqref{GE-IX-A-6-su3-oldcycles}. These calculations do not identify the complete rank-two and rank-one theories.
+
+\printbibliography[heading=subbibliography,title=References]

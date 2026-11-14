@@ -1,0 +1,837 @@
+\chapter{N=(2,2) worldsheet theories and the A/B twists}
+\label{FI-IV-1-chapter}
+
+\section{A supercharge on a curved surface}
+\label{FI-IV-1-opening}
+
+A flat worldsheet lets a supersymmetry parameter look constant. On a curved
+Riemann surface, a spinor is a section of a spin bundle, so there is generally
+no global constant parameter of that kind. The topological twist changes the
+way worldsheet rotations act on fields. If an appropriate quantum R symmetry
+exists, the changed rotation law makes certain supercharges scalars. Those
+charges select a cohomology of operators, whose correlators retain geometric
+information that the full untwisted theory does not isolate so simply.
+
+There are two choices of R current in a two-dimensional $N=(2,2)$ theory.
+They lead to the A and B twists, and ultimately to different questions about
+a Kähler target $X$. In the A model the fixed maps can be holomorphic; in the
+B model the fixed maps are constant under the conditions used below. This
+chapter constructs the scalar charges first, then explains the operator
+dictionary, the fixed equations, and the boundary between a protected
+correlator and a physical string coupling. Chapter~2 will study the A-model
+map sectors and their enumerative consequences; Chapter~3 will develop the
+B-model period side. The untwisted multiplets are treated in Volume~I,
+Chapter~4, and the worldsheet CFT currents in Volume~II, Chapter~2.
+
+The needed qualifications are part of the construction. A classical R
+current may fail in the quantum theory, an interacting superpotential may
+break it, and a scalar supercharge need not square to zero in a sector with
+central charge. We will work in the ordinary geometric sector with both
+central charges zero and use a smooth Kähler sigma model for the target
+examples. For the B example, a smooth compact Kähler target with
+holomorphically trivial canonical bundle is a sufficient geometric class,
+provided the continuous axial symmetry and the stated quantum measure
+conditions survive. Real $c_1(TX)=0$ alone is not substituted for that
+holomorphic condition.
+
+\section{R currents and spin}
+\label{FI-IV-1-spin}
+
+How can a spinorial charge act globally on a curved worldsheet? Let $M_E$
+generate Euclidean rotations in the convention $M_E=2s$, so $s$ is the
+ordinary spin. Write $F_V$ and $F_A$ for vector and axial R charges. If the
+selected $U(1)_R$ is conserved and integrally charged in this normalization,
+we can couple its background connection to the worldsheet spin connection.
+The new rotation generator and the spin of a field with charges $(m,q_R)$
+are
+\begin{equation}\label{FI-IV-1-eq-twist-generator}
+ M'_E=M_E+F_R,\qquad s'=\frac{m+q_R}{2},\qquad m=2s.
+\end{equation}
+This formula describes a change of bundles on a curved Riemann surface.
+It does not merely relabel a flat-space field. A field of spin zero becomes a
+section of the trivial spin bundle, while spin $+1$ is a one-form of one
+chirality in the source convention. The integral-charge assumption makes the
+new bundle assignment meaningful in the stated spin/R frame.
+
+One can see the geometric operation without invoking a particular target.
+If the untwisted covariant derivative on a field of spin $s$ and R charge
+$q_R$ contains $s\,\omega_\mu+q_RA^R_\mu$, then choosing the background
+R connection proportional to the spin connection gives the new coefficient
+$s+q_R/2$ in the convention above. On a flat patch the connection can be
+gauged away, so the local equations may look unchanged. On a curved
+$\Sigma$, the transition functions of the line bundle change. This is why
+the same local fermion can become a globally defined scalar in one twist
+and a one-form in the other. It is also why a globally nonconserved R
+current cannot be used as a harmless change of variables.
+\begin{equation}\label{FI-IV-1-eq-bundle-spin}
+ D_\mu^{\rm tw}\sim\partial_\mu+(s+q_R/2)\omega_\mu,
+ \qquad s+q_R/2=0\ \Longrightarrow\ \text{scalar bundle}.
+\end{equation}
+
+The actual four supercharge rows, in the order used throughout this chapter,
+carry the following charges:
+\begin{equation}\label{FI-IV-1-eq-charge-rows}
+\begin{array}{c|rrr}
+ &m&q_V&q_A\\ \hline
+ Q_-&1&-1&1\\
+ \bar Q_+&-1&1&1\\
+ \bar Q_-&1&1&-1\\
+ Q_+&-1&-1&-1
+\end{array}.
+\end{equation}
+The bars and subscripts in this table matter. In particular, the second row
+is $\bar Q_+$, not $Q_+$. Applying \eqref{FI-IV-1-eq-twist-generator}
+separately to each row produces the vector-twisted spins
+\begin{equation}\label{FI-IV-1-eq-A-spins}
+ s_A(Q_-,\bar Q_+,\bar Q_-,Q_+)
+ =\tfrac12(1-1,-1+1,1+1,-1-1)=(0,0,1,-1),
+\end{equation}
+and the axial-twisted spins
+\begin{equation}\label{FI-IV-1-eq-B-spins}
+ s_B(Q_-,\bar Q_+,\bar Q_-,Q_+)
+ =\tfrac12(1+1,-1+1,1-1,-1-1)=(1,0,0,-1).
+\end{equation}
+Only after this calculation may we name the scalar pairs. They are
+$(Q_-,\bar Q_+)$ for A and $(\bar Q_-,\bar Q_+)$ for B. Figure~\ref{FI-IV-1-fig-spins}
+records the four rows and the change in their bundle character. It is a
+picture of the sourced charge calculation, not a criterion for anomaly
+cancellation.
+
+\begin{figure}[htbp]\centering
+\input{ch01_twists/figures/spins.tex}
+\caption{The same four charges under the original, vector-twisted, and
+axial-twisted rotations. A circle marks spin zero and a one-form symbol marks
+spin $\pm1$; the signs remain in the table. The supercharge rows are not
+interchanged between the two twists.}
+\label{FI-IV-1-fig-spins}
+\end{figure}
+
+A matter fermion gives a second check of the bundle change. For a chiral
+superfield whose lowest scalar has $q_V=q_A=0$, the source assigns $\psi_-$
+the same triple $(m,q_V,q_A)=(1,-1,1)$ as $Q_-$. Thus
+\begin{equation}\label{FI-IV-1-eq-fermion-spins}
+ s(\psi_-)=\tfrac12,\qquad s_A(\psi_-)=0,\qquad
+ s_B(\psi_-)=1.
+\end{equation}
+Locally the A-twisted $\psi_-$ is a scalar, while the B-twisted one is a
+one-form. On a curved $\Sigma$, this changes the line bundle from a square
+root of the canonical bundle to the trivial bundle or the relevant one-form
+bundle. The coordinate scalar $\phi$ retains spin zero. The geometry of a
+sigma model needs these assignments globally, which is why an R symmetry
+available only classically does not suffice.
+
+For instance, changing the sign of the vector R current while keeping the
+same charge table would give
+\begin{equation}\label{FI-IV-1-eq-reversed}
+ s_{A,-}=(\tfrac{m-q_V}{2})_{\rm rows}=(1,-1,0,0).
+\end{equation}
+The scalar pair would then be $(\bar Q_-,Q_+)$, not the A pair above. A
+convention sign is therefore part of the calculation, not an innocuous
+typographical choice. In the rest of this chapter the plus sign in
+\eqref{FI-IV-1-eq-twist-generator} is fixed.
+
+Whether either R current survives must be checked in the given theory. In
+an abelian gauged linear sigma model, Hori et al. derive the axial gauge
+anomaly coefficient and theta shift
+\begin{equation}\label{FI-IV-1-eq-axial-anomaly}
+ b_{1,a}=\sum_i Q_{ia},\qquad
+ \theta_a\longmapsto\theta_a-2\alpha b_{1,a}
+\end{equation}
+for an axial rotation by $\alpha$. In a one-factor example with
+charges $(1,1,-2)$, the sum is zero; with charges $(1,1)$, it is two and
+$\Delta\theta=-4\alpha$. Thus the latter does not have the continuous
+axial symmetry required for this B twist, as far as this gauge anomaly is
+concerned. Vanishing of this one coefficient alone does not certify all
+global, interaction, or measure conditions. For an ordinary chiral
+superpotential $W$, vector R invariance requires $W$ to have vector charge
+$2$; with a compatible Kähler potential, this is the quasi-homogeneity
+condition. Axial invariance instead requires $W$ to have axial charge $0$,
+which is possible with zero axial charges for the chiral fields in this
+setting. That classical interaction test is separate from the axial gauge
+anomaly in \eqref{FI-IV-1-eq-axial-anomaly} and does not settle other
+quantum or global conditions.
+
+For a geometric B sigma model, Witten identifies a fermion-determinant
+obstruction tied to $c_1(TX)$.
+We use a smooth compact Kähler target with a holomorphically trivial
+canonical bundle $K_X$ and a surviving quantum axial R symmetry as the
+sufficient worked setting. A holomorphic trivialization is a global
+nowhere-vanishing holomorphic top form. The distinction between such a form
+and real Chern-class vanishing was developed in Volume~IV, Chapter~2.
+The GLSM charge sum and the geometric determinant obstruction belong to
+their respective descriptions; equating them across every phase would
+require an additional argument. The A twist likewise requires a compatible
+continuous vector R symmetry and absence of relevant anomalies. The next
+section adds a logically different test: the scalar combination must also
+be a differential.
+
+The two charge-list examples are deliberately different from the compact
+B target just named. They test the coefficient of one axial gauge anomaly
+in a GLSM. They do not produce a holomorphic top form on a target, and a
+vanishing coefficient does not identify a particular smooth geometric
+phase. Conversely, $c_1(TX)$ is an obstruction in the geometric fermion
+determinant, not a substitute for checking every gauge and interaction
+condition in a chosen ultraviolet model. Keeping those claims separate
+will matter when Chapter~2 changes the instanton sector and when
+Chapter~3 uses global complex geometry.
+
+\section{Scalar supercharges}
+\label{FI-IV-1-scalar}
+
+What algebra turns a scalar charge into the protected-sector differential?
+The two scalar sums selected by the spin table are
+\begin{equation}\label{FI-IV-1-eq-Q-definitions}
+ Q_A=Q_-+\bar Q_+,\qquad Q_B=\bar Q_-+\bar Q_+,
+\end{equation}
+up to nonzero overall normalization. The $(2,2)$ algebra quoted by Hori et
+al. includes central terms. In the source normalization its implication for
+these sums is
+\begin{equation}\label{FI-IV-1-eq-central-squares}
+ Q_A^2=\widetilde Z,\qquad Q_B^2=Z.
+\end{equation}
+The right-hand sides are not spin charges. Making $Q_A$ or $Q_B$ scalar
+therefore says nothing by itself about their squares.
+
+Here and below we restrict the ordinary geometric complex to
+\begin{equation}\label{FI-IV-1-eq-zero-centers}
+ Z=\widetilde Z=0\quad\Longrightarrow\quad Q_A^2=Q_B^2=0.
+\end{equation}
+Hori et al. impose this zero-center condition in their topological-sector
+setup.
+It is a condition on the sector under discussion. A central charge can
+commute with all local operators while acting nontrivially on a state;
+trivial adjoint action on local operators is not the statement that the
+charge vanishes in every soliton sector. Massive solitons and equivariant
+extensions with nonzero center are outside this construction. Witten's
+component transformations supply a separate qualifier: without retained
+auxiliary fields, their square closes modulo field equations.
+The algebraic zero-center premise and off-shell closure are distinct issues.
+
+In the declared sector, define an operator $\mathcal O$ to be $Q$-closed
+when its graded commutator with $Q$ vanishes, and $Q$-exact when
+$\mathcal O=[Q,\Lambda\}$ for another operator $\Lambda$. Since $Q^2=0$,
+every exact operator is closed, and the classes are
+\begin{equation}\label{FI-IV-1-eq-cohomology}
+ H_Q^k(\mathcal O)=
+ \frac{\ker(Q:\mathcal O^k\to\mathcal O^{k+1})}
+ {\operatorname{im}(Q:\mathcal O^{k-1}\to\mathcal O^k)}.
+\end{equation}
+Multiplying $Q$ by a nonzero constant leaves both kernel and image
+unchanged. Cohomology retains closed operators up to changes by exact
+ones; the latter are alternate representatives, not additional
+observables. This is the precise reason the protected sector contains less
+information than the full operator algebra.
+
+There is an elementary consistency check behind the quotient. If $\Lambda$
+has degree $k-1$, then $Q\Lambda$ has degree $k$, and
+$Q(Q\Lambda)=Q^2\Lambda=0$. Thus $\operatorname{im}Q$ really lies inside
+$\ker Q$ in the same degree. If $Q^2$ were a nonzero central operator on
+the selected states, this inclusion need not hold for their state complex,
+even though the supercharge remains a scalar under rotations. The order of
+operations is fixed: select a sector satisfying
+\eqref{FI-IV-1-eq-zero-centers}, then take the quotient.
+\begin{equation}\label{FI-IV-1-eq-im-ker}
+ Q^2=0\quad\Longrightarrow\quad
+ \operatorname{im}(Q|_{\mathcal O^{k-1}})
+ \subseteq\ker(Q|_{\mathcal O^k}).
+\end{equation}
+
+The grading $k$ here is the 
+\emph{topological} ghost degree, normalized by
+\begin{equation}\label{FI-IV-1-eq-top-degree}
+ \mathrm{gh}_{\mathrm{top}}(Q)=1,\qquad
+ \mathrm{gh}_{\mathrm{top}}(\phi)=0.
+\end{equation}
+In Witten's A fields the scalar $\chi$ has degree $+1$ and its one-form
+partner $\psi$ degree $-1$. In the B fields, $\eta$ and $\theta$ have degree
+$+1$, and the one-form $\rho$ degree $-1$. These assignments
+organize local operators. Their quantum selection rules can have an index
+anomaly and depend on genus and insertions; the degree is not a universal
+all-genus conservation law. It is also distinct from the
+reparametrization $bc$-ghost number introduced for the worldsheet gauge
+fixing in Volume~II, Chapter~2. The two systems serve different purposes
+even if both use the word ``ghost.''
+
+A small finite complex makes the quotient operation fully visible. Let
+$C^0=\langle u,v\rangle$, $C^1=\langle x,y,z\rangle$, and
+$C^2=\langle w\rangle$ over $\mathbb C$, with maps
+\begin{equation}\label{FI-IV-1-eq-finite-d}
+ \begin{aligned}
+ d_0u&=2x+3y,&d_0v&=0,\\
+ d_1x&=3w,&d_1y&=-2w,&d_1z&=0.
+ \end{aligned}
+\end{equation}
+The only possibly nonzero composition on the displayed basis is
+\begin{equation}\label{FI-IV-1-eq-finite-square}
+ d_1d_0u=2(3w)+3(-2w)=0,
+ \qquad d_1d_0v=0.
+\end{equation}
+Thus it is genuinely a complex. At degree zero, $d_0(au+bv)=a(2x+3y)$,
+so $\ker d_0=\langle v\rangle$. At degree one, write
+$\xi=Ax+By+Cz$. Then
+\begin{equation}\label{FI-IV-1-eq-finite-kernel}
+ d_1\xi=(3A-2B)w=0
+ \quad\Longleftrightarrow\quad
+ (A,B,C)=(2t,3t,c).
+\end{equation}
+Hence $\ker d_1=\langle 2x+3y,z\rangle$, while
+$\operatorname{im}d_0=\langle 2x+3y\rangle$. Finally $d_1$ is onto,
+because $d_1x=3w$. The three quotients are
+\begin{equation}\label{FI-IV-1-eq-finite-H}
+ \begin{aligned}
+ H^0&=\langle[v]\rangle,\qquad H^1=\langle[z]\rangle,\qquad H^2=0,\\
+ (\dim H^0,\dim H^1,\dim H^2)&=(1,1,0).
+ \end{aligned}
+\end{equation}
+The closed vector $2x+3y$ disappears because it is $d_0u$.
+One can also check the result with ranks. The two matrices in the ordered
+bases displayed above each have rank one. Rank-nullity gives nullities one
+and two. The first is $\dim H^0$; subtracting the rank of $d_0$ from the
+second gives $\dim H^1=1$; and surjectivity of $d_1$ gives $H^2=0$.
+The explicit kernel basis tells us which class survives, information that
+dimensions alone cannot supply.
+\begin{equation}\label{FI-IV-1-eq-rank-nullity}
+ \dim H^0=2-1=1,\qquad
+ \dim H^1=(3-1)-1=1,\qquad
+ \dim H^2=1-1=0.
+\end{equation}
+Figure~\ref{FI-IV-1-fig-complex} places that image inside the degree-one
+kernel. The example tests the algebraic meaning of ``closed modulo exact'';
+it does not prove the quantum-field-theory identification of A or B
+operators. The next section states that identification from the sourced
+sigma-model construction.
+
+\begin{figure}[htbp]\centering
+\input{ch01_twists/figures/complex.tex}
+\caption{The finite complex has a two-dimensional kernel in $C^1$.
+The image $\langle2x+3y\rangle$ is a line inside it, leaving the class
+$[z]$. The arrow labels are the actual coefficients in
+\eqref{FI-IV-1-eq-finite-d}; this finite calculation is distinct from
+the sigma-model operator theorem.}
+\label{FI-IV-1-fig-complex}
+\end{figure}
+
+\section{Local observables}
+\label{FI-IV-1-observables}
+
+Which geometrical classes survive $Q$? First retain the target conventions
+of Volume~IV, Chapter~1. For local holomorphic coordinates $z^a$ on a
+Kähler target $X$,
+\begin{equation}\label{FI-IV-1-eq-kahler-frame}
+ ds^2=2g_{a\bar b}dz^a d\bar z^{\bar b},\qquad
+ J=i g_{a\bar b}dz^a\wedge d\bar z^{\bar b},\qquad dJ=0.
+\end{equation}
+The target complex structure lets us split forms into $(p,q)$ types.
+The A and B twists use different fermion zero-form combinations and so
+turn different target tensors into local observables.
+
+In the A model, Witten associates a differential $r$-form
+$\omega=\omega_{I_1\cdots I_r}(\phi)d\phi^{I_1}\wedge\cdots\wedge
+d\phi^{I_r}$ to a local field constructed from the degree-one scalars
+$\chi^I$:
+\begin{equation}\label{FI-IV-1-eq-A-operator}
+ \mathcal O_\omega(P)=\omega_{I_1\cdots I_r}(\phi(P))
+ \chi^{I_1}(P)\cdots\chi^{I_r}(P).
+\end{equation}
+Anticommutativity of the $\chi$ fields mirrors the antisymmetry of a
+differential form. In Witten's component convention the $Q$ variation is
+$-\mathcal O_{d\omega}$. Its overall minus sign depends
+on the field convention, while the closed/exact criterion does not:
+\begin{equation}\label{FI-IV-1-eq-A-dictionary}
+ \begin{aligned}
+ d\omega=0&\ \Rightarrow\ [Q,\mathcal O_\omega\}=0,\\
+ \omega=d\lambda&\ \Rightarrow\ \mathcal O_\omega\text{ is }Q\text{-exact},\\
+ H_Q(\mathcal O_A)&\simeq H^*_{\mathrm{dR}}(X).
+ \end{aligned}
+\end{equation}
+The last is the sourced local-operator identification under the A-model
+assumptions. The two implications alone show how representatives behave;
+the assertion that all local classes are obtained this way is an additional
+result of that construction. It is not deduced from the finite complex.
+
+The classical cohomology of $\mathbb{CP}^1$ supplies an explicit product
+before any worldsheet instanton sum. Let $H\in H^2(\mathbb{CP}^1)$ be the
+normalized positive generator with $\int_{\mathbb{CP}^1}H=1$. Since the
+real target dimension is two, there is no degree-four cohomology:
+\begin{equation}\label{FI-IV-1-eq-cp1-groups}
+ H^0(\mathbb{CP}^1)=\mathbb C\langle1\rangle,\quad
+ H^2(\mathbb{CP}^1)=\mathbb C\langle H\rangle,\quad
+ H^4(\mathbb{CP}^1)=0.
+\end{equation}
+Cup product adds degree, so $H\smile1=H$ and
+\begin{equation}\label{FI-IV-1-eq-cp1-product}
+ H\smile H\in H^4(\mathbb{CP}^1)=0,
+ \qquad H^*(\mathbb{CP}^1,\mathbb C)
+ \simeq\mathbb C[H]/(H^2).
+\end{equation}
+For two actual classes $a+bH$ and $c+dH$, multiplication is
+\begin{equation}\label{FI-IV-1-eq-cp1-numerical}
+ (a+bH)\smile(c+dH)=ac+(ad+bc)H.
+\end{equation}
+For example, $(2+3H)\smile(5-4H)=10+7H$: the discarded term is
+$-12H^2$, which vanishes by degree. This calculation is the ordinary
+classical cup ring. The A-model quantum product can receive nonconstant
+map contributions, and Hori et al. explicitly separate the classical
+relation from its instanton-deformed counterpart.
+The classical intersection pairing makes the same point from an integral.
+Only the degree-two part contributes over the real two-dimensional target.
+Thus $\int 1\smile1=0$, $\int1\smile H=1$, and
+$\int H\smile H=0$. The pairing is nondegenerate on the two-dimensional
+vector space even though $H^2=0$, because $1$ pairs with $H$. The
+distinction between an intersection pairing and a product coefficient
+becomes useful when three-point functions define a quantum product in
+Chapter~2.
+\begin{equation}\label{FI-IV-1-eq-cp1-pairing}
+ \eta_{\rm cl}=\begin{pmatrix}0&1\\1&0\end{pmatrix}_{(1,H)},
+ \qquad\det\eta_{\rm cl}=-1.
+\end{equation}
+Chapter~2 will set that product's parameter convention. We do not import
+one here or infer it from the classical degree argument.
+
+The B operators begin with a $(0,p)$ form valued in a holomorphic
+$q$-polyvector bundle. In a coordinate patch, write
+\begin{equation}\label{FI-IV-1-eq-B-tensor}
+ V=\frac{1}{p!q!}V^{j_1\cdots j_q}_{\bar i_1\cdots\bar i_p}
+ d\bar z^{\bar i_1}\wedge\cdots\wedge d\bar z^{\bar i_p}
+ \otimes\partial_{j_1}\wedge\cdots\wedge\partial_{j_q}.
+\end{equation}
+Here $\eta^{\bar i}$ is a scalar valued in $\phi^*T^{0,1}X$, whereas
+$\theta_j$ is a scalar valued in $\phi^*(T^{1,0}X)^*$. Contracting their
+indices with those of $V$ gives the local operator at $P\in\Sigma$:
+\begin{equation}\label{FI-IV-1-eq-B-operator}
+ \mathcal O_V(P)=\frac{1}{p!q!}
+ V^{j_1\cdots j_q}_{\bar i_1\cdots\bar i_p}(\phi(P))
+ \eta^{\bar i_1}(P)\cdots\eta^{\bar i_p}(P)
+ \theta_{j_1}(P)\cdots\theta_{j_q}(P),
+ \qquad \mathrm{gh}_{\mathrm{top}}(\mathcal O_V)=p+q.
+\end{equation}
+The fermions' anticommutation implements the two tensor antisymmetries.
+The B transformations make $Q\phi^{\bar i}$ proportional to
+$\eta^{\bar i}$ and leave $\eta$ and $\theta$ closed. Thus acting on the
+coefficient of \eqref{FI-IV-1-eq-B-operator} differentiates it in an
+antiholomorphic direction: $[Q,\mathcal O_V\}$ is proportional to
+$\mathcal O_{\bar\partial V}$, with the overall sign set by the component
+convention. Witten's displayed operator uses a lower-index $\psi_j$ in
+this final contraction; the lower-index scalar defined in his B-field
+list is $\theta_j$, which we use throughout, rather than the one-form
+$\rho$ or the A-model antighost. Hence closed and exact representatives
+obey the Dolbeault rules. The full local-operator isomorphism remains a
+sourced statement:
+\begin{equation}\label{FI-IV-1-eq-B-dictionary}
+ H_Q(\mathcal O_B)\simeq
+ \bigoplus_{p,q}H^p(X,\wedge^qT^{1,0}X),\qquad
+ \bar\partial V=0\pmod{V\sim V+\bar\partial S}.
+\end{equation}
+This is a local-operator statement, not a statement that every local
+coordinate tensor extends globally. The target complex structure is
+essential to the $\bar\partial$ problem; the source also requires an
+anomaly-free B model.
+
+For a concrete patch $U\subset\mathbb C$ with coordinate $z$, take
+$V=f(z)\partial_z$ for $f(z)=z^2+1$. Direct differentiation gives
+\begin{equation}\label{FI-IV-1-eq-B-patch}
+\bar\partial\bigl((z^2+1)\partial_z\bigr)
+=(\partial_{\bar z}z^2+\partial_{\bar z}1)
+ d\bar z\otimes\partial_z=0.
+\end{equation}
+Its actual local field is
+$\mathcal O_V(P)=(\phi^z(P)^2+1)\theta_z(P)$, of degree one; the
+coefficient's vanishing $\bar\partial$ makes it $Q$-closed under the
+stated local B transformations.
+By contrast $V=\bar z\partial_z$ gives
+$\bar\partial V=d\bar z\otimes\partial_z\ne0$. A $(0,1)$-valued tensor
+of the form $\bar\partial S$ is closed because $\bar\partial^2=0$ but is
+removed in the quotient. These local statements do not compute a global
+$H^p(X,\wedge^qT^{1,0}X)$ on a compact target. Figure~\ref{FI-IV-1-fig-operators}
+places the two sourced operator dictionaries on different target-complex
+branches. It also shows why neither geometric branch is the $bc$-ghost
+complex of worldsheet diffeomorphism gauge fixing.
+
+\begin{figure}[htbp]\centering
+\input{ch01_twists/figures/operators.tex}
+\caption{A local twisted operator first enters $\ker Q/\operatorname{im}Q$.
+In the A construction its representatives are target differential forms;
+in the B construction they are Dolbeault polyvectors. The arrows summarize
+the sourced operator identifications under their model hypotheses, while
+the $bc$ system has a different worldsheet gauge-fixing role.}
+\label{FI-IV-1-fig-operators}
+\end{figure}
+
+For another local B example, take $S=\bar z^2\partial_z$ on the same
+flat patch. Its $\bar\partial$ is a closed $(0,1)$-valued polyvector, but
+its class vanishes because it is visibly exact. This parallels the finite
+complex, where $2x+3y$ is closed and exact. The comparison explains the
+quotient; the field-theory identification remains the sourced B statement.
+\begin{equation}\label{FI-IV-1-eq-B-exact-patch}
+ \bar\partial S=2\bar z\,d\bar z\otimes\partial_z,
+ \qquad\bar\partial(\bar\partial S)=0,
+ \qquad[\bar\partial S]=0.
+\end{equation}
+
+\section{Localization equations}
+\label{FI-IV-1-localization}
+
+Why do A and B retain different maps? A twist changes the spin of fields,
+but the statement about path-integral fixed loci needs more. In a sector of
+fixed map degree, Witten writes the A action as a $Q$-exact term plus a
+topological term depending on the Kähler class. Schematically, without
+importing his opposite-sign Kähler-form symbol or coupling normalization,
+its dependence has the form
+\begin{equation}\label{FI-IV-1-eq-A-action}
+ S_A(t) = t\{Q,V_A\}+S_{\mathrm{top}}([\phi]),
+ \qquad [\phi]\text{ fixed in the variation of }t.
+\end{equation}
+In the actual source, the degree contribution is pulled outside the
+$Q$-exact integral before changing the coupling.
+For $Q$-closed insertions and a $Q$-invariant measure, a Ward identity then
+makes the remaining fixed-degree integral independent of $t$, provided
+convergence and boundary/contact terms permit the deformation. At large
+positive coupling, the positive bosonic term selects the source's
+holomorphic-map equation
+\begin{equation}\label{FI-IV-1-eq-A-fixed}
+ \bar\partial\phi=0
+ \quad\text{or locally}\quad
+ \partial_{\bar z}\phi^a=0,
+ \qquad\partial_z\bar\phi^{\bar a}=0.
+\end{equation}
+Its solutions can be nonconstant. Their degrees distinguish the worldsheet
+instanton sectors that Chapter~2 studies. The fixed equation is not, by
+itself, the theorem that the quantum measure localizes with its determinants
+and zero modes correctly included.
+
+On a flat target chart, the positive quadratic term controlling the local
+A equation can be read as the squared norm of the antiholomorphic
+derivative. With the common positive area form suppressed, the two local
+fixed-equation residuals compare as
+\begin{equation}\label{FI-IV-1-eq-positive-residuals}
+ E_A^{\rm loc}=\int_\Sigma\!|\bar\partial\phi|^2,
+ \qquad E_B^{\rm loc}=\int_\Sigma\!
+ \bigl(|\partial\phi|^2+|\bar\partial\phi|^2\bigr).
+\end{equation}
+Both are nonnegative in this Euclidean illustration. The A zero set allows
+a nonzero $\partial\phi$; the B zero set does not. This positivity argument
+explains why the local solution spaces differ. It does not replace the
+source's path-integral argument on a compact target, where determinants
+and map-space geometry must be retained.
+
+For the B model, Witten's action has a $Q$-exact part and another term whose
+relevant metric variation has the stated topological behavior. Under the
+source's anomaly, convergence and Ward assumptions, its weak-coupling
+argument reduces to constant maps.
+The local bosonic condition may be recorded as
+\begin{equation}\label{FI-IV-1-eq-B-fixed}
+ d\phi=0
+ \quad\Longleftrightarrow\quad
+ \partial_z\phi^a=\partial_{\bar z}\phi^a=0
+ \quad\text{in a flat target chart}.
+\end{equation}
+Its remaining target zero mode can vary over $X$ in the path integral;
+``constant'' means constant as a function on the worldsheet, not a single
+distinguished point of $X$. The target complex structure still enters the
+B operator dictionary even though the worldsheet map is constant.
+
+An affine local calculation makes the two equations unambiguous. In a
+target chart modeled on $\mathbb C$, let
+\begin{equation}\label{FI-IV-1-eq-affine}
+ \phi(z,\bar z)=az+b\bar z+c,\qquad
+ \partial_z\phi=a,\quad\partial_{\bar z}\phi=b.
+\end{equation}
+The A residual is $|b|^2$ and the B constant-map residual is
+$|a|^2+|b|^2$. For four real coefficient pairs, the full arithmetic is
+\begin{equation}\label{FI-IV-1-eq-affine-table}
+\begin{array}{c|cc|cc}
+(a,b)&|b|^2&|a|^2+|b|^2&A\text{ fixed}&B\text{ fixed}\\\hline
+(2,0)&0&4&\mathrm{yes}&\mathrm{no}\\
+(0,3)&9&9&\mathrm{no}&\mathrm{no}\\
+(0,0)&0&0&\mathrm{yes}&\mathrm{yes}\\
+(2,-3)&9&13&\mathrm{no}&\mathrm{no}
+\end{array}.
+\end{equation}
+The first row is the decisive counterexample to identifying the two loci:
+$\phi=2z+c$ is nonconstant and holomorphic. The last row checks that
+neither condition can be rescued by a cancellation between the two
+derivatives. Figure~\ref{FI-IV-1-fig-loci} displays the inclusion of the
+constant locus in the holomorphic one for this local chart.
+The inclusion can be stated directly in terms of the coefficients:
+\begin{equation}\label{FI-IV-1-eq-locus-inclusion}
+ \{(a,b):a=b=0\}\subsetneq\{(a,b):b=0\}\subset\mathbb C^2.
+\end{equation}
+The strictness comes from $(a,b)=(2,0)$. The real squares in
+\eqref{FI-IV-1-eq-affine-table} diagnose zero sets. Their precise action
+normalization can vary with the metric and coupling convention; only the
+zero sets are used here.
+
+\begin{figure}[htbp]\centering
+\input{ch01_twists/figures/loci.tex}
+\caption{The affine local map family is parameterized by $(a,b)$. The
+A equation is the $b=0$ axis; the B equation is its origin $a=b=0$.
+The marked $(2,0)$ map belongs only to the A locus; the positions of the
+nonzero marked pairs are schematic. These derivative conditions illustrate
+the sourced fixed equations; quantum localization
+requires the measure, convergence and zero-mode premises stated in the text.}
+\label{FI-IV-1-fig-loci}
+\end{figure}
+
+There are two limits to the example. A holomorphic map from a compact
+Riemann surface to the whole affine line can be constant by a separate
+global holomorphic-function theorem. This does not change the local
+equation or erase nonconstant holomorphic maps to compact targets such as
+$\mathbb{CP}^1$. Conversely, allowing a noncompact affine target can make
+the full path integral divergent because its zero modes are not confined.
+The four-row derivative calculation establishes no quantum correlator.
+When the A instanton sum is well defined, it is the input for Chapter~2;
+the B zero-mode integral and its complex-structure dependence feed
+Chapter~3.
+
+\section{The protected boundary}
+\label{FI-IV-1-protection}
+
+What can a twisted correlator determine about the untwisted physical
+theory? In this section $\langle A\rangle_B$ denotes the unnormalized
+topological integral $\int D\Phi\,A e^{-S_B}$, with its specified
+insertions; it is not divided by the empty amplitude. Suppose a particular
+twisted theory has a $Q$-exact stress tensor,
+with the schematic graded relation
+\begin{equation}\label{FI-IV-1-eq-stress}
+ T_{\mu\nu}^{\mathrm{tw}}=\{Q,G_{\mu\nu}\}.
+\end{equation}
+Take $Q$-closed insertions $\mathcal O_i$ at separated points. A variation
+of worldsheet metric inserts the stress tensor, with normalization fixed
+by the action convention. If the integral converges, the measure is
+$Q$-invariant, and boundary, contact and insertion variations cause no
+extra term, the unnormalized Ward identity
+gives
+\begin{equation}\label{FI-IV-1-eq-ward}
+ \begin{aligned}
+ \delta_h\left\langle\prod_i\mathcal O_i\right\rangle
+ &\propto\int_\Sigma\!\delta h^{\mu\nu}
+ \left\langle\{Q,G_{\mu\nu}\}\prod_i\mathcal O_i\right\rangle\\
+ &=0.
+ \end{aligned}
+\end{equation}
+The second line uses those hypotheses; $Q$-closedness alone controls
+neither integration boundaries nor contact terms. Hori et al. derive the
+stress-tensor relation for this topological setup.
+
+One may instead form a normalized quotient only when both integrals are
+finite and $Z=\int D\Phi\,e^{-S}$ is nonzero. Set
+$\langle A\rangle_{\rm norm}=N_A/Z$ with
+$N_A=\int D\Phi\,A e^{-S}$. With the insertion and measure fixed in
+$\lambda$, and differentiation under the integral justified, a parameter
+with $\partial_\lambda S=\{Q,V\}$ differentiates both numerator and
+denominator. Its connected response is
+\begin{equation}\label{FI-IV-1-eq-normalized-ward}
+ \partial_\lambda\langle A\rangle_{\rm norm}
+ =-\langle A\{Q,V\}\rangle_{\rm norm}
+ +\langle A\rangle_{\rm norm}
+  \langle\{Q,V\}\rangle_{\rm norm}.
+\end{equation}
+For $[Q,A\}=0$, both terms vanish by the valid Ward identity. Measure,
+boundary and contact control remain conditions on the integral, not
+consequences of $Q^2=0$.
+
+The source argument below uses the unnormalized correlators defined above,
+so it requires no division by $Z$. It holds for fixed insertions and
+measure, or when their extra variations vanish by a separately controlled
+Ward argument, and with the convergence, contact and boundary hypotheses
+of the Ward step.
+In Hori's B-twisted setting, a $D$-term deformation inserts a $Q$-exact
+integrated density. Under those conditions its derivative vanishes:
+\begin{equation}\label{FI-IV-1-eq-Dterm}
+ \partial_{\lambda_D}\langle\mathcal O_1\cdots\mathcal O_n\rangle_B
+ =-\left\langle\int_\Sigma\{Q,V_D\}
+ \mathcal O_1\cdots\mathcal O_n\right\rangle_B=0.
+\end{equation}
+The source shows this for the B $D$ term by writing the inserted
+superspace expression as a $Q$ commutator.
+By contrast, a chiral-parameter deformation yields an integrated two-form
+descendant $\mathcal O_{\rm ch}^{(2)}$, the deformation density on
+$\Sigma$. It is $Q$-invariant in the relevant integrated sense and need not
+be $Q$-exact, so the derivative need not
+vanish:
+\begin{equation}\label{FI-IV-1-eq-chiral}
+ \partial_{\lambda_{\rm ch}}
+ \langle\mathcal O_1\cdots\mathcal O_n\rangle_B
+ \propto\left\langle\int_\Sigma\mathcal O_{\rm ch}^{(2)}
+ \mathcal O_1\cdots\mathcal O_n\right\rangle_B.
+\end{equation}
+This is the source's chiral descendant; the A model exchanges the type of
+retained protected parameter in the same setting. Topological correlators
+can therefore depend on specified couplings.
+
+For a more concrete protected observable, consider a B-twisted genus-zero
+unnormalized three-point function of $Q$-closed operators, with the
+requisite zero-mode and insertion conditions. Its $D$-term response is zero by
+\eqref{FI-IV-1-eq-Dterm}; a chiral deformation can change it by
+\eqref{FI-IV-1-eq-chiral}. For a positive-dimensional Calabi--Yau B target,
+the cited genus-zero ghost-number selection rule requires insertions of
+total degree $2\dim_{\mathbb C}X$; an empty amplitude of degree zero can
+therefore vanish. We do not normalize this example by that amplitude.
+An ordinary untwisted excitation energy
+$E_n(h,\lambda_D)$ is a different quantity. No equation above identifies
+$E_n$ with this three-point function, so the Ward argument imposes no
+corresponding $D$-term independence on that energy. The same applies to a
+generic untwisted scattering amplitude. One must identify a particular
+physical coupling with specified twisted insertions and establish its
+protection and zero-mode conditions before transferring a topological
+calculation.
+
+Here a twisted physical local operator is a $Q$-cohomology class;
+untwisted string vertices also obey worldsheet constraints and their own
+ghost rules. A proposed physical-coupling transfer must specify its
+untwisted coupling and insertion map and justify the zero-mode and measure
+identification.
+
+Witten discusses special physical Yukawa couplings related to the A/B
+constructions. That further physical argument is taken up in Chapter~10.
+Figure~\ref{FI-IV-1-fig-boundary}
+draws this as a separate arrow. It prevents a common overextension: a
+protected twisted correlator does not by itself define an arbitrary physical
+string amplitude. Worldsheet $bc$ ghosts, spacetime on-shell conditions,
+integrated vertices and other physical-string ingredients still have their
+own roles when a string amplitude is claimed.
+
+\begin{figure}[htbp]\centering
+\input{ch01_twists/figures/boundary.tex}
+\caption{The Ward identity protects specified twisted correlators against
+$Q$-exact variations. A further, source-specific insertion and protection
+argument is needed to identify a physical Yukawa coupling. A generic
+untwisted energy or scattering amplitude sits outside that implication.}
+\label{FI-IV-1-fig-boundary}
+\end{figure}
+
+\section{Exercises}
+\label{FI-IV-1-exercises}
+
+The reader companion specifies the exact submitted JSON fields for
+Exercises 1--4 under task identifiers \texttt{FI-IV-1-E1} through
+\texttt{FI-IV-1-E4}. The short-answer checker evaluates those fields;
+the requested explanations are written work. Exercise~5 is written only.
+\begin{enumerate}
+\item\label{FI-IV-1-ex1} Use the row order and charge triples in
+\eqref{FI-IV-1-eq-charge-rows}. Compute all four A and B spins from
+$m'=m+q_R$ and list each scalar pair in that row order. Explain why a
+classically conserved but anomalous R current does not define the same
+twist on an arbitrary curved worldsheet.
+\item\label{FI-IV-1-ex2} For the complex
+\eqref{FI-IV-1-eq-finite-d}, compute the three cohomology dimensions,
+check $d_1d_0=0$, and decide whether $2x+3y$ is exact and whether $[z]$
+is nontrivial. Show the degree-one kernel and image, rather than inferring
+the answer from dimensions alone.
+\item\label{FI-IV-1-ex3} Consider two separate one-factor abelian GLSMs
+without superpotentials, with chiral charge lists $(1,1,-2)$ and $(1,1)$.
+Use \eqref{FI-IV-1-eq-axial-anomaly} to calculate their sums, decide
+whether the continuous axial symmetry passes this gauge-anomaly test for
+the B twist, and give the coefficient of $\alpha$ in the second theta
+shift. Identify the interaction and global conditions that the sum does
+not test.
+\item\label{FI-IV-1-ex4} For the local flat maps
+$\phi=az+b\bar z+c$, test $(a,b)=(2,0),(0,3),(0,0),(2,-3)$ in that
+order. Submit $|\bar\partial\phi|^2$,
+$|\partial\phi|^2+|\bar\partial\phi|^2$, and the A and B fixed-locus
+flags. Explain why this local calculation does not establish convergence
+of a noncompact-target path integral.
+\item\label{FI-IV-1-ex5} In a B-twisted setting satisfying the $Q$ Ward
+identity, explain the response of a $Q$-closed correlator to a $Q$-exact
+$D$-term deformation. Contrast an ordinary untwisted excitation energy
+and state what extra physical argument is needed before using a twisted
+result for a Yukawa coupling. This is a written interpretation task.
+\end{enumerate}
+
+\section{Take-home message}
+\label{FI-IV-1-takehome}
+
+\begin{keybox}{Take-home message}
+An anomaly-free integral R current changes the rotation generator and can
+make two supercharges scalar. In the stated zero-central-charge sector,
+their sums define $Q$-cohomology. The A and B local operators then probe
+de Rham and Dolbeault-polyvector geometry, respectively, under the sourced
+sigma-model identifications. Conditional localization retains holomorphic
+maps for A and constant maps for B. A $Q$-exact stress tensor protects
+specified correlators when the quantum Ward premises hold; a physical
+coupling needs its own insertion and protection bridge.
+\end{keybox}
+
+The reader should now be able to compute twisted spins from the source
+charges, distinguish scalar spin from nilpotence, calculate a finite
+cohomology quotient, test the abelian axial anomaly, and classify the local
+A/B fixed equations. These operations prepare the enumerative A-model
+construction of Chapter~2, the B-model geometry of Chapter~3, the open
+sectors of Chapter~6, and the protected-coupling discussion of Chapter~10.
+The quantum operator identifications, localization argument and Ward
+identity are cited with their conditions; the finite and affine examples
+do not prove them.
+
+\section*{Status and sources}
+\addcontentsline{toc}{section}{Status and sources}
+\markboth{Status and sources}{Status and sources}
+
+\noindent\textbf{R currents and spin.} The Euclidean charge and twist
+convention is the stated $M_E+F_R$ frame. Hori et al.\textquotesingle{}s
+actual component and supercharge tables are at \cite[physical PDF
+pp.~420--423, Sec.~16.2]{FI_IV_01_HoriEtAl2003Mirror}. Equations
+\eqref{FI-IV-1-eq-A-spins}--\eqref{FI-IV-1-eq-reversed} are direct
+arithmetic in that table \ec{MATH}. The abelian theta shift is the cited
+GLSM anomaly result \cite[physical PDF pp.~374--376,
+eqs.~(15.50)--(15.58)]{FI_IV_01_HoriEtAl2003Mirror} \ec{ANOM}; the two integer
+sums are direct examples \ec{MATH}. Witten's B determinant obstruction is
+at \cite[physical PDF p.~16, Sec.~4.1]{FI_IV_01_Witten1991MirrorTFT} \ec{ANOM}.
+The distinct vector-charge-$2$ and axial-charge-$0$ superpotential
+conditions, including vector quasi-homogeneity, are at
+\cite[physical PDF p.~315, Sec.~13.2.1, eq.~(13.27)]{FI_IV_01_HoriEtAl2003Mirror}.
+The holomorphically trivial compact Kähler target is a sufficient worked
+class subject to the stated quantum symmetry and measure conditions, not
+a classification of all globally valid twists.
+
+\noindent\textbf{Scalar supercharges.} The central-charge algebra is at
+\cite[physical PDF p.~303, eqs.~(12.78)--(12.79)]{FI_IV_01_HoriEtAl2003Mirror},
+and the zero-center topological setup at \cite[physical PDF p.~417,
+eqs.~(16.1)--(16.2)]{FI_IV_01_HoriEtAl2003Mirror} \ec{WS-T}. Witten's component
+closure qualifier is at \cite[physical PDF p.~8, eq.~(3.1); p.~14,
+eq.~(4.2)]{FI_IV_01_Witten1991MirrorTFT} \ec{WS-T}. The topological field degrees
+are from \cite[physical PDF pp.~10,16--17]{FI_IV_01_Witten1991MirrorTFT}; they are
+distinct from the reparametrization ghost convention of Volume~II,
+Chapter~2. The three-term complex is calculated explicitly here
+\ec{MATH}; it certifies no field-theory nilpotence or operator theorem.
+
+\noindent\textbf{Local observables.} The A form-to-operator map and its
+$Q$ differential are at \cite[physical PDF pp.~10--11,
+eqs.~(3.9)--(3.10)]{FI_IV_01_Witten1991MirrorTFT}; the B Dolbeault-polyvector map
+is at \cite[physical PDF pp.~16--17,
+eqs.~(4.8)--(4.10)]{FI_IV_01_Witten1991MirrorTFT} \ec{WS-T}.
+The $\mathbb{CP}^1$ ordinary cup product and patchwise $\bar\partial$
+examples are direct mathematical calculations \ec{MATH}. The classical
+versus instanton-product distinction is explicit at \cite[physical PDF
+p.~436, eqs.~(16.79)--(16.82)]{FI_IV_01_HoriEtAl2003Mirror}; no quantum product
+relation is claimed here.
+Witten defines $\eta^{\bar i}$ and $\theta_i$ at
+\cite[physical PDF p.~14, eqs.~(4.1)--(4.2)]{FI_IV_01_Witten1991MirrorTFT};
+his displayed lower-index $\psi$ in the local-operator contraction is at
+\cite[physical PDF p.~17, eqs.~(4.8)--(4.10)]{FI_IV_01_Witten1991MirrorTFT}.
+
+\noindent\textbf{Localization equations.} The fixed-degree A argument
+and its holomorphic locus are cited from \cite[physical PDF pp.~8--10,
+eqs.~(3.3)--(3.8)]{FI_IV_01_Witten1991MirrorTFT}; the B weak-coupling constant-map
+locus is cited from \cite[physical PDF pp.~14--15,
+eqs.~(4.4)--(4.6)]{FI_IV_01_Witten1991MirrorTFT} \ec{WS-T}. Both use the source's
+quantum, convergence and zero-mode assumptions. The four affine residuals
+are local derivative calculations \ec{MATH}, with no noncompact-target
+path-integral conclusion.
+
+\noindent\textbf{The protected boundary.} The conditional twisted
+stress-tensor relation is in \cite[physical PDF pp.~424--425,
+eqs.~(16.27)--(16.28)]{FI_IV_01_HoriEtAl2003Mirror}; B $D$-term exactness and
+potential chiral dependence are in \cite[physical PDF pp.~425--426,
+eqs.~(16.29)--(16.35)]{FI_IV_01_HoriEtAl2003Mirror} \ec{WS-T}.
+The Ward manipulation shown here assumes an invariant measure and
+controlled insertions, contacts, boundaries and convergent integrals;
+its normalized illustration additionally assumes nonzero $Z$.
+The genus-zero B selection rule used to delimit the unnormalized example
+is at \cite[physical PDF p.~17, eq.~(4.7)]{FI_IV_01_Witten1991MirrorTFT}.
+The special physical
+Yukawa discussion is sourced at \cite[physical PDF pp.~2--3]{FI_IV_01_Witten1991MirrorTFT};
+no general physical-coupling transfer is proved here. The graded fields
+of E1--E4 check the four displayed finite tasks; their written parts and
+E5 are reasoning exercises, not numerical certifications.
+
+\printbibliography[heading=subbibliography,title={References}]

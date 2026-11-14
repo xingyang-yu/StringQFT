@@ -1,0 +1,521 @@
+\chapter{M2-branes at non-toric cones}
+\label{VIIIr13-10-chapter}
+
+\section{The question posed by a quadric}
+\label{VIIIr13-10-sec-question}
+
+The transverse positions of a single membrane can form a complex cone. In the ABJM example the cone is a finite quotient of $\mathbb C^4$, and four free complex coordinates remain visible before taking that quotient. A useful harder test starts with a cone that is neither $\mathbb C^4$ nor toric. Consider
+\begin{equation}
+ X_2=\left\{(z_0,\ldots,z_4)\in\mathbb C^5\ \middle|\
+ z_0^2+z_1^2+z_2^2+z_3^2+z_4^2=0\right\}.
+ \label{VIIIr13-10-eq-quadric}
+\end{equation}
+The equation cuts out a complex fourfold with a single singular point at the origin. Its smooth radial link is the Stiefel manifold $V_{5,2}$. A proposed three-dimensional Chern--Simons quiver should pass a first test: one brane ought to move on $X_2/\mathbb Z_k$ for the stated compact gauge group. We shall derive that position space from the quiver, then ask what this test leaves undecided.
+
+The target geometry already has two elementary checks. Write $F(z)=\sum_{a=0}^4z_a^2$. Its nonzero quadratic relation is irreducible and regular in the five-variable polynomial ring, so
+\begin{equation}
+ \mathbb C[X_2]=\mathbb C[z_0,\ldots,z_4]/(F),
+ \qquad \dim_{\mathbb C}X_2=5-1=4.
+ \label{VIIIr13-10-eq-target-dimension}
+\end{equation}
+The Jacobian gives the singular set without choosing a metric:
+\begin{equation}
+ \nabla F=2(z_0,z_1,z_2,z_3,z_4),
+ \qquad \operatorname{Sing}(X_2)=\{z_0=\cdots=z_4=0\}.
+ \label{VIIIr13-10-eq-target-Jacobian}
+\end{equation}
+Let $\mathfrak m=(z_0,\ldots,z_4)$ be the maximal ideal at the origin. There the Zariski tangent space has all five ambient directions, one more than the dimension of the cone:
+\begin{equation}
+ \dim_{\mathbb C}T_0X_2
+ =\dim_{\mathbb C}\mathfrak m/\mathfrak m^2=5>4.
+ \label{VIIIr13-10-eq-target-tangent}
+\end{equation}
+These are algebraic properties that the quiver branch must reproduce. In particular, a dimension-four Hilbert series by itself will not distinguish this isolated singularity from a different quadratic hypersurface. We will later change one term in $F$ to see the failure explicitly.
+
+The calculation has an instructive second layer. The same superpotential that gives the quadric also leaves two nilpotent classes at its apex in the classical F-term scheme. These classes have no additional point-valued membrane positions. Consequently the geometric Hilbert series and the full classical F-term series differ. A quantum operator interpretation of the extra classes needs monopole and operator-product information beyond the polynomial calculation.
+
+We use the fixed Martelli--Sparks candidate with two full compact $U(N)$ factors, bare levels $(+k,-k)$, positive integer $k$, and a nonzero cubic coefficient $s$. At one brane each original $U(1)$ has primitive $2\pi\mathbb Z$ flux; no common-center quotient is taken. This compact premise determines the finite group below. The identification of the candidate theory with membranes on the cone remains a proposed physical dictionary, even when its classical position-space test succeeds.
+
+The three layers of the test can now be kept separate. The matrix F equations define an affine scheme. Its reduced component gives complex position coordinates. Compact gauge data then identify those coordinates by a residual finite action. The cone's Sasaki--Einstein metric and the infrared operator algebra require more than this polynomial and compact-gauge calculation. The quiver figure fixes the field content used in each step.
+
+\begin{figure}[htbp]
+\centering\resizebox{.89\textwidth}{!}{\input{chapter-VIII.10/figures/quiver.tex}}
+\caption{The sourced two-node quiver in the book's fundamental-at-tail arrow convention. The ordered node ranks are $(N,N)$ and the bare fundamental-trace levels are $(+k,-k)$. The upper arrows run $2\to1$ and the lower arrows $1\to2$; each node has one adjoint loop. The picture fixes representation types and trace order, not an infrared membrane duality.}
+\label{VIIIr13-10-fig-quiver}
+\end{figure}
+
+\section{From the source quiver to one-brane positions}
+\label{VIIIr13-10-sec-quiver}
+
+Write $A_i$ in $(\overline N_1,N_2)$ and $B_i$ in $(N_1,\overline N_2)$, for $i=1,2$. The book arrow $i\to j$ carries an $N_i\times N_j$ matrix, with the fundamental at its tail. Thus $A_i$ is $N_2\times N_1$ and points $2\to1$, whereas $B_i$ is $N_1\times N_2$ and points $1\to2$. In particular, $A_iB_i$ closes at node 2 and $B_iA_i$ closes at node 1. This is visible even if the ranks differ: at $(N_1,N_2)=(2,3)$, $\Phi_2A_iB_i$ is a $3\times3$ product and $\Phi_1B_iA_i$ a $2\times2$ product.
+
+The matrix sizes determine which adjoint can multiply each path. In the example just given, the two closed products have types
+\begin{equation}
+ A_iB_i:\ \mathbb C^{3}\longrightarrow\mathbb C^{3},
+ \qquad B_iA_i:\ \mathbb C^{2}\longrightarrow\mathbb C^{2}.
+ \label{VIIIr13-10-eq-path-types}
+\end{equation}
+This check matters before differentiating a matrix superpotential: reversing the paths would make the interaction ill typed at unequal ranks. Equal ranks hide that mistake.
+
+With one adjoint $\Phi_a$ at each node, the fixed source interaction is
+\begin{equation}
+ W=\operatorname{Tr}\!\left[s(\Phi_1^3+\Phi_2^3)
+ +\Phi_2\sum_{i=1}^2 A_iB_i
+ +\Phi_1\sum_{i=1}^2 B_iA_i\right],\qquad s\ne0.
+ \label{VIIIr13-10-eq-W-matrix}
+\end{equation}
+The two traces in this compact notation run over their respective node spaces. Cyclic differentiation gives
+\begin{equation}
+ \delta_{A_i}W=\operatorname{Tr}_{N_2}
+   [\delta A_i(B_i\Phi_2+\Phi_1B_i)],\qquad
+ \delta_{B_i}W=\operatorname{Tr}_{N_1}
+   [\delta B_i(\Phi_2A_i+A_i\Phi_1)].
+ \label{VIIIr13-10-eq-matrix-variation}
+\end{equation}
+The cyclic trace has moved each variation to the left without changing its node space. Consequently the four bifundamental equations and two adjoint equations are
+\begin{equation}
+ \begin{aligned}
+ F_{\Phi_1}&=3s\Phi_1^2+\sum_iB_iA_i,&
+ F_{\Phi_2}&=3s\Phi_2^2+\sum_iA_iB_i,\\
+ F_{A_i}&=B_i\Phi_2+\Phi_1B_i,&
+ F_{B_i}&=\Phi_2A_i+A_i\Phi_1.
+ \end{aligned}
+ \label{VIIIr13-10-eq-F-matrix}
+\end{equation}
+For $N=1$, all six chiral fields commute. Put $p=\Phi_1$, $q=\Phi_2$, and $S=A_1B_1+A_2B_2$. The matrix superpotential becomes $W=s(p^3+q^3)+(p+q)S$, whose six ordinary derivatives are
+\begin{equation}
+ W_{N=1}=s(p^3+q^3)+(p+q)S,
+ \qquad S=A_1B_1+A_2B_2.
+ \label{VIIIr13-10-eq-W-abelian}
+\end{equation}
+The path order has disappeared, but the relative coefficient between $pS$ and $qS$ has not. Differentiating gives
+\begin{equation}
+ F_p=3sp^2+S,\quad F_q=3sq^2+S,\qquad
+ F_{A_i}=(p+q)B_i,\quad F_{B_i}=(p+q)A_i\quad(i=1,2).
+ \label{VIIIr13-10-eq-F-abelian}
+\end{equation}
+These equations make the geometric branch nearly visible. Let $u=p+q$. If at least one bifundamental is nonzero, the last four equations force $u=0$. The two adjoint equations then coincide:
+\begin{equation}
+ p=-q,\qquad 3sp^2+S=3sq^2+S,
+ \qquad 3sq^2+S=0.
+ \label{VIIIr13-10-eq-branch-elimination}
+\end{equation}
+Setting $\phi=q=-p$ leaves one equation in five variables. If instead all bifundamentals vanish, the first two equations force $p=q=0$ as a point. This point lies in the closure of the open branch: the equation $3s\phi^2+S=0$ is homogeneous, and a nonzero point on it approaches the origin under common scaling. There is therefore one reduced point-set component, with ring
+\begin{equation}
+ R_1^{\mathrm{geom}}=\frac{\mathbb C[\phi,A_1,A_2,B_1,B_2]}
+ {(3s\phi^2+A_1B_1+A_2B_2)}.
+ \label{VIIIr13-10-eq-geom-ring}
+\end{equation}
+Both cubic terms in \eqref{VIIIr13-10-eq-W-matrix} matter here. They fix the two adjoint equations that leave one $\phi$ direction. As a coefficient test, replace the cross coupling by $(p+\lambda q)S$ while retaining the cubics. Its relevant F equations are
+\begin{equation}
+ 3sp^2+S=0,\qquad 3sq^2+\lambda S=0,
+ \qquad (p+\lambda q)A_i=(p+\lambda q)B_i=0.
+ \label{VIIIr13-10-eq-lambda-F}
+\end{equation}
+On a branch with a nonzero bifundamental, $p=-\lambda q$, $S=-3s\lambda^2q^2$, and $\lambda S=-3sq^2$. Hence
+\begin{equation}
+ 3s(1-\lambda^3)q^2=0.
+ \label{VIIIr13-10-eq-lambda}
+\end{equation}
+At $\lambda=1$ this is the fourfold above. At $\lambda=2$ it forces $p=q=0$ and $S=0$, leaving
+\begin{equation}
+ R_{\lambda=2}^{\mathrm{geom}}=
+ \mathbb C[A_1,A_2,B_1,B_2]/(A_1B_1+A_2B_2),
+ \qquad \dim_{\mathbb C}R_{\lambda=2}^{\mathrm{geom}}=3.
+ \label{VIIIr13-10-eq-lambda-two}
+\end{equation}
+The dimension change shows why the displayed coefficients are part of the construction rather than decoration. It also warns against inferring the fourfold from the quiver diagram alone.
+
+Choose one square root of $3s$ and set
+\begin{equation}
+ \begin{gathered}
+ z_0=\sqrt{3s}\,\phi,\qquad
+ (z_1,z_2)=\tfrac12(A_1+B_1,\ i(A_1-B_1)),\\
+ (z_3,z_4)=\tfrac12(A_2+B_2,\ i(A_2-B_2)).
+ \end{gathered}
+ \label{VIIIr13-10-eq-coordinate-map}
+\end{equation}
+Since $z_1^2+z_2^2=A_1B_1$ and $z_3^2+z_4^2=A_2B_2$, equation \eqref{VIIIr13-10-eq-geom-ring} is precisely \eqref{VIIIr13-10-eq-quadric}. This rescaling is a complex algebraic change of coordinates; it does not set a kinetic normalization. The nondegenerate quadratic equation is irreducible, so its hypersurface has complex dimension four. Its five partial derivatives vanish simultaneously only at the origin.
+
+The inverse map makes clear that no coordinates were discarded:
+\begin{equation}
+ A_1=z_1-iz_2,\quad B_1=z_1+iz_2,\qquad
+ A_2=z_3-iz_4,\quad B_2=z_3+iz_4,
+ \qquad \phi=z_0/\sqrt{3s}.
+ \label{VIIIr13-10-eq-coordinate-inverse}
+\end{equation}
+For $s\ne0$ this is an invertible linear map. The Jacobian ideal of the transformed relation is $(z_0,z_1,z_2,z_3,z_4)$, so the apex is the only singular point of the reduced covering cone.
+
+The link has a simple topological description. Write $z=x+iy$ and intersect $X_2$ with $\sum_a|z_a|^2=1$. Taking real and imaginary parts gives
+\begin{equation}
+ x\cdot x-y\cdot y=0,\qquad x\cdot y=0,
+ \qquad |x|^2+|y|^2=1.
+ \label{VIIIr13-10-eq-link-real}
+\end{equation}
+Thus $|x|=|y|=1/\sqrt2$, and $\sqrt2x$ and $\sqrt2y$ form an oriented orthonormal two-frame in $\mathbb R^5$. The link is $V_{5,2}=SO(5)/SO(3)$ as a manifold. The homogeneous Sasaki--Einstein metric used in the proposed M-theory background is an additional sourced geometric premise. The radial drawing in Figure~\ref{VIIIr13-10-fig-cone} and the ambient Euclidean metric do not derive it.
+
+The calculation gives a precise local target for the quiver: its reduced branch has the same affine coordinate ring as the cone over this link. It uses neither a perfect-matching parametrization nor a toric diagram. Those tools are the subject of Chapters 7--9 and answer a different construction question. Here the superpotential fixes the quadratic relation directly. The $\lambda=2$ example shows how sensitive that relation is to the specified interaction, while the next section shows why the same polynomial branch can still carry different compact quotients.
+
+There is a limited many-brane check in the source construction. For equal ranks, choose a gauge in which every chiral matrix is diagonal and write its entries with a label $\alpha=1,\ldots,N$:
+\begin{equation}
+ (\Phi_1)_{\alpha\beta}=-\delta_{\alpha\beta}\phi_\alpha,\quad
+ (\Phi_2)_{\alpha\beta}=\delta_{\alpha\beta}\phi_\alpha,\quad
+ (A_i)_{\alpha\beta}=\delta_{\alpha\beta}a_{i\alpha},\quad
+ (B_i)_{\alpha\beta}=\delta_{\alpha\beta}b_{i\alpha}.
+ \label{VIIIr13-10-eq-diagonal-ansatz}
+\end{equation}
+All products in the matrix F equations then stay diagonal. The $\alpha$th diagonal entries obey their own copy of the one-brane relation:
+\begin{equation}
+ 3s\phi_\alpha^2+a_{1\alpha}b_{1\alpha}
+ +a_{2\alpha}b_{2\alpha}=0
+ \qquad(\alpha=1,\ldots,N).
+ \label{VIIIr13-10-eq-diagonal-F}
+\end{equation}
+The residual Weyl permutations exchange these copies. Including the corresponding compact abelian quotient on this separated diagonal locus gives the source's classical $\operatorname{Sym}^N(X_2/\mathbb Z_k)$ description. This is a locus produced by an ansatz, not a classification of all nonabelian vacua. At coincident eigenvalues, off-diagonal fields and quantum effects require separate analysis. The diagonal calculation is useful because it shows how the single-brane relation persists in one controlled sector without silently extending the one-brane proof to the complete rank-$N$ theory.
+
+\begin{figure}[htbp]
+\centering\resizebox{.98\textwidth}{!}{\input{chapter-VIII.10/figures/cone_and_ring.tex}}
+\caption{A schematic radial slice of the reduced quadric and its separate mixed holomorphic chart. The five mixed coordinates carry the displayed $\mathbb Z_k$ weights; the sum-of-squares coordinates $z_1,\ldots,z_4$ mix under this action and do not carry those diagonal weights. At $k=1$ the geometric quotient is trivial, while the fixed classical F-term scheme has origin-supported nilpotents. The opening toward large radius is schematic and does not determine the Sasaki--Einstein metric.}
+\label{VIIIr13-10-fig-cone}
+\end{figure}
+
+\section{Why the compact gauge fields leave a finite quotient}
+\label{VIIIr13-10-sec-quotient}
+
+A real moment-map equation must be handled before interpreting the complex branch as a vacuum space. Let $\mu=\sum_i|A_i|^2-\sum_i|B_i|^2$. In the source-compatible sign convention, the abelian auxiliary terms are
+\begin{equation}
+ \mu=|A_1|^2+|A_2|^2-|B_1|^2-|B_2|^2,
+ \qquad (\mu_1,\mu_2)=(-\mu,+\mu).
+ \label{VIIIr13-10-eq-moment-pair}
+\end{equation}
+The adjoints have zero charge. With levels $(+k,-k)$, the relevant auxiliary Lagrangian is
+\begin{equation}
+ L_D=\frac{k}{2\pi}(D_1\sigma_1-D_2\sigma_2)+(D_2-D_1)\mu.
+ \label{VIIIr13-10-eq-Dlag}
+\end{equation}
+Variation of $D_1$ and $D_2$ gives two equations rather than a single moment-map constraint:
+\begin{equation}
+ \frac{\partial L_D}{\partial D_1}=\frac{k\sigma_1}{2\pi}-\mu=0,
+ \qquad \frac{\partial L_D}{\partial D_2}=-\frac{k\sigma_2}{2\pi}+\mu=0.
+ \label{VIIIr13-10-eq-D-variation}
+\end{equation}
+In particular $\sigma_1=\sigma_2=\sigma$ and
+\begin{equation}
+ \mu=\frac{k\sigma}{2\pi}.
+ \label{VIIIr13-10-eq-mu}
+\end{equation}
+The matter mass term $|\sigma_1-\sigma_2|^2\sum_i(|A_i|^2+|B_i|^2)$ vanishes on this solution. Equation \eqref{VIIIr13-10-eq-mu} solves for $\sigma$; it does not impose $\mu=0$ and remove a complex coordinate. For instance $A_1=1$ with all other chirals zero has
+\begin{equation}
+ \mu=1,\qquad \sigma_1=\sigma_2=\frac{2\pi}{k},
+ \qquad \frac{\partial L_D}{\partial D_1}
+ =\frac{\partial L_D}{\partial D_2}=0.
+ \label{VIIIr13-10-eq-D-example}
+\end{equation}
+At $A=B=0$, $\mu=0$ forces both $\sigma_a$ to vanish, so this locus supplies no free real-scalar plane. Setting $\mu=0$ at the outset would instead impose a false real constraint on the complex branch.
+
+The diagonal compact connection acts trivially on matter but remains in the Chern--Simons term. Set $b=a_1-a_2$ and $c=a_2$. The inverse integral change of basis is
+\begin{equation}
+ \begin{pmatrix}a_1\\a_2\end{pmatrix}
+ =\begin{pmatrix}1&1\\0&1\end{pmatrix}
+ \begin{pmatrix}b\\c\end{pmatrix},
+ \qquad\det\begin{pmatrix}1&1\\0&1\end{pmatrix}=1.
+ \label{VIIIr13-10-eq-primitive-basis}
+\end{equation}
+It preserves the primitive flux lattice. Substituting $a_1=b+c$ and $a_2=c$ into the diagonal Chern--Simons form gives, up to a total derivative,
+\begin{equation}
+ S_{\mathrm{CS}}=\frac{k}{4\pi}\int b\,db+\frac{k}{2\pi}\int b\,dc,
+ \qquad K_{bc}=\begin{pmatrix}k&k\\k&0\end{pmatrix}.
+ \label{VIIIr13-10-eq-BF}
+\end{equation}
+The curvature $f=dc$ is primitive because both original fluxes have period $2\pi$. Dualize $f$ with a scalar $\tau\sim\tau+2\pi$ by adding $(2\pi)^{-1}\int\tau\,df$. The terms containing $f$ are
+\begin{equation}
+ \frac{1}{2\pi}\int(kb-d\tau)\wedge f,
+ \qquad kb=d\tau.
+ \label{VIIIr13-10-eq-dualization}
+\end{equation}
+The second equation follows by varying $f$. Under $b\mapsto b-d\lambda$, consistency requires $\tau\mapsto\tau-k\lambda$. After fixing $\tau=0$, the periodicity of $\tau$ allows precisely
+\begin{equation}
+ \lambda=\frac{2\pi j}{k}\pmod{2\pi},
+ \qquad j=0,\ldots,k-1.
+ \label{VIIIr13-10-eq-residual-group}
+\end{equation}
+Thus the quotient of complex vacuum coordinates is finite, $\mathbb Z_k$, rather than a continuous $\mathbb C^*$ quotient. The uncharged $c$ field was essential to this conclusion.
+
+Using the inverse generator to orient baryonic charge as in the source, the action in the mixed chart is
+\begin{equation}
+ (z_0,A_1,A_2,B_1,B_2)\longmapsto
+ (z_0,\omega A_1,\omega A_2,\omega^{-1}B_1,\omega^{-1}B_2),
+ \qquad\omega=e^{2\pi i/k}.
+ \label{VIIIr13-10-eq-action}
+\end{equation}
+The weights $(0,1,1,-1,-1)$ belong to this chart. Equation \eqref{VIIIr13-10-eq-coordinate-map} combines $A_i$ and $B_i$, so the same action is not diagonal with those weights on the sum-of-squares coordinates. The coordinate ring of the reduced geometric vacuum branch is
+\begin{equation}
+ R_k^{\mathrm{geom}}=
+ \left[\mathbb C[z_0,A_1,A_2,B_1,B_2]/
+ (z_0^2+A_1B_1+A_2B_2)\right]^{\mathbb Z_k}.
+ \label{VIIIr13-10-eq-invariants}
+\end{equation}
+A monomial survives when its total $A$ exponent minus its total $B$ exponent is divisible by $k$. At $k=1$ the action is trivial and the five-coordinate quadric remains. For any $k$, a nonidentity element could fix a point only if every $A_i$ and $B_i$ vanished; the quadric then forces $z_0=0$. The group acts freely away from the apex, and the finite quotient retains complex dimension four. These statements use the declared full compact product and flux lattice. Different compact global forms or line sectors require their own analysis.
+
+For a monomial $z_0^r A_1^{a_1}A_2^{a_2}B_1^{b_1}B_2^{b_2}$, the selection rule is
+\begin{equation}
+ a_1+a_2-b_1-b_2\equiv0\pmod{k}.
+ \label{VIIIr13-10-eq-charge-rule}
+\end{equation}
+At $k=2$, $A_1$ fails this rule while $A_1B_1$ and $A_1A_2$ satisfy it. This concrete difference is what the Hilbert series in the next section must detect. A finite invariant subring has the same Krull dimension as the covering ring, so the four complex position directions survive even though their elementary coordinate names change.
+
+The distinction between a real equation and a complex quotient is the same one encountered for ABJM in Chapter 3. If one were to impose $\mu=0$ and then divide by the relative $\mathbb C^*$, the result would lose one complex dimension. The compact BF coupling instead turns the relative gauge action into the finite residual group. At $k=1$ the group is the identity, yet the gauge fields have still done work: they have determined why the entire complex quadric survives. At $k=2$ the quotient changes the available holomorphic coordinates, which will be visible already in degree one. The cone/ring drawing in Figure~\ref{VIIIr13-10-fig-cone} places the mixed weights beside the reduced geometry; neither that drawing nor an arbitrary choice of quotient weights can replace the primitive flux calculation.
+
+\section{Counting functions, and what they count}
+\label{VIIIr13-10-sec-Hilbert}
+
+Grade each of the five geometric coordinates in \eqref{VIIIr13-10-eq-invariants} by one. This is polynomial degree in the fixed complex coordinates, not a claimed infrared R-charge. Let $P_5=\mathbb C[z_0,A_1,A_2,B_1,B_2]$ and $f=z_0^2+A_1B_1+A_2B_2$. Since $P_5$ is a domain and $f\ne0$, multiplication by $f$ is injective. Its graded exact sequence is
+\begin{equation}
+ 0\longrightarrow P_5(-2)\xrightarrow{\ \times f\ }P_5
+ \longrightarrow R_1^{\mathrm{geom}}\longrightarrow0.
+ \label{VIIIr13-10-eq-H-exact}
+\end{equation}
+The shift by two records the degree of $f$. Subtracting the Hilbert series of the first term from that of the middle term gives
+\begin{equation}
+ H_{X_2}(t)=\frac{1-t^2}{(1-t)^5}
+ =\frac{1+t}{(1-t)^4}
+ =1+5t+14t^2+30t^3+55t^4+\cdots.
+ \label{VIIIr13-10-eq-H1}
+\end{equation}
+Its pole has order four, as the coordinate-ring dimension requires. The first two coefficients can be checked without a generating function. There are five linear monomials and $\binom{6}{2}=15$ quadratic monomials in five variables. The one independent degree-two relation removes one:
+\begin{equation}
+ \dim (R_1^{\mathrm{geom}})_1=5,
+ \qquad \dim (R_1^{\mathrm{geom}})_2=\binom{6}{2}-1=14.
+ \label{VIIIr13-10-eq-H-low-one}
+\end{equation}
+This counts regular functions on the reduced cone. It has not counted monopole operators or the thickening studied below.
+
+The finite action admits an equally explicit count. A group average projects each graded polynomial space onto its charge-zero part. The five coordinates have weights $(0,1,1,-1,-1)$, so the polynomial character at the $j$th group element is
+\begin{equation}
+ \operatorname{Tr}_{P_5}(\omega^j;t)
+ =\frac{1}{(1-t)(1-\omega^jt)^2(1-\omega^{-j}t)^2}.
+ \label{VIIIr13-10-eq-character}
+\end{equation}
+The relation $f$ is invariant and regular. Finite-group invariants are exact over $\mathbb C$, so the invariant exact sequence is obtained from \eqref{VIIIr13-10-eq-H-exact}. Averaging the character and multiplying by $1-t^2$ gives
+\begin{equation}
+ H_k^{\mathrm{geom}}(t)=\frac{1-t^2}{k}
+ \sum_{j=0}^{k-1}\frac{1}{(1-t)(1-\omega^jt)^2(1-\omega^{-j}t)^2}.
+ \label{VIIIr13-10-eq-Molien}
+\end{equation}
+The $k=1$ term reproduces \eqref{VIIIr13-10-eq-H1}. For $k=2$, the four bifundamentals change sign together. The polynomial invariants before imposing $f$ are an arbitrary power of $z_0$ times an even polynomial in $x=(A_1,A_2,B_1,B_2)$. Thus
+\begin{equation}
+ H_{P_5^{\mathbb Z_2}}(t)
+ =\frac{1}{1-t}\sum_{m\ge0}\binom{2m+3}{3}t^{2m},
+ \qquad H_2^{\mathrm{geom}}(t)=(1-t^2)H_{P_5^{\mathbb Z_2}}(t).
+ \label{VIIIr13-10-eq-k2-even}
+\end{equation}
+In degree one only $z_0$ survives. In degree two there are ten products $x_ix_j$ and $z_0^2$; the relation removes one. The result is
+\begin{equation}
+ \begin{aligned}
+ \dim(R_2^{\mathrm{geom}})_1&=1,
+ &\dim(R_2^{\mathrm{geom}})_2&=(10+1)-1=10,\\
+ H_2^{\mathrm{geom}}(t)&=1+t+10t^2+10t^3+35t^4+\cdots.
+ \end{aligned}
+ \label{VIIIr13-10-eq-H-k2-low}
+\end{equation}
+The drop from five degree-one functions to one is a direct test that the finite quotient has been included. For degree four, the same sequence gives $(35+10+1)-(10+1)=35$, an independent check of the displayed coefficient.
+
+The $k=2$ ring can also be seen without averaging. Set $Q_{ij}=x_ix_j=Q_{ji}$. All even monomials in $x$ factor into these ten quadratics. Their symmetric $4\times4$ matrix has rank at most one. Every two by two minor therefore vanishes:
+\begin{equation}
+ Q_{ij}Q_{\ell m}-Q_{i\ell}Q_{jm}=0
+ \quad\text{for all choices of indices for which these are minors}.
+ \label{VIIIr13-10-eq-minor-family}
+\end{equation}
+The invariant hypersurface equation gives the additional relation
+\begin{equation}
+ z_0^2+Q_{13}+Q_{24}=0,\qquad
+ Q_{11}Q_{33}-Q_{13}^2=0\quad\text{as one representative minor}.
+ \label{VIIIr13-10-eq-Veronese}
+\end{equation}
+The full presentation uses all these minors, not merely the example displayed. To see that they generate the kernel, a monomial in the $Q_{ij}$ encodes a pairing of a multiset of $x$ indices. Any two pairings of the same multiset are connected by exchanges $Q_{ab}Q_{cd}=Q_{ac}Q_{bd}$, each a symmetric-matrix minor. Grouping polynomial terms by their image $x$-monomial therefore expresses every kernel element in the minor ideal. In degree two, ten $Q_{ij}$ together with $z_0^2$ and one linear relation among them leave ten independent functions. Finite-group invariants preserve the exact quotient by the invariant quadric, which justifies this presentation. The $Q_{ij}$ have degree two and $z_0$ degree one, so this is a weighted presentation of the same graded ring.
+
+The degree-three coefficient can be counted in the same presentation. Before the quadric relation, the invariant monomials are $z_0^3$ and the ten products $z_0Q_{ij}$. Multiplying the degree-two relation by $z_0$ removes one linear combination. This leaves ten degree-three functions, in agreement with \eqref{VIIIr13-10-eq-H-k2-low}. The minors first constrain products of two $Q$'s, in degree four. They do not change the preceding degree-two count. This ordering helps distinguish the hypersurface relation from the rank-one relations: both are needed for the ring, but they first appear at different degrees.
+
+The selection rule also describes a generating set at general $k$. A monomial containing both $A$ and $B$ variables can be divided by some $A_iB_j$ until only one sign of baryonic charge remains. The remaining charge is a multiple of $k$, so its variables can be grouped into blocks of $k$. Thus the invariant ring is generated by $z_0$, the four mesons and two families of pure-charge monomials:
+\begin{equation}
+ M_{ij}=A_iB_j,\qquad
+ U_r=A_1^{k-r}A_2^r,\qquad
+ V_r=B_1^{k-r}B_2^r,\qquad 0\le r\le k.
+ \label{VIIIr13-10-eq-general-generators}
+\end{equation}
+This is a generating set, not a claim that the displayed symbols are algebraically independent. The geometric relation becomes $z_0^2+M_{11}+M_{22}=0$, and the mesons obey the rank-one relation $M_{11}M_{22}=M_{12}M_{21}$. Further relations involving the pure-charge generators depend on $k$.
+\begin{equation}
+ z_0^2+M_{11}+M_{22}=0,\qquad
+ M_{11}M_{22}-M_{12}M_{21}=0.
+ \label{VIIIr13-10-eq-meson-relations}
+\end{equation}
+For $k\ge3$, none of the pure-charge generators appears by degree two. There is one invariant in degree one and five polynomial invariants in degree two, namely $z_0^2$ and the four $M_{ij}$. The single quadratic equation leaves
+\begin{equation}
+ \dim(R_k^{\mathrm{geom}})_1=1,\qquad
+ \dim(R_k^{\mathrm{geom}})_2=5-1=4
+ \quad(k\ge3).
+ \label{VIIIr13-10-eq-general-low}
+\end{equation}
+The exceptional degree-two count at $k=2$ comes from the additional pure-charge quadratics. The equality of all $k\ge3$ counts through degree two does not make their higher-degree rings equal: the first pure-charge generators enter at degree $k$.
+
+Hilbert series alone does not identify a singularity. Remove $A_2B_2$ from the five-variable relation while keeping all five variables. The altered equation $f'=z_0^2+A_1B_1$ is still a regular quadratic polynomial, so it has exactly \eqref{VIIIr13-10-eq-H1}. Its Jacobian comparison is decisive:
+\begin{equation}
+ \begin{aligned}
+ \operatorname{Jac}(f)&=(2z_0,B_1,B_2,A_1,A_2),
+ &\operatorname{Sing}(f)&=\{0\},\\
+ \operatorname{Jac}(f')&=(2z_0,B_1,0,A_1,0),
+ &\operatorname{Sing}(f')&=\{z_0=A_1=B_1=0\}\simeq\mathbb C^2.
+ \end{aligned}
+ \label{VIIIr13-10-eq-Jacobian-contrast}
+\end{equation}
+The two free coordinates $A_2,B_2$ make the altered singular locus two-dimensional. The fixed nondegenerate quadric has only its isolated apex. A geometric check therefore needs the relation and its singular locus in addition to a coarse series. This also shows why the ring presentation is part of the answer to the position-space test, beyond a matching sequence of coefficients.
+
+Chapter 12 will use a geometric volume comparison at large $N$, which probes a different feature of a proposed membrane dual. The unrefined polynomial Hilbert series here does not determine that volume, and its equality for $f$ and $f'$ does not make the two cones interchangeable. The altered Jacobian provides a particularly sharp warning: even the dimension and the full list of graded coefficients can agree while the singular set changes.
+
+\section{The thickened apex and the quantum question}
+\label{VIIIr13-10-sec-scheme}
+
+Return to the fixed nonzero-cubic $k=1$ action before taking a reduced point set. Work in $P=\mathbb C[p,q,A_1,A_2,B_1,B_2]$ and let $I$ be the ideal of all six equations \eqref{VIIIr13-10-eq-F-abelian}. A point-valued solution sends every nilpotent polynomial to zero. A ring can still retain such polynomials, so the ideal itself must be compared with the reduced branch ideal. Define
+\begin{equation}
+ \begin{aligned}
+ J&=(p+q,\ 3sq^2+S),\\
+ Q&=(A_1,A_2,B_1,B_2,p^2,q^2).
+ \end{aligned}
+ \qquad I=J\cap Q,\quad\sqrt I=J.
+ \label{VIIIr13-10-eq-intersection}
+\end{equation}
+Here $J$ is the reduced quadric component. The second ideal has support only at the origin. To see the thickening directly, set $u=p+q$. The four bifundamental equations and the difference of the two adjoint equations yield, modulo $I$,
+\begin{equation}
+ uA_i=uB_i=0,\qquad
+ p^2-q^2=u(p-q)=0,\qquad
+ q^2=-S/(3s).
+ \label{VIIIr13-10-eq-u-relations}
+\end{equation}
+Since $uS=0$, the last relation gives $uq^2=0$. Also $u(p-q)=0$ implies $up=uq$, and therefore
+\begin{equation}
+ u^2=u(p+q)=2uq,\qquad
+ u^3=2u^2q=4uq^2=0.
+ \label{VIIIr13-10-eq-u-cube}
+\end{equation}
+Yet $u$ and $u^2$ survive. Their images in $P/Q=\mathbb C[p,q]/(p^2,q^2)$ are $p+q$ and $2pq$, both nonzero. They vanish in $P/J$. Since $J=(u,F_q)$ and $F_q\in I$, the kernel of $P/I\to P/J$ is generated by $u$. Every multiple of $u$ reduces to a linear combination of $u$ and $u^2$ by \eqref{VIIIr13-10-eq-u-relations}--\eqref{VIIIr13-10-eq-u-cube}. Their independent images in $P/Q$ show that this kernel meets $Q/I$ trivially. Thus $I=J\cap Q$: the intersection has exactly the same image in the reduced branch and the origin-supported quotient as $I$. Taking radicals gives $\sqrt I=J$, because the support of $Q$ is the origin already contained in the quadric.
+
+The intersection exact sequence makes the count transparent:
+\begin{equation}
+ 0\longrightarrow P/I\longrightarrow P/J\oplus P/Q
+ \longrightarrow P/(J+Q)\longrightarrow0.
+ \label{VIIIr13-10-eq-intersection-sequence}
+\end{equation}
+Here $P/Q$ has basis $1,p,q,pq$, whereas $P/(J+Q)\simeq\mathbb C[q]/(q^2)$ has basis $1,q$. Their series are $(1+t)^2$ and $1+t$. Subtracting the overlap gives
+\begin{equation}
+ H_{P/I}(t)=H_{P/J}(t)+(1+t)^2-(1+t)
+ =H_{X_2}(t)+t+t^2.
+ \label{VIIIr13-10-eq-Hscheme}
+\end{equation}
+In particular, the fixed classical F-term scheme has six degree-one classes and fifteen degree-two classes, whereas the reduced position cone has five and fourteen:
+\begin{equation}
+ H_{P/I}(t)=1+6t+15t^2+30t^3+\cdots,
+ \qquad H_{R_1^{\mathrm{geom}}}(t)=1+5t+14t^2+30t^3+\cdots.
+ \label{VIIIr13-10-eq-two-counts}
+\end{equation}
+The two extra classes are represented by $u$ and $u^2$, in degrees one and two. Since $u^3=0$, they do not represent a second family of point-valued vacua. They are nilpotent functions supported at the existing apex.
+
+A gauge-invariant quantum chiral ring is a further object. The source analysis of this model finds an analogous $t+t^2$ correction for its $k=1$ total abelian operator count, using dressed monopoles, their charges and operator-product relations. Our polynomial ideal proof neither derives those operator relations nor decides the infrared fate of the nilpotents. In particular, a modified superpotential in that analysis drops a cubic in $p+q$ and changes the extra component; it is not the fixed interaction \eqref{VIIIr13-10-eq-W-matrix}. The distinction can be read directly from the maps
+\begin{equation}
+ P/I\longrightarrow P/J=R_1^{\mathrm{geom}},
+ \qquad \ker(P/I\to P/J)=\langle u,u^2\rangle_{\mathbb C}.
+ \label{VIIIr13-10-eq-ring-map}
+\end{equation}
+The target describes reduced positions. The source is the fixed classical F scheme. A quantum operator ring requires its own monopole and operator-product premises; equality of two short series does not provide them.
+
+Chapter 8 already makes monopole operators indispensable in a flavored toric example. The present calculation does not import that chapter's operator relations into this different theory. It only identifies the precise classical ambiguity that a quantum analysis would have to resolve. The correction is concentrated at the apex: away from $A_i=B_i=0$, one bifundamental becomes invertible locally, its F equation sets $u=0$, and the thickening disappears. At the origin, every complex point still evaluates $u$ and $u^2$ to zero. This explains how the function count can change without adding a geometric branch or changing the dimension of the cone.
+
+\section{Geometry and the edge of the method}
+\label{VIIIr13-10-sec-frontier}
+
+Why is this example more than a complicated way to write a quadric? A toric complex fourfold would admit an effective four-dimensional algebraic torus with a dense orbit. The quadric $X_2$ cannot. Its unique singular apex forces every algebraic torus action to fix that point, where the tangent representation must preserve the nondegenerate quadratic initial relation up to scale. The following rank count makes the obstruction visible. It concerns algebraic torus actions, not the cone metric.
+
+To see the rank without relying on the name of the group, make a complex linear change of variables that writes the same nondegenerate quadratic form as
+\begin{equation}
+ F=w_0^2+u_1v_1+u_2v_2.
+ \label{VIIIr13-10-eq-torus-form}
+\end{equation}
+A diagonal torus preserving $F$ up to an overall factor acts with one common scale $c$ and two reciprocal ratios $t_1,t_2$:
+\begin{equation}
+ (w_0,u_1,v_1,u_2,v_2)\mapsto
+ (cw_0,ct_1u_1,ct_1^{-1}v_1,ct_2u_2,ct_2^{-1}v_2).
+ \label{VIIIr13-10-eq-torus-action}
+\end{equation}
+The square of $c$ is the similitude factor. Every algebraic torus in the orthogonal similitude group lies in a maximal torus, and this one already has three independent parameters. The apex is fixed because it is the unique singular point. If an element acted identically on its tangent space, torus semisimplicity would make it act identically on every graded piece of the completed local ring, and then on the affine ring itself. Thus the tangent-rank bound also bounds a faithful torus action on the whole cone.
+\begin{equation}
+ \operatorname{gr}_{\mathfrak m}\mathbb C[X_2]
+ \simeq\mathbb C[z_0,\ldots,z_4]/(F).
+ \label{VIIIr13-10-eq-graded-local}
+\end{equation}
+Because the relation is homogeneous, the tangent generators determine this associated graded ring. A torus element trivial on the generators is trivial on every graded piece; its semisimple action cannot acquire a hidden unipotent term in the completion.
+\begin{equation}
+ T\hookrightarrow \operatorname{Aut}(\mathfrak m/\mathfrak m^2,[F])
+ \subseteq GO(5,\mathbb C),
+ \qquad \mathfrak m=(z_0,\ldots,z_4).
+ \label{VIIIr13-10-eq-tangent-injection}
+\end{equation}
+Here $[F]$ is the quadratic initial relation. The injection is the step that turns a bound on linear transformations into a statement about the affine fourfold.
+
+The rank obstruction can be made concrete. A maximal diagonal torus preserving a nondegenerate quadratic form on five coordinates has two independent reciprocal pairs of eigenvalues and one common scale. Hence
+\begin{equation}
+ \operatorname{rank}GO(5,\mathbb C)=2+1=3
+ <\dim_{\mathbb C}X_2=4.
+ \label{VIIIr13-10-eq-nontoric-rank}
+\end{equation}
+This excludes the dense four-torus required by a toric fourfold. It does not exclude a lower-rank torus action or a useful brane description.
+
+The source construction proposes an M2-brane theory for this $V_{5,2}/\mathbb Z_k$ geometry. Its homogeneous Sasaki--Einstein metric and cone description supply the geometric background premise. Its type IIA discussion reduces along an M-circle to D2 and fractional D4 data with RR $F_2$ inducing the Chern--Simons levels; its type IIB discussion uses a related T-dual suspended-D3 and curved-fivebrane picture. These constructions explain why the quiver is a physically motivated candidate. They share parent and lift assumptions, and the one-brane calculation here tests the local positions only. Establishing an exact infrared QFT duality would additionally require the decoupling, quantum and global data that this calculation has not supplied.
+
+The contrast with crystal models is instructive. Chapters 7--9 develop the toric fourfold construction and its deformations. The original M-theory crystal proposal starts from toric Calabi--Yau fourfold information and seeks a crystal description through special Lagrangian data. Its inverse step was incomplete even within that toric setting. Familiar toric contexts include $\mathbb C^4$ and cones over $Q^{1,1,1}$; the present non-toric quadric is outside the original input class. Neither the successful quiver calculation above nor a crystal diagram supplies an inverse procedure that assigns a unique theory to an arbitrary Calabi--Yau fourfold.
+
+Chapter 12 will compare large-$N$ free energy with a geometric volume in examples where the required hypotheses and normalizations can be controlled. That is a different test from the one-brane coordinate ring derived here: a position-space match fixes neither a large-$N$ coefficient nor the homogeneous Sasaki--Einstein metric. Full nonabelian and quantum moduli, alternative compact global forms and line operators, and monopole operator products also remain separate tasks. The local position-space agreement is valuable precisely because its algebra and its physical premise can be stated independently.
+
+\section{Exercises}
+\label{VIIIr13-10-sec-exercises}
+
+\begin{enumerate}
+\item\textbf{VIII.10.E1: A coefficient that changes dimension.} At $N=1$ and $s=1$, take $W_\lambda=p^3+q^3+(p+\lambda q)(A_1B_1+A_2B_2)$ for $\lambda=1,2$. Submit all six F derivatives at each value, the reduced ideal on the branch with a nonzero bifundamental, its five-coordinate ring at $\lambda=1$, and the corresponding ring and complex dimension at $\lambda=2$. Explain why the origin does not identify the reduced ring with the entire chiral ring. The polynomial and dimension answers can be checked from the fixed model; the quantum interpretation requires more information.
+
+\item\textbf{VIII.10.E2: The same series, a different cone.} In $\mathbb C[z_0,A_1,A_2,B_1,B_2]$ compare $q=z_0^2+A_1B_1+A_2B_2$ with $q'=z_0^2+A_1B_1$. Submit both Hilbert series and pole orders, then compute each Jacobian ideal and the dimension of its singular locus. State separately the $k=1$ source-reported total-ring correction. The geometric series and Jacobian are algebraic; relating the correction to a quantum operator ring requires the source's monopole and OPE premises.
+
+\item\textbf{VIII.10.E3: What compactness leaves behind.} For the declared full $U(1)_k\times U(1)_{-k}$ product at $k=1,2$, submit the primitive $(b,c)$ basis, its Chern--Simons matrix, the dual-scalar gauge shift, the signs in \eqref{VIIIr13-10-eq-Dlag}, and the residual orders. Give the mixed-chart weights, the $k=1$ relation, and at $k=2$ the ten $Q_{ij}$ generators, their rank-one-minor family and one explicit minor. Submit the degree-one and degree-two geometric Hilbert coefficients for both levels. Prove the complete minor presentation by even-monomial factorization and pairing exchanges.
+\end{enumerate}
+
+\begin{keybox}{Take-home message of this chapter}
+For the fixed compact quiver and nonzero cubic coupling, its one-brane reduced vacuum coordinates form the finite quotient $X_2/\mathbb Z_k$ of the quadric $X_2$. The compact BF term is what leaves the finite quotient; the F equations give the quadric. At $k=1$ the classical F scheme also has two nilpotent classes at the apex, so counting geometric functions is not the same as counting every classical F-term class. The proposed membrane interpretation rests on additional physical premises beyond these algebraic results.
+\end{keybox}
+
+\section*{Status and sources}
+\addcontentsline{toc}{section}{Status and sources}
+\markboth{Status and sources}{Status and sources}
+
+\noindent\textbf{Sources by section.} Source coordinates and scope qualifications follow.
+
+\medskip\noindent\textbf{\textcolor{RoyalBlue}{\S\ref{VIIIr13-10-sec-question}.}} The quadric target and link metric are sourced physical proposals [GEO-E], not an exact IR identification (\cite{Martelli:2009ga}, \S\S2.1 and 3.1).
+
+\medskip\noindent\textbf{\textcolor{RoyalBlue}{\S\ref{VIIIr13-10-sec-quiver}.}} For the fixed $s\ne0$ source action, its F equations and one-brane classical branch are conditional [MATH] (\cite{Martelli:2009ga}, \S\S2.1--2.2; arrow orientation, superpotential normalization and Chern--Simons trace and levels).
+
+\medskip\noindent\textbf{\textcolor{RoyalBlue}{\S\ref{VIIIr13-10-sec-quotient}.}} The primitive compact quotient and residual group are conditional [MATH] under the stated full gauge product and the primitive compact flux and dual-scalar convention (\cite{Martelli:2008si}, \S3; \cite{Martelli:2009ga}, \S2.2).
+
+\medskip\noindent\textbf{\textcolor{RoyalBlue}{\S\ref{VIIIr13-10-sec-Hilbert}.}} The geometric Hilbert count is conditional [MATH] for the stated polynomial grading; it does not assign the exact infrared R charge (\cite{Martelli:2009ga}, \S2.2).
+
+\medskip\noindent\textbf{\textcolor{RoyalBlue}{\S\ref{VIIIr13-10-sec-scheme}.}} The fixed-action thickened ideal is conditional [MATH]; physical monopole operators and OPEs remain separate sourced premises (\cite{Cremonesi:2016nbo}, \S6.2.4).
+
+\medskip\noindent\textbf{\textcolor{RoyalBlue}{\S\ref{VIIIr13-10-sec-frontier}.}} The rank-five quadric torus-action obstruction is [MATH] at its stated algebraic scope; the inverse-crystal question remains open (\cite{Lee:2007kv}, \S\S1--2.1 and 6).
+
+\medskip\noindent\textbf{\textcolor{RoyalBlue}{\S\ref{VIIIr13-10-sec-exercises}.}} Three bounded submissions reuse the preceding conditional [MATH] algebra, (\cite{Martelli:2009ga}, \S2.2; \cite{Cremonesi:2016nbo}, \S6.2.4; superpotential normalization, Chern--Simons trace and levels and Chern--Simons matter conventions). The physical interpretation and complete minor-ideal reasoning remain written tasks.
+
+
+The source action, representations, levels and proposed membrane geometry are inputs from \cite{Martelli:2009ga}, arXiv:0909.2036v1, \S2.1, Figure 1 and equations (2.2)--(2.8), physical PDF pp.~5--7; the abelian branch and quotient are in \S2.2, equations (2.9)--(2.10), physical p.~8. The separate diagonal nonabelian ansatz and its classical symmetric-product locus are equation (2.11) and following discussion, physical p.~9; this is not a full nonabelian-moduli classification. The link and its homogeneous metric premise occur in \S3.1, equations (3.19)--(3.25), pp.~15--16. The IIA and IIB source context is in \S3.5 and \S\S4.1--4.2, pp.~25--34. The named M2/QFT identification is a \textbf{[GEO-E]} proposal. Neither those two related engineering descriptions nor the local branch calculation earns a \textbf{[GEO-X]}, \textbf{[DUAL]}, or \textbf{[DEC]} transfer. G-006 concerns the ABJM $\mathbb C^4/\mathbb Z_k$ case only.
+
+The opening target checks and equations \eqref{VIIIr13-10-eq-F-matrix}--\eqref{VIIIr13-10-eq-link-real} are conditional \textbf{[MATH]} statements for the fixed $s\ne0$ source action. Equations \eqref{VIIIr13-10-eq-intersection}--\eqref{VIIIr13-10-eq-ring-map} concern its classical F scheme. The point-set description in \cite{Martelli:2009ga}, \S2.2, does not by itself count the nilpotents. The independently derived fixed-action classical ideal has $I=J\cap Q$ and contribution $t+t^2$. The source's distinct gauge-invariant operator treatment is \cite{Cremonesi:2016nbo}, arXiv:1607.05728v1, \S6.2.4, equations (6.61)--(6.73), physical pp.~69--70; its altered superpotential is equation (6.87), pp.~71--73. Monopole dressing, OPE relations and infrared identification are source premises, not consequences of the polynomial ideal.
+
+The auxiliary-field and compact quotient method follows \cite{Martelli:2008si}, arXiv:0808.0912v3, \S3, equations (3.3)--(3.17), physical pp.~6--8, and (3.18)--(3.35), pp.~9--11. Equations \eqref{VIIIr13-10-eq-moment-pair}--\eqref{VIIIr13-10-eq-charge-rule} are conditional \textbf{[MATH]} for the full primitive-flux compact product. The BF algebra is reused in the restricted scope of the primitive compact flux and dual-scalar convention under the separately declared Martelli--Sparks group premise. The arrows carry fundamentals at the tail, with the superpotential and levels as stated in the source action. A different common-center quotient can alter the residual group and is outside this result. The geometric Hilbert, invariant-ring and Jacobian calculations in \eqref{VIIIr13-10-eq-H-exact}--\eqref{VIIIr13-10-eq-Jacobian-contrast} are likewise \textbf{[MATH]}, with polynomial degree rather than an asserted exact infrared R-charge.
+
+The bounded non-toric argument in \S\ref{VIIIr13-10-sec-frontier} is \textbf{[MATH]} for algebraic torus actions on the rank-five quadric. The original crystal domain and incomplete special-Lagrangian inverse step are sourced to \cite{Lee:2007kv}, arXiv:hep-th/0702120v1, \S\S1--2.1 and \S6, physical pp.~2--4 and 22. S-051 records the open general Calabi--Yau fourfold inverse construction, nonabelian/quantum ring and crystal frontier; S-036 records the additional monopole/OPE machinery. Three bounded submitted-answer exercises test stated classical fields only; their written physical explanations and the full $k=2$ minor ideal require separate reasoning.
+
+\printbibliography[heading=subbibliography]

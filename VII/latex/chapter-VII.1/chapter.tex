@@ -1,0 +1,1207 @@
+
+\chapter{D3-branes at the conifold: the Klebanov--Witten theory}
+\label{ch:VI1-conifold}
+
+\section{Leaving the orbifold world}
+\label{sec:VI1-intro}
+
+The previous volume told its whole story through finite groups. A stack of D3-branes was
+placed at the tip of an orbifold $\mathbb{C}^3/\Gamma$, the gauge theory was read off the
+representation theory of the finite group $\Gamma$, the quiver was its McKay quiver, and the
+superpotential was inherited by projection from the $\mathcal{N}{=}4$ parent. Nodes were
+irreducible representations, arrows were counted by tensoring with the defining
+representation, and ranks were the dimensions of those representations. Everything followed
+from $\Gamma$.
+
+Calabi--Yau singularities extend beyond finite quotients of flat space. The conifold is a
+concrete example: it has no finite group acting on $\mathbb{C}^3$ whose quotient gives the
+singularity, and therefore no McKay construction to apply directly.
+The task of this volume is to build the gauge theory on a D3-brane probe of a
+\emph{general} toric Calabi--Yau threefold, and to find the combinatorial object that plays
+for the toric case the role the McKay quiver played for the orbifold case. That object is the
+brane tiling, or dimer, and the chapters that follow construct it. This chapter is the hinge:
+it works the simplest non-orbifold example in full, the conifold, and uses it to set up
+everything the tiling machinery will have to reproduce.
+
+The conifold is the right first example for two reasons. It is iconic: its gauge theory, due
+to Klebanov and Witten, is the most studied $\mathcal{N}{=}1$ quiver after the orbifolds, and
+it reappears throughout the volume as the seed of the duality cascade (Chapter~8) and as the
+unit-cell example of every piece of tiling technology. And it is the cleanest possible
+illustration of the central contrast, because its defining equation is simple enough to study by hand
+yet its isolated singularity is not an orbifold. There is no finite $\Gamma\subset SU(3)$ with
+$\mathbb{C}^3/\Gamma$ equal to the conifold, and so there is no McKay quiver and no
+projection. Where, then, does the gauge theory come from?
+
+\begin{keybox}{Take-home message of this chapter}
+For an orbifold $\mathbb{C}^3/\Gamma$ the quiver and superpotential are dictated by the
+representation theory of $\Gamma$. The conifold has \emph{no} finite $\Gamma$, hence no McKay
+correspondence to inherit from. The Klebanov--Witten construction supplies a candidate gauge theory. Its
+\emph{geometry and symmetry} then give stringent checks: the flavour action, the one-brane
+mesonic quotient, and marginality at the interacting fixed point must fit together.
+Within the chosen two-node, four-bifundamental, single-trace ansatz the invariant quartic is
+fixed up to its coefficient. These checks do not establish uniqueness among all gauge theories.
+The same data is
+what the \emph{dimer} of Chapter~3 will repackage as a graph on a torus. \emph{Do not look for
+a finite group in this chapter; the geometry is the input.}
+\end{keybox}
+
+This chapter will not merely name the Klebanov--Witten theory. It will build it twice. First as
+a gauge theory: a two-node quiver whose superpotential, F-terms, anomalies, and one-brane
+moduli space are all computed by hand, with the moduli space turning out to be the conifold.
+Then as a brane tiling: the square dimer, whose faces, edges, and nodes encode the same quiver
+and superpotential, and whose toric output the later chapters learn to compute in general. The
+two constructions are the two halves of the volume, met here on their simplest example.
+
+A word on what the chapter assumes and what it merely previews, so that a reader knows what to
+hold in mind and what may be deferred. The chapter assumes the probe construction and the basic
+four-dimensional $\mathcal{N}{=}1$ quiver vocabulary of Volume~VI: gauge nodes, bifundamental
+arrows, the superpotential with its F-terms, the D-terms, and the gauge-invariant mesons.
+Toric diagrams, dimers, Kasteleyn matrices, and a-maximization appear here only as names and
+previews; each is built in the chapters that follow, and nothing in this chapter requires
+computing with them.
+
+The answer, worked out below, is the Klebanov--Witten theory with two gauge nodes and four
+bifundamentals. We take its D3-brane identification from the string construction and show how
+its symmetries, quartic interaction, and moduli space fit the conifold. The symmetry argument
+constrains the interaction after the field content has been chosen; it does not derive an
+open-string spectrum from an arbitrary singularity. The familiar Seiberg move returns the
+conifold quiver in this toric phase, while other singularities have distinct toric phases
+(Chapter~7).
+The plan of the
+chapter is: the conifold as a hypersurface and a rank-one matrix (\S\ref{sec:VI1-geometry}); its
+presentation as a symplectic quotient, the link $T^{1,1}$, and the toric square
+(\S\ref{sec:VI1-quotient}); the D3 probe and the two-node quiver (\S\ref{sec:VI1-gauge}); the
+quartic superpotential and its F-terms (\S\ref{sec:VI1-superpotential}); the one-brane mesonic
+moduli space (\S\ref{sec:VI1-moduli}); marginality, beta functions, R-charges, and the global
+symmetries (\S\ref{sec:VI1-Rcharges}); the square dimer fixture (\S\ref{sec:VI1-dimer}); the
+holographic dual (\S\ref{sec:VI1-ads}); and a closing map of what was computed and what is
+deferred (\S\ref{sec:VI1-gap}). Throughout, the contrast with Volume~VI is the organizing thread:
+the same probe construction, but with the geometry, not a finite group, as the input.
+
+\section[The conifold as a hypersurface]{The conifold as a hypersurface and a rank-one matrix}
+\label{sec:VI1-geometry}
+
+The conifold is the simplest singular Calabi--Yau threefold beyond the orbifolds. It is the
+quadric hypersurface
+\begin{equation}
+\label{eq:VI1-quadric}
+\mathcal{C}=\{\,xy-zw=0\,\}\subset\mathbb{C}^4.
+\end{equation}
+To see that it is singular, and where, examine the defining function $f=xy-zw$ and its gradient,
+\begin{equation}
+\label{eq:VI1-grad}
+\nabla f=(\partial_x f,\partial_y f,\partial_z f,\partial_w f)=(y,\,x,\,-w,\,-z).
+\end{equation}
+A point of $\mathcal{C}$ is a smooth point of the hypersurface where $\nabla f\neq 0$, and a
+singular point where $f=0$ and $\nabla f=0$ simultaneously. The gradient vanishes only at
+$x=y=z=w=0$, which lies on $\mathcal{C}$, so the conifold has a single isolated singular point
+at the origin and is smooth everywhere else. It is a cone: if $(x,y,z,w)$ solves
+\eqref{eq:VI1-quadric} then so does $(\lambda^2 x,\lambda^2 y,\lambda^2 z,\lambda^2 w)$ for any
+$\lambda$, so $\mathcal{C}$ is invariant under complex rescaling and is the affine cone over a
+projective base. With its Ricci-flat Calabi--Yau metric and the regular D3 projection, this background
+preserves four Poincare supercharges. The
+Calabi--Yau condition is a trivial canonical class, equivalently a nowhere-vanishing holomorphic
+three-form on the smooth locus, which here is the Poincar\'e residue
+\begin{equation}
+\label{eq:VI1-omega}
+\Omega=\operatorname*{Res}_{xy-zw=0}\frac{\mathrm{d}x\wedge\mathrm{d}y\wedge\mathrm{d}z\wedge\mathrm{d}w}{xy-zw}
+=\frac{\mathrm{d}x\wedge\mathrm{d}z\wedge\mathrm{d}w}{x}\quad(\text{on the patch }x\neq0),
+\end{equation}
+the residue dividing by $\partial_y(xy-zw)=x$; it is nowhere vanishing on the smooth locus, and
+the patches glue across $\{x=0\}$. We use only its existence below and return to the geometry in
+Part~I.
+
+The structure of the singularity is clearest if the four coordinates are packed into a
+$2\times2$ matrix,
+\begin{equation}
+\label{eq:VI1-matrix}
+\mathcal{Q}=\begin{pmatrix} x & z\\ w & y\end{pmatrix},
+\qquad \det\mathcal{Q}=xy-zw,
+\end{equation}
+so that the defining equation is the single condition
+\begin{equation}
+\label{eq:VI1-rankone}
+\det\mathcal{Q}=0 ,\qquad\text{equivalently}\qquad \operatorname{rank}\mathcal{Q}\le 1.
+\end{equation}
+The conifold is the variety of rank-one (and rank-zero) $2\times2$ matrices. This rank-one form
+exposes the symmetry. A pair of $SU(2)$ matrices acting on the rows and columns,
+$\mathcal{Q}\mapsto L\,\mathcal{Q}\,R^{\dagger}$ with $L,R\in SU(2)$, preserves
+$\det\mathcal{Q}$, while an overall phase $\mathcal{Q}\mapsto e^{i\alpha}\mathcal{Q}$ preserves its zero locus, so
+$\mathcal{C}$ is invariant under
+\begin{equation}
+\label{eq:VI1-isometry}
+SU(2)_A\times SU(2)_B\times U(1)_R,
+\end{equation}
+of real dimension $3+3+1=7$. The two $SU(2)$ factors rotate the rows and the columns of
+$\mathcal{Q}$; the $U(1)$ rescales it by a phase, and it is the geometric realization of the
+superconformal R-symmetry once the gauge theory is switched on. This continuous symmetry constrains the interactions of the proposed probe theory.
+The choice of its gauge factors and charged fields also uses the D3-brane construction.
+
+The action is concrete. Writing $\mathcal{Q}_{i\alpha}$ with row index $i$ and column index
+$\alpha$, the rule $\mathcal{Q}\mapsto L\,\mathcal{Q}\,R^{\dagger}$ has the left factor
+$L\in SU(2)_A$ act on the row index and the right factor $R\in SU(2)_B$ on the column index. Each
+column, $(x,w)^{\mathsf T}$ and $(z,y)^{\mathsf T}$, is therefore a doublet of $SU(2)_A$, and each
+row, $(x,z)$ and $(w,y)$, a doublet of $SU(2)_B$; the $U(1)_R$ multiplies all four coordinates by
+a common phase. In the outer-product parametrization of the next section,
+$\mathcal{Q}=v\,u^{\mathsf T}$, this is the statement that $v=(A_1,A_2)$ is an $SU(2)_A$ doublet
+and $u=(B_1,B_2)$ an $SU(2)_B$ doublet, so the mesons $M_{ij}=A_iB_j$ transform as
+$(\mathbf2,\mathbf2)$, exactly how the bifundamentals of the gauge theory will. The geometry
+already contains the flavour structure of the quiver.
+
+The global form depends on which objects the symmetry acts on. For the geometric action
+$\mathcal{Q}\mapsto e^{i\alpha}L\mathcal{Q}R^\dagger$, with $\alpha$ of period $2\pi$,
+trivial action on all matrices requires $L=s_A\mathds{1}$, $R=s_B\mathds{1}$ and
+$e^{i\alpha}=s_As_B$, where $s_A,s_B=\pm1$. The rank-one matrices span the matrix space,
+so the same kernel is obtained by restricting to the conifold. Thus the faithful connected
+geometric action is
+\begin{equation}
+\label{eq:VI1-Z2}
+G_{\mathrm{geom}}=
+\frac{SU(2)_A\times SU(2)_B\times U(1)_{\mathrm{phase}}}{K},
+\qquad K=\{(s_A\mathds{1},s_B\mathds{1},s_As_B)\}\simeq\mathbb{Z}_2\times\mathbb{Z}_2.
+\end{equation}
+In particular, the flavour subgroup alone has image
+$(SU(2)_A\times SU(2)_B)/\mathbb{Z}_{2,\mathrm{diag}}=SO(4)$ on the mesons.
+The geometric phase is the R-rotation on mesonic scalar coordinates, which have charge one.
+This does not determine the faithful global group on all quantum operators. Elementary
+fields have R-charge $1/2$, baryons depend on $N$, and fermions and supercharges also transform.
+Their global identifications require the gauge-centre and fermion-parity information. Below
+we use the continuous flavour and R-symmetry algebra, without asserting a global quotient for
+the full interacting theory.
+
+That this is not an orbifold is settled topologically in the next section: the conifold's link is
+the smooth $S^2\times S^3$, never a quotient $S^5/\Gamma$.
+
+\section[The quotient, the link, and the toric square]{The symplectic quotient, the link, and the toric square}
+\label{sec:VI1-quotient}
+
+The rank-one description \eqref{eq:VI1-rankone} has a constructive counterpart that will return,
+almost word for word, as the gauge theory of the next sections. A rank-one $2\times2$ matrix is
+an outer product: $\mathcal{Q}=v\,u^{\mathsf T}$ for two-component vectors $v=(A_1,A_2)$ and
+$u=(B_1,B_2)$, so that
+\begin{equation}
+\label{eq:VI1-outer}
+\mathcal{Q}=\begin{pmatrix}A_1B_1 & A_1B_2\\ A_2B_1 & A_2B_2\end{pmatrix},
+\qquad x=A_1B_1,\ y=A_2B_2,\ z=A_1B_2,\ w=A_2B_1.
+\end{equation}
+Every rank-one $\mathcal{Q}$ is of this form, and the parametrization is redundant: rescaling
+$v\mapsto\lambda v$, $u\mapsto\lambda^{-1}u$ by $\lambda\in\mathbb{C}^\ast$ leaves
+$\mathcal{Q}$ unchanged. At zero stability parameter the conifold is the affine quotient of four variables
+$A_1,A_2,B_1,B_2$ modulo this $\mathbb{C}^\ast$,
+\begin{equation}
+\label{eq:VI1-cstar}
+(A_1,A_2;\,B_1,B_2)\ \sim\ (\lambda A_1,\lambda A_2;\,\lambda^{-1}B_1,\lambda^{-1}B_2),
+\qquad \lambda\in\mathbb{C}^\ast,
+\end{equation}
+where the double slash identifies closed orbit limits. In particular, the nonclosed orbits
+with $A=0$ or $B=0$ have the same image as the origin. Away from the origin, quotienting a
+four-dimensional space by a one-dimensional group gives the three complex
+dimensions of $\mathcal{C}$. This is the conifold's presentation as a toric (symplectic, or
+GIT) quotient $\mathbb{C}^4/\!/\mathbb{C}^\ast$, with the four coordinates carrying charges
+$(+1,+1,-1,-1)$. The invariants of \eqref{eq:VI1-cstar} are exactly the four products
+$M_{ij}=A_iB_j$ of \eqref{eq:VI1-outer}, and we will see in \S\ref{sec:VI1-moduli} that the
+relation among them is precisely $\det\mathcal{Q}=0$. The point to register now is that the
+conifold has a four-variable description with one $\mathbb{C}^\ast$ identification, and that this
+description is, field for field, the gauge theory of a single D3-brane probe.
+
+\medskip\noindent\textbf{The link.}\enspace
+A cone is determined by its base, the link cut out at fixed radius. Pass to the compact
+(symplectic) version of the quotient by imposing the real moment-map constraint that goes with
+the $\mathbb{C}^\ast$ action and quotienting by its compact $U(1)$,
+\begin{equation}
+\label{eq:VI1-moment}
+\mu\;=\;|A_1|^2+|A_2|^2-|B_1|^2-|B_2|^2\;=\;\zeta,
+\qquad (A,B)\sim(e^{i\theta}A,e^{-i\theta}B).
+\end{equation}
+At $\zeta=0$, together with the radial sphere
+$|A_1|^2+|A_2|^2+|B_1|^2+|B_2|^2=r^2$, the two conditions force
+$|A_1|^2+|A_2|^2=|B_1|^2+|B_2|^2=r^2/2$, i.e.\ a three-sphere for the $A$'s and a three-sphere
+for the $B$'s, quotiented by the common circle $U(1)_H$:
+\begin{equation}
+\label{eq:VI1-link}
+T^{1,1}\;\simeq\;\bigl(S^3\times S^3\bigr)/U(1)_H,\qquad U(1)_H:\ (A,B)\mapsto(e^{i\theta}A,e^{-i\theta}B).
+\end{equation}
+Its real dimension is $3+3-1=5$, as a link of a Calabi--Yau threefold must be. Writing each
+$S^3$ as $SU(2)$, this is the homogeneous space
+\begin{equation}
+\label{eq:VI1-homog}
+T^{1,1}=\frac{SU(2)_A\times SU(2)_B}{U(1)_H},
+\end{equation}
+whose topology is the smooth, simply connected $S^2\times S^3$. (The $S^2$ is the base of the
+Hopf-like fibration of one $SU(2)$ by the quotient circle; the surviving $S^3$ is the other.)
+A point of notation that the geometry literature is strict about: the quotient subgroup $U(1)_H$
+is the \emph{stabilizer}, the relative-phase circle $(A,B)\mapsto(e^{i\theta}A,e^{-i\theta}B)$
+embedded oppositely in the two $SU(2)$ Cartans, and it is the circle that becomes the gauged
+relative $U(1)$ in the field theory. It must not be confused with the Reeb circle $U(1)_R$ of
+\eqref{eq:VI1-isometry}, the overall-phase isometry $\mathcal{Q}\mapsto e^{i\alpha}\mathcal{Q}$
+that acts on the cone and becomes the superconformal R-symmetry; $U(1)_R$ is an isometry of
+$T^{1,1}$, not the subgroup divided out. The full isometry is the
+$SU(2)_A\times SU(2)_B\times U(1)_R$ of \eqref{eq:VI1-isometry}, in the global form
+\eqref{eq:VI1-Z2}. This is the sharpest form of the non-orbifold statement: an orbifold of flat
+space has link $S^5/\Gamma$, which for a free action is a spherical space form and otherwise an
+orbifold link with singular strata, and in neither case gives the conifold as a complex quotient singularity. For an isolated
+quotient singularity in complex dimension three without complex reflections, the action on
+the sphere is free. Its smooth link has finite covering sphere and hence zero rational
+second homology, whereas $H_2(S^2\times S^3;\mathbb{Q})=\mathbb{Q}$. A nonfree
+action would introduce a singular stratum away from the apex. Nontrivial complex
+reflections cannot lie in $SU(3)$, since their determinant would not be one.
+
+\begin{keybox}{The conifold is not an orbifold}
+There is no finite $\Gamma\subset SU(3)$ with $\mathbb{C}^3/\Gamma=\mathcal{C}$. The orbifold
+link is $S^5/\Gamma$; the conifold link is the smooth, simply connected $S^2\times S^3$. They
+are not homeomorphic, so there is no McKay quiver and no orbifold projection. This is the
+structural break with all of Volume~VI, and the reason a new construction is needed.
+\end{keybox}
+
+The constraint \eqref{eq:VI1-moment} also names the conifold's resolution without constructing
+it. At $\zeta=0$ the quotient is the singular cone. At $\zeta>0$ the constraint forces
+$(A_1,A_2)\neq 0$, so the $A$'s define a point of $\mathbb{P}^1$ and the singular point is
+replaced by that $\mathbb{P}^1$ (an $S^2$); at $\zeta<0$ the roles of $A$ and $B$ swap and one
+finds the other $\mathbb{P}^1$. These are the two small resolutions, exchanged by the flop
+$\zeta\to-\zeta$. The alternative smoothing, the deformation $xy-zw=\epsilon$ that opens an
+$S^3$, is not visible in this real moment map; it is a complex-structure deformation. The small
+resolution is the Fayet--Iliopoulos branch and the home of the wrapped fractional branes of
+Chapter~8; the deformation is the geometric input to the Klebanov--Strassler infrared, also
+Chapter~8. The Sasaki--Einstein metric on $T^{1,1}$, and the resolution and deformation as
+geometry, belong to Part~I; we use only the topology and the symmetry here.
+
+\medskip\noindent\textbf{The toric square.}\enspace
+The same quotient is encoded combinatorially by the conifold's toric data, the lattice polygon
+dual to the cone. For the conifold this polygon is the \textbf{unit square},
+\begin{equation}
+\label{eq:VI1-toric}
+\Delta_{\mathcal{C}}=\mathrm{conv}\{(0,0),(1,0),(1,1),(0,1)\},
+\end{equation}
+four boundary lattice points and no interior point. The general dictionary, lattice polygon to
+gauge theory, is the content of Chapter~2; here the unit square is quoted as the conifold's
+toric polygon, and only two integers read off it are used in this chapter,
+\begin{equation}
+\label{eq:VI1-areacount}
+2\,\mathrm{Area}(\Delta_{\mathcal{C}})=\#\{\text{gauge nodes}\}=2,
+\qquad
+d=\#\{(p,q)\text{ legs}\}=4.
+\end{equation}
+The first, twice the normalized area, is the number of gauge nodes of the quiver; we quote this
+from the toric/dimer dictionary and defer its derivation to the tiling chapters. The second,
+the number of boundary lattice points, equals the number of external legs of the dual
+$(p,q)$-web and controls the baryonic symmetries of \S\ref{sec:VI1-Rcharges}. The $(p,q)$-web is
+the graph dual to the polygon: each edge of $\Delta_{\mathcal{C}}$ becomes a leg perpendicular to
+it, and the legs of an external (boundary) edge run off to infinity. The unit square has four
+boundary edges, so the conifold web has four external legs, two pairs of anti-parallel
+$(\pm1,0)$ and $(0,\pm1)$ rays meeting at a vertex; this fourfold external structure is the
+geometric face of the single baryonic $U(1)_B$, $d-3=1$. (The web is also the skeleton of the
+deformed and resolved conifold: splitting the vertex into two trivalent junctions, the two ways
+of splitting being the two small resolutions of \S\ref{sec:VI1-quotient}.)
+Figure~\ref{fig:VI1-toric} draws the polygon and its web.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=1.1]
+  \begin{scope}
+    \foreach \x in {0,1} \foreach \y in {0,1} \fill (\x,\y) circle (1.6pt);
+    \draw[thick] (0,0)--(1,0)--(1,1)--(0,1)--cycle;
+    \node[font=\scriptsize] at (0.5,-0.35) {toric diagram $\Delta_{\mathcal{C}}$};
+  \end{scope}
+  \begin{scope}[xshift=4cm,yshift=0.5cm]
+    \coordinate (o) at (0,0);
+    \draw[thick,-{Stealth[length=2mm]}] (o)--(-1.1,0);
+    \draw[thick,-{Stealth[length=2mm]}] (o)--(0,1.1);
+    \draw[thick,-{Stealth[length=2mm]}] (o)--(1.1,0);
+    \draw[thick,-{Stealth[length=2mm]}] (o)--(0,-1.1);
+    \fill (o) circle (1.6pt);
+    \node[font=\scriptsize] at (0,-1.3) {$(p,q)$-web, $d=4$ legs};
+  \end{scope}
+\end{tikzpicture}
+\caption{The conifold's toric data. Read the left panel as the toric input (the unit square,
+four boundary lattice points, no interior point) and the right panel as its perpendicular
+$(p,q)$-web dual (four external legs). Only two integers are used in this chapter:
+$2\,\mathrm{Area}=2$, quoted as the number of gauge nodes, and $d=4$, the number of boundary
+points that sets the count of baryonic symmetries.}
+\label{fig:VI1-toric}
+\end{figure}
+
+\section{The D3 probe and the two-node quiver}
+\label{sec:VI1-gauge}
+
+Now place a stack of $N$ D3-branes at the tip of the cone and ask for the four-dimensional
+theory on their worldvolume. The construction outputs the same kind of data as in Volume~VI, a
+quiver. Here we use the Klebanov--Witten proposal and test its compatibility with the geometry.
+
+Begin with the colour structure. Each gauge node carries a colour space, and for the conifold
+there are two of them, as quoted in \eqref{eq:VI1-areacount},
+\begin{equation}
+\label{eq:VI1-colour}
+V_1\simeq\mathbb{C}^{N},\qquad V_2\simeq\mathbb{C}^{N},
+\end{equation}
+with gauge group acting on each. The matter fields are linear maps between the colour spaces.
+The conifold isometry \eqref{eq:VI1-isometry} must be realized as a global symmetry, and the
+minimal field content carrying the two flavour doublets is two maps in each direction,
+\begin{equation}
+\label{eq:VI1-maps}
+A_i:\ V_2\to V_1,\qquad B_j:\ V_1\to V_2,\qquad i,j=1,2,
+\end{equation}
+with the $A_i$ a doublet of $SU(2)_A$ and the $B_j$ a doublet of $SU(2)_B$. This is the field content of the Klebanov--Witten construction. Together with regular-brane
+ranks, it defines the toric phase used here. Its self-duality is a dynamical statement discussed
+in Chapter~7, not a consequence of the dimension of the mesonic quotient.
+In the language of
+representations, with the arrow convention that a field on the arrow $i\to j$ is a fundamental of
+node $i$ and an antifundamental of node $j$,
+\begin{equation}
+\label{eq:VI1-matter}
+A_i:\ 1\to 2,\quad A_i\in(\mathbf{N}_1,\overline{\mathbf{N}}_2);
+\qquad
+B_j:\ 2\to 1,\quad B_j\in(\overline{\mathbf{N}}_1,\mathbf{N}_2).
+\end{equation}
+The brane quiver retains the unitary Chan--Paton factors of the cited construction,
+\begin{equation}
+\label{eq:VI1-gauge}
+\prod_i U(N_i)=U(N)_1\times U(N)_2 ,\qquad N_1=N_2=N,
+\end{equation}
+the equal, regular-brane ranks: $N$ mobile D3-branes carry rank $N$ at each node.
+Table~\ref{tab:VI1-charges} collects the quantum numbers and Figure~\ref{fig:VI1-quiver} is the
+quiver.
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{lcccc}
+\hline
+field & gauge representation & $SU(2)_A$ & $SU(2)_B$ & $U(1)_B$\\
+\hline
+$A_i\ (i=1,2)$ & $(\mathbf{N}_1,\overline{\mathbf{N}}_2)$ & doublet & singlet & $+1$\\
+$B_j\ (j=1,2)$ & $(\overline{\mathbf{N}}_1,\mathbf{N}_2)$ & singlet & doublet & $-1$\\
+\hline
+\end{tabular}
+\caption{Matter content of the Klebanov--Witten quiver and its quantum numbers under the
+flavour symmetry $SU(2)_A\times SU(2)_B$ and the baryonic symmetry $U(1)_B$ of
+\S\ref{sec:VI1-Rcharges}. The superconformal R-charge $R(A)=R(B)=\tfrac12$ is derived in
+\S\ref{sec:VI1-Rcharges}.}
+\label{tab:VI1-charges}
+\end{table}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=1.0]
+  \node[gaugenode,label={[font=\scriptsize]left:$U(N)_1$}] (n1) at (-1.8,0) {$1$};
+  \node[gaugenode,label={[font=\scriptsize]right:$U(N)_2$}] (n2) at (1.8,0) {$2$};
+  \draw[bifund] (n1) to[bend left=22] node[midway,above,font=\scriptsize]{$A_i\ (i=1,2)$} (n2);
+  \draw[bifund] (n2) to[bend left=22] node[midway,below,font=\scriptsize]{$B_j\ (j=1,2)$} (n1);
+\end{tikzpicture}
+\caption{The Klebanov--Witten quiver. Two gauge nodes $U(N)_1\times U(N)_2$; two bifundamentals
+$A_i$ from node $1$ to node $2$ (an $SU(2)_A$ doublet) and two bifundamentals $B_j$ from node $2$
+to node $1$ (an $SU(2)_B$ doublet). The closed products $A_iB_j$ are mesonic matrices; their traces are gauge invariant,
+and for one brane the products themselves are invariant coordinates.}
+\label{fig:VI1-quiver}
+\end{figure}
+
+\medskip\noindent\textbf{The abelian factors.}\enspace
+The unitary gauge group contains two abelian factors that it is essential to separate, because
+they have opposite fates. Decompose
+\begin{equation}
+\label{eq:VI1-decompose}
+U(N)_1\times U(N)_2\;\simeq\;\bigl[SU(N)_1\times SU(N)_2\times U(1)_+\times U(1)_-\bigr]/(\text{finite centre}),
+\end{equation}
+where $U(1)_\pm$ are the sum and difference of the two central $U(1)$'s. The diagonal $U(1)_+$,
+under which $A$ and $B$ are both neutral, is the decoupled centre-of-mass gauge multiplet of the
+stack; it does not couple to the interacting fields. (Unlike the $\mathcal{N}{=}4$ case, the
+centre-of-mass \emph{position} is not a scalar in this $U(1)_+$ vector multiplet; it is carried
+by the mesonic chiral coordinates, equivalently the trace part of the meson matrix, as
+\S\ref{sec:VI1-moduli} makes explicit.) The relative $U(1)_-$ acts as
+\begin{equation}
+\label{eq:VI1-Uminus}
+A_i\mapsto e^{+i\alpha}A_i,\qquad B_j\mapsto e^{-i\alpha}B_j,
+\end{equation}
+exactly the $\mathbb{C}^\ast$ of the conifold quotient \eqref{eq:VI1-cstar} at the abelian
+level. The relative gauge coupling runs to zero in the infrared description of this construction.
+When we discuss the interacting sector alone, we omit the abelian vector factors and use
+\begin{equation}
+\label{eq:VI1-su}
+SU(N)\times SU(N)\quad\text{with the global symmetry } U(1)_B.
+\end{equation}
+The baryonic transformation has the same charges as \eqref{eq:VI1-Uminus}, but is now a global
+symmetry of the $SU$ theory. A gauge redundancy has not become a physical global symmetry
+inside the same quotient: the unitary brane moduli problem and the interacting $SU$ theory
+are different descriptions. We keep the relative $U(1)$ and its D-term when constructing the
+one-brane geometric quotient below,
+but the construction's output is \eqref{eq:VI1-gauge}, and we never write the brane gauge group
+as a bare $SU$.
+
+\medskip\noindent\textbf{Anomaly cancellation.}\enspace
+The non-abelian gauge anomaly cancels at the equal ranks, and it is worth seeing that the
+cancellation is between conjugate representations, not a coincidence of counting. The cubic
+$SU(N)_1^3$ anomaly is the sum of the cubic indices of the chiral fermions charged under node
+$1$, weighted by their multiplicity from the other node:
+\begin{equation}
+\label{eq:VI1-anomaly}
+\mathcal{A}\bigl(SU(N)_1\bigr)\;\propto\;
+\underbrace{2}_{A_1,A_2}\,N\,A(\mathbf{N})
+\;+\;
+\underbrace{2}_{B_1,B_2}\,N\,A(\overline{\mathbf{N}})
+\;=\;2N\bigl[A(\mathbf{N})+A(\overline{\mathbf{N}})\bigr]=0,
+\end{equation}
+because the cubic anomaly coefficient of a conjugate representation is the opposite,
+$A(\overline{\mathbf{N}})=-A(\mathbf{N})$. Counted as fundamentals minus antifundamentals this
+is simply $\#\text{fund}-\#\text{antifund}=2-2=0$, and the same holds at node $2$ by the
+symmetry of the quiver. For $N\ge3$ this is the perturbative cubic gauge-anomaly test. For $N=2$ the local
+cubic tensor vanishes and each node has an even number $4N$ of doublets, so its mod-two
+gauge anomaly also vanishes. For $N=1$ there is no nonabelian factor. The mixed $U(1)_B\,SU(N)^2$ anomaly cancels by the same opposite-charge count, since $A$ and
+$B$ carry baryonic charges $+1$ and $-1$; we return to $U(1)_B$ in \S\ref{sec:VI1-Rcharges}.
+
+\section{The quartic superpotential and its F-terms}
+\label{sec:VI1-superpotential}
+
+The matter content of \eqref{eq:VI1-matter} is not yet a theory: an $\mathcal{N}{=}1$ quiver is
+defined by its quiver \emph{and} its superpotential, a gauge-invariant holomorphic function of
+the chiral fields. Single-trace mesonic chiral operators are traces of closed oriented loops in the quiver,
+so the candidate superpotential terms are enumerated by loop length.
+
+\begin{itemize}
+\item \emph{Length one.} A single bifundamental is an open arrow, not gauge invariant. No term.
+\item \emph{Length two.} $\operatorname{Tr}(A_iB_j)$ closes the loop $1\to2\to1$ and is gauge
+invariant, but it transforms as $(\mathbf{2},\mathbf{2})$ of $SU(2)_A\times SU(2)_B$, not as a
+flavour singlet, so it is not allowed by the symmetry. It is also a mass term: including it
+would lift the bifundamentals and destroy the conifold fixed point. The conifold theory has no
+mass term.
+\item \emph{Length three.} A loop of three arrows on a two-node quiver cannot close: each arrow
+switches nodes, and three switches end on the opposite node. No cubic term. (This is the sharp
+contrast with the orbifold quivers of Volume~VI, where three-node loops gave a cubic
+superpotential.)
+\item \emph{Length four.} $\operatorname{Tr}(A_iB_kA_jB_l)$ closes the loop
+$1\to2\to1\to2\to1$ and is gauge invariant. It is the shortest single trace that can be made a flavour
+singlet, and it is marginal at the interacting fixed point.
+\end{itemize}
+
+For two $A$ doublets and two $B$ doublets, the only $SU(2)_A\times SU(2)_B$ invariant tensors
+are the antisymmetric $\varepsilon^{ij}$ on the $A$ flavours and $\varepsilon^{kl}$ on the $B$
+flavours. Within this single-trace quartic ansatz the superpotential is unique up to its overall coefficient,
+\begin{equation}
+\label{eq:VI1-W}
+W=\lambda\,\varepsilon^{ij}\varepsilon^{kl}\,\operatorname{Tr}\!\left(A_i\,B_k\,A_j\,B_l\right).
+\end{equation}
+Each epsilon is nonzero only for the two orderings $(1,2)$ and $(2,1)$, so the double sum over
+the $A$ flavours $(i,j)$ and the $B$ flavours $(k,l)$ has $2\times2=4$ terms. With
+$\varepsilon^{12}=-\varepsilon^{21}=1$, the sign of a term is the product of the two epsilons:
+$(i,j;k,l)=(1,2;1,2)$ and $(2,1;2,1)$ carry $+$, while $(1,2;2,1)$ and $(2,1;1,2)$ carry $-$,
+\begin{equation}
+\label{eq:VI1-Wexpand}
+W=\lambda\operatorname{Tr}\!\bigl(A_1B_1A_2B_2-A_1B_2A_2B_1-A_2B_1A_1B_2+A_2B_2A_1B_1\bigr),
+\end{equation}
+and cyclicity of the trace identifies the first with the fourth and the second with the third,
+so
+\begin{equation}
+\label{eq:VI1-Wtwo}
+W=2\lambda\operatorname{Tr}\!\bigl(A_1B_1A_2B_2-A_1B_2A_2B_1\bigr).
+\end{equation}
+This is the two-term form that Chapter~3 will read directly off the dimer. It is also a
+determinant in disguise: collecting the mesonic operators $M_{ik}=A_iB_k$, each an
+adjoint-valued operator at node $1$, the two terms are $M_{11}M_{22}$ and $M_{12}M_{21}$, so
+\begin{equation}
+\label{eq:VI1-Wdet}
+W=2\lambda\operatorname{Tr}\!\bigl(M_{11}M_{22}-M_{12}M_{21}\bigr),
+\end{equation}
+quadratic in the mesons, not cubic. For one brane, where the fields commute, this is literally
+the trace of the $2\times2$ determinant of the meson matrix; for nonabelian fields the entries do
+not commute, and it is better read as the antisymmetrized trace expression that reduces to that
+determinant on the abelian branch.
+
+\medskip\noindent\textbf{The F-terms.}\enspace
+The supersymmetric vacua extremize $W$. Writing $h=2\lambda$ for the two-term normalization
+\eqref{eq:VI1-Wtwo}, the F-term of each field is the cyclic derivative of the trace, obtained by
+deleting that field from each word and reading the remainder cyclically:
+\begin{align}
+\frac{\partial W}{\partial A_1}&=h\bigl(B_1A_2B_2-B_2A_2B_1\bigr),
+&
+\frac{\partial W}{\partial A_2}&=h\bigl(B_2A_1B_1-B_1A_1B_2\bigr),
+\label{eq:VI1-FA}\\[2pt]
+\frac{\partial W}{\partial B_1}&=h\bigl(A_2B_2A_1-A_1B_2A_2\bigr),
+&
+\frac{\partial W}{\partial B_2}&=h\bigl(A_1B_1A_2-A_2B_1A_1\bigr).
+\label{eq:VI1-FB}
+\end{align}
+Two features of these equations carry the physics of the moduli space. For a single brane,
+$N=1$, the fields are commuting numbers and every right-hand side vanishes identically: for
+example $B_1A_2B_2-B_2A_2B_1=A_2B_1B_2-A_2B_1B_2=0$. The one-brane F-terms impose no condition,
+and the moduli space is governed entirely by the gauge quotient, as the next section shows. For
+$N>1$ the fields are matrices, the words do not commute, and the F-terms
+\eqref{eq:VI1-FA}--\eqref{eq:VI1-FB} are the non-trivial relations that, together with the gauge
+quotient, make the moduli space the symmetric product of conifold points on the generic
+commuting branch. It is because of this $N>1$ content that the determinantal form
+\eqref{eq:VI1-Wdet} was worth recording: the interaction constrains noncommuting matrices even though it vanishes for a single brane.
+
+\section{The one-brane mesonic moduli space}
+\label{sec:VI1-moduli}
+
+The probe construction promises that the brane reconstructs its transverse geometry as a branch of
+its own moduli space of vacua. For Volume~VI this recovered $\mathbb{C}^3/\Gamma$; here it must
+recover the conifold, and for one regular brane it does so as a clean ring computation that
+reproduces the quotient presentation of \S\ref{sec:VI1-quotient}.
+
+Take $N=1$, so the gauge group is $U(1)_1\times U(1)_2$ and the fields $A_i,B_j$ are complex
+numbers. As established, the F-terms are trivial, so the moduli space is the space of the four
+fields modulo the gauge group. The diagonal $U(1)_+$ acts trivially on the bifundamentals
+(the centre of mass), and only the relative $U(1)_-$ acts, with charges
+\begin{equation}
+\label{eq:VI1-charges}
+\begin{array}{c|cccc}
+       & A_1 & A_2 & B_1 & B_2\\\hline
+U(1)_- & +1 & +1 & -1 & -1
+\end{array}
+\end{equation}
+Combining this $U(1)$ gauge rotation with its D-term constraint complexifies it to the
+$\mathbb{C}^\ast$ of \eqref{eq:VI1-cstar}, and, at $\zeta=0$, the moduli space is the affine GIT quotient
+$\mathbb{C}^4/\!/\mathbb{C}^\ast$, i.e.\ the ring of $\mathbb{C}^\ast$-invariants.
+
+\medskip\noindent\textbf{The invariant ring.}\enspace
+An invariant monomial in $A_1,A_2,B_1,B_2$ must have $U(1)_-$ charge zero, hence equal numbers
+of $A$'s and $B$'s. Any such monomial can be paired off into factors $A_iB_j$, so the invariant
+ring is generated by the four bilinears
+\begin{equation}
+\label{eq:VI1-mesons}
+M_{ij}=A_iB_j ,\qquad i,j=1,2.
+\end{equation}
+These four generators are not independent. Compute the two products that use all four fields:
+\begin{equation}
+\label{eq:VI1-relation}
+M_{11}M_{22}=(A_1B_1)(A_2B_2)=A_1A_2B_1B_2=(A_1B_2)(A_2B_1)=M_{12}M_{21},
+\end{equation}
+so $M_{11}M_{22}-M_{12}M_{21}=0$. To show that there are no further relations,
+let $S=\mathbb{C}[m_{11},m_{12},m_{21},m_{22}]$ map to the invariant ring by
+$m_{ij}\mapsto A_iB_j$. We proved surjectivity by pairing every charge-zero monomial.
+The image has transcendence degree three: the exponent vectors of
+$A_1B_1,A_1B_2,A_2B_1$ are independent, while all four vectors lie in the rank-three
+charge-zero lattice. The kernel is therefore a height-one prime in the polynomial UFD $S$.
+The polynomial $m_{11}m_{22}-m_{12}m_{21}$ is irreducible: it is primitive and linear in
+$m_{22}$ over $\mathbb{C}[m_{11},m_{12},m_{21}]$, since $m_{11}$ and $m_{12}m_{21}$
+are coprime. The kernel contains this polynomial and hence is precisely
+its principal ideal. This proves the ring presentation over $\mathbb{C}$, rather than only
+checking a determinant at selected points. The invariant ring is therefore
+\begin{equation}
+\label{eq:VI1-ring}
+\mathbb{C}[A_1,A_2,B_1,B_2]^{\mathbb{C}^\ast}
+=\mathbb{C}[M_{11},M_{12},M_{21},M_{22}]\big/\!\left(M_{11}M_{22}-M_{12}M_{21}\right).
+\end{equation}
+Identifying the four mesons with the four conifold coordinates,
+\begin{equation}
+\label{eq:VI1-identify}
+(x,y,z,w)=(M_{11},M_{22},M_{12},M_{21}),
+\end{equation}
+the single relation is exactly $xy-zw=0$, and the moduli space is
+\begin{equation}
+\label{eq:VI1-spec}
+\mathcal{M}^{\mathrm{mes}}_{N=1}
+=\operatorname{Spec}\,\frac{\mathbb{C}[x,y,z,w]}{(xy-zw)}=\mathcal{C}.
+\end{equation}
+The one-brane mesonic moduli space is the conifold, recovered not as a dimension count but as an
+isomorphism of coordinate rings: it is the quotient presentation of \S\ref{sec:VI1-quotient},
+now derived from the gauge theory rather than assumed. The dimension check is the corollary:
+four generators with one relation, or four fields with one $\mathbb{C}^\ast$ removed, give the
+three complex dimensions of $\mathcal{C}$.
+
+It is worth seeing that the gauge-theory derivation is, term by term, the geometry of
+\S\ref{sec:VI1-quotient}. The complexified $\mathbb{C}^\ast$ of \eqref{eq:VI1-cstar} is the
+relative $U(1)_-$ combined with its real D-term, and that D-term is precisely the moment map
+\eqref{eq:VI1-moment},
+\begin{equation}
+\label{eq:VI1-dterm}
+D_-=|A_1|^2+|A_2|^2-|B_1|^2-|B_2|^2-\zeta=0,
+\end{equation}
+with $\zeta$ the Fayet--Iliopoulos parameter of the relative $U(1)$. At $\zeta=0$ the quotient is
+the singular conifold. This abelian quotient describes the probe geometry; it is not
+the interacting $SU(N)^2$ SCFT at $N=1$; turning on $\zeta\neq0$
+resolves the tip exactly as in \eqref{eq:VI1-moment}, the small resolution being the gauge
+theory's Fayet--Iliopoulos (K\"ahler) deformation. At nonzero $\zeta$, the quotient also includes stability: $A\ne0$ for $\zeta>0$,
+and $B\ne0$ for $\zeta<0$. The affine meson ring still describes the singular conifold,
+because the exceptional $\mathbb{P}^1$ is contracted by all mesons. Thus the resolved space
+and the affine spectrum of that ring are not the same variety. The relative FI parameter
+belongs to this unitary probe quotient, not to an FI deformation of a simple $SU(N)$ factor.
+
+For $N$ regular branes the F-terms \eqref{eq:VI1-FA}--\eqref{eq:VI1-FB} are no longer trivial.
+On the regular-brane mesonic branch at $\zeta=0$, away from coincidences and the apex,
+the four mesonic matrices $M_{ij}=A_iB_j$ commute and are simultaneously
+diagonalizable, and the F-terms reduce, eigenvalue by eigenvalue, to the one-brane relation
+$\det M=0$: each of the $N$ eigenvalues traces out a copy of the conifold. The $N$ branes are
+indistinguishable, so the closure of this position branch is described by the symmetric product
+\begin{equation}
+\label{eq:VI1-symN}
+\mathcal{M}^{\mathrm{mes}}_{N}=\mathrm{Sym}^N(\mathcal{C}),
+\end{equation}
+the $N$ unordered points being the positions of the D3-branes on the conifold, encoded in the
+eigenvalues of the meson matrix; for $N=2$, for instance, the two D3-branes sit at two arbitrary
+points of $\mathcal{C}$. The diagonal $U(1)_+$ gauge multiplet decouples from this interacting
+mesonic dynamics. As in Volume~VI, this is the classical geometric moduli space; reading it as the
+literal transverse space carries the $\alpha'$ and $g_s$ probe caveats of Volume~V. The baryonic
+branch and the full master space, the moduli space before the baryonic quotient, are the business
+of Chapter~5; here only the mesonic branch is needed, and it is the conifold.
+
+\section[Marginality, $R$-charges, and symmetries]{Marginality, beta functions, and $R$-charges}
+\label{sec:VI1-Rcharges}
+
+For $N\ge2$, we use the interacting Klebanov--Witten fixed point and its unbroken
+exchange symmetry as physical premises. Its
+superconformal R-symmetry assigns
+\begin{equation}
+\label{eq:VI1-R}
+R(A_i)=R(B_j)=\tfrac12.
+\end{equation}
+This section shows where that value comes from. Symmetry alone does not fix it; what fixes it
+here is a beta-function consistency computation at the assumed interacting fixed point. The general
+selection principle, a-maximization, is the deliverable of Chapter~6; for the conifold the
+symmetric answer is visible without it, and seeing it makes the word superconformal earned.
+
+\medskip\noindent\textbf{Why a quartic can be marginal.}\enspace
+In a four-dimensional $\mathcal{N}{=}1$ superconformal theory a chiral primary of R-charge $R$
+has scaling dimension
+\begin{equation}
+\label{eq:VI1-dim}
+\Delta=\tfrac32 R,
+\end{equation}
+and a superpotential term, integrated over $\mathrm{d}^2\theta$, must have R-charge $2$ and
+hence dimension $3$ to be marginal. A quartic of fields of dimension $\tfrac34$ has dimension
+$3$: this is possible only because the fields acquire anomalous dimensions at the interacting
+fixed point, and it is why a quartic superpotential, naively irrelevant by free-field counting,
+is marginal here.
+
+\medskip\noindent\textbf{The beta-function check.}\enspace
+The anomalous dimension is fixed by demanding a fixed point. For the gauge factor $SU(N)_1$ with
+$N_f=2N$ flavours (the two $A$ doublets, each $N$ from node $2$, and likewise the $B$'s), the
+NSVZ numerator is the one-loop coefficient corrected by the anomalous dimensions $\gamma_A$,
+$\gamma_B$ of the matter,
+\begin{equation}
+\label{eq:VI1-nsvz}
+\beta\bigl(SU(N)_1\bigr)\;\propto\;3N-N(1-\gamma_A)-N(1-\gamma_B).
+\end{equation}
+By the $A\leftrightarrow B$ symmetry of the conifold point $\gamma_A=\gamma_B\equiv\gamma$, and
+the numerator is $N(1+2\gamma)$. A conformal fixed point requires it to vanish,
+\begin{equation}
+\label{eq:VI1-gamma}
+N(1+2\gamma)=0\quad\Longrightarrow\quad \gamma=-\tfrac12.
+\end{equation}
+Here $\gamma$ is normalized by $\Delta=1+\gamma/2$; conventions using
+$\Delta=1+\gamma$ give an anomalous dimension half as large. For the charged elementary
+fields, $\Delta$ denotes the fixed-point scaling assignment entering the beta function,
+not the dimension of a gauge-invariant local primary. The mesons are chiral primaries
+with $\Delta(M)=3/2$, compatible with the unitarity bound.
+The scalar scaling assignment is then $\Delta=1+\tfrac12\gamma=\tfrac34$, and the superconformal relation
+\eqref{eq:VI1-dim} gives
+\begin{equation}
+\label{eq:VI1-Rderived}
+\Delta(A)=\Delta(B)=\tfrac34\quad\Longrightarrow\quad R(A)=R(B)=\tfrac12,
+\end{equation}
+which is \eqref{eq:VI1-R}. As a consistency check, the quartic then has
+$\Delta(W)=4\cdot\tfrac34=3$ and $R(W)=4\cdot\tfrac12=2$, marginal, as required for the
+superpotential to be present at the fixed point.
+
+\medskip\noindent\textbf{The central charge: the field-theory side of a preview.}\enspace
+With the R-charge in hand the conformal central charge $a$ can be read off the R-symmetry 't
+Hooft anomalies. For an $\mathcal{N}{=}1$ superconformal theory
+\begin{equation}
+\label{eq:VI1-aRR}
+a=\frac{3}{32}\bigl(3\,\operatorname{Tr}R^3-\operatorname{Tr}R\bigr),
+\end{equation}
+the traces running over the Weyl fermions: the two gauginos with $R=1$ (each in the adjoint, of
+dimension $N^2-1$) and the four bifundamental fermions with $R=R(A)-1=-\tfrac12$ (each of
+dimension $N^2$). In particular,
+\begin{equation}
+\label{eq:VI1-traces}
+\operatorname{Tr}R=-2,\qquad \operatorname{Tr}R^3=\tfrac32N^2-2.
+\end{equation}
+Substituting,
+\begin{equation}
+\label{eq:VI1-aKW}
+a_{\mathrm{KW}}=\frac{3}{32}\Bigl(\tfrac92 N^2-4\Bigr)
+\;\xrightarrow{\;N\to\infty\;}\;\frac{27}{64}\,N^2,
+\end{equation}
+for the interacting $SU(N)^2$ theory with $N\ge2$ and no accidental R-symmetry.
+The same anomaly formula gives
+\begin{equation}
+\label{eq:VI1-cKW}
+c=\frac{1}{32}(9\operatorname{Tr}R^3-5\operatorname{Tr}R)
+=\frac{27}{64}N^2-\frac14,\qquad a-c=-\frac18.
+\end{equation}
+These are finite-$N$ anomaly expressions for this sector. Adding free abelian vectors
+would change them, and setting $N=1$ does not describe an interacting KW fixed point.
+The leading term in $a$ is the number the holographic computation of \S\ref{sec:VI1-ads} reproduces
+from the volume of $T^{1,1}$. This evaluation uses the R-charge already fixed; the principle that
+\emph{selects} that R-charge, by maximizing the trial $a$ over the mixing below, is a-maximization.
+
+This is a consistency computation using the symmetric assignment, not the general derivation.
+Marginality of $W$ alone fixes only the sum,
+\begin{equation}
+\label{eq:VI1-RW}
+R(W)=2R(A)+2R(B)=2\quad\Longrightarrow\quad R(A)+R(B)=1,
+\end{equation}
+and leaves a one-parameter family that mixes the R-symmetry with the baryonic symmetry,
+\begin{equation}
+\label{eq:VI1-trial}
+R(A)=\tfrac12+s,\qquad R(B)=\tfrac12-s,
+\end{equation}
+satisfying \eqref{eq:VI1-RW} for every $s$. Here the $A\leftrightarrow B$ node-exchange symmetry
+forces $s=0$, and the beta function confirms it. For a general toric singularity there is no
+such exchange and no beta function pins the mixing; the correct R-symmetry is then selected by
+a-maximization, the subject of Chapter~6, where the trial $a$-function is maximized over exactly
+this kind of mixing parameter.
+
+\medskip\noindent\textbf{The two global symmetries.}\enspace
+Two global symmetries appear and must not be confused. One is the continuous flavour and R-symmetry algebra,
+\begin{equation}
+\label{eq:VI1-flavor}
+\mathfrak{su}(2)_A\oplus\mathfrak{su}(2)_B\oplus\mathfrak{u}(1)_R.
+\end{equation}
+Its action on mesonic scalars is the geometric action \eqref{eq:VI1-Z2}; the global group on
+all quantum operators requires additional identifications, as explained there. The other is
+the non-R baryonic symmetry $U(1)_B$ of the interacting $SU(N)^2$ theory, under which
+\begin{equation}
+\label{eq:VI1-baryonic}
+A_i\ \text{has charge}\ +1,\qquad B_j\ \text{has charge}\ -1.
+\end{equation}
+Table~\ref{tab:VI1-sym} keeps them apart.
+
+\begin{table}[ht]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{>{\raggedright\arraybackslash}p{4.5cm}>{\raggedright\arraybackslash}p{3.3cm}>{\raggedright\arraybackslash}p{4.3cm}}
+\hline
+symmetry & acts as & later use\\
+\hline
+$\mathfrak{su}(2)_A\oplus\mathfrak{su}(2)_B\oplus\mathfrak{u}(1)_R$ & continuous symmetries of the cone; $U(1)_R$ superconformal & a-max and volume minimization (Ch.~6)\\
+\hline
+$U(1)_B$ & $A:+1$, $B:-1$; non-R baryonic & baryonic Hilbert series, master space (Ch.~5); cascade (Ch.~8)\\
+\hline
+\end{tabular}
+\caption{The two global symmetries of the Klebanov--Witten theory. The first row lists the continuous symmetry algebra; its action on mesons is geometric.
+The second row gives the global baryonic symmetry after restricting to the interacting $SU$ sector.}
+\label{tab:VI1-sym}
+\end{table}
+
+\medskip\noindent\textbf{What $U(1)_B$ counts.}\enspace
+The baryonic symmetry has charged operators, the baryons, gauge invariant in the $SU(N)^2$ theory.
+Antisymmetrizing $N$ copies of a single bifundamental over the colour indices of both nodes
+gives, for each flavour,
+\begin{equation}
+\label{eq:VI1-baryon}
+\mathcal{B}_A^{(i)}=\varepsilon_{\alpha_1\cdots\alpha_N}\varepsilon^{\beta_1\cdots\beta_N}
+(A_i)^{\alpha_1}{}_{\beta_1}\cdots(A_i)^{\alpha_N}{}_{\beta_N},
+\end{equation}
+and similarly $\mathcal{B}_B^{(j)}$ from the $B_j$. These are $SU(N)^2$ gauge invariant (the two epsilons
+saturate the colour indices of nodes $1$ and $2$) and carry baryonic charge
+\begin{equation}
+\label{eq:VI1-baryoncharge}
+Q_B\bigl(\mathcal{B}_A\bigr)=+N,\qquad Q_B\bigl(\mathcal{B}_B\bigr)=-N.
+\end{equation}
+written for a single flavour; more generally, antisymmetrizing over colour while symmetrizing the
+$N$ flavour indices, the $A$-baryons fill the symmetric spin-$N/2$ representation of $SU(2)_A$ and
+the $B$-baryons the spin-$N/2$ of $SU(2)_B$. They are not mesons, and they are precisely what the
+baryonic branch of the moduli space and the baryonic Hilbert series of Chapter~5 organize; the
+cascade of Chapter~8 changes their ranks. The
+number of continuous non-anomalous baryonic $U(1)$ symmetries in this isolated toric
+D3 construction is read from the external toric points: with $d$ such points the standard
+dictionary gives $d-3$. We use it for the conifold and the isolated $dP_0$ example; nonisolated
+singularities require additional care with boundary points and extra sectors. For the conifold
+$d=4$, so there is exactly one, the $U(1)_B$ above. This count is $d-3$
+and not, say, one less than the number of gauge nodes: the conifold has two nodes and one
+baryonic symmetry, so the two coincide here, but already for $dP_0$ (a triangular diagram with
+$d=3$) the count is $d-3=0$, no continuous non-anomalous baryonic $U(1)$, while the node count would wrongly give
+two. The boundary-point count is the correct invariant.
+
+A last word on the fixed point. We have worked at the symmetric Klebanov--Witten point. More
+generally the theory has exactly marginal gauge and superpotential couplings, and the fixed point
+sits on a conformal manifold; the present chapter does not analyze that manifold, needing only the
+symmetric point and the R-charge that makes the quartic marginal. The general technology for
+exactly marginal deformations travels with the superconformal-dynamics material of Part~III, while
+Chapter~6 uses the toric data to perform the a-maximization that selects the R-symmetry.
+
+\section[The square dimer]{The square dimer as the first brane tiling}
+\label{sec:VI1-dimer}
+
+The cited D3-brane construction has now passed the geometric and field-theory consistency
+checks above. The combinatorial
+repackaging that the rest of the volume is built on is the brane tiling, or dimer: a bipartite
+graph on a two-torus that encodes the quiver and the superpotential at once. This section names
+the conifold's dimer, reads the gauge theory off it, and does the conifold's Kasteleyn
+computation once, as a preview of the machinery built in Chapters~3--5.
+
+The conifold's brane tiling is the \textbf{square lattice}. In one fundamental domain of the
+torus it has one white node, one black node, four edges, and two faces,
+\begin{equation}
+\label{eq:VI1-cells}
+(V,E,F)=(2,4,2),\qquad V-E+F=0,
+\end{equation}
+the vanishing Euler characteristic of a cellular tiling of $T^2$. The dictionary, used for
+the whole volume, assigns a piece of gauge-theory data to each cell of the tiling,
+\begin{equation}
+\label{eq:VI1-dict}
+\text{faces}\ \leftrightarrow\ \text{gauge nodes }U(N)_a,\qquad
+\text{edges}\ \leftrightarrow\ \text{bifundamentals},\qquad
+\text{nodes}\ \leftrightarrow\ W\text{ terms},
+\end{equation}
+with white nodes contributing to $W$ with one sign and black nodes with the other. So the two
+faces are the gauge nodes $U(N)_1,U(N)_2$; the four edges are the four bifundamentals
+$A_1,A_2,B_1,B_2$; and the two graph nodes are the two superpotential terms of opposite sign,
+which by the stated sign rule reproduce the two-term quartic \eqref{eq:VI1-Wtwo}. Each edge
+bounds exactly two faces and meets exactly two nodes, so each bifundamental appears in exactly
+two superpotential terms with opposite sign, the two-term structure characteristic of toric
+quivers. Figure~\ref{fig:VI1-dimer} draws the tiling.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=1.0]
+  \foreach \i in {0,1,2} \foreach \j in {0,1} {
+    \pgfmathtruncatemacro{\g}{mod(\i+\j,2)==0 ? 1 : 2}
+    \node[font=\scriptsize,gray] at (\i+0.5,\j+0.5) {$\g$};
+  }
+  \foreach \j in {0,1,2} \draw[thick] (0,\j)--(3,\j);
+  \foreach \i in {0,1,2,3} \draw[thick] (\i,0)--(\i,2);
+  \foreach \i in {0,1,2,3} \foreach \j in {0,1,2} {
+    \pgfmathparse{mod(\i+\j,2)==0 ? "white" : "black"}\edef\col{\pgfmathresult}
+    \node[circle,draw,thick,fill=\col,minimum size=3mm,inner sep=0pt] at (\i,\j) {};
+  }
+  \node[fill=white,inner sep=1pt,font=\scriptsize] at (1.5,1) {$A_1$};
+  \node[fill=white,inner sep=1pt,font=\scriptsize] at (1,1.5) {$B_2$};
+  \node[fill=white,inner sep=1pt,font=\scriptsize] at (0.5,1) {$A_2$};
+  \node[fill=white,inner sep=1pt,font=\scriptsize] at (1,0.5) {$B_1$};
+  \draw[dashed,RoyalBlue,thick] (0,1)--(1,2)--(2,1)--(1,0)--cycle;
+\end{tikzpicture}
+\caption{The conifold dimer, drawn as a patch of the square lattice on the universal cover of $T^2$
+so the periodicity is manifest; the dashed parallelogram is one fundamental domain, with period vectors $(1,1)$ and $(1,-1)$. The vertices are
+black and white (the two superpotential nodes), checkerboard-coloured; the faces are the gauge nodes
+$1,2$; the four edges of a cell are the bifundamentals $A_1,A_2,B_1,B_2$. One fundamental domain has
+one white and one black vertex, four edges, and two faces, so the Euler count is $V-E+F=2-4+2=0$.
+Reading the two nodes as the two opposite-sign superpotential terms recovers the quartic
+\eqref{eq:VI1-Wtwo}.}
+\label{fig:VI1-dimer}
+\end{figure}
+
+How to read the figure, since this is the first dimer in the book. First identify the faces:
+these are the two gauge factors. Then identify the edges: these are the four bifundamentals.
+Finally identify the black and white nodes: these are the two superpotential monomials, with
+opposite signs. The quiver and the superpotential are therefore not two separate pieces of
+input; both are encoded by the one graph on $T^2$, and this packaging is the whole point of the
+dimer.
+
+It is worth extracting the superpotential by hand once. Each node of the tiling is a
+superpotential term, the product of the edges meeting it taken in cyclic order around the node:
+clockwise at a white node, counterclockwise at a black node, with a relative sign between the two
+colours. The white node has the four edges $A_1,B_1,A_2,B_2$ around it, giving the term
+$+\operatorname{Tr}(A_1B_1A_2B_2)$; the black node has the same four edges, but the opposite
+cyclic reading $A_1,B_2,A_2,B_1$ gives $-\operatorname{Tr}(A_1B_2A_2B_1)$. Their sum,
+\begin{equation}
+\label{eq:VI1-dimerW}
+W=\operatorname{Tr}(A_1B_1A_2B_2)-\operatorname{Tr}(A_1B_2A_2B_1),
+\end{equation}
+is exactly the two-term quartic \eqref{eq:VI1-Wtwo} (up to the overall coupling), and the rule
+that each edge meets one white and one black node is why each field sits in two terms with
+opposite sign. The dimer has reproduced the superpotential that symmetry fixed in
+\S\ref{sec:VI1-superpotential}, now as a property of a graph.
+
+\medskip\noindent\textbf{The Kasteleyn fixture.}\enspace
+The toric output of a dimer is computed from its Kasteleyn matrix, a weighted, signed adjacency
+matrix between the white and black nodes in which an edge crossing the fundamental domain
+carries a power of the torus coordinates $z,w$ recording its winding. For the conifold there is
+one white and one black node, so the Kasteleyn matrix is $1\times1$, a single entry summing the
+four edges with their windings $(0,0),(1,0),(0,1),(1,1)$,
+\begin{equation}
+\label{eq:VI1-kasteleyn}
+K(z,w)=p_1+p_2\,z+p_3\,w+p_4\,zw,
+\end{equation}
+with $p_a$ independent nonzero signed edge weights, including any signs chosen in
+the adjacency convention. Only their nonvanishing and windings enter the present support
+calculation; no signed matching-count formula is inferred here. Its determinant is the Newton polynomial
+$P(z,w)=\det K(z,w)=K(z,w)$, whose support, the set of exponent vectors of its monomials, is
+\begin{equation}
+\label{eq:VI1-newton}
+\{(0,0),(1,0),(0,1),(1,1)\}=\Delta_{\mathcal{C}},
+\end{equation}
+the unit-square toric diagram \eqref{eq:VI1-toric}. The dimer thus reproduces the conifold's
+toric data. The perfect matchings, the sets of edges covering every node exactly once, are here
+just the individual edges (one white and one black node are covered by a single edge), so there
+are
+\begin{equation}
+\label{eq:VI1-pm}
+\#\{\text{perfect matchings}\}=4=\#\{\text{lattice points of }\Delta_{\mathcal{C}}\},
+\end{equation}
+one per corner of the square, each of multiplicity one. The equality of these two counts is
+special to this fixture: in a general dimer the Kasteleyn matrix is larger, the perfect matchings
+are more numerous, and the map from perfect matchings to lattice points is many-to-one, with
+multiplicities. Chapters~3 and~5 build that machinery; the conifold is the case where it is a
+single line. The dimer is thus a second, combinatorial presentation of the same theory:
+\S\ref{sec:VI1-gauge}--\S\ref{sec:VI1-moduli} test the cited quiver and quartic against the
+geometry, and the square lattice encodes all of it at once, generalizing to singularities with
+no geometric shortcut.
+
+\section{The holographic dual}
+\label{sec:VI1-ads}
+
+For a Ricci-flat Calabi--Yau cone with Sasaki--Einstein link normalized by
+$\operatorname{Ric}(Y_5)=4g$, the classical D3 supergravity solution has a near-horizon limit that
+is the product of five-dimensional anti-de Sitter space with the link,
+\begin{equation}
+\label{eq:VI1-nearhorizon}
+\text{$N$ D3 at } C(Y_5)\quad\longrightarrow\quad AdS_5\times Y_5.
+\end{equation}
+For the conifold $Y_5=T^{1,1}$, so the dual is
+\begin{equation}
+\label{eq:VI1-ads}
+AdS_5\times T^{1,1},
+\end{equation}
+the conifold analogue of the $AdS_5\times S^5$ dual of $\mathcal{N}{=}4$ super Yang--Mills, and
+the first holographic dual with a non-spherical, non-orbifold internal space. The
+Sasaki--Einstein metric on $T^{1,1}$ is the homogeneous metric on \eqref{eq:VI1-homog},
+\begin{equation}
+\label{eq:VI1-metric}
+\mathrm{d}s^2_{T^{1,1}}=\tfrac16\sum_{i=1}^2\bigl(\mathrm{d}\theta_i^2+\sin^2\theta_i\,\mathrm{d}\phi_i^2\bigr)
++\tfrac19\bigl(\mathrm{d}\psi+\textstyle\sum_{i=1}^2\cos\theta_i\,\mathrm{d}\phi_i\bigr)^2,
+\end{equation}
+quoted here with $0\le\theta_i\le\pi$, $0\le\phi_i<2\pi$, and $0\le\psi<4\pi$.
+The volume form is $\sin\theta_1\sin\theta_2\,\mathrm{d}\theta_1\mathrm{d}\phi_1
+\mathrm{d}\theta_2\mathrm{d}\phi_2\mathrm{d}\psi/108$. Integrating gives
+\begin{equation}
+\label{eq:VI1-vol}
+\mathrm{Vol}(T^{1,1})=\frac{16\pi^3}{27},
+\end{equation}
+to be compared with $\mathrm{Vol}(S^5)=\pi^3$.
+
+\medskip\noindent\textbf{Central charge: a preview.}\enspace
+The single number this geometry computes that the chapter can preview is the central charge $a$
+of the dual gauge theory, which at leading order for large $N$ and in the classical
+supergravity regime $g_sN\gg1$, $g_s\ll1$, is inversely proportional to the volume of the
+internal space,
+\begin{equation}
+\label{eq:VI1-avol}
+a(Y_5)=\frac{\pi^3}{4\,\mathrm{Vol}(Y_5)}\,N^2.
+\end{equation}
+For the round sphere this returns $a=\tfrac14 N^2$, the large-$N$ central charge of
+$\mathcal{N}{=}4$; for the conifold it gives
+\begin{equation}
+\label{eq:VI1-aratio}
+a(T^{1,1})=\frac{27}{64}\,N^2,\qquad
+\frac{a(T^{1,1})}{a(\mathcal{N}{=}4)}=\frac{27}{16}.
+\end{equation}
+This matches the field-theory anomaly $a_{\mathrm{KW}}\to\tfrac{27}{64}N^2$ computed in
+\S\ref{sec:VI1-Rcharges}, the two sides of the central charge that Chapter~6 will derive and match
+in general. This is a preview, not a derivation: the field-theory computation that selects the
+R-symmetry by maximizing the trial $a$-function over the mixing of \eqref{eq:VI1-trial}, and its
+matching to the geometric volume minimization, are the content of Chapter~6. One caveat guards a
+common confusion: the celebrated number $27/32$ associated with the conifold is \emph{not} the
+ratio \eqref{eq:VI1-aratio} to $\mathcal{N}{=}4$; it is the leading-large-$N$ ratio of the conifold central charge
+to that of the $\mathbb{C}^2/\mathbb{Z}_2$ orbifold theory along the Klebanov--Witten
+renormalization-group flow, a decrease consistent with the a-theorem. The Kaluza--Klein spectrum,
+the subleading-in-$N$ corrections, and the full a-maximization all belong to Chapter~6 and
+Part~III.
+
+\section{What has been computed, and what is deferred}
+\label{sec:VI1-gap}
+
+Starting from the cited Klebanov--Witten D3 construction, the chapter has checked its
+geometric and field-theory consequences. The conifold $\{xy=zw\}=\{\det\mathcal{Q}=0\}$ is the variety of rank-one
+matrices, the cone over the smooth Sasaki--Einstein space $T^{1,1}=(S^3\times S^3)/U(1)=S^2\times
+S^3$ with isometry $SU(2)_A\times SU(2)_B\times U(1)_R$, a toric Calabi--Yau threefold with the
+unit-square toric diagram, and it is not an orbifold. A stack of $N$ D3-branes at the tip carries
+the Klebanov--Witten theory: gauge group $U(N)_1\times U(N)_2$ (interacting sector
+$SU(N)\times SU(N)$ with a baryonic $U(1)_B$), four bifundamentals in $SU(2)_A\times SU(2)_B$
+doublets, the flavour-invariant single-trace quartic superpotential \eqref{eq:VI1-W}, and its F-terms. The
+one-brane mesonic moduli space at zero FI is the conifold as a ring statement \eqref{eq:VI1-spec}; the
+beta-function condition at the assumed symmetric $N\ge2$ fixed point gives $R=\tfrac12$ \eqref{eq:VI1-Rderived}; the baryons carry $U(1)_B$ charge $\pm
+N$; the square dimer reproduces the quiver and quartic and returns the unit-square toric diagram
+through its Kasteleyn determinant; and the holographic dual is $AdS_5\times T^{1,1}$ with the
+central charge previewed.
+
+A reader leaving the chapter should be able to do the following without looking ahead: write the
+conifold as $\det\mathcal{Q}=0$ and identify its isometry; present it as the $\mathbb{C}^\ast$
+quotient \eqref{eq:VI1-cstar} and its link $(S^3\times S^3)/U(1)$; draw the two-node
+$U(N)_1\times U(N)_2$ quiver with its four bifundamentals and check that it is anomaly-free;
+enumerate the single-trace quiver loops and write the invariant quartic; compute its four F-terms and see them
+vanish for one brane; prove the one-brane mesonic moduli space is the conifold by the invariant
+ring; run the NSVZ check to $\gamma=-\tfrac12$ and $R=\tfrac12$; separate $U(1)_R$ from $U(1)_B$
+and write the baryons; and read the square dimer, recovering both superpotential terms and the
+unit-square Newton polygon.
+
+What has been deferred, and to where, is the map of the rest of the volume.
+\begin{itemize}
+\item The general selection of R-charges by a-maximization, and the matching to the
+Sasaki--Einstein volume minimization that the central-charge preview \eqref{eq:VI1-aratio}
+anticipates, are Chapter~6. The conifold's $R=\tfrac12$ was fixed here by symmetry and the beta
+function only because the $A\leftrightarrow B$ exchange removed the mixing parameter.
+\item The dimer was named and its conifold Kasteleyn fixture computed once. The general Kasteleyn
+matrix, the enumeration of perfect matchings with multiplicities, and the forward algorithm from
+a tiling to a toric diagram are Chapters~3--5; the physical origin of the tiling as an NS5--D5
+brane configuration obtained by two T-dualities is Chapter~4.
+\item Only the mesonic branch was computed. The baryonic branch and the master space, organized
+by $U(1)_B$ and its baryons, are Chapter~5.
+\item The holographic dual was named, its metric and volume quoted, and its central charge
+previewed; every gravity-side computation beyond \eqref{eq:VI1-aratio}, and the precision
+spectrum, are Chapter~6 and Part~III.
+\item The conifold's small resolution and deformation were named as its two smooth neighbours;
+their geometry and the Sasaki--Einstein metric are Part~I. Fractional branes wrapping the
+resolution $\mathbb{P}^1$, the duality cascade, and the deformed-conifold infrared (confinement
+and chiral-symmetry breaking) are Chapter~8. This chapter carries only the regular brane, with
+equal ranks $N_1=N_2=N$, at the interacting conformal point.
+\end{itemize}
+The single lesson to carry forward is the one in the keybox at the start: with no finite group,
+the cited gauge theory was tested against the geometry and its symmetry, and then encoded
+combinatorially by the dimer. The next chapter makes the first half of that statement general (geometry to gauge
+theory for an arbitrary toric diagram), and the chapters after it make the second half general
+(the dimer as the computational method).
+
+\section*{Status and sources}
+\addcontentsline{toc}{section}{Status and sources}
+\markboth{Status and sources}{Status and sources}
+{\footnotesize
+\noindent The evidence-code tags (\ec{WS}
+physical-worldsheet derivation in the untwisted string, \ec{MATH} mathematical result with stated hypotheses and proof basis), the
+convention pointers, and the source anchors are collected here, keyed by section.
+The chapter develops the conifold as the first non-orbifold toric probe, after the gauge theory
+of \textcite{Klebanov:1998hh}, the conifold geometry of \textcite{Candelas:1989js}, the toric
+moduli-space derivation of \textcite{Morrison:1998cs}, and the volume and metric of $T^{1,1}$ of
+\textcite{Gubser:1998vd}; it forward-references the brane-tiling corpus of
+\textcite{Hanany:2005ve} and \textcite{Franco:2005rj} for the dimer, and \textcite{Klebanov:2000hb}
+for the cascade. It reuses the toric-diagram conventions (toric lattice orientation, the conifold unit-square
+fixture), the dimer/brane-tiling conventions (bipartite tiling conventions, the conifold square-lattice fixture and
+the superpotential sign rule), the superpotential store (superpotential normalization, the quartic), the gauge/rank
+data (quiver gauge groups and ranks, $\prod_i U(N_i)\to SU(N)^2+U(1)_B$), the arrow convention, and
+the supercharge count. No new convention is introduced. The finite tiling calculations concern the conifold example.
+
+\medskip\noindent\textsf{\textcolor{RoyalBlue}{\textbf{\S\ref{sec:VI1-intro}\enspace Leaving the orbifold world.}}}\enspace
+Framing: finite quotients as a class distinct from the conifold, the conifold as the simplest non-orbifold toric
+CY$_3$, the build-it-twice promise (gauge theory and dimer), and the reader contract. Files
+(the conifold is not an orbifold; the Klebanov--Witten quiver is not a McKay
+quiver; refines the stated distinction).
+
+\medskip\noindent\textsf{\textcolor{RoyalBlue}{\textbf{\S\ref{sec:VI1-geometry}\enspace The conifold as a hypersurface.}}}\enspace
+The quadric \eqref{eq:VI1-quadric}, the singular locus from $\nabla f=0$ \eqref{eq:VI1-grad}, the
+rank-one matrix form \eqref{eq:VI1-matrix}--\eqref{eq:VI1-rankone}, the isometry
+$SU(2)_A\times SU(2)_B\times U(1)_R$ \eqref{eq:VI1-isometry}, and the faithful geometric action
+\eqref{eq:VI1-Z2} with its four-element kernel (derived here, restricted to mesonic coordinates). (split mathematical and cited physical claims) (toric lattice orientation;
+\textcite{Candelas:1989js}, \textcite{Klebanov:1998hh}). the toric diagram is the
+unit square with $2\,\mathrm{Area}=2$ and $d=4$, and is not the $\mathbb{C}^3$ triangle; the $\mathbb{Z}_2$ centre acts as $+1$ on the coordinates
+$M_{ij}=A_iB_j$ and as $-1$ on the elementary doublets.
+
+\medskip\noindent\textsf{\textcolor{RoyalBlue}{\textbf{\S\ref{sec:VI1-quotient}\enspace The symplectic quotient, the link, and the toric square.}}}\enspace
+The rank-one outer product \eqref{eq:VI1-outer}, the $\mathbb{C}^\ast$ quotient
+\eqref{eq:VI1-cstar}, the real moment map \eqref{eq:VI1-moment} naming the small resolution, the
+link $T^{1,1}=(S^3\times S^3)/U(1)=(SU(2)\times SU(2))/U(1)$ \eqref{eq:VI1-link}--\eqref{eq:VI1-homog}
+with base $S^2\times S^3$, and the unit-square toric diagram \eqref{eq:VI1-toric}--\eqref{eq:VI1-areacount}.
+(split mathematical and cited physical claims) (toric lattice orientation; \textcite{Candelas:1989js}). The conifold geometry, the
+Sasaki--Einstein metric, and the two smoothings are conifold geometry (home Vol.~IV; the SE side recurs
+in Chapter~6), cited not constructed. the unit-square toric diagram.
+
+\medskip\noindent\textsf{\textcolor{RoyalBlue}{\textbf{\S\ref{sec:VI1-gauge}\enspace The D3 probe and the two-node quiver.}}}\enspace
+The colour spaces \eqref{eq:VI1-colour}, the maps $A_i:V_2\to V_1$, $B_j:V_1\to V_2$
+\eqref{eq:VI1-maps}, the representations with bars \eqref{eq:VI1-matter}
+(Table~\ref{tab:VI1-charges}), the gauge group \eqref{eq:VI1-gauge}, the abelian split
+$U(1)_+\times U(1)_-$ with the centre of mass decoupling and the distinction between the relative gauge quotient
+and global $U(1)_B$ of the $SU$ sector
+\eqref{eq:VI1-decompose}--\eqref{eq:VI1-su}, and the conjugate-representation anomaly cancellation
+\eqref{eq:VI1-anomaly}. (physical classification unresolved; quiver gauge groups and ranks, fundamental-at-tail arrows, spinor and supersymmetry counting;
+\textcite{Klebanov:1998hh}, \textcite{Morrison:1998cs}). Files (the gauge
+group is not a bare $SU$; the baryonic $U(1)_B$ exists, with non-anomalous count $d-3$).
+$G=2$ gauge nodes, four-valent dimer, each node anomaly-free with
+$\#\text{fund}-\#\text{antifund}=0$.
+
+\medskip\noindent\textsf{\textcolor{RoyalBlue}{\textbf{\S\ref{sec:VI1-superpotential}\enspace The quartic superpotential and its F-terms.}}}\enspace
+The loop enumeration ruling out mass and cubic terms, the single-trace invariant quartic \eqref{eq:VI1-W}, its
+expansion to the two-term form \eqref{eq:VI1-Wexpand}--\eqref{eq:VI1-Wtwo}, the determinantal form
+\eqref{eq:VI1-Wdet}, and the four explicit F-terms \eqref{eq:VI1-FA}--\eqref{eq:VI1-FB} with their
+$N=1$ vanishing. (physical classification unresolved; superpotential normalization; \textcite{Klebanov:1998hh}). $W$
+collapses to the meson determinant and is degree two not cubic; the four F-terms equal the cyclic
+derivatives entrywise; the $N=1$ F-terms vanish for commuting fields.
+
+\medskip\noindent\textsf{\textcolor{RoyalBlue}{\textbf{\S\ref{sec:VI1-moduli}\enspace The one-brane mesonic moduli space.}}}\enspace
+The relative $U(1)_-$ charges \eqref{eq:VI1-charges}, the invariant ring generated by the four
+mesons \eqref{eq:VI1-mesons}, the single relation \eqref{eq:VI1-relation}, the ring
+\eqref{eq:VI1-ring}, the identification with $xy-zw=0$ and $\operatorname{Spec}$
+\eqref{eq:VI1-identify}--\eqref{eq:VI1-spec}, and $\mathrm{Sym}^N$ for $N$ branes
+\eqref{eq:VI1-symN}. (physical classification unresolved; \textcite{Klebanov:1998hh}, \textcite{Morrison:1998cs}).
+Carries (the probe variety carries the $\alpha'/g_s$ caveats of Volume~VI). The
+baryonic branch and master space are routed to Chapter~5. $\det M=0$ identically for
+the rank-one $N=1$ meson matrix, and $xy-zw=0$; the forward
+algorithm gives $\dim\ker Q_t=3$.
+
+\medskip\noindent\textsf{\textcolor{RoyalBlue}{\textbf{\S\ref{sec:VI1-Rcharges}\enspace Marginality, beta functions, R-charges, and global symmetries.}}}\enspace
+The SCFT relation $\Delta=\tfrac32 R$ \eqref{eq:VI1-dim}; the NSVZ condition at the assumed symmetric fixed point giving
+$\gamma=-\tfrac12$ \eqref{eq:VI1-nsvz}--\eqref{eq:VI1-gamma} and hence $R=\tfrac12$
+\eqref{eq:VI1-Rderived}; marginality $R(W)=2$ and the trial mixing $R=\tfrac12\pm s$ fixed by node
+exchange (a-maximization deferred to Chapter~6) \eqref{eq:VI1-RW}--\eqref{eq:VI1-trial}; the
+geometric isometry \eqref{eq:VI1-flavor} versus the baryonic $U(1)_B$ \eqref{eq:VI1-baryonic}
+(Table~\ref{tab:VI1-sym}); the baryons \eqref{eq:VI1-baryon} with charge $\pm N$
+\eqref{eq:VI1-baryoncharge}; and the continuous non-anomalous baryonic count $d-3$ for the isolated examples. (physical classification unresolved; spinor and supersymmetry counting;
+\textcite{Klebanov:1998hh}). The a-maximization derivation is Chapter~6. the NSVZ numerator $N(1+2\gamma)$ giving $\gamma=-\tfrac12$, then
+$\Delta=\tfrac34$, $R=\tfrac12$, $\Delta(W)=3$, $R(W)=2$; the baryon charges $\pm N$;
+$R(W)=2$ for any $s$; and the baryonic count $d-3=1$, equal to $G-1$ for the conifold but not in
+general ($dP_0$: $d-3=0\neq G-1=2$).
+
+\medskip\noindent\textsf{\textcolor{RoyalBlue}{\textbf{\S\ref{sec:VI1-dimer}\enspace The square dimer fixture.}}}\enspace
+The square-lattice tiling: $(V,E,F)=(2,4,2)$, $V-E+F=0$ \eqref{eq:VI1-cells}; the faces/edges/nodes
+dictionary \eqref{eq:VI1-dict} reproducing the two-term quartic; the figure-reading bridge; the
+$1\times1$ Kasteleyn matrix \eqref{eq:VI1-kasteleyn}, its Newton polygon $=$ the unit square
+\eqref{eq:VI1-newton}, and the four perfect matchings $=$ the four corners
+\eqref{eq:VI1-pm}, with the general many-to-one multiplicity map guarded to Chapter~5. (physical classification unresolved; bipartite tiling conventions, the conifold square-lattice fixture; \textcite{Klebanov:1998hh},
+\textcite{Hanany:2005ve}, \textcite{Franco:2005rj}). The Kasteleyn matrix, perfect-matching
+enumeration, and forward algorithm machinery are Chapters~3--5. $V-E+F=0$ on
+$T^2$, both nodes four-valent, $\det K$ Newton polygon $=$ the conifold toric diagram, four
+perfect matchings each of multiplicity one.
+
+\medskip\noindent\textsf{\textcolor{RoyalBlue}{\textbf{\S\ref{sec:VI1-ads}\enspace The holographic dual.}}}\enspace
+The near-horizon $AdS_5\times Y_5$ \eqref{eq:VI1-nearhorizon}, specialized to
+$AdS_5\times T^{1,1}$ \eqref{eq:VI1-ads}; the quoted Sasaki--Einstein metric \eqref{eq:VI1-metric}
+and volume $\mathrm{Vol}(T^{1,1})=16\pi^3/27$ \eqref{eq:VI1-vol}; and the central-charge
+\emph{preview} $a(Y_5)=\pi^3 N^2/(4\mathrm{Vol})$ giving $a(T^{1,1})=\tfrac{27}{64}N^2$ and the
+ratio $27/16$ to $\mathcal{N}{=}4$ \eqref{eq:VI1-avol}--\eqref{eq:VI1-aratio}, with the leading-large-$N$ $27/32$
+flow-ratio caveat. (split mathematical and cited physical claims) (\textcite{Gubser:1998vd}, \textcite{Klebanov:1998hh}).
+The a-maximization derivation of the central charge, the Kaluza--Klein spectrum, and the
+subleading-$N$ corrections are deferred to Chapter~6 and Part~III; VII.1 previews the
+central charge from the volume and defers the derivation. evaluated(sanity, as a preview):
+$a(T^{1,1})/a(\mathcal{N}{=}4)=\mathrm{Vol}(S^5)/\mathrm{Vol}(T^{1,1})=27/16$ and
+$a(T^{1,1})=\tfrac{27}{64}N^2$.
+
+\medskip\noindent\textsf{\textcolor{RoyalBlue}{\textbf{\S\ref{sec:VI1-gap}\enspace What is and is not given.}}}\enspace
+Scope and limitations. the
+chapter builds the conifold geometry, the Klebanov--Witten quiver and quartic with F-terms, the
+mesonic moduli space as a ring, the conditional fixed-point R-charges, the baryons, the square dimer with
+its Kasteleyn fixture, and the named dual with a central-charge preview; it routes the
+a-maximization derivation to Chapter~6, the dimer machinery to Chapters~3--5, the baryonic branch
+to Chapter~5, the cascade and deformed-conifold infrared to Chapter~8, the conifold geometry and
+metric to Part~I (conifold geometry), and the precision holographic spectrum to Part~III.
+
+
+\medskip\noindent\textbf{Evidence and assumptions.}\enspace
+WS denotes an actual physical-worldsheet derivation in the untwisted string; none is
+supplied by the algebraic checks in this chapter. The D3 identification and interacting
+fixed-point existence remain cited physical premises with null primary classification in
+the finite calculation; the calculations supply only the stated
+WS certificates. The invariant-ring result is MATH over $\mathbb{C}$ with the generation,
+height-one prime, and irreducibility argument in \S\ref{sec:VI1-moduli}. The cyclic-word
+identities are exact algebra once the quartic is specified. The anomaly coefficients
+\eqref{eq:VI1-traces}, and $a,c$ obtained through the supersymmetric anomaly relations,
+carry ANOM with two coefficients $\operatorname{Tr}R$ and $\operatorname{Tr}R^3$ evaluated;
+this is not two independently matched physical constructions. Classical geometry and the
+leading gravitational comparison use SUGRA premises, not a worldsheet derivation.
+The companion grades three bounded submitted-answer families; it does not certify the
+physical premises. Original scripts remain separate legacy computations, including the
+centre-action checks that do not establish the former combined global quotient.
+
+\medskip\noindent\textbf{Precise source locations.}\enspace
+In \textcite{Klebanov:1998hh}, equations (10)--(16) describe the conifold metric, quotient and link,
+(17) gives the quartic, (18)--(20) the fixed-point conditions, and (34) the F-terms.
+Its coefficient $\lambda_{\mathrm{KW}}/2$ in front of the epsilon sum corresponds to
+$\lambda_{\mathrm{KW}}=2\lambda$ in \eqref{eq:VI1-W}; hence the present $h=2\lambda$ is unchanged.
+In that source,
+the paragraphs ``Global Structure Of The Symmetry Group'' on page 10 concern the flavour
+$SO(4)$ image. The discussion on pages 7--9 supplies the physical fixed-point premise,
+not a worldsheet calculation. Its anomalous-dimension convention differs by a factor of two
+from \eqref{eq:VI1-nsvz}. The volume comparison and leading anomaly ratio are in
+\textcite{Gubser:1998vd}, section 2 and section 2.1, equations (15)--(19).
+The scalar mesonic quotient is also discussed in \textcite{Morrison:1998cs}, section 4.2, Table 4 and Figure 3;
+this chapter's ring proof is given explicitly above. For the dimer support and matching
+construction see \textcite{Hanany:2005ve}, section 3, and \textcite{Franco:2005rj}, section 2.
+The general finite-$N$ $a,c$ anomaly relations used here are stated in
+\textcite{Intriligator:2003jj}, equation (1.2).
+
+\medskip\noindent\textbf{Related constructions.}\enspace
+D3-branes at the conifold give the Klebanov--Witten quiver $U(N)_1\times U(N)_2$ with its quartic superpotential. Its mesonic equations give the conifold $\det M=0=xy-zw$. The conformal R-charge is $R=\tfrac12$, and the proposed gravity description is $AdS_5\times T^{1,1}$. Chapter~3 gives the conifold square dimer and the Kasteleyn and perfect-matching construction. The separate orbifold comparison is developed in Chapters~2 and~5.
+}
+
+\section*{References}
+\addcontentsline{toc}{section}{References}
+\markboth{References}{References}
+\printbibliography[heading=none]

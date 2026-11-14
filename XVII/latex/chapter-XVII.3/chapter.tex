@@ -1,0 +1,579 @@
+\chapter{An AGT example from states to correlators}
+\label{ch:XIB3}
+
+A four-punctured sphere gives an $SU(2)$ theory with four hypermultiplets. In the previous chapter its protected instanton contribution became a sum over pairs of Young diagrams. The same sphere also supports a two-dimensional conformal field theory. Cutting it into two three-punctured spheres suggests a second expansion, obtained by propagating conformal states through the connecting tube. Why should these two expansions agree, and which normalization makes the comparison meaningful?
+
+We answer the computational part of this question through two instanton orders. The conformal calculation starts with the Virasoro algebra, builds the inner products of descendants, and uses them to sew two three-point functions. The gauge calculation starts with the localized fixed-point weights of Chapter~2. The AGT dictionary relates their parameters and removes an abelian factor. A chiral block is only one ingredient of a full Liouville correlator. Three-point constants, an intermediate-momentum integral, and an external power of the cross ratio enter when we pass to that observable.
+
+The prerequisites are the pants decompositions of XVI.3, the distinction between a protected coordinate and a low-energy period in XVI.4, and the mass and instanton conventions of XVII.2. We recall the needed conformal Ward identity below. The physical AGT identification and the analytic Liouville sewing and crossing results are source inputs. The explicit algebra will determine what can be tested with a finite expansion.
+
+\section{Virasoro states and sewing}
+\label{sec:XIB3-states}
+
+How does the tube of XVI.3 propagate conformal states when those states are not orthogonal? Radial quantization assigns a state to a circle around the pair of punctures at $q$ and $0$. A highest-weight state $|h\rangle$ and its descendants describe the intermediate channel. We use the contravariant pairing
+\begin{equation}
+ [L_m,L_n]=(m-n)L_{m+n}+\frac{c}{12}(m^3-m)\delta_{m+n,0},\qquad
+ L_0|h\rangle=h|h\rangle,\qquad L_{n>0}|h\rangle=0.
+ \label{eq:XIB3-algebra}
+\end{equation}
+The normalization is $\langle h|h\rangle=1$ and the algebraic adjoint is $L_n^\dagger=L_{-n}$. For complex weights this specifies a bilinear form, without implying positivity. At levels one and two choose the ordered bases
+\begin{equation}
+ \mathcal B_1=(L_{-1}|h\rangle),\qquad
+ \mathcal B_2=(L_{-2}|h\rangle,L_{-1}^2|h\rangle).
+ \label{eq:XIB3-bases}
+\end{equation}
+The Gram matrix is the matrix of pairings in this basis. The central term first contributes at level two. Commuting positive modes to the right gives
+\begin{align}
+ \langle h|L_1L_{-1}|h\rangle&=2h, \\
+ \langle h|L_2L_{-2}|h\rangle&=4h+c/2,\\
+ \langle h|L_2L_{-1}^2|h\rangle&=3\langle h|L_1L_{-1}|h\rangle=6h, \\
+ L_1L_{-1}^2|h\rangle&=2(2h+1)L_{-1}|h\rangle.
+ \label{eq:XIB3-gramsteps}
+\end{align}
+The last relation uses $L_0L_{-1}|h\rangle=(h+1)L_{-1}|h\rangle$. A second $L_1$ therefore gives the remaining diagonal entry. The result and determinant are
+\begin{equation}
+\begin{gathered}
+G_1=(2h),\qquad
+ \\ G_2=\begin{pmatrix}4h+c/2&6h\\6h&4h(2h+1)\end{pmatrix},\qquad
+ \\ D_2=\det G_2=2h\bigl[16h^2+2(c-5)h+c\bigr].
+ \label{eq:XIB3-gram}
+\end{gathered}
+\end{equation}
+The off-diagonal entry measures the overlap between two ways of producing a level-two state. Retaining only the diagonal would count overlapping states as independent orthogonal states.
+
+For a nonsingular Gram matrix, the projector onto level $n$ must act as the identity on every state at that level. This fixes its coefficients rather than leaving an arbitrary choice of normalization,
+\begin{equation}
+\begin{gathered}
+\Pi_n=\sum_{Y,Y'\in\mathcal B_n}|Y\rangle(G_n^{-1})_{YY'}\langle Y'|,
+ \\  \Pi_n|Z\rangle=\sum_{Y,Y'}|Y\rangle(G_n^{-1})_{YY'}(G_n)_{Y'Z}=|Z\rangle.
+ \label{eq:XIB3-projector}
+\end{gathered}
+\end{equation}
+In particular,
+\begin{equation}
+ G_2^{-1}=\frac1{D_2}
+ \begin{pmatrix}4h(2h+1)&-6h\\-6h&4h+c/2\end{pmatrix}.
+ \label{eq:XIB3-inverse}
+\end{equation}
+This inverse is defined away from $h=0$ and the zeros of the bracket in \eqref{eq:XIB3-gram}. Figure~\ref{fig:XIB3-sewing} depicts its role between the two three-point functions.
+\begin{figure}[tb]
+ \centering\input{chapter-XVII.3/figures/sewing.tex}
+ \caption{Two three-point functions joined through the internal weight $h$. The two indices on $G_n^{-1}$ belong to the two descendant bases. The contraction compensates their nonorthogonality. The outer punctures have the fixed order $(\infty,1,q,0)$.}
+ \label{fig:XIB3-sewing}
+\end{figure}
+
+To determine the three-point couplings, normalize a primary vertex by
+\begin{equation}
+\begin{gathered}
+f(z)=\langle H_L|V_D(z)|H_R\rangle=z^k,\qquad
+ k=H_L-H_R-D,\qquad
+ \\ [L_n,V_D(z)]=\mathcal D_nV_D(z),\quad
+ \mathcal D_n=z^n(z\partial_z+(n+1)D).
+ \label{eq:XIB3-ward}
+\end{gathered}
+\end{equation}
+A negative mode moved from the ket across the vertex gives a minus sign. Thus
+\begin{equation}
+ \langle H_L|V_D(z)L_{-n}|H_R\rangle
+ =-\mathcal D_{-n}f(z)=-(k+(1-n)D)z^{k-n}.
+ \label{eq:XIB3-wardket}
+\end{equation}
+Repeated $L_{-1}$ action differentiates again, with the exponent lowered after each step. For external weights $(d_1,d_2,d_3,d_4)$ at $(\infty,1,q,0)$ define $A=h+d_2-d_1$ and $B=h+d_3-d_4$. The two coupling vectors become
+\begin{equation}
+ R_{L,1}=A,\quad R_{R,1}=B,\qquad
+ R_{L,2}=\binom{h+2d_2-d_1}{A(A+1)},\quad
+ R_{R,2}=\binom{h+2d_3-d_4}{B(B+1)}.
+ \label{eq:XIB3-vertices}
+\end{equation}
+Here the left vertex has $(H_L,D,H_R)=(d_1,d_2,h)$ and the right vertex has $(h,d_3,d_4)$. Moving a positive bra mode gives $+\mathcal D_n$ and also its action on the ket. That second contribution matters for mixed descendant couplings.
+
+We can reconstruct the entire two-sided trinion through level two without tabulating sixteen long polynomials. Order both legs as $(1,L_{-1},L_{-2},L_{-1}^2)$ and form the row of ket matrix elements
+\begin{equation}
+ v(z)=\bigl(z^k,-kz^{k-1},-(k-D)z^{k-2},k(k-1)z^{k-2}\bigr).
+ \label{eq:XIB3-mixedrow}
+\end{equation}
+The actions of $L_1,L_2$ on the ket basis are the matrices
+\begin{equation}
+ T_1=\begin{pmatrix}0&2H_R&0&0\\0&0&3&2(2H_R+1)\\0&0&0&0\\0&0&0&0\end{pmatrix},\qquad
+ T_2=\begin{pmatrix}0&0&4H_R+c/2&6H_R\\0&0&0&0\\0&0&0&0\\0&0&0&0\end{pmatrix}.
+ \label{eq:XIB3-Tmatrices}
+\end{equation}
+Each column is the action on one ket. Apply $\mathcal D_n$ component by component. The four bra rows of the mixed matrix are then
+\begin{equation}
+ M(z)=\begin{pmatrix}
+ v\\ \mathcal D_1v+vT_1\\ \mathcal D_2v+vT_2\\
+ \mathcal D_1(\mathcal D_1v+vT_1)+(\mathcal D_1v+vT_1)T_1
+ \end{pmatrix},\qquad M=M(1).
+ \label{eq:XIB3-mixedmatrix}
+\end{equation}
+For example, the entries with a mode on each side are
+\begin{align}
+ M_{1,1}&=-k(k-1+2D)+2H_R,\\
+ M_{2,2}&=-(k-D)(k-2+3D)+4H_R+c/2.
+ \label{eq:XIB3-mixedexamples}
+\end{align}
+At $D=0$ and $H_L=H_R=h$, the level-one and level-two equal-level submatrices give precisely $G_1,G_2$. An identity vertex therefore reproduces state propagation. This is also a useful way to detect a missing ket-action term.
+
+Insert the projector into the four-point function. Separating the leading operator-product power defines the normalized block,
+\begin{equation}
+ \mathcal F_h(q)=1+B_1q+B_2q^2+\cdots,\qquad
+ \mathcal V_h(q)=q^{h-d_3-d_4}\mathcal F_h(q),\qquad
+ B_n=R_{L,n}^{\mathsf T}G_n^{-1}R_{R,n}.
+ \label{eq:XIB3-block}
+\end{equation}
+Let $U=h+2d_2-d_1$, $V=h+2d_3-d_4$, $A_2=A(A+1)$ and $B_2'=B(B+1)$. The first two coefficients are explicitly
+\begin{equation}
+ B_1=\frac{AB}{2h},\qquad
+ B_2=\frac{4h(2h+1)UV-6h(UB_2'+A_2V)+(4h+c/2)A_2B_2'}{D_2}.
+ \label{eq:XIB3-coefficients}
+\end{equation}
+The prime distinguishes the vertex polynomial $B_2'$ from the block coefficient. As $c\to\infty$ at fixed nonsingular $h$, the $L_{-2}$ contribution is suppressed and this reduces to $A(A+1)B(B+1)/[4h(2h+1)]$, the global conformal descendant contribution.
+
+A singular Gram matrix requires a representation choice. With $c=1+6Q^2$, $Q=b+b^{-1}$, its level-two zeros have the form
+\begin{equation}
+ h_{r,s}=\frac{Q^2-(rb+s/b)^2}{4},\qquad
+ D_2=32h(h-h_{2,1})(h-h_{1,2}).
+ \label{eq:XIB3-kac}
+\end{equation}
+For $b=2$ we have $c=77/2$, $h_{2,1}=-7/2$. Direct multiplication gives
+\begin{equation}
+ G_2=\begin{pmatrix}21/4&-21\\-21&84\end{pmatrix},\qquad
+ G_2\binom{1}{1/4}=0,\qquad
+ |\chi\rangle=(L_{-2}+\tfrac14L_{-1}^2)|h\rangle.
+ \label{eq:XIB3-null}
+\end{equation}
+For $(d_3,d_4)=(3,5)$ its right-vertex coupling is
+\begin{equation}
+ \langle\chi|V_{3}(1)|5\rangle
+ =h+6-5+\frac14(h+3-5)(h+3-5+1)=\frac{59}{16}.
+ \label{eq:XIB3-nulloverlap}
+\end{equation}
+A generic block consequently has a meromorphic pole there. Choosing $d_3=h,d_4=0$ instead makes that coupling zero. Defining a quotient block still requires the left vertex to annihilate the null submodule as well, and requires a specified quotient or limiting prescription. Substituting the singular weight into $G_2^{-1}$ does not perform that operation.
+
+The identity module is a separate instructive case. At $h=0$, with $d_1=d_2$, $d_3=d_4$, quotient by $L_{-1}|0\rangle$ while keeping $L_{-2}|0\rangle$. Its norm and two couplings give
+\begin{equation}
+ \langle0|L_2L_{-2}|0\rangle=c/2,\qquad
+ B_1^{\rm vac}=0,\qquad B_2^{\rm vac}=\frac{d_2d_3}{c/2}=\frac{2d_2d_3}{c},\quad c\ne0.
+ \label{eq:XIB3-vacuum}
+\end{equation}
+The stress tensor propagates even though the level-one vacuum descendant vanishes. This distinction will matter whenever a degeneration selects the identity channel.
+
+\section{The dimensionful parameter dictionary}
+\label{sec:XIB3-dictionary}
+
+Which conformal weights should be used for the gauge theory of Chapter~2? The correspondence assigns the Coulomb parameter to the internal momentum and the four masses to puncture momenta. Conformal momenta are dimensionless, whereas localization parameters have mass dimension one. Restoring that difference first prevents an implicit choice of units from changing the answer.
+
+Let $a$, $\epsilon_1$, $\epsilon_2$ and $\mu_f$ have mass dimension one. Keep the centered equivariant mass convention of XVII.2,
+\begin{equation}
+ p=\epsilon_1\epsilon_2\ne0,\qquad E=\epsilon_1+\epsilon_2,\qquad
+ s_0^2=p,\qquad \mu_f=m_f+E/2.
+ \label{eq:XIB3-scales}
+\end{equation}
+Here $m_f$ are signed centered physical masses in that localization convention. These are not an identification with geometric residues used in another normalization. Choose a square root $s_0$ and set
+\begin{equation}
+\begin{gathered}
+b=\epsilon_1/s_0,\quad b^{-1}=\epsilon_2/s_0,\quad Q=E/s_0,\quad
+ \\ a_c=a/s_0,\quad \alpha=Q/2+a_c,\quad
+ \\ \Delta(\beta)=\beta(Q-\beta),\quad c=1+6Q^2.
+ \label{eq:XIB3-dimensionless}
+\end{gathered}
+\end{equation}
+The product of the two quantities denoted $b$ and $b^{-1}$ is one because $s_0^2=p$. The internal weight is therefore
+\begin{equation}
+ h=\Delta(\alpha)=\frac{E^2/4-a^2}{p}.
+ \label{eq:XIB3-hdictionary}
+\end{equation}
+For the two pairs of external masses introduce the dimensionless variables
+\begin{equation}
+ t_0=\frac{\mu_1-\mu_2}{2s_0},\quad M_0=\frac{\mu_1+\mu_2}{2s_0},\qquad
+ t_1=\frac{\mu_3-\mu_4}{2s_0},\quad M_1=\frac{\mu_3+\mu_4}{2s_0}.
+ \label{eq:XIB3-externalmomenta}
+\end{equation}
+The puncture assignment is ordered, as shown in Figure~\ref{fig:XIB3-dictionary},
+\begin{equation}
+\begin{gathered}
+(\beta_1,\beta_2,\beta_3,\beta_4)
+ =(\alpha_0,M_0,M_1,\alpha_1),\qquad
+ \\ \alpha_0=Q/2+t_0,\quad \alpha_1=Q/2+t_1,
+ \\  (z_1,z_2,z_3,z_4)=(\infty,1,q,0).
+ \label{eq:XIB3-order}
+\end{gathered}
+\end{equation}
+Consequently $d_i=\Delta(\beta_i)$ can be evaluated with rational operations alone,
+\begin{align}
+ d_1&=\frac{E^2-(\mu_1-\mu_2)^2}{4p},\\
+ d_2&=\frac{(\mu_1+\mu_2)(2E-\mu_1-\mu_2)}{4p},\\
+ d_3&=\frac{(\mu_3+\mu_4)(2E-\mu_3-\mu_4)}{4p},\\
+ d_4&=\frac{E^2-(\mu_3-\mu_4)^2}{4p}.
+ \label{eq:XIB3-weights}
+\end{align}
+\begin{figure}[tb]
+ \centering\input{chapter-XVII.3/figures/dictionary.tex}
+ \caption{The ordered puncture dictionary for the channel joining $q$ and $0$. Mass sums determine $M_0,M_1$ while differences determine $t_0,t_1$. The internal momentum depends on $a_c$. Exchanging two marked positions changes the channel assignment as well as the ordering of external weights.}
+ \label{fig:XIB3-dictionary}
+\end{figure}
+All these weights are invariant under a common nonzero rescaling of every dimensionful parameter. Reversing the square root changes the signs of $Q$, all momenta and $b$, leaving the weights unchanged. The elementary reflections are
+\begin{equation}
+ a\mapsto-a\ \Longrightarrow\ \alpha\mapsto Q-\alpha,\qquad
+ \mu_1\leftrightarrow\mu_2\ \Longrightarrow\ \alpha_0\mapsto Q-\alpha_0.
+ \label{eq:XIB3-reflections}
+\end{equation}
+Both preserve the indicated weights. A general exchange of external weights at fixed $q$ instead changes the ordered four-point block.
+
+The instanton sum in XVII.2 uses two antifundamental masses $\mu_1,\mu_2$ and two fundamental masses $\mu_3,\mu_4$. This orientation fixes the abelian factor. Define dimensionful mass sums $\mathfrak m_0=(\mu_1+\mu_2)/2$, $\mathfrak m_1=(\mu_3+\mu_4)/2$ and set
+\begin{equation}
+ \eta=\frac{2\mathfrak m_0(E-\mathfrak m_1)}{p}=2M_0(Q-M_1),\qquad
+ Z^{U(2)}_{\rm inst}=(1-q)^\eta Z_{\rm red}.
+ \label{eq:XIB3-abelian}
+\end{equation}
+This factor is a normalization of the selected chiral quantity. It does not assert the existence of an additional dynamical neutral hypermultiplet. The source scheme identifies
+\begin{equation}
+ q=q_{\rm inst}=e^{2\pi i\tau_{\rm UV}}
+ \label{eq:XIB3-qscheme}
+\end{equation}
+with the sewing cross ratio. This is a specified ultraviolet coordinate dictionary. It does not identify $q$ with an infrared elliptic nome or determine an absolute Seiberg--Witten period normalization.
+
+For a concrete example take $a=7/3$, $(\epsilon_1,\epsilon_2)=(2,3)$ and
+\begin{equation}
+ (m_1,m_2,m_3,m_4)=(1/3,2/5,-4/7,3/2),\qquad
+ (\mu_1,\mu_2,\mu_3,\mu_4)=(17/6,29/10,27/14,4).
+ \label{eq:XIB3-fixtureone}
+\end{equation}
+Since $p=6$ and $E=5$, direct substitution gives
+\begin{equation}
+ c=26,\quad h=\frac{29}{216},\qquad
+ (d_1,d_2,d_3,d_4)=\left(\frac{703}{675},\frac{688}{675},\frac{1577}{1568},\frac{1353}{1568}\right),\qquad
+ \eta=\frac{817}{420}.
+ \label{eq:XIB3-fixtureweights}
+\end{equation}
+For instance, $\mu_1-\mu_2=-1/15$ gives $d_1=(25-1/225)/24=703/675$. Multiplying all dimensionful parameters by $7/3$ reproduces every number in \eqref{eq:XIB3-fixtureweights}. The scaling test uses the restored $p$ explicitly.
+
+\section{Two independent expansions}
+\label{sec:XIB3-expansions}
+
+Do the conformal descendants reproduce the instanton coefficients after the stated normalization? We now keep the two computations separate until their final coefficients. The conformal route uses \eqref{eq:XIB3-coefficients}. The gauge route uses the fixed-point products of XVII.2, recalled here with their orientation intact.
+
+For a box $s=(i,j)$ of a partition $Y$, define its arm and leg by $A_Y(s)=Y_i-j$, $L_Y(s)=Y_j^{\mathsf T}-i$. A leg relative to another partition can be negative. For Coulomb parameters $(a_1,a_2)=(a,-a)$ the tangent weights are
+\begin{equation}
+ E_{uv}(s)=a_u-a_v-\epsilon_1L_{Y_v}(s)+\epsilon_2(A_{Y_u}(s)+1),\qquad
+ \phi_u(s)=a_u+(i-1)\epsilon_1+(j-1)\epsilon_2.
+ \label{eq:XIB3-boxweights}
+\end{equation}
+With the matter polynomial
+\begin{equation}
+ P(\phi)=(\phi+\mu_1)(\phi+\mu_2)(\phi-\mu_3+E)(\phi-\mu_4+E),
+ \label{eq:XIB3-P}
+\end{equation}
+the contribution of a pair of partitions is
+\begin{equation}
+ Z_{\boldsymbol Y}=
+ \frac{\displaystyle\prod_{u=1}^2\prod_{s\in Y_u}P(\phi_u(s))}
+ {\displaystyle\prod_{u,v=1}^2\prod_{s\in Y_u}E_{uv}(s)(E-E_{uv}(s))},\qquad
+ Z_k=\sum_{|Y_1|+|Y_2|=k}Z_{\boldsymbol Y}.
+ \label{eq:XIB3-localized}
+\end{equation}
+The two one-box and five two-box configurations, seven in total, are
+\begin{equation}
+ ([1],\varnothing),(\varnothing,[1]);\qquad
+ ([2],\varnothing),([1,1],\varnothing),(\varnothing,[2]),(\varnothing,[1,1]),([1],[1]).
+ \label{eq:XIB3-seven}
+\end{equation}
+For one box of color $u$, the empty other partition has leg $-1$. Thus $E_{uv}=a_u-a_v+E$ for $v\ne u$, and its partner is $-(a_u-a_v)$. The result is
+\begin{equation}
+ Z_1=-\frac{P(a)}{p\,2a(2a+E)}
+      -\frac{P(-a)}{p\,2a(2a-E)}.
+ \label{eq:XIB3-onebox}
+\end{equation}
+Both terms are needed for Coulomb Weyl invariance.
+
+As a second-order example, put both boxes into the row $Y_1=[2]$. Their contents are $a,a+\epsilon_2$, their self-color tangent product is $2p\epsilon_2(\epsilon_1-\epsilon_2)$, and their other-color product is $2a(2a+\epsilon_2)(2a+E)(2a+E+\epsilon_2)$. Hence
+\begin{equation}
+ Z_{([2],\varnothing)}=
+ \frac{P(a)P(a+\epsilon_2)}
+ {2p\epsilon_2(\epsilon_1-\epsilon_2)\,2a(2a+\epsilon_2)(2a+E)(2a+E+\epsilon_2)}.
+ \label{eq:XIB3-row}
+\end{equation}
+Transposing the row exchanges $\epsilon_1,\epsilon_2$ in this expression; changing its color sends $a\mapsto-a$. The mixed-color configuration has the denominator
+\begin{equation}
+ Z_{([1],[1])}=
+ \frac{P(a)P(-a)}
+ {p^2(\epsilon_1^2-4a^2)(\epsilon_2^2-4a^2)}.
+ \label{eq:XIB3-mixedboxes}
+\end{equation}
+These operations give all five summands. The level-two conformal states and the five fixed points are not identified one by one. It is their full weighted sums that the correspondence compares.
+
+Expand the inverse abelian factor using its binomial series,
+\begin{equation}
+ (1-q)^{-\eta}=1+\eta q+\tfrac12\eta(\eta+1)q^2+O(q^3).
+ \label{eq:XIB3-binomial}
+\end{equation}
+Multiplication by $Z_{\rm inst}^{U(2)}=1+Z_1q+Z_2q^2+\cdots$ gives
+\begin{equation}
+ R_1=Z_1+\eta,\qquad
+ R_2=Z_2+\eta Z_1+\tfrac12\eta(\eta+1),\qquad
+ Z_{\rm red}=1+R_1q+R_2q^2+\cdots.
+ \label{eq:XIB3-convolution}
+\end{equation}
+The plus sign in $R_1$ follows from dividing by $(1-q)^\eta$. Reversing that division changes the result already at first order.
+\begin{figure}[tb]
+ \centering\input{chapter-XVII.3/figures/routes.tex}
+ \caption{The two coefficient calculations. The conformal route uses Virasoro norms and three-point Ward identities. The gauge route sums all colored fixed points and then divides by the abelian factor. Agreement is a comparison of the resulting coefficients, after applying the ordered parameter dictionary.}
+ \label{fig:XIB3-routes}
+\end{figure}
+The first-order equality can be reduced to a single rational identity. Substituting \eqref{eq:XIB3-weights} yields
+\begin{align}
+ A&=\frac{E^2/4-a^2+(\mu_1+\mu_2)E/2-\mu_1\mu_2-E^2/4}{p}
+ \\
+   &=\frac{-a^2+E(\mu_1+\mu_2)/2-\mu_1\mu_2}{p},\\
+ B&=\frac{-a^2+E(\mu_3+\mu_4)/2-\mu_3\mu_4}{p}.
+ \label{eq:XIB3-ABgauge}
+\end{align}
+For $A$, the cancellation uses $d_2-d_1=[E(\mu_1+\mu_2)/2-\mu_1\mu_2-E^2/4]/p$; the right pair works identically. Combining the two fractions in \eqref{eq:XIB3-onebox} and adding $\eta$ gives
+\begin{equation}
+ Z_1+\eta=
+ \frac{[-a^2+E(\mu_1+\mu_2)/2-\mu_1\mu_2]
+       [-a^2+E(\mu_3+\mu_4)/2-\mu_3\mu_4]}
+ {2p(E^2/4-a^2)}=\frac{AB}{2h}.
+ \label{eq:XIB3-firstidentity}
+\end{equation}
+This equality holds as a rational identity away from its singular denominators. The comparison at second order below evaluates the independently obtained rational expressions at two generic points.
+
+At the input \eqref{eq:XIB3-fixtureone}, the conformal computation uses
+\begin{equation}
+ A=\frac{29}{216}-\frac1{45},\qquad
+ B=\frac{29}{216}+\frac17,\qquad
+ U=h+2d_2-d_1,\qquad V=h+2d_3-d_4.
+ \label{eq:XIB3-fixtureAB}
+\end{equation}
+The $1/7$ follows from $(1577-1353)/1568$. Inserting these values into \eqref{eq:XIB3-coefficients}, and independently summing \eqref{eq:XIB3-localized}, gives the first row of the comparison table. For a changed input take
+\begin{equation}
+ a=11/4,\quad(\epsilon_1,\epsilon_2)=(3/2,-2/3),\qquad
+ (\mu_1,\mu_2,\mu_3,\mu_4)=(29/12,-31/12,73/60,47/84).
+ \label{eq:XIB3-fixturetwo}
+\end{equation}
+Here $p=-1$, $c=-19/6$, $h=133/18$, $\eta=-23/2520$, and
+\begin{equation}
+ (d_1,d_2,d_3,d_4)=
+ (875/144,11/144,8579/176400,-11581/176400).
+ \label{eq:XIB3-secondweights}
+\end{equation}
+These are meromorphic algebraic examples. In particular the second is not a test on the unitary Liouville integration contour.
+\begin{center}
+\small
+\begin{tabular}{c c c c}
+\toprule
+Input & $k$ & $Z_k$ & $R_k=B_k$\\
+\midrule
+First &1&$-114607/62640$&$50699/438480$\\
+First &2&$95920869631/116021808000$&$15350739781/116021808000$\\
+Second&1&$26601/37240$&$23635/33516$\\
+Second&2&$526266553/980156800$&$20875493677/39696350400$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The respective level-two determinants are
+\begin{equation}
+ D_2^{(1)}=\frac{674975}{78732},\qquad D_2^{(2)}=\frac{8076292}{729}.
+ \label{eq:XIB3-fixturedeterminants}
+\end{equation}
+Both have $h\ne0$ and $D_2\ne0$, so the inverse-Gram computation is legitimate. The numerical differences between $Z_k$ and $B_k$ expose the normalization rather than an error in sewing. The generic first-order identity and these two second-order matches test the AGT dictionary. Finite coefficients do not establish its all-order physical assertion.
+
+\section{From a block to a correlator}
+\label{sec:XIB3-correlator}
+
+How does the block comparison with XVII.2 enter a physical four-point function? A chiral block propagates one specified representation. A Liouville correlator sews left and right movers, includes the three-point structure constants, and integrates the continuous internal spectrum. We use the direct unitary regime $b>0$ and external principal-series momenta. Its internal contour is
+\begin{equation}
+ \alpha=Q/2+iP,\quad P\in\mathbb R,\qquad
+ h=Q^2/4+P^2,\qquad a_c=iP.
+ \label{eq:XIB3-contour}
+\end{equation}
+Reflection identifies $P$ and $-P$. One may integrate over $P\geq0$ and absorb the associated constant into the normalization. Analytic continuation of external momenta can move poles across the contour and require deformations and discrete residues.
+
+In the reflected-bra convention, the sewn correlator has the form
+\begin{equation}
+ G_s(q,\bar q)=\int_{Q/2+i\mathbb R}\frac{d\alpha}{2\pi}\,
+ C(Q-\alpha_0,M_0,\alpha)C(Q-\alpha,M_1,\alpha_1)
+ \left|q^{h-d_3-d_4}\mathcal F_h(q)\right|^2.
+ \label{eq:XIB3-fullcorrelator}
+\end{equation}
+For a principal-series external momentum, $Q-\alpha_0$ is the conjugate momentum. Contour orientation and an overall reflection normalization are part of the analytic convention. Equation~\eqref{eq:XIB3-fullcorrelator} imports the Liouville spectrum and three-point constants. It is not obtained by summing the two coefficients just computed.
+\begin{figure}[tb]
+ \centering\input{chapter-XVII.3/figures/correlator.tex}
+ \caption{Full sewing integrates the intermediate principal-series momentum. Each vertex carries a DOZZ constant, and the tube carries both the holomorphic block and its antiholomorphic partner. Reflection pairs the two internal momentum labels. The measure arises together with the internal factors of the constants.}
+ \label{fig:XIB3-correlator}
+\end{figure}
+The finite arguments of those constants explain the matter dictionary. Write
+\begin{equation}
+ \Upsilon(x)=\frac1{\Gamma_2(x|b,b^{-1})\Gamma_2(Q-x|b,b^{-1})},\qquad
+ \Upsilon(Q-x)=\Upsilon(x).
+ \label{eq:XIB3-upsilon}
+\end{equation}
+Up to a conventional cosmological prefactor, the DOZZ expression for a triple $(x,y,z)$ is
+\begin{equation}
+ C(x,y,z)=\Lambda_b^{(Q-x-y-z)/b}
+ \frac{\Upsilon'(0)\Upsilon(2x)\Upsilon(2y)\Upsilon(2z)}
+ {\Upsilon(x+y+z-Q)\Upsilon(x+y-z)\Upsilon(x-y+z)\Upsilon(-x+y+z)}.
+ \label{eq:XIB3-dozz}
+\end{equation}
+Here $\Lambda_b$ is the conventional Liouville cosmological normalization. The definition and regularization of the double Gamma function and this three-point formula are analytic source inputs. We can nevertheless derive their finite argument matching explicitly.
+
+For the left triple $(Q-\alpha_0,M_0,\alpha)$ the four denominator arguments are
+\begin{equation}
+ (M_0+a_c-t_0,\ M_0-a_c-t_0,\ Q+a_c-M_0-t_0,\ M_0+a_c+t_0).
+ \label{eq:XIB3-leftarguments}
+\end{equation}
+Reflect the third argument using $\Upsilon(x)=\Upsilon(Q-x)$. The multiset becomes $\{M_0\pm t_0\pm a_c\}$. The right triple similarly gives
+\begin{equation}
+ (M_1-a_c+t_1,\ M_1-a_c-t_1,\ Q-a_c-M_1+t_1,\ M_1+a_c+t_1)
+ \ \longrightarrow\ \{M_1\pm t_1\pm a_c\}.
+ \label{eq:XIB3-rightarguments}
+\end{equation}
+The signs in each multiset are independent. Since $M_0\pm t_0=\mu_{1,2}/s_0$ and $M_1\pm t_1=\mu_{3,4}/s_0$, these are the eight mass and Coulomb combinations required by the chosen matter orientation, after the reflected arguments are expressed in double Gamma functions. For example $M_0=3,t_0=1,a_c=1/2$ gives the four arguments $9/2,7/2,5/2,3/2$. Their order is immaterial inside a product. Establishing the equality of the regularized infinite products with the localization determinant also uses the sourced conjugation and regularization prescriptions.
+
+The internal numerator supplies the vector measure. Denote $\Gamma_2(x|b,b^{-1})$ by $g(x)$. Its sourced shift relation is
+\begin{equation}
+ g(x+b)g(x+b^{-1})=xg(x)g(x+Q).
+ \label{eq:XIB3-gammashift}
+\end{equation}
+Put $x=2a_c$ and use $2\alpha=Q+x$. Reflection and \eqref{eq:XIB3-upsilon} give
+\begin{equation}
+ \Upsilon(2\alpha)\Upsilon(2Q-2\alpha)
+ =\frac1{g(Q+x)g(-x)g(Q-x)g(x)}.
+ \label{eq:XIB3-vectorbefore}
+\end{equation}
+Apply the shift relation at $x$ and $-x$. Their polynomial factors multiply to $x(-x)=-x^2$, giving
+\begin{equation}
+ \Upsilon(2\alpha)\Upsilon(2Q-2\alpha)
+ =\frac{-4a_c^2}
+ {\displaystyle\prod_{\sigma=\pm1}\prod_{j=1}^2
+ \Gamma_2(2\sigma a_c+\epsilon_j/s_0|b,b^{-1})}.
+ \label{eq:XIB3-measure}
+\end{equation}
+This derivation is conditional on the analytic shift relation. Multiplying $x$ and $-x$ verifies the finite measure factor, rather than deriving the infinite products from a polynomial. On the principal contour $-4a_c^2=4P^2$. Restoring dimensionful variables supplies a constant scale through $a_c^2da_c=a^2da/s_0^3$, together with contour orientation. It does not prescribe a positive real $a^2da$ on every complex contour.
+
+Finally the classical factor and the block's leading power differ. In this convention
+\begin{equation}
+ Z_{\rm cl}=q^{-a^2/p},\qquad
+ q^{h-d_3-d_4}=q^\kappa Z_{\rm cl},\qquad
+ \kappa=Q^2/4-d_3-d_4.
+ \label{eq:XIB3-classical}
+\end{equation}
+For example at the first rational input the exponent is $25/24-1577/1568-1353/1568$, independent of $a$. That independence allows it to leave the Coulomb integral, but does not make it independent of $q$. In the source rewriting the structure is
+\begin{equation}
+ G_s=\mathcal N(b,\beta_i)\,|q^\kappa|^2
+ \int_{\mathcal C_a}a^2da\,
+ |Z_{\rm cl}Z_{\rm 1loop}Z_{\rm red}|^2.
+ \label{eq:XIB3-gaugecorrelator}
+\end{equation}
+The constant scale and orientation are included in $\mathcal N$ and $\mathcal C_a$. External leg normalizations retain the displayed $q$-dependent prefactor. Replacing $Z_{\rm red}$ by the raw $U(2)$ sum would also change the observable. The round-$S^4$ interpretation is source-supported at $b=1$. This argument supplies neither an arbitrary-$b$ ellipsoid derivation nor an evaluation of the full integral.
+
+\section{Crossing and duality}
+\label{sec:XIB3-crossing}
+
+A different pants decomposition gives a different weakly coupled gauge description. On the conformal side it gives a different channel expansion of the same full correlator. To distinguish channel coordinates from the much stronger crossing assertion, begin with the marked cross ratio
+\begin{equation}
+ r(z_1,z_2,z_3,z_4)=\frac{(z_1-z_2)(z_3-z_4)}{(z_1-z_3)(z_2-z_4)},\qquad
+ r(\infty,1,q,0)=q.
+ \label{eq:XIB3-crossratio}
+\end{equation}
+For a M\"obius map $f(z)=(Az+B)/(Cz+D)$, each difference is
+\begin{equation}
+ f(z_i)-f(z_j)=\frac{(AD-BC)(z_i-z_j)}{(Cz_i+D)(Cz_j+D)},\qquad
+ r(f(z_1),\ldots,f(z_4))=r(z_1,\ldots,z_4).
+ \label{eq:XIB3-mobius}
+\end{equation}
+The denominator factors and determinant cancel between numerator and denominator. Relabeling marked punctures is a different operation. Direct substitution gives
+\begin{equation}
+ r(z_1,z_3,z_2,z_4)=1/r,\qquad
+ r(z_1,z_4,z_3,z_2)=1-r.
+ \label{eq:XIB3-permutations}
+\end{equation}
+The three degeneration coordinates can thus be chosen as
+\begin{equation}
+ s=q\to0,\qquad t=1-q\to0,\qquad u=1/q\to0.
+ \label{eq:XIB3-cusps}
+\end{equation}
+These describe collisions of $(q,0)$, $(q,1)$, and $(q,\infty)$ respectively. The topological pants move of XVI.3 has acquired an analytic local coordinate in each channel.
+\begin{figure}[tb]
+ \centering\input{chapter-XVII.3/figures/channels.tex}
+ \caption{Three degenerations of the marked four-punctured sphere. A circle encloses the colliding pair in each panel. The corresponding local coordinates are $q$, $1-q$, and $1/q$. Channel changes transport external labels and change the internal representation being integrated.}
+ \label{fig:XIB3-channels}
+\end{figure}
+For the $t$ chart use $w=1-z$ and then order the punctures again as $(\infty,1,t,0)$. Their old labels are $(1,4,3,2)$, so
+\begin{equation}
+\begin{gathered}
+(d_1',d_2',d_3',d_4')=(d_1,d_4,d_3,d_2),\qquad
+ \\ \mathcal V^{(s)}_{h_s}=q^{h_s-d_3-d_4}(1+O(q)),\quad
+ \\ \mathcal V^{(t)}_{h_t}=t^{h_t-d_2-d_3}(1+O(t)).
+ \label{eq:XIB3-leadingpowers}
+\end{gathered}
+\end{equation}
+The changed leading exponent comes from fusing a different pair. Even if the same numerical internal weight were inserted, the two local series would describe different expansions. At the concrete configuration $(z_1,z_2,z_3,z_4)=(4,3,2,0)$ one finds $r=1/3$; exchanging labels $2,3$ gives $3$ and exchanging $2,4$ gives $2/3$. This example checks the marked-coordinate algebra without using dynamics.
+
+The sourced fusion transformation concerns full chiral blocks with their normalization and continuation conventions,
+\begin{equation}
+ \mathcal V^{(s)}_{\alpha_s}(q)
+ =\int_{\mathbb S}d\mu(\alpha_t)\,
+ F_{\alpha_s\alpha_t}[\beta_i]\,
+ \mathcal V^{(t)}_{\alpha_t}(1-q).
+ \label{eq:XIB3-fusion}
+\end{equation}
+Here $\mathbb S=Q/2+i\mathbb R_{\geq0}$, $F$ is the fusion kernel, and $d\mu$ includes the chosen reflection normalization. A single intermediate representation in one channel generally expands into a continuum in the other. This is why a fixed-momentum equality between two truncated series would not express crossing.
+
+The role of the DOZZ factors can be seen by substituting \eqref{eq:XIB3-fusion} into the full sewing integral. Let $W_s$ denote the product of three-point constants in the $s$ channel, and use an analogous $W_t$ for the transported labels. Schematically the resulting double integral over $t$ momenta contains
+\begin{equation}
+ K(\alpha_t,\alpha_t')=
+ \int_{\mathbb S}d\mu(\alpha_s)\,
+ W_s(\alpha_s)F_{\alpha_s\alpha_t}
+ \overline{F_{\alpha_s\alpha_t'}}.
+ \label{eq:XIB3-kernelpair}
+\end{equation}
+In the source normalization the DOZZ-weighted orthogonality relation has the distributional form
+\begin{equation}
+ K(\alpha_t,\alpha_t')=W_t(\alpha_t)\,
+ \delta_\mu(\alpha_t,\alpha_t'),\qquad
+ \int d\mu(\alpha_t')\delta_\mu(\alpha_t,\alpha_t')f(\alpha_t')=f(\alpha_t).
+ \label{eq:XIB3-orthogonality}
+\end{equation}
+Using this relation removes one integration and yields the $t$-channel sewing. This step is analytic Liouville input, including its spectrum, kernel and normalization. The finite cross-ratio manipulations establish the coordinate and label changes; they do not establish this orthogonality relation. We use the direct $b>0$ principal-series setting. Continuation outside it can change the contour and add residues rather than preserving the same displayed integral unchanged.
+
+With the corresponding kinematic factors attached, crossing identifies the two full correlator expressions,
+\begin{equation}
+ G_s(q,\bar q;\beta_1,\beta_2,\beta_3,\beta_4)
+ =G_t(1-q,1-\bar q;\beta_1,\beta_4,\beta_3,\beta_2).
+ \label{eq:XIB3-crossingfull}
+\end{equation}
+Through the sourced AGT correspondence this is the protected-observable expression of the change between gauge descriptions. Both the DOZZ measure and the external $q$ factors of Section~\ref{sec:XIB3-correlator} belong to that assertion. The low-order agreement of Section~\ref{sec:XIB3-expansions} gives explicit local evidence for the block dictionary. An all-order identification, a construction of the fusion kernel and the global form of the line-operator theory require additional input.
+
+\section*{Exercises}
+
+Each exercise has a finite calculation and a written explanation. For benchmark submissions, see \texttt{benchmark/PROTOCOL.md}. Algebraically equivalent expressions are accepted. The written arguments require separate assessment.
+\begin{enumerate}
+\item At $h=2,c=3$, calculate $G_1,G_2$, $G_2^{-1}$, and the two block coefficients for $(d_1,d_2,d_3,d_4)=(1,2,3,4)$. Derive the central term and the off-diagonal entry from commutators. Explain why the inverse Gram matrix is required even without a positive inner product.
+\item At $b=2$, find the null vector at $h=-7/2$ normalized to have $L_{-2}$ coefficient one. Evaluate its right coupling for $(d_3,d_4)=(3,5)$ and $(h,0)$. For the identity quotient with $c=26,d_2=2/3,d_3=4/5$, compute $B_1,B_2$. Explain the two-vertex compatibility condition and why the vacuum still propagates a stress tensor.
+\item Use $a=2$, $(\epsilon_1,\epsilon_2)=(1,2)$ and $(\mu_1,\mu_2,\mu_3,\mu_4)=(1/3,4/5,7/6,-2/3)$. Find $c,h,d_i,\eta$ and the centered physical masses. Repeat after a common factor of three rescaling. Explain the square-root choice, the fixed puncture order and the ultraviolet meaning of $q$.
+\item Reproduce both rows of second-order comparisons using the weights and raw $Z_1,Z_2$ displayed in Section~\ref{sec:XIB3-expansions}. Submit both sewn pairs and reduced pairs. Quantify why omitting the Gram off-diagonal or multiplying by the abelian factor gives a different answer. State the exact scope of a two-coefficient match.
+\item Derive the two reflected DOZZ argument multisets as polynomials in $M_0$, $M_1$, $t_0$, $t_1$ and $a_c$. Submit their polynomial product, the internal measure polynomial, its value at $a_c=iP$, and the classical offset. Explain which analytic premises enter the shift argument, which contour is used, and why the external $q$ power survives.
+\item Derive the two cross-ratio permutations, the external labels under $z\mapsto1-z$, and the two leading block exponents. Submit their symbolic forms. Explain how inserting a fusion integral into the correlator requires the orthogonality relation weighted by the DOZZ constants, and why marked-coordinate algebra alone does not prove crossing.
+\end{enumerate}
+
+\section*{Take-home result and exit checklist}
+
+The inverse Gram matrix converts descendant couplings into a correctly sewn block. In the ordered mass dictionary that block agrees with the reduced instanton expansion at generic first order and at the two explicit second-order inputs. A full correlator also requires the DOZZ constants, a continuous internal spectrum and the retained external $q$ factor. Its crossing relation therefore has analytic content beyond matching a finite series.
+
+A reader should now be able to reconstruct the mixed trinion through level two, diagnose a null-state obstruction before inversion, convert dimensionful masses into puncture weights, strip the abelian factor in the correct direction, and explain which extra ingredients turn a block comparison into a statement about a duality-invariant observable.
+
+\section*{Sources and scope}
+
+\medskip\noindent\textcolor{blue}{\S1.} \textbf{[MATH]} The Gram matrices, mixed trinion reconstruction, inverse-Gram contraction, level-two determinant, non-vacuum null overlap and identity quotient are derived in this section. The source conventions are arXiv:0906.3219v2, printed pp.~20--21, (A.1)--(A.5), and p.~15, (5.2), together with arXiv:hep-th/0104158v3, p.~60, \S17.1, (209)--(211). The finite reconstruction includes all sixteen mixed entries through level two on both legs. Singular representation quotients require the conditions stated locally. Sources are \cite{AGT2009,TeschnerLiouville}.
+
+\medskip\noindent\textcolor{blue}{\S2.} \textbf{[CONJ+]} The physical AGT parameter and ultraviolet-coordinate dictionary is taken from arXiv:0906.3219v2, pp.~8--9, (3.5)--(3.13), with its scheme in (B.1). \textbf{[MATH]} Restoration of $\sqrt{\epsilon_1\epsilon_2}$, the weight formulas, scaling and reflection tests are finite algebra in that dictionary. The centered mass convention is the one used in XVII.2, following the same source's Appendix~B. No absolute-period or global-line normalization follows. Sources are \cite{AGT2009}.
+
+\medskip\noindent\textcolor{blue}{\S3.} \textbf{[MATH]} The generic first-order rational equality and two nonsingular second-order comparisons use independently sewn Virasoro coefficients and the actual fixed-point sum of XVII.2. The source fixed-point products and orientations are arXiv:0906.3219v2, pp.~24--27, (B.3)--(B.11), (B.14), (B.16), (B.21)--(B.28). The physical all-order identification remains \textbf{[CONJ+]} at the inspected source strength. The examples are meromorphic evaluations, not principal-contour correlator tests. Sources are \cite{AGT2009}.
+
+\medskip\noindent\textcolor{blue}{\S4.} \textbf{[MATH]} The eight denominator arguments, conditional shift reduction of the measure polynomial, and classical exponent offset are derived here. \textbf{[GEO-E]} The analytic DOZZ formula, double-Gamma shift, contour spectrum and regularized one-loop interpretation are source premises, arXiv:0906.3219v2, pp.~12--13, (4.1)--(4.7), p.~15, (4.12)--(4.14), and pp.~22--23, (A.14), (A.16)--(A.20). The source supports the round-$S^4$ interpretation at $b=1$. The complete integral and infinite products have not been evaluated in this chapter. Sources are \cite{AGT2009}.
+
+\medskip\noindent\textcolor{blue}{\S5.} \textbf{[MATH]} Cross-ratio transformations, transported labels and leading powers follow by finite algebra. \textbf{[MATH]} Fusion and DOZZ-weighted crossing are imported in the stated regime from arXiv:hep-th/0104158v3, p.~64, \S18.3, (231)--(232), and pp.~69--70, \S19.6, (249)--(252). Remark~10 treats continuation and \S19.7 discusses limitations of the strong-coupling argument. The protected S-duality interpretation uses \textbf{[CONJ+]} AGT input. No unrestricted continuation theorem or fixed-momentum block equality is inferred. Sources are \cite{TeschnerLiouville,AGT2009}.
+
+\clearpage
+\printbibliography[heading=subbibliography]

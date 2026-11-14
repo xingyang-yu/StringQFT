@@ -1,0 +1,21 @@
+\begin{tikzpicture}[x=1cm,y=1cm,>=latex,every node/.style={font=\small}]
+ \draw[thick] (-4.65,0)--(4.65,0);
+ \draw[->,dashed] (0,.65)--(0,1.28);
+ \node[above] at (0,1.28) {first insertion};
+ \draw[->,dashed] (-2.2,.53)--(-2.2,1.06);
+ \draw[->,dashed] (2.2,.53)--(2.2,1.06);
+ \node[above] at (-2.2,1.06) {second round};
+ \node[above] at (2.2,1.06) {second round};
+ \foreach \x/\ray/\order/\raycolor in {
+    -4.45/{(1,0)}/4/black,
+    -2.2/{(2,1)}/0/orange!75!black,
+    0/{(1,1)}/2/blue!65!black,
+    2.2/{(1,2)}/0/orange!75!black,
+    4.45/{(0,1)}/4/black}{
+  \fill[\raycolor] (\x,0) circle (2.7pt);
+  \node[above] at (\x,.11) {\(\ray\)};
+  \node[below] at (\x,-.09) {\(\operatorname{ord}g=\order\)};
+ }
+ \draw (-2.2,-.78)--(-2.2,-.96)--(2.2,-.96)--(2.2,-.78);
+ \node[below] at (0,-.96) {compact chain};
+\end{tikzpicture}

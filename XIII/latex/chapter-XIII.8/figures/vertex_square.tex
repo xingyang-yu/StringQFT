@@ -1,0 +1,23 @@
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+\colorlet{gebase}{blue!60!black}
+\colorlet{gefiber}{red!64!black}
+\foreach \dx/\la/\lb/\line in {0/\square/\varnothing/{Row $i=1$ shifts},6/\varnothing/\square/{Column $j=1$ shifts}} {
+  \begin{scope}[xshift=\dx cm]
+  \node[gefiber,font=\footnotesize] at (2.63,3.83) {\line};
+  \draw[black!62] (1.75,2.85)--(1.15,3.45) (3.50,2.85)--(4.10,3.45)
+     (1.75,1.10)--(1.15,.50) (3.50,1.10)--(4.10,.50);
+  \draw[gebase,thick] (1.75,1.10)--(1.75,2.85) (3.50,1.10)--(3.50,2.85);
+  \draw[gefiber,thick] (1.75,1.10)--(3.50,1.10) (1.75,2.85)--(3.50,2.85);
+  \foreach \xx in {1.75,3.50} {
+    \foreach \yy in {1.10,2.85} {\fill[black!75] (\xx,\yy) circle[radius=.045];}
+  }
+  \node[gebase,anchor=east] at (1.65,1.97) {$Q_b,\ \nu_1=\la$};
+  \node[gebase,anchor=west] at (3.60,1.97) {$Q_b,\ \nu_2=\lb$};
+  \node[gefiber,above] at (2.63,2.89) {$X$};
+  \node[gefiber,below] at (2.63,1.04) {$X$};
+  \end{scope}
+}
+\draw[black!28] (5.63,.36)--(5.63,3.97);
+\node at (2.63,.28) {First placement};
+\node at (8.63,.28) {Second placement};
+\end{tikzpicture}

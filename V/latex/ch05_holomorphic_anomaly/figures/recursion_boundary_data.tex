@@ -1,0 +1,20 @@
+\begin{tikzpicture}[>=Stealth,font=\small,
+ box/.style={draw,rounded corners=2pt,align=center,inner sep=5pt,text width=2.8cm},
+ arr/.style={->,thick}]
+ \node[box] (geom) at (0,0) {Period frame\\$G,\ C,\ D$};
+ \node[box] (low) at (0,-2) {Lower genera\\$DF_r,\ D^2F_{g-1}$};
+ \node[box] (src) at (4,-1) {Two-channel source\\$g=2:\ 15+12$\\$g=3:\ 33+84$};
+ \node[box] (sol) at (8,-1) {Local integration\\$F_g=P_g+f_g$};
+ \draw[arr] (geom.east) -- (src.north west);
+ \draw[arr] (low.east) -- (src.south west);
+ \draw[arr] (src.east) -- (sol.west);
+ \node[box,text width=4.1cm] (phys) at (1.2,-4.4)
+ {Independent boundary physics\\normalized $t_D$, light spectrum,\\regular values and global restrictions};
+ \node[box,text width=3.4cm] (bound) at (7.7,-4.4)
+ {Conditions on $P_g+f_g$\\in the same period frame};
+ \draw[arr] (phys.east) -- (bound.west);
+ \draw[arr] (sol.south) -- (bound.north);
+ \node[align=center,font=\footnotesize] at (5.1,-6.5)
+ {Worldsheet nodes supply the differential equation.\\
+ Target-moduli boundary data constrain its kernel.};
+\end{tikzpicture}

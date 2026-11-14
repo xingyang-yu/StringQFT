@@ -1,0 +1,30 @@
+\begin{tikzpicture}[x=1.14cm,y=1.14cm,font=\footnotesize,
+ hull/.style={black!72,semithick},
+ edge/.style={RoyalBlue!80!black,thick},
+ pointlabel/.style={inner sep=1.4pt}]
+\foreach \x/\which/\heading/\image in {0/1/{Ruling collapse}/{Image is a curve},5.1/2/{Plane collapse}/{Image is a point}}{
+ \begin{scope}[shift={(\x,0)}]
+ \coordinate (O) at (0,0);
+ \coordinate (L) at (1,0);
+ \coordinate (E) at (1,1);
+ \coordinate (R) at (0,1);
+ \coordinate (B) at (-1,0);
+ \coordinate (F) at (0,-1);
+ \ifnum\which=1
+   \fill[RoyalBlue!10] (B)--(F)--(L)--(R)--cycle;
+   \draw[edge] (B)--(L);
+   \draw[hull] (L)--(R);
+ \else
+   \fill[RoyalBlue!13] (E)--(B)--(F)--cycle;
+   \draw[edge] (E)--(B)--(F)--cycle;
+ \fi
+ \draw[hull] (L)--(E)--(R)--(B)--(F)--cycle;
+ \foreach \v/\labpos in {L/right,E/above right,R/above,B/left,F/below}{
+   \fill[black] (\v) circle[radius=1.25pt] node[\labpos,pointlabel] {$\v$};}
+ \filldraw[white,draw=RoyalBlue!80!black,semithick] (O) circle[radius=2pt]
+    node[below left,pointlabel,text=RoyalBlue!80!black] {$O$};
+ \node[font=\footnotesize\bfseries] at (0,1.72) {\heading};
+ \node at (0,-1.64) {\image};
+ \end{scope}
+}
+\end{tikzpicture}

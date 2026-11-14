@@ -1,0 +1,1800 @@
+\chapter{Vanishing cycles, charge pairings, and a controlled BPS chamber}
+\label{GE-IX-B-4-chapter}
+
+\section{Which charges disappear?}
+A D3-brane wrapped on a shrinking three-sphere can become a light particle.
+The conifold has one such compact cycle. A more informative example has two
+cycles shrinking in the same limit. The question is whether their charges
+can both be called electric. If their intersection is nonzero, they cannot.
+Then an effective description in which one light charge is electric has a
+magnetic component for the other. Knowing the two charge classes still
+leaves another question. Is their sum the charge of a single BPS particle,
+or merely the total charge of two particles?
+
+We will answer both questions for the cubic singularity of the previous
+chapter. First we separate the singularity into two ordinary nodes. Paths
+to the nodes tell us which spheres shrink. Their oriented intersection
+determines how the charges mix when we circle the nodes. At a smooth
+reference point we can then compute the two periods, use their phases to
+test binding, and see why a change of cycles and a change of BPS chamber
+are different operations. We use the 4D \(\mathcal N=2\) central charge
+and the residue description of the preceding chapters. We develop the
+required cycle transport and quiver stability here. We then retain a third
+matching sphere in the quartic example. Its null charge has a computable
+period, and the two-map representation problem will let us test all
+positive charges without truncating their coefficients.
+
+\section{Distinguished paths and matching spheres}
+\label{GE-IX-B-4-s-matching}
+How does the cubic collision separate into two elementary collapses?
+At the singular point the polynomial is \(x^3+\sum_{i=1}^3y_i^2\).
+We deform the linear term and look at a family of level sets. Fix a small
+real \(a>0\), and put
+\begin{equation}
+ f_a(x,y)=x^3-3a^2 x+\sum_{i=1}^3 y_i^2,\qquad
+ X_t=\{f_a=t\},\qquad
+ P_t(x)=t-x^3+3a^2x .
+ \label{GE-IX-B-4-family}
+\end{equation}
+Take the levels and cycles inside a local Milnor neighborhood, that is,
+inside a small ball about the original singular point with smooth fibers
+transverse to its boundary at the levels in use. The limit \(a=t=0\)
+recovers the \((A_1,A_2)\) singularity. We keep \(a\) fixed in the
+following motion in \(t\). In the period units of the previous chapter,
+\(t\) has dimension \(6/5\) and the coefficient \(-3a^2\) has dimension
+\(4/5\). The latter is a relevant coupling, not a dimension-one mass.
+
+The singular fibers occur at critical values of \(f_a\). The critical point
+equations and Hessian are
+\begin{equation}
+ y_i=0,\qquad x^2=a^2,\qquad
+ \operatorname{Hess} f_a=\operatorname{diag}(6x,2,2,2).
+ \label{GE-IX-B-4-critical}
+\end{equation}
+The Hessian is invertible at both critical points. Thus each critical
+fiber has an ordinary node. A deformation of the original collision into
+separate nondegenerate critical points is called a morsification. Here
+the correspondence between levels and points is
+\begin{equation}
+ t_L=+2a^3 \quad (x=-a),\qquad
+ t_R=-2a^3 \quad (x=+a).
+ \label{GE-IX-B-4-values}
+\end{equation}
+The sign of the level need not match the sign of the critical \(x\).
+The polynomial in the fiber coordinates gives a second way to check the
+labels. The two singular values are precisely the zeroes of its
+discriminant, and at those values the polynomial factors as
+\begin{align}
+ \operatorname{disc}_x P_t&=27(4a^6-t^2), \label{GE-IX-B-4-discriminant}\\
+ P_{t_L}(x)&=-(x+a)^2(x-2a),&
+ P_{t_R}(x)&=-(x-a)^2(x+2a).
+ \label{GE-IX-B-4-nodefactors}
+\end{align}
+At the reference level \(t=0\) the roots are \(-b,0,b\), where
+\(b=\sqrt{3}\,a\). For real \(t\) between the critical values the
+three roots remain distinct and real. As \(t\) increases from zero to
+\(t_L\), the two left roots meet. As \(t\) decreases to \(t_R\), the two
+right roots meet. Their order cannot change before a collision. The
+factorizations therefore fix which pair collapses at each end.
+
+We can follow the roots without solving the cubic at every level.
+If \(x_j(t)\) is a simple root, implicit differentiation gives
+\begin{equation}
+ \frac{dx_j}{dt}=\frac{1}{3(x_j^2-a^2)},\qquad
+ \left.\left(\frac{dx_1}{dt},\frac{dx_2}{dt},\frac{dx_3}{dt}\right)
+ \right|_{t=0}
+ =\frac{1}{a^2}\left(\frac16,-\frac13,\frac16\right).
+ \label{GE-IX-B-4-rootmotion}
+\end{equation}
+Initially the left and middle roots approach one another as \(t\)
+increases. The right root moves farther right. Near the left node put
+\(h=2a^3-t\) and \(x=-a+z\). The equation for the two colliding roots is
+\begin{equation}
+ 0=-h+3az^2-z^3,\qquad
+ z_\pm=\pm\sqrt{\frac{h}{3a}}+O(h),\qquad
+ x_2-x_1=2\sqrt{\frac{h}{3a}}+O(h).
+ \label{GE-IX-B-4-rootseparation}
+\end{equation}
+The square-root separation is the local geometry of an ordinary node.
+The derivative in \eqref{GE-IX-B-4-rootmotion} diverges at the
+collision because the root is no longer a smooth function of the level.
+The matching sphere itself has a smooth interior until it collapses;
+the singular derivative of a root does not signal an earlier singular
+fiber.
+
+The two straight paths in the \(t\)-plane have disjoint interiors and a
+common base point \(t=0\). We take them as a distinguished pair and
+order the resulting cycles as \((L,R)\). These paths vary the level of
+the entire fiber. Inside the reference fiber a different pair of paths
+appears, namely the intervals \([-b,0]\) and \([0,b]\) in the
+\(x\)-plane. Each interval supports a sphere. To construct it, choose a
+square root \(s_t(x)\) of \(P_t(x)\) along the interval and set
+\begin{equation}
+ y=s_t(x)n,\qquad n\in S^2\subset\mathbb R^3,\qquad
+ s_t(x)=
+ \begin{cases}
+ i\sqrt{-P_t(x)} & \text{left interval},\\
+ \sqrt{P_t(x)} & \text{right interval}.
+ \end{cases}
+ \label{GE-IX-B-4-sheets}
+\end{equation}
+At a simple root \(x_*\), write \(s_t=r\) or \(ir\) with \(r\geq 0\).
+Since \(P'_t(x_*)\ne0\), the equation \(P_t(x)=\pm r^2\) determines
+\(x\) smoothly in \(r^2\). The real vector \(r n\) then supplies a
+smooth coordinate through the pole where the two-sphere has collapsed.
+There is one such cap at each end. A cylinder of two-spheres closed
+with these two caps is a three-sphere. Orient the interior by
+increasing \(x\) followed by the outward orientation of the unit
+two-sphere. This convention also determines the orientation at each
+cap.
+
+\begin{figure}[htbp]
+ \centering
+ \input{chapter-XII.4/figures/matching.tex}
+ \caption{The vanishing paths and the matching intervals.
+ The left panel is the \(t\)-plane. The real stems connect the reference
+ level to the two critical values, and the curved arrows show positive
+ meridians. The middle panel is inside the \(t=0\) fiber. Over the two
+ colored intervals the two-spheres lie in \(i\mathbb R^3\) and
+ \(\mathbb R^3\), respectively. Their sizes go to zero at the roots;
+ \(L\) and \(R\) share the middle cap. The interval arrows specify
+ increasing \(x\). The right panel previews their period rays,
+ derived in \S\ref{GE-IX-B-4-s-periods}.}
+ \label{GE-IX-B-4-fig-matching}
+\end{figure}
+
+The topological construction is the suspension of the two-sphere,
+\begin{equation}
+ \frac{[x_j,x_{j+1}]\times S^2}
+ {\{x_j\}\times S^2\text{ collapsed},\
+  \{x_{j+1}\}\times S^2\text{ collapsed}}
+ \simeq\Sigma S^2\simeq S^3.
+ \label{GE-IX-B-4-suspension}
+\end{equation}
+The cap charts establish that this quotient is a smooth embedded sphere.
+Its orientation still needs the interval direction and sphere orientation.
+At the middle root the two collapsed fibers occupy the same point, but
+their real and imaginary tangent planes differ. We must therefore
+calculate an intersection sign even though their common locus is only
+one point.
+
+Figure~\ref{GE-IX-B-4-fig-matching} keeps the two projections separate.
+To follow \(L\), for example, move along the positive real stem in
+\(t\), and in every smooth fiber take the interval between the two
+left roots. The union sweeps out a \emph{thimble}, whose sphere in the
+reference fiber is its boundary. At the endpoint both the interval
+and its fiber spheres collapse. Following the other stem shrinks
+\(R\). One cannot obtain this information by drawing only the three
+roots at \(t=0\).
+
+The distinguished cycle theorem identifies the spheres of a
+morsification as a basis of the middle integral homology of the local
+smooth fiber. The rank in this example can be read off independently.
+At the original collision the Jacobi algebra is
+\begin{equation}
+ \frac{\mathbb C[x,y_1,y_2,y_3]}{(3x^2,2y_1,2y_2,2y_3)}
+ \simeq \mathbb C[x]/(x^2),\qquad
+ \mu=2,\qquad H_3(X_0,\mathbb Z)_{\rm local}=\mathbb Z L\oplus\mathbb Z R.
+ \label{GE-IX-B-4-basis}
+\end{equation}
+Here \(X_0\) denotes the smooth reference level at nonzero \(a\).
+We will also see directly that the two explicit classes generate
+integrally, rather than just over \(\mathbb Q\). For that we need the
+sign and magnitude of the intersection at the common cap.
+
+\section{The intersection of two three-spheres}
+\label{GE-IX-B-4-s-intersection}
+Can both cycles supply electric charges in the same frame? The
+geometric calculation begins at the single point where the two spheres
+meet, namely \(x=0,\ y=0\). At that point \(P'_0(0)=3a^2>0\), so the
+\(y_i\) are local holomorphic coordinates on the hypersurface. The raw
+intersection \(I(L,R)\) compares the oriented tangent basis of \(L\)
+followed by that of \(R\) with the complex orientation of this chart.
+A transverse intersection has sign \(+1\) or \(-1\) according to this
+comparison.
+
+There are two signs to track. The left sphere near its right pole
+has tangent plane \(i\mathbb R^3\); the right sphere near its left pole
+has tangent plane \(\mathbb R^3\). The local radius \(r\) decreases
+with increasing \(x\) as we approach the left sphere's right pole.
+It increases with \(x\) as we leave the right sphere's left pole.
+More explicitly, the leading terms of the cap charts are
+\begin{equation}
+ x_L(r)=-\frac{r^2}{3a^2}+O(r^4),\qquad
+ x_R(r)=+\frac{r^2}{3a^2}+O(r^4),\qquad r\longrightarrow 0 .
+ \label{GE-IX-B-4-capcharts}
+\end{equation}
+An outward radial vector followed by the outward angular frame
+would orient each \(\mathbb R^3\) of real parameters positively.
+The left orientation, with \(x\) increasing, reverses that radial
+vector. With \(e_i\) a unit vector in the \(i\)-th real coordinate
+direction, we can use the frames
+\begin{equation}
+ \mathcal F_L=(-ie_1,ie_2,ie_3),\qquad
+ \mathcal F_R=(e_1,e_2,e_3),\qquad
+ \mathcal F_{\mathbb C}=(e_1,ie_1,e_2,ie_2,e_3,ie_3).
+ \label{GE-IX-B-4-capframes}
+\end{equation}
+With the minus sign omitted, the concatenated frame has positions
+\((2,4,6,1,3,5)\) in \(\mathcal F_{\mathbb C}\), a permutation with
+six inversions. Restoring the radial sign gives a negative determinant.
+There are no intersections away from the common cap.
+
+\begin{figure}[htbp]
+ \centering
+ \input{chapter-XII.4/figures/caps.tex}
+ \caption{Orientations at a shared cap, shown in radial profiles.
+ On the left interval the radius decreases along the positive
+ \(x\) direction. On the right it increases. The ordered tangent
+ frame at the shared point therefore uses a reversed radial vector
+ in the imaginary tangent plane and an outward one in the real plane.
+ The angular directions of each \(S^2\) are suppressed.}
+ \label{GE-IX-B-4-fig-caps}
+\end{figure}
+
+The sign in Figure~\ref{GE-IX-B-4-fig-caps} would change if we reversed
+one sphere. It also changes when we exchange the two spheres. In fact,
+exchanging two tangent frames of dimension three contributes
+\((-1)^{3\cdot 3}=-1\). With both diagonal entries zero, the full
+integral form is
+\begin{equation}
+ J=
+ \begin{pmatrix}I(L,L)&I(L,R)\\ I(R,L)&I(R,R)\end{pmatrix}
+ =\begin{pmatrix}0&-1\\1&0\end{pmatrix},
+ \qquad I(v,w)=v^{\mathsf T}Jw,\qquad \det J=1 .
+ \label{GE-IX-B-4-J}
+\end{equation}
+Here \(v,w\) denote charge columns in the ordered basis \((L,R)\).
+The intersection matrix of these three-cycles is skew, even though
+the adjacency of the two spheres can be drawn as an \(A_2\) diagram.
+It is not the symmetric \(A_2\) Cartan matrix. As an integral check,
+if the sublattice generated by \(L,R\) had index \(d\) in the full
+free rank-two homology, its intersection determinant would be \(d^2\)
+times that of the full integral form. Since the determinant is one,
+the index must be one.
+
+In the local wrapped D3 charge dictionary, the Dirac pairing is this
+intersection up to a fixed sign convention. We will use the charge
+pairing \(B=-J\). The sign matters for the direction of a quiver map.
+The nonzero pairing itself is independent of which sign convention
+we use. Purely electric charges lie in an isotropic sublattice, so
+\(L,R\) cannot both be purely electric in a single polarization.
+This statement concerns their mutual locality. It makes no
+choice of the genuine line operators of the theory.
+
+For two general charge columns, the geometric and physical signs now
+have a concrete meaning. If \(v=(m,n)^{\mathsf T}\) and
+\(w=(r,s)^{\mathsf T}\), then
+\begin{equation}
+ I(v,w)=nr-ms,\qquad B(v,w)=ms-nr.
+ \label{GE-IX-B-4-bilinearcharges}
+\end{equation}
+For example, \(v=2L-R\) and \(w=L+3R\) have
+\(I(v,w)=-7\) and \(B(v,w)=7\). These are pairings of classes;
+neither example assumes a particle of either charge. The number is
+preserved when both vectors are expressed in any other integral basis
+and the matrix is transformed with that basis. Reversing just the
+orientation assigned to \(L\) changes its coordinate representative
+and the displayed matrix together. It cannot turn a nonzero physical
+pairing into zero.
+
+For comparison, a single compact node cycle spans a rank-one lattice
+and its skew form vanishes. Adding a third matching interval can
+give a null direction even with nonzero intersections. Take the
+quartic smoothing
+\begin{equation}
+ P(x)=-(x^2-a^2)(x^2-9a^2),\qquad
+ x_1=-3a,\quad x_2=-a,\quad x_3=a,\quad x_4=3a .
+ \label{GE-IX-B-4-a3}
+\end{equation}
+The three intervals have signs \((+,-,+)\) for \(P\) and make the
+adjacent matching basis. The Jacobi algebra at the quartic
+collision is \(\mathbb C[x]/(x^3)\), of dimension three. At the first common
+cap the order of the planes is real then imaginary. In that order
+the unsigned frame has three inversions, and the left radial
+reversal contributes another minus. The first pairing is \(+1\).
+At the second cap the order is imaginary then real and the pairing
+is \(-1\), as in \eqref{GE-IX-B-4-J}. The outer cycles are disjoint.
+Thus
+\begin{equation}
+ J_3=\begin{pmatrix}0&1&0\\-1&0&-1\\0&1&0\end{pmatrix},\qquad
+ J_3 v=0\ \Longleftrightarrow\ v_2=0,\ v_1+v_3=0 .
+ \label{GE-IX-B-4-radical}
+\end{equation}
+A \(2\times2\) minor has determinant one, so \(J_3\) has rank two
+and the primitive integral null direction is \((1,0,-1)^{\mathsf T}\).
+A null class pairs trivially with every compact cycle. This
+calculation neither identifies a flavor group nor says whether that
+class is occupied by a particle. Back in the two-cycle problem, even
+the nondegenerate pairing does not tell us how a candidate bound state
+is positioned in the complex central charge plane. For that we compute
+the periods.
+
+\section{Periods and the rays at the real-root point}
+\label{GE-IX-B-4-s-periods}
+Which relative phase does the geometry give the two charges? For
+\(F=f_a-t\), choose the residue \(\Omega\) with \(dF\) wedged first
+in the ordered ambient form \(dy_1\wedge dy_2\wedge dy_3\wedge dx\).
+On the patch \(y_3\ne0\) the residue and its fiber form are
+\begin{equation}
+ \Omega=dx\wedge\omega,\qquad
+ \omega=\frac{dy_1\wedge dy_2}{2y_3},\qquad
+ dF\wedge\Omega=dy_1\wedge dy_2\wedge dy_3\wedge dx .
+ \label{GE-IX-B-4-residue}
+\end{equation}
+The last equality uses the indicated local extension. On a fixed
+\(x\) fiber with \(P_t(x)\ne0\), one can avoid singling out the patch.
+Write \(Y=\sum_i y_i\partial_{y_i}\). The contraction form
+\begin{equation}
+ \omega=\left.\frac{\iota_Y(dy_1\wedge dy_2\wedge dy_3)}
+                         {2P_t(x)}\right|_{\sum y_i^2=P_t(x)}
+ \label{GE-IX-B-4-contract}
+\end{equation}
+gives the same form on tangent vectors. Indeed,
+\(d_y F(Y)=2P_t(x)\), so contraction divided by this normal derivative
+produces the residue of the fiber quadric.
+
+In \(y=s_t(x)n\), hold \(x\) fixed while integrating over \(n\).
+The numerator of \eqref{GE-IX-B-4-contract} supplies a factor \(s_t^3\)
+and the denominator a factor \(2s_t^2\). It follows that
+\begin{equation}
+ \left.\omega\right|_{S^2}=\frac{s_t(x)}{2}\,d{\rm area}_{S^2},
+ \qquad \int_{S^2}\omega=2\pi s_t(x).
+ \label{GE-IX-B-4-fiberperiod}
+\end{equation}
+In the three-sphere integral the \(x\)-dependent part of \(dy_i\)
+does not contribute because \(\Omega\) already contains \(dx\).
+Thus the chosen branches and interval directions give the oriented
+periods directly. At the real-root reference point the radicand is
+\(P_0(x)=x(b^2-x^2)\). In particular \(P_0(-x)=-P_0(x)\).
+The equal positive magnitudes and relative factor of \(i\) follow from
+\begin{align}
+ p_L=\int_L\Omega
+ &=2\pi i\int_{-b}^0\sqrt{-P_0(x)}\,dx=iA,\label{GE-IX-B-4-leftperiod}\\
+ p_R=\int_R\Omega
+ &=2\pi\int_0^b\sqrt{P_0(x)}\,dx=A .\label{GE-IX-B-4-rightperiod}
+\end{align}
+To evaluate \(A\), put \(x=b\sqrt u\).
+The square root contributes \(b^{3/2}u^{1/4}(1-u)^{1/2}\) and
+the differential contributes \(b\,du/(2\sqrt u)\). Hence
+\begin{equation}
+ A=\pi b^{5/2}\int_0^1 u^{-1/4}(1-u)^{1/2}\,du
+   =\pi b^{5/2}\mathrm B\left(\tfrac34,\tfrac32\right)>0 .
+ \label{GE-IX-B-4-A}
+\end{equation}
+The scaling \(A\propto a^{5/2}\) agrees with the physical period
+dimension one since \([a]=2/5\). At fixed nonzero \(a\), the two
+periods at \(t=0\) are finite. Going to that level by itself does
+not recover the singular limit.
+
+A changed real level tests which features depended on the symmetric
+reference point. Write \(x=au\) and \(t=a^3\tau\). Then
+\begin{equation}
+ P_t(au)=a^3(\tau-u^3+3u),\qquad
+ p_L=2\pi i a^{5/2}\mathcal A_L(\tau),\qquad
+ p_R=2\pi a^{5/2}\mathcal A_R(\tau),
+ \label{GE-IX-B-4-scaledperiods}
+\end{equation}
+where, with \(u_1<u_2<u_3\) the three real roots,
+\begin{align}
+ \mathcal A_L(\tau)&=\int_{u_1}^{u_2}
+                \sqrt{u^3-3u-\tau}\,du>0,\nonumber\\
+ \mathcal A_R(\tau)&=\int_{u_2}^{u_3}
+                \sqrt{\tau-u^3+3u}\,du>0,
+ \qquad -2<\tau<2 .
+ \label{GE-IX-B-4-positiveintegrals}
+\end{align}
+Both integrals are finite; a simple endpoint contributes a square-root
+zero. Their equality at \(\tau=0\) used the odd symmetry of the
+radicand. That equality is lost away from the center, while the relative
+phase remains \(\pi/2\) in this transported real-interval frame.
+For an explicit unequal input, at \(\tau=1\) the roots are
+\begin{equation}
+ (u_1,u_2,u_3)=
+ \left(2\cos\frac{7\pi}{9},
+       2\cos\frac{13\pi}{9},
+       2\cos\frac{\pi}{9}\right),\qquad
+ (\mathcal A_L,\mathcal A_R)\simeq(0.924260,2.929132).
+ \label{GE-IX-B-4-unequalperiods}
+\end{equation}
+Here \(u^3-3u=2\cos3\theta\) for \(u=2\cos\theta\),
+so the stated angles solve the root equation. Numerical integration can
+be done without singular moving endpoints by putting
+\(u=u_j+(u_{j+1}-u_j)v\). In either interval the positive magnitude is
+\begin{equation}
+ (u_{j+1}-u_j)^2\int_0^1
+ \sqrt{v(1-v)\left|u_j+(u_{j+1}-u_j)v-u_k\right|}\,dv,
+ \qquad k\ne j,j+1.
+ \label{GE-IX-B-4-fixedintegral}
+\end{equation}
+This expresses the answer using a fixed interval and the distance to the
+third root. It also explains the different magnitudes: the two intervals
+have different lengths and different distances from the third root.
+Holding \(\tau\) fixed while halving \(a\) multiplies both periods
+by \(2^{-5/2}\). Holding \(a\) fixed while varying \(\tau\)
+changes their ratio. A common rescaling and a change of relative periods
+are therefore distinct operations in this same family.
+
+To interpret these periods as central charges, consider the local
+Type IIB light sector with the compact wrapped D3 charges retained.
+We assume that gravity and any coupled bulk or string excitations
+are removed or uncoupled while the retained masses are held finite.
+The hypersurface alone does not establish this decoupling. In this
+sector the common conversion \(C\ne0\) from the periods to the
+central charge gives
+\begin{equation}
+ Z(n_L L+n_R R)=C(n_L p_L+n_R p_R),\qquad
+ M_{\rm BPS}=|Z|,\qquad Z=\sqrt{2}\,Z_{\rm SW}.
+ \label{GE-IX-B-4-Z}
+\end{equation}
+The last equality states the translation from the convention with
+mass \(\sqrt{2}|Z_{\rm SW}|\); it does not fix the absolute conversion
+\(C\). The mass equation applies when the state is BPS. The linear
+period, in contrast, is defined for the charge class whether or not
+it is populated. In particular we can form \(Z(L+R)\) before asking
+if there is a particle at that charge.
+
+Remove the common phase of \(C\) when choosing the origin for phase
+angles. With this choice, the rays of \(Z_L,Z_R\) in
+Figure~\ref{GE-IX-B-4-fig-rays} are at \(\pi/2\) and \(0\).
+One open half-plane that contains both is
+\begin{equation}
+ H=\{Z\ne0\mid -\pi/4<\arg Z<3\pi/4\}.
+ \label{GE-IX-B-4-H}
+\end{equation}
+Within this region the angle has a continuous branch, so that
+a strict phase ordering has an unambiguous meaning. Before using
+that order to test stability, we use the same residue integrals for a
+second purpose. Their local behavior near each node fixes the sign of
+the charge transport.
+
+\begin{figure}[H]
+ \centering
+ \input{chapter-XII.4/figures/rays.tex}
+ \caption{The period rays of the two spheres at \(t=0\), with their
+ common scale removed. The dashed line bounds the open half-plane
+ \(H\); its shaded side contains the rays of \(L\) and \(R\).
+ The dotted ray represents the candidate charge \(L+R\), not a
+ claim of a bound state. The colors match the matching intervals
+ in Figure~\ref{GE-IX-B-4-fig-matching}.}
+ \label{GE-IX-B-4-fig-rays}
+\end{figure}
+
+\section{Two elementary monodromies}
+\label{GE-IX-B-4-s-monodromies}
+What happens to the charge labels when we go around one of the nodes?
+The loop goes in along its real stem, encircles the critical value
+counterclockwise, and returns along the stem. Such a based loop is a
+positive meridian. Its vanishing cycle \(\delta\) returns to itself,
+but another cycle can pick up a copy of \(\delta\). For an ordinary
+node of a complex threefold, the Picard--Lefschetz action in our
+intersection convention is
+\begin{equation}
+ T_\delta(v)=v+I(v,\delta)\delta,\qquad
+ M_\delta=\mathbf 1+\delta(J\delta)^{\mathsf T}.
+ \label{GE-IX-B-4-PL}
+\end{equation}
+The order \(I(v,\delta)\) fixes the sign. The matrix acts on active
+charge columns, so its \(j\)-th column records the transported
+\(j\)-th basis cycle in the original coordinates.
+
+From \(I(R,L)=1\) and \(I(L,R)=-1\) we obtain
+\begin{equation}
+ T_L(L)=L,\qquad T_L(R)=R+L,\qquad
+ M_L=\begin{pmatrix}1&1\\0&1\end{pmatrix}.
+ \label{GE-IX-B-4-ML}
+\end{equation}
+At the right node the sign is reversed because the spectator is
+now \(L\).
+\begin{equation}
+ T_R(L)=L-R,\qquad T_R(R)=R,\qquad
+ M_R=\begin{pmatrix}1&0\\-1&1\end{pmatrix}.
+ \label{GE-IX-B-4-MR}
+\end{equation}
+In the pairing of two transported columns the term quadratic in
+\(\delta\) vanishes by \(I(\delta,\delta)=0\). The two terms linear
+in \(\delta\) cancel by antisymmetry. Thus \(M_\delta^{\mathsf T}J
+M_\delta=J\). Either inverse also preserves \(J\). Pairing
+preservation alone cannot decide which matrix belongs to a
+counterclockwise loop.
+
+The based loop around both values starts along the positive
+imaginary \(t\)-axis. On the counterclockwise outer circle the
+upper access reaches the \(t_R<0\) side first, so the meridians
+are traversed in the order \(R,L\). As the rightmost matrix acts
+first, the total action and its characteristic polynomial are
+\begin{equation}
+ M=M_L M_R=\begin{pmatrix}0&1\\-1&1\end{pmatrix},\qquad
+ \det(\lambda\mathbf1-M)=\lambda^2-\lambda+1 .
+ \label{GE-IX-B-4-total}
+\end{equation}
+In particular \(M^2=M-\mathbf 1\) and \(M^3=-\mathbf 1\), so \(M\)
+has order six. The weights of \(1,x\) in the Jacobi algebra supply a
+check of the eigenvalues. In the weighted monodromy formula the
+exponent for \(x^m\) is \((m+1)/3+3/2-1\), giving \(5/6\) and
+\(7/6\). The two phases \(\exp(2\pi i\cdot 5/6)\) and
+\(\exp(2\pi i\cdot 7/6)\) give the same characteristic polynomial.
+They cannot check the based word. \(M_R M_L\) is a different
+matrix with the same eigenvalues.
+
+The ordered period column \(p=(p_L,p_R)^{\mathsf T}\) is evaluated
+on the transported cycles. For example, under the \(L\) meridian
+the second period acquires the first. In general,
+\begin{equation}
+ p_{\rm cont}=M^{\mathsf T}p,\qquad
+ n_{\rm comp}=M^{-1}n,\qquad
+ n_{\rm comp}^{\mathsf T}p_{\rm cont}=n^{\mathsf T}p .
+ \label{GE-IX-B-4-periodtransport}
+\end{equation}
+Here \(M\) can denote either elementary action or their product.
+The compensating charge coordinates keep the evaluated class fixed
+while its period basis has changed. They are different from the
+active monodromy of a transported cycle.
+
+For a concrete active transport, take the class \(v=2L-R\).
+The two meridians act differently on its coefficients:
+\begin{equation}
+ M_L\begin{pmatrix}2\\-1\end{pmatrix}
+ =\begin{pmatrix}1\\-1\end{pmatrix},\qquad
+ M_R\begin{pmatrix}2\\-1\end{pmatrix}
+ =\begin{pmatrix}2\\-3\end{pmatrix}.
+ \label{GE-IX-B-4-mixedtransport}
+\end{equation}
+In the first case its continued period is \(p_L-p_R\), because
+\(2p_L-(p_R+p_L)=p_L-p_R\). If instead the physical class is held
+fixed while the continued period basis is used, the compensating
+coordinates are \(M_L^{-1}v=(3,-1)^{\mathsf T}\); evaluating those
+on \((p_L,p_R+p_L)\) recovers \(2p_L-p_R\).
+The first operation moves a cycle. The second rewrites the evaluation
+of the original class.
+
+We can decide the sign of each shear directly from the periods.
+Omit the common factor \(2\pi\) in both integrals temporarily.
+Near the left node set \(h=t_L-t>0\) and \(k=\sqrt{3a}\).
+With \(z=x+a\) one has \(P_t=-h+k^2z^2-z^3\). A real analytic
+Morse coordinate \(u=z+O(z^2)\) absorbs the cubic correction into
+\(k^2u^2\). The left interval shrinks to the section
+\(-\sqrt h/k\le u\le \sqrt h/k\); its branch is imaginary.
+The leading shrinking period comes from the area under a semicircle,
+\begin{equation}
+ \widetilde p_L
+  = i\int_{-\sqrt h/k}^{\sqrt h/k}\!\!\sqrt{h-k^2u^2}\,
+        (1+O(u))\,du
+  =\frac{i\pi}{2k}\,h+O(h^2).
+ \label{GE-IX-B-4-shrinking-left}
+\end{equation}
+The odd part of the analytic Jacobian integrates to zero on this
+symmetric interval. The first even correction starts at \(u^2\)
+and gives \(O(h^2)\).
+
+\begin{figure}[htbp]
+ \centering
+ \input{chapter-XII.4/figures/log_endpoint.tex}
+ \caption{The two integrals near \(t_L\) in the local Morse coordinate.
+ \(L\) shrinks over the imaginary branch between the colliding roots.
+ The right spectator period includes the real branch from the common
+ root \(+\sqrt h/k\) to a fixed cut \(u_0>0\).
+ The far end of the full spectator interval is outside the diagram.}
+ \label{GE-IX-B-4-fig-log}
+\end{figure}
+
+The right interval does not collapse. Its lower endpoint meets the
+shrinking interval at \(u=\sqrt h/k\).
+In the part up to a fixed cut \(u_0\), shown in
+Figure~\ref{GE-IX-B-4-fig-log}, the integrand on the real branch is
+\(\sqrt{k^2u^2-h}\) times the analytic Jacobian. The elementary
+antiderivative at unit Jacobian is
+\begin{equation}
+ G(u;h)=\frac{u}{2}\sqrt{k^2u^2-h}
+ -\frac{h}{2k}\log\!\left(ku+\sqrt{k^2u^2-h}\right).
+ \label{GE-IX-B-4-primitive}
+\end{equation}
+At the lower endpoint \(G(\sqrt h/k;h)=-h\log h/(4k)\).
+The upper endpoint is analytic near \(h=0\) on the chosen branch.
+A nonconstant term in the Jacobian does not contribute to the
+coefficient of \(h\log h\). For example, away from the shrinking
+endpoint the order-\(h\) term in the square root is \(-h/(2ku)\).
+Multiplying by the constant in the Jacobian gives the \(1/u\) term
+whose integral is a logarithm. Multiplying by its part \(O(u)\)
+removes that pole at this order. The remaining, distant part of
+the spectator integral does not affect this local logarithm.
+The left node therefore yields
+\begin{equation}
+ [h\log h]\widetilde p_R=\frac{1}{4k},
+ \qquad
+ \lim_{h\to0}\frac{\Delta\widetilde p_R}{\widetilde p_L}
+   =\frac{2\pi i/(4k)}{i\pi/(2k)}=+1 .
+ \label{GE-IX-B-4-left-log}
+\end{equation}
+The bracket denotes the coefficient, and \(\Delta\) is the jump
+from \(\log h\mapsto\log h+2\pi i\). Multiplication by \(-1\)
+in \(h=t_L-t\) changes the starting direction, not the positive
+winding of a loop.
+
+It is useful to restore the common fiber factor and state what this
+logarithm has measured. Up to terms that do not change the leading
+jump, the left-node periods have the form
+\begin{equation}
+ p_L=\frac{i\pi^2}{k}h+O(h^2),\qquad
+ p_R=p_R^{\rm reg}(h)+\frac{\pi}{2k}h\log h
+       +O(h^2\log h).
+ \label{GE-IX-B-4-restoredlog}
+\end{equation}
+The function denoted by \(p_R^{\rm reg}\) is single-valued and
+analytic locally. A positive circuit adds \(2\pi i\) to the
+logarithm and hence adds \(i\pi^2h/k+O(h^2)\) to the spectator.
+Its ratio to the shrinking period approaches one. Multiplying the
+residue by any common nonzero constant multiplies the two coefficients
+together and leaves this ratio unchanged. The integer coefficient is a
+charge shear, whereas the individual period coefficient depends on the
+chosen holomorphic form. The local Picard--Lefschetz theorem supplies
+the restriction to an integer multiple of the shrinking cycle; the
+integral determines which integer and which sign occur.
+
+For the right node take \(h=t-t_R>0\). Now the small interval
+is on the real branch, with leading period \(\pi h/(2k)\).
+The spectator is on the left and runs with increasing \(x\)
+toward the left root of the small interval. Replacing \(u\) by
+\(-u\) brings that spectator integral to the same ordered real
+interval as in \eqref{GE-IX-B-4-primitive}, with the branch
+factor \(i\). Consequently
+\begin{equation}
+ [h\log h]\widetilde p_L=\frac{i}{4k},
+ \qquad
+ \lim_{h\to0}\frac{\Delta\widetilde p_L}{\widetilde p_R}
+   =\frac{2\pi i\,i/(4k)}{\pi/(2k)}=-1 .
+ \label{GE-IX-B-4-right-log}
+\end{equation}
+The local transvection restricts the spectator jump to an integer
+multiple of the vanishing period. The leading coefficients are
+therefore enough to fix that integer exactly. They do not determine
+the entire spectator period.
+
+With only one compact node cycle \(A_0\), the compact pairing is
+zero and \(T_{A_0}(A_0)=A_0\). The conifold spectator in the earlier
+chapter was a relative cycle, so it could still acquire a logarithm.
+Here a second \emph{compact} sphere provides the spectator. We
+have now computed the two compact charges, their pairings and
+their transport. To turn this information into a particle spectrum,
+we next specify which objects the charge basis represents.
+
+\section{From a charge basis to a stable spectrum}
+\label{GE-IX-B-4-s-stability}
+Which of the positive charge vectors in \(H\) describe a single
+light BPS particle? The geometry supplies candidate charge classes
+and periods. A BPS quiver needs more. In the chosen half-plane its
+nodes must be elementary hypermultiplets that form a positive
+integral basis for the light particle charges. If \(\mathcal Q_H\)
+is the set of charges carried by those particles, positivity means
+\begin{equation}
+ \mathcal Q_H\subseteq\sum_i\mathbb Z_{\geq0}\gamma_i,
+ \qquad \gamma_i\in\mathcal Q_H .
+ \label{GE-IX-B-4-positive}
+\end{equation}
+The inclusion does not make every sum a particle. The existence
+of an integral homology basis does not even guarantee this
+inclusion or the population of the basis charges.
+
+For the cubic with three collinear roots we have a separate
+physical input. In the local wrapped D3 analysis, a supersymmetric
+matching path has constant phase for the projected one-form
+\(s_0(x)\,dx\), up to a common normalization. For a path
+\(x(\sigma)\) this means that some fixed \(\vartheta\) gives
+\begin{equation}
+ e^{-i\vartheta}s_0(x(\sigma))\,\frac{dx}{d\sigma}>0
+ \label{GE-IX-B-4-trajectory}
+\end{equation}
+on its oriented interior. The two adjacent real intervals satisfy
+this with \(\vartheta=\pi/2\) and \(0\), respectively. The result for this collinear
+configuration supplies one light hypermultiplet on each adjacent
+sphere and no other stable light particles in the local sector.
+The exclusion of a further path uses the uniqueness of a trajectory
+joining a given pair of roots and reflection across the real line.
+An off-axis trajectory joining the outer roots would have a
+distinct reflected partner. A real path joining them would instead
+run into the middle root. This is a statement of the local D3
+trajectory analysis, with its supersymmetry and light-sector
+assumptions. It is not an inference from the matrix \(J\).
+The rays computed in \eqref{GE-IX-B-4-leftperiod} and
+\eqref{GE-IX-B-4-rightperiod} place both of the resulting
+hypermultiplets in \(H\).
+
+We can now apply the BPS quiver quantum mechanics for this positive
+basis. In the representation convention, \(B_{ij}>0\) gives
+\(B_{ij}\) maps from node \(j\) to node \(i\). Because \(B=-J\),
+\(B_{LR}=+1\), and the representation of dimension \((n_L,n_R)\)
+is a single map
+\begin{equation}
+ f: V_R\longrightarrow V_L,\qquad
+ V_L=\mathbb C^{n_L},\quad V_R=\mathbb C^{n_R},\qquad
+ f\longmapsto g_L f g_R^{-1}.
+ \label{GE-IX-B-4-map}
+\end{equation}
+In the matrix arrow notation used elsewhere in the book, the field
+\(X_{LR}=f\) is drawn as \(L\to R\). The arrow labels the
+fundamental and antifundamental indices; the actual map is
+\(R\to L\). In either drawing convention the subobject test uses
+\eqref{GE-IX-B-4-map}. There is no cycle in the quiver and hence no
+nonconstant invariant superpotential of this one map. For example,
+a scalar change of basis of \(V_L\) rescales \(f\) while
+leaving \(V_R\) fixed, so a holomorphic invariant of positive
+degree in \(f\) cannot occur. The quiver
+describes the particle quantum mechanics, not a new 4D quiver
+gauge theory.
+
+The central charge of a representation is the charge of its
+dimension vector \(n=(n_L,n_R)\),
+\begin{equation}
+ Z(n)=n_L Z_L+n_R Z_R .
+ \label{GE-IX-B-4-dimcharge}
+\end{equation}
+A subrepresentation is a pair of subspaces preserved by the map.
+Strict phase stability requires
+\begin{align}
+ U_L&\subseteq V_L,\qquad U_R\subseteq V_R,\qquad
+ f(U_R)\subseteq U_L,\label{GE-IX-B-4-subspace}\\
+ \arg Z(\dim U_L,\dim U_R)&<\arg Z(n_L,n_R)
+ \quad\text{for every nonzero proper subrepresentation}.
+ \label{GE-IX-B-4-stab}
+\end{align}
+An allowed subobject of higher phase destabilizes the total charge
+in this quantum mechanics. At equal phases the strict inequality
+fails as well. The open half-plane ensures that sums of nonzero
+positive charges have well-defined phases in the same branch.
+
+There is an elementary way to test every dimension vector. Let
+\(r=\operatorname{rank} f\). Split \(V_R\) into its kernel and
+a complement, and \(V_L\) into the image and a complement. The
+map identifies the two \(r\)-dimensional spaces, so one can choose
+bases in which this part is the identity. Define \(S_L,S_R\) as
+the two simple representations supported at one node, and \(E\)
+as the representation with a copy of \(\mathbb C\) at each node
+and \(f=1\). Then any representation has the direct-sum form
+\begin{equation}
+ (V_L,V_R;f)\simeq
+ S_L^{\oplus(n_L-r)}\oplus S_R^{\oplus(n_R-r)}\oplus E^{\oplus r}.
+ \label{GE-IX-B-4-splitting}
+\end{equation}
+A sum of two or more nonzero summands cannot be strictly stable.
+At least one summand has phase greater than or equal to the phase
+of the total, since the phase of a sum in \(H\) lies between the
+extreme summand phases. This makes that summand a destabilizing
+subrepresentation or an equality case. The simples have no proper
+nonzero subrepresentations and are stable.
+
+To see the reduction on a map with a nontrivial kernel, take
+\(V_L=\mathbb C^2\), \(V_R=\mathbb C^3\), and
+\begin{equation}
+ f=\begin{pmatrix}1&1&0\\0&0&1\end{pmatrix}.
+ \label{GE-IX-B-4-rectangularmap}
+\end{equation}
+Its image is all of \(V_L\), and its kernel is spanned by
+\(-e_1+e_2\). Use \(e_1,e_3,-e_1+e_2\) as the source basis
+and retain the original target basis. The column change and the reduced
+matrix are
+\begin{equation}
+ S=\begin{pmatrix}1&0&-1\\0&0&1\\0&1&0\end{pmatrix},\qquad
+ fS=\begin{pmatrix}1&0&0\\0&1&0\end{pmatrix},\qquad
+ (V_L,V_R;f)\simeq E\oplus E\oplus S_R.
+ \label{GE-IX-B-4-rectangularsplit}
+\end{equation}
+In the transformation rule \eqref{GE-IX-B-4-map} this is
+\(g_L=1\), \(g_R^{-1}=S\). Each of the first two source vectors
+maps isomorphically onto its own target line; the last maps to zero.
+Thus the summands are actual subrepresentations in these bases, not
+merely a decomposition of the dimension vector.
+At the marked normalized periods \((Z_L,Z_R)=(i,1)\), the total
+central charge and one summand charge are
+\begin{equation}
+ Z(2,3)=3+2i,\qquad Z(E)=1+i,\qquad
+ \arg(3+2i)<\frac\pi4=\arg Z(E).
+ \label{GE-IX-B-4-rectangulardestabilizer}
+\end{equation}
+Either identity-block summand already violates strict stability.
+At the abstract assignment \((1,i)\), where each \(E\) will be
+stable, the entire direct sum is still unstable: its \(S_R\) summand
+has phase \(\pi/2\), above that of \(2+3i\). Stability of
+constituents does not make their direct sum a stable bound state.
+
+It remains to check the identity block \(E\). If \(U_R=\mathbb C\)
+then \(f(U_R)=\mathbb C\), so a proper subrepresentation must have
+\(U_R=0\). The only nonzero possibility is \(U_L=\mathbb C\), which
+is \(S_L\). The zero map has no such constraint. The two
+lists of proper nonzero subobjects in dimension \((1,1)\) are
+\begin{equation}
+ f\ne0:\ \{S_L\},\qquad f=0:\ \{S_L,S_R\}.
+ \label{GE-IX-B-4-id-subobjects}
+\end{equation}
+The latter object is split. For \(f\ne0\) in
+dimension \((1,1)\), all maps lie in a single orbit under
+\(\operatorname{GL}(1,\mathbb C)^2\). When \(E\) is stable, its
+space of inequivalent stable representations is a point. The
+phase of \(Z_L+Z_R\) lies between the two node phases, so its
+stability is exactly
+\begin{equation}
+ \arg Z_L < \arg(Z_L+Z_R)
+ \ \Longleftrightarrow\ \arg Z_L<\arg Z_R
+ \ \Longleftrightarrow\ \operatorname{Im}(\overline{Z_L}Z_R)>0 .
+ \label{GE-IX-B-4-det-stability}
+\end{equation}
+The last sign test uses that the two phases are in the same open
+half-plane. In particular it is the \emph{target} of \(f\) that
+must have the lower phase. Reading the direction of the drawn
+matrix arrow as the map would reverse this condition.
+
+The phase test also separates binding from the mass inequality.
+Remove a common phase, and allow arbitrary positive magnitudes
+\(q,m\) with a relative phase \(-\pi<\theta<\pi\):
+\begin{align}
+ Z_L&=q,\qquad Z_R=me^{i\theta},\qquad
+ \operatorname{Im}(\overline{Z_L}Z_R)=qm\sin\theta,
+ \label{GE-IX-B-4-magnitudephase}\\
+ |Z_L+Z_R|^2&=q^2+m^2+2qm\cos\theta.
+ \label{GE-IX-B-4-summagnitude}
+\end{align}
+For \(0<\theta<\pi\), the identity block is stable in this
+representation category. For \(-\pi<\theta<0\), the target is
+the subobject of higher phase and the block is unstable. Changing
+\(q/m\) moves the ray of the sum between the node rays without
+changing either conclusion. The strict triangle inequality holds for
+both signs of nonzero \(\theta\); it is therefore insufficient to
+decide if a BPS particle occupies the sum charge. At \(\theta=0\)
+the mass bound becomes the threshold equality
+\begin{equation}
+ |Z_L+Z_R|=|Z_L|+|Z_R|,\qquad
+ \arg Z_L=\arg(Z_L+Z_R)=\arg Z_R.
+ \label{GE-IX-B-4-threshold}
+\end{equation}
+The target subobject has equal phase, so the nonzero map is semistable
+and fails strict stability. An antiparallel alignment at
+\(\theta=\pi\) is outside the common open half-plane assumed here.
+It cannot be included by replacing the strict test with an absolute
+value of the determinant.
+
+\begin{figure}[htbp]
+ \centering
+ \input{chapter-XII.4/figures/stability.tex}
+ \caption{The subobject responsible for stability and the order of
+ the central charges. The left panel shows the identity block. The
+ shaded target node is its only proper nonzero subobject. In the
+ middle of the figure the real-root ray of this subobject lies
+ above the sum in phase and destabilizes it. The right panel uses
+ the abstract reversed phase assignment, for which the sum is
+ stable in the same representation category.}
+ \label{GE-IX-B-4-fig-stability}
+\end{figure}
+
+At the geometric point \(Z_L=i|C|A\), \(Z_R=|C|A\), so the
+determinant in \eqref{GE-IX-B-4-det-stability} is
+\(-|C|^2 A^2\). The bound-state candidate fails the test. Within
+the applicable quiver mechanics a point of the stable moduli
+space gives one hypermultiplet. The two simples give one point
+each, hence one hypermultiplet of each of the charges \(L,R\)
+in \(H\). Their opposite charges lie in the opposite half-plane
+and are their CPT partners. The decomposition
+\eqref{GE-IX-B-4-splitting} excludes any further strictly stable
+dimension vector. This recovers the independent real-root result.
+
+The unequal real-root example in \eqref{GE-IX-B-4-unequalperiods}
+gives the same instability test with a different mass ratio. In the
+continuous interval basis of \eqref{GE-IX-B-4-scaledperiods},
+\begin{equation}
+ \operatorname{Im}(\overline{Z_L}Z_R)
+ =-|C|^2(2\pi)^2 a^5\mathcal A_L(\tau)\mathcal A_R(\tau)<0,
+ \qquad -2<\tau<2.
+ \label{GE-IX-B-4-realstripstability}
+\end{equation}
+Under the same local light-sector and quiver premises, changing the
+real level in this interval changes the two masses while keeping their
+phase order. At either endpoint one period vanishes and the smooth
+fiber calculation ends. Reaching the abstract stable order requires a
+change beyond this real-interval calculation; no value of complex
+\(t\) or of another geometric deformation realizing that order has
+been computed here.
+
+Figure~\ref{GE-IX-B-4-fig-stability} also compares two phase orders
+at fixed quiver. Let \(\mathcal S(Z_L,Z_R)\) be the set of strict
+stable dimension vectors. The marked periods give \((i,1)\)
+after removing their common positive magnitude. For contrast,
+abstract assignments \((1,i)\) and \((1,2)\) give determinants
+\(+1\) and \(0\), respectively. The three results are
+\begin{equation}
+ \mathcal S(Z_L,Z_R)=
+ \begin{cases}
+  \{(1,0),(0,1)\} & (Z_L,Z_R)=(i,1),\\
+  \{(1,0),(0,1),(1,1)\} & (Z_L,Z_R)=(1,i),\\
+  \{(1,0),(0,1)\} & (Z_L,Z_R)=(1,2).
+ \end{cases}
+ \label{GE-IX-B-4-three-orders}
+\end{equation}
+In the second case \(E\) is strictly stable. In the third case
+it is strictly semistable, meaning it satisfies the weak phase
+inequality but not the strict one. The last two assignments
+are tests in the representation category, with no identification
+here of their values with points in the cubic family. They show directly
+why an intersection matrix, even supplemented by this arrow and
+potential, is insufficient to determine stability. We next separate
+a change of basis in geometry from a change of half-plane in this
+particle description.
+
+\section{Changing the paths and rotating the half-plane}
+\label{GE-IX-B-4-s-moves}
+Which changes relabel the compact lattice, and which change the
+choice of particle representatives? The meridians of a distinguished
+system remember the order in which we go around the two critical
+values. To exchange their paths without changing the based outer
+loop, we must conjugate one meridian. Let \(\ell_L,\ell_R\) be
+the original loops and compose paths right to left, as for their
+matrices. The Hurwitz exchange takes the ordered pair to
+\begin{equation}
+ (\ell'_1,\ell'_2)
+ =(\ell_L\ell_R\ell_L^{-1},\ell_L),\qquad
+ \ell'_1\ell'_2=\ell_L\ell_R .
+ \label{GE-IX-B-4-hurwitz}
+\end{equation}
+This exchange takes place in the \(t\)-plane. The first new cycle
+is the old \(R\) transported once around the left meridian.
+The second new cycle is the old \(L\). Using
+\eqref{GE-IX-B-4-ML} gives the new basis matrix \(D\), whose
+columns are in the original basis,
+\begin{equation}
+ (\delta'_1,\delta'_2)=(L+R,L),\qquad
+ D=\begin{pmatrix}1&1\\1&0\end{pmatrix}.
+ \label{GE-IX-B-4-hurwitzbasis}
+\end{equation}
+In the old coordinates the first new twist is the conjugate
+\(M_L M_R M_L^{-1}\), and the second is \(M_L\).
+Their product is indeed \(M_L M_R\). A mere swap would give
+\(M_R M_L\), which we already found to be a different based action.
+
+For this or any integral change of basis, the transformations of
+the matrix, period column and charge coordinates are
+\begin{equation}
+ J'=D^{\mathsf T}J D,\qquad
+ p'=D^{\mathsf T}p,\qquad
+ n'=D^{-1}n,\qquad
+ (n')^{\mathsf T}p'=n^{\mathsf T}p .
+ \label{GE-IX-B-4-basischange}
+\end{equation}
+The formula distinguishes changing the labels of the same charge
+from physically transporting the charge around a loop. In the
+new distinguished basis both \(p'_1=A(1+i)\) and \(p'_2=iA\)
+lie in the original \(H\), once the common phase is removed.
+Yet
+\begin{equation}
+ J'=-J,\qquad
+ R=\delta'_1-\delta'_2,\qquad
+ n'_R=\begin{pmatrix}1\\-1\end{pmatrix}.
+ \label{GE-IX-B-4-hurwitzpositive}
+\end{equation}
+One of the known particles now has a negative coefficient.
+Moreover \(\delta'_1\) is the unstable composite of the preceding
+section. Neither the fact that the basis is distinguished nor
+the locations of the two period rays in \(H\) make this a
+positive BPS basis.
+
+We can check the coordinate rules on the mixed class used above.
+The inverse basis matrix and its action give
+\begin{equation}
+ D^{-1}=\begin{pmatrix}0&1\\1&-1\end{pmatrix},\qquad
+ D^{-1}\begin{pmatrix}2\\-1\end{pmatrix}
+ =\begin{pmatrix}-1\\3\end{pmatrix},\qquad
+ -(p_L+p_R)+3p_L=2p_L-p_R.
+ \label{GE-IX-B-4-mixedbasis}
+\end{equation}
+This equality uses the transformed periods, not a new period integral.
+A linear operator on the lattice must also be rewritten in the new
+coordinates. For the original meridians, and for their based product,
+\begin{equation}
+ D^{-1}M_LD=\begin{pmatrix}1&0\\1&1\end{pmatrix},\qquad
+ D^{-1}M_RD=\begin{pmatrix}0&-1\\1&2\end{pmatrix},\qquad
+ D^{-1}MD=\begin{pmatrix}0&-1\\1&1\end{pmatrix}.
+ \label{GE-IX-B-4-conjugatedoperators}
+\end{equation}
+These are the same original loops in new cycle coordinates. The
+Hurwitz operation in \eqref{GE-IX-B-4-hurwitz} also changes the
+loops themselves. First conjugating a loop in the old coordinates and
+then changing its coordinates is different from only rewriting the
+original loop. Keeping those two operations explicit prevents an
+apparent conflict between product preservation and the changed matrix
+entries.
+
+Reversing one cycle orientation is another basis change. For
+\((-L,R)\) the matrix of the change is
+\(U=\operatorname{diag}(-1,1)\), and the sign of the off-diagonal
+intersection changes. The abstract twist is unchanged because the
+sign of the cycle enters twice:
+\begin{equation}
+ T_{-L}(v)=v+I(v,-L)(-L)=T_L(v).
+ \label{GE-IX-B-4-orient}
+\end{equation}
+If the physical half-plane remains fixed, the particle \(L\)
+has first coordinate \(-1\) in this basis. Reversing a loop
+instead would invert its monodromy.
+
+Now keep the geometry at \(t=0\) and rotate the particle half-plane
+clockwise through \(\pi/3\). Its new range and the selected charge
+representatives are
+\begin{equation}
+ H'=\{Z\ne0\mid -7\pi/12<\arg Z<5\pi/12\},
+ \qquad (L',R')=(-L,R).
+ \label{GE-IX-B-4-H-rotate}
+\end{equation}
+This time the phase of \(L\) at \(\pi/2\) is outside \(H'\)
+and the phase of \(-L\) at \(-\pi/2\) is inside.
+The ray of \(R\) at \(0\) has stayed inside. Figure~\ref{GE-IX-B-4-fig-rotate}
+shows the boundary passing the \(L\) ray and the antiparticle
+ray at the same time. No central charge is transported. The
+full set \(\{\pm L,\pm R\}\) is unchanged, but the new
+particle basis is \((-L,R)\), now with both charges actually
+represented by particles in the chosen half-plane.
+
+\begin{figure}[htbp]
+ \centering
+ \input{chapter-XII.4/figures/rotation.tex}
+ \caption{The particle half-plane at fixed geometry before and after
+ the clockwise rotation by \(\pi/3\). The shaded open half-planes
+ select \(L,R\) on the left and \(-L,R\) on the right.
+ Faded arrows denote the CPT partners outside the chosen half-plane.
+ None of the rays moves.}
+ \label{GE-IX-B-4-fig-rotate}
+\end{figure}
+
+The change of quiver basis is a mutation. Here one can obtain it
+from the charges directly. The clockwise mutation rule gives
+the same result. At the exiting node \(L\) it replaces the charge
+by \(-L\); the \(R\) update adds
+\(\max(B_{RL},0)L\), which is zero because \(B_{RL}=-1\).
+In the new basis the pairing reverses the map, so the source
+of the single map is \(-L\) at phase \(-\pi/2\) and the target is
+\(R\) at phase \(0\). The target again has the higher phase,
+and the candidate sum is again unstable. This is the same
+stability test in a different positive basis.
+
+The reversed map can be checked without a mutation formula. Set
+\(\widetilde L=-L\), \(\widetilde R=R\). Then
+\begin{equation}
+ \widetilde J=U^{\mathsf T}JU=-J,\qquad
+ (Z_{\widetilde L},Z_{\widetilde R})=(-i|C|A,|C|A),\qquad
+ f':V_{\widetilde L}\longrightarrow V_{\widetilde R}.
+ \label{GE-IX-B-4-rotatedmap}
+\end{equation}
+The nonzero identity block now has only the target subobject
+\(S_{\widetilde R}\). Its total phase is \(-\pi/4\), whereas
+that subobject has phase zero. It is again destabilized. The candidate
+charge is \(R-L\), rather than \(L+R\), because positivity is
+being tested with different particle representatives. The two simple
+charges and their opposites still reconstruct the same four physical
+charges. Neither candidate composite has been turned into a state by
+the change of half-plane.
+
+A marginal stability wall concerns the phases of physical charges
+at varying moduli. For example, the composite test
+\eqref{GE-IX-B-4-det-stability} changes when the two node rays
+align with the same orientation and exchange order. By contrast,
+the rotation in \eqref{GE-IX-B-4-H-rotate} only moves the boundary
+that separates particles from antiparticles. The Hurwitz exchange
+moves the geometric paths and can give a basis that fails the
+particle criterion altogether. These three operations act on
+different choices. The compact lattice and its marked transport
+remain useful without any BPS basis. A BPS spectrum additionally
+requires a physical light sector and a stability condition.
+The general theory of changes of that spectrum belongs to the
+later treatment of wall crossing.
+
+\section{Three spheres and a measurable null period}
+\label{GE-IX-B-4-s-quarticperiod}
+What does the null direction of \eqref{GE-IX-B-4-radical} measure?
+We now carry that quartic example through the period and binding
+calculations. The extra cycle introduces a charge which pairs trivially
+with every compact charge. Its period can vary even though its pairings
+stay zero. To see this directly, keep the same quadratic suspension and
+add a real odd coefficient \(m\):
+\begin{equation}
+ F=x^4-10a^2x^2+mx+9a^4+\sum_{j=1}^3y_j^2=0,
+ \qquad P_m(x)=-(x^2-a^2)(x^2-9a^2)-mx .
+ \label{GE-IX-B-4-quarticfamily}
+\end{equation}
+Here \(a>0\) is small and \(m=\eta a^3\). We will use the controlled
+real slice \(|\eta|<1\). In the dimensionless coordinate \(u=x/a\),
+the radicand is
+\begin{equation}
+ P_m(au)=a^4Q_\eta(u),\qquad
+ Q_\eta(u)=-(u^2-1)(u^2-9)-\eta u .
+ \label{GE-IX-B-4-quarticscale}
+\end{equation}
+The values of \(Q_\eta\) at \(-4,-2,0,2,4\) have signs
+\((-,+,-,+,-)\). For example the two interior positive values are
+\(15+2\eta\) and \(15-2\eta\), while \(Q_\eta(0)=-9\).
+There is a root in each successive interval between these five points.
+Since the polynomial has degree four, these exhaust its roots and are
+simple. We can therefore label them continuously by
+\begin{equation}
+ r_1<r_2<r_3<r_4,\qquad
+ (r_1,r_2,r_3,r_4)\big|_{m=0}=(-3a,-a,a,3a).
+ \label{GE-IX-B-4-quarticroots}
+\end{equation}
+This gives a smooth real-root family on which to compare periods,
+without crossing a root collision.
+
+Take the three adjacent matching paths \([r_1,r_2]\),
+\([r_2,r_3]\), \([r_3,r_4]\) in the \(x\)-plane. The same cap
+construction used for the cubic gives three spheres
+\(\delta_1,\delta_2,\delta_3\), with sheet choices
+\begin{equation}
+ y=s_j(x)n,\qquad n\in S^2,\qquad
+ (s_1,s_2,s_3)=\bigl(\sqrt{P_m},\ i\sqrt{-P_m},\ \sqrt{P_m}\bigr).
+ \label{GE-IX-B-4-quarticsheets}
+\end{equation}
+Each interval is oriented towards increasing \(x\), followed by the
+outward orientation of \(S^2\). A simple root supplies a smooth cap at
+each end. At \(m=0\) the local real and imaginary tangent planes at
+the shared caps reproduce exactly \(J_3\) in
+\eqref{GE-IX-B-4-radical}. Their integral null class is
+\begin{equation}
+ \rho=\delta_1-\delta_3,\qquad I(\rho,\delta_j)=0
+ \quad(j=1,2,3).
+ \label{GE-IX-B-4-quarticrho}
+\end{equation}
+The middle sphere meets both outer spheres, with opposite signs;
+the outer spheres are disjoint. The matching paths are drawn in
+Figure~\ref{GE-IX-B-4-fig-quarticcuts}. They are paths inside the
+reference fiber construction. In particular, they need not correspond
+to three separate meridians of a chosen level-plane diagram. At
+\(m=0\), the two outer critical points of the quartic have equal
+critical values. A small generic \(m\) separates those values while
+the three real matching intervals remain available.
+
+\begin{figure}[htbp]
+ \centering
+ \input{chapter-XII.4/figures/quartic_cuts.tex}
+ \caption{The three real matching intervals in the quartic suspension.
+ The outer spheres use real fiber coordinates, while the middle sphere
+ uses imaginary ones. The lower panel depicts the two outer branch
+ cuts for the analytic branch with \(\sqrt{P_m}\sim ix^2\) at infinity.
+ The upper-lip square roots are positive on the left cut and negative
+ on the right cut; a counterclockwise contour runs right to left on
+ each upper lip. These signs determine the null-period difference.}
+ \label{GE-IX-B-4-fig-quarticcuts}
+\end{figure}
+
+The residue normalization is unchanged. Integrating the fiber first
+again gives \(2\pi s_j(x)\,dx\). Define three positive magnitudes by
+\begin{equation}
+ \begin{split}
+ A_L(m)&=2\pi\int_{r_1}^{r_2}\sqrt{P_m(x)}\,dx,\qquad
+ A_R(m)=2\pi\int_{r_3}^{r_4}\sqrt{P_m(x)}\,dx,\\
+ B(m)&=2\pi\int_{r_2}^{r_3}\sqrt{-P_m(x)}\,dx .
+ \end{split}
+ \label{GE-IX-B-4-quarticperiods}
+\end{equation}
+Thus the actual ordered period column and the null period are
+\begin{equation}
+ p=\begin{pmatrix}A_L\\ iB\\ A_R\end{pmatrix},\qquad
+ p_\rho=A_L-A_R .
+ \label{GE-IX-B-4-quarticperiodcolumn}
+\end{equation}
+At the symmetric point, the two outer intervals are reflected copies,
+so \(A_L=A_R=A\). Scaling \(x=au\) makes the three periods explicit:
+\begin{equation}
+ \begin{split}
+ A&=2\pi a^3\int_1^3\sqrt{(u^2-1)(9-u^2)}\,du,\\
+ B&=2\pi a^3\int_{-1}^1\sqrt{(1-u^2)(9-u^2)}\,du .
+ \end{split}
+ \label{GE-IX-B-4-quarticrealintegrals}
+\end{equation}
+The dimensionless coefficients are \(A/a^3\simeq38.20277168\)
+and \(B/a^3\simeq29.19165955\). The real slice has two outer rays
+at phase zero and one middle ray at phase \(\pi/2\), independent of
+these unequal magnitudes. This is actual period data for the quartic,
+with the same common physical calibration \(Z=Cp\) as before.
+
+The weights also explain why an odd coefficient is useful here.
+For the quartic collision the normalized residue weight is
+\begin{equation}
+ q_x=\frac14,\qquad q_{y_j}=\frac12,\qquad
+ q_\Omega=\frac14+\frac32-1=\frac34 .
+ \label{GE-IX-B-4-quarticweights}
+\end{equation}
+Dividing polynomial weights by \(q_\Omega\) gives \([x]=[a]=1/3\).
+The coefficient of \(x\) has weight \(3/4\), whereas the constant
+coefficient has weight one. Consequently
+\begin{equation}
+ [m]=1,\qquad [a^2]=\frac23,\qquad [a^4]=\frac43,
+ \qquad [p_j]=[a^3]=1 .
+ \label{GE-IX-B-4-quarticdimensions}
+\end{equation}
+The dimension-one deformation will change the null central charge.
+We can measure its coefficient without evaluating either outer
+elliptic integral separately.
+
+Choose the analytic square root outside the two outer cuts by
+\(\sqrt{P_m(x)}\sim ix^2\) at infinity. Its expansion is
+\begin{equation}
+ \sqrt{P_m(x)}
+ =ix^2\sqrt{1-\frac{10a^2}{x^2}+\frac{m}{x^3}
+                      +\frac{9a^4}{x^4}}
+ =i\left(x^2-5a^2+\frac{m}{2x}+O(x^{-2})\right).
+ \label{GE-IX-B-4-quarticinfinity}
+\end{equation}
+Only the \(1/x\) coefficient contributes to a large counterclockwise
+contour \(\mathcal C\) enclosing both cuts:
+\begin{equation}
+ \oint_{\mathcal C}\sqrt{P_m(x)}\,dx
+ =2\pi i\,\frac{im}{2}=-\pi m .
+ \label{GE-IX-B-4-quarticcontour}
+\end{equation}
+On the upper lip of the right cut this branch is the negative real
+square root. On the upper lip of the left cut it is positive. The
+lower lips have the opposite signs. Shrinking the counterclockwise
+contour, whose upper portions run towards decreasing \(x\), therefore
+gives
+\begin{equation}
+ \oint_{\mathcal C}\sqrt{P_m}\,dx
+ =2\left(\int_{r_3}^{r_4}\sqrt{P_m}\,dx
+            -\int_{r_1}^{r_2}\sqrt{P_m}\,dx\right)
+ =\frac{A_R-A_L}{\pi} .
+ \label{GE-IX-B-4-quarticcutsign}
+\end{equation}
+Combining the two evaluations fixes the sign as well as the magnitude:
+\begin{equation}
+ p_\rho=\pi^2m,\qquad Z_\rho=C\pi^2m .
+ \label{GE-IX-B-4-quarticnullperiod}
+\end{equation}
+Thus the pairing radical has a nontrivial central-charge function.
+Its vanishing at \(m=0\) reflects the even polynomial, while its
+first derivative measures the odd perturbation.
+
+There is a useful local check of this contour argument. Differentiating
+the two outer periods at \(m=0\), the moving endpoints contribute
+nothing because their square roots vanish. Reflection of the left
+interval then yields
+\begin{equation}
+ \left.\frac{d(A_L-A_R)}{dm}\right|_{m=0}
+ =2\pi\int_a^{3a}\frac{x\,dx}
+ {\sqrt{(x^2-a^2)(9a^2-x^2)}} .
+ \label{GE-IX-B-4-quarticderivative}
+\end{equation}
+Put \(v=x^2=5a^2-4a^2\cos\theta\), with
+\(0\leq\theta\leq\pi\). The two factors under the square root
+and the Jacobian give
+\begin{equation}
+ \sqrt{(v-a^2)(9a^2-v)}=4a^2\sin\theta,\qquad
+ x\,dx=\frac{dv}{2}=2a^2\sin\theta\,d\theta .
+ \label{GE-IX-B-4-quarticjacobian}
+\end{equation}
+The derivative is \(2\pi\int_0^\pi d\theta/2=\pi^2\), in agreement
+with \eqref{GE-IX-B-4-quarticnullperiod}. This also distinguishes the
+sign convention for \(\rho\) from the equally primitive generator
+\(-\rho\). The local null direction and its dimension-one parameter
+are the charge data needed below. They do not determine a global
+flavor group. We next ask which positive combinations of the three
+cycles are occupied by particles.
+
+\section{Two maps and six indecomposable charges}
+\label{GE-IX-B-4-s-twomaps}
+How can we test all positive charges without imposing an arbitrary
+upper bound on their coefficients? The cubic needed the rank of one
+map. With three nodes there are two maps, and the overlap of their
+images becomes a new invariant. It will supply a complete decomposition
+of every representation into six elementary possibilities.
+
+We first specify the physical input that allows a representation
+calculation. For this local quadratic suspension with four collinear
+roots, use the adjacent-interval result: there are three light
+hypermultiplets, carried by the adjacent matching spheres. Under the
+same local decoupling and wrapped-D3 dictionary as in the cubic,
+these three charges form the positive elementary hypermultiplet basis
+in the half-plane \(H\) of \eqref{GE-IX-B-4-H}. Their periods are
+\((A_L,iB,A_R)\). This is a supplied physical identification of this
+real-root sector, before the binding calculation. It supplies the
+positive basis needed for the applicable BPS quiver quantum mechanics.
+
+Write \(z_j=Z_{\delta_j}\), and continue the convention \(B=-J_3\).
+The positive entries \(B_{21}=B_{23}=1\) give the representation maps
+\begin{equation}
+ f:V_1\longrightarrow V_2,\qquad
+ g:V_3\longrightarrow V_2,\qquad W=0 .
+ \label{GE-IX-B-4-sinkmaps}
+\end{equation}
+These are map directions: both arrows end at node 2. In the book's
+matrix-arrow notation they denote \(X_{21}\) and \(X_{23}\),
+respectively. As in the cubic, explicitly specifying the maps avoids
+reversing a subobject test when using the alternative drawn-arrow
+convention. There is no directed cycle and hence no nonconstant
+holomorphic gauge-invariant potential in this reduced model. We use
+the same strict phase stability condition and the same interpretation
+of a stable point quotient as one hypermultiplet. The nodes here
+label particle charges, rather than four-dimensional gauge factors.
+
+For a representation with dimensions \((n_1,n_2,n_3)\), define
+\begin{equation}
+ U=\operatorname{im}f,\qquad V=\operatorname{im}g,\qquad
+ r_1=\dim U,\quad r_3=\dim V,\quad c=\dim(U\cap V).
+ \label{GE-IX-B-4-overlapdata}
+\end{equation}
+To split the representation, first choose a basis of \(U\cap V\).
+Extend it to bases of \(U\) and \(V\), then extend their union to a
+basis of \(V_2\). Denote the added target subspaces by
+\(U_0,V_0,T_0\). The target has the direct decomposition
+\begin{equation}
+ \begin{split}
+ V_2&=(U\cap V)\oplus U_0\oplus V_0\oplus T_0,\\
+ (\dim U_0,\dim V_0,\dim T_0)
+ &=(r_1-c,r_3-c,n_2-r_1-r_3+c).
+ \end{split}
+ \label{GE-IX-B-4-targetsplit}
+\end{equation}
+Lift the chosen bases of \(U\) and \(V\) to \(V_1\) and \(V_3\),
+respectively, and append bases of \(\ker f\) and \(\ker g\).
+In these bases each image basis vector is reached by an identity
+map from its chosen lift. The resulting blocks are the six
+representations
+\begin{equation}
+ \begin{array}{c|cccccc}
+ R&S_1&S_2&S_3&E_{12}&E_{23}&E_{123}\\ \hline
+ \dim R&(1,0,0)&(0,1,0)&(0,0,1)&(1,1,0)&(0,1,1)&(1,1,1)
+ \end{array}
+ \label{GE-IX-B-4-sixintervals}
+\end{equation}
+For \(E_{12}\) or \(E_{23}\) the one supported map is the identity.
+For \(E_{123}\) both source lines map identically onto the same
+central line. The common image is the essential feature of this
+last block. In particular,
+\begin{equation}
+ E_{123}=(\mathbb C\xrightarrow{1}\mathbb C
+                      \xleftarrow{1}\mathbb C),\qquad
+ \dim(E_{12}\oplus E_{23})=(1,2,1)\ne(1,1,1).
+ \label{GE-IX-B-4-tripleblock}
+\end{equation}
+Thus adding the two edge blocks does not replace the triple block.
+Every nonzero map in the latter ties its source to the same target,
+so no nontrivial direct decomposition can split its support.
+The same argument shows that the two edge blocks are indecomposable;
+the simples are indecomposable by definition.
+
+The numbers of these blocks follow directly from the basis construction:
+\begin{equation}
+ \begin{split}
+ R\simeq{}&S_1^{\oplus(n_1-r_1)}
+ \oplus S_2^{\oplus(n_2-r_1-r_3+c)}
+ \oplus S_3^{\oplus(n_3-r_3)}\\
+ &\oplus E_{12}^{\oplus(r_1-c)}
+ \oplus E_{23}^{\oplus(r_3-c)}
+ \oplus E_{123}^{\oplus c} .
+ \end{split}
+ \label{GE-IX-B-4-sinkdecomposition}
+\end{equation}
+All multiplicities are nonnegative: the first and third are kernel
+dimensions, the second is the unused target dimension, and the last
+three count the two separate image complements and their intersection.
+The construction applies to every pair of finite-dimensional maps.
+It therefore establishes the full list of indecomposables, rather
+than testing a finite set of dimension vectors.
+
+For a concrete larger example take \(V_1=\mathbb C^3\) and
+\(V_2=V_3=\mathbb C^4\), with the matrices
+\begin{equation}
+ f=\begin{pmatrix}1&0&0\\0&1&0\\0&0&0\\0&0&0\end{pmatrix},\qquad
+ g=\begin{pmatrix}0&0&0&0\\1&0&0&0\\0&1&0&0\\0&0&0&0\end{pmatrix}.
+ \label{GE-IX-B-4-largepair}
+\end{equation}
+Their images are \(\langle e_1,e_2\rangle\) and
+\(\langle e_2,e_3\rangle\), so \((r_1,r_3,c)=(2,2,1)\).
+The first source's third vector and the second source's last two
+vectors supply kernels. In the target, \(e_2\) supplies the common
+image, \(e_1,e_3\) the separate images, and \(e_4\) the unused line.
+Thus
+\begin{equation}
+ R\simeq S_1\oplus S_2\oplus S_3^{\oplus2}
+               \oplus E_{12}\oplus E_{23}\oplus E_{123}.
+ \label{GE-IX-B-4-largesplit}
+\end{equation}
+Adding its dimension vectors gives \((3,4,4)\), as required.
+This is the two-map counterpart of the rectangular single-map example.
+
+Individual map ranks do not determine this answer. Keeping the same
+source and target dimensions, replace only \(g\) by
+\begin{equation}
+ g_0=\begin{pmatrix}0&0&0&0\\0&0&0&0\\1&0&0&0\\0&1&0&0\end{pmatrix}.
+ \label{GE-IX-B-4-disjointimages}
+\end{equation}
+Now \(\operatorname{im}g_0=\langle e_3,e_4\rangle\), still of
+rank two, but \(c=0\). The decomposition becomes
+\begin{equation}
+ R_0\simeq S_1\oplus S_3^{\oplus2}
+                   \oplus E_{12}^{\oplus2}\oplus E_{23}^{\oplus2}.
+ \label{GE-IX-B-4-disjointsplit}
+\end{equation}
+The triple and unused-target blocks have disappeared. The source
+kernels have not changed. This example isolates exactly what the
+image intersection adds to the information carried by two ranks.
+
+Finally, a strictly stable object must occur among the six blocks.
+For if \(R=R'\oplus R''\) is nontrivial, the total central charge
+has phase between those of its two summands in a common open
+half-plane. One summand has phase at least that of \(R\), and is
+a proper subobject. This contradicts strict stability, including
+when the phases coincide. For each thin block with both maps nonzero,
+independent changes of basis at the nodes set those maps to one.
+The corresponding isomorphism class is a point. The remaining problem
+is to decide when each of these points passes all its subobject tests.
+
+\section{Which interval representations bind?}
+\label{GE-IX-B-4-s-intervalstability}
+Can two edge bound states exist while their three-node extension is
+unstable? The answer depends on more than comparing the sink with
+the total charge. The triple has edge subobjects as well, and one of
+these can destabilize it even after the simple sink passes.
+
+The maps in \eqref{GE-IX-B-4-sinkmaps} determine which subspaces
+are allowed. Since each supported space in a thin interval is a line,
+a subobject either retains or removes it. Retaining source 1 or 3
+requires retaining its image at node 2. Thus the two edge objects
+have the sole proper nonzero subobject \(S_2\). The triple has
+exactly
+\begin{equation}
+ \operatorname{Sub}_{\ne0,\ne R}(E_{123})
+       =\{S_2,E_{12},E_{23}\}.
+ \label{GE-IX-B-4-triplesubobjects}
+\end{equation}
+For example, support \((1,0,1)\) is not a subobject: both nonzero
+maps would leave it. Figure~\ref{GE-IX-B-4-fig-tripletest} displays
+these three possible proper supports. A representation containing
+both sources can only omit the central line by turning off maps;
+that would be a different, decomposable representation.
+
+\begin{figure}[htbp]
+ \centering
+ \input{chapter-XII.4/figures/triple_subobjects.tex}
+ \caption{All proper nonzero subobjects of the triple identity
+ representation. Filled nodes are retained lines and faded nodes are
+ zero subspaces. Each retained source forces the central target to be
+ retained. The corresponding subobject charges are \(z_2\),
+ \(z_1+z_2\), and \(z_2+z_3\). Testing only the first omits two
+ possible decays. Arrows here show the actual representation maps.}
+ \label{GE-IX-B-4-fig-tripletest}
+\end{figure}
+
+Keep all node charges in one open half-plane, so their positive sums
+have an unambiguous continuous phase. Write
+\(D(v,w)=\operatorname{Im}(\overline v w)\). The two edge stability
+conditions are
+\begin{equation}
+ E_{12}\text{ stable}\ \Longleftrightarrow\ D(z_2,z_1)>0,
+ \qquad
+ E_{23}\text{ stable}\ \Longleftrightarrow\ D(z_2,z_3)>0.
+ \label{GE-IX-B-4-edgestability}
+\end{equation}
+For the triple, put \(z_T=z_1+z_2+z_3\). Its complete test is
+\begin{equation}
+ \begin{split}
+ D(z_2,z_T)&>0,\\
+ D(z_1+z_2,z_T)&>0,\\
+ D(z_2+z_3,z_T)&>0 .
+ \end{split}
+ \label{GE-IX-B-4-triplestability}
+\end{equation}
+Each inequality compares the total phase with one actual subobject
+in \eqref{GE-IX-B-4-triplesubobjects}. The simple objects always pass,
+as they have no proper nonzero subobject. Together with the complete
+decomposition, these tests determine every strictly stable charge.
+
+First apply them to the actual quartic periods. Remove only the
+common phase of \(C\), and denote the positive calibrated magnitudes
+again by \(A_L,B,A_R\). The node charges then have the form
+\begin{equation}
+ (z_1,z_2,z_3)=(A_L,iB,A_R),\qquad A_L,B,A_R>0 .
+ \label{GE-IX-B-4-physicalquarticcharges}
+\end{equation}
+For each edge the sink is at the higher phase:
+\begin{equation}
+ D(iB,A_L)=-BA_L<0,\qquad
+ D(iB,A_R)=-BA_R<0 .
+ \label{GE-IX-B-4-physicaledges}
+\end{equation}
+For the triple, even its first test already fails,
+\begin{equation}
+ D(iB,A_L+iB+A_R)=-B(A_L+A_R)<0 .
+ \label{GE-IX-B-4-physicaltriple}
+\end{equation}
+Only \(S_1,S_2,S_3\) are strictly stable. Under the stated local
+D3 and quiver premises, these three point quotients give the three
+light hypermultiplets of the real-root chamber. The classification
+has recovered the supplied geometric result by checking all positive
+representations. Varying \(m\) within the controlled real-root region
+changes the magnitudes and \(Z_\rho\), but leaves these strict signs
+unchanged.
+
+There is no contradiction between the vanishing of \(Z_\rho\) at
+\(m=0\) and the absence of an extra massless hypermultiplet here.
+The particle cone in this half-plane is
+\(\mathbb Z_{\geq0}\delta_1+\mathbb Z_{\geq0}\delta_2+
+\mathbb Z_{\geq0}\delta_3\). For a null charge to lie in that cone,
+\begin{equation}
+ k\rho=(k,0,-k)\in\mathbb Z_{\geq0}^3
+ \quad\Longrightarrow\quad k\geq0,\ -k\geq0
+ \quad\Longrightarrow\quad k=0 .
+ \label{GE-IX-B-4-radicalcone}
+\end{equation}
+The null direction is a legitimate charge direction whose period is
+measured by \(m\); no nonzero pure null charge is a particle in this
+chamber. A central charge that vanishes on an unoccupied lattice site
+does not create a BPS state.
+
+To see the extra binding information in the same category, we now
+vary an explicitly assigned central charge, without identifying it
+with a point of the quartic geometric family. Set
+\begin{equation}
+ (z_1,z_2,z_3)=(i,1,u+i),\qquad -2\leq u\leq0,
+ \qquad H_*:\ -\frac{\pi}{8}<\arg z<\frac{7\pi}{8} .
+ \label{GE-IX-B-4-abstractline}
+\end{equation}
+The node rays lie strictly inside \(H_*\) throughout this interval;
+so do their positive sums. The edges are stable everywhere because
+\begin{equation}
+ D(1,i)=1,\qquad D(1,u+i)=1 .
+ \label{GE-IX-B-4-abstractedges}
+\end{equation}
+For the triple \(z_T=1+u+2i\), its three tests reduce to
+\begin{equation}
+ D(1,z_T)=2,\qquad D(1+i,z_T)=1-u,\qquad
+ D(1+u+i,z_T)=1+u .
+ \label{GE-IX-B-4-abstractdeterminants}
+\end{equation}
+The sink and the first edge subobject pass throughout the interval.
+The second edge subobject changes the result at \(u=-1\).
+Consequently the strict stable supports at its two ends are
+\begin{equation}
+ \begin{split}
+ \mathcal S_{u=0}
+   &=\{S_1,S_2,S_3,E_{12},E_{23},E_{123}\},\\
+ \mathcal S_{u=-2}
+   &=\{S_1,S_2,S_3,E_{12},E_{23}\} .
+ \end{split}
+ \label{GE-IX-B-4-abstractsupports}
+\end{equation}
+All listed stable quotients are points. This is a six-versus-five
+comparison of strict stable representations for assigned central
+charges in the same category of representations. The physical real-root chamber was instead
+computed from its own periods and has three simples.
+
+The lost triple can be diagnosed without an overall phase plot.
+At \(u=-2\), the total charge is \(-1+2i\). The subobject
+\(E_{23}\) has charge \(-1+i\), and lies above it in phase, since
+\begin{equation}
+ D(z_2,z_T)=2>0,\qquad
+ D(z_2+z_3,z_T)=D(-1+i,-1+2i)=-1<0 .
+ \label{GE-IX-B-4-missedsubobject}
+\end{equation}
+Testing just the sink would give the wrong stability answer. The
+new obstruction is a composite subobject already bound along the
+second edge, rather than an elementary node. It is precisely the
+kind of decay channel that appears once a third cycle is retained.
+
+At \(u=-1\), the same subobject and its quotient align. The
+representation maps give an exact sequence
+\begin{equation}
+ 0\longrightarrow E_{23}\longrightarrow E_{123}
+       \longrightarrow S_1\longrightarrow0,
+ \qquad (z_{23},z_1,z_T)=(i,i,2i) .
+ \label{GE-IX-B-4-tripleexactsequence}
+\end{equation}
+The quotient removes the central and third-node lines, leaving the
+first source line. The extension is nonsplit, since its map from
+that source into the central line is nonzero. At alignment it is
+semistable but fails the strict inequality for \(E_{23}\). Its
+charge lies at threshold,
+\begin{equation}
+ |z_T|=|z_{23}|+|z_1|=2 .
+ \label{GE-IX-B-4-triplethreshold}
+\end{equation}
+On the six-state side \(-1<u\leq0\), the two factor rays separate
+and \(|z_T|<|z_{23}|+|z_1|\); all three subobject inequalities hold.
+On the other side the extension remains a representation, but its
+\(E_{23}\) subobject violates strict stability. These calculations
+locate a wall in the specified space of stability conditions. A
+physical wall in the quartic coefficient space would additionally
+require computing its period map and transporting the positive heart.
+The actual real-root calculation and the assigned-ray comparison
+have supplied different parts of that problem: geometric periods in
+one physical chamber, and a complete test of binding for every object
+in the selected representation category.
+
+\section{Exercises}
+\label{GE-IX-B-4-s-exercises}
+Use column coordinates for the charges. In the computational
+parts, matrices are given by rows and a set of charges can be listed
+in any order. The written explanations are a separate part of
+each exercise.
+
+\begin{enumerate}
+\item \textbf{Reorient a cycle without moving a ray.}
+Keep the physical half-plane \(H\) and the positive loops fixed.
+Change the coordinate basis to \((-L,R)\). Compute the raw
+intersection matrix, the active matrix of the original positive
+\(L\) loop in the new basis, and the coordinate vectors of the two
+physical particles in \(H\). Explain why this exercise does not
+select the same particles as the half-plane rotation.
+
+\item \textbf{Exchange distinguished paths.}
+Take the first new path to be the old \(R\) path transported by the
+positive \(L\) meridian, and take the second new path to be the old
+\(L\) path. Give the new basis columns and both new positive
+monodromy matrices in the \emph{old} coordinates. Give the
+coordinates of the old \(R\) in the \emph{new} basis. Compare
+the product to the original based word. Explain why having both
+new period rays in \(H\) does not make this a positive BPS basis.
+
+\item \textbf{Find a primitive null charge.}
+For \(P(x)=-(x^2-a^2)(x^2-9a^2)\), use the three adjacent intervals
+oriented with increasing \(x\), followed by the outward
+two-sphere. Compute the rank of their raw intersection form and
+give a primitive generator of its integral radical. Obtain the
+two off-diagonal signs by writing the oriented tangent frames at
+the common caps. What does the resulting vector say about the
+pairing, and what does it leave undetermined about the spectrum?
+
+\item \textbf{Separate stability from the skew form.}
+For the single map \(V_R\to V_L\), find the complete strict stable
+charge support for the three assignments
+\((Z_L,Z_R)=(i,1),(1,i),(1,2)\) in the open half-plane
+\(-\pi/4<\arg Z<3\pi/4\). In dimension \((1,1)\), list the
+nonzero proper subobjects separately for the zero and nonzero
+maps. Explain why equality of phases does not count as strict
+stability, and why keeping the same intersection matrix does not
+make the three supports equal.
+\item \textbf{Transfer the construction to unequal intervals.}
+Use the real level \(t=a^3\) and the roots in
+\eqref{GE-IX-B-4-unequalperiods}. Explain which two roots collapse
+as the level approaches each critical value. Use
+\eqref{GE-IX-B-4-fixedintegral} to compare the two period magnitudes,
+and determine their phase order without a numerical phase fit.
+Would a change of their positive magnitudes alone stabilize the
+nonzero identity block? Explain why this exercise does not locate a
+wall in the complex parameter plane.
+
+\item \textbf{Find a destabilizing subrepresentation before taking a quotient.}
+Reduce the map \eqref{GE-IX-B-4-rectangularmap} to rank normal form
+with the explicit source basis in \eqref{GE-IX-B-4-rectangularsplit}.
+At each assignment \((i,1)\) and \((1,i)\), exhibit a proper
+subrepresentation that violates strict stability. Explain why a point
+quotient for each identity block does not make the direct sum stable.
+These two transfer exercises are written practice; their explanations
+are assessed separately from the four numerical submissions above.
+
+\item \textbf{Measure an odd deformation by a null period.}
+For the quartic family \eqref{GE-IX-B-4-quarticfamily}, reverse the
+orientation of the null generator to \(-\rho\). Recompute its period
+from the signed cut contour, and verify its first derivative by the
+substitution in \eqref{GE-IX-B-4-quarticjacobian}. Explain why the
+zero period at \(m=0\) does not add a particle to this positive cone.
+
+\item \textbf{Retain every composite subobject.}
+For the maps \eqref{GE-IX-B-4-largepair}, identify explicit source
+lifts for the common image line and for each separate image. Recover
+\eqref{GE-IX-B-4-largesplit}, then repeat for \(g_0\). For the thin
+triple at \(u=-2\) in \eqref{GE-IX-B-4-abstractline}, compute all
+three subobject determinants. Which would be omitted by checking only
+the simple sink? These two quartic exercises are written extensions;
+the original four numerical submission contracts are unchanged.
+
+\end{enumerate}
+
+\section*{Status and sources}
+\small
+\noindent\textcolor{RoyalBlue}{\S\ref{GE-IX-B-4-s-matching}.}
+The critical values, matching spheres and middle homology in
+\eqref{GE-IX-B-4-family}--\eqref{GE-IX-B-4-basis} are \ec{MATH}. The distinguished basis and morsification are imported
+from \textcite[arXiv v1, \S2.5, eqs.~(2.30)--(2.35)]{XieYau151001324};
+the interval construction uses
+\textcite[arXiv v2, \S4, pp.~8--9]{ShapereVafa9910182}. The
+coefficient dimensions use the local residue scaling of the preceding
+chapter. The root motion and square-root separation in
+\eqref{GE-IX-B-4-rootmotion}--\eqref{GE-IX-B-4-rootseparation} are
+algebraic consequences of the same family, and
+\eqref{GE-IX-B-4-suspension} explains the cap construction.
+The source's linear coefficient is the dimension-\(4/5\)
+coupling in these conventions.
+
+\smallskip
+\noindent\textcolor{RoyalBlue}{\S\ref{GE-IX-B-4-s-intersection}.}
+The raw compact signs and rank calculations in
+\eqref{GE-IX-B-4-J} and \eqref{GE-IX-B-4-radical} are \ec{MATH}; the chain basis follows
+\textcite[arXiv v2, \S4, pp.~8--9]{ShapereVafa9910182}. The
+local charge-pairing identification is \ec{GEO-E}, with
+\(B=-J\) in the declared oriented frame. See
+\textcite[arXiv v2, \S3.2, p.~20]{AlimEtAl11094941} on the
+charge pairing and signed shared endpoints. No statement about
+a flavor group or an absolute line lattice follows.
+
+\smallskip
+\noindent\textcolor{RoyalBlue}{\S\ref{GE-IX-B-4-s-periods}.}
+The residue integral and beta evaluation
+\eqref{GE-IX-B-4-residue}--\eqref{GE-IX-B-4-A} are \ec{MATH}.
+\textcite[arXiv v2, \S4, eqs.~(4.2)--(4.4)]{ShapereVafa9910182}
+uses the reduced integral with a common normalization absorbed.
+The isolation of the local sector is \ec{DEC}; the common
+conversion and compact charge assignment in \eqref{GE-IX-B-4-Z}
+are \ec{GEO-E}. The period formula is additive on the
+charge lattice \parencite[arXiv v1, \S2.5, eqs.~(2.38)--(2.39)]{XieYau151001324}.
+Its evaluation does not assert a representative or a stable state.
+The scaled integrals and unequal real-root input in
+\eqref{GE-IX-B-4-scaledperiods}--\eqref{GE-IX-B-4-fixedintegral}
+are further residue-period evaluations in the same family.
+
+\smallskip
+\noindent\textcolor{RoyalBlue}{\S\ref{GE-IX-B-4-s-monodromies}.}
+The Picard--Lefschetz and weighted monodromy formulas are from
+\textcite[arXiv v1, \S2.5, eqs.~(2.28)--(2.34)]{XieYau151001324}.
+The action on active columns, based product, nodal logarithms
+and compact one-node check are \ec{MATH}.
+The matrix labels printed in the source's eq.~(2.40) cannot be
+read as active columns with the stated pairing in eq.~(2.28)
+without specifying the action convention. The signs here are
+fixed independently by \eqref{GE-IX-B-4-left-log} and
+\eqref{GE-IX-B-4-right-log}.
+
+\smallskip
+\noindent\textcolor{RoyalBlue}{\S\ref{GE-IX-B-4-s-stability}.}
+The positive hypermultiplet basis at the real-root point is
+\ec{GEO-E}, using
+\textcite[arXiv v2, \S5.1, pp.~16--18]{ShapereVafa9910182}.
+Quiver applicability and the point-to-hypermultiplet interpretation
+are \ec{GEO-E}. The arrow-to-map rule, quotient
+and strict phase condition follow
+\textcite[arXiv v2, \S\S2.2--2.4, eqs.~(2.2)--(2.7)]{AlimEtAl11094941}.
+The rank classification and phase test
+\eqref{GE-IX-B-4-splitting}--\eqref{GE-IX-B-4-det-stability}
+are \ec{MATH}. For the direction of the phase comparison
+use the explicit target-supported subobject in
+\textcite[arXiv v2, \S4.2, p.~36]{AlimEtAl11094941} rather than
+the shorthand comparison in its \S4.1. The exact phase tests
+outside the marked point are mathematical comparisons. The rectangular
+map reduction, arbitrary positive magnitudes and threshold equations
+are explicit consequences of the representation and stability calculations. The real-interval sign in
+\eqref{GE-IX-B-4-realstripstability} uses the same isolation, compact charge and local BPS premises;
+it does not identify a new geometric chamber.
+
+\smallskip
+\noindent\textcolor{RoyalBlue}{\S\ref{GE-IX-B-4-s-moves}.}
+The path exchange and basis transformations are \ec{MATH};
+see \textcite[arXiv v1, \S2.5, eqs.~(2.36)--(2.37)]{XieYau151001324}.
+The mutation after rotation is \ec{GEO-E}, under the same
+local quiver hypotheses, with the clockwise convention of
+\textcite[arXiv v2, \S2.5, eqs.~(2.8)--(2.11)]{AlimEtAl11094941}.
+No general singularity-to-quiver identification or wall-crossing
+formula is used here.
+\smallskip
+\noindent\textcolor{RoyalBlue}{\S\ref{GE-IX-B-4-s-quarticperiod}.}
+The quartic continuation uses the same matching-cycle basis \ec{MATH}. Equations
+\eqref{GE-IX-B-4-quarticperiods}--\eqref{GE-IX-B-4-quarticjacobian}
+compute the actual real-root periods, their signed null combination and
+the dimension-one coefficient. The root and sheet restrictions are local.
+The null central charge does not specify a global flavor group or line lattice.
+
+\smallskip
+\noindent\textcolor{RoyalBlue}{\S\ref{GE-IX-B-4-s-twomaps}.}
+The adjacent real-root three-hyper basis is \ec{GEO-E}, from
+\textcite[arXiv v2, \S4 and \S5.1, especially p.~18]{ShapereVafa9910182}.
+It is used under the local-isolation \ec{DEC} and common compact D3
+charge/period premises. The scoped three-node quiver quantum mechanics
+is \ec{GEO-E}; its positive-basis, map, potential, stability and
+point-quotient rules use
+\textcite[arXiv v2, \S\S2.2--2.4]{AlimEtAl11094941}.
+The ADE identification in its \S4.1, p.~34, is consistent with this
+case; no arbitrary assigned-ray realization theorem is imported.
+The image/kernel splitting and explicit rectangular examples are
+\ec{MATH}.
+
+\smallskip
+\noindent\textcolor{RoyalBlue}{\S\ref{GE-IX-B-4-s-intervalstability}.}
+The complete subobject tests and assigned-ray six/five comparison are
+\ec{MATH}. The physical three-simple interpretation retains
+the adjacent real-root hypermultiplet basis and its quiver stability prescription; the comparison along \eqref{GE-IX-B-4-abstractline}
+is in the fixed representation category, with no quartic coefficient
+point computed for those assignments. The radical-cone exclusion is
+\ec{MATH}. The calculation is local;
+no global spectrum or flavor-group conclusion follows.
+\normalsize
+\printbibliography[heading=subbibliography,title={References}]

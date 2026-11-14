@@ -1,0 +1,10 @@
+\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \offset/\count/\pair in {0/3/{(0,1)},3.8/2/{(0,0)},7.6/1/{(0,-1)}}{
+\begin{scope}[xshift=\offset cm]
+\draw[thick](0,0)--(-.8,.8) (0,0)--(.8,.8) (0,0)--(0,-1);
+\fill[RoyalBlue](-.8,.8) circle(3pt);
+\ifnum\count>1\fill[RoyalBlue](.8,.8) circle(3pt);\else\draw[thick](.8,.8) circle(3pt);\fi
+\ifnum\count>2\fill[RoyalBlue](0,-1) circle(3pt);\else\draw[thick](0,-1) circle(3pt);\fi
+\node[below] at(0,-1.3){$\pair$};
+\end{scope}}
+\end{tikzpicture}

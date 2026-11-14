@@ -1,0 +1,655 @@
+\chapter{Non-Higgsable clusters and gauge tuning}
+\label{ch:XB4}
+
+\section{Sections restricted to a negative curve}
+\label{sec:XB4-sections}
+
+How can a seven-brane gauge sector be compulsory when the coefficients of the elliptic equation are still free? The freedom to choose a polynomial in one coordinate patch can overstate the freedom to choose a section on the base. Along a negative curve the leading coefficient can have negative degree. It must then vanish, so the fiber degenerates on the whole curve. We will first compute this restriction and then lift the coefficients on a ruled surface. After that we can ask two separate questions: which components can be labeled consistently along the curve, and whether the proposed tuning creates points at which the original base must be changed. We use the local fiber dictionary of IV.8, the two-curve construction of B.1, and the anomaly conventions of B.3.
+
+Let \(B\) be a smooth complex surface and \(L=\mathcal O_B(-K_B)\) the anticanonical line bundle. We use the short Weierstrass equation and the following discriminant convention:
+\begin{equation}
+ y^2=x^3+fx+g,\qquad f\in H^0(B,L^4),\quad g\in H^0(B,L^6),
+ \qquad \Delta=4f^3+27g^2 .
+ \label{eq:XB4-weierstrass}
+\end{equation}
+The elliptic discriminant is \(-16\Delta\); the discriminant of the monic polynomial \(X^3+fX+g\) is \(-\Delta\). We distinguish two orders. The order along \(C\) counts the power of a local normal equation \(z=0\) at the generic point. At a closed point \(p\) in coordinates \(z,w\) centered at \(p\), the order is the smallest total degree in the two variables. In particular, a unit along the generic curve can still vanish at \(p\).
+\begin{equation}
+ \nu_C(z^a h)=a\quad(h|_C\not\equiv0),\qquad
+ \nu_p\!\left(\sum h_{ij}z^iw^j\right)=\min_{h_{ij}\ne0}(i+j).
+ \label{eq:XB4-orders}
+\end{equation}
+
+Suppose \(C\simeq\mathbb P^1\) and \(C^2=-n\). Adjunction gives
+\begin{equation}
+ (K_B+C)\cdot C=-2,\qquad K_B\cdot C=n-2 .
+ \label{eq:XB4-adjunction}
+\end{equation}
+For a section of \(-kK_B\) divisible by \(z^a\), dividing in a local frame leaves a section of \(-kK_B-aC\). Restrict that section to \(C\). If the restriction vanishes, it has another factor \(z\). Globally this is the kernel statement in
+\begin{equation}
+ 0\longrightarrow\mathcal O_B(-kK_B-(a+1)C)
+ \longrightarrow\mathcal O_B(-kK_B-aC)
+ \longrightarrow\mathcal O_C(-kK_B-aC)\longrightarrow0 .
+ \label{eq:XB4-sequence}
+\end{equation}
+The line on the right has degree
+\begin{equation}
+ d_{k,a}=(-kK_B-aC)\cdot C=k(2-n)+na .
+ \label{eq:XB4-degree}
+\end{equation}
+A negative degree line on \(\mathbb P^1\) has no nonzero section: the zero divisor of such a section would have negative degree. Hence the first candidate for a nonzero residue is
+\begin{equation}
+ a\ \ge\ \max\{0,\lceil k(n-2)/n\rceil\}\qquad(n>0).
+ \label{eq:XB4-ceiling}
+\end{equation}
+In divisor language, the residual effective divisor with \(C\) removed has nonnegative intersection with \(C\). The two arguments give the same bound. Nonnegative degree by itself does not make the restriction map on global sections surjective. Also, the bound for \(k=12\) concerns a section of that class; a Weierstrass discriminant is constrained by~\eqref{eq:XB4-weierstrass}.
+
+For actual lifts use the ruled surface \(\mathbb F_n\). The section \(S\) has square \(-n\); a ruling fiber \(F_{\rm b}\) has square zero and meets \(S\) once. Adjunction on these two rational curves fixes the canonical class. Write \([U:V]\) for the base of the ruling and \(Z,W\) for homogeneous fiber coordinates:
+\begin{align}
+ K_B&=-2S-(n+2)F_{\rm b},\\
+ [U]=[V]&=F_{\rm b},\qquad [Z]=S,\qquad [W]=S+nF_{\rm b},\\
+ S&=\{Z=0\}.
+ \label{eq:XB4-cox}
+\end{align}
+The two Cox scalings encode these classes. For a homogeneous polynomial \(p_a(U,V)\) of degree \(d_{k,a}\), its lift and its class are
+\begin{align}
+ \sigma_{k,a}&=Z^aW^{2k-a}p_a(U,V),\\
+ [\sigma_{k,a}]&=2kS+[n(2k-a)+d_{k,a}]F_{\rm b}
+                =-kK_B .
+ \label{eq:XB4-lift}
+\end{align}
+Here \(0\le a\le2k\). Conversely every monomial of class \(-kK_B\) has these exponents and that degree. For example, at \(n=2\) the term with \(a=0\) is \(W^{2k}\) times a constant. At \(n=3\) the \(a=1\) term of \(f\) would require degree \(-1\), while \(a=2\) permits every quadratic. At \(a=2\) the \(g\) residue has degree zero. Evaluating the ceiling for \(k=4,6,12\) gives
+\begin{equation}
+ \begin{array}{c|ccc}
+ n &2&3&12\\ \hline
+ (a_4,a_6,a_{12}) & (0,0,0)&(2,2,4)&(4,5,10)
+ \end{array}
+ \label{eq:XB4-bounds}
+\end{equation}
+These lifts explain why it is meaningful to ask whether the first possible residue actually survives.
+
+\begin{figure}[tbp]
+\centering\input{chapter-XV.4/figures/charts.tex}
+\caption{Two frames near the negative section \(S\). The normal coordinate vanishes along \(S\). The ruling coordinates overlap away from \(0,\infty\); the coefficient frames on \(S\) differ by \(v^{d_{k,a}}\). The point \(V=0\) is visible at \(v=0\) in the right frame.}
+\label{fig:XB4-charts}
+\end{figure}
+
+The same lift also tells us how to compute at infinity. In the frame \(V=W=1\) write \(z=Z/W,w=U/V\), understood as the normalized affine coordinates. In the frame \(U=W=1\) write \(\zeta,v\). On the overlap the base scaling takes \((U,V)=(w,1)\) to \((1,v)\). It rescales \(W\) by \(v^n\); restoring \(W=1\) gives \(\zeta=v^{-n}z\). Thus, in the two frames,
+\begin{align}
+ &w=v^{-1},\qquad z=v^n\zeta,\\
+ &\sigma^{(U)}_k(\zeta,v)=v^{k(2-n)}\sigma^{(V)}_k(v^n\zeta,v^{-1}),\\
+ &p_a^{(U)}(v)=v^{d_{k,a}}p_a^{(V)}(v^{-1}).
+ \label{eq:XB4-infinity}
+\end{align}
+The last identity follows term by term from~\eqref{eq:XB4-lift}; it removes the apparent pole of every allowed polynomial. For example on \(\mathbb F_3\) the \(f_2\) lift with \(p_2=U^2\) becomes \(\zeta^2\) in the second chart. The choice \(p_2=V^2\) would become \(\zeta^2v^2\) there. Both have degree two on \(S\), but their doubled zeros lie in different charts. Figure~\ref{fig:XB4-charts} records the frame change used below. In particular the degree of a dehomogenized polynomial need not equal the total degree of its zero divisor on \(S\).
+
+There is a complementary chart check away from \(S\). The two scalings of the homogeneous coordinates, with parameters \(\alpha,\beta\), act as
+\begin{equation}
+ (U,V,Z,W)\ \longmapsto\
+ (\beta U,\beta V,\alpha Z,\alpha\beta^n W).
+ \label{eq:XB4-scaling}
+\end{equation}
+They let us set \(Z=1\) away from \(S\), in addition to \(V=1\) or \(U=1\). In the \(V=1\) base frame, the change from \(W=1\) to \(Z=1\) rescales by \(\alpha=z^{-1}\). It sends \(z\) to the reciprocal coordinate \(q=W/Z\) and the section is multiplied by \(q^{2k}\):
+\begin{equation}
+ \sigma_k^{(V,Z)}(q,w)=q^{2k}\sigma_k^{(V,W)}(1/q,w)
+                    =\sum_a q^{2k-a}p_a(w,1).
+ \label{eq:XB4-fiberchange}
+\end{equation}
+Here the first equality holds on the overlap and the right side is regular at \(q=0\). In the \(U=1\) base frame one obtains the same sum with \(p_a(1,v)\). The limiting coefficient at \(q=0\) is therefore \(p_{2k}\) evaluated in the corresponding base frame. This gives an elementary way to test whether a model that works near \(S\) fails at the other section \(W=0\). We will see both outcomes.
+
+\section{A forced type-IV sector}
+\label{sec:XB4-forced}
+
+What actually survives at the first allowed order on the isolated negative section of \(\mathbb F_3\)? The degree computation gives \(f_2\in H^0(S,\mathcal O(2))\) and \(g_2\in H^0(S,\mathcal O)\). The latter can be a unit everywhere on \(S\), as realized by the exact model
+\begin{align}
+ f&=Z^2W^6U^2+Z^8(U^{20}+2V^{20}),&
+ g&=Z^2W^{10}.
+ \label{eq:XB4-forced-lift}
+\end{align}
+In the full coefficient space, \(g_2\ne0\) is a nonempty open condition because the displayed section realizes it. The generic orders are \((2,2,4)\) on the subopen with \(f_2\ne0\). More explicitly, if \(f=z^2\widehat f\), \(g=z^2\widehat g\), the discriminant residual is
+\begin{equation}
+ z^{-4}\Delta=4z^2\widehat f^{\,3}+27\widehat g^{\,2},\qquad
+ (z^{-4}\Delta)|_S=27g_2^2 .
+ \label{eq:XB4-resIV}
+\end{equation}
+The coefficient line of this last expression has degree \(d_{12,4}=0\). There is no collision with a residual discriminant along \(S\). At \(U=0\), by contrast, the leading coefficient of \(f\) has a double zero. In the \(V=W=1\) chart the first terms are \(z^2w^2, z^2, 27z^4\) for \(f,g,\Delta\). Therefore at the point
+\begin{equation}
+ (\nu_p(f),\nu_p(g),\nu_p(\Delta))=(4,2,4) .
+ \label{eq:XB4-fzero}
+\end{equation}
+The extra vanishing of \(f\) alone has no effect on the discriminant order.
+
+Now divide the fiber equation by \(z^2\) after setting \(x=zX,y=zY\). Its leading equation is
+\begin{equation}
+ Y^2=zX^3+z\widehat f X+\widehat g,\qquad Y^2|_{z=0}=g_2 .
+ \label{eq:XB4-IVcover}
+\end{equation}
+The component labels are the two roots over the field \(\mathbb C(S)\) of rational functions on \(S\). The residue lies in the square of the root line, \((-3K_B-S)|_S\); its degree is zero here. A change of frame rescales \(g_2\) by a square. In one global frame \(g_2\) is a nonzero complex constant and has a complex square root. The conclusion is unchanged if we replace \(1\) in~\eqref{eq:XB4-forced-lift} by \(2\): splitting is over \(\mathbb C(S)\), even when the constant is not a square over \(\mathbb Q\). The two roots remain distinct and can be labeled consistently. This transport of component labels along the curve is different from transverse elliptic monodromy on one-cycles.
+
+\begin{figure}[tbp]
+\centering\input{chapter-XV.4/figures/forced.tex}
+\caption{The forced IV section of~\eqref{eq:XB4-forced-lift}. The point \(U=0\) changes the order of \(f\), but the residual discriminant has no zero anywhere on \(S\). The separate horizontal lines indicate the two globally labeled sheets of the constant cover.}
+\label{fig:XB4-forced}
+\end{figure}
+
+It helps to compare the coefficient lines of the three leading terms. They have degrees \(2,0,0\) for \(f,g,\Delta\). Thus a nonzero \(f_2\) must have zeros, whereas \(g_2\) and the leading discriminant can be units. Indeed the order of \(f\) along \(S\) can be raised further by setting the entire \(f_2\) to zero:
+\begin{equation}
+ f_2=0,\quad g_2\ne0
+ \quad\Longrightarrow\quad
+ \nu_S(f)\ge3,\quad \nu_S(g)=2,\quad \nu_S(\Delta)=4 .
+ \label{eq:XB4-fcoefficientchange}
+\end{equation}
+The \(z^0\) equation of the cover in~\eqref{eq:XB4-IVcover} does not change. The forced degeneracy is a property of the available sections. It does not depend on restricting attention to the member with a particular \(f_2\).
+
+The local algebra dictionary assigns split IV to \(\mathfrak{su}(3)\) under the ordinary minimal F-theory hypotheses. The isolated-cluster matter rule gives no localized charged hypers on this \(S\): there are no residual intersections and the genus is zero. The pure gauge description applies to the specified sector. Neither statement determines the global form of the gauge group or all sectors of a compact model. A separate check on the displayed coefficients shows that no point away from \(S\) has orders \((4,6)\) or worse. This check will also be useful for the later ruled examples.
+
+On \(Z\ne0\) use \(q=W/Z\) in either normalized base frame. The examples with \(f=f_a Z^aW^{8-a}+f_8Z^8\) have
+\begin{equation}
+ f=Aq^{8-a}+B_8,\qquad \partial_q f=(8-a)Aq^{7-a}.
+ \label{eq:XB4-offS}
+\end{equation}
+For~\eqref{eq:XB4-forced-lift}, \(A=U^2,B_8=U^{20}+2V^{20}\) are evaluated in the relevant frame and have no shared projective zero. If \(q\ne0\) and \(f=0\), then \(A\ne0\) and the derivative is nonzero. If \(q=0\) and \(f=0\), use a base derivative of \(B_8\). In the \(V=1\) frame its roots solve \(w^{20}=-2\) and have \(20w^{19}\ne0\). In the \(U=1\) frame it takes value \(1\) at \(v=0\). Thus \(f\) has order at most one at every zero off \(S\). For the \(\mathbb F_2\) examples the power \(20\) is replaced by \(16\); the same argument checks simplicity. The additional requirement that \(A,B_8\) have disjoint zeros will be checked for the actual choices. This is a point-order calculation; it does not give a smooth resolved threefold.
+
+We can compare the isolated sector to the mixed-gauge and gauge-square conditions of B.3. Use formal traceless Cartan eigenvalues \(x_i\), \(i=1,2,3\), and \(s=\sum_i x_i^2\). With \(x_3=-x_1-x_2\) the fourth moment is \(\sum_i x_i^4=s^2/2\). The positive moments of the adjoint are sums over \(x_i-x_j\), and the terms with a single power on one side vanish by tracelessness. Thus
+\begin{align}
+ \operatorname{tr}_{\rm adj}F^2&=6s,\\
+ \operatorname{tr}_{\rm adj}F^4&=6\sum_i x_i^4+6s^2=9s^2.
+ \label{eq:XB4-su3}
+\end{align}
+The low-rank relation used here can also be obtained without choosing a basis for the Cartan. Since \(x_1+x_2+x_3=0\), \(\sum_{i<j}x_ix_j=-s/2\). Squaring this last sum gives \(\sum_{i<j}x_i^2x_j^2\), because the cross terms are proportional to \(x_1x_2x_3(x_1+x_2+x_3)\). Hence
+\begin{equation}
+ \sum_{i<j}x_i^2x_j^2=s^2/4,\qquad
+ \sum_i x_i^4=s^2-2\sum_{i<j}x_i^2x_j^2=s^2/2 .
+ \label{eq:XB4-quarticidentity}
+\end{equation}
+There is only the square invariant in this comparison. The absence of an independent quartic here is a weight identity; it does not mean the adjoint makes no fourth-order contribution.
+
+For the defining reference trace the factor \(\lambda\) is one. In the convention \(a=K_B,b=S\), the pure-sector conditions compare these traces to
+\begin{equation}
+ K_B\cdot S=\frac{6}{6}=1,\qquad S^2=-\frac{9}{3}=-3 .
+ \label{eq:XB4-su3pair}
+\end{equation}
+They agree with~\eqref{eq:XB4-adjunction} and the self-intersection. In this comparison the spectrum came from the isolated geometry and the local matter rule. Solving these two equations cannot produce the unit in~\eqref{eq:XB4-resIV}. We next change the residue line so that a nonzero section need not be a unit.
+
+\section{A non-split comparison}
+\label{sec:XB4-pair}
+
+How can the same divisorial orders give different algebras, and how can a neighboring curve constrain the very existence of a split tuning? We first vary a double cover while keeping the base fixed. Then we change the base and derive the leading cubic from simultaneous constraints. In both cases the relevant field is the function field of the gauge curve.
+
+The \(\mathbb F_2\) section has no forced vanishing. For instance take \(f=W^8+Z^8(U^{16}+2V^{16})\), \(g=W^{12}\); on \(S\) the discriminant is \(31\) in the constant frame and the generic fiber is \(I_0\). To tune IV, suppress the earlier coefficients and take the lifts
+\begin{equation}
+ f_2=U^4+2V^4,\quad f_8=U^{16}+2V^{16},\qquad
+ g_2=UV(U-V)(U-2V).
+ \label{eq:XB4-f2iv}
+\end{equation}
+Coefficients not written are zero. These are sections of the degrees required by~\eqref{eq:XB4-degree}. The equations in the two frames for the double cover are
+\begin{align}
+ Y^2&=w(w-1)(w-2),&
+ \widetilde Y^{\,2}&=v(1-v)(1-2v),&
+ \widetilde Y&=v^2Y .
+ \label{eq:XB4-f2charts}
+\end{align}
+The right frame accounts for the fourth simple zero at \(V=0\). At a simple zero the valuation is odd, while the valuation of a square of any rational function is even. This proves generic irreducibility and explains why a local choice of complex square root away from the zeros cannot label the components globally. Near a simple zero the equation is \(Y^2=u\) times a unit, for a local coordinate \(u\); extracting the unit's analytic square root gives ramification index two. The function-field cover is connected, and on its normalization
+\begin{equation}
+ 2g_{\rm cov}-2=2(-2)+4(2-1)=0 .
+ \label{eq:XB4-f2RH}
+\end{equation}
+Thus the genus of this cover is one. It is not the genus of the gauge curve.
+
+\begin{figure}[tbp]
+\centering\input{chapter-XV.4/figures/double.tex}
+\caption{Branch divisor of the normalized double cover in~\eqref{eq:XB4-f2charts}. The points \(0,1,2\) are in the \(w\)-chart, and the fourth zero is at \(v=0\). Each mark has index two. The line indicates the base of the cover, not an embedding of its genus-one total space.}
+\label{fig:XB4-double}
+\end{figure}
+
+The point-order computation on the surface uses \(z\) as well. At each branch point \(f_2\) is a unit, with values \(2,3,18,1\) in the indicated finite and infinite frames. With local parameter \(u\) along \(S\), the leading forms of \(f\) and \(g\) are proportional to \(z^2\) and \(z^2u\). The two terms of \(\Delta\) have degree six but different monomials, \(z^6\) and \(z^4u^2\), so they do not cancel:
+\begin{equation}
+ (\nu_p(f),\nu_p(g),\nu_p(\Delta))=(2,3,6).
+ \label{eq:XB4-f2points}
+\end{equation}
+Now replace \(g_2\) by \((U^2+V^2)^2\). The generic orders remain \((2,2,4)\). In the two frames the roots are \(\pm(w^2+1)\) and \(\pm(1+v^2)\). At \(w=\pm i\), \(f_2=3\) and \(g_2\) has a double zero. The leading \(z^2u^2\) term of \(g\) now gives order four, while \(f^3\) still gives order six. The normalized cover has separate sheets even though they meet in the displayed polynomial model at the double zeros. Both models pass the off-section \(f\) test of~\eqref{eq:XB4-offS}: a zero of \(U^4+2V^4\) in \(V=1\) has \(w^{16}=16\), hence \(B_8=18\); at \(V=0\) both are units. The control with \(f_0=1\) has no common zero either. The ordinary IV dictionary gives \(\mathfrak{sp}(1)\cong\mathfrak{su}(2)\) for the connected cover and \(\mathfrak{su}(3)\) for the split cover. For the former the defining quadratic trace has weights \(x,-x\), giving \(2x^2\) in either description, with \(\lambda=1\). Branch count alone has supplied no charged multiplicities.
+
+We can see the distinction between the split and nonsplit zeros directly in a small neighborhood of a point of the curve. Let \(u\) be a local parameter on \(S\). After rescaling \(Y\) by a square root of a unit, a simple zero gives \(Y^2=u\). A double zero of the square gives \(Y^2=u^2\). In the second case the normalization is obtained by taking the two branches separately. Their maps to \(S\) are the identity in the coordinate \(u\). Explicitly,
+\begin{align}
+  Y^2=u:\qquad & u=Y^2,\quad e=2,\\
+  Y^2=u^2:\qquad & (Y,u)=(u,u),\,(-u,u),\quad e=1,1 .
+ \label{eq:XB4-doublelocal}
+\end{align}
+The two raw roots agree at \(u=0\) in both equations. This agreement cannot by itself tell us whether the sheets exchange. The cubic example will require the same distinction, with three generic labels instead of two.
+
+To obtain a coupled example, blow up \(\mathbb F_3\) at \((z,w)=(1,0),(2,0)\), away from \(S\). If \(E_1,E_2\) are the exceptional curves, the strict fiber is \(C_2=F_{\rm b}-E_1-E_2\). Here and below classes \(S,F_{\rm b}\) on the blowup denote pullbacks. They have zero intersection with \(E_j\); \(E_i\cdot E_j=-\delta_{ij}\). The retained intersections are
+\begin{equation}
+ S^2=-3,\quad C_2^2=-2,\quad S\cdot C_2=1,\qquad K_B\cdot S=1,\quad K_B\cdot C_2=0 .
+ \label{eq:XB4-pairlattice}
+\end{equation}
+
+\begin{figure}[tbp]
+\centering\input{chapter-XV.4/figures/pair.tex}
+\caption{The blowups producing the retained \((-3,-2)\) pair. Both centers lie on the original ruling fiber away from the corner. After the blowups, \(C_2\) meets the exceptional curves at distinct points; \(S\) still meets \(C_2\) at \(z=w=0\).}
+\label{fig:XB4-pair}
+\end{figure}
+
+For a section of \(-kK_B\) with exact multiplicities \(a,b\) on the two curves, remove those curves. Nonnegative residual intersections with both require
+\begin{equation}
+ (-kK_B-aS-bC_2)\cdot S=3a-b-k\ge0,\qquad
+ (-kK_B-aS-bC_2)\cdot C_2=2b-a\ge0.
+ \label{eq:XB4-pairineq}
+\end{equation}
+In particular \(b\ge\lceil a/2\rceil\). For \(k=4\), \(a\le1\) cannot satisfy the first inequality and \((a,b)=(2,1)\) satisfies both. For \(k=6\), \(a=2\) gives \(3a-b\le5\); at \(a=3\), \(b\ge2\) and \(b=2\) works. For \(k=12\), \(a=4\) gives at most \(10\) and \(a=5,b=3\) works. Smaller \(a\) give still smaller \(3a-\lceil a/2\rceil\), and the lower bounds on \(b\) are monotone. These are the componentwise least lattice pairs. Now use the actual discriminant: \(f^3\) has at least the pair \((6,3)\), \(g^2\) at least \((6,4)\). The effective-class candidate \((5,3)\) is therefore impossible for the discriminant of this pair.
+
+We can attain the strengthened orders near the two curves. Put \(D(z)=(z-1)(z-2)/2\) and take
+\begin{align}
+ f&=z^2wD(z)^3,& g&=z^3w^2D(z)^4,\\
+ \Delta&=z^6w^3D(z)^8[4D(z)+27w].
+ \label{eq:XB4-sparse}
+\end{align}
+These are affine expressions for actual homogeneous sections downstairs: the \(f\) exponents of \(z\) run from \(2\) to \(8\) with base power \(w^1\) allowed by \(d_{4,a}=3a-4\ge2\). The \(g\) exponents run from \(3\) to \(11\) with \(w^2\) allowed by \(d_{6,a}=3a-6\ge3\). At either center \(z=c\in\{1,2\}\) let \(h=z-c\) and \(D(c+h)=h d_c(h)\), where \(d_c(0)=(2c-3)/2\ne0\). The orders there are \(4,6\). By \(K_{\rm new}=\pi^*K_{\rm old}+E\), the new coefficients divide the pullbacks by the exceptional coordinate to powers \(4,6\). In the two blowup charts the quotients are
+\begin{align}
+ (h,w)=(e,et):\qquad (f',g')&=((c+e)^2t d_c(e)^3,\,(c+e)^3t^2d_c(e)^4),\\
+ (h,w)=(es,e):\qquad (f',g')&=((c+es)^2s^3d_c(es)^3,\,(c+es)^3s^4d_c(es)^4).
+ \label{eq:XB4-centerquot}
+\end{align}
+The exceptional coordinates in the two rows are related by \(e_w=t e_h\) and \(s=1/t\); the second quotients are \(t^{-4},t^{-6}\) times the first. In the first chart the strict fiber is \(t=0\). At its meeting with \(E\) the orders are \((1,2,3)\) because \(c,d_c(0)\ne0\). This also shows that \(f'/t\) is a unit there. Away from the centers and \(S\), the residual coefficient \(z^{-2}f/w=D^3\) is a unit on the finite strict fiber; at its fiber-coordinate infinity \(q=1/z=0\), the regular coefficient of \(f/w\) is
+\begin{equation}
+ q^8 z^2D(z)^3\big|_{z=1/q}=\tfrac18(1-q)^3(1-2q)^3 .
+ \label{eq:XB4-fiberinf}
+\end{equation}
+It is also a unit there.
+
+Along \(S\), the generic orders from~\eqref{eq:XB4-sparse} are \((2,3,6)\), while on \(C_2\) they are \((1,2,3)\). At the corner \(z=w=0\), \(D(0)=1\) and the orders are \((3,5,9)\). At \(w=-4/27\) the bracket has a simple zero along \(S\) and both leading Weierstrass coefficients are units after dividing out the powers of \(z\). Thus the point has orders \((2,3,7)\). In the \(U=W=1\) frame,~\eqref{eq:XB4-infinity} gives
+\begin{equation}
+ f=\zeta^2 vD(v^3\zeta)^3,\qquad
+ g=\zeta^3 vD(v^3\zeta)^4 .
+ \label{eq:XB4-pairinf}
+\end{equation}
+At \(zeta=v=0\) this gives \((3,4,8)\), since the square term of the discriminant leads. Every point of the retained union passes the \((4,6)\) test, so the open complement of the closed bad locus contains that union.
+
+There is an actual failure away from the union. In the chart \(U=Z=1\), put \(v=V/U\) and use \(q=W\) in that frame. The \(z^a w^b\) monomial becomes \(q^{2k-a}v^{d_{k,a}-b}\). For \(f\) the lowest total degree term comes from \(a=2,b=1\), giving \(q^6 v\); for \(g\) it comes from \(a=3,b=2\), giving \(q^9v\). Both have coefficient one. Increasing \(a\) by one raises the total degree by two. The remote point \(q=v=0\) consequently has orders
+\begin{equation}
+ (\nu_p(f),\nu_p(g),\nu_p(\Delta))=(7,10,20),
+ \label{eq:XB4-remote}
+\end{equation}
+with \(g^2\) of lower order than \(f^3\). Our sparse witness is useful near the retained pair and fails as a globally minimal compact model.
+
+What components are transported along \(S\)? The leading \(I_0^*\) cubic has root coordinate \(X\) in the frame of \((-2K_B-S)|_S\). Its coefficients are the restrictions of \(f/z^2,g/z^3\) in~\eqref{eq:XB4-sparse}:
+\begin{equation}
+ R(X)=X^3+wX+w^2,\qquad \operatorname{disc}_X R=-w^3(4+27w).
+ \label{eq:XB4-paircubic}
+\end{equation}
+If a root lies in \(\mathbb C(w)\), write it \(p/q\) with relatively prime polynomials. Clearing denominators in the monic equation gives \(q\mid p^3\), so \(q\) is a unit. A polynomial root of degree \(d\ge2\) would have \(3d>\max(d+1,2)\), which leaves its highest term uncanceled. Its constant term must vanish at \(w=0\); the only candidates are \(X=hw\). Substitution gives
+\begin{equation}
+ R(hw)=w^2[(h+1)+h^3w].
+ \label{eq:XB4-cubicslope}
+\end{equation}
+The two coefficients cannot vanish together. More generally the leading polynomials have the allowed shapes \(w(A+Bw),w^2(C+Dw)\), now with \(A,B,C,D\) constants. The same argument bounds the root degree since the coefficient degrees are at most two and three. For \(A\ne0\) the root test is
+\begin{equation}
+ Ah+C=0,\qquad h^3+Bh+D=0 .
+ \label{eq:XB4-openroot}
+\end{equation}
+Eliminating \(h=-C/A\) gives a closed condition inside \(A\ne0\). Our coefficients lie outside it, so irreducibility is realized on a nonempty open of the actual leading family.
+
+The permitted coefficient variations really occur on the surface. Starting with~\eqref{eq:XB4-sparse}, replace the factor \(w\) in \(f\) by \(w(A+Bw)\) and \(w^2\) in \(g\) by \(w^2(C+Dw)\). The largest new powers of \(w\) are \(2\) and \(3\), at or below the minimum degrees \(d_{4,2}=2\) and \(d_{6,3}=3\). At the blowup centers the same factors \(h^3,h^4\) remain in the powers of \(D(z)\), so the chart division is still regular. For example \(A=C=1,B=0,D=1\) gives slope \(h=-1\) with vanishing remaining coefficient, whereas \(A=C=1,B=D=0\) gives the remaining coefficient \(-1\). The cover type can change within the realized coefficients without a new negative-curve degree calculation.
+
+The raw discriminant vanishes to order three at \(w=0\). To find the true ramification, set \(t=X/w\) at generic \(w\ne0\), then solve the resulting linear equation for \(w\):
+\begin{equation}
+ w=-\frac{t+1}{t^3},\qquad X=-\frac{t+1}{t^2},\qquad
+ \frac{dw}{dt}=\frac{2t+3}{t^4}.
+ \label{eq:XB4-normalization}
+\end{equation}
+This is a rational parameter of the function field, hence the normalization is \(\mathbb P^1_t\). At \(t=-1\) the zero of \(w\) is simple; at \(t=\infty\), \(w=-(1+s)s^2\) with \(s=1/t\), so its zero is double. The derivative has a simple zero at \(t=-3/2\), mapping to \(w=-4/27\). Finally \(t=0\) is a pole of order three. The contributions \(e-1\) above \(w=0,-4/27,\infty\) are respectively \(1,1,2\), summing to \(4\) as required for a degree-three map between rational curves.
+
+\begin{figure}[tbp]
+\centering\input{chapter-XV.4/figures/normalize.tex}
+\caption{The two normalized points above \(w=0\) under~\eqref{eq:XB4-normalization}. The point \(t=-1\) supplies one unramified sheet. Near \(t=\infty\) the two sheets have parameter \(s=1/t\) and exchange around \(w=0\). Both points are sent to the same root \(X=0\) in the raw polynomial model.}
+\label{fig:XB4-normalization}
+\end{figure}
+
+We can also recover the order-three discriminant zero from the root differences. The sheet near \(t=-1\) has \(X=wt=-w+O(w^2)\). At the other point, \(X=-s(1+s)\) while \(w=-s^2(1+s)\). In a sector with a chosen \(\sqrt{-w}\), the three roots therefore start as
+\begin{equation}
+ X_0=-w+O(w^2),\qquad X_\pm=\pm\sqrt{-w}+O(w).
+ \label{eq:XB4-rootseries}
+\end{equation}
+All three pairwise differences start at order \(w^{1/2}\), so their squared product has order three. A loop about \(w=0\) only exchanges \(X_+\) and \(X_-\). The difference calculation remembers that even the unramified sheet collides in the raw polynomial model, whereas the normalized points in Figure~\ref{fig:XB4-normalization} are separate. Thus the discriminant multiplicity is not a count of ramified points. Neither calculation is a localized matter computation.
+
+For an actual partial splitting change \(g\) to \((1+w)g\). The extra power of \(w\) remains within the Cox degrees and preserves the center divisibilities. The new cubic factors as
+\begin{equation}
+ (X+w)(X^2-wX+w+w^2),\qquad
+ \operatorname{disc}_X(X^2-wX+w+w^2)=-w(4+3w).
+ \label{eq:XB4-semisplit}
+\end{equation}
+The quadratic has no rational root, by the odd valuation of its discriminant at zero. At the corner the factor \(1+w\) is a unit and the orders remain \((3,5,9)\). The ordinary minimal dictionary gives \(\mathfrak g_2\) on \(S\) for the original irreducible cubic and \(\mathfrak{su}(2)\) on its type-III neighbor. It gives \(\mathfrak{so}(7)\) on the generic curve in the semisplit case where the same local dictionary applies. No entire family of global completions or localized matter assignments follows from this comparison.
+
+To split completely, one can try multiplying both \(f,g\) of~\eqref{eq:XB4-sparse} by \(w\). The cubic is \(w^3(t^3+t+1)\) after \(X=wt\); the three constant roots are distinct. The corner now has \((4,6,12)\), and the generic neighbor also changes to \((2,3,6)\). There is a separate obstruction that does not require changing the generic neighbor. In any split attempt with the original obligatory factors \(z^2w,z^3w^2\), use the discrete valuation ring of \(w=0\) on \(S\). Each rational root of the monic cubic is regular there by integrality. Modulo \(w\) all roots are zero because the reduced polynomial is \(X^3\). The elementary symmetric functions therefore satisfy
+\begin{equation}
+ X_j\in w\mathcal O_{S,0}\quad\Longrightarrow\quad
+ f_2\in(w^2),\qquad g_3\in(w^3).
+ \label{eq:XB4-dvr}
+\end{equation}
+Terms one order higher in \(z\) still carry at least \(w\) in \(f\) and \(w^2\) in \(g\). They cannot reduce the corner orders below \(4,6\). The split dictionary label \(\mathfrak{so}(8)\) at the generic point would not pass the fixed-base point test. We now use that point test to compare two exceptional tunings on a single curve.
+
+\section{An allowed gauge tuning}
+\label{sec:XB4-ivstar}
+
+How far can we enhance the isolated split IV sector on the same \(\mathbb F_3\)? A choice of higher powers of \(Z\) is only the first step. We must make the leading cover square if we want the split algebra, and then inspect every zero of its leading coefficient. We keep the base fixed, including its two projective charts.
+
+To impose generic \(IV^*\), take the \(f\) coefficients to start at order three and the \(g\) coefficients at order four. In the lift~\eqref{eq:XB4-lift} choose
+\begin{align}
+ f_3&=U^5,& f_8&=U^{20}+2V^{20},\\
+ g_4&=P^2,& g_5&=U^9,& P&=V(U-V)(U-2V).
+ \label{eq:XB4-e6}
+\end{align}
+The residue degrees \(5,20,6,9\) follow from~\eqref{eq:XB4-degree}. The root line \((-3K_B-2S)|_S\) has degree three, so a cubic \(P\) gives a square in the correct line. With hats denoting the coefficients after removing \(z^3,z^4\), respectively, we obtain
+\begin{equation}
+ f=z^3\widehat f,\qquad g=z^4\widehat g,\qquad
+ z^{-8}\Delta=4z\widehat f^{\,3}+27\widehat g^{\,2}.
+ \label{eq:XB4-ivstarres}
+\end{equation}
+The orders \((3,4,8)\) are exact generically. In the leading fiber equation set \(x=z^2X,y=z^2Y\); after division by \(z^4\), the terms involving \(X\) are \(z^2 X^3+z\widehat f X\). Thus the two branches at \(z=0\) have equation
+\begin{equation}
+ Y^2=g_4=P^2 .
+ \label{eq:XB4-ivstarcover}
+\end{equation}
+This determines the splitting; it has not yet tested minimality at the zeros.
+
+In \(V=W=1\), the leading square root is \((w-1)(w-2)\) and the other residues are \(w^5,w^9\). In \(U=W=1\), the square root is \(v(1-v)(1-2v)\), and the other residues are both \(1\). The three roots \(w=1,2\) and \(v=0\) are simple roots of \(P\), and both other residues are units at each root. Near one of them put \(u=0\) on the base of the ruling and write \(P=uA(u)\) with \(A(0)\ne0\). Then
+\begin{equation}
+ f=z^3(f_3(u)+O(z^5)),\qquad
+ g=z^4u^2A(u)^2+z^5 g_5(u).
+ \label{eq:XB4-e6local}
+\end{equation}
+The \(z^5\) term is the first one in total degree in \(g\), while \(f^3\) has degree nine and is of lower order than \(g^2\). This gives \((3,5,9)\) at all three points. Elsewhere on \(S\), \(g_4\) is nonzero. At \(U=0\), where \(f_3\) and \(g_5\) do vanish, \(g_4=4\) in \(V=1\) and \(g\) has order four. Thus a zero of \(f_3\) does not create a nonminimal point there. The off-\(S\) test~\eqref{eq:XB4-offS} works since \(A=U^5\) vanishes only at \(U=0\), where \(B_8\ne0\). This proves that these Weierstrass coefficients have no \((4,6)\) point on the original base. With the ordinary minimal dictionary the split \(IV^*\) gives \(\mathfrak e_6\).
+
+To separate the two tests, first preserve the orders and change the cover. Replace \(g_4\) by
+\begin{equation}
+ g_4=V\prod_{j=1}^5(U-jV).
+ \label{eq:XB4-f4}
+\end{equation}
+It has degree six again, but now five simple finite zeros and one at infinity. Its odd valuations rule out a square. The algebra given by the ordinary dictionary is \(\mathfrak f_4\). The same \(f_3,g_5\) are units at each root. The local leading terms are now \(z^3\) in \(f\), and two distinct degree-five terms \(z^4u\) and \(z^5\) in \(g\). The exact orders are again \((3,5,9)\) at all six points. All six pass the point test, and the off-\(S\) proof is unchanged because \(f\) did not change. The split and nonsplit choices illustrate how the same triple of generic orders and even the same local triple at each residual root can coexist with different generic algebras.
+
+There is a related discriminant calculation on the curve. Divide out \(z^8\) and then restrict to \(S\). For the square choice the restriction is \(27P^4\), whereas for the nonsquare choice it is \(27g_4^2\). At any root in either model the full residual in the surface has normal derivative
+\begin{equation}
+ \left.\partial_z\bigl(\Delta/z^8\bigr)\right|_{z=u=0}
+   =4 f_3(0)^3 .
+ \label{eq:XB4-ivstarcontact}
+\end{equation}
+The derivative of the square term vanishes there because \(g_4(0)=0\). The residual is therefore smooth at those roots, even though its restriction to \(S\) vanishes to order four in the split example and two in the nonsplit example. The residual divisor class has degree \(d_{12,8}=12\); the two distributions give \(3\cdot4=6\cdot2=12\). This counts intersections with multiplicity. It neither counts branch points of the cover nor labels particles. In particular it gives the same total for the two different algebras.
+
+For example at \(w=1\) in the square model, put \(u=w-1\) and write \(P=u(-1+u)\). Along \(z=0\) the residual is \(27u^4(-1+u)^4\), and its normal derivative at the origin is \(4\). The implicit function theorem therefore gives its equation as a unit times \(z-\phi(u)\), with \(\phi(u)\) of order four. In the nonsquare model the same root at \(w=1\) has
+\begin{equation}
+ g_4=u(u-1)(u-2)(u-3)(u-4),\qquad
+ (\Delta/z^8)|_S=27(24u)^2+O(u^3).
+ \label{eq:XB4-f4contact}
+\end{equation}
+The normal derivative is again \(4\), so the new graph has order two. Figure~\ref{fig:XB4-unit} compares these two smooth germs. In each case, even high contact of the residual with \(S\) is compatible with a unit in the leading coefficient of \(f/z^3\). The point-order test measures the latter as well as the discriminant.
+
+Next preserve the cover and change the higher point orders. Retain the square \(P^2\), replace \(f_3\) by \(U^4(U-V)\), and compare two choices of \(g_5\) at \(w=1\). Put \(u=w-1\). The order of \(f\) is four because \(f_3\) has a simple zero. If \(g_5=U^9\), its unit at the point still gives order five in \(g\). If \(g_5=U^8(U-V)\), the first terms of \(g\) instead have forms \(z^4u^2,z^5u\). Both are of degree six and neither cancels the other. The results are
+\begin{equation}
+ \begin{array}{c|c|c}
+ g_5 & (\nu_S(f),\nu_S(g),\nu_S(\Delta)) &
+ (\nu_p(f),\nu_p(g),\nu_p(\Delta))\\ \hline
+ U^9 &(3,4,8)&(4,5,10)\\
+ U^8(U-V)&(3,4,8)&(4,6,12)
+ \end{array}
+ \label{eq:XB4-samecover}
+\end{equation}
+In the second row \(f^3\) contributes \(z^9u^3\), while \(g^2\) has monomials \(z^8u^4,z^9u^3,z^{10}u^2\). In particular the \(z^8u^4\) term has a nonzero coefficient and ensures that the discriminant order is exactly twelve. Changing only the square condition probes component transport, while changing \(f_3,g_5\) at a square root probes the Weierstrass orders in the surface. Neither test supplies the matter content at these exceptional fibers.
+
+\begin{figure}[tbp]
+\centering\input{chapter-XV.4/figures/unit.tex}
+\caption{The residual discriminant after removing \(z^8\) at \(w=1\). Both curves are smooth by their nonzero normal derivative. Their contact with \(S\), drawn in a real schematic slice, has order four for \(g_4=P^2\) and two for the nonsquare choice.}
+\label{fig:XB4-unit}
+\end{figure}
+
+We can isolate the change in the local ideal. At a simple zero of \(P\), the term \(z^4P^2\) is already in the sixth power of the point ideal. Thus a unit in \(g_5\) is the only degree-five contribution to \(g\) in these examples. If \(f_3(0)\) is nonzero, its \(z^3\) term alone prevents nonminimality even when \(g_5\) vanishes. If \(f_3(0)=0\), the decision instead rests on \(g_5(0)\). This reasoning does not depend on the signs of the two roots \(\pm P\). The coefficient \(g_5\) does not occur in the generic cover at all.
+
+These protections can be phrased as conditions on coefficients instead of individual roots. In the split family a cubic \(P\) with simple projective zeros and a quintic \(f_3\) with no common zero with \(P\) suffice on \(S\), regardless of \(g_5\). At a common zero of \(P,f_3\), the additional requirement is that \(g_5\) be a unit. In terms of projective zero sets, the dangerous set for the displayed split ansatz is
+\begin{equation}
+ \{P=0\}\cap\{f_3=0\}\cap\{g_5=0\}\ \subset S .
+ \label{eq:XB4-dangerous-set}
+\end{equation}
+The root-counting conditions are imposed in the coefficient lines; they can be tested in both frames using~\eqref{eq:XB4-infinity}. For example at infinity the split \(P=V(U-V)(U-2V)\) vanishes in the \(U=1\) frame, but \(f_3,g_5\) do not. Looking only at their common finite zeros would miss this part of the test. Separately one still needs the off-\(S\) check, which holds for the original choices by~\eqref{eq:XB4-offS}.
+
+The failure in~\eqref{eq:XB4-samecover} came from a choice of coincident zeros. It can be avoided in the \(IV^*\) tuning. For the next tuning, the prescribed divisorial orders remove both ways to protect a zero of the leading \(g\) coefficient.
+
+\section{When the proposed tuning fails}
+\label{sec:XB4-iistar}
+
+Can one tune \(II^*\) on the same \(\mathbb F_3\) while keeping the base? The generic Weierstrass orders for this tuning require \(f\) to be divisible by \(Z^4\), \(g\) by \(Z^5\), with nonzero \(g_5\) on \(S\). At these candidate orders the residual classes of \(f,g,\Delta\) have degrees
+\begin{equation}
+ (d_{4,4},d_{6,5},d_{12,10})=(8,9,18).
+ \label{eq:XB4-e8degrees}
+\end{equation}
+Thus there is no obstruction from negative residual degree. But \(g_5\) is a section of degree nine, so it has nine zeros counted with multiplicity. At each zero, \(\nu_p(f)\ge4\) already, and \(g=z^5(g_5+zg_6+\cdots)\) has \(\nu_p(g)\ge6\). The discriminant has order at least twelve. If \(g_5\) vanishes identically, the generic divisor already has orders at least \((4,6)\). In particular neither positivity of the residual degrees nor the generic algebra label is a fixed-base minimality test.
+
+The exact coefficients make the zero count geometric:
+\begin{equation}
+ f_4=U^8+2V^8,\qquad f_8=U^{20}+2V^{20},\qquad
+ g_5=V(U^8-V^8).
+ \label{eq:XB4-e8coeff}
+\end{equation}
+On \(V=1\), the roots \(w^8=1\) are simple because \(8w^7\ne0\). There \(f_4=3\). In \(U=1\), \(g_5=v(1-v^8)\) has a simple zero at \(v=0\) and \(f_4=1\). There are nine distinct points, including infinity. At each point, with \(u\) the centered coordinate along \(S\), the initial forms are
+\begin{equation}
+ f=A z^4+\cdots,\qquad g=B z^5u+\cdots,\qquad
+ \operatorname{in}(\Delta)=4A^3z^{12}+27B^2z^{10}u^2,\quad AB\ne0 .
+ \label{eq:XB4-e8initial}
+\end{equation}
+The two distinct monomials establish exact \((4,6,12)\) at all nine points. Off \(S\) we can apply~\eqref{eq:XB4-offS}. A common finite zero of \(f_4,f_8\) would require \(w^8=w^{20}=-2\), hence \(w^4=-2/4=-1/2\), incompatible with \(w^8=-2\); at infinity both coefficients are nonzero. The nine points are therefore all the \((4,6)\) points of this displayed ruled model before any blowup. On \(\mathbb F_{12}\), \(d_{6,5}=0\) and a nonzero \(g_5\) need not vanish anywhere on \(S\). The forced-zero argument is specific to the positive degree on the chosen curve.
+
+Now blow up only the infinity point. In the \(U=W=1\) frame rename \(\zeta,v\) as \(z,w\), centered at the point. The two functions are
+\begin{equation}
+ f=z^4(1+2w^8)+z^8(1+2w^{20}),\qquad
+ g=z^5 w(1-w^8).
+ \label{eq:XB4-infcoeff}
+\end{equation}
+If \(\pi\) denotes this blowup and \(E\) the exceptional divisor, then \(K_{B'}=\pi^*K_B+E\). With a local equation \(e\) for \(E\), the new coefficients and discriminant are
+\begin{equation}
+ f'=e^{-4}\pi^* f,\quad g'=e^{-6}\pi^*g,\qquad
+ \Delta'=e^{-12}\pi^*\Delta .
+ \label{eq:XB4-crepant}
+\end{equation}
+Indeed \(x=e^2x',y=e^3y'\) removes an overall \(e^6\) from the Weierstrass equation. Orders at least \(4,6\) give regular quotients in both charts. For~\eqref{eq:XB4-infcoeff} the exact quotients are
+\begin{align}
+ (z,w)=(e_z,e_z t):\quad
+ f'_z&=1+2e_z^8t^8+e_z^4(1+2e_z^{20}t^{20}),&
+ g'_z&=t(1-e_z^8t^8),\\
+ (z,w)=(e_w s,e_w):\quad
+ f'_w&=s^4[1+2e_w^8+e_w^4s^4(1+2e_w^{20})],&
+ g'_w&=s^5(1-e_w^8).
+ \label{eq:XB4-e8charts}
+\end{align}
+Here \(e_w=t e_z\) and \(s=1/t\) on the overlap. The quotients differ by the prescribed powers \(t^{-4},t^{-6}\). Their restrictions are
+\begin{equation}
+ (f'_z,g'_z)|_E=(1,t),\qquad (f'_w,g'_w)|_E=(s^4,s^5).
+ \label{eq:XB4-e8exception}
+\end{equation}
+
+\begin{figure}[tbp]
+\centering\input{chapter-XV.4/figures/blowup.tex}
+\caption{Blowing up \(z=w=0\) replaces the point by \(E\). A point of \(E\) remembers the direction \([z:w]\). In the \(z\)-chart its coordinate is \(t=w/z\), while the strict transform \(S'\) meets \(E\) at \(s=z/w=0\) in the \(w\)-chart. The indicated pairs are the actual coefficients on \(E\).}
+\label{fig:XB4-blowup}
+\end{figure}
+
+In the first chart the exceptional discriminant is \(4+27t^2\), so \(E\) is generically \(I_0\). Its two roots are simple and \(f'_z\) is a unit there. In the second chart the restriction is \(s^{10}(4s^2+27)\), the same section under the transition. The power \(s^{10}\) corresponds to the strict transform \(S'\), which is \(s=0\) and meets \(E\) at \(e_w=0\). At their meeting the leading coefficients of \(s^4,s^5\) are units. The orders there are \((4,5,10)\); in particular this direction does not carry a new \((4,6)\) point. This accounts for every direction on \(E\) in Figure~\ref{fig:XB4-blowup}. The new geometry contains one new curve and has \((S')^2=S^2-1=-4\). The other eight bad points are unchanged by this one blowup. No claim of a resolved total space, complete tensor branch or gravity-decoupled fixed point follows from the single operation.
+
+The total and strict transforms express the same change in divisor classes. The section is smooth at the blowup center and has multiplicity one there, so \(\pi^*S=S'+E\). At a generic point of \(E\), the orders of the total transforms of \(f,g,\Delta\) are \(4,6,12\) by~\eqref{eq:XB4-e8initial}; these are precisely the orders removed. To see where the remaining discriminant meets \(E\), subtract the contribution \(10S'\) as well. The restriction of that residual has degree two on \(E\):
+\begin{equation}
+ (-12K_{B'}-10S')\cdot E=12-10=2 .
+ \label{eq:XB4-exceptional-degree}
+\end{equation}
+Here \(E^2=-1\), \(S'\cdot E=1\), and \(K_{B'}\cdot E=-1\). The two zeros of \(4+27t^2\) give exactly those intersections. At \(s=0\) the residual after removing \(s^{10}\) has value \(27\), so the remaining meeting there is entirely the strict gauge curve. The point test and the intersection count describe the same local change from different coordinates. In the tensor description of B.2 an extra compact curve changes the available geometric string charges. Assigning a dynamical tensor to a specified limit still requires the retained-mode assumptions of that description.
+
+The generic \(II^*\) dictionary assigns \(\mathfrak e_8\); it does not remove the point obstruction. There is also a useful normalization check if an \(\mathfrak e_8\) algebra enters an anomaly comparison. Restrict its adjoint to the \(\mathfrak{su}(9)\) Lie subalgebra. The three summands have weights of \(\operatorname{adj}_9,\Lambda^3\mathbf9,\overline{\Lambda^3\mathbf9}\). For traceless \(x_i\), \(s_9=\sum_i x_i^2\), the exterior cube contributes
+\begin{align}
+ \sum_{i<j<k}(x_i+x_j+x_k)^2
+ &=\binom82 s_9+2\binom71\sum_{i<j}x_ix_j=21s_9,\\
+ \operatorname{tr}_{\operatorname{adj}_{\mathfrak e_8}}F^2\big|_{\mathfrak{su}(9)}
+ &=(18+2\cdot21)s_9=60s_9.
+ \label{eq:XB4-e8trace}
+\end{align}
+The adjoint factor \(18\) comes from squaring differences of the nine defining eigenvalues on the eight-dimensional \(\mathfrak{su}(9)\) Cartan. The restriction uses only a Lie algebra. In the instanton-source convention of B.3, with \(h^\vee=30\) and the adjoint reference trace for \(\mathfrak e_8\),
+\begin{equation}
+ \frac14\operatorname{Tr}_{\rm O}F^2
+ =\frac{1}{4h^\vee}\operatorname{tr}_{\rm adj}F^2
+ =\frac{1}{2\lambda}\operatorname{tr}_{\rm ref}F^2,
+ \qquad \lambda=60 .
+ \label{eq:XB4-e8lambda}
+\end{equation}
+The normalization belongs to the curvature trace, while the blowup changes the intersection pairing. A statement about one cannot replace a calculation of the other. Chapter B.5 takes up the geometry of shrinking curves; here we finish by revisiting the distinct two-node model for which a charged matter comparison is available.
+
+\section{Returning to the two-node construction}
+\label{sec:XB4-chain}
+
+Why does a quiver with consistent gauge anomalies still leave a tuning problem? The \(\mathrm{CHAIN45}\) example of B.1 provides enough data to test this directly. We will lift compatible Tate coefficients, divide by the correct exceptional factors, and inspect their roots. Then we change one coefficient without changing the divisor classes. This keeps the formal trace test with the old spectrum available and changes the local geometry to which that spectrum was assigned.
+
+Use \(B=\operatorname{Bl}_2\mathbb F_2\) at \((1,0),(2,0)\) in the same affine coordinates. The notation \(C_2=F_{\rm b}-E_1-E_2\) still denotes the strict fiber, but now both retained curves have square \(-2\) and \(K_B\cdot S=K_B\cdot C_2=0\). For split \(I_4,I_5\) take raw Tate powers \(k_i,\ell_i\) of \(z,w\), in the order \(i=1,2,3,4,6\):
+\begin{equation}
+ k=(0,1,2,2,4),\qquad \ell=(0,1,2,3,5),\qquad
+ M_i=-iK_B-k_iS-\ell_i C_2 .
+ \label{eq:XB4-powers}
+\end{equation}
+These powers describe the chosen ansatz before any coefficient is suppressed by local coordinate changes. Intersecting \(M_i\) with the two curves gives \((2k_i-\ell_i,2\ell_i-k_i)\), namely \((0,0),(1,1),(2,2),(1,4),(3,6)\). These numbers give the available degrees for the strict restrictions, not independently chosen functions at the common point.
+
+Let \(D(z)=(z-1)(z-2)/2\) and set
+\begin{align}
+ P(w)&=(1,1,1,1,2+w^3),&
+ Q(z)&=(1,1,1,1,2+z^6),\\
+ H_i(z,w)&=P_i(w)+D(z)Q_i(z)-P_i(0),&
+ a_i&=z^{k_i}w^{\ell_i}H_i(z,w).
+ \label{eq:XB4-lifts45}
+\end{align}
+At \(z=0\), \(D=1\) and \(P_i(0)=Q_i(0)\), so \(H_i=P_i(w)\). At \(w=0\), \(H_i=DQ_i(z)\). The powers \(z^{k_i},w^{\ell_i}\) can be attached to these two restrictions simultaneously. In fact the displayed expressions homogenize on \(\mathbb F_2\). For a term with exponents \(a,b\) in \(a_i\), the Cox criterion is \(0\le a\le2i\), \(b\le d_{i,a}=2a\). In the \(D Q_i\) terms \(a\le k_i+2+\deg Q_i\le2i\), and \(b=\ell_i\le2k_i\). In \(P_i(w)-P_i(0)\) the only surviving component is \(i=6\), with \(a=4,b=8\), saturating the base bound. This gives actual simultaneous sections downstairs.
+
+At \(z=c=1,2\), write \(h=z-c\), \(D(c+h)=h d_c(h)\). The terms \(P_i(w)-P_i(0)\) vanish at least once in \(w\), so \(H_i\in(h,w)\) and \(a_i\in(h,w)^{\ell_i+1}=(h,w)^i\). In the charts \((h,w)=(e,et),(es,e)\), respectively, the transformed Tate coefficients are
+\begin{equation}
+ a'_{i,h}=(c+e)^{k_i}t^{\ell_i}\frac{H_i(c+e,et)}e,\qquad
+ a'_{i,w}=(c+es)^{k_i}\frac{H_i(c+es,e)}e .
+ \label{eq:XB4-tatecharts}
+\end{equation}
+They are regular and differ by the required \(t^{-i}\) under the change of exceptional coordinate. In the first chart \(C_2\) is \(t=0\); after removing \(t^{\ell_i}\) the restriction is \((c+e)^{k_i}d_c(e)Q_i(c+e)\). This explicitly removes the center zero in \(D\). It also shows why the common factor \(D\) downstairs does not represent another intersection on the strict fiber.
+
+We still need to compute the discriminant. For the Tate equation
+\(y^2+a_1xy+a_3y=x^3+a_2x^2+a_4x+a_6\), write
+\begin{align}
+ b_2&=a_1^2+4a_2,& b_4&=a_1a_3+2a_4,& b_6&=a_3^2+4a_6,\\
+ 4b_8&=b_2b_6-b_4^2 .
+ \label{eq:XB4-tateb}
+\end{align}
+Complete the square first. The new left coordinate is \(Y=y+(a_1x+a_3)/2\), and the cubic is
+\begin{equation}
+ Y^2=x^3+\frac{b_2}{4}x^2+\frac{b_4}{2}x+\frac{b_6}{4}.
+ \label{eq:XB4-tatesquare}
+\end{equation}
+The shift \(x=X-b_2/12\) removes the quadratic term, giving
+\begin{align}
+ f&=-\frac{b_2^2-24b_4}{48},&
+ g&=\frac{b_2^3-36b_2b_4+216b_6}{864},\\
+ 16\Delta&=b_2^2b_8+8b_4^3+27b_6^2-9b_2b_4b_6 .
+ \label{eq:XB4-tatedisc}
+\end{align}
+On either axis of~\eqref{eq:XB4-lifts45} only \(a_1\) survives generically. Thus \(f,g\) are generically units and the nodal tangent lines are \(y=0\), \(y=-a_1x\), distinct over the respective function fields. They also remain distinct at the corner, where \(a_1=1\). To compute the leading residual, note that \(b_4,b_6\) are divisible by \(z^2w^2,z^4w^4\). The last three terms of \(16\Delta\) in~\eqref{eq:XB4-tatedisc} vanish after division by \(z^4w^5\) and restriction to either axis. Expanding \(b_8\) gives
+\begin{equation}
+ b_8=a_1^2a_6+4a_2a_6-a_1a_3a_4+a_2a_3^2-a_4^2 .
+ \label{eq:XB4-b8}
+\end{equation}
+After division by \(z^4w^5\), the terms \(4a_2a_6,a_2a_3^2\) still have factors \(zw,z\), respectively. The second vanishes on \(z=0\), but contributes on \(w=0\). The surviving restrictions of \(16\Delta/(z^4w^5)\) downstairs are
+\begin{align}
+ R_S(w)&=P_1^4(P_1^2P_6-P_1P_3P_4-wP_4^2)
+         =1-w+w^3,\\
+ \left.\frac{16\Delta}{z^4w^5}\right|_{w=0}
+ &=D^7 Q_1^4(Q_1^2Q_6-Q_1Q_3Q_4+zQ_2Q_3^2)=D^7(1+z+z^6).
+ \label{eq:XB4-res45}
+\end{align}
+At the corner the residual is one. Thus \((0,0,4),(0,0,5)\) are the generic divisorial orders with split tangents, and the point orders are \((0,0,9)\). In the fiber-infinity frame the leading coefficient of \(a_1|_{w=0}=D(z)\) is \(q^2 D(1/q)\), with value \(1/2\) at \(q=0\). Thus the tangent lines there remain distinct as well. Away from the corner the ordinary residual roots must be found on the strict curves.
+
+For the strict fiber take the first chart of~\eqref{eq:XB4-tatecharts}. The transform divides \(\Delta\) by \(e^{12}\); \(w^5=e^5t^5\) has already provided five powers. In particular the restriction of the transformed \(16\Delta'/t^5\) is
+\begin{equation}
+ (c+e)^4 d_c(e)^7 R_2(c+e),\qquad R_2(z)=1+z+z^6 .
+ \label{eq:XB4-strict45}
+\end{equation}
+At \(e=0\) it is nonzero because \(c\ne0\), \(d_c(0)\ne0\), and \(R_2(1)=3,R_2(2)=67\). Moreover \(a_1'=d_c(0)\) is a unit at the meeting, so \(f',g'\) there are units. The factor \(D^7\) on the original fiber is exactly removed by this calculation. Geometrically the residual class on the blowup is \(-12K_B-4S-5C_2\), with degrees \(3,6\). The strict polynomials have those degrees, so there is no residual root hidden at either projective infinity.
+
+To see why the local geometry at the remaining roots matters, put the completed cubic into an analytic node chart. Wherever \(a_1\) is a unit on an axis and the other \(a_i\) vanish there, the double root in the short equation is \(X_c=a_1^2/12\). It is nonzero, so the critical equation \(3X_c^2+f=0\) admits a unique local analytic continuation of this choice. Write \(v_0=g-2X_c^3\) and \(X=X_c+\xi\); then
+\begin{align}
+ X^3+fX+g&=v_0+\xi^2(3X_c+\xi),\\
+ \Delta&=27(g-2X_c^3)(g+2X_c^3).
+ \label{eq:XB4-nodefactor}
+\end{align}
+The second factor in \(\Delta\) is a unit near the node. An analytic square root of \(3X_c+\xi\) exists on a sufficiently small neighborhood. Set \(T=\xi\sqrt{3X_c+\xi}\); the left variables \(Y-T,Y+T\) give the product equation \((Y-T)(Y+T)=v_0\). Thus \(\Delta\), up to a unit, is the smoothing parameter of the node in these local coordinates. At the transverse corner the parameter is a unit times \(z^4w^5\). At a simple residual root on \(S\) it is a unit times \(z^4 u\), where \(u\) can be taken as a local coordinate independent of \(z\) because the residual has a simple zero along \(S\). At a simple residual root on \(C_2\) the same calculation gives \(w^5 u\) in local coordinates on that part of the strict base. This is the local input for the ordinary matter rule; it says nothing about a root for which \(u\) would fail to be independent of the gauge equation.
+
+Both strict residuals are squarefree. A root shared by \(R_S,R_S'\) would obey \(w^2=1/3\); then \(R_S=1-2w/3\) would force \(w=3/2\), incompatible with that square. For \(R_2\), a common root with its derivative would obey \(z^5=-1/6\); then \(R_2=1+5z/6\) forces \(z=-6/5\), which does not have that fifth power. Neither residual vanishes at zero. The ordinary minimal split construction of B.1 now supplies the matter on these strata: one full \((\mathbf4,\overline{\mathbf5})\) at the transverse corner, and three and six external fundamental hypers at the simple residual points. The algebra assignment uses the split tangents, and the ordinary matter comparison uses the simple roots. The argument does not assign fields at unspecified compact strata.
+
+With those multiplicities as inputs, check the gauge conditions of B.3. A full bifundamental contributes five defining traces at the first node and four at the second, and has a mixed quadratic trace product. Write \(N_i=(4,5)_i\) for the dimensions of the defining representations and \(n_i=(3+5,6+4)_i\) for the effective fundamental counts. The mixed-gauge, quartic and gauge-square equations compare
+\begin{align}
+ K_B\cdot C_i&=(2N_i-n_i)/6=0,\\
+ B_{\rm adj}-\sum_R x_R B_R&=2N_i-n_i=0,\\
+ C_i^2&=-6/3=-2,\\
+ S\cdot C_2&=1 ,
+ \label{eq:XB4-chainanomaly}
+\end{align}
+where \(C_1=S\), both defining-trace factors are one, and the last equality uses the single bifundamental with defining quadratic coefficient one at each node. In the third equality the adjoint has square coefficient \(6\) and the fundamental has zero, in the basis of independent quartics for these two algebras. The string pairing is minus the intersection matrix, with diagonal \(2\) and off-diagonal \(-1\). This comparison imposes the matter counts from the geometry; it does not derive them anew from a local polynomial.
+
+Change only \(P_6\) to \(2-w^2+w^3\). The changed term has legal Cox degrees, vanishes at \(w=0\) after subtracting \(P_6(0)\), and has the same restriction on the strict fiber and at the corner. The leading discriminant computation gives
+\begin{equation}
+ R_S^{\rm new}=1-w-w^2+w^3=(w-1)^2(w+1).
+ \label{eq:XB4-tangency}
+\end{equation}
+The class still has degree three on \(S\). The residual is tangent to \(S\) at \(w=1\): for example the derivative of \(16\Delta/(z^4w^5)\) in the \(z\) direction there is nonzero. To see the relevant first-order term, the numerator contributions \(b_4^3,b_6^2,b_2b_4b_6\) start at least two powers higher in \(z\) than \(z^4\). At \(w=1\), \(H_6=D(2+z^6)\), so the reduced \(b_8\) has terms \(D^3-D^2+9zD^2+O(z^2)\). Its constant vanishes, so the first-order variation of \(b_2^2\) does not enter. Since \(D=1-3z/2+O(z^2)\), the normal derivative of the residual is \(-3/2+9=15/2\). In particular the new point orders are \((0,0,5)\), because \(z^4\) multiplies a residual with a nonzero linear normal term. This is not a \((4,6)\) failure. It is a failure of the simple-root premise used for the ordinary matter comparison.
+
+\begin{figure}[tbp]
+\centering\input{chapter-XV.4/figures/tangency.tex}
+\caption{The residual near \(S\) before and after changing \(P_6\). The left diagram depicts the transverse germ at an ordinary simple root in a real schematic slice; the right diagram depicts the smooth residual tangent to \(S\) at \(w=1\). The orders count holomorphic intersection multiplicity, independent of that slice.}
+\label{fig:XB4-tangency}
+\end{figure}
+
+In fact, near the double root write \(u=w-1\) and \(R=16\Delta/(z^4w^5)\). Its restriction is \(R(0,1+u)=u^2(2+u)\). Since \(\partial_zR\ne0\), the implicit function theorem writes \(R\) as a unit times \(z-\psi(u)\), with \(\psi(u)\) vanishing to order two. The same node construction now gives
+\begin{equation}
+ (Y-T)(Y+T)=\text{unit}\cdot z^4\bigl(z-\psi(u)\bigr),
+ \qquad \nu_u(\psi)=2 .
+ \label{eq:XB4-tangentgerm}
+\end{equation}
+The residual itself is smooth, but one cannot use its equation together with \(z\) as two independent coordinates at the meeting. The failure is transversality, not an order-\((4,6)\) obstruction. An assignment of matter at this germ would require new geometric input.
+
+The distinction is visible in Figure~\ref{fig:XB4-tangency}. Keeping the old hypermultiplets as formal inputs gives exactly the same polynomial equations~\eqref{eq:XB4-chainanomaly}. Those equations know neither the normal derivative at the double root nor the failure of simple intersection. This is a concrete limit on the use of anomaly cancellation to certify a tuning. We have not computed the charged spectrum of the altered geometry. The next step in a different direction is to study the contraction of a given curve configuration; that requires the geometric pairing and control of the base, not just a consistent quiver.
+
+\section{Exercises}
+\label{sec:XB4-exercises}
+
+\begin{enumerate}
+\item \textbf{Move the coefficient to another ruled surface.}\label{ex:XB4-degree}
+ Take \(n=5,k=6\). Find the first allowed \(a\), the residue degrees at \(a-1,a\), and all four exponents of the Cox lift with residue \(U^jV^{d-j}\), \(j=1\). Give the exponents in \(z^aw^j\) and \(\zeta^av^{d-j}\). Explain why the preceding residue is zero even though a function with poles could be written locally.
+\item \textbf{A zero of \(f\) is not a residual zero.}\label{ex:XB4-isolated}
+ On \(\mathbb F_3\) take \(f_2=(U-3V)^2\), keep \(f_8\) as in~\eqref{eq:XB4-forced-lift}, and use \(g_2=3\). Give the generic orders, the orders at \(w=3\), the constant residual value, and the splitting decision over \(\mathbb C(S)\). Explain why treating \(3\) as nonsquare over \(\mathbb Q\) answers a different question.
+\item \textbf{Change both terms of the cubic.}\label{ex:XB4-cubic}
+ Keep the centers and \(D(z)\) from~\eqref{eq:XB4-sparse}, and use \(f=z^2w(2+w)D^3\), \(g=z^3w^2(2+2w)D^4\). Give the candidate slope \(h\), the remaining coefficient in the slope test, and the quadratic factor if present. Give the generic splitting type and the corner orders. Explain what would be missing from a matter inference based only on this calculation.
+\item \textbf{Protect two different \(IV^*\) points.}\label{ex:XB4-ivstar}
+ Use \(P=V(U-2V)(U-3V)\), \(f_3=U^4(U-2V)\), \(g_5=U^8(U-3V)\), and the same \(f_8\) as in~\eqref{eq:XB4-e6}. Compute the point orders at \(w=2,3\) and at infinity, and the generic splitting. Determine whether any of the three roots fails the point test. Explain which unit, if any, is used at each root.
+\item \textbf{Blow up a changed simple point.}\label{ex:XB4-blow}
+ In the local frame take \(f=z^4(2+u)+z^8\), \(g=z^5u(3+u)\). Give the point orders, the exceptional powers removed for \(f,g,\Delta\), the two transformed coefficient pairs restricted to \(E\), and the orders where \(E\) meets strict \(S\). Give the trace conversion factor \(\lambda\) for the adjoint \(\mathfrak e_8\) reference. Explain why a point blowup changes the base even when \(E\) is generically \(I_0\).
+\item \textbf{Move the tangency.}\label{ex:XB4-tangent}
+ Keep \(Q\) and the other \(P_i\) in~\eqref{eq:XB4-lifts45}; use \(P_6=2+w-3w^2-2w^3\). Compute the two strict residual degrees, the roots of the first residual with multiplicities, and the orders at its double root. Give the old formal external counts and decide separately whether their gauge equations pass and whether the ordinary simple-root matter inference applies. Explain why these two decisions differ.
+\end{enumerate}
+
+Use \path{benchmark/tasks.json} for the bounded fields and \path{benchmark/PROTOCOL.md} for submission. Written explanations are assessed by a reader.
+
+\section*{Status and sources}
+\label{sec:XB4-status}
+
+\noindent\textcolor{RoyalBlue}{\textbf{\S1. Coefficient restrictions and lifts.}}
+The degree bound, exact sequence, Cox lifts and chart changes are \ec{MATH}. For the effective-divisor argument and adjunction see \textcite{XBFourMT12}, arXiv:1201.1943v3, PDF pp.~5--6, eqs.~(2.5)--(2.6). For the restriction sequence see \textcite{XBFourMT14}, arXiv:1412.6112v4, \S3.1, eqs.~(3.3)--(3.6). The discriminant frame uses the Weierstrass convention $\Delta_{\rm book}=4f^3+27g^2$.
+
+\medskip\noindent\textcolor{RoyalBlue}{\textbf{\S2. The isolated section.}}
+The forced orders, discriminant, point tests and cover splitting are \ec{MATH}. The ordinary algebra and no localized enhancement matter  on the isolated rational section are \ec{GEO-E}, using \textcite{XBFourMT12}, \S3.1.2 and Table~2, and \textcite{XBFourKMSS}, arXiv:1106.3854v1, \S5, eq.~(5.3). The pure gauge comparison is \ec{ANOM} in the trace frame of \textcite{XBFourKMT}, arXiv:1008.1062v1, Table~1 and eqs.~(2.11)--(2.13).
+
+\medskip\noindent\textcolor{RoyalBlue}{\textbf{\S3. Double and cubic covers.}}
+The coefficient, cover, chart and order calculations are \ec{MATH}. For the minimal local algebra dictionary, \ec{GEO-E}, see \textcite{XBFourKMSS}, \S\S5--6, and \textcite{XBFourMT12}, \S3.4, eqs.~(3.23)--(3.31). The cubic discriminant here is the negative of the Weierstrass convention, and the normalization calculation is for the displayed sparse cubic. No spectrum is assigned from the branch divisor or from the semisplit change.
+
+\medskip\noindent\textcolor{RoyalBlue}{\textbf{\S4. Exceptional square test.}}
+The ruled lifts and changed point orders are \ec{MATH}; the ordinary \(IV^*\) algebra labels are \ec{GEO-E}. See \textcite{XBFourKMSS}, \S7, eq.~(7.1), and \textcite{XBFourMT14}, \S\S4.2--4.4. Absence of a \((4,6)\) point is asserted for the specified Weierstrass sections, without a global resolution or matter theorem.
+
+\medskip\noindent\textcolor{RoyalBlue}{\textbf{\S5. Forced zeros and the point blowup.}}
+The degree, exact orders and chart quotients are \ec{MATH}. See \textcite{XBFourMT14}, \S4.4, and \textcite{XBFourMT12}, PDF~p.~6, for the obstruction and base operation, and \textcite{XBFourKMSS}, \S7, eq.~(7.3), for the generic \(II^*\) label (\ec{GEO-E}). The \ec{ANOM} trace translation uses \textcite{XBFourKMT}, eqs.~(2.34)--(2.36) and Table~1, and \textcite{XBFourOSTY}, arXiv:1408.5572v2, p.~3 before \S1.1, with the curvature frame of B.3.
+
+\medskip\noindent\textcolor{RoyalBlue}{\textbf{\S6. Two split multiplicative fibers.}}
+The simultaneous Tate lifts, residuals and changed tangency are \ec{MATH}. The raw \(I_4,I_5\) Tate powers follow \textcite{XBFourKMSS}, arXiv:1106.3854v1, Appendix~A, Table~2 (PDF~p.~23). Table~3 (PDF~p.~25) uses compact forms with selected coefficients suppressed. The ordinary matter, \ec{GEO-E}, imports the selected model of B.1 under its split, transverse and simple-root premises; see \textcite{XBFourMT11}, arXiv:1106.3563v3, eqs.~(2.26)--(2.29). The polynomial comparison (\ec{ANOM}) uses B.3 and \textcite{XBFourKMT}, eqs.~(2.11)--(2.13). The changed matter is undetermined.
+
+\clearpage
+\printbibliography[heading=subbibliography]

@@ -1,0 +1,13 @@
+\begin{tikzpicture}[>=stealth,every node/.style={font=\small,align=center}]
+\node[draw,minimum width=3.5cm] (sw) at (0,1.5){SW polynomial\\$x^2=z^3+gz+u$};
+\node[draw,minimum width=4cm] (iib) at (6,1.5){isolated suspension\\$a_0^2+a_1^2+x^2-z^3-gz-u$};
+\node[draw,minimum width=3.5cm] (ws) at (0,-.3){$[\lambda]=1$\\$([u],[g])=(6/5,4/5)$};
+\node[draw,minimum width=4cm] (wi) at (6,-.3){$q_\Omega=5/6$\\$([u],[g])=(6/5,4/5)$};
+\draw[->] (sw.east)--node[above]{suspend}(iib.west);
+\draw[->] (sw.south)--(ws.north);
+\draw[->] (iib.south)--node[right]{Jacobi and residue}(wi.north);
+\draw[<->] (ws.east)--node[above]{same list}(wi.west);
+\node[draw] (physical) at (3,-2){$u$ vacuum, $g$ source\\$(A_1,A_2)$ interpretation};
+\draw[->,dashed] (ws.south)--(physical.north west);
+\draw[->,dashed] (wi.south)--node[right]{decoupled IIB}(physical.north east);
+\end{tikzpicture}

@@ -1,0 +1,1004 @@
+\chapter{Supersymmetry algebras and the dimensional ladder}
+\label{ch:V01}
+
+\noindent\textbf{What to carry forward.}\enspace
+A label such as $\mathcal{N}=2$ acquires its physical meaning only after the spacetime dimension
+is specified. This chapter turns the super-Poincar\'e algebra into a way to count real
+supercharges, follow them through ordinary dimensional reduction, and recognize the R-symmetry
+and shortening conditions they allow. The master tables in \S\ref{sec:V01-table} collect this
+dictionary for the theories used later in the book.
+
+\begin{keybox}{What this chapter delivers}
+The real supercharge count and spinor reality type in every dimension $d=2,\dots,11$
+(\S\ref{sec:V01-count}); the R-symmetry that rotates them (\S\ref{sec:V01-rsym}); the
+dimensional ladder that carries one count across many $(d,\mathcal{N})$ labels
+(\S\ref{sec:V01-ladder}); the BPS bound and the shortening that protects BPS data
+(\S\ref{sec:V01-bps}); the superconformal ceiling that bounds where interacting fixed
+points live (\S\ref{sec:V01-sconf}); and the master tables that collect it all
+(\S\ref{sec:V01-table}).
+\end{keybox}
+
+\section{Counting supersymmetry from the algebra}
+\label{sec:V01-intro}
+
+A $4d\ \mathcal{N}=2$ theory has eight real supercharges, while a $3d\ \mathcal{N}=2$ theory has
+four. The Lorentz spinor changes with dimension, so the number of copies named by $\mathcal{N}$
+cannot by itself tell us the number of generators. We therefore begin with real counts:
+$2d\ (0,1)$
+has one, $2d\ (0,2)$ and $3d\ \mathcal{N}=1$ have two, $4d\ \mathcal{N}=1$ has four,
+$4d\ \mathcal{N}=2$ and $5d\ \mathcal{N}=1$ have eight, and
+$4d\ \mathcal{N}=4$ has sixteen. The notation changes with dimension, while an ordinary
+supersymmetry-preserving reduction keeps the count.
+
+Volume~0 develops the supersymmetric field-theory structures used by later constructions.
+Here the algebra determines the count and its dimensional translations. Subsequent chapters
+supply the multiplets, dynamics, and examples associated with each dimension.
+
+\begin{keybox}{Two things this volume is not}
+\textbf{(i)} Volume~0 is not a comprehensive quantum field theory textbook. It teaches the
+supersymmetry toolkit the rest of the book \emph{uses}, routing the full proofs and dynamics to
+their later homes. \textbf{(ii)} The label
+$\mathcal{N}$ (or $(p,q)$) does not denote the same amount of supersymmetry across dimensions:
+the invariant along the dimensional ladder is the real supercharge \emph{count}, not the label
+(\S\ref{sec:V01-ladder}).
+\end{keybox}
+
+The super-Poincar\'e anticommutator does more than name a symmetry. Its spinor indices determine
+the possible real supercharges; its positive expectation values bound the mass of charged states.
+After counting the spinors, we follow the same generators into lower dimensions and then use
+positivity again for BPS states and conformal primaries.
+
+\medskip\noindent\textbf{The super-Poincar\'e algebra.}\enspace
+\label{sec:V01-algebra}
+
+Under the usual assumptions on a nontrivial scattering theory, the graded extension of
+Poincar\'e symmetry is tightly constrained. The Coleman--Mandula theorem forbids the
+Poincar\'e generators from combining nontrivially with any internal symmetry through
+\emph{bosonic} charges. The supercharges evade it because they are \emph{fermionic}: they transform
+as spinors of the Lorentz group. The Haag--Lopusza\'nski--Sohnius theorem then shows that the
+resulting graded extension is essentially unique. We work throughout in Lorentzian signature
+$\eta=\mathrm{diag}(-,+,\dots,+)$ with the Lorentzian spinor conventions stated here.
+
+A supercharge $Q$ is a spinor of $\mathrm{Spin}(1,d-1)$. The defining relation of the algebra is
+the anticommutator of two supercharges, which closes on the translations,
+\begin{equation}
+\label{eq:V01-QQ}
+\{Q_\alpha,\,\bar Q_{\dot\beta}\}=2\,(\sigma^\mu)_{\alpha\dot\beta}\,P_\mu ,
+\end{equation}
+written here in the four-dimensional two-component form for definiteness; in general $d$ the
+right-hand side is $(C\Gamma^\mu)_{\alpha\beta}P_\mu$ with $C$ the charge-conjugation matrix. The supercharges commute with the momentum, $[P_\mu,Q_\alpha]=0$, and rotate as
+spinors under the Lorentz generators, $[M_{\mu\nu},Q_\alpha]=-(\sigma_{\mu\nu})_\alpha{}^\beta
+Q_\beta$. In a unitary representation, the expectation value of an anticommutator of a
+supercharge with its adjoint is nonnegative. The matrix $2\sigma^\mu P_\mu$ in
+\eqref{eq:V01-QQ} inherits that positivity in the appropriate state and frame; it leads to the
+energy bound in \S\ref{sec:V01-bps}. The spinor indices on the left require reality and
+chirality conditions, which fix the count in \S\ref{sec:V01-count}.
+
+\medskip\noindent\textbf{Extended supersymmetry and central charges.}\enspace
+With $\mathcal{N}$ supercharges $Q^I$, $I=1,\dots,\mathcal{N}$, the algebra admits an extension
+that the minimal case does not:
+\begin{equation}
+\label{eq:V01-central}
+\{Q^I_\alpha,\,\bar Q_{\dot\beta\,J}\}=2(\sigma^\mu)_{\alpha\dot\beta}P_\mu\,\delta^I_J ,
+\qquad
+\{Q^I_\alpha,\,Q^J_\beta\}=\epsilon_{\alpha\beta}\,Z^{IJ} ,
+\end{equation}
+where $Z^{IJ}=-Z^{JI}$ is a Lorentz-scalar \emph{central charge}, commuting with the
+super-Poincar\'e generators. Higher-dimensional algebras can also carry antisymmetric tensorial
+charges $Z_{\mu_1\cdots\mu_p}$. These transform under Lorentz rotations and are not central in
+the strict sense; they measure charges of extended objects. For a particle with scalar central
+charge, positivity relates its mass to the charge in \S\ref{sec:V01-bps}. In four-dimensional
+Seiberg--Witten theory that charge combines electric and magnetic quantum numbers with
+Coulomb-branch coordinates.
+
+\medskip\noindent\textbf{The Nahm ceiling.}\enspace
+With a bound on the spin content of particle multiplets, representation theory also restricts the number of supercharges. A multiplet of
+a super-Poincar\'e algebra with more than $32$ real supercharges necessarily contains fields of
+spin greater than two, while $32$ real supercharges already force a spin-two field in a massless
+multiplet. This is the physical ceiling used in field theory: $d=11$ is the top gravity-coupled
+case with a $32$-component minimal spinor, and a formal $d=12$ spinor would carry $64$ real
+components and force higher-spin states. We state this Nahm ceiling and use it, citing the proof
+rather than reproducing it (\S\ref{sec:V01-gap}). It is the reason the dimensional ladder treats
+$32Q$ as an ambient ceiling rather than an ordinary row of decoupled QFTs.
+
+\section[Spinors and supercharge counting]{Spinor reality, R-symmetry, and supercharge accounting}
+\label{sec:V01-count}
+
+How many real supercharges does the minimal spinor carry in dimension $d$? The answer is fixed by
+the reality structure of a spinor of $\mathrm{Spin}(1,d-1)$. That structure comes from the real
+Clifford algebra, and it repeats with period eight in $d$ (the Bott periodicity of the real
+Clifford algebras). A spinor can carry up to two independent reductions of its components:
+\begin{itemize}
+\item a \emph{Majorana} (M) condition, a reality condition $\psi^*=B\psi$ compatible with the
+Lorentz action, available when the charge-conjugation matrix squares the right way; it halves the
+real dimension;
+\item a \emph{Weyl} (W) condition, a chirality projection $\Gamma_*\psi=\pm\psi$, available in
+even $d$; it also halves the dimension.
+\end{itemize}
+When both conditions hold at once the spinor is Majorana--Weyl (MW), and it is quartered. When the
+natural reality condition pairs two spinors instead of constraining one, the spinor is
+symplectic-Majorana (SM); if a chirality also survives, it is symplectic-Majorana--Weyl (SMW).
+Which of $\{$M, W, MW, SM, SMW$\}$ occurs in dimension $d$ is fixed by $(d-2)\bmod 8$. The minimal
+real supercharge count then follows from the type and the complex Dirac dimension $2^{\lfloor d/2\rfloor}$:
+\begin{equation}
+\label{eq:V01-counts}
+\begin{aligned}
+&\text{M:}\ 2^{\lfloor d/2\rfloor};\quad
+\text{MW:}\ 2^{\lfloor d/2\rfloor-1}\ \text{(per chirality)};\\
+&\text{SM:}\ 2^{\lfloor d/2\rfloor+1};\quad
+\text{SMW:}\ 2^{\lfloor d/2\rfloor}\ \text{(per chirality)} .
+\end{aligned}
+\end{equation}
+Evaluating the type and \eqref{eq:V01-counts} dimension by dimension gives the minimal real
+supercharge count, the first column every later chapter reads:
+\begin{equation}
+\label{eq:V01-table-counts}
+\begin{array}{l|cccccccccc}
+d & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10 & 11\\\hline
+\text{type} & \text{MW} & \text{M} & \text{M} & \text{SM} & \text{SMW} & \text{SM} & \text{M} & \text{M} & \text{MW} & \text{M}\\
+\text{min }Q & 1 & 2 & 4 & 8 & 8 & 16 & 16 & 16 & 16 & 32
+\end{array}
+\end{equation}
+The pattern is not a list to memorize. The allowed reality condition changes with the real
+Clifford algebra, while the Dirac spinor grows with dimension. The count is \emph{not} strictly increasing in $d$: it is $16$ for $d=7,8,9,10$
+and jumps to $32$ only at $d=11$, the gravity-coupled ceiling. The $d=8$ case also has a
+$16$-real-component minimal spinor but no Majorana--Weyl spinor. Equivalently, the Weyl spinor
+there is complex, and the real Majorana package is not chiral. So the naive expectation ``even $d$
+has Majorana--Weyl spinors'' is wrong: the reality type decides, not the parity of $d$. The count
+records the same content either way. In four dimensions the four real components are often packaged
+as a complex Weyl supercharge plus its conjugate; the table labels the equivalent real Majorana
+package.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+  \draw[gray!35] (0,0) circle (1.8);
+  \foreach \r/\type/\dims in {%
+      0/MW/{2,\,10}, 1/M/{3,\,11}, 2/M/{4}, 3/SM/{5},
+      4/SMW/{6}, 5/SM/{7}, 6/M/{8}, 7/M/{9}}{
+    \node[draw,rounded corners,fill=white,inner sep=2.2pt,font=\scriptsize,align=center]
+      at ({90-45*\r}:1.8) {$\type$\\[-2pt]{\tiny $d{=}\dims$}};
+    \node[font=\tiny,gray] at ({90-45*\r}:2.62) {$r{=}\r$};
+  }
+  \node[align=center,font=\scriptsize,text width=1.8cm] at (0,0)
+    {reality type by\\ $(d{-}2)\bmod 8$};
+\end{tikzpicture}
+\caption{The spinor reality type is periodic in $(d-2)\bmod 8$ (Bott periodicity of the real
+Clifford algebra), so it is fixed by the residue $r$ alone. Dimensions $d=2,\dots,9$ represent
+the eight residue classes; $d=10$ has the reality type of $d=2$, and $d=11$ that of $d=3$.
+The minimal real \emph{count}, the type applied to the Dirac
+dimension $2^{\lfloor d/2\rfloor}$, is \emph{not} periodic: it grows with $d$ even where the type
+repeats.}
+\label{fig:V01-bott}
+\end{figure}
+
+An amount of supersymmetry with $\mathcal{N}$ copies of the minimal spinor, or with chirality
+content $(p,q)$ in the even dimensions that admit it, carries $\mathcal{N}$ (respectively $p+q$)
+times the minimal count of \eqref{eq:V01-table-counts}. That product is the single number the
+next two sections organize.
+
+\medskip\noindent\textbf{R-symmetry.}\enspace
+\label{sec:V01-rsym}
+
+The $\mathcal{N}$ supercharges of an extended algebra can be rotated into one another by a global
+symmetry that commutes with the Lorentz group and acts on the index $I$ of \eqref{eq:V01-central}.
+This is the \emph{R-symmetry}: the automorphism group of the supersymmetry algebra,
+\begin{equation}
+\label{eq:V01-Raction}
+[\,R_a,\,Q^I_\alpha\,]=(t_a)^I{}_J\,Q^J_\alpha ,
+\end{equation}
+with $t_a$ the generators in the representation carried by the supercharges. As a first mnemonic,
+real, complex, and symplectic supercharge packages are rotated respectively by orthogonal, unitary,
+and compact symplectic automorphism groups. The actual R-symmetry of a physical or superconformal
+theory is dimension-dependent, and can be reduced by chirality, central charges, or projectivization.
+The master R-symmetry table below (Table~\ref{tab:V01-master-rsym}) is the authoritative lookup used
+by the rest of the book. At a superconformal fixed point, a particular R-current enters the larger algebra of
+\S\ref{sec:V01-sconf}. When the ultraviolet theory has several abelian currents, identifying
+that current requires the appropriate extremization principle: $a$-maximization in $4d$,
+$F$-maximization in $3d$, or $c$-extremization in $2d$.
+
+The extremes are as important as the middle of the ladder. At the very bottom, a purely
+two-dimensional chiral algebra can have just one real supercharge: $2d\ (0,1)$ or $(1,0)$ has a
+single Majorana--Weyl generator and no continuous R-symmetry, only the discrete sign automorphism
+of that generator. With two real supercharges the R-symmetry can still be small or absent. The $3d\ \mathcal{N}=1$ and
+$2d\ (1,1)$ algebras have no continuous R-symmetry that acts as a superconformal R-current. The
+chiral $2d\ (0,2)$ algebra does: it has a right-moving $U(1)_R$. With sixteen real supercharges the
+R-symmetry is large enough to dominate the representation theory. Here $4d\ \mathcal{N}=4$ has
+$SU(4)_R\simeq \mathrm{Spin}(6)$, and $3d\ \mathcal{N}=8$ superconformal theories have
+$\mathrm{Spin}(8)_R$ (the maximal-SYM Lagrangian shows only the scalar-rotation $\mathrm{Spin}(7)$,
+enhanced in the infrared). The high-dimensional rows are smaller. The $8d\ \mathcal{N}=1$ row has
+$U(1)_R$, from the two transverse directions to a 7-brane, and $7d\ \mathcal{N}=1$ has $SU(2)_R$.
+The $5d$ maximal super Yang--Mills and $6d\ (2,0)$ rows have $USp(4)_R\simeq\mathrm{Spin}(5)_R$, and
+$6d\ (1,1)$ has the $\mathrm{Spin}(4)_R$ of its nonchiral sixteen supercharges. These high-symmetry
+rows are not
+decorative. They are the reason the maximally supersymmetric constructions are so rigid. They are
+also the rows from which maximal-SYM and sixteen-supercharge fixed-point discussions read their
+protected data.
+
+Three identifications recur and are worth fixing against their common confusions. In four
+dimensions, $\mathcal{N}=2$ has R-symmetry $SU(2)_R\times U(1)_R$, not $SU(3)$: the
+two Weyl supercharges $Q^I_\alpha$, carrying eight real components in total, form an $SU(2)_R$ doublet and
+carry a $U(1)_R$ charge. That automorphism algebra has dimension four and rank two; $SU(3)$ has
+dimension eight, too large to act on a doublet. In two dimensions, the $(0,2)$ algebra has a single
+$U(1)_R$, the right-moving R-symmetry. The left-moving $U(1)_L$ that often accompanies it is a
+\emph{flavor} current, used in $c$-extremization, not an R-symmetry factor. In five dimensions,
+$\mathcal{N}=1$ has R-symmetry $SU(2)_R$. The $U(1)_I$ instanton symmetry that enhances to $E_n$ at
+the ultraviolet fixed point is a \emph{flavor} symmetry, not an R-symmetry. Each of these is a
+row of the R-symmetry table (Table~\ref{tab:V01-master-rsym}). Their Lie-algebra
+ranks and dimensions distinguish the proposed groups. The remaining cells follow the same rule:
+$3d\ \mathcal{N}=4$ has
+$SU(2)\times SU(2)$ (the algebra $\mathfrak{so}(4)$), and $6d\ (2,0)$ has $USp(4)$, the spin cover
+$\mathrm{Spin}(5)$ of $SO(5)$, of dimension ten and rank two.
+
+\section{The dimensional ladder}
+\label{sec:V01-ladder}
+
+For an ordinary circle reduction with supersymmetry-preserving boundary conditions and no
+projection, the higher-dimensional supercharges yield the same number of lower-dimensional
+generators. Their Lorentz representation changes, so the \emph{label} $\mathcal{N}$ changes while
+the real count stays fixed. A reduction with a twist or projection need not preserve them all.
+Even when two theories share a count, their chirality and R-symmetry can differ. The following
+table therefore separates reduction chains from same-count chiral variants.
+
+\begin{table}[ht]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.18}
+\begin{tabular}{@{}c >{\raggedright\arraybackslash}p{7.2cm} >{\raggedright\arraybackslash}p{4.2cm}@{}}
+\toprule
+real $Q$ & balanced reduction ladder & chiral / same-count variants\\
+\midrule
+1 & purely $2d$ & $2d\ (0,1)$ or $(1,0)$; the minimal chiral field-theory row\\
+\midrule
+2 & $3d\ \mathcal{N}{=}1 \to 2d\ (1,1)$ & $2d\ (0,2)$ or $(2,0)$; the minimal chiral gauge-theory row\\
+\midrule
+4 & $4d\ \mathcal{N}{=}1 \to 3d\ \mathcal{N}{=}2 \to 2d\ (2,2)$ & $2d\ (0,4)$ is same count, different chirality\\
+\midrule
+8 & $6d\ (1,0) \to 5d\ \mathcal{N}{=}1 \to 4d\ \mathcal{N}{=}2 \to 3d\ \mathcal{N}{=}4 \to 2d\ (4,4)$ & $2d\ (0,8)$ chiral cousins; hypermultiplet row\\
+\midrule
+16 & \begin{tabular}[t]{@{}l@{}}
+$10d\ \mathcal{N}{=}1\ \mathrm{SYM} \to 9d\ \mathcal{N}{=}1 \to 8d\ \mathcal{N}{=}1 \to 7d\ \mathcal{N}{=}1$\\
+$\to 6d\ (1,1)$
+$\to 5d\ \mathcal{N}{=}2 \to 4d\ \mathcal{N}{=}4 \to 3d\ \mathcal{N}{=}8 \to 2d\ (8,8)$
+\end{tabular} & $6d\ (2,0)$ is chiral 16Q, not an ordinary Yang--Mills Lagrangian\\
+\midrule
+32 & $11d$ super-Poincar\'e / ten-dimensional type-II algebra & ceiling for gravity-coupled algebras, not a Volume~0 decoupled-QFT row\\
+\bottomrule
+\end{tabular}
+\caption{The dimensional ladder by real supercharge count. The one-supercharge row is genuinely
+two-dimensional; later arrows are ordinary circle reductions, so the count is conserved while the
+dimension-dependent label changes. Same-count rows with different chirality are not
+interchangeable.}
+\label{tab:V01-ladder-counts}
+\end{table}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[
+   x=1.7cm,y=0.85cm,
+   box/.style={draw,rounded corners,fill=white,inner sep=1.5pt,font=\scriptsize,
+               align=center,minimum width=1.15cm,minimum height=0.62cm},
+   red/.style={->,gray!70,shorten >=1.5pt,shorten <=1.5pt}]
+  \foreach \c/\lab in {0/{$1Q$},1/{$2Q$},2/{$4Q$},3/{$8Q$},4/{$16Q$}}
+     \node[font=\footnotesize\bfseries] at (\c,8.7) {\lab};
+  % 16Q column
+  \node[box](a10) at (4,8) {$10d$\\$\mathcal{N}{=}1$};
+  \node[box](a9)  at (4,7) {$9d$\\$\mathcal{N}{=}1$};
+  \node[box](a8)  at (4,6) {$8d$\\$\mathcal{N}{=}1$};
+  \node[box](a7)  at (4,5) {$7d$\\$\mathcal{N}{=}1$};
+  \node[box](a6)  at (4,4) {$6d$\\$(1,1)$};
+  \node[box](a5)  at (4,3) {$5d$\\$\mathcal{N}{=}2$};
+  \node[box](a4)  at (4,2) {$4d$\\$\mathcal{N}{=}4$};
+  \node[box](a3)  at (4,1) {$3d$\\$\mathcal{N}{=}8$};
+  \node[box](a2)  at (4,0) {$2d$\\$(8,8)$};
+  \foreach \hi/\lo in {a10/a9,a9/a8,a8/a7,a7/a6,a6/a5,a5/a4,a4/a3,a3/a2} \draw[red](\hi)--(\lo);
+  \node[box,fill=gray!10](a6b) at (4.92,4) {$6d$\\$(2,0)$};
+  % 8Q column
+  \node[box](b6) at (3,4) {$6d$\\$(1,0)$};
+  \node[box](b5) at (3,3) {$5d$\\$\mathcal{N}{=}1$};
+  \node[box](b4) at (3,2) {$4d$\\$\mathcal{N}{=}2$};
+  \node[box](b3) at (3,1) {$3d$\\$\mathcal{N}{=}4$};
+  \node[box](b2) at (3,0) {$2d$\\$(4,4)$};
+  \foreach \hi/\lo in {b6/b5,b5/b4,b4/b3,b3/b2} \draw[red](\hi)--(\lo);
+  % 4Q column
+  \node[box](e4) at (2,2) {$4d$\\$\mathcal{N}{=}1$};
+  \node[box](e3) at (2,1) {$3d$\\$\mathcal{N}{=}2$};
+  \node[box](e2) at (2,0) {$2d$\\$(2,2)$};
+  \foreach \hi/\lo in {e4/e3,e3/e2} \draw[red](\hi)--(\lo);
+  % 2Q column
+  \node[box](f3) at (1,1) {$3d$\\$\mathcal{N}{=}1$};
+  \node[box](f2) at (1,0) {$2d$\\$(1,1)$};
+  \draw[red](f3)--(f2);
+  % 1Q column
+  \node[box](g2) at (0,0) {$2d$\\$(0,1)$};
+  % 32Q ceiling
+  \node[draw,densely dashed,rounded corners,fill=gray!12,font=\scriptsize,align=center,inner sep=3pt]
+     at (2.35,9.7) {$32Q$ ceiling: $11d$ and $10d$ type II (gravity-coupled, not a QFT column)};
+\end{tikzpicture}
+\caption{The dimensional ladder by real supercharge count. Each column is one count; a circle
+reduction moves \emph{down} a column (arrows), conserving the count while the $(d,\mathcal{N})$
+label changes. Chiral cousins carry the same count by a different chirality: the $6d\,(2,0)$ theory
+beside the non-chiral $6d\,(1,1)$, and the $2d\,(p,q)$ rows. The $32Q$ row is the gravity-coupled
+ceiling, not a decoupled-QFT column. This is the picture behind Table~\ref{tab:V01-ladder-counts}.}
+\label{fig:V01-ladder}
+\end{figure}
+
+Table~\ref{tab:V01-ladder-counts} displays the named rungs the book uses most often, not every
+possible label in every dimension. The exceptional first row is possible because a $2d$
+Majorana--Weyl spinor has one real component per chirality: a $(0,1)$ or $(1,0)$ theory is a
+one-supercharge theory, not a shorthand for a hidden two-supercharge algebra. The complete
+low-dimensional field-theory list has the same simple arithmetic behind it. In three dimensions
+$\mathcal{N}=1,\dots,8$ carry $2,4,\dots,16$ real supercharges. In four dimensions
+$\mathcal{N}=1,2,3,4$ carry $4,8,12,16$. In five dimensions $\mathcal{N}=1,2$ carry $8,16$. In six
+dimensions the standard rows are $(1,0)$, $(1,1)$, and $(2,0)$. Seven through ten dimensions each
+have the $\mathcal{N}=1$ sixteen-supercharge pure-SYM row. Two dimensions are more flexible,
+because the left- and right-moving supercharges can be chosen independently: $(p,q)$ has $p+q$ real
+supercharges. The count table below records the compact version of this list; the count itself
+always comes from \eqref{eq:V01-table-counts}.
+
+The one-supercharge row is the first place where the count is too small to hide behind any
+higher-dimensional notation. It is a genuinely two-dimensional possibility: a $2d\ (0,1)$ theory
+has one right-moving supercharge, and the left-moving $(1,0)$ version is its parity mirror. The
+two-supercharge row is the first row connected to ordinary higher-dimensional reduction. In three
+dimensions $\mathcal{N}=1$ means two real supercharges; reducing it on a circle gives
+$2d\ (1,1)$, again two real supercharges. The chiral
+$2d\ (0,2)$ algebra also has two real supercharges, but it is not just the reduction of the
+balanced $(1,1)$ theory. Its right-moving chirality, its Fermi multiplets, and its $U(1)_R$ are
+genuine two-dimensional field-theory data, which is why a $(0,2)$ gauge theory is not a disguised
+$(2,2)$ theory. The lesson is already visible here: a
+supercharge count is necessary information, but it is not a complete theory label.
+
+The four-supercharge ladder collects
+\begin{equation}
+\label{eq:V01-track4}
+4d\ \mathcal{N}{=}1\ \cong\ 3d\ \mathcal{N}{=}2\ \cong\ 2d\ (2,2)
+\ =\ 4\ \text{real supercharges},
+\end{equation}
+This is the standard four-supercharge field-theory row: four supercharges are just enough for
+chiral multiplets, holomorphic superpotentials, chiral rings, and $a$-maximization in four
+dimensions, but not enough for the rigidity of the eight- or sixteen-supercharge rows.
+
+The eight-supercharge ladder collects
+\begin{equation}
+\label{eq:V01-track8}
+6d\ (1,0)\ \cong\ 5d\ \mathcal{N}{=}1\ \cong\ 4d\ \mathcal{N}{=}2
+\ \cong\ 3d\ \mathcal{N}{=}4\ \cong\ 2d\ (4,4)
+\ =\ 8\ \text{real supercharges},
+\end{equation}
+This is the hypermultiplet row: hypermultiplets, Coulomb-Higgs factorization, four-dimensional
+Coulomb-branch low-energy data, and enough protection that many statements about the low-energy
+effective theory become exact.
+
+The sixteen-supercharge row is a different animal. One branch is the maximally supersymmetric
+Yang--Mills ladder,
+\begin{equation}
+\label{eq:V01-track16}
+\begin{aligned}
+10d\ \mathcal{N}{=}1\ \mathrm{SYM}
+&\to 9d\ \mathcal{N}{=}1
+\to 8d\ \mathcal{N}{=}1
+\to 7d\ \mathcal{N}{=}1
+\to 6d\ (1,1)\\
+&\to 5d\ \mathcal{N}{=}2
+\to 4d\ \mathcal{N}{=}4
+\to 3d\ \mathcal{N}{=}8
+\to 2d\ (8,8),
+\end{aligned}
+\end{equation}
+all with $16$ real supercharges. Another branch with the same count is the chiral
+$6d\ (2,0)$ theory: it has no ordinary Yang--Mills Lagrangian in six dimensions, yet it carries
+sixteen real supercharges and sits on the same count ladder, its circle reduction landing on the
+five-dimensional maximal theory. It is not ``more of the same'' as the eight-supercharge row; the
+larger R-symmetry and the absence or presence of a Lagrangian are load-bearing field-theory data.
+
+The high-dimensional end of this sequence is still field theory. Ten-dimensional
+$\mathcal{N}=1$ SYM is the parent pure gauge theory; reducing it gives legitimate
+non-gravitational $9d$, $8d$, and $7d$ $\mathcal{N}=1$ SYM theories. None of these
+sixteen-supercharge rows is forced to contain a graviton. The $8d$ row describes the gauge theory on a 7-brane in F-theory constructions; the neighboring
+$7d\ \mathcal{N}=1$ row enters constructions with $G_2$ geometry. Their sixteen-supercharge
+counts follow from the same ten-dimensional parent.
+
+There is one useful field-theory check on this row, and it is a short derivation rather than a
+slogan. A propagating minimal pure super Yang--Mills Lagrangian has only a gauge field and one
+gaugino, so it has the familiar on-shell degree-of-freedom match only where their physical
+polarizations agree. A massless vector in $d$
+dimensions has $d-2$ physical polarizations, while the minimal gaugino carries half the minimal
+real supercharge count of \eqref{eq:V01-table-counts} on shell (the Dirac equation halves the
+off-shell components); equating the two,
+\begin{equation}
+\label{eq:V01-symmatch}
+d-2\ =\ \tfrac12\,Q_{\min}(d)
+\quad\Longrightarrow\quad
+d-2\in\{1,2,4,8\},\qquad d\in\{3,4,6,10\},
+\end{equation}
+since $Q_{\min}=2,4,8,16$ at $d=3,4,6,10$ gives $\tfrac12 Q_{\min}=1,2,4,8=d-2$, and no other
+dimension matches. These four are the \emph{minimal} super-Yang--Mills theories; reducing the
+ten-dimensional one on a torus generates the entire maximal-SYM ladder \eqref{eq:V01-track16}.
+The reduction also fixes each rung's R-symmetry. Reducing $10d\ \mathcal{N}=1$ SYM to $D$
+dimensions leaves $10-D$ adjoint scalars. The $SO(10-D)$ that rotates them is the R-symmetry of the
+maximal theory. It acts directly on the scalars; on the gaugino, and hence on the supercharges, it
+acts through its spin cover. The group acting on the \emph{supercharges} is therefore $\mathrm{Spin}(10-D)$.
+For $D=8$ this is $SO(2)\simeq U(1)_R$. For $D=7$ the scalars rotate by $SO(3)$, and the
+supercharges feel its double cover $SU(2)_R=\mathrm{Spin}(3)$. This is the $SU(2)_R$ of the master
+table, \emph{not} a quotient of it. The pattern continues down to $D=3$, where the Lagrangian shows
+only $\mathrm{Spin}(7)$. If the infrared limit exists and is superconformal, its R-symmetry is $\mathrm{Spin}(8)$.
+
+Finally, the thirty-two-supercharge ceiling is the algebraic upper edge. It is the spinor size of
+eleven-dimensional super-Poincar\'e symmetry and of the type-II ten-dimensional algebras, and it
+tells us why the ladder stops. It is not a row of ordinary decoupled QFTs inside Volume~0. With
+that many supercharges one is at the gravity-coupled ceiling, not at a stand-alone supersymmetric
+field theory in the sense this volume teaches. Going to $64Q$, as in a formal twelve-dimensional
+spinor algebra, would force higher-spin states.
+
+The invariant under the ordinary reduction is the count, not the symbol $\mathcal{N}$. Four examples make the point. Four-dimensional
+$\mathcal{N}=2$ and three-dimensional $\mathcal{N}=2$ are \emph{different} amounts, eight against
+four, because the minimal spinor halves between the two dimensions. Five-dimensional
+$\mathcal{N}=1$ and four-dimensional $\mathcal{N}=2$ are the \emph{same} amount. Two-dimensional
+$(0,1)$ has no three-dimensional parent with its single count. Two-dimensional $(0,2)$ and
+three-dimensional $\mathcal{N}=1$ share a count but not a chirality. To compare two theories, state the real count first and then specify the dimension, chirality,
+and R-symmetry.
+
+\begin{keybox}{Worked example: embeddings preserve Q}
+A transverse orbifold embedding can select a row of the count table before one constructs a
+quiver. Start with the D3-brane parent, which has sixteen real supercharges. The
+transverse orbifold group $\Gamma$ decides how many survive. The surviving supercharges are those
+left invariant by $\Gamma$ acting on the four-component transverse spinor (the $\mathbf{4}$ of the
+transverse $\mathrm{Spin}(6)\simeq SU(4)$), and each invariant component carries four real
+supercharges. If $\Gamma\subset SU(2)$, one complex transverse direction is inert and two of those
+components stay invariant ($\mathbf{4}\to\mathbf{2}+\mathbf{1}+\mathbf{1}$): the four-dimensional
+probe theory keeps eight of the sixteen supercharges, namely $4d\ \mathcal{N}=2$. This is the
+$\mathbb{C}^2/\Gamma$ ADE block. If $\Gamma$ lies generically in $SU(3)$, only one component stays
+invariant ($\mathbf{4}\to\mathbf{3}+\mathbf{1}$): the probe theory keeps four real supercharges,
+namely $4d\ \mathcal{N}=1$. This is the $\mathbb{C}^3/\Gamma$ chiral-quiver block. If an $SU(3)$ embedding
+accidentally factors through an $SU(2)$ subgroup, the count jumps back to eight real supercharges.
+The embedding thus chooses the row of the ladder before any quiver or superpotential data is read.
+The routing is by complex dimension, not by one volume: $\mathbb{C}^2/\Gamma$ orbifold probes are
+Volume~V chs.\ 3--5 ($8Q$, $4d\ \mathcal{N}=2$); $\mathbb{C}^3/\Gamma$ orbifold probes are
+Volume~V ch.\ 6 ($4Q$, $4d\ \mathcal{N}=1$); the general toric CY3 and dimer machinery is Volume~VI.
+\end{keybox}
+
+\section[Central charges and BPS shortening]{Central charges, the BPS bound, and shortening}
+\label{sec:V01-bps}
+
+For a charged massive state, positivity of the supersymmetry anticommutator constrains
+its rest mass. Saturation produces a shorter representation and an exact relation between mass and charge. In a single central-charge sector, choose a normalization of the charge so that the
+anticommutator acting on a one-particle state of mass $M$ has the Hermitian block
+\begin{equation}
+\label{eq:V01-block}
+A=\begin{pmatrix} M & Z\\ \bar Z & M\end{pmatrix},
+\qquad
+\text{eigenvalues}\quad M\pm|Z| .
+\end{equation}
+Because $A=\{Q,Q^\dagger\}\ge 0$ is a sum of squares, both eigenvalues are nonnegative, which is
+the \emph{BPS bound}
+\begin{equation}
+\label{eq:V01-bpsbound}
+M\ \ge\ |Z| .
+\end{equation}
+A massive state saturating the bound, $M=|Z|>0$, makes $\det A=M^2-|Z|^2$ vanish: the block drops rank, and
+one of the two combinations in this block annihilates the state. These \emph{preserved}
+supercharges are the ones for which $\{Q,Q^\dagger\}=M-|Z|=0$; the remaining \emph{broken}
+supercharges, with eigenvalue $2M$, act nontrivially and build a multiplet that is
+\emph{shortened}, with fewer states. To count them, consider a massive $4d\ \mathcal N=2$
+representation at fixed charge and with a spin-zero Clifford vacuum. Its two spin-polarization
+blocks provide four complex creation operators above the bound and two at saturation.
+Each independent fermionic creation operator can act either zero or one time, so $r$ such
+operators generate $2^r$ states. The long and short representations therefore have $2^4=16$
+and $2^2=4$ states, respectively. Halving the active supercharges has reduced the state count
+by a factor of four in this example. Adding a distinct CPT-conjugate charge sector doubles
+both counts; a different Clifford-vacuum spin changes the comparison and must be specified.
+As long as a state remains in that short representation, its mass follows the algebraic
+charge relation. The algebra alone does not ensure that the same stable one-particle state exists
+throughout moduli space. At a wall of marginal stability it can decay, while short multiplets
+can recombine when the missing states become available. An index or a BPS degeneracy must
+therefore be interpreted in its chamber; the susceptibility to recombination depends on the
+fraction of preserved supersymmetry. This distinction lets us use exact mass relations without
+assuming a fixed spectrum over every deformation.
+
+The canonical instance comes from the Seiberg--Witten solution of four-dimensional $\mathcal{N}=2$
+super Yang--Mills, in the normalization used throughout these notes. There the central charge is the
+holomorphic combination of the electric and magnetic charges $(n_e,n_m)$,
+\begin{equation}
+\label{eq:V01-SW}
+Z\ =\ a\,n_e\ +\ a_D\,n_m ,
+\qquad
+M_{\mathrm{BPS}}\ =\ \sqrt{2}\,|Z| ,
+\end{equation}
+with $a$ and $a_D$ the special coordinate and its dual on the Coulomb branch. The $Z$ in
+\eqref{eq:V01-SW} follows the book's Seiberg--Witten convention. The schematic block
+\eqref{eq:V01-block} instead uses a charge normalized so its positivity bound is $M\ge|Z|$;
+for this example its off-diagonal entry is $\sqrt{2}Z$ as defined in
+\eqref{eq:V01-SW}. For a purely electric BPS
+state, $n_m=0$, the relation gives $M=\sqrt2\,|a|\,|n_e|$ if that state is present;
+a state with $n_m\ne0$ carries magnetic charge. Chapter~1
+states the bound, the shortening mechanism, and this canonical central charge. It computes no
+specific spectrum. Which states are present, and how $a$ and $a_D$ vary, is the dynamics supplied
+by Volume~V's $\mathcal{N}=2$ constructions and Part~III. The block \eqref{eq:V01-block} shows why saturation removes one combination of
+supercharges; the dynamics must determine which charges and states occur.
+
+\section{Superconformal algebras and the unitarity bound}
+\label{sec:V01-sconf}
+
+Some of the theories constructed later flow to conformal fixed points. There the Poincar\'e symmetry enhances to the
+conformal group $SO(d,2)$, and the supersymmetry algebra enlarges with it. This section does for
+the fixed point what \S\ref{sec:V01-bps} did for the massive spectrum. The same positivity that
+turned $\{Q,Q^\dagger\}\ge 0$ into a mass bound now bounds scaling dimensions. The operators that
+saturate the bound are the protected, short spectrum, and a superconformal theory computes them
+exactly. This algebraic relation underlies the fixed-point quantities computed in later chapters.
+
+\medskip\noindent\textbf{From super-Poincar\'e to superconformal.}\enspace
+The conformal group adds to the Poincar\'e generators $(P_\mu,M_{\mu\nu})$ the dilatation $D$ and
+the special conformal generators $K_\mu$. Supersymmetrizing it cannot stop at the Poincar\'e
+supercharges $Q$: closing $Q$ with $K$ forces a second fermionic generator, the
+\emph{superconformal supercharge} $S$, generated by the commutator $[K_\mu,Q]$. It is the
+dimension-lowering partner of $Q$,
+\begin{equation}
+\label{eq:V01-Sgen}
+[\,D,\,Q\,]\ =\ +\tfrac12\,Q ,\qquad\qquad [\,D,\,S\,]\ =\ -\tfrac12\,S ,
+\end{equation}
+so $Q$ raises the scaling dimension by half a unit and $S$ lowers it. The three fermionic
+brackets then close on the three bosonic sectors; in the standard conventions they are
+\begin{equation}
+\label{eq:V01-scfclose}
+\{Q,\bar Q\}=2\sigma^\mu P_\mu ,\qquad
+\{S,\bar S\}=2\sigma^\mu K_\mu ,\qquad
+\{Q_\alpha,S^\beta\}=(\sigma^{\mu\nu})_\alpha{}^\beta\,M_{\mu\nu}+\delta_\alpha^\beta\,(D-c\,R) ,
+\end{equation}
+The first is the super-Poincar\'e relation \eqref{eq:V01-QQ} itself, and the second is its
+conformal conjugate ($P\to K$). The third is the decisive one. Its Lorentz part
+$(\sigma^{\mu\nu})_\alpha{}^\beta M_{\mu\nu}$ annihilates a scalar primary. What remains on the
+diagonal is the combination $D-cR$ of the dilatation and the R-symmetry, with $c$ the algebra
+constant ($c=\tfrac32$ for $4d\ \mathcal{N}=1$). At a fixed point the R-symmetry is therefore no
+longer an external automorphism of the algebra (\S\ref{sec:V01-rsym}) but a \emph{generator inside
+it}, graded next to the dilatation. That single fact makes the R-symmetry load-bearing at a fixed
+point, and it fixes the dimension of a short operator once its R-charge is known.
+
+\medskip\noindent\textbf{The unitarity bound and BPS shortening at the fixed point.}\enspace
+Take a superconformal primary $|\mathcal{O}\rangle$, an operator annihilated by every $S$ (the
+conformal analog of a lowest-weight state), with scaling dimension $\Delta$ and R-charge $R$.
+Exactly as in \S\ref{sec:V01-bps}, the relevant supercharge pairing is a positive Hermitian
+operator. In radial quantization the conformal conjugate of $Q$ is precisely $S=Q^\dagger$, and a
+superconformal primary is annihilated by every $S$, so the diagonal matrix element collapses to a
+single norm,
+\begin{equation}
+\label{eq:V01-scfblock}
+\langle\mathcal{O}|\,\{Q,\,S\}\,|\mathcal{O}\rangle
+\ =\ \langle\mathcal{O}|\,Q^\dagger Q\,|\mathcal{O}\rangle
+\ =\ \big\|\,Q|\mathcal{O}\rangle\,\big\|^{2}\ \ge\ 0 ,
+\end{equation}
+where the $QS=QQ^\dagger$ term dropped because $S|\mathcal{O}\rangle=0$ on a primary. By
+\eqref{eq:V01-scfclose}, the left-hand side equals the eigenvalue $\Delta-c\,R$ (the Lorentz part
+vanishes on a scalar). Reading it off gives a \emph{superconformal shortening bound}, the
+fixed-point counterpart of $M\ge|Z|$,
+\begin{equation}
+\label{eq:V01-unitarity}
+\Delta\ \ge\ c\,R\qquad(\text{scalar primary, the chosen }\{Q,S\}\text{ branch}),
+\end{equation}
+with $c$ the same algebra constant as in \eqref{eq:V01-scfclose}. This is one BPS branch. The full
+unitarity bounds for a generic (long) primary carry extra spin-dependent offsets; those are the
+representation-theoretic statement classified in the cited literature. A primary that
+\emph{saturates} the bound, $\Delta=cR$, is annihilated by the corresponding supercharge. It sits
+in a \emph{short} (BPS) representation, the exact analog of the rank drop of \eqref{eq:V01-block}.
+In $4d\ \mathcal{N}=1$ the saturating primaries are the \emph{chiral} operators, annihilated by all
+$\bar Q$; the conjugate positivity $\{\bar Q,\bar Q^\dagger\}\ge 0$ then locks their dimension to
+the R-charge,
+\begin{equation}
+\label{eq:V01-chiral}
+\Delta\ =\ \tfrac32\,R\qquad(4d\ \mathcal{N}=1\ \text{chiral primary}),
+\end{equation}
+in the normalization where a chiral superpotential carries $R=2$ (so that $R>0$ on a chiral
+primary).
+This is the fixed-point version of $M=|Z|$. The dimension of a chiral/BPS operator is fixed by an
+algebraic charge, and it stays fixed under any deformation that preserves the short representation.
+That is what lets a superconformal theory pin anomalous dimensions perturbation theory cannot
+reach. The same graded caution as in \S\ref{sec:V01-bps} applies: the protection is the
+representation-theoretic shortening, and weaker short multiplets can recombine.
+
+\medskip\noindent\textbf{A worked instance and the extremization principle.}\enspace
+The smallest check of \eqref{eq:V01-chiral} fixes the R-normalization from a marginal cubic.
+Requiring a cubic superpotential $W=\Phi^3$ to carry R-charge two (so that $\int\!d^2\theta\,W$ is
+R-neutral) forces $R(\Phi)=\tfrac23$, hence
+\begin{equation}
+\label{eq:V01-freechiral}
+\Delta(\Phi)\ =\ \tfrac32\,R(\Phi)\ =\ \tfrac32\cdot\tfrac23\ =\ 1 ,
+\end{equation}
+the free-field dimension, consistent with the cubic having classical dimension three
+($\Delta(W)=3$, marginal at the free point). A free chiral primary thus saturates the bound
+\eqref{eq:V01-unitarity}, while a non-chiral operator (a real scalar of $R=0$ and $\Delta>0$) does
+not. This checks the normalization of the $4d\ \mathcal{N}=1$ chiral-primary relation. It is not
+a claim that the single-field cubic Wess--Zumino model defines a nontrivial four-dimensional
+interacting fixed point. In an interacting theory the superconformal $R$ is not put in by hand. It is a specific
+combination of all the abelian symmetries, \emph{selected} by an extremization principle:
+$a$-maximization in $4d$, $F$-maximization in $3d$, $c$-extremization in $2d$. The particular extremization calculation depends on the theory and appears with the relevant
+constructions in Volume~V and Part~III (Table~\ref{tab:V01-master-tools}). The whole derivation is one
+positivity argument used twice, at a massive state in \S\ref{sec:V01-bps} and at a fixed point
+here; Table~\ref{tab:V01-bpsscf} reads the two off side by side.
+
+\begin{table}[ht]
+\centering
+\small
+\setlength{\tabcolsep}{6pt}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.0cm} >{\raggedright\arraybackslash}p{4.55cm} >{\raggedright\arraybackslash}p{4.55cm}@{}}
+\toprule
+ & massive (super-Poincar\'e, \S\ref{sec:V01-bps}) & fixed point (superconformal, \S\ref{sec:V01-sconf})\\
+\midrule
+positive operator & $\{Q,Q^\dagger\}=A\ge 0$ & $\langle\mathcal{O}|\{Q,S\}|\mathcal{O}\rangle\ge 0$\\
+\midrule
+bound & $M\ge|Z|$ & $\Delta\ge cR$\\
+\midrule
+saturation & $M=|Z|$ (half-BPS) & $\Delta=cR$ (chiral, short)\\
+\midrule
+mechanism & preserved $Q$ annihilate the state & $Q|\mathcal{O}\rangle=0$, a short representation\\
+\midrule
+protected quantity & BPS mass / index & dimension, $\Delta=\tfrac32 R$ at $4d\ \mathcal{N}{=}1$\\
+\bottomrule
+\end{tabular}
+\caption{The BPS bound and the superconformal shortening bound are the same positivity argument,
+applied to a massive one-particle state (\S\ref{sec:V01-bps}) and to a conformal primary
+(\S\ref{sec:V01-sconf}). The eigenvalues, the saturation, and the kernel-at-saturation match row by
+row.}
+\label{tab:V01-bpsscf}
+\end{table}
+
+\medskip\noindent\textbf{The classification ceiling \texorpdfstring{$d\le 6$}{d<=6}.}\enspace
+Superconformal algebras are far more constrained than super-Poincar\'e ones. Requiring the
+fermionic generators to close into the conformal group as in \eqref{eq:V01-scfclose}, and the
+whole to admit unitary representations, the Nahm classification of superconformal algebras leaves
+only a finite list, and it terminates: \emph{interacting} superconformal field theories exist only
+for $d\le 6$, the four families and their boundary collected in Table~\ref{tab:V01-sca}. The
+two-dimensional case is special: local superconformal symmetry there is governed by the
+super-Virasoro algebras, not by one of the finite-dimensional Nahm families below.
+Table~\ref{tab:V01-sca} records the finite-dimensional $d\ge 3$ superconformal algebras and the
+$d\ge 7$ ceiling; the $2d$ chapter develops super-Virasoro symmetry.
+
+\begin{table}[htb]
+\centering
+\small
+\setlength{\tabcolsep}{6pt}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}c >{\raggedright\arraybackslash}p{2.5cm} >{\raggedright\arraybackslash}p{3.2cm} >{\raggedright\arraybackslash}p{1.9cm} >{\raggedright\arraybackslash}p{3.3cm}@{}}
+\toprule
+$d$ & superconformal algebra & bosonic part (conformal $\times$ R) & max interacting $Q$ & note\\
+\midrule
+$3$ & $\mathrm{OSp}(\mathcal{N}|4)$ & $Sp(4)\times SO(\mathcal{N})$ & $16$ $(\mathcal{N}{=}8)$ & $\mathfrak{so}(3,2){=}\mathfrak{sp}(4)$; $\mathcal{N}{>}8$ free\\
+\midrule
+$4$ & $SU(2,2|\mathcal{N})$ & $SU(2,2)\times U(\mathcal{N})$ & $16$ $(\mathcal{N}{=}4)$ & $\mathfrak{su}(2,2){=}\mathfrak{so}(4,2)$; $\mathcal{N}{=}4$ projectivized\\
+\midrule
+$5$ & $F(4)$ & $SO(5,2)\times SU(2)$ & $8$ $(\mathcal{N}{=}1)$ & the unique $5d$ superconformal algebra\\
+\midrule
+$6$ & $\mathrm{OSp}(8^*|2\mathcal{N})$ & $SO(6,2)\times USp(2\mathcal{N})$ & $16$ $\big((2,0)\big)$ & chiral $(\mathcal{N},0)$; $(2,0)$ is $\mathcal{N}{=}2$\\
+\midrule
+$\ge 7$ & none & $-$ & $-$ & no interacting superconformal field theory\\
+\bottomrule
+\end{tabular}
+\caption{Interacting superconformal algebras by dimension (Nahm's classification). The conformal
+factor is $\mathfrak{so}(d,2)$ and the R-symmetry factor is the automorphism of
+\S\ref{sec:V01-rsym}, now graded inside the algebra. The maximal interacting supercharge count is
+read against the counts of \S\ref{sec:V01-ladder}; the algebra names and
+bosonic parts are the stated classification. There is no interacting superconformal field theory
+above six dimensions.}
+\label{tab:V01-sca}
+\end{table}
+
+Table~\ref{tab:V01-sca} makes the consequences sharp. The $5d$ algebra has only eight supercharges,
+so the $5d\ \mathcal{N}=2$ sixteen-supercharge row is a maximal-SYM row, not a superconformal one.
+In $4d$ and $6d$ no superconformal theory has more than sixteen supercharges, and in $3d$ a theory
+with more than sixteen is free. Above six dimensions there is no interacting superconformal field
+theory at all. We state this classification and cite its proof (\S\ref{sec:V01-gap}); the $d\le6$
+ceiling is Nahm's. The argument has the same spirit as the positivity behind the super-Poincar\'e
+spin ceiling of \S\ref{sec:V01-algebra}. The gap between the two ceilings is the room in which the
+gravity-coupled and the non-conformal supersymmetric theories live.
+
+\section{Master tables and chapter boundary}
+\label{sec:V01-table}
+
+The chapter's deliverable is the navigation map in Tables~\ref{tab:V01-master-counts}--\ref{tab:V01-master-tools}.
+The tables let the reader translate a supersymmetry label into a real count and then find
+the associated R-symmetry, multiplets, moduli branches, and protected quantities. The split is intentional:
+Table~\ref{tab:V01-master-counts} answers ``how many real supercharges?'';
+Table~\ref{tab:V01-master-rsym} answers ``what rotates them?''; and
+Table~\ref{tab:V01-master-tools} answers ``what field-theory data and tools come with the
+row?'' The rows run from two to ten dimensions, the range in which pure supersymmetric
+Yang--Mills field theories exist without coupling to gravity. The $2d$ through $6d$ rows carry the
+main fixed-point structures; the $7d$ through $10d$ rows are the high-dimensional
+sixteen-supercharge SYM interface, including the F-theory 7-brane row at $8d$. The $32Q$ ten- and
+eleven-dimensional algebras are the gravity-coupled ceiling, not ordinary pure-field-theory rows.
+
+\begin{center}
+\refstepcounter{table}\label{tab:V01-master-counts}
+\centering
+\scriptsize
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.03}
+\begin{tabular}{@{}l >{\raggedright\arraybackslash}p{4.1cm} >{\raggedright\arraybackslash}p{3.1cm} >{\raggedright\arraybackslash}p{4.2cm}@{}}
+\toprule
+dim & labels used here & real count & reading note\\
+\midrule
+$2d$ & $(0,1)/(1,0)$; $(0,2)/(1,1)$; $(2,2),(4,4),(8,8)$ &
+$1,2,4,8,16$ & $(p,q)$ has $p+q$ real supercharges; chirality is part of the label.\\
+\midrule
+$3d$ & $\mathcal{N}{=}1,\ldots,8$ &
+$Q=2\mathcal{N}$ & The interacting superconformal list stops at $\mathcal{N}\le 8$.\\
+\midrule
+$4d$ & $\mathcal{N}{=}1,2,3,4$ &
+$Q=4\mathcal{N}$ & $\mathcal{N}=3$ has the same count as twelve real supercharges, not an
+extra reduction rung.\\
+\midrule
+$5d$ & $\mathcal{N}{=}1,2$ &
+$Q=8,16$ & The sixteen-supercharge row is maximal SYM, not a 5d SCFT row.\\
+\midrule
+$6d$ & $(1,0),(1,1),(2,0)$ &
+$Q=8,16,16$ & The two sixteen-supercharge labels differ by chirality and field content.\\
+\midrule
+$7d$ & $\mathcal{N}{=}1$ &
+$Q=16$ & The 7d SYM row used by the $G_2$ roadmap interface.\\
+\midrule
+$8d$ & $\mathcal{N}{=}1$ &
+$Q=16$ & The gauge-theory row on F-theory 7-branes.\\
+\midrule
+$9d$ & $\mathcal{N}{=}1$ &
+$Q=16$ & Pure SYM exists as a non-gravitational theory.\\
+\midrule
+$10d$ & $\mathcal{N}{=}1$ &
+$Q=16$ & The parent pure-SYM row; 32Q type-II algebras are gravity-coupled.\\
+\bottomrule
+\end{tabular}
+\par\vspace{2pt}
+\begin{minipage}{0.98\textwidth}
+\footnotesize
+Table~\thetable: Master count table: quick lookup from each dimension-dependent SUSY label to its
+real-supercharge count. The ambient $32Q$ ceiling is tracked in
+Table~\ref{tab:V01-ladder-counts} and \eqref{eq:V01-table-counts}, not as a decoupled-QFT row.
+\end{minipage}
+\end{center}
+
+\clearpage
+
+\begin{center}
+\refstepcounter{table}\label{tab:V01-master-rsym}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.14}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.65cm} >{\raggedright\arraybackslash}p{3.1cm} >{\raggedright\arraybackslash}p{4.0cm} >{\raggedright\arraybackslash}p{3.55cm}@{}}
+\toprule
+dim & label & R-symmetry & caution\\
+\midrule
+$2d$ & $(0,1)/(1,0)$; $(0,2)$; $(2,2)$; $(4,4)$ &
+none; $U(1)_R$; $U(1)_V{\times}U(1)_A$; $SU(2){\times}SU(2)$, respectively &
+$U(1)_L$ in $(0,2)$ is flavor, not the superconformal R-current.\\
+\midrule
+$3d$ & $\mathcal{N}{=}1$; $\mathcal{N}{=}2$; $\mathcal{N}\ge 3$ &
+none; $U(1)_R$; $\mathrm{Spin}(\mathcal{N})$, respectively &
+Maximal SYM has UV scalar-rotation $\mathrm{Spin}(7)$; the IR superconformal algebra has $\mathrm{Spin}(8)_R$.\\
+\midrule
+$4d$ & $\mathcal{N}{=}1$; $\mathcal{N}{=}2$; $\mathcal{N}{=}3$; $\mathcal{N}{=}4$ &
+$U(1)_R$; $SU(2)_R{\times}U(1)_R$; $SU(3){\times}U(1)$; $SU(4)_R$, respectively &
+The $\mathcal{N}=2$ row is $SU(2)_R{\times}U(1)_R$, not $SU(3)$.\\
+\midrule
+$5d$ & $\mathcal{N}{=}1$; $\mathcal{N}{=}2$ &
+$SU(2)_R$; $USp(4)_R$, respectively &
+$U(1)_I/E_n$ is flavor, not R-symmetry; the $16Q$ row is maximal SYM, not a $5d$ SC algebra.\\
+\midrule
+$6d$ & $(1,0)$; $(1,1)$; $(2,0)$ &
+$SU(2)_R$; $\mathrm{Spin}(4)_R$; $USp(4)_R{=}\mathrm{Spin}(5)_R$, respectively &
+The two $16Q$ labels have different chirality and different R-symmetry.\\
+\midrule
+$7d$ & $\mathcal{N}{=}1$ & $SU(2)_R$ & This is a sixteen-supercharge SYM row, not a separate fixed-point family.\\
+\midrule
+$8d$ & $\mathcal{N}{=}1$ & $U(1)_R$ & The $U(1)_R$ is the $SO(2)$ transverse rotation of the 7-brane gauge theory.\\
+\midrule
+$9d$ & $\mathcal{N}{=}1$ & none continuous & The $SO(1)$ transverse rotation of the SYM parent is trivial.\\
+\midrule
+$10d$ & $\mathcal{N}{=}1$ & none continuous & The parent pure-SYM row has no transverse rotation R-symmetry.\\
+\bottomrule
+\end{tabular}
+\par\medskip
+\begin{minipage}{0.98\textwidth}
+\small
+Table~\thetable: The master R-symmetry table. It isolates the automorphism group that rotates the
+supercharges and the flavor-versus-R distinctions that later exact computations depend on. Within
+each row, the entries in the label column and the R-symmetry column are read in the same
+order. The two-dimensional entries shown are those used in later chapters. Further chiral variants
+appear in the $2d$ chapter; this table is not a full classification of $2d$ superconformal symmetry.
+\end{minipage}
+\end{center}
+
+\clearpage
+
+\begin{center}
+\refstepcounter{table}\label{tab:V01-master-tools}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.18}
+\begin{tabular}{@{}l >{\raggedright\arraybackslash}p{4.15cm} >{\raggedright\arraybackslash}p{3.55cm} >{\raggedright\arraybackslash}p{3.25cm}@{}}
+\toprule
+dim & multiplets and branches & protected tools & later owners\\
+\midrule
+$2d$ & chiral, twisted-chiral, vector, Fermi; Higgs, Coulomb, LG phases &
+$c$-extremization for $(0,2)+$; elliptic genus & IV, VI.10, XII\\
+\midrule
+$3d$ & scalar, chiral, vector, hyper; Higgs, Coulomb; mirror pairs &
+$F$-maximization for $3d\ \mathcal{N}\ge2$ SCFTs with an R-current;
+$S^3$ partition function; $S^2\times S^1$ index; $\mathcal{N}>8$ free & VII, VIII, XIV\\
+\midrule
+$4d$ & chiral, vector, hyper; Higgs and Coulomb branches; Coulomb-branch low-energy data &
+$a$-maximization; superconformal index & V, VI, IX, XI, XIII\\
+\midrule
+$5d$ & vector, hyper; real Coulomb branch &
+5d index only for $\mathcal{N}=1$; no $\mathcal{N}=2$ SC algebra & X\\
+\midrule
+$6d$ & tensor, hyper, vector; tensor branch &
+anomaly 8-form and Green--Schwarz factorization & XII, XIII\\
+\midrule
+$7d$ & $\mathcal{N}=1$ vector multiplet; Coulomb branch &
+sixteen-supercharge SYM count & $G_2$ roadmap row\\
+\midrule
+$8d$ & $\mathcal{N}=1$ vector multiplet; two adjoint scalars &
+7-brane gauge theory; no SC extremization & X-A (F-theory)\\
+\midrule
+$9d$ & $\mathcal{N}=1$ vector multiplet; one adjoint scalar &
+reduction from $10d$ SYM; no SC extremization & high-dimensional SYM interface\\
+\midrule
+$10d$ & $\mathcal{N}=1$ vector multiplet &
+parent pure SYM; no SC extremization & II / high-dimensional SYM interface\\
+\bottomrule
+\end{tabular}
+\par\medskip
+\begin{minipage}{0.98\textwidth}
+\small
+Table~\thetable: The master table of field-theory tools. It records the field-theory objects, protected
+computations, and later volume homes associated with each dimension after the count and
+R-symmetry have already been fixed.
+\end{minipage}
+\end{center}
+
+\medskip\noindent\textbf{What this chapter states but does not prove.}\enspace
+\label{sec:V01-gap}
+
+The algebra fixes the counts and shortening conditions, while the dynamics determines
+which representations and states a theory realizes. It states two classification theorems and cites them rather than proving them. The first
+is the Nahm classification of super-Poincar\'e algebras, with its $d\le 11$ and $32$-supercharge
+ceiling (\S\ref{sec:V01-algebra}). The second is the classification of superconformal algebras,
+with its $d\le 6$ interacting ceiling (\S\ref{sec:V01-sconf}). No later volume re-proves these, so
+they are cited classifications, not derivations supplied here. The chapter also states the BPS bound and its
+shortening, but computes no specific BPS spectrum. Which states saturate it, and how the central
+charge varies over a moduli space, is the dynamics studied in the dimension chapters and later constructions.
+Finally, the chapter does not derive supersymmetry preservation from external construction data,
+and it does not develop the Euclidean-spinor and localization-contour conventions that later index
+and partition-function chapters need; those are deferred to the first localization-using volume. The exit capability is this chapter's: align the supersymmetry notation through the
+master tables, read off the R-symmetry, central-charge, and BPS roles, and translate a field-theory
+SUSY label into its real-supercharge count.
+
+\medskip\noindent\textbf{Exit checklist.}\enspace
+After this chapter the reader can
+\begin{enumerate}
+\item translate any field-theory supersymmetry label in the master tables into a real supercharge
+count;
+\item follow the $4Q$, $8Q$, and $16Q$ dimensional ladders under ordinary circle reduction;
+\item identify the R-symmetry, central-charge, and BPS role attached to a row;
+\item use the $SU(2)$/$SU(3)$ embedding example to decide whether the standard D-brane orbifold
+probe has $8Q$ / $4d\ \mathcal{N}=2$ or $4Q$ / $4d\ \mathcal{N}=1$;
+\item state which classification results are being cited rather than proved.
+\end{enumerate}
+
+\bigskip
+\section*{Status and sources}
+\addcontentsline{toc}{section}{Status and sources}
+\markboth{Status and sources}{Status and sources}
+{\small
+
+The dimensional ladder and master tables use the Lorentzian spinor and real-supercharge conventions introduced in this chapter.
+
+\medskip\noindent\textsf{\textcolor{RoyalBlue}{\textbf{\S\ref{sec:V01-algebra}\enspace The super-Poincar\'e algebra.}}}\enspace
+For the displayed adjoint anticommutator \eqref{eq:V01-QQ}, positivity follows in a unitary representation by
+$\langle\psi|\{Q,Q^\dagger\}|\psi\rangle=\|Q\psi\|^2+\|Q^\dagger\psi\|^2\ge0$ \ec{MATH};
+this elementary implication is proved here. The existence and uniqueness of the graded extension under
+nontrivial-scattering hypotheses, and the conventional spin-$\le2$ ceiling, are imported
+classification results. The sources are \textcite{Coleman:1967ad} for the bosonic
+no-go, \textcite{Haag:1974qh} for the graded extension, and \textcite{Nahm:1977tg} for the
+classification and ceiling. The scalar central term \eqref{eq:V01-central} is algebraic once that
+extension is assumed; the existence of a charged state is a separate physical question.
+
+\medskip\noindent\textsf{\textcolor{RoyalBlue}{\textbf{\S\ref{sec:V01-count}\enspace The minimal spinor and the count.}}}\enspace
+For finite-dimensional real Clifford modules in the displayed Lorentzian convention, the reality
+types in \eqref{eq:V01-table-counts} are a mathematical classification \ec{MATH}. Its proof is
+external, in \textcite{Kugo:1982bn}, and is not reproduced here. The chapter verifies the
+representative gamma-matrix relations and then uses real Bott periodicity: explicit representatives
+$d=2,\dots,9$ determine the eight residue classes; $d=10,11$ inherit the reality types of
+$d=2,3$. Multiplying each minimal real dimension by the stated multiplicity proves the count
+formula \eqref{eq:V01-counts} within those hypotheses. The calculation does not establish which
+spinors or supercharges a particular physical theory realizes.
+
+\medskip\noindent\textsf{\textcolor{RoyalBlue}{\textbf{\S\ref{sec:V01-rsym}\enspace R-symmetry.}}}\enspace
+An automorphism commuting with Lorentz symmetry acts on the supercharges as in
+\eqref{eq:V01-Raction}; this is the algebraic definition. The entries of
+Table~\ref{tab:V01-master-rsym} also assign currents to physical theories, including the
+$2d\,(0,2)$ $U(1)_R$ versus left-moving $U(1)_L$ flavor current, the $5d$ $SU(2)_R$ versus
+$U(1)_I$ flavor current, and the UV/IR distinction for maximal $3d$ SYM. These assignments are physical inputs. Group rank and dimension comparisons do not derive current algebras or enhancement.
+
+\medskip\noindent\textsf{\textcolor{RoyalBlue}{\textbf{\S\ref{sec:V01-ladder}\enspace The dimensional ladder.}}}\enspace
+Given a supersymmetry-preserving untwisted reduction without a projection, restriction of each
+higher-dimensional supercharge gives the same real count in lower dimensions. The count
+identities in Table~\ref{tab:V01-ladder-counts} and \eqref{eq:V01-track4}--\eqref{eq:V01-track16}
+are conditional arithmetic \ec{MATH}; supersymmetry preservation is a physical premise. The displayed on-shell equality $d-2=\tfrac12 Q_{\min}$ in
+\eqref{eq:V01-symmatch} is a degree-of-freedom calculation, not by itself an existence theorem
+for interacting SYM. The count does not establish the full $10d$-to-$2d$ reduction or derive the separate $6d\,(2,0)$ chiral branch.
+The D3-orbifold example uses the displayed $SU(4)$ spinor branching; applying that branching
+to a D3 probe requires the orbifold projection of \textcite{Douglas:1996sw} for
+$\mathbb C^2/\Gamma$ and \textcite{Douglas:1997de} for $\mathbb C^3/\Gamma$.
+The representation arithmetic is conditional on those physical premises. Reducing the ten-dimensional
+gauge-field components gives $10-D$ scalars; identifying their rotations as a theory's UV
+R-symmetry is a further physical claim. The classical SYM reduction and its
+$\mathrm{Spin}(10-D)$ symmetry are described in Section~2 of
+\textcite{Seiberg:1997ax}; its Section~7 treats the distinct chiral six-dimensional
+tensor theory (called $(0,2)$ there, with the opposite chirality-label convention).
+Section~4 explains the three-dimensional UV $\mathrm{Spin}(7)$ symmetry and the
+$\mathrm{Spin}(8)$ symmetry required if the infrared limit is superconformal.
+The infrared existence and superconformality assumptions remain physical inputs.
+
+\medskip\noindent\textsf{\textcolor{RoyalBlue}{\textbf{\S\ref{sec:V01-bps}\enspace Central charges and the BPS bound.}}}\enspace
+For the Hermitian block \eqref{eq:V01-block} in a unitary representation,
+$\det A=M^2-|Z|^2$ and the eigenvalues $M\pm|Z|$ prove the conditional bound
+\eqref{eq:V01-bpsbound} and the rank-one kernel at saturation \ec{MATH}. This kernel calculation does not
+establish a BPS spectrum. The normalization of \eqref{eq:V01-SW} is imported from
+\textcite{Seiberg:1994rs}: the block entry is $\sqrt2$ times its $Z$.
+The conditional $2^r$ oscillator count in the text explains the $16$ versus $4$ states for
+fixed charge and spin-zero Clifford vacuum; Section~4 of the same source gives this
+long/short comparison. It is not computed by the one-block kernel exercise.
+Within a short representation, the preserved combination annihilates a saturating state;
+existence and stability of such a one-particle state remain physical claims. Section~4 of
+\textcite{Seiberg:1994rs} supports the decay condition at a wall of marginal stability. No chamber-independent degeneracy is claimed.
+
+\medskip\noindent\textsf{\textcolor{RoyalBlue}{\textbf{\S\ref{sec:V01-sconf}\enspace Superconformal algebras and the unitarity bound.}}}\enspace
+Assume a unitary $4d\ \mathcal N=1$ SCFT, its actual superconformal R-current, a scalar
+primary annihilated by $S$, and the chosen $Q/S$ anticommutator
+\eqref{eq:V01-scfblock}. Positivity of the descendant norm gives
+\eqref{eq:V01-unitarity}; a chiral primary saturates the branch and obeys
+\eqref{eq:V01-chiral} \ec{MATH}. This is the conditional argument displayed in the chapter,
+with representation-theoretic context in \textcite{Minwalla:1997ka}; it is not a derivation
+of the full superconformal closure or the current assignment. The cubic calculation
+$3R(\Phi)=2$, followed by $\Delta=\tfrac32R=1$, is conditional arithmetic. The calculation does not establish superconformal closure or the full radial-quantization positivity argument.
+The finite-dimensional superconformal classification and its $5d$ $F(4)$ row are imported
+from \textcite{Nahm:1977tg}.
+For current selection, \textcite{Intriligator:2003jj} supplies $4d\ \mathcal N=1$
+$a$-maximization, \textcite{Jafferis:2010un} the $S^3$ partition-function extremum for
+$3d\ \mathcal N\ge2$ theories with an R-current (subject to its accidental-symmetry caveat),
+and \textcite{Benini:2012cz} $2d\ (0,2)$ $c$-extremization. The distinct
+$S^2\times S^1$ superconformal index is supported by \textcite{Kapustin:2011jm}.
+These imported physical principles are not proved by the cubic exercise.
+
+\medskip\noindent\textsf{\textcolor{RoyalBlue}{\textbf{\S\ref{sec:V01-table}\enspace The master tables.}}}\enspace
+Tables~\ref{tab:V01-master-counts}--\ref{tab:V01-master-tools} map the selected labels and
+later chapter homes. The count column inherits the stated spinor and reduction premises;
+the multiplets, protected tools, and later homes are navigation, not a single theorem.
+
+\medskip\noindent\textbf{Evidence scope.}\enspace
+Here \ec{MATH} labels only the explicitly conditional Clifford-module classification and
+algebraic implications just named. The other classifications and physical premises are imported from the cited sources.
+
+
+}
+
+\subsection*{Further reading}
+\addcontentsline{toc}{subsection}{Further reading}
+For the super-Poincar\'e algebra and the uniqueness theorems, standard textbook treatments are
+\textcite{Weinberg:2000cr,Terning:2006bq} and the review \textcite{Sohnius:1985qm}; the founding papers
+are \textcite{Golfand:1971iw,Volkov:1973ix,Wess:1974tw}. Central charges and the BPS bound originate
+with \textcite{Witten:1978mh}. Compact pedagogical introductions at the level of these notes are
+\textcite{Martin:1997ns,Bilal:2001nv,Lykken:1996xt,Argyres:2001eva}, and the superspace apparatus is
+catalogued in \textcite{Gates:1983nr}.
+
+Modern treatments of superconformal algebras and their representations across dimensions are given
+in \textcite{Eberhardt:2020cxo}; the geometry of square-zero supercharges and the resulting
+classification of twists are developed in \textcite{Eager:2018dsx,Elliott:2020ecf}.
+A recent computation-oriented survey of large-$N$ limits across $3d$, $4d$, and $5d$ supersymmetric
+field theories is \textcite{Santilli:2025zum}.
+
+\section*{References}
+\addcontentsline{toc}{section}{References}
+\markboth{References}{References}
+\printbibliography[heading=none]

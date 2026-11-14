@@ -1,0 +1,1369 @@
+
+\chapter{Orientifolded probes: SO/Sp quivers}
+\label{ch:V8-orientifolds}
+
+\section{Orientifolds of the probe quiver}
+\label{sec:V8-intro}
+
+An orientifold changes which open strings describe independent fields. Worldsheet parity
+reverses the two endpoints, while a geometric involution maps each brane to its image.
+Strings related by this operation describe one surviving field. On a fixed brane stack,
+the same identification constrains the gauge boson matrix and gives an orthogonal or
+symplectic gauge algebra. On a pair of distinct stacks, it identifies their unitary groups.
+
+This operation gives access to matter that the oriented orbifold quiver did not contain.
+An arrow connecting a node to its image can become a two-index tensor of the surviving
+unitary group. Its anomaly differs from that of a bifundamental. For the chiral
+$dP_0$ example, three such tensors and three surviving bifundamentals give
+$N_0=N_u-4$ for antisymmetric tensors, or $N_0=N_u+4$ for symmetric tensors.
+The shift follows from the tensor anomaly coefficient $N_u\mp4$.
+
+To obtain this theory we must project the interactions as well as the spectrum.
+The geometric involution, the parity of each open-string state, and the symmetry of
+the Chan--Paton projection matrix enter different parts of that calculation.
+We keep them separate until the superpotential relates them. The orientifold plane also
+carries Ramond--Ramond charge. Its cancellation is a further string condition, whose
+sector-dependent coefficients cannot be inferred from a drawing of the folded quiver.
+
+\begin{keybox}{Take-home message of this chapter}
+An orientifold gauges worldsheet parity $\Omega$ together with a geometric involution $\sigma$
+that normalizes $\Gamma$. On the quiver this is an \emph{involution}, and it does four things.
+It folds the nodes, $i\leftrightarrow\sigma(i)$: a node paired with a distinct mirror keeps one
+$U(N_i)$, while a node fixed by $\sigma$ is projected to $SO(N_i)$ or $USp(N_i)$. It folds the
+arrows by the orientation reversal $X_{ij}\mapsto X_{\sigma(j)\sigma(i)}$, identifying image pairs
+and projecting fixed loops into symmetric, antisymmetric, or adjoint matter. It must
+\emph{preserve} the cubic superpotential. And it adds the crosscap charge $q_O$ to the tadpole,
+giving a brane-plus-crosscap charge condition. The affine expression
+$(a-a^{\mathsf T})N+q_O=0$ is used below only as a schematic model of that shift.
+\emph{Orientifolding is a fold of the whole theory, not a relabeling of its gauge groups.}
+\end{keybox}
+
+\begin{keybox}{Common misconception: an orientifold is just $U(N)\to SO/Sp$}
+The gauge-group replacement is the visible tip of a much larger operation, which acts on every
+layer of the construction at once. On the geometry it is the involution $\sigma$ on
+$\mathbb{C}^3$. On the Chan--Paton factors it is the projection that selects $SO$ or $USp$. On the
+arrows it identifies image pairs and projects fixed loops to symmetric/antisymmetric/adjoint
+matter. It must preserve the superpotential, and it adds the crosscap charge $q_O$ to the
+Ramond--Ramond tadpoles. A relabeling that touches only the gauge group is not an orientifold. It
+will in general fail to preserve $W$ and will miscount the matter. The correct statement is that
+the quiver is folded by an involution, and the gauge group is read off the fixed points of the
+fold.
+\end{keybox}
+
+Three calculations organize the examples: the
+\emph{symmetry of the projection matrix} $\gamma_\Omega$ (which fixes $SO$ versus $USp$), the
+\emph{cubic anomaly index} of two-index matter (which is $N\pm4$ and not the adjoint), and the
+\emph{covering-space tadpole charge} $q_O$ (which shifts the rank condition). We first determine the projected fields, then their interactions and consistency conditions. Section~\ref{sec:V8-data} sets up the orientifold data
+$O=\Omega(-1)^{F_L}\sigma$ for the holomorphic D3/O3/O7 probe class and classifies the nodes
+into paired and fixed. Section~\ref{sec:V8-cp} carries out the Chan--Paton projection
+explicitly, with a worked $N=4$ matrix example, and reads $SO$ versus $USp$ off the symmetry of
+$\gamma_\Omega$. Section~\ref{sec:V8-fold} folds the nodes, the arrows, and the superpotential
+in one boxed procedure, the place where an arbitrary involution fails to be an orientifold.
+Section~\ref{sec:V8-tadpole} separates the two conditions that the schematic equation
+$(a-a^{\mathsf T})N+q_O=0$ confuses: the covering-space crosscap tadpole and the genuine folded
+gauge anomaly, computed from the folded matter. Sections~\ref{sec:V8-flat}--\ref{sec:V8-dP0}
+work three examples in increasing order of structure: flat $\mathbb{C}^3$ with an O3-plane, the
+$\mathbb{C}^2/\mathbb{Z}_2$ quiver with two conditional graph folds, and the $dP_0$
+orientifold in full. Section~\ref{sec:V8-gap} states plainly what orientifolds add and what they
+do not solve.
+
+\section{The orientifold data}
+\label{sec:V8-data}
+
+We work with one orientifold class throughout, the one relevant to a D3-brane probe sitting at
+an O3/O7 singularity. The orientifold operation is
+\begin{equation}
+  O \;=\; \Omega\,(-1)^{F_L}\,\sigma,
+  \label{eq:V8-Oaction}
+\end{equation}
+where $\Omega$ is worldsheet parity (the reversal of the open-string orientation), $(-1)^{F_L}$
+is the left-moving spacetime fermion number, present in the standard O3/O7 form of the
+operation, and $\sigma$ is a geometric involution acting on the transverse $\mathbb{C}^3$. We
+gauge $O$: the physical theory keeps only states invariant under it. The combination
+$\Omega(-1)^{F_L}$ is the worldsheet operation and is common to every example below; $\sigma$ is
+the geometric choice that we make case by case. We are not deriving the form
+\eqref{eq:V8-Oaction} from the unoriented-string worldsheet here; that derivation, the crosscap
+states, the Klein-bottle and M\"obius-strip amplitudes, and the full O3/O5/O7/O9 catalogue, are
+foundations cited and routed forward, and only the projection they imply is used.
+
+\paragraph*{The involution is holomorphic.} For the D3/O3/O7 class of Type IIB probes the
+geometric involution $\sigma$ is \emph{holomorphic}: it acts on the complex coordinates $z_a$ of
+$\mathbb{C}^3$ by a linear holomorphic map and acts on the holomorphic three-form by
+$\sigma^*\Omega_3=-\Omega_3$, with $\Omega_3=dz_1\wedge dz_2\wedge dz_3$. We
+make this the main line throughout, because it is the involution compatible with the
+$\mathcal{N}{=}1$ holomorphic data of the probe (the superpotential, the chiral arrows, the
+holomorphic Chan--Paton projection). Antiholomorphic involutions $z_a\mapsto\bar z_a$ also exist
+and define orientifolds. They belong to a different setting, the Type IIA O6 class. There the
+fixed loci are special Lagrangian rather than holomorphic, and the probe is a D6-brane, not a
+D3. We note that class once and then leave it: everything below is holomorphic $\sigma$.
+
+For the orientifold to coexist with the orbifold, $\sigma$ must be compatible with $\Gamma$.
+Concretely $\sigma$ is a holomorphic isometric involution of $\mathbb{C}^3$ that normalizes the
+orbifold group,
+\begin{equation}
+  \sigma\,\Gamma\,\sigma^{-1} \;=\; \Gamma ,\qquad \sigma^2=\mathds{1},
+  \label{eq:V8-normalize}
+\end{equation}
+so that $\alpha(g)=\sigma g\sigma^{-1}$ is an automorphism of $\Gamma$.
+There are two maps to distinguish. Geometry supplies $\alpha$; orientation reversal
+dualizes the Chan--Paton representation. For an ordinary, untwisted lift their combined
+action on the irreducible representations is
+\begin{equation}
+ R_i\longmapsto R_{\sigma(i)}\simeq (R_i\circ\alpha^{-1})^*,\qquad \sigma^2(i)=i.
+ \label{eq:V8-nodeinv}
+\end{equation}
+We continue to write $\sigma(i)$ for this combined node map, not for the geometric
+pullback alone. At the level of characters it reads
+\begin{equation}
+ \chi_{\sigma(i)}(g)=\overline{\chi_i(\sigma^{-1}g\sigma)}.
+ \label{eq:V8-charpull}
+\end{equation}
+For example, the scalar $\mathbb Z_3$ action commutes with $\sigma=-\mathds{1}$,
+yet dualization sends $R_i$ to $R_{-i}$. A phase in the Chan--Paton lift can modify
+this rule; such a lift must be specified separately rather than attributed to geometry.
+
+The involution \eqref{eq:V8-nodeinv} sorts the nodes into two
+classes, and the entire fold follows from this classification:
+\begin{align}
+  i\neq\sigma(i)\ &:\ \text{$i$ is \emph{paired} with its image $\sigma(i)$;}\nonumber\\
+  i=\sigma(i)\ &:\ \text{$i$ is \emph{fixed} by the involution.}
+  \label{eq:V8-classes}
+\end{align}
+A paired node and its distinct image are identified by the projection into a single unitary
+factor; a fixed node is projected to an orthogonal or symplectic factor. There is an immediate
+consequence for the ranks: the involution forces the two members of a paired pair to carry the
+same Chan--Paton dimension, because the orientifold maps the brane block of $i$ isomorphically
+onto that of $\sigma(i)$,
+\begin{equation}
+  N_{\sigma(i)} \;=\; N_i,
+  \label{eq:V8-rankpair}
+\end{equation}
+so a paired pair is described by one integer, not two, while a fixed node keeps its own
+$N_i$, subject also to parity, anomaly, and string consistency conditions. The folded rank vector
+therefore lives on the sublattice fixed by $\sigma$,
+\begin{equation}
+  \Lambda^\sigma \;=\; \{\,N\in\mathbb{Z}^{r+1} : N_{\sigma(i)}=N_i\ \forall i\,\},
+  \label{eq:V8-fixedlattice}
+\end{equation}
+a sublattice of the unfolded one; positivity and even symplectic dimension impose further restrictions. If the involution has $f$ fixed nodes and $p$ image-pairs,
+the original $r+1=f+2p$ independent ranks collapse to
+\begin{equation}
+  \dim\Lambda^\sigma \;=\; f+p \;=\; (r+1)-p,
+  \label{eq:V8-foldrank}
+\end{equation}
+one integer per fixed node and one per pair.
+
+\paragraph*{Fixed loci of $\sigma$ on $\mathbb{C}^3$.} The geometric content of the involution is
+where it fixes points. A linear holomorphic involution of $\mathbb{C}^3$ is diagonalizable with
+eigenvalues $\pm1$ on the three coordinates, and its fixed locus is the eigenspace with
+eigenvalue $+1$. Table~\ref{tab:V8-fixedloci} lists the three patterns and the O-plane each one
+carries for a D3 probe. A sign assignment with all three coordinates odd fixes only the origin,
+an O3-plane; one coordinate odd and two even fixes a complex plane, an O7-plane wrapping a
+divisor; the all-even sign fails $\sigma^*\Omega_3=-\Omega_3$ and is outside this O3/O7 class. The pattern that survives
+the orbifold compatibility \eqref{eq:V8-normalize} is the one whose sign assignment normalizes
+$\Gamma$, and that is the geometric choice each example below specifies.
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{lll}
+\toprule
+local $\sigma$ on $(z_1,z_2,z_3)$ & fixed locus & O-plane in the D3 probe\\
+\midrule
+$(z_1,z_2,z_3)\mapsto(-z_1,-z_2,-z_3)$ & the origin (a point) & O3\\
+$(z_1,z_2,z_3)\mapsto(-z_1,z_2,z_3)$ & a complex plane (a divisor) & O7\\
+$(z_1,z_2,z_3)\mapsto(z_1,z_2,z_3)$ & all of $\mathbb{C}^3$ & excluded in this class\\
+\bottomrule
+\end{tabular}
+\caption{Fixed loci of a holomorphic involution $\sigma$ of $\mathbb{C}^3$ for the Type IIB
+D3-probe class. The fixed locus is the $+1$ eigenspace; its (complex) codimension fixes the
+O-plane type, O3 for a point and O7 for a divisor. The involution must normalize $\Gamma$
+\eqref{eq:V8-normalize}, which is what ties the sign assignment to the orbifold.}
+\label{tab:V8-fixedloci}
+\end{table}
+
+The arrows fold by the same involution, with an orientation reversal that we develop in
+\S\ref{sec:V8-fold}. Before that we make the node-level statement precise: it is the Chan--Paton
+projection that turns a fixed node into $SO$ or $USp$, and the choice between the two is not
+free.
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{lll}
+\toprule
+node class & condition & projected gauge factor\\
+\midrule
+paired & $i\neq\sigma(i)$ & one $U(N_i)$ (the pair identified)\\
+fixed, $\gamma_\Omega$ symmetric & $i=\sigma(i)$ & $SO(N_i)$\\
+fixed, $\gamma_\Omega$ antisymmetric & $i=\sigma(i)$ & $USp(N_i)$\\
+\bottomrule
+\end{tabular}
+\caption{The orientifold sorts each node by the involution \eqref{eq:V8-nodeinv}. A paired node
+contributes a single unitary factor; a fixed node contributes an orthogonal or symplectic
+factor according to the symmetry of the projection matrix $\gamma_\Omega$
+(\S\ref{sec:V8-cp}). Ranks are quoted in Chan--Paton (covering) units.}
+\label{tab:V8-nodes}
+\end{table}
+
+\section{The Chan--Paton projection: \texorpdfstring{$SO$ versus $USp$}{SO versus USp}}
+\label{sec:V8-cp}
+
+Gauging $O$ acts on the open-string Chan--Paton matrices. A massless state with Chan--Paton
+matrix $\lambda$ is kept when it is invariant under the orientifold, and worldsheet parity acts
+on $\lambda$ by transposition dressed with a fixed unitary $\gamma_\Omega$ that represents
+$\Omega$ on the Chan--Paton indices. For the gauge field the parity of $\Omega$ on the vector
+gives a relative minus sign, so the surviving gauge field obeys
+\begin{equation}
+  A_\mu \;=\; -\,\gamma_\Omega\,A_\mu^{\mathsf T}\,\gamma_\Omega^{-1}.
+  \label{eq:V8-Aproj}
+\end{equation}
+This single equation determines the gauge group. Applying the projection
+\eqref{eq:V8-Aproj} twice returns the state to itself, $\Omega^2=\mathds{1}$ on the open string,
+and tracking the transposes gives
+\begin{equation}
+  A_\mu \;=\; \gamma_\Omega\,\bigl(\gamma_\Omega A_\mu^{\mathsf T}\gamma_\Omega^{-1}\bigr)^{\!\mathsf T}\,
+  \gamma_\Omega^{-1}
+  \;=\; \bigl(\gamma_\Omega^{\mathsf T}\gamma_\Omega^{-1}\bigr)^{-1}A_\mu\,
+  \bigl(\gamma_\Omega^{\mathsf T}\gamma_\Omega^{-1}\bigr),
+  \label{eq:V8-Omegasq}
+\end{equation}
+which holds for all $A_\mu$ only if $\gamma_\Omega^{\mathsf T}\gamma_\Omega^{-1}$ is a multiple of
+the identity. Transposing $\gamma_\Omega^{\mathsf T}=c\gamma_\Omega$ again gives $c^2=1$, hence
+\begin{equation}
+  \gamma_\Omega^{\mathsf T} \;=\; \pm\,\gamma_\Omega ,\qquad
+  \gamma_\Omega^{\mathsf T}\gamma_\Omega^{-1}=\pm\mathds{1},
+  \label{eq:V8-Omegasign}
+\end{equation}
+that is $\gamma_\Omega$ is either symmetric or antisymmetric, and the two signs are the two
+orientifold projections:
+\begin{equation}
+  \gamma_\Omega^{\mathsf T}\,\gamma_\Omega^{-1}=+\mathds{1}\ \ (\gamma_\Omega=\mathds{1})
+  \ \Longrightarrow\ SO(N),
+  \qquad
+  \gamma_\Omega^{\mathsf T}\,\gamma_\Omega^{-1}=-\mathds{1}\ \ (\gamma_\Omega=J)
+  \ \Longrightarrow\ USp(N),
+  \label{eq:V8-iff}
+\end{equation}
+with $J=\bigl(\begin{smallmatrix}0&\mathds{1}\\-\mathds{1}&0\end{smallmatrix}\bigr)$ the antisymmetric symplectic form, $J^{\mathsf T}=-J$,
+$J^2=-\mathds{1}$. The mechanism is visible by solving \eqref{eq:V8-Aproj} directly. With
+$\gamma_\Omega=\mathds{1}$ the condition reads
+\begin{equation}
+  A_\mu \;=\; -\,A_\mu^{\mathsf T},
+  \label{eq:V8-soeq}
+\end{equation}
+the antisymmetric matrices in the complexified orthogonal algebra. The compact gauge algebra also obeys the usual anti-Hermiticity condition. With $\gamma_\Omega=J$ the condition
+reads $A_\mu=-J A_\mu^{\mathsf T}J^{-1}$, equivalently in terms of $M=JA_\mu$ the symmetric
+condition $M=M^{\mathsf T}$, which selects $usp(N)$. Counting complex parameters before imposing the compact reality condition, an antisymmetric $N\times N$ matrix has its $N$ diagonal entries fixed to zero and its
+off-diagonal entries paired, while a symmetric one keeps the diagonal,
+\begin{equation}
+  \dim so(N)=\tfrac{1}{2}N(N-1),\qquad \dim usp(N)=\tfrac{1}{2}N(N+1).
+  \label{eq:V8-dims}
+\end{equation}
+The two dimensions add to the parent,
+\begin{equation}
+  \dim so(N)+\dim usp(N)
+  \;=\; \tfrac{1}{2}N(N-1)+\tfrac{1}{2}N(N+1)
+  \;=\; N^2 \;=\; \dim u(N),
+  \label{eq:V8-split}
+\end{equation}
+For even $N$ this is an identity between the dimensions of two different projections.
+Their invariant subspaces, defined using different $\gamma_\Omega$, need not be
+complementary subspaces of one fixed $u(N)$. The actual projector is
+$(1+\mathcal P)/2$, where $\mathcal P(A)=-\gamma_\Omega A^{\mathsf T}\gamma_\Omega^{-1}$
+is an involution. Neither invariant dimension is exactly $N^2/2$.
+
+\paragraph*{A worked $N=4$ projection.} It is worth solving \eqref{eq:V8-Aproj} once with
+explicit matrices, because the abstract sign chain becomes a counting exercise. Take $N=4$. With
+$\gamma_\Omega=\mathds{1}$ the surviving $A_\mu$ are the $4\times4$ antisymmetric matrices,
+\begin{equation}
+  A \;=\; \begin{pmatrix}
+    0 & a_{12} & a_{13} & a_{14}\\
+    -a_{12} & 0 & a_{23} & a_{24}\\
+    -a_{13} & -a_{23} & 0 & a_{34}\\
+    -a_{14} & -a_{24} & -a_{34} & 0
+  \end{pmatrix},
+  \label{eq:V8-N4so}
+\end{equation}
+whose six free entries $a_{12},\dots,a_{34}$ count $\dim so(4)=\tfrac12\cdot4\cdot3=6$. The
+diagonal is forced to zero and the lower triangle is minus the upper, so the projection has cut
+the sixteen real parameters of $u(4)$ down to six. With $\gamma_\Omega=J$, written in the basis
+where $J=\bigl(\begin{smallmatrix}0&\mathds{1}_2\\-\mathds{1}_2&0\end{smallmatrix}\bigr)$, the
+surviving $A$ satisfy $A=-JA^{\mathsf T}J^{-1}$, which in $2\times2$ blocks
+$A=\bigl(\begin{smallmatrix}P&Q\\R&S\end{smallmatrix}\bigr)$ reads
+\begin{equation}
+  S=-P^{\mathsf T},\qquad Q=Q^{\mathsf T},\qquad R=R^{\mathsf T},
+  \label{eq:V8-N4usp}
+\end{equation}
+Over $\mathbb C$, $P$ is arbitrary ($4$ parameters) and $Q,R$ are symmetric ($3$ each),
+giving complex dimension $10$. For the compact real form, $P^\dagger=-P$ and $R=-Q^\dagger$, leaving $4+6=10$ real parameters and $\dim usp(4)=10$. The two counts $6$ and $10$ add to
+$16=\dim u(4)$, the split \eqref{eq:V8-split} in numbers. The reader can read off from
+\eqref{eq:V8-N4usp} why $USp(N)$ \emph{requires even $N$}: the symplectic form $J$ pairs the
+Chan--Paton indices two by two, and an odd-dimensional antisymmetric $J$ is degenerate, with no
+inverse to write $\gamma_\Omega^{-1}$. There is no $USp$ projection on an odd Chan--Paton block;
+the $SO$ projection, by contrast, exists for every $N$.
+
+On the orbifold the Chan--Paton index runs over the nodes, and the projection matrix
+$\gamma_\Omega$ acts block by block. The Chan--Paton space decomposes as
+$\bigoplus_i \mathbb{C}^{N_i}\otimes R_i$, and the orientifold pairs the block of node $i$ with
+the block of its image $\sigma(i)$, so that $\gamma_\Omega$ is block off-diagonal between a
+paired pair and block diagonal on a fixed node,
+\begin{equation}
+  (\gamma_\Omega)_{i,\sigma(i)} \;\neq\; 0 ,\qquad
+  \gamma_\Omega^{\mathsf T}\gamma_\Omega^{-1}=\pm\mathds{1}\ \text{on each fixed block}.
+  \label{eq:V8-blocks}
+\end{equation}
+On a paired pair the off-diagonal block carries no sign choice of its own: it simply identifies
+the two unitary factors, $U(N_i)\times U(N_{\sigma(i)})\to U(N_i)$ with $N_{\sigma(i)}=N_i$
+forced by the involution. On a fixed block the sign in \eqref{eq:V8-blocks} is the one that
+\eqref{eq:V8-iff} reads as $SO$ or $USp$, and it is determined by the geometry of $\sigma$ and
+the worldsheet data, not chosen freely. This is the precise sense in which the gauge group is
+read off the fixed points of the fold.
+
+The matter projects by the same rule with a possibly different sign. A holomorphic
+bifundamental $X$ obeys
+\begin{equation}
+  X \;=\; \pm\,\gamma_\Omega\,X^{\mathsf T}\,\gamma_\Omega^{-1}
+  \label{eq:V8-matterfixed}
+\end{equation}
+at a fixed node. For $\gamma_\Omega=J$, raising or lowering an index with $J$ changes how the transpose sign is read as tensor symmetry; the sign alone does not identify the representation.
+With $\gamma_\Omega=\mathds{1}$ this is the symmetric/antisymmetric split of the tensor square of
+the fundamental,
+\begin{equation}
+  \Box\otimes\Box \;=\; \underbrace{\tfrac{1}{2}(X+X^{\mathsf T})}_{\text{sym},\ +}
+  \ \oplus\ \underbrace{\tfrac{1}{2}(X-X^{\mathsf T})}_{\text{antisym},\ -},
+  \label{eq:V8-tensorsplit}
+\end{equation}
+the orientifold keeping one summand. In the orbifold-compatible form the projection ties together
+the node and its image,
+\begin{equation}
+  X_{ij} \;=\; \eta\,C_i\,X_{\sigma(j)\sigma(i)}^{\mathsf T}\,C_j^{-1},
+  \label{eq:V8-Xproj}
+\end{equation}
+Here $C_i$ identifies the dual image block with block $i$; with equal image dimensions the product has size $N_i\times N_j$. The factor $\eta=\pm1$ is a sector-dependent sign. The sign $\eta$ is not an independent decoration: it
+is fixed once the worldsheet parity action on the relevant ground state and the signs in
+$\gamma_\Omega$ are fixed, and it must also obey the orientifold group relations and preserve the action. Geometry, sector parity, and the Chan--Paton sign are distinct inputs. The arrow content of the folded quiver is the content of \eqref{eq:V8-Xproj}, and
+we unpack it in the next section.
+
+\begin{keybox}{Convention: $USp(2k)$ is Witten's $Sp(k)$}
+We write the symplectic gauge factor as $USp(N)$ with $N$ even, the compact form of $sp(N/2)$,
+using Chan--Paton dimensions for all gauge factors. In particular $USp(2k)$ denotes the rank-$k$
+symplectic group, which some references (Witten among them) write as $Sp(k)$: the two are the
+same group, and the symbol $Sp$ when it appears in the literature anchors below is read as
+$USp$. Ranks here, for $SO$, $USp$, and $U$ alike, are quoted in Chan--Paton (covering) units,
+so the node label is the dimension of the Chan--Paton block; the physical brane count is half,
+and the physical-unit translation is stated once in the apparatus.
+\end{keybox}
+
+\section{Folding the nodes, arrows, and superpotential}
+\label{sec:V8-fold}
+
+Folding the quiver is one procedure applied to three kinds of data: the nodes (done in
+\S\ref{sec:V8-data}), the arrows, and the superpotential. We do the arrows and the
+superpotential here, and collect the whole procedure as a boxed recipe at the end of the section.
+
+\paragraph*{Folding the arrows.} The arrows fold because $\Omega$ reverses the orientation of an
+open string. An oriented string stretched from a brane of type $i$ to a brane of type $j$,
+carrying the field $X_{ij}$, is sent by $\Omega$ to the string of opposite orientation, from $j$
+to $i$; composing with the geometric involution $\sigma$ that relabels the nodes, the image of
+the arrow $i\to j$ is the arrow
+\begin{equation}
+  X_{ij} \;\longmapsto\; X_{\sigma(j)\,\sigma(i)},
+  \label{eq:V8-arrowfold}
+\end{equation}
+from $\sigma(j)$ to $\sigma(i)$. The orientation reversal is the swap of the two indices
+\emph{before} the relabeling, the two candidate maps being
+\begin{align}
+  \text{(orientation kept)}\quad & i\to j \ \longmapsto\ \sigma(i)\to\sigma(j) ,\nonumber\\
+  \text{(orientation reversed)}\quad & i\to j \ \longmapsto\ \sigma(j)\to\sigma(i),
+  \label{eq:V8-twomaps}
+\end{align}
+and $\Omega$ enforces the second. This distinction is the whole arithmetic of the fold, and
+getting it backwards produces a quiver that is not the orientifold of anything. On the adjacency
+the map \eqref{eq:V8-arrowfold} reads
+\begin{equation}
+  (a^\sigma)_{kl} \;=\; a_{\sigma(l)\,\sigma(k)} \;=\; (P a^{\mathsf T} P)_{kl},
+  \label{eq:V8-foldadj}
+\end{equation}
+with $P$ the permutation matrix of $\sigma$, $P_{ki}=\delta_{k,\sigma(i)}$; the transpose is the
+orientation reversal and the conjugation by $P$ is the relabeling. An orientifold of the given
+quiver exists only when the quiver is invariant under the fold,
+\begin{equation}
+  a^\sigma \;=\; a \qquad\Longleftrightarrow\qquad P\,a^{\mathsf T}\,P \;=\; a,
+  \label{eq:V8-foldsym}
+\end{equation}
+so that the involution is a symmetry of the directed graph.
+
+When that holds, the surviving arrows sort into three classes according to how
+\eqref{eq:V8-arrowfold} acts on their endpoints. The classification is the heart of the chapter,
+so we go through it slowly, naming the surviving representation in each case.
+\begin{enumerate}\itemsep3pt
+\item \emph{Both endpoints paired, with distinct images.} The arrow $i\to j$ and its image
+$\sigma(j)\to\sigma(i)$ are two distinct arrows of the unfolded quiver. The projection
+identifies them into a single field, a bifundamental of the two identified unitary factors. The
+folded quiver keeps one of each image pair.
+\item \emph{A self-image arrow.} This means $i=\sigma(j)$ and $j=\sigma(i)$.
+When $i\ne j$, its endpoints form an image pair and its matrix transforms as
+$T\mapsto gTg^{\mathsf T}$ after the fold, giving symmetric or antisymmetric matter
+of the surviving unitary group. A loop at a fixed node instead uses that node's
+invariant form to identify its dual. An arrow joining two distinct fixed nodes
+is not a self-image arrow and is not a two-index tensor of either node.
+
+\item \emph{One endpoint a fixed node, one a paired node.} An arrow between a fixed node and one
+of a paired pair folds together with its image into a single bifundamental connecting the
+$SO/USp$ factor to the surviving unitary factor.
+\end{enumerate}
+Collecting the three cases, the fold sends the arrow content to
+\begin{align}
+  \text{(paired, paired)}\ X_{ij}\!\oplus\!X_{\sigma(j)\sigma(i)}
+    \ &\longmapsto\ \text{one bifundamental of }U\times U ,\nonumber\\
+  \text{(self-folded loop on one node)}\ X_{ij}
+    \ &\longmapsto\ \text{sym / antisym / adjoint of that node} ,\nonumber\\
+  \text{(fixed, paired)}\ X_{ij}\!\oplus\!X_{\sigma(j)\,i}
+    \ &\longmapsto\ \text{one bifundamental of }(SO/USp)\times U,
+  \label{eq:V8-arrowclasses}
+\end{align}
+the sign in the middle line set by \eqref{eq:V8-Xproj}. The crucial subtlety, the one the
+worked $dP_0$ example below turns on, is in the middle line: the tensor matter lives on the node
+to which the \emph{folded} arrow returns, which need not be the geometrically fixed node. The
+matter of the orientifolded theory is therefore richer than that of the parent: alongside the
+bifundamentals it now contains two-index tensors, symmetric and antisymmetric, of the surviving
+factors, and these are exactly the representations whose anomaly indices we will need in
+\S\ref{sec:V8-tadpole}.
+
+\paragraph*{Folding the superpotential.} A fold of the nodes and arrows is not yet an
+orientifold. The cubic superpotential is part of the data of the $\mathcal{N}{=}1$ theory, the
+projected image of the unique cubic invariant of $SU(3)$, and the orientifold must
+\emph{preserve} it. Writing $W$ as a sum of gauge-invariant oriented cubic words, the involution
+acts on each word by relabeling its nodes and reversing the order of its arrows,
+\begin{equation}
+  W \;=\; \sum_T c_T\,T ,\qquad \sigma:\ T\;\longmapsto\;\sigma(T),
+  \label{eq:V8-Wfold}
+\end{equation}
+and the requirement is that $W$ map to itself, $W\mapsto W$, up to the sign that the
+superspace measure absorbs. The terms then sort into three kinds according to the orbit of $T$
+and a sign $s(T)=\pm1$ that the projection assigns along its arrows,
+\begin{align}
+  \sigma(T)\neq T \ &:\quad T+\sigma(T)\ \text{kept with a common coefficient (paired)} ,\nonumber\\
+  \sigma(T)=T,\ s(T)=+1 \ &:\quad T\ \text{kept (fixed, survives)} ,\nonumber\\
+  \sigma(T)=T,\ s(T)=-1 \ &:\quad T\ \text{removed (fixed, projected out)}.
+  \label{eq:V8-Wclasses}
+\end{align}
+The constraint is therefore a sign condition, one per orbit of words, and a fold that fails it is
+simply not an orientifold of this theory.
+
+\begin{keybox}{The folding procedure}
+Given an oriented $\mathbb{C}^3/\Gamma$ quiver, its adjacency $a$, its cubic $W$, and a candidate
+involution $\sigma$ with $\sigma\Gamma\sigma^{-1}=\Gamma$:
+\begin{enumerate}\itemsep1pt
+\item[1.] \emph{Node involution.} Read $\sigma(i)$ off the character table \eqref{eq:V8-charpull};
+classify each node as paired ($i\neq\sigma(i)$) or fixed ($i=\sigma(i)$).
+\item[2.] \emph{Graph symmetry.} Check $P a^{\mathsf T}P=a$ \eqref{eq:V8-foldsym}. If it fails,
+$\sigma$ is not an orientifold; stop.
+\item[3.] \emph{Arrow orbits.} For each arrow $i\to j$ compute the image $\sigma(j)\to\sigma(i)$.
+Group the arrows into orbits and tabulate, for each orbit, the parent arrow, its image, and the
+folded representation, by \eqref{eq:V8-arrowclasses}.
+\item[4.] \emph{Gauge group.} Assign $SO(N_i)$ or $USp(N_i)$ to each fixed node by the symmetry
+of $\gamma_\Omega$, one $U(N_i)$ to each paired pair.
+\item[5.] \emph{Superpotential.} Apply $\sigma$ to each cubic word; verify $W\mapsto W$
+\eqref{eq:V8-Wclasses}. If a surviving term maps to a forbidden one, $\sigma$ is not an
+orientifold.
+\item[6.] \emph{Consistency.} Impose the covering-space tadpole and recompute the folded gauge
+anomaly from the folded matter (\S\ref{sec:V8-tadpole}).
+\end{enumerate}
+\end{keybox}
+
+\begin{keybox}{Warning: a quiver involution is not enough; it must preserve $W$}
+It is tempting to choose any node involution $\sigma$ with $\sigma\Gamma\sigma^{-1}=\Gamma$,
+fold the quiver, and declare the result an orientifold. The missing condition is that the
+superpotential be preserved. The inherited cubic signs are fixed by the parent projection,
+not free choices; the orientifold adds one further sign per word-orbit, and a $\sigma$ that maps
+a surviving term to a forbidden one, or that fails to close the cubic words back onto
+themselves, does not define an orientifold. Always check $W\mapsto W$ after folding the quiver;
+the gauge content alone never settles it.
+\end{keybox}
+
+\begin{figure}[!htb]
+\centering
+\begin{tikzpicture}[scale=1.0]
+  \begin{scope}[xshift=-3.6cm]
+    \node[gaugenode,label={[font=\scriptsize]above left:$U(N)$}] (u0) at (90:1.05) {$0$};
+    \node[gaugenode,label={[font=\scriptsize]right:$U(N)$}] (u1) at (-30:1.05) {$1$};
+    \node[gaugenode,label={[font=\scriptsize]left:$U(N)$}] (u2) at (210:1.05) {$2$};
+    \draw[bifund] (u0) to[bend left=10] node[midway,right,font=\scriptsize]{$\times3$} (u1);
+    \draw[bifund] (u1) to[bend left=10] node[midway,below right,font=\scriptsize]{$\times3$} (u2);
+    \draw[bifund] (u2) to[bend left=10] node[midway,left,font=\scriptsize]{$\times3$} (u0);
+    \node[font=\footnotesize] at (0,-2.05) {unfolded $dP_0$};
+    \draw[gray,dashed] (90:1.6) -- (270:1.4);
+    \node[gray,font=\scriptsize] at (1.35,1.4) {$\sigma:1\!\leftrightarrow\!2$};
+  \end{scope}
+  \begin{scope}[xshift=3.6cm]
+    \node[gaugenode,label={[font=\scriptsize]above:$SO/USp(N_0)$}] (f0) at (90:1.05) {$0$};
+    \node[gaugenode,label={[font=\scriptsize]left:$U(N)$}] (fu) at (270:0.95) {$u$};
+    \draw[bifund] (f0) to[bend left=20] node[midway,right=1pt,font=\scriptsize]{$Q,\times3$} (fu);
+    \draw[bifund,gray] (fu) to[bend left=20] node[midway,left=1pt,font=\scriptsize,gray]{$\widetilde Q$} (f0);
+    \draw[bifund] (fu) to[out=-60,in=-120,looseness=4] (fu);
+    \node[font=\scriptsize] at (0,-2.05) {sym/antisym, $\times3$};
+    \node[font=\footnotesize] at (0,-2.6) {folded orientifold quiver};
+  \end{scope}
+\end{tikzpicture}
+\caption{Folding the $dP_0$ triangle by the conjugation involution $\sigma:i\mapsto-i \bmod 3$,
+which fixes node $0$ and swaps nodes $1$ and $2$. Left: the unfolded directed triangle with the
+fold axis through node $0$. Right: node $0$ becomes an $SO$ or $USp$ factor, nodes $1$ and $2$ are
+identified into one $U(N)$ (labelled $u$), and the three arrows $0\to1$/$2\to0$ fold to a
+\emph{single} bifundamental $Q$ between them (drawn with its orientifold image $\widetilde Q$ in
+grey, which is not an independent field). The self-image arrow $1\to2$ becomes a loop \emph{on the
+$U_u$ node} and projects to a two-index (symmetric or antisymmetric) tensor of $U(N)$, not of node
+$0$, correcting the naive assignment. The $SO/USp$ choice and the precise tensor are fixed by the
+projection signs.}
+\label{fig:V8-fold}
+\end{figure}
+
+\paragraph*{The fold of the $dP_0$ triangle.} We run steps 1--3 once now, on the chiral
+$dP_0=\mathbb{C}^3/\mathbb{Z}_3$ triangle, both to illustrate the procedure and to fix the
+arrow-orbit table that the full worked example in \S\ref{sec:V8-dP0} computes against. The
+adjacency is $a_{ij}=3\delta_{j,i+1\bmod3}$, a single directed triangle $0\to1\to2\to0$ with
+three flavour copies on each edge, and the conjugation involution $\sigma:i\mapsto-i\bmod3$
+fixes node $0$ and swaps nodes $1$ and $2$. Step~2 holds: the conjugation reverses the
+$3$-cycle, which the orientation reversal flips back, so $P a^{\mathsf T}P=a$. Step~3 is the
+arrow-orbit table. We label the surviving identified $U$ node $u$ (the merger of nodes $1$ and
+$2$), and node $0$ stays the fixed $SO/USp$ node.
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{llll}
+\toprule
+parent arrow & image $\sigma(j)\to\sigma(i)$ & after $1{=}2{=}u$ & folded representation\\
+\midrule
+$0\to1$ & $2\to0$ & $0\to u$ & bifund.\ $(SO/USp)_0$--$U_u$\\
+$2\to0$ & $0\to1$ & $u\to0$ & (the same bifund., paired)\\
+$1\to2$ & $1\to2$ & $u\to u$ & two-index tensor of $U_u$\\
+\bottomrule
+\end{tabular}
+\caption{Arrow orbits of the $dP_0$ triangle under $\sigma:1\leftrightarrow2$. The arrow $0\to1$
+and its image $2\to0$ identify into a single bifundamental between the fixed node $0$ and the
+merged $U$ node $u$. The arrow $1\to2$ is its \emph{own} image ($\sigma(2)\to\sigma(1)=1\to2$);
+after identifying $1=2=u$ it becomes a loop $u\to u$, hence a two-index tensor of the surviving
+$U_u$ node, \emph{not} of the fixed node $0$. Each edge carries the threefold flavour multiplicity
+of the $\mathbf{3}$.}
+\label{tab:V8-dP0orbits}
+\end{table}
+
+The table makes the subtlety concrete and corrects the naive reading. The self-image arrow is
+$1\to2$, because $\sigma(2)\to\sigma(1)=1\to2$ returns it to itself; once nodes $1$ and $2$ are
+merged into the single unitary node $u$, this arrow becomes a loop $u\to u$ and projects to a
+two-index tensor (symmetric or antisymmetric) \emph{of the $U_u$ node}. The fixed node $0$, by
+contrast, never sees a self-image loop: its three outgoing arrows $0\to1$ pair with the three
+incoming $2\to0$ to make bifundamentals, and node $0$ carries \emph{no} two-index tensor. Writing
+the tensor on node $0$ would put it on the wrong node, miscount the $SU(N_u)$ anomaly, and break
+the very consistency the orientifold is supposed to deliver. We will use Table~\ref{tab:V8-dP0orbits}
+verbatim in \S\ref{sec:V8-dP0}.
+
+The cubic interaction tests more than the directed graph. Write the parent fields as
+$A^\alpha=X_{01}^\alpha$, $B^\beta=X_{12}^\beta$, and $C^\gamma=X_{20}^\gamma$.
+Their sizes are $N_0\times N_u$, $N_u\times N_u$, and $N_u\times N_0$, respectively.
+The inherited interaction is
+\begin{equation}
+ W\sim\varepsilon^{\alpha\beta\gamma}\operatorname{Tr}
+ (X_{01}^\alpha X_{12}^\beta X_{20}^\gamma).
+ \label{eq:V8-dP0W}
+\end{equation}
+Choose a fixed-node form $G$ with $G^{\mathsf T}=sG$, $s=\pm1$.
+A consistent candidate field action with a flavour-independent tensor sign $t$ is
+\begin{equation}
+ A^\alpha\mapsto G(C^\alpha)^{\mathsf T},\quad
+ B^\beta\mapsto t(B^\beta)^{\mathsf T},\quad
+ C^\gamma\mapsto s(A^\gamma)^{\mathsf T}G^{-1}.
+ \label{eq:V8-dP0wordmap}
+\end{equation}
+The matrix products have the right sizes. Since $G^{\mathsf T}=sG$,
+this action squares to the identity on all three fields. The extra $s$ on $C$
+is necessary for this statement on the symplectic branch.
+The transpose reverses the matrix order, while exchanging $\alpha$ and $\gamma$
+reverses the flavour epsilon. Together they give
+\begin{equation}
+ W\mapsto st\varepsilon^{\alpha\beta\gamma}
+ \operatorname{Tr}[(A^\gamma B^\beta C^\alpha)^{\mathsf T}]=-stW.
+ \label{eq:V8-dP0Winv}
+\end{equation}
+Thus the action preserves this parent cubic when $st=-1$. Its lift to a supersymmetric
+orientifold still requires the superspace measure and geometric flavour action.
+For the surviving interaction the direct contraction in Section~\ref{sec:V8-dP0}
+will instead fix the correlation of the fixed-node and tensor symmetries without
+an ambiguous reversed word.
+
+\section[Charges and anomalies]{Ramond--Ramond charges\\and folded gauge anomalies}
+\label{sec:V8-tadpole}
+
+The consistency of the orientifolded theory is governed by two distinct equations that look
+deceptively similar, and confusing them is the most common error in the subject. The first is a
+\emph{covering-space tadpole}, a Ramond--Ramond charge-neutrality condition written upstairs,
+before the fold. The second is the genuine \emph{gauge anomaly} of the folded theory, written
+downstairs, after the gauge groups and matter have changed. We treat them in turn and then state
+exactly how they differ.
+
+\subsection*{The covering-space crosscap tadpole}
+
+In the oriented theory the twisted Ramond--Ramond charge of a brane configuration was the
+Chan--Paton trace, and the localized tadpole cancellation was dual to the four-dimensional
+anomaly $(a-a^{\mathsf T})N=0$. The orientifold plane is an additional source of twisted charge:
+read in the closed-string channel, the M\"obius strip and Klein bottle add a crosscap
+contribution $q_O$ to the same twisted fields the branes emit. After choosing an appropriate charge basis, one sometimes represents this shift schematically by
+\begin{equation}
+  (a-a^{\mathsf T})\,N \;+\; q_O \;=\; 0,
+  \label{eq:V8-tadpole}
+\end{equation}
+an affine equation in the covering ranks rather than the linear one of the oriented case. We
+stress, because the next subsection turns on it, that \eqref{eq:V8-tadpole} is a statement about
+the \emph{covering} quiver, the unfolded $a$ and the unfolded $N$ before identification: it models an affine shift. The actual sector charge map need not be $a-a^{\mathsf T}$, and no equality with a folded anomaly is assumed. The
+origin of $q_O$ is the crosscap. In the oriented theory the twisted charge came from the cylinder,
+which in the closed channel is the brane emitting and reabsorbing a twisted closed string; its
+tadpole was the square of the Chan--Paton trace in the sector $g$,
+\begin{equation}
+  \mathcal{T}^{\,\text{cyl}}_g \;\sim\; \left|c_g\operatorname{Tr}\gamma_g\right|^2
+  \;=\; \left|c_g\sum_i N_i\chi_i(g)\right|^2.
+  \label{eq:V8-cyltad}
+\end{equation}
+The unoriented theory adds two worldsheets with crosscaps, the M\"obius strip (one boundary, one
+crosscap) and the Klein bottle (two crosscaps), and in the closed channel these are the O-plane
+emitting the same twisted fields. The total twisted tadpole is therefore the square of a sum, the
+brane trace plus a crosscap term,
+\begin{equation}
+  \mathcal{T}_g \;\sim\; \left|\,c_g\sum_i N_i\chi_i(g)+q_O(g)\,\right|^2,
+  \label{eq:V8-perfectsquare}
+\end{equation}
+Here $c_g$ contains the sector normalization, and complex sectors pair with their conjugates. Cancellation sets the relevant brackets to zero. Relating them to \eqref{eq:V8-tadpole} requires the actual charge map, which is not computed here. We keep $q_O$ schematic: it is the crosscap twisted charge, sign- and
+sector-dependent, and its precise normalization (the $O3^\pm$, $O7^\pm$ charges and their
+twisted-sector decomposition) is the business of the orientifold volume and is routed there.
+What matters here is the structure. Setting $q_O=0$ recovers Chapter~7 exactly. With $q_O\neq0$
+the allowed covering ranks form an affine sublattice: if $N$ and $N'$ both solve
+\eqref{eq:V8-tadpole}, their difference solves the homogeneous equation,
+\begin{equation}
+  (a-a^{\mathsf T})\,N+q_O=0\ \text{and}\ (a-a^{\mathsf T})\,N'+q_O=0
+  \ \Longrightarrow\ (a-a^{\mathsf T})(N-N')=0,
+  \label{eq:V8-affinediff}
+\end{equation}
+so $N-N'\in\ker(a-a^{\mathsf T})$, the same homogeneous kernel that classified the oriented
+anomaly-free deformations; the orientifold shifts the solution set without changing its
+translational structure. On the $dP_0$ adjacency $a-a^{\mathsf T}$ annihilates the regular
+direction, and a formal source chosen for any $N_\star$ makes both $N_\star$ and its
+regular translates solutions,
+\begin{equation}
+  q_O \;=\; -(a-a^{\mathsf T})\,N_\star
+  \ \Longrightarrow\
+  (a-a^{\mathsf T})\bigl(N_\star+k\,(1,1,1)\bigr)+q_O \;=\; 0 \quad\forall k\in\mathbb{Z},
+  \label{eq:V8-dP0affine}
+\end{equation}
+This proves an affine-system identity, not the existence of an O-plane with that chosen charge.
+
+\begin{keybox}{Charge cancellation and gauge anomaly cancellation}
+The physical charge equation has the form $Q_D(N)+Q_O=0$ in each relevant
+Ramond--Ramond sector. Equation~\eqref{eq:V8-tadpole} illustrates its affine character,
+but the parent adjacency alone does not determine $Q_D$ or $Q_O$ after orientifolding.
+The folded gauge anomaly must be calculated from the surviving chiral representations.
+Even a vanishing perturbative anomaly does not settle global anomalies, K-theory charge,
+compact tadpoles, or supersymmetry of a proposed string configuration.
+\end{keybox}
+
+\subsection*{The folded gauge anomaly}
+
+The surviving orthogonal and symplectic fundamentals are real or pseudoreal.
+For these representations, and the tensor representations built here, conjugation
+pairs the cubic trace with its negative, so
+\begin{equation}
+ d_R^{abc}=\operatorname{Tr}_R(T^a\{T^b,T^c\})=0
+ \quad\text{for the real or pseudoreal representations used here}.
+ \label{eq:V8-nocubic}
+\end{equation}
+This is a statement about representations. It is not an unrestricted assertion about
+all orthogonal Lie algebras: $so(6)\simeq su(4)$ admits a cubic invariant in complex
+spinor representations, which are absent in these open-string spectra.
+We therefore compute the perturbative $SU(N_u)^3$ anomaly from the unitary-node matter.
+Abelian and mixed anomalies require separate treatment.
+
+What does still discriminate is the anomaly index of the two-index matter that the fold
+produces, computed against the unitary factor. Embedding a traceless abelian generator
+\begin{equation}
+  Q \;=\; \operatorname{diag}(N-1,\,-1,\dots,-1) ,\qquad \operatorname{Tr}Q=0,
+  \label{eq:V8-Qgen}
+\end{equation}
+in $SU(N)$ and summing the cube of the charge over the states of a representation gives the cubic
+index $A(R)=\sum_{\text{states}}q^3$, normalized to $A(\Box)$. The fundamental has one state of
+charge $N-1$ and $N-1$ states of charge $-1$, fixing the normalization,
+\begin{equation}
+  A_{\text{raw}}(\Box) \;=\; (N-1)^3+(N-1)(-1)^3 \;=\; N(N-1)(N-2) ,\qquad A(\Box)=\frac{A_{\text{raw}}(\Box)}{A_{\text{raw}}(\Box)}=1.
+  \label{eq:V8-Afund}
+\end{equation}
+For $N\geq3$, the denominator is nonzero. The two-index tensors carry the pairwise charge sums $q_a+q_b$ over ordered index pairs ($a\le b$
+symmetric, $a<b$ antisymmetric); dividing each raw sum by $A_{\text{raw}}(\Box)$ gives
+\begin{align}
+  A(\text{antisym}) &\;=\; \frac{\sum_{a<b}(q_a+q_b)^3}{N(N-1)(N-2)} \;=\; N-4 ,\nonumber\\
+  A(\text{sym}) &\;=\; \frac{\sum_{a\le b}(q_a+q_b)^3}{N(N-1)(N-2)} \;=\; N+4,
+  \label{eq:V8-Asymanti}
+\end{align}
+in units of $A(\Box)$, computed directly from the charge cubes, so that
+\begin{equation}
+  A(\Box)=1,\qquad A(\text{antisym})=N-4,\qquad A(\text{sym})=N+4.
+  \label{eq:V8-indices}
+\end{equation}
+Their sum and difference are clean,
+\begin{equation}
+  A(\text{sym})+A(\text{antisym}) \;=\; 2N \;=\; A(\Box\otimes\Box),
+  \qquad
+  A(\text{sym})-A(\text{antisym}) \;=\; 8.
+  \label{eq:V8-sumdiff}
+\end{equation}
+The first identity is worth stating carefully, because it is a frequent trap. The sum $2N$ is
+the index of the \emph{product} representation $\Box\otimes\Box=\text{sym}\oplus\text{antisym}$,
+not the index of the adjoint. The $SU(N)$ adjoint is a \emph{real} representation, and a real
+representation has vanishing cubic anomaly,
+\begin{equation}
+  A(\text{adjoint}) \;=\; \sum_{\text{roots}}(q_i-q_j)^3 \;=\; 0.
+  \label{eq:V8-adjoint}
+\end{equation}
+So $A(\text{sym})+A(\text{antisym})=2N$ is correctly read as the product-rep index; writing it
+as ``$A(\text{adjoint})=2N$'' is wrong on both counts. Two special cases anchor the formula
+\eqref{eq:V8-indices},
+\begin{align}
+  A(\text{antisym})\big|_{N=4} &\;=\; N-4 \;=\; 0 \qquad (\text{the real }\mathbf{6}) ,\nonumber\\
+  A(\text{antisym})\big|_{N=3} &\;=\; N-4 \;=\; -1 \;=\; -A(\Box),
+  \label{eq:V8-anchors}
+\end{align}
+the first because the antisymmetric of $SU(4)$ is the real $\mathbf{6}$, the second because the
+antisymmetric of $SU(3)$ is the conjugate fundamental $\overline{\mathbf{3}}$, whose index is
+minus that of the fundamental, as it must be.
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{lcl}
+\toprule
+representation of $SU(N)$ & cubic index $A(R)/A(\Box)$ & note\\
+\midrule
+fundamental $\Box$ & $1$ & normalization\\
+\midrule
+antisymmetric & $N-4$ & $\to0$ at $N=4$ (the real $\mathbf{6}$)\\
+\midrule
+symmetric & $N+4$ & \\
+\midrule
+$\Box\otimes\Box=\text{sym}\oplus\text{antisym}$ & $2N$ & the \emph{product} index\\
+\midrule
+adjoint & $0$ & real representation\\
+\midrule
+$SO/USp$ matter used here & $0$ & real or pseudoreal\\
+\bottomrule
+\end{tabular}
+\caption{Cubic anomaly indices, in units of the fundamental, for the matter the fold produces.
+The real or pseudoreal representations used at the orthogonal and symplectic nodes have vanishing cubic trace; the symmetric and
+antisymmetric tensors of a unitary factor carry $N+4$ and $N-4$. The sum $2N$ is the index of
+$\Box\otimes\Box$, not of the adjoint, which is real and contributes $0$.}
+\label{tab:V8-indices}
+\end{table}
+
+\begin{keybox}{Warning: a vanishing cubic trace does not remove global anomalies}
+The vanishing of $d_R^{abc}$ for the representations above removes the \emph{local perturbative} cubic gauge
+anomaly. It does \emph{not} remove every anomaly. Symplectic groups in particular carry a
+mod-$2$ \emph{global} (Witten) anomaly: a $USp(2k)$ gauge theory (and in particular $SU(2)\cong
+USp(2)$) with an \emph{odd} number of left-handed fundamental Weyl fermions (or fundamental half-hypermultiplets in $\mathcal N=2$ language) has an inconsistent path
+integral, because $\pi_4(USp(2k))=\mathbb{Z}_2$ obstructs a globally well-defined fermion measure.
+This is a separate parity constraint, not visible in the cubic trace calculation, and an
+orientifolded $USp$ node must satisfy it independently. A spectrum can pass the local cubic
+anomaly (trivially, for the representations just discussed) and still fail the global mod-$2$ test.
+We flag it here and route the systematic treatment to the anomaly-inflow foundations.
+\end{keybox}
+
+\section{Worked example I: flat \texorpdfstring{$\mathbb{C}^3$}{C\^3} with an O3-plane}
+\label{sec:V8-flat}
+
+We run the projection on three configurations in order of increasing structure. The first has no
+orbifold at all and isolates the Chan--Paton projection; the second folds an $\mathcal{N}{=}2$
+quiver the reader already knows, with two inequivalent involutions; the third folds the chiral
+$dP_0$ triangle and exercises every part of the chapter at once.
+
+With $\Gamma$ trivial there is a single node and no folding to do; the orientifold is the bare
+Chan--Paton projection on the $\mathcal{N}{=}4$ theory of $N$ D3-branes at an O3-plane. The
+involution is the all-odd sign of Table~\ref{tab:V8-fixedloci}, $z_a\mapsto-z_a$ on all three
+coordinates, whose fixed locus is the origin: an O3-plane. The parent gauge group $U(N)$, of
+dimension $N^2$, is projected by \eqref{eq:V8-Aproj} to one of the two factors
+according to the sign of $\gamma_\Omega^{\mathsf T}\gamma_\Omega^{-1}$,
+\begin{equation}
+  U(N) \;\xrightarrow{\ \gamma_\Omega=\mathds{1}\ } SO(N),
+  \qquad
+  U(N) \;\xrightarrow{\ \gamma_\Omega=J\ } USp(N),
+  \label{eq:V8-flat}
+\end{equation}
+of dimension
+\begin{equation}
+  N^2 \;\xrightarrow{\ SO\ }\ \tfrac{1}{2}N(N-1),
+  \qquad
+  N^2 \;\xrightarrow{\ USp\ }\ \tfrac{1}{2}N(N+1),
+  \label{eq:V8-flatdim}
+\end{equation}
+the two dimensions adding back to $N^2$ by \eqref{eq:V8-split}.
+
+\paragraph*{The projection on the matter, sign by sign.} It is worth tracking the six adjoint
+scalars and the fermions of $\mathcal{N}{=}4$ through the same projection, because the point of
+the example is that the full multiplet survives. The six real scalars $\phi^m$
+($m=1,\dots,6$, the transverse $\mathbb{R}^6=\mathbb{C}^3$) and the gauge field sit in the
+$\mathcal{N}{=}4$ vector. Under $\Omega$ dressed by $\sigma$ the gauge field carries the worldsheet-parity sign, and the
+transverse scalars carry in addition the geometric reflection of the O3, which flips all six
+transverse coordinates; the two signs combine so that both obey the same condition,
+\begin{equation}
+  A_\mu = -\gamma_\Omega A_\mu^{\mathsf T}\gamma_\Omega^{-1},
+  \qquad
+  \phi^m = -\gamma_\Omega\,\phi^{m\,\mathsf T}\,\gamma_\Omega^{-1},
+  \label{eq:V8-N4proj}
+\end{equation}
+so that the scalars land in the \emph{same} Lie algebra as the gauge field. With
+$\gamma_\Omega=\mathds{1}$ both are antisymmetric, in the adjoint of $SO(N)$; the six scalars $\phi^m$ are then six adjoint scalars of $SO(N)$, exactly the
+$\mathcal{N}{=}4$ matter content. The fermions follow by supersymmetry. The surviving theory is
+therefore $\mathcal{N}{=}4$ super Yang--Mills with gauge group $SO(N)$ or $USp(N)$. An O3-plane
+produces precisely an orthogonal or symplectic gauge theory, with the full multiplet in the
+adjoint and no extra matter.
+
+\paragraph*{$O3^-$ versus $O3^+$.} The ordinary $O3^-$ and $O3^+$ choices give $SO$ and $USp$, respectively.
+Their physical D3 charges are $-1/4$ and $+1/4$, twice these values in the covering
+units used for Chan--Paton multiplicities. Thus $2n$ covering D3 indices give
+$SO(2n)$ or $USp(2n)$, with symplectic rank $n$.
+
+The four variants are distinguished by NS--NS and RR discrete torsion.
+Nontrivial NS--NS torsion distinguishes the symplectic choices from the ordinary
+orthogonal one. The stuck half-D3 description belongs to $\widetilde O3^-$,
+which gives $SO(2n+1)$, not to $O3^+$. The two symplectic variants differ in
+discrete information rather than in their Lie algebra dimension. Table~\ref{tab:V8-O3}
+records this distinction without using it to fix twisted charges at a singularity.
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{llll}
+\toprule
+O3 type & $\gamma_\Omega$ & gauge group ($2n$ on cover) & charge (D3 units)\\
+\midrule
+$O3^-$ & symmetric ($\mathds{1}$) & $SO(2n)$ & $-\tfrac14$\\
+$O3^+$ & antisymmetric ($J$) & $USp(2n)$ & $+\tfrac14$\\
+$\widetilde{O3}^{\,-}$ & symmetric, torsion & $SO(2n{+}1)$ & $+\tfrac14$\\
+$\widetilde{O3}^{\,+}$ & antisym., torsion & $USp(2n)$ (RR torsion) & $+\tfrac14$\\
+\bottomrule
+\end{tabular}
+\caption{The O3-plane variants and their gauge groups, for $2n$ D3-branes on the covering space.
+The main line uses $O3^-\to SO$ and $O3^+\to USp$; the two discrete-torsion variants
+$\widetilde{O3}^{\,\pm}$ are named and routed forward. Physical charges are quoted in units of the
+D3-brane tension; covering ranks are twice the physical brane count.}
+\label{tab:V8-O3}
+\end{table}
+
+\section{Worked example II: the \texorpdfstring{$\mathbb{C}^2/\mathbb{Z}_2$}{C\^2/Z2}
+orientifold, two ways}
+\label{sec:V8-C2Z2}
+
+The $\mathcal N=2$ affine $\widehat A_1$ quiver supplies a useful distinction
+between a graph fold and a complete orientifold. Its transverse two-coordinate
+matter has adjacency
+\begin{equation}
+ a=\begin{pmatrix}0&2\\2&0\end{pmatrix},\qquad a=a^{\mathsf T}.
+ \label{eq:V8-A1adj}
+\end{equation}
+There are two opposite-arrow pairs, hence two parent bifundamental hypermultiplets.
+The spectator coordinate also supplies an adjoint chiral field at each node,
+which is not included in this $2\times2$ matter adjacency. Those adjoints enter
+$W=\sum_a\operatorname{Tr}(\Phi_0X_aY_a-\Phi_1Y_aX_a)$.
+Symmetry of $a$ establishes nonchirality of the parent; it does not establish
+nonchirality or supersymmetry of every proposed projection.
+
+\subsection*{Involution A: the node-swap}
+The graph map $\sigma_A(0)=1$, $\sigma_A(1)=0$ obeys $Pa^{\mathsf T}P=a$.
+It requires $N_0=N_1=N$ and identifies the gauge factors,
+\begin{equation}
+ U(N_0)\times U(N_1)\longrightarrow U(N),\qquad N_0=N_1=N.
+ \label{eq:V8-A1gaugeA}
+\end{equation}
+But an arrow $0\to1$ maps to $\sigma_A(1)\to\sigma_A(0)=0\to1$.
+It is self-image, not paired with $1\to0$. After identification, $g_1=g_0^*$,
+so $X\mapsto g_0Xg_0^{\mathsf T}$. The resulting representation is a two-index
+tensor, not the adjoint transformation $X\mapsto g_0Xg_0^{-1}$.
+The opposite arrows give conjugate tensors. If the lift acts diagonally on the
+two arrow flavours, each sign selects a symmetric or antisymmetric tensor.
+A lift mixing flavours must first be diagonalized on that flavour space.
+
+For $\mathbb Z_2$ both irreducible characters are real and its group automorphism
+is trivial. Consequently this node-swap does not follow from the untwisted rule
+\eqref{eq:V8-charpull}. It requires extra Chan--Paton lift data. The graph computation
+above is conditional on that choice; it has not constructed a supersymmetric
+string background or determined the tensor multiplicities after all projections.
+
+\subsection*{Involution B: the node-fix}
+The graph map fixing both nodes instead sends $0\to1$ to $1\to0$.
+Fixed Chan--Paton blocks give
+\begin{equation}
+ U(N_0)\times U(N_1)\longrightarrow
+ (SO\ \text{or}\ USp)(N_0)\times(SO\ \text{or}\ USp)(N_1).
+ \label{eq:V8-A1gaugeB}
+\end{equation}
+The two fixed nodes are distinct, so the surviving cross-node fields are
+bifundamentals, not tensors at one node. An image pair leaves one independent
+chiral field per surviving flavour orbit. Whether these assemble into full or
+half hypermultiplets depends on the invariant forms, flavour action, and
+projection of $\Phi_0,\Phi_1$. It cannot be read from $a$ alone.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{llll}
+\toprule
+fold & node action & gauge factors & cross-node matter type\\
+\midrule
+A & $0\leftrightarrow1$ & $U(N)$ & two-index tensors\\
+B & both fixed & $(SO/USp)_0\times(SO/USp)_1$ & bifundamentals\\
+\bottomrule
+\end{tabular}
+\caption{Two graph folds of the $\widehat A_1$ matter adjacency. The gauge factors
+and representation types follow conditionally from the displayed Chan--Paton action.
+A complete orientifold additionally requires a lift on the arrow flavours and
+spectator adjoints, preservation of $W$, and string consistency conditions.}
+\label{tab:V8-C2folds}
+\end{table}
+
+These folds teach a practical order of calculation. First identify the image of
+each arrow before interpreting the apparent loops in the folded drawing.
+Then substitute the projected fields into the parent superpotential and test the
+surviving symmetry. Only that fuller calculation can justify an $\mathcal N=2$
+spectrum. The chiral example that follows supplies explicit fields and a cubic
+contraction, so that its tensor sign and anomaly can be calculated directly.
+
+\section{Worked example III: the \texorpdfstring{$dP_0$}{dP0} orientifold in full}
+\label{sec:V8-dP0}
+
+This is the same $dP_0=\mathbb{C}^3/\mathbb{Z}_3$ triangle as in Chapters~6 and~7, with a different spectrum: there we built the chiral quiver and checked its anomaly; here we fold it under an
+orientifold and recompute the gauge group, matter, superpotential, and anomaly downstairs. The
+chiral $dP_0$ triangle is the example that uses everything: the
+node fold, the arrow orbits with a self-image loop, the projected superpotential with field
+labels, the folded gauge anomaly, and the covering-space tadpole. We assemble it step by step,
+using the procedure box of \S\ref{sec:V8-fold} and the arrow-orbit
+Table~\ref{tab:V8-dP0orbits}.
+
+\paragraph*{Step 1--2: nodes and graph symmetry.} The adjacency is $a_{ij}=3\delta_{j,i+1}$ on
+three nodes, a single directed triangle traversed three times, with antisymmetric part
+\begin{equation}
+  a \;=\; \begin{pmatrix}0&3&0\\0&0&3\\3&0&0\end{pmatrix},\qquad
+  a-a^{\mathsf T} \;=\; \begin{pmatrix}0&3&-3\\-3&0&3\\3&-3&0\end{pmatrix},
+  \label{eq:V8-dP0adj}
+\end{equation}
+and the conjugation involution
+\begin{equation}
+  \sigma:\ i \;\longmapsto\; -i \bmod 3,\qquad \sigma(0)=0,\ \ \sigma(1)=2,\ \ \sigma(2)=1,
+  \label{eq:V8-dP0sigma}
+\end{equation}
+fixes node $0$ and swaps nodes $1$ and $2$. Folding the adjacency by \eqref{eq:V8-foldadj} with
+$\sigma$ returns it unchanged,
+\begin{equation}
+  (a^\sigma)_{kl}\;=\;a_{\sigma(l)\sigma(k)}\;=\;a_{kl},
+  \label{eq:V8-dP0foldcheck}
+\end{equation}
+so $\sigma$ is a symmetry of the chiral quiver and a candidate orientifold.
+
+\paragraph*{Step 3--4: arrow orbits and gauge group.} The node classification reads off
+Table~\ref{tab:V8-nodes}: node $0$ is fixed and becomes an $SO$ or $USp$ factor, while nodes $1$
+and $2$ are paired and identify into a single $U(N)$, which we call $U_u$. The folded gauge group
+is
+\begin{equation}
+  U(N_0)\times U(N_1)\times U(N_2)
+  \;\longrightarrow\;
+  \bigl(SO\ \text{or}\ USp\bigr)(N_0)\ \times\ U(N) ,\qquad N_1=N_2=N.
+  \label{eq:V8-dP0gauge}
+\end{equation}
+The arrow orbits are Table~\ref{tab:V8-dP0orbits}, and we apply the fold rule
+\eqref{eq:V8-arrowclasses} to the letter, because miscounting the surviving fields is the
+example's subtlest trap. The orbit $\{0\to1,\,2\to0\}$ is the \emph{(fixed, paired)} case: the
+arrow $0\to1$ and its image $2\to0$ are \emph{exchanged} by $\Omega\sigma$, so the projection
+keeps \emph{one} field of the pair, not both. They identify into a \emph{single} bifundamental
+$Q$ of $(SO/USp)_0\times U_u$; the second member is the orientifold image
+$\widetilde Q=sQ^{\mathsf T}G^{-1}$ \eqref{eq:V8-Xproj}, fixed by $Q$
+and \emph{not} an independent chiral multiplet. The three self-image arrows $1\to2$ are the
+\emph{(self-folded loop)} case: after $1=2=u$ each becomes a loop on $U_u$, projecting to a
+two-index tensor $T$ of $U(N)$. With the threefold flavour the surviving independent matter is
+\begin{align}
+  \text{bifundamentals:}\quad & 3\times Q^\alpha\ \text{in }(\Box_0,\,r_u)\ \text{of }(SO/USp)(N_0)\times U(N) ,\nonumber\\
+  \text{tensor:}\quad & 3\times T^\alpha\ \text{in the sym or antisym of }U(N),
+  \label{eq:V8-dP0matter}
+\end{align}
+We take $r_u=\overline\Box$ and $T$ in two fundamentals of $U_u$, as required by the arrow convention and the cubic contraction. Conjugating all unitary representations reverses every cubic index without changing its zero. There
+are \emph{three} bifundamentals, one per flavour, not three plus three conjugates: writing the
+orbit $\{0\to1,\,2\to0\}$ as two independent fields would un-fold the orientifold, double the
+matter, and spuriously cancel the $SU(N_u)^3$ anomaly between a field and its own image. Two
+features follow from Table~\ref{tab:V8-dP0orbits} and the fold rule
+\eqref{eq:V8-arrowclasses}: the tensor sits on the $U_u$ node and not on the fixed $SO/USp$ node
+(the self-image arrow is $1\to2$, a loop on the \emph{unitary} node after $1=2=u$), and the
+fixed--paired orbit leaves a \emph{single} bifundamental, its conjugate being the projection
+image rather than a new field.
+
+\paragraph*{Step 5: the projected superpotential.} We now evaluate the interaction on the surviving fields, keeping the fixed-node form explicit. After the
+identification $1=2=u$ the parent fields project to
+\begin{equation}
+  X^\alpha_{01}\to Q^\alpha\ \ (\text{surviving bifund }0\text{--}u),\qquad
+  X^\alpha_{12}\to T^\alpha\ \ (\text{tensor on }u),
+  \label{eq:V8-dP0fields}
+\end{equation}
+while the third parent field projects to the orientifold image of $Q^\alpha$, fixed by it and not
+a new field,
+\begin{equation}
+  X^\alpha_{20}\to\widetilde Q^\alpha=s(Q^\alpha)^{\mathsf T}G^{-1},\qquad G^{\mathsf T}=sG.
+  \label{eq:V8-dP0image}
+\end{equation}
+The projected superpotential is the surviving cubic word in the independent fields
+$\{Q^\alpha,T^\alpha\}$,
+\begin{equation}
+  W_{\text{orient}} \;\sim\; \varepsilon_{\alpha\beta\gamma}\,
+  \operatorname{Tr}\bigl(Q^\alpha\,T^\beta\,\widetilde Q^\gamma\bigr),
+  \label{eq:V8-dP0Worient}
+\end{equation}
+or, with indices made explicit ($I,J$ the $SO/USp(N_0)$ indices contracted by its invariant tensor
+$\Omega^{IJ}$, and $a,b$ the $U(N_u)$ indices),
+\begin{equation}
+  W_{\text{orient}} \;\sim\; \varepsilon_{\alpha\beta\gamma}\,
+  Q^{\alpha}_{Ia}\,T^{\beta\,ab}\,Q^{\gamma}_{Jb}\,\Omega^{IJ},\qquad \Omega^{IJ}=s(G^{-1})^{JI},
+  \label{eq:V8-dP0Windex}
+\end{equation}
+which makes visible that a \emph{single} field $Q$ enters: the image
+$\widetilde Q=sQ^{\mathsf T}G^{-1}$ of \eqref{eq:V8-dP0image} is just
+the $\Omega$-contraction of $Q$, drawn in Figure~\ref{fig:V8-fold} but not an independent field
+and not a second anomaly contribution. This is a gauge invariant of $(SO/USp)(N_0)\times U(N)$:
+the two node-$0$ indices are contracted through $\Omega^{IJ}$, and the two $U_u$ indices of the
+tensor $T$ are saturated by the $U_u$ ends. The cubic is the orientifold image of the parent
+$\varepsilon^{\alpha\beta\gamma}\operatorname{Tr}(X^\alpha_{01}X^\beta_{12}X^\gamma_{20})$, with
+the flavour $\varepsilon$ intact; that the tensor $T^\beta$ sits in the middle slot is the same
+statement as ``the self-image arrow is $1\to2$,'' and the compatibility of the symmetry of $T$
+with the $SO$ versus $USp$ choice on node $0$ is exactly what keeps \eqref{eq:V8-dP0Worient}
+nonzero. To derive that correlation, let $(T^\beta)^{\mathsf T}=tT^\beta$.
+Exchange $(\alpha,I,a)$ with $(\gamma,J,b)$ in the contraction. The flavour
+epsilon contributes $-1$, the invariant form contributes $s$, and the tensor
+contributes $t$. Since the chiral superfields commute, the same polynomial equals
+$-st$ times itself. A nonzero cubic therefore requires
+\begin{equation}
+ st=-1:\qquad SO\ (s=+1)\ \Rightarrow\ T\text{ antisymmetric},\qquad
+ USp\ (s=-1)\ \Rightarrow\ T\text{ symmetric}.
+ \label{eq:V8-tensorcorrelation}
+\end{equation}
+For the opposite tensor sign the epsilon contraction vanishes identically.
+This is the interaction-level reason the two signs are correlated. The full string
+lift remains a physical premise, but its surviving cubic can be tested explicitly.
+
+\paragraph*{Step 6a: the folded gauge anomaly.} The orthogonal or symplectic node $0$ carries no
+cubic anomaly by \eqref{eq:V8-nocubic}, so the only cubic gauge anomaly to cancel is that of the
+single surviving $U(N)$ factor, $SU(N_u)^3$, fed by the folded matter of \eqref{eq:V8-dP0matter}
+with the indices of Table~\ref{tab:V8-indices}. We compute it. The $U_u$ node sees three
+bifundamentals $Q^\alpha$, each in a fixed representation $r_u=\overline\Box$ of
+$SU(N_u)$ with the $SO/USp(N_0)$ index a flavour multiplicity of $N_0$, and three tensors
+$T^\alpha$ in the symmetric or antisymmetric. There is \emph{no} separate conjugate bifundamental
+to add: $\widetilde Q$ is the projection image of $Q$, already accounted for, not a second field.
+The $SU(N_u)^3$ anomaly is therefore
+\begin{equation}
+  \mathcal{A}\bigl(SU(N_u)^3\bigr)
+  \;=\; 3\,s_Q\,N_0\,A(\Box)\;+\;3\,A(\text{tensor}) ,\qquad s_Q=-1,
+  \label{eq:V8-dP0anomalyraw}
+\end{equation}
+with $s_Q=-1$ for our displayed antifundamental $Q$. A simultaneous conjugation changes both the bifundamental and tensor signs. This does \emph{not} cancel by itself; with the antisymmetric tensor it reads
+\begin{equation}
+  \mathcal{A}\bigl(SU(N_u)^3\bigr) \;=\; 3\,s_Q\,N_0 \;+\; 3(N_u-4),
+  \label{eq:V8-dP0anomaly}
+\end{equation}
+and with the symmetric tensor $3\,s_Q N_0+3(N_u+4)$. Setting it to zero is a \emph{rank relation}
+between the two surviving gauge factors,
+\begin{equation}
+  N_0 \;=\; N_u\pm4,
+  \label{eq:V8-dP0rank}
+\end{equation}
+the $+4$ for the symmetric tensor and the $-4$ for the antisymmetric tensor,
+with $s_Q=-1$ in our convention. Equation~\eqref{eq:V8-tensorcorrelation} then gives
+$USp(N_u+4)\times U(N_u)$ or $SO(N_u-4)\times U(N_u)$.
+Here $N_u\geq3$ for the cubic-index calculation, the Chan--Paton dimensions must
+be nonnegative, and the symplectic dimension must be even. At small ranks where
+a factor disappears, the spectrum must be reconsidered. Conjugating the entire
+spectrum reverses the anomaly, so it leaves these rank relations unchanged.
+The shift replaces the equal-rank solution of the oriented triangle.
+
+Off this relation the spectrum is anomalous; one possible completion adds fundamental flavour branes on
+$U_u$ (each adding its own signed fundamental index); the crosscap, by contrast, is a covering-space
+Ramond--Ramond charge and does \emph{not} enter this field-theory triangle, a separation we make
+precise in Step~6b. Thus the folded anomaly is computed
+downstairs from \eqref{eq:V8-dP0matter} and Table~\ref{tab:V8-indices}, it \emph{closes} on the
+rank relation \eqref{eq:V8-dP0rank}, and it is \emph{not} the covering-space tadpole.
+
+We tabulate the two representative branches explicitly, so the sign calculation is concrete rather
+than verbal.
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{cccccc}
+\toprule
+branch & $T$ & $Q$ & $s_Q$ & $\mathcal{A}(SU(N_u)^3)=0$ & rank relation\\
+\midrule
+A & sym & $\overline\Box$ & $-1$ & $-3N_0+3(N_u+4)=0$ & $N_0=N_u+4$\\
+B & antisym & $\overline\Box$ & $-1$ & $-3N_0+3(N_u-4)=0$ & $N_0=N_u-4$\\
+\bottomrule
+\end{tabular}
+\caption{Representative sign branches of the $dP_0$ orientifold, not a complete catalogue. We do
+\emph{not} identify branch A or B with a named O-plane charge in this chapter; the point is the
+field-theory anomaly calculation once a projection sign is chosen, with branch A symplectic and branch B orthogonal by \eqref{eq:V8-tensorcorrelation}. This does not assign a twisted crosscap charge.}
+\label{tab:V8-dP0branch}
+\end{table}
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{lccr}
+\toprule
+field & rep.\ of $SU(N_u)$ & multiplicity & cubic index\\
+\midrule
+$Q$ (bifund.) & $\overline\Box$ & $3N_0$ & $3\,s_Q N_0$\\
+$T$ (tensor) & sym or antisym & $3$ & $3(N_u\pm4)$\\
+\midrule
+total & & & $3s_Q N_0+3(N_u\pm4)\overset{!}{=}0$\\
+\bottomrule
+\end{tabular}
+\caption{The $SU(N_u)^3$ anomaly sum of the $dP_0$ orientifold. The bifundamental $Q$ enters
+once per flavour with the $SO/USp(N_0)$ index a flavour multiplicity $N_0$ and sign $s_Q=-1$
+(antifundamental in the displayed convention); its conjugate is the orientifold image $\widetilde Q$, not an
+independent contribution. The tensor $T$ enters with index $N_u\pm4$ (symmetric $+$, antisymmetric
+$-$). Vanishing of the total is the rank relation \eqref{eq:V8-dP0rank}, $N_0=N_u\pm4$.}
+\label{tab:V8-dP0anomaly}
+\end{table}
+
+\paragraph*{Step 6b: the covering-space tadpole.} Upstairs, a schematic model of the consistency condition is the
+shifted tadpole \eqref{eq:V8-tadpole}. Without the O-plane the oriented anomaly
+$(a-a^{\mathsf T})N=0$ forced the regular direction: from \eqref{eq:V8-dP0adj}
+\begin{equation}
+  (a-a^{\mathsf T})\,N \;=\; 0
+  \ \Longrightarrow\ N_0=N_1=N_2,
+  \label{eq:V8-dP0regular}
+\end{equation}
+the kernel spanned by $(1,1,1)$. In the schematic affine description a source instead gives
+\begin{equation}
+  (a-a^{\mathsf T})\,N+q_O \;=\; 0,
+  \label{eq:V8-dP0tadpole}
+\end{equation}
+and the allowed covering ranks shift by an amount set by $q_O$, the regular ranks solving it only
+when $q_O$ vanishes in the relevant sectors. We emphasize the separation: \eqref{eq:V8-dP0tadpole}
+models a source shift among the \emph{covering} ranks, while \eqref{eq:V8-dP0anomaly} and
+its rank relation \eqref{eq:V8-dP0rank} are the downstairs gauge anomaly of the folded theory. They
+are different equations, computed on different sides of the fold, and they constrain different
+data: the covering tadpole fixes the crosscap-shifted covering ranks $N$, the folded anomaly fixes
+the downstairs relation $N_0=N_u\pm4$ between the surviving factors. A comparison requires a specified crosscap charge and sector map; it is not supplied by the rank calculation. The orientifold
+has, in short, traded the three-node chiral triangle for a two-node theory. The two surviving
+gauge factors are one unitary and one real. The matter content is different: one bifundamental and
+a tensor on the $U$ node, not a bifundamental--conjugate pair. The cubic is the projected
+\eqref{eq:V8-dP0Worient}, the $SU(N_u)^3$ anomaly closes on the rank relation
+\eqref{eq:V8-dP0rank}, and the covering tadpole is affine rather than linear. The fold has changed
+every line of the Chapter~6 output, which is the lesson the misconception box warned of.
+
+\section{What orientifolds add, and what they do not solve}
+\label{sec:V8-gap}
+
+The chapter has added one operation to the construction and traced its consequences. An
+orientifold gauges $\Omega(-1)^{F_L}\sigma$ on the probe, with a holomorphic involution $\sigma$.
+It folds the quiver by the induced node involution. It projects fixed nodes to $SO$ or $USp$ and
+identifies paired nodes into single unitary factors. It glues image-paired arrows and projects
+self-image loops into symmetric, antisymmetric, or adjoint matter. It demands that the cubic
+superpotential survive the fold, and it adds the crosscap charge $q_O$ to the covering-space
+tadpole.
+The new ingredients are orthogonal and symplectic groups and two-index tensors. These tensors arise because image identification relates a representation to its dual; their real or pseudoreal node representations have vanishing local cubic traces; they
+shift the covering tadpole by a crosscap charge, so the allowed brane configurations can change along with the projected spectrum; and they retain only invariant deformations; the number removed need not be half.
+
+Several things are deliberately not done, and the honest boundary is the same one Chapter~7
+drew, now with the orientifold added. The chapter performs the \emph{local} projection: the
+gauge groups, the matter, the projected superpotential, the folded gauge anomaly, and the structure of local
+crosscap-shifted tadpoles. It does not build a \emph{compact} orientifold model, in which the total
+Ramond--Ramond charge, branes, crosscaps, fluxes, and the global involution together, must cancel
+over a compact geometry; that global cancellation is the boundary of the local description, as it
+was for the oriented quiver. The crosscap charge $q_O$ is kept schematic: the precise
+normalization, the $O3^\pm/O7^\pm$ charges and their twisted-sector decomposition, the general
+crosscap-charge formula across the O-plane types, are routed to the orientifold volume. The
+global mod-$2$ Witten anomaly of $USp$ nodes is named as a separate parity constraint and routed
+to the anomaly foundations. The O7/F-theory back-reaction and the Sen limit, which turn the local
+O7 into a global elliptic fibration, are not here either. The orientifold of the brane tiling, the
+toric realization of the $SO/USp$ catalogue on the dimer, is named and routed to the tiling
+volume. And the leading classical statements carry the probe's $\alpha'/g_s$ caveats throughout,
+as every probe statement in this volume does. A given quiver may admit several inequivalent
+involutions; we have worked one or two per example, and the systematic catalogue of orientifolds
+per $\Gamma$ belongs to the later catalogue.
+
+\begin{keybox}{Orientifold checklist}
+Given an oriented $\mathbb{C}^3/\Gamma$ quiver and a candidate holomorphic involution $\sigma$
+with $\sigma\Gamma\sigma^{-1}=\Gamma$:
+\begin{enumerate}\itemsep0pt
+\item check that $\sigma$ is a symmetry of the directed quiver, $a^\sigma=a$ with
+$(a^\sigma)_{kl}=a_{\sigma(l)\sigma(k)}$ (orientation reversal);
+\item classify the nodes: $i\neq\sigma(i)$ paired into one $U(N_i)$ ($N_{\sigma(i)}=N_i$),
+$i=\sigma(i)$ fixed and projected to $SO(N_i)$ or $USp(N_i)$ by the symmetry of
+$\gamma_\Omega$;
+\item fold the arrows: image pairs to bifundamentals, self-image loops to symmetric /
+antisymmetric / adjoint matter \emph{of the node the folded loop returns to};
+\item verify the cubic superpotential is preserved, $W\mapsto W$ (a quiver involution is not
+enough);
+\item compute the folded gauge anomaly downstairs from the surviving matter (the real or pseudoreal representations here carry no
+cubic anomaly; the unitary factor sees the bifundamentals and the two-index tensor with index
+$N\pm4$), and separately impose the actual sector charge conditions, of which $(a-a^{\mathsf T})N+q_O=0$ is only a schematic model;
+\item check the global mod-$2$ Witten anomaly on any $USp$ node, and state that the result is a
+\emph{local} orientifolded theory, not a compact model.
+\end{enumerate}
+\end{keybox}
+
+What remains is a local description for the orientifolded probe: which nodes become orthogonal,
+symplectic, or unitary, which arrows fold to bifundamentals and which loops to symmetric or
+antisymmetric tensors (and on which node), which superpotential survives, which folded gauge
+anomaly the unitary factor carries, and which covering ranks the crosscap-shifted tadpole allows.
+Orientifolds enlarge the construction; they do not, by themselves, complete it into a compact
+string model, and saying so plainly is the boundary of the chapter.
+
+\section*{Status and sources}
+\addcontentsline{toc}{section}{Status and sources}
+\markboth{Status and sources}{Status and sources}
+{\footnotesize
+\noindent This section is for source tracking and internal consistency, not part of the first
+reading. The evidence-code tags (\ec{WS} physical worldsheet evidence, \ec{MATH} a
+mathematical theorem with stated hypotheses and proof status), the convention pointers, and the anchors are collected here, keyed by
+section. The chapter adds the orientifold to the $\mathbb{C}^3/\Gamma$ probe of
+Chapters~6 and~7, after the orientifold consistency conditions of \textcite{Gimon:1996rq}, the
+$SO/Sp$-from-O-plane mechanism of \textcite{Witten:1998xy}, the quiver projection of
+\textcite{Douglas:1996sw}, the chiral orbifold daughters of \textcite{Lawrence:1998ja}, and the
+orientifolded singularity probes of \textcite{Aldazabal:2000sa}, with the textbook treatment of
+unoriented strings in \textcite{Johnson:2003gi}. It reuses the orientifold projection and the
+$SO/USp$ assignment, the rank vectors extended to the $U/SO/USp$ schema,
+the superpotential inheritance and its $W$-compatibility constraint, the McKay
+adjacency and arrow orientation folded under $\sigma$ (McKay multiplicities, fundamental-at-tail arrows), and the geometric
+orbifold action that $\sigma$ normalizes; orientifold projection's first load-bearing use is this
+chapter, which activates it. No new convention is introduced. The finite projection and index calculations use the stated folded representations. The body quotes covering/Chan--Paton units (node
+$=$ Chan--Paton dimension), and the physical-unit translation (so that the covering charge is
+twice the physical brane count, e.g. an $O3^-$ at $-\tfrac14$ in D3 units) is stated once,
+and the gauge-group and torsion assignment is anchored to \textcite{Witten:1998xy}, Section~3.2;
+the physical O3 charges and the stuck half-D3 interpretation follow \textcite{Bergman:2001rp},
+Table~1 and Section~2.2. Those O3 charges do not determine the twisted-sector charge vector
+$q_O$ of the $dP_0$ probe.
+
+\medskip\noindent\textsf{\textcolor{RoyalBlue}{\textbf{\S\ref{sec:V8-intro}\enspace Orientifolds of the probe quiver.}}}\enspace
+Framing: the place in Volume~VI (orientifolds modify the Chapter~7 tadpole and anomaly
+equations), the real-structure view, the one move (the quiver is folded, not relabeled), and the
+calculation-chapter roadmap (the symmetry of $\gamma_\Omega$, the index $N\pm4$, the charge
+$q_O$). This files (orientifolding is not $U(N)\to SO/Sp$; it folds the
+geometry, the Chan--Paton factors, the arrows, the superpotential, and the tadpoles). No new
+claim-atom.
+
+\medskip\noindent\textsf{\textcolor{RoyalBlue}{\textbf{\S\ref{sec:V8-data}\enspace The orientifold data.}}}\enspace
+The operation $O=\Omega(-1)^{F_L}\sigma$ \eqref{eq:V8-Oaction} with a \emph{holomorphic} $\sigma$
+(the IIB D3/O3/O7 class; the antiholomorphic IIA O6 class noted and set aside), the normalizing
+involution $\sigma\Gamma\sigma^{-1}=\Gamma$ \eqref{eq:V8-normalize}, the induced node involution
+$R_i\mapsto R_{\sigma(i)}$ \eqref{eq:V8-nodeinv}, the paired/fixed classification
+\eqref{eq:V8-classes} (Table~\ref{tab:V8-nodes}), and the fixed-loci table
+(Table~\ref{tab:V8-fixedloci}, O3 from a fixed point, O7 from a fixed divisor). (physical projection sourced; algebra separate)
+(orientifold projection, orbifold action; \textcite{Gimon:1996rq}). New orientifold and crosscap amplitudes (orientifolds and unoriented
+strings as foundations: worldsheet parity, crosscap states, O-plane tension and Ramond--Ramond
+charge, the Klein-bottle/M\"obius amplitudes, the O3$/$O7 holomorphic vs O6 antiholomorphic
+distinction; home the orientifold volume), reusing finite-group character theory (character theory) for the action of
+$\sigma$ on the irreps.
+
+\medskip\noindent\textsf{\textcolor{RoyalBlue}{\textbf{\S\ref{sec:V8-cp}\enspace The Chan--Paton projection.}}}\enspace
+The gauge-field projection $A_\mu=-\gamma_\Omega A_\mu^{\mathsf T}\gamma_\Omega^{-1}$
+\eqref{eq:V8-Aproj}, the iff-chain $\gamma_\Omega^{\mathsf T}\gamma_\Omega^{-1}=\pm\mathds{1}
+\Leftrightarrow SO/USp$ \eqref{eq:V8-iff}, the projected dimensions $\dim so(N)=N(N-1)/2$,
+$\dim usp(N)=N(N+1)/2$ \eqref{eq:V8-dims}, the worked $N=4$ matrix projection
+\eqref{eq:V8-N4so}--\eqref{eq:V8-N4usp} (with the $USp$-needs-even-$N$ observation), and the
+matter projection \eqref{eq:V8-Xproj}; the $USp(2k)=Sp(k)$ recall. (physical projection sourced; algebra separate)
+(orientifold projection; \textcite{Gimon:1996rq}, \textcite{Witten:1998xy}). the projected
+algebra dimension computed live from $A=-\gamma_\Omega A^{\mathsf T}\gamma_\Omega^{-1}$
+($n(n-1)/2$ for $\gamma_\Omega=\mathds{1}$, $n(n+1)/2$ for $\gamma_\Omega=J$), with a wrong-sign control
+assigning $SO$'s dimension to the antisymmetric case; the finite nullspaces at $N=2,4,6$ illustrate the general dimension identities.
+
+\medskip\noindent\textsf{\textcolor{RoyalBlue}{\textbf{\S\ref{sec:V8-fold}\enspace Folding the nodes, arrows, and superpotential.}}}\enspace
+The orientation reversal $X_{ij}\mapsto X_{\sigma(j)\sigma(i)}$ \eqref{eq:V8-arrowfold}, the
+folded adjacency \eqref{eq:V8-foldadj}, the three arrow classes (paired bifundamentals;
+self-image loops to symmetric/antisymmetric/adjoint matter \emph{of the node the folded loop
+returns to}; fixed-to-paired bifundamentals), the boxed folding procedure, the $dP_0$ arrow-orbit
+table (Table~\ref{tab:V8-dP0orbits}, the self-image arrow $1\to2$ landing the tensor on the $U$
+node), the folded figure (Figure~\ref{fig:V8-fold}), and the requirement $W\mapsto W$
+\eqref{eq:V8-Wfold} with the explicit $dP_0$ check \eqref{eq:V8-dP0wordmap}--\eqref{eq:V8-dP0Winv}.
+(worldsheet endpoint reversal sourced; projected algebra derived) (orientifold projection, fundamental-at-tail arrows, McKay multiplicities, superpotential normalization). the fold of the
+$\widehat{A}_1$ and $dP_0$ adjacencies under $\sigma$, the paired/fixed split, the node-$0$-fixed
+$/$ nodes-$1,2$-paired classification, a control dropping the orientation reversal; the finite calculation tests defining-representation cubic traces, not $W$. The
+tensor-on-the-$U$-node assignment (Table~\ref{tab:V8-dP0orbits}, Figure~\ref{fig:V8-fold},
+\eqref{eq:V8-dP0matter}) follows from the self-image arrow, and the fixed--paired orbit
+$\{0\to1,2\to0\}$ leaves a \emph{single} bifundamental $Q$ (its conjugate the projection image
+$\widetilde Q$), not an independent pair, so the $SU(N_u)^3$ anomaly closes on the rank relation
+$N_0=N_u\pm4$ \eqref{eq:V8-dP0rank} (Table~\ref{tab:V8-dP0anomaly}) rather than cancelling a field
+against its own image.
+
+\medskip\noindent\textsf{\textcolor{RoyalBlue}{\textbf{\S\ref{sec:V8-tadpole}\enspace Two calculations: covering tadpoles and folded anomalies.}}}\enspace
+The two distinct equations: the formal covering-space affine model $(a-a^{\mathsf T})N+q_O=0$
+\eqref{eq:V8-tadpole} (an illustration of how a sector-dependent Ramond--Ramond charge balance could be represented once an actual brane/crosscap charge map is supplied; the perfect-square structure
+\eqref{eq:V8-perfectsquare}, the affine shift \eqref{eq:V8-affinediff}, with the explicit warning
+box that it is \emph{not} the folded anomaly), and the folded gauge anomaly downstairs: the
+vanishing symmetric cubic trace for the real or pseudoreal representations used here (without excluding, for example, the complex chiral spinor of $\operatorname{Spin}(6)$) \eqref{eq:V8-nocubic}, the symmetric/antisymmetric anomaly
+indices $N\pm4$ \eqref{eq:V8-indices}, the product-rep sum $2N$ versus the vanishing adjoint
+anomaly \eqref{eq:V8-sumdiff}--\eqref{eq:V8-adjoint} (Table~\ref{tab:V8-indices}), and the global
+mod-$2$ Witten-anomaly caveat for $USp$ (the warning box). (charge-sector source premise and separate algebraic anomaly calculation) (orientifold projection, quiver gauge groups and ranks;
+\textcite{Gimon:1996rq}; anomaly inflow anomaly inflow and the Green--Schwarz mechanism, orientifold and crosscap amplitudes). The crosscap normalization of $q_O$ is
+schematic, routed to the orientifold volume / orientifold and crosscap amplitudes; the global $USp$ anomaly is routed to anomaly inflow and the Green--Schwarz mechanism.
+$d_R^{abc}=0$ in the defining representations of $so(N)$, $usp(N)$ and nonzero for $su(3)$; the indices $N-4$, $N+4$ computed from charge cubes with
+$A(\text{sym})+A(\text{antisym})=2N=A(\Box\otimes\Box)$ and $A(\text{adjoint})=0$ verified
+separately; the affine $q_O$-shift of the rank solution set.
+
+\medskip\noindent\textsf{\textcolor{RoyalBlue}{\textbf{\S\ref{sec:V8-flat}\enspace Worked example I: flat $\mathbb{C}^3+O3$.}}}\enspace
+The $\mathcal{N}{=}4$ $U(N)\to SO(N)/USp(N)$ projection \eqref{eq:V8-flat} (the clean
+orbifold-trivial case), the matter projection sign by sign \eqref{eq:V8-N4proj} (the full
+$\mathcal{N}{=}4$ multiplet survives), and the $O3^-$ vs $O3^+$ table (Table~\ref{tab:V8-O3},
+with the $\widetilde{O3}^{\,\pm}$ variants named and routed). (string spectrum sourced; dimensions checked separately) (orientifold projection;
+\textcite{Witten:1998xy}). \medskip\noindent\textsf{\textcolor{RoyalBlue}{\textbf{\S\ref{sec:V8-C2Z2}\enspace Worked example II: the $\mathbb{C}^2/\mathbb{Z}_2$ orientifold, two ways.}}}\enspace
+The $\widehat{A}_1$ quiver \eqref{eq:V8-A1adj} folded two inequivalent ways: the node-swap A
+($U(N)$ with conditional tensor matter, \eqref{eq:V8-A1gaugeA}) and the node-fix B ($(SO/USp)\times(SO/USp)$
+with bifundamental matter, \eqref{eq:V8-A1gaugeB}), side by side in Table~\ref{tab:V8-C2folds};
+the parent adjacency does not settle the projected supersymmetry or anomaly. (conditional graph calculation; physical lift unresolved)
+(orientifold projection; VI.3 recall). the $\widehat{A}_1$ fold under the node-swap, the
+paired-node classification.
+
+\medskip\noindent\textsf{\textcolor{RoyalBlue}{\textbf{\S\ref{sec:V8-dP0}\enspace Worked example III: the $dP_0$ orientifold in full.}}}\enspace
+The conjugation involution \eqref{eq:V8-dP0sigma}, the folded gauge group $(SO/USp)(N_0)\times
+U(N)$ \eqref{eq:V8-dP0gauge}, the surviving matter \eqref{eq:V8-dP0matter} (one bifundamental $Q$
+per flavour, its conjugate the orientifold image $\widetilde Q$ and not independent, plus the
+two-index tensor \emph{on the $U$ node}), the projected superpotential \eqref{eq:V8-dP0Worient}
+with field labels, the folded $SU(N_u)^3$ anomaly $3s_QN_0+3(N_u\pm4)$ \eqref{eq:V8-dP0anomaly},
+which closes on the rank relation $N_0=N_u\pm4$ \eqref{eq:V8-dP0rank} (Table~\ref{tab:V8-dP0anomaly}),
+not by a bifundamental cancelling against its own image, and the
+$q_O$-shifted covering tadpole \eqref{eq:V8-dP0tadpole}. (matter projection sourced; anomaly and cubic calculations conditional) (orientifold projection, superpotential normalization,
+McKay multiplicities, quiver gauge groups and ranks; \textcite{Lawrence:1998ja}, \textcite{Aldazabal:2000sa}; VI.3 recall).
+The examples give the fold of the $dP_0$ adjacency, the
+charge-cube anomaly indices, the one-bifundamental-per-orbit count, and the rank relation that
+closes the $SU(N_u)^3$ anomaly, plus the $q_O$-shifted condition. The single-$Q$ anomaly sum, the projected cubic, and the tensor node
+assignment follow under the stated local projection.
+
+\medskip\noindent\textsf{\textcolor{RoyalBlue}{\textbf{\S\ref{sec:V8-gap}\enspace What orientifolds add.}}}\enspace
+What the fold buys ($SO/USp$ groups, two-index matter, vanishing cubic traces for the stated node representations, the
+crosscap tadpole shift, reduced moduli) and what it does not solve (the compact model, the
+precise $q_O$ catalogue, the global $USp$ mod-$2$ anomaly, O7/F-theory back-reaction and the Sen
+limit, the dimer realization, chirality), with the probe $\alpha'/g_s$ caveats, the
+orientifold checklist, and the per-$\Gamma$ catalogue routed to the later catalogue. (scope statement),
+stated as the honest boundary. The orientifolded $\mathbb{C}^3/\Gamma$
+probe: a folded $SO/Sp/U$ quiver with symmetric/antisymmetric/bifundamental matter, a preserved
+cubic $W$, the folded $U$-node anomaly, and the covering-space crosscap-shifted tadpole
+$(a-a^{\mathsf T})N+q_O=0$.
+
+\medskip\noindent\textbf{Calculation scope and further sources.}
+\textcite{Gimon:1996rq}, equations (2.1)--(2.8), support
+endpoint transposition and the symmetric/antisymmetric Chan--Paton forms;
+its Section~3 supplies the worldsheet charge-factorization mechanism.
+\textcite{Aldazabal:2000sa}, Section~3.6.4 and equation (3.27),
+specify the odd-cyclic node pairing and $SO$/antisymmetric versus $USp$/symmetric
+matter; equation (4.14) illustrates why the charge coefficients require sector data.
+For $\sigma^*\Omega_3=-\Omega_3$ in the O3/O7 class see \textcite{Grimm:2004uq},
+Section~3.1, equation (3.2).
+The $\widehat A_1$ section determines conditional graph and representation types,
+while its flavour action, superpotential projection, and string lift remain open.
+The displayed charge-sum calculation derives the $N\pm4$ identities under the
+specified open-string action, chirality, and local
+probe assumptions. The recorded checks cover these algebraic statements; they do
+not determine the RR-sector coefficients, K-theory conditions, or supersymmetry of
+the conditional $\widehat A_1$ folds.
+\par}
+
+\section*{References}
+\addcontentsline{toc}{section}{References}
+\nocite{Gimon:1996rq,Witten:1998xy,Douglas:1996sw,Lawrence:1998ja,Aldazabal:2000sa,Johnson:2003gi}
+\printbibliography[heading=none]

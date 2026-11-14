@@ -1,0 +1,1401 @@
+\chapter{Rotated branes and Seiberg duality}
+\label{ch:VIIA6}
+
+A four-dimensional gauge theory can change when a boundary of its brane
+construction changes. In Chapter 5, D4-branes suspended between parallel
+fivebranes supported an adjoint scalar: their endpoints could move together
+in a common transverse plane. Rotating one fivebrane removes that common
+motion. The same operation reduces eight real supercharges to four and
+opens a route to four-dimensional $\mathcal N=1$ gauge theories.
+
+The new ingredient is more than a reduced spectrum. Moving the rotated
+system through a sequence of creation and reconnection processes produces
+a second color stack, together with mesons and a meson--quark coupling.
+We will follow three color D4-branes and five flavor D6-branes all the way
+through this motion. The final two color branes emerge from actual
+attachments. A separate field-theory calculation then compares the global
+anomalies of $SU(3)$ SQCD and its $SU(2)$ magnetic description.
+
+Finally, the M-theory lift replaces a pure-gauge brane configuration by a
+single holomorphic surface. Fixing its two ends selects a finite set of
+interiors. We will derive that set, its winding and its relative membrane
+charge, and examine why the same geometry does not provide a controlled
+calculation of the ordinary-SYM nonprotected spectrum.
+
+\section{The rotation and its four supercharges}
+\label{sec:VIIA6-spinors}
+
+Let the D4-branes fill $x^{0,1,2,3}$ and an interval $0\leq x^6\leq L$.
+Coordinates $x^4,x^5,x^7,x^8,x^9$ are transverse to their worldvolume.
+We use the following ordered axes; a prime distinguishes the rotated
+fivebrane from the original one:
+\begin{equation}
+\begin{array}{c|c|c}
+\text{object}&\text{worldvolume axes}&\text{endpoint tangent directions}\\\hline
+\mathrm{NS5}&012345&45\\
+\mathrm{D4}&01236&\text{interval in }6\\
+\mathrm{D6}&0123789&789\\
+\mathrm{NS5}'&012389&89
+\end{array}
+\label{eq:VIIA6-axes}
+\end{equation}
+The last column records directions in which a D4 endpoint can move. The
+D6-branes will supply flavors. Their presence is compatible with the
+supersymmetry left by the two fivebranes.
+
+To count supercharges, a sign convention must accompany the axes. Use
+upper-index gamma matrices, ordered products with no extra factorial,
+and mostly-plus signature:
+\begin{equation}
+\{\Gamma^\mu,\Gamma^\nu\}=2\eta^{\mu\nu},\qquad
+\eta=\operatorname{diag}(-,+,\ldots,+),\qquad
+\chi=\Gamma^0\Gamma^1\cdots\Gamma^9.
+\label{eq:VIIA6-clifford}
+\end{equation}
+The two IIA supersymmetry parameters have opposite chirality. Our native
+orientation and parameter conventions are
+\begin{equation}
+\chi\epsilon_L=\epsilon_L,\qquad\chi\epsilon_R=-\epsilon_R,
+\qquad A\epsilon_{L,R}=A'\epsilon_{L,R}=\epsilon_{L,R},
+\qquad \epsilon_L=D\epsilon_R=-B\epsilon_R,
+\label{eq:VIIA6-native}
+\end{equation}
+where the four brane matrices are
+\begin{equation}
+ A=\Gamma^{012345},\quad A'=\Gamma^{012389},\quad
+ D=\Gamma^{01236},\quad B=\Gamma^{0123789}.
+\label{eq:VIIA6-blades}
+\end{equation}
+This is a compatible convention for the stated IIA system. Its relative
+D6 sign is part of the spinor declaration; it does not define a negative
+D6 linking charge. All branes in the motion below carry the positive
+charges specified by the endpoint convention.
+
+The Clifford algebra gives a short way to solve the constraints:
+\begin{equation}
+ \begin{gathered}
+ A^2=(A')^2=B^2=\chi^2=1,\quad D^2=-1,\quad B=DA\chi,\\
+ [A,A']=[A,D]=[A',D]=0.
+ \end{gathered}
+\label{eq:VIIA6-identities}
+\end{equation}
+Choose $\epsilon_R$ as the independent parameter. The D4 equation determines
+$\epsilon_L$ from it, so counting both independently would double the
+answer. Before rotation, the negative-chiral, NS-invariant space is the
+image of $P_8$. At the orthogonal endpoint it is the image of $P_4$:
+\begin{equation}
+ P_8=\frac{(1-\chi)(1+A)}4,\qquad
+ P_4=\frac{(1-\chi)(1+A)(1+A')}8.
+\label{eq:VIIA6-projectors}
+\end{equation}
+Each factor is a commuting involution projector. All nonidentity blades
+in the expansion have zero trace, including the mixed products. Therefore
+\begin{equation}
+ P_8^2=P_8,\quad P_4^2=P_4,\qquad
+ \operatorname{tr}P_8=8,\quad\operatorname{tr}P_4=4,
+ \qquad BP_8=-DP_8.
+\label{eq:VIIA6-ranks}
+\end{equation}
+The last equality shows why the declared D6 equation removes no further
+parameters. Reversing only that equation would instead require both
+$D\epsilon_R=B\epsilon_R$ and $D\epsilon_R=-B\epsilon_R$; since $D$ is
+invertible, no nonzero parameter would survive.
+
+These are real supercharge counts. For an explicit realization, let
+$\sigma_i$ be Pauli matrices and form ten Euclidean matrices
+\begin{equation}
+ g_{2j}=\sigma_3^{\otimes j}\otimes\sigma_1\otimes1^{\otimes(4-j)},
+ \qquad
+ g_{2j+1}=\sigma_3^{\otimes j}\otimes\sigma_2\otimes1^{\otimes(4-j)},
+ \quad j=0,\ldots,4.
+\label{eq:VIIA6-pauli}
+\end{equation}
+Set $\Gamma^0=i g_0$ and $\Gamma^a=g_a$ for $a>0$. If $K$ denotes complex
+conjugation, the antilinear Majorana structure obeys
+\begin{equation}
+ J=\Gamma^{013579}K,\qquad J^2=1,\qquad
+ J\Gamma^\mu=\Gamma^\mu J,\qquad JP_a=P_aJ.
+\label{eq:VIIA6-real}
+\end{equation}
+Thus each complex projector image has a real form of the same dimension.
+The counts in \eqref{eq:VIIA6-ranks} mean eight and four real parameters,
+or $\mathcal N=2$ and $\mathcal N=1$ in four dimensions.
+
+There is also a continuous rotation preserving those four parameters.
+Rotate both transverse planes by the same oriented angle:
+\begin{equation}
+ u_\theta=\cos\theta\,e_4+\sin\theta\,e_8,\qquad
+ v_\theta=\cos\theta\,e_5+\sin\theta\,e_9,\qquad
+ A_\theta=\Gamma^{0123}\Gamma(u_\theta)\Gamma(v_\theta).
+\label{eq:VIIA6-angle}
+\end{equation}
+At $\theta=0$ this is $A$, and at $\theta=\pi/2$ it is $A'$. With
+$K_1=\Gamma^{48}$ and $K_2=\Gamma^{59}$, direct multiplication yields
+\begin{equation}
+ AA'=K_1K_2,\qquad (K_1+K_2)P_4=0,
+ \qquad (A_\theta-1)P_4=0.
+\label{eq:VIIA6-balanced}
+\end{equation}
+For example, angles $(\pi/4,\pi/4)$ in the two planes retain four real
+parameters, whereas $(\pi/4,0)$ retain none. At zero angle the space
+enhances to eight. Rotating a single real direction is consequently not
+the supersymmetric interpolation depicted in Figure~\ref{fig:VIIA6-angle}.
+\begin{figure}[htbp]
+\centering\input{chapter-IX.6/figures/angle.tex}
+\caption{The balanced endpoint rotation, drawn in its two transverse
+planes. The left boundary has tangents $e_4,e_5$; the right boundary has
+$u_\theta,v_\theta$. The lower panel shows the light scalar branch of the
+rigid interval problem. At the orthogonal endpoint its gap is of interval
+Kaluza--Klein size.}
+\label{fig:VIIA6-angle}
+\end{figure}
+\label{endsec:VIIA6-spinors}
+
+\section{Which interval modes disappear?}
+\label{sec:VIIA6-interval}
+
+The supersymmetry count determines the allowed multiplets, but it does not
+by itself determine which scalar motions exist. Treat the fivebranes as
+rigid boundaries, and let $P_T$ be the orthogonal projector onto their
+allowed transverse tangent plane. A scalar displacement $X(x^6)$ obeys
+\begin{equation}
+ (1-P_T)X=0,\qquad P_T\partial_6X=0
+ \quad\text{at each endpoint}.
+\label{eq:VIIA6-boundary}
+\end{equation}
+The first condition fixes the normal displacement; the second permits
+free tangential motion. These are a linear boundary model, not a
+microscopic solution of the fivebrane worldvolume dynamics.
+
+The zero-frequency equation is particularly transparent:
+\begin{equation}
+ -\partial_6^2X=0,\qquad X=a+x^6b,
+ \qquad a,b\in\mathbb R^5_{45789}.
+\label{eq:VIIA6-affine}
+\end{equation}
+For parallel NS endpoints, the normal conditions at $0$ and $L$ remove
+both normal $a$ and normal $b$, while the tangential derivative conditions
+remove tangential $b$. The two remaining constants are $X^4,X^5$. For an
+NS--NS$'$ interval, a constant allowed in $45$ at one end must also lie
+in $89$ at the other; no nonzero displacement does so. Equivalently,
+\begin{equation}
+ \ker_{\rm scalar}(\mathrm{NS},\mathrm{NS})=\mathbb R^2_{45},
+ \qquad
+ \ker_{\rm scalar}(\mathrm{NS},\mathrm{NS}')=0,
+ \qquad
+ \ker_{\rm scalar}(\mathrm{D6},\mathrm{NS}')=\mathbb R^2_{89}.
+\label{eq:VIIA6-kernels}
+\end{equation}
+The last equality will supply the magnetic meson motion. In contrast, a
+D6--NS interval has no common scalar tangent. The gauge field $A_\mu$,
+$\mu=0,1,2,3$, has Neumann conditions at both ends and retains its constant
+mode. As in Chapter 5, the interval gauge prescription supplies no
+independent gauge-invariant $A_6$ Wilson-line scalar. The rotated color
+segment therefore retains an $\mathcal N=1$ vector and loses the adjoint
+chiral of the $\mathcal N=2$ vector multiplet.
+
+At finite angle we can follow the mode that becomes light near the
+parallel configuration. For either $(4,8)$ or $(5,9)$, write its two
+components as $X_u,X_v$. At $x^6=0$, $X_u$ is Neumann and $X_v$ Dirichlet.
+For $k\ne0$ the bulk equation gives
+\begin{equation}
+ X_u=a\cos(kx^6),\qquad X_v=b\sin(kx^6),\qquad
+ -\partial_6^2X=k^2X.
+\label{eq:VIIA6-modes}
+\end{equation}
+At the other end, normal displacement and tangential derivative vanish
+along the rotated axes. Dividing the derivative equation by $k$ gives
+\begin{equation}
+ \begin{pmatrix}
+ -\sin\theta\cos(kL)&\cos\theta\sin(kL)\\
+ -\cos\theta\sin(kL)&\sin\theta\cos(kL)
+ \end{pmatrix}\binom ab=0.
+\label{eq:VIIA6-mode-matrix}
+\end{equation}
+A nonzero amplitude requires
+\begin{equation}
+ \det\mathcal B=\cos^2\theta\sin^2(kL)-\sin^2\theta\cos^2(kL)
+ =\sin^2(kL)-\sin^2\theta=0.
+\label{eq:VIIA6-determinant}
+\end{equation}
+Consequently the positive frequencies come from the two shifted towers
+\begin{equation}
+ kL=j\pi\pm\theta,\qquad
+ m_{\rm light}=\frac{|\theta|}{L}\quad (|\theta|\leq\pi/2).
+\label{eq:VIIA6-gap}
+\end{equation}
+For $\theta=\pi/10$, the light frequency is $\pi/(10L)$ and the next
+positive frequency is $9\pi/(10L)$. There is then a useful hierarchy
+inside this boundary model. At $\theta=\pi/2$ the two towers meet at a
+lowest gap $\pi/(2L)$: the would-be adjoint has reached the interval
+Kaluza--Klein scale. At exactly $k=0$, division by $k$ was inadmissible;
+the affine calculation \eqref{eq:VIIA6-affine} supplies the zero modes
+instead.
+
+A holomorphic adjoint mass in a four-dimensional action is a different
+quantity. If $\Phi$ has kinetic coefficient $Z_\Phi$ and superpotential
+mass $m_\Phi$, its quadratic physical mass is
+\begin{equation}
+ K_\Phi=Z_\Phi\operatorname{Tr}\Phi^\dagger\Phi,
+ \qquad W_\Phi=\frac{m_\Phi}{2}\operatorname{Tr}\Phi^2,
+ \qquad m_{\rm physical}=\frac{|m_\Phi|}{Z_\Phi}.
+\label{eq:VIIA6-metric-mass}
+\end{equation}
+An interval frequency does not fix the phase of $m_\Phi$ or the
+wavefunction coefficient. Nor does it fix a holomorphic cutoff convention.
+For comparison, a regulated endpoint-superpotential model with its own
+zero-mode truncation gives a mass parameter
+\begin{equation}
+ \mu(\theta)=\mu_0\frac{\sin^2\theta}{1+\cos^2\theta}
+ =\frac{\mu_0}{2}\theta^2+O(\theta^4).
+\label{eq:VIIA6-regulated}
+\end{equation}
+Here $\mu_0$ supplies the mass scale; its regulator and field normalization
+are essential. The quadratic small-angle behavior of this parameter and
+the linear frequency in \eqref{eq:VIIA6-gap} concern different specified
+models. Neither is a universal canonical mass--angle equality. In
+particular, $m=\tan\theta$ lacks a mass scale, and an infinite physical
+interval frequency at a right angle contradicts the eigenproblem above.
+\label{endsec:VIIA6-interval}
+
+\section{Eliminating the adjoint}
+\label{sec:VIIA6-quartic}
+
+What interaction is left when an adjoint chiral is heavy? This question can
+be answered directly in four-dimensional fields, without fixing a mass from a
+brane angle. Let $Q^i$ be a color fundamental and $\widetilde Q_j$ a color
+antifundamental, with $i,j=1,\ldots,N_f$. Define the color matrix
+$X=\sum_i Q^i\widetilde Q_i$ and the flavor matrix
+$\mathcal M^i{}_j=\widetilde Q_jQ^i$. In a reference holomorphic
+normalization take
+\begin{equation}
+ W=\frac{m_\Phi}{2}\operatorname{Tr}_c\Phi^2
+       +y\operatorname{Tr}_c(\Phi X),\qquad m_\Phi\ne0.
+\label{eq:VIIA6-Wadj}
+\end{equation}
+The engineering dimensions are
+\begin{equation}
+ [\Phi]=[Q]=[\widetilde Q]=1,\quad [X]=[\mathcal M]=2,
+ \quad [m_\Phi]=1,\quad[y]=0,\quad[W]=3.
+\label{eq:VIIA6-dimensions}
+\end{equation}
+For an unrestricted $U(N_c)$ adjoint, cyclic differentiation inside the
+trace gives the full matrix equation
+\begin{equation}
+ \delta W=\operatorname{Tr}_c[(m_\Phi\Phi+yX)\delta\Phi],
+ \qquad \Phi_*=-\frac y{m_\Phi}X.
+\label{eq:VIIA6-Ufterm}
+\end{equation}
+Substitution has two terms with different coefficients; keeping both is
+what fixes the sign and the factor of two:
+\begin{equation}
+ W_{\rm eff}^{U}
+ =\frac{y^2}{2m_\Phi}\operatorname{Tr}_cX^2
+  -\frac{y^2}{m_\Phi}\operatorname{Tr}_cX^2
+ =-\frac{y^2}{2m_\Phi}\operatorname{Tr}_cX^2.
+\label{eq:VIIA6-Uquartic}
+\end{equation}
+The quartic coefficient has dimension $-1$. The trace here is the trace
+of the matrix square, not the square of a trace.
+
+For an $SU(N_c)$ adjoint the allowed variations are traceless. Decompose
+$X$ into its trace and traceless parts:
+\begin{equation}
+ X_0=X-\frac{\operatorname{Tr}_cX}{N_c}1_{N_c},\qquad
+ \operatorname{Tr}_cX_0=0,\qquad
+ \operatorname{Tr}_cX_0^2=\operatorname{Tr}_cX^2
+       -\frac{(\operatorname{Tr}_cX)^2}{N_c}.
+\label{eq:VIIA6-traceprojection}
+\end{equation}
+Only $X_0$ couples to the traceless variation, so the solution and effective
+superpotential become
+\begin{equation}
+ \Phi_*^{SU}=-\frac y{m_\Phi}X_0,\qquad
+ W_{\rm eff}^{SU}=-\frac{y^2}{2m_\Phi}
+ \left[\operatorname{Tr}_cX^2-\frac{(\operatorname{Tr}_cX)^2}{N_c}\right].
+\label{eq:VIIA6-SUquartic}
+\end{equation}
+This difference is visible in a small matrix example with nonzero trace.
+Choose $N_c=2$ and
+\begin{equation}
+ X=\begin{pmatrix}2&3\\5&7\end{pmatrix},\qquad
+ \operatorname{Tr}X=9,\quad \operatorname{Tr}X^2=83,
+ \quad\operatorname{Tr}X_0^2=\frac{85}{2}.
+\label{eq:VIIA6-Xexample}
+\end{equation}
+It follows that
+\begin{equation}
+ W_{\rm eff}^{U}=-\frac{83y^2}{2m_\Phi},\qquad
+ W_{\rm eff}^{SU}=-\frac{85y^2}{4m_\Phi},\qquad
+ W_{\rm eff}^{U}-W_{\rm eff}^{SU}=-\frac{81y^2}{4m_\Phi}.
+\label{eq:VIIA6-quarticexample}
+\end{equation}
+A traceless example would have hidden precisely the term that distinguishes
+the two theories. If the original quadratic term were written as
+$\mu\operatorname{Tr}\Phi^2$, our mass would be $m_\Phi=2\mu$.
+Choosing $y=\sqrt2$ gives coefficient $-1/m_\Phi$ in
+\eqref{eq:VIIA6-Uquartic}; this is a field normalization choice.
+
+The elimination is a tree-level Wilsonian F-term calculation below the
+adjoint mass. It does not determine the induced K\"ahler potential. Its
+flavor consequences also matter. The contraction that identifies $i$ on
+$Q^i$ with $i$ on $\widetilde Q_i$ gives
+\begin{equation}
+ \operatorname{Tr}_cX^2=\operatorname{Tr}_f\mathcal M^2,
+ \qquad \mathcal M\longmapsto U_L\mathcal M U_R^{-1}.
+\label{eq:VIIA6-flavorquartic}
+\end{equation}
+The trace square is invariant under the diagonal identification
+$U_L=U_R$, but not under independent left and right flavor rotations.
+Thus finite adjoint mass leaves a quartic deformation with reduced chiral
+flavor symmetry. The full-flavor anomaly calculation below concerns
+undeformed SQCD, with this quartic absent.
+
+At the undeformed interacting $SU(3)$, $N_f=5$ SQCD fixed point,
+the chiral quarks have $R=2/5$; their quartic chiral primary obeys
+$\Delta=3R/2$, unlike its canonical UV dimension of four:
+\begin{equation}
+ R(\mathcal M)=\frac45,\qquad R(\mathcal M^2)=\frac85,
+ \qquad \Delta(\mathcal M^2)=\frac32R(\mathcal M^2)=\frac{12}{5}<3.
+\label{eq:VIIA6-relevance}
+\end{equation}
+It is a relevant superpotential deformation there. Taking
+$m_\Phi\to\infty$ at fixed $y$ removes the displayed quartic, but keeping
+the desired $\mathcal N=1$ strong scale fixed is an additional field-theory
+limit, not an automatic consequence of drawing a right angle.
+\label{endsec:VIIA6-quartic}
+
+\section{A complete electric-to-magnetic brane move}
+\label{sec:VIIA6-move}
+
+We now keep the endpoint rotation orthogonal and follow a concrete brane
+motion. Write $N$ for NS5, $P$ for NS5$'$, and $D_i$ for the $i$th D6-brane.
+The label $D_4$ below means the fourth D6; the connecting segments are all
+D4-branes. Begin with three color segments from $N$ to $P$ and five D6s
+between them. In units used only to draw their ordering, take
+\begin{equation}
+ x^6(N)=0,\quad x^6(D_i)=i\ (i=1,\ldots,5),\quad x^6(P)=7,
+ \qquad x^7(N)=x^7(P)=0.
+\label{eq:VIIA6-initial}
+\end{equation}
+The flavor masses vanish: their displacements in the complex mass plane
+are zero. Separating the D6s along $x^6$ resolves successive crossing
+events and does not introduce a holomorphic quark mass.
+
+To follow conserved charges we must count actual endpoints. For either
+species of NS fivebrane, define its linking number by a half-count of
+D6s plus an oriented count of attached D4s. For a D6, exchange the two
+species in the half-count:
+\begin{equation}
+ \ell_{NS}=\frac{n_{D6,R}-n_{D6,L}}2+n_{4,L}-n_{4,R},
+ \qquad
+ \ell_{D6}=\frac{n_{NS,R}-n_{NS,L}}2+n_{4,L}-n_{4,R}.
+\label{eq:VIIA6-linking}
+\end{equation}
+Here $L,R$ mean left and right in $x^6$, and the NS count includes both
+$N$ and $P$. A D4 passing through a D6 without ending on it contributes
+no endpoint. These definitions are independent of the gamma signs used
+in the supercharge calculation.
+
+Initially $N$ has five D6s to its right and three right endpoints; $P$
+has five D6s to its left and three left endpoints. Each D6 sees one NS
+on either side and has no attached endpoint. The individual values are
+\begin{equation}
+ \ell_N=\frac52-3=-\frac12,\qquad
+ \ell_P=-\frac52+3=\frac12,\qquad \ell_{D_i}=0.
+\label{eq:VIIA6-linkinginitial}
+\end{equation}
+Conserving the sum of these numbers would be too weak. Each brane must
+retain its own value throughout the motion.
+
+First move $N$ to the right across $D_1$, then $D_2$, and so on. Suppose
+$k$ D4s are created at a single crossing. They extend left from $N$ and
+right from the crossed D6. The changes in the two linking numbers are
+\begin{equation}
+ \Delta\ell_N=-1+k,\qquad \Delta\ell_{D_i}=1-k.
+\label{eq:VIIA6-creation}
+\end{equation}
+Both vanish only for $k=1$. The physical crossing process supplies such
+a segment; conservation determines its occupancy in this move. After
+$j$ crossings, place $N$ between $D_j$ and $D_{j+1}$, or between $D_5$
+and $P$ for $j=5$. The direct expression
+\begin{equation}
+ \ell_N=\frac{5-2j}{2}+j-3=-\frac12
+\label{eq:VIIA6-crossingj}
+\end{equation}
+shows that all five intermediate positions retain the electric value.
+For the flavor branes, the same individual calculation reads
+\begin{equation}
+ \ell_{D_i}^{(j)}=\begin{cases}1-1=0,&i\leq j,\\
+ (1-1)/2=0,&i>j.\end{cases}
+\label{eq:VIIA6-D6crossings}
+\end{equation}
+In the first case both NS branes are to the right and the created segment
+has a right endpoint. In the second case the NS branes still straddle
+the D6. After the fifth crossing there are three $N$--$P$ edges and five
+$D_i$--$N$ edges.
+
+Next choose an asymmetric reconnection, so that the attachments remain
+distinguishable. Join the original three color edges to the created edges
+from $D_2,D_4,D_5$. At $N$, each reconnection removes one left and one
+right endpoint. The replacement edges run directly from those D6s to $P$:
+\begin{equation}
+ (D_i,N)+(N,P)\longrightarrow(D_i,P),\qquad i=2,4,5,
+ \qquad \Delta\ell_N=-1+1=0.
+\label{eq:VIIA6-reconnect}
+\end{equation}
+The remaining $D_1$--$N$ and $D_3$--$N$ edges terminate on D6s, which
+extend in $x^7$. There is now no color edge connecting $N$ to $P$.
+Consequently $N$ can be displaced to $x^7=2$ while $P$ stays at zero.
+In the low-energy brane description this is the Higgs/FI detour. It uses
+the massless-flavor branch and the permitted local occupancy. It is not a
+motion available without qualification for arbitrary massive flavors.
+
+With the fivebranes separated in $x^7$, move $N$ to $x^6=8$, to the right
+of $P$. They do not collide. Their mutual passage changes no D6 half-count;
+the two $D_i$--$N$ attachments simply follow $N$. Finally return $N$ to
+$x^7=0$. Split each of the two remaining segments where it meets $P$:
+\begin{equation}
+ (D_i,N)\longrightarrow(D_i,P)+(P,N),\qquad i=1,3,
+ \qquad \Delta\ell_P=1-1=0.
+\label{eq:VIIA6-split}
+\end{equation}
+The result has five flavor segments ending on $P$ and two color segments
+between $P$ and $N$. Figure~\ref{fig:VIIA6-move} displays the geometry of
+these operations; Table~\ref{tab:VIIA6-states} retains every crossing.
+
+\begin{table}[htbp]
+\centering
+\input{chapter-IX.6/figures/state_table.tex}
+\caption{The nine endpoint states for three electric colors and five
+flavors. Every row has individual linking vector
+$(\ell_N,\ell_P,\ell_{D_1},\ldots,\ell_{D_5})=(-1/2,1/2,0,\ldots,0)$.
+The index sets specify individual D6 attachments, each of multiplicity one.
+Reconnection and detachment are grouped into one row, as are the final
+two splits. $\Delta x^7=x^7(N)-x^7(P)$ is a diagram coordinate.}
+\label{tab:VIIA6-states}
+\end{table}
+\begin{figure}[p]
+\centering\input{chapter-IX.6/figures/move.tex}
+\caption{Five stages of the actual endpoint motion. Orange marks created
+$D_i$--$N$ attachments, green marks $D_i$--$P$ flavor attachments, and
+black marks color segments. Each drawn line is
+an attachment; small transverse offsets separate coincident D4s for
+visibility. D6s extend vertically in $x^7$, so the $D_1$--$N$ and
+$D_3$--$N$ endpoints can follow the displaced $N$. The three reconnections
+use $D_2,D_4,D_5$. Returning from the bypass creates the two displayed
+$P$--$N$ segments by splitting, and leaves all five $D_i$--$P$ flavor
+attachments. The diagram specifies incidence and ordering, not a metric
+solution for brane shapes.}
+\label{fig:VIIA6-move}
+\end{figure}
+
+It is useful to recompute the final numbers directly. At $N$ all five
+D6s and the two color endpoints lie on its left. At $P$ there are five
+left flavor endpoints and two right color endpoints:
+\begin{equation}
+ \ell_N=-\frac52+2=-\frac12,\qquad
+ \ell_P=-\frac52+5-2=\frac12,\qquad
+ \ell_{D_i}=\frac22-1=0.
+\label{eq:VIIA6-finalcharges}
+\end{equation}
+The magnetic rank is the number of $P$--$N$ edges in this final graph:
+\begin{equation}
+ N_{\rm magnetic}=\#(P\text{--}N)=2.
+\label{eq:VIIA6-ranktwo}
+\end{equation}
+For general ranks, imposing the same final pattern of flavor attachments
+and equating $\ell_N$ gives the familiar relation
+\begin{equation}
+ \frac{N_f}{2}-N_c=-\frac{N_f}{2}+\widetilde N_c,
+ \qquad \widetilde N_c=N_f-N_c.
+\label{eq:VIIA6-rankgeneral}
+\end{equation}
+This last equation summarizes the result; it did not supply the nine-state
+construction. In fact, omitting the final splits can conserve all linking
+numbers while leaving no $P$--$N$ stack at all. Before those splits, but after returning to $x^7=0$, the alternative
+attachment graph has
+\begin{equation}
+ \#(P\text{--}N)=0,\quad \#(D\text{--}P)=3,\quad
+ \#(D\text{--}N)=2,\qquad
+ \ell_P=-\frac52+3=\frac12.
+\label{eq:VIIA6-unsplit}
+\end{equation}
+Its $N$ and D6 charges also retain their original values. Conservation
+must therefore be used together with the physical reconnection and final
+attachment prescription.
+\label{endsec:VIIA6-move}
+
+\section{Magnetic matter and the charged center}
+\label{sec:VIIA6-matter}
+
+An edge count becomes a gauge-theory description only after identifying
+its light fields. D4--D6 strings share $0123$ and have four mixed
+Neumann--Dirichlet directions, $6789$. Their supersymmetric open-string
+spectrum supplies both orientations of a vectorlike flavor. Thus the
+initial three-color stack has
+\begin{equation}
+ Q^i\in\mathbf3,\quad\widetilde Q_i\in\overline{\mathbf3},
+ \qquad i=1,\ldots,5,
+ \qquad 5\cdot3+5\cdot3=30
+\label{eq:VIIA6-electricmatter}
+\end{equation}
+chiral components. Five flavors mean five pairs, not five isolated
+fundamental chirals. The latter would have a different gauge anomaly.
+
+At the final stack there are likewise five pairs $q_i,\widetilde q^j$
+of two-color quarks. There are also five D6--NS$'$ segments. Equation
+\eqref{eq:VIIA6-kernels} permits one complex $89$ motion on each such
+segment. At coincident massless flavor data, the flavor Chan--Paton
+space supplies the full matrix of meson species:
+\begin{equation}
+ M=\sum_{i,j=1}^5 M^i{}_j E_{ij},\qquad
+ E_{ij}E_{kl}=\delta_{jk}E_{il},\qquad
+ \dim_{\mathbb C}\operatorname{End}(\mathbb C^5)=25.
+\label{eq:VIIA6-mesonbasis}
+\end{equation}
+For example $E_{12}E_{23}=E_{13}$ whereas $E_{12}E_{34}=0$; the five
+diagonal motions alone are not the whole matrix. The separated D6
+positions used to display the move are a regulator of its ordering. The
+25-field low-energy interpretation refers to coincident massless flavor
+data, not a claim that every off-diagonal string is visibly massless in
+every separated drawing.
+
+Use matrices $q$ of size $2\times5$, $\widetilde q$ of size $5\times2$,
+and $M$ of size $5\times5$. The magnetic superpotential is
+\begin{equation}
+ W_m=h\operatorname{Tr}_f(M\widetilde q q)
+ =h\sum_{i,j=1}^5\sum_{a=1}^2 M^i{}_j\widetilde q^j{}_a q^a{}_i.
+\label{eq:VIIA6-magneticW}
+\end{equation}
+This is the holomorphic meson--quark structure of the brane construction.
+It does not fix a canonically normalized disk amplitude. Its index
+contractions can be read from Figure~\ref{fig:VIIA6-matter}. Under color
+$G$ and independent flavor transformations in the SQCD comparison,
+\begin{equation}
+ q\mapsto GqU_L^{-1},\qquad
+ \widetilde q\mapsto U_R\widetilde qG^{-1},\qquad
+ M\mapsto U_LMU_R^{-1}.
+\label{eq:VIIA6-transform}
+\end{equation}
+Then $M\widetilde q q\mapsto U_L(M\widetilde q q)U_L^{-1}$, and its trace
+is invariant. This also determines the opposite flavor representations of
+electric and magnetic quarks used below. The independent left and right
+flavor groups are the field-theory comparison symmetry; the visible D6
+rotation of the brane picture alone exhibits the diagonal action.
+
+For dimension-one magnetic fields, $h$ is dimensionless. The electric
+meson operator has engineering dimension two, so the operator map must
+contain a scale:
+\begin{equation}
+ [M]=[q]=[\widetilde q]=1,\quad[h]=0,
+ \qquad \mathcal M=\mu_{\rm match}M,\quad[\mu_{\rm match}]=1.
+\label{eq:VIIA6-mesonmap}
+\end{equation}
+As a worked deformation, add an electric mass for the fifth flavor. Its
+magnetic image and the corresponding meson F equation are
+\begin{equation}
+ \delta W_m=m_5\mu_{\rm match}M^5{}_5,
+ \qquad h\sum_{a=1}^2\widetilde q^5{}_a q^a{}_5
+                 +m_5\mu_{\rm match}=0.
+\label{eq:VIIA6-massdeformation}
+\end{equation}
+The linear meson term therefore requires a magnetic quark expectation
+value when $m_5\ne0$. This illustrates the relation between an electric
+mass and magnetic Higgsing without choosing an absolute value for
+$\mu_{\rm match}$ or $h$.
+
+There is an essential distinction between this brane gauge system and
+the standard SQCD comparison. Its initial Chan--Paton algebra is
+$\mathfrak u(3)$, and its final one is $\mathfrak u(2)$. The identity
+matrix acts nontrivially on the quarks:
+\begin{equation}
+ Q\mapsto e^{i\alpha}Q,\qquad
+ \widetilde Q\mapsto e^{-i\alpha}\widetilde Q,
+ \qquad D_\mu Q\supset-i A_\mu^{\rm center}Q.
+\label{eq:VIIA6-center}
+\end{equation}
+This central $U(1)$ couples to matter and is not a free Maxwell factor
+that can simply be discarded. In particular, the $x^7$ FI bypass used
+above has no counterpart as an FI term of a pure $SU(N)$ gauge group.
+
+The next section makes a precise, separate comparison: undeformed
+$SU(3)$ SQCD with five flavors, global background baryon number, and its
+$SU(2)$ magnetic candidate with 25 singlets. The color ranks, matter
+pattern and cubic match the corresponding brane outputs. Equating full
+$U$ theories, weakly gauging the baryon symmetry, or choosing their global
+quotients requires additional data. The finite-chain M5 trace mode in
+Chapter 5 presents yet another issue: fixed noncompact asymptotics can
+exclude a nonnormalizable collective mode. That boundary condition does
+not erase the charged central photon of the flavored configuration.
+\begin{figure}[htbp]
+\centering\input{chapter-IX.6/figures/matter.tex}
+\caption{The magnetic index contraction. Arrows denote matrix maps between
+a two-dimensional color space and two five-dimensional flavor spaces;
+the closed composition has trace $\operatorname{Tr}(M\widetilde q q)$.
+The brane construction supplies five magnetic flavor pairs and 25 mesons.
+Its dynamical central $U(1)$ is kept distinct from the background baryon
+symmetry of the separate $SU$ comparison.}
+\label{fig:VIIA6-matter}
+\end{figure}
+\label{endsec:VIIA6-matter}
+
+\section{Anomalies of the undeformed SQCD comparison}
+\label{sec:VIIA6-anomalies}
+
+Anomaly matching is a sensitive way to compare proposed infrared
+descriptions. It is especially useful here because the ranks are unequal:
+mesons contribute nonzero fermion $R$ charge, and their omission changes
+several coefficients. We use left-handed fermions throughout. Denote the
+flavor groups by $SU(5)_L$ and $SU(5)_R$, reserve $R$ charge for $U(1)_R$,
+and normalize the flavor indices as
+\begin{equation}
+ T(\mathbf5)=T(\overline{\mathbf5})=\frac12,\qquad
+ A(\mathbf5)=1,\qquad A(\overline{\mathbf5})=-1.
+\label{eq:VIIA6-indices}
+\end{equation}
+Quadratic indices do not distinguish conjugate representations; cubic
+indices do. The complete fermion content is shown in
+Table~\ref{tab:VIIA6-reps}. For a chiral multiplet its fermion charge is
+$r=R_{\rm scalar}-1$, while a gaugino has $r=1$.
+\begin{table}[htbp]
+\centering
+\begin{tabular}{lcccrr}
+\toprule
+Fermion & Color dimension & $SU(5)_L$ & $SU(5)_R$ & $B$ & $r$\\
+\midrule
+$Q$ &3&$\mathbf5$&$\mathbf1$&$1$&$-3/5$\\
+$\widetilde Q$ &3&$\mathbf1$&$\overline{\mathbf5}$&$-1$&$-3/5$\\
+$\lambda_e$ &8&$\mathbf1$&$\mathbf1$&$0$&$1$\\
+\midrule
+$q$ &2&$\overline{\mathbf5}$&$\mathbf1$&$3/2$&$-2/5$\\
+$\widetilde q$ &2&$\mathbf1$&$\mathbf5$&$-3/2$&$-2/5$\\
+$M$ &1&$\mathbf5$&$\overline{\mathbf5}$&$0$&$-1/5$\\
+$\lambda_m$ &3&$\mathbf1$&$\mathbf1$&$0$&$1$\\
+\bottomrule
+\end{tabular}
+\caption{Representation and charge data for the undeformed $SU(3)$ and
+$SU(2)$ theories. The meson has $5\cdot5=25$ components. Color dimensions
+multiply the flavor indices; the gaugino rows already include their
+adjoint multiplicities. Baryon number is a global symmetry in this table.}
+\label{tab:VIIA6-reps}
+\end{table}
+
+The nonanomalous color--color--$R$ condition fixes the quark fermion
+charges. The two orientations each contribute $N_fT(\square)r$, giving
+\begin{equation}
+ 3+5r_Q=0,\qquad 2+5r_q=0,
+ \qquad r_Q=-\frac35,\quad r_q=-\frac25.
+\label{eq:VIIA6-gaugeR}
+\end{equation}
+The electric composite then fixes $R(M)=2R(Q)=4/5$, and the cubic has
+\begin{equation}
+ R(M)+R(q)+R(\widetilde q)=\frac45+\frac35+\frac35=2.
+\label{eq:VIIA6-Rcubic}
+\end{equation}
+The baryon normalization follows independently. Set $B(Q)=1$, so an
+$SU(3)$ baryon has charge three. Its magnetic partner uses two quarks:
+\begin{equation}
+ B(Q^3)=3=B(q^2)=2B(q),\qquad B(q)=\frac32,
+ \qquad \binom53=\binom52=10.
+\label{eq:VIIA6-baryon}
+\end{equation}
+Antisymmetric flavor tensors of ranks three and two are paired by the
+five-index epsilon tensor, with the conjugate magnetic flavor
+representation supplying the correct transformation. The rational
+magnetic baryon charge is thus required by the operator map; it is not
+a unit central charge copied from a brane endpoint. The ten magnetic
+Weyl doublets also give an even number of $SU(2)$ doublets, so there is no
+mod-two gauge anomaly for this matter content.
+
+To calculate a flavor cubic anomaly, multiply its cubic index by the
+spectator multiplicities. The left and right coefficients are
+\begin{equation}
+ \mathcal A_{L^3}^{e}=3,\quad
+ \mathcal A_{L^3}^{m}=-2+5=3,\qquad
+ \mathcal A_{R_f^3}^{e}=-3,\quad
+ \mathcal A_{R_f^3}^{m}=2-5=-3.
+\label{eq:VIIA6-cubicanomaly}
+\end{equation}
+Here $R_f$ labels the right flavor group rather than the $R$ symmetry.
+The meson's spectator flavor index contributes the five in the magnetic
+sums. Assigning $q$ the electric flavor representation would reverse the
+$-2$ and spoil the equality.
+
+Mixed flavor--baryon coefficients use the quadratic index:
+\begin{equation}
+ \mathcal A_{L^2B}^{e}=3\frac12=\frac32,
+ \qquad \mathcal A_{L^2B}^{m}=2\frac12\frac32=\frac32,
+ \qquad \mathcal A_{R_f^2B}^{e}=\mathcal A_{R_f^2B}^{m}=-\frac32.
+\label{eq:VIIA6-flavorB}
+\end{equation}
+For flavor--$R$ coefficients the meson is indispensable:
+\begin{equation}
+ \mathcal A_{L^2R}^{e}=3\frac12\left(-\frac35\right)=-\frac9{10},
+ \qquad
+ \mathcal A_{L^2R}^{m}=2\frac12\left(-\frac25\right)
+            +5\frac12\left(-\frac15\right)=-\frac9{10}.
+\label{eq:VIIA6-flavorR}
+\end{equation}
+The right flavor coefficient is the same, since conjugation changes no
+quadratic index. These computations already distinguish rank, flavor
+conjugation, baryon normalization and the singlet matrix.
+
+The gravitational--$R$ anomaly counts every fermion component, including
+the gauginos:
+\begin{equation}
+ \operatorname{Tr}R_e=8+30\left(-\frac35\right)=-10,
+ \qquad
+ \operatorname{Tr}R_m=3+20\left(-\frac25\right)
+                       +25\left(-\frac15\right)=-10.
+\label{eq:VIIA6-TrR}
+\end{equation}
+Likewise the cubic $R$ anomaly is
+\begin{equation}
+ \operatorname{Tr}R_e^3=8-30\left(\frac35\right)^3=\frac{38}{25},
+ \qquad
+ \operatorname{Tr}R_m^3=3-20\left(\frac25\right)^3
+                         -25\left(\frac15\right)^3=\frac{38}{25}.
+\label{eq:VIIA6-TrR3}
+\end{equation}
+Finally, the baryon-squared--$R$ coefficient is
+\begin{equation}
+ \operatorname{Tr}B^2R_e=30\left(-\frac35\right)=-18,
+ \qquad
+ \operatorname{Tr}B^2R_m=20\left(\frac32\right)^2
+                            \left(-\frac25\right)=-18.
+\label{eq:VIIA6-B2R}
+\end{equation}
+The vectorlike pairs cancel the odd baryon traces:
+\begin{equation}
+ \operatorname{Tr}B=\operatorname{Tr}B^3
+                  =\operatorname{Tr}BR^2=0
+ \qquad\text{in both descriptions}.
+\label{eq:VIIA6-zeros}
+\end{equation}
+Together these equations give twelve tensor components: nine nonzero and
+three zero. Conjugation relates the three left/right pairs, leaving six
+nonredundant nonzero structures. Anomalies with a single nonabelian flavor
+generator vanish by its tracelessness. This is a comparison of local
+continuous-symmetry coefficients, not a classification of flavor-group
+quotients, line operators or all discrete background anomalies.
+
+The agreement is necessary for the proposed infrared equivalence, but
+it is not a derivation of that equivalence. In the brane argument, physical
+creation and local occupancy are one input. Continuity of the intended
+infrared theory along a path that traverses strong coupling is a second
+input. Neither the linking numbers nor the anomaly sums eliminate that
+second assumption. This is also why the undeformed comparison must not
+be silently applied to the adjoint-induced quartic,
+whose flavor symmetry and infrared behavior differ.
+\label{endsec:VIIA6-anomalies}
+
+\section{The pure-gauge lift and its two fixed ends}
+\label{sec:VIIA6-curve}
+
+To see what survives beyond a picture of separate branes, return to the
+pure-gauge system with $n$ suspended D4s and no flavor D6s. The M-theory
+lift joins them and their fivebrane endpoints into a connected holomorphic
+M5 surface. Its worldvolume is four-dimensional spacetime times a complex
+curve $\Sigma$. The question is now a boundary-value problem: which
+holomorphic interiors have the same prescribed behavior at both infinities?
+
+First put the geometry in a single frame. The common pure-MQCD source
+frame uses NS$'=012378$ and $w_W=X_W^7+iX_W^8$, whereas our rotated plane
+is $89$. A proper cyclic permutation gives
+\begin{equation}
+ \begin{pmatrix}X_B^7\\X_B^8\\X_B^9\end{pmatrix}
+ =\begin{pmatrix}0&0&1\\1&0&0\\0&1&0\end{pmatrix}
+ \begin{pmatrix}X_W^7\\X_W^8\\X_W^9\end{pmatrix},
+ \qquad \det P=+1.
+\label{eq:VIIA6-framemap}
+\end{equation}
+It sends the oriented $78$ plane to $89$ and preserves the oriented D6
+$789$ volume element if that brane is included in a frame comparison.
+The spectator $X_W^9$ becomes $X_B^7$. No reflection or complex
+conjugation is required:
+\begin{equation}
+ v=X^4+iX^5=v_W,\qquad w=X_B^8+iX_B^9=w_W.
+\label{eq:VIIA6-vw}
+\end{equation}
+Here $v$ and $w$ are geometric lengths. They are not the normalized mass
+coordinate used for a Seiberg--Witten curve in Chapter 5.
+
+Let $R$ be the physical M-theory circle radius in the same length frame,
+and distinguish its angle $\vartheta_{10}$ from its physical coordinate:
+\begin{equation}
+ \vartheta_{10}\sim\vartheta_{10}+2\pi,\qquad
+ X^{10}=R\vartheta_{10}\sim X^{10}+2\pi R,
+ \qquad s=\frac{X^6+iX^{10}}R,\quad t=e^{-s}.
+\label{eq:VIIA6-circle}
+\end{equation}
+Thus $t$ is dimensionless and nonzero at every interior point. Its
+modulus measures $X^6$. Since $X^{10}=R\vartheta_{10}$ with $R>0$,
+this rescaling preserves orientation. An extra radius in the phase
+spoils normalization and periodicity; $e^{-i\vartheta_{10}}$ reverses winding.
+
+We use the two-ended holomorphic class appropriate to the pure rotated
+construction. Compactify its two ends to points $p_\infty,p_0$. The
+coordinate $v$ has one simple pole at $p_\infty$, no other poles, and
+vanishes at the opposite end. A meromorphic function with a single simple
+pole has degree one as a map to the Riemann sphere. A degree-one map is
+an isomorphism, so
+\begin{equation}
+ \overline\Sigma\simeq\mathbb P^1,\qquad g(\overline\Sigma)=0,
+ \qquad z=v,\quad p_0=\{z=0\},\quad p_\infty=\{z=\infty\}.
+\label{eq:VIIA6-genus}
+\end{equation}
+The second transverse coordinate has a single simple pole at $p_0$ and
+vanishes at $p_\infty$. A rational function with exactly these properties
+is fixed up to a nonzero complex coefficient:
+\begin{equation}
+ v=z,\qquad w=\frac{\zeta}{z},\qquad
+ \Sigma=\mathbb P^1\setminus\{0,\infty\}\simeq\mathbb C^*.
+\label{eq:VIIA6-param}
+\end{equation}
+The complex parameter $\zeta=vw$ measures an interior holomorphic
+invariant. It has dimension length squared. It is not the real FI level
+that displaced the earlier fivebrane, nor a triplet of moment-map levels.
+
+The $n$ suspended D4s determine the degree of the circle projection. In
+the chosen ordering $t$ has a zero of order $n$ at $0$, a pole of order
+$n$ at infinity, and no interior zeros or poles. Thus
+\begin{equation}
+ \operatorname{div}(v)=[0]-[\infty],\quad
+ \operatorname{div}(w)=[\infty]-[0],\quad
+ \operatorname{div}(t)=n[0]-n[\infty].
+\label{eq:VIIA6-divisors}
+\end{equation}
+Two rational functions with the same divisor differ by a nonzero
+constant. It follows that
+\begin{equation}
+ t=Az^n,\qquad vw=\zeta,\qquad tw^n=A\zeta^n,
+ \qquad A\ne0.
+\label{eq:VIIA6-M5curve}
+\end{equation}
+The familiar choice $A=1$ uses a coordinate and scale convention. With
+length-valued $v,w$ retained, $[A]=\mathrm{length}^{-n}$; it is preferable
+to keep $A$ explicit until the asymptotic problem is fixed.
+
+At the first end prescribe the coefficient of $v^n$ in $t$; at the second
+prescribe the coefficient of $w^{-n}$. These are two conditions on one
+surface:
+\begin{equation}
+ \lim_{v\to\infty}\frac{t}{v^n}=A,\quad w\to0;
+ \qquad
+ \lim_{w\to\infty}tw^n=B,\quad v\to0,
+ \qquad A,B\ne0.
+\label{eq:VIIA6-fixedends}
+\end{equation}
+Here $[B]=\mathrm{length}^{n}$. Substitution of the functions already
+determined by their divisors into the second condition gives
+\begin{equation}
+ A\zeta^n=B.
+\label{eq:VIIA6-vacuumpoly}
+\end{equation}
+The vacuum polynomial has therefore been derived from the boundary
+conditions. Fixing only $A$ would leave $\zeta$ free and would define a
+different problem. Rescaling $t$ changes both $A$ and $B$; it shifts the
+chosen $X^6$ and circle origins and is not another vacuum at fixed data.
+\begin{figure}[htbp]
+\centering\input{chapter-IX.6/figures/curve.tex}
+\caption{The two ends of the holomorphic M5 curve and the two asymptotic
+coefficients held fixed. The drawing represents the punctured curve and
+its maps, not an isometric surface in real three-space. A positive loop
+of $v$ produces positive winding of $\arg t$ and negative winding of the
+physical circle coordinate. Numerical labels use the length unit $\ell_0$
+of the worked example. Its two interior products $vw$ have the same end data.}
+\label{fig:VIIA6-curve}
+\end{figure}
+
+Why are there $n$ distinct interiors? The polynomial
+$p(\zeta)=A\zeta^n-B$ has degree $n$ and derivative
+\begin{equation}
+ p'(\zeta)=nA\zeta^{n-1},\qquad
+ \gcd(p,p')=1\quad\text{when }A B\ne0.
+\label{eq:VIIA6-simple}
+\end{equation}
+The derivative can vanish at a root only if $\zeta=0$, which would require
+$B=0$. Hence every root is simple. Multiplication by $e^{2\pi i/n}$
+preserves both asymptotic coefficients and permutes the interiors:
+\begin{equation}
+ \zeta_k=\left(\frac BA\right)^{1/n}e^{2\pi i k/n},
+ \qquad k=0,\ldots,n-1.
+\label{eq:VIIA6-roots}
+\end{equation}
+The choice of one initial $n$th root only labels this set. The discrete
+chiral action relates different vacua; it does not identify their interior
+products as a gauge redundancy.
+
+For a small-rank example, choose a length unit $\ell_0$ and set
+$A=2\ell_0^{-n}$ and $B=2^{n+1}\ell_0^n$. Equation
+\eqref{eq:VIIA6-vacuumpoly} gives
+\begin{equation}
+ \begin{array}{c|l}
+ n&\zeta/\ell_0^2\\\hline
+ 1&2\\
+ 2&2,\ -2\\
+ 3&2,\ -1+i\sqrt3,\ -1-i\sqrt3\\
+ 4&2,\ -2,\ 2i,\ -2i
+ \end{array}
+\label{eq:VIIA6-smallvacua}
+\end{equation}
+For $n=2,3,4$ these are the pure-MQCD holomorphic vacua in the specified
+class. The $n=1$ line is only algebra: $SU(1)$ has no interacting pure-SYM
+sector. Sending $B$ to zero coalesces all roots at $\zeta=0$ and destroys
+the assumed smooth two-ended embedding. One cannot keep the same vacuum
+interpretation at that degenerate boundary.
+\label{endsec:VIIA6-curve}
+
+\section{Winding and relative membrane charge}
+\label{sec:VIIA6-topology}
+
+The curve contains more information than its number of interiors. It
+also tells us how a loop on the fivebrane winds the ambient M-theory
+circle. On the positively oriented loop $z=r e^{i\varphi}$,
+$0\leq\varphi\leq2\pi$, logarithmic differentiation gives
+\begin{equation}
+ \frac{dt}{t}=n\frac{dz}{z},\qquad
+ \frac1{2\pi i}\oint\frac{dt}{t}=n.
+\label{eq:VIIA6-logcontour}
+\end{equation}
+This integral measures the phase of $t$, not directly the positively
+oriented physical circle. From \eqref{eq:VIIA6-circle},
+\begin{equation}
+ \arg t=-\vartheta_{10}\pmod{2\pi},\qquad
+ \Delta\vartheta_{10}=-2\pi n,\qquad
+ \Delta X^{10}=-2\pi Rn.
+\label{eq:VIIA6-winding}
+\end{equation}
+For $n=3$, one positive turn in the $v$ plane winds the physical circle
+three times in the negative direction, with displacement $-6\pi R$.
+Reversing $t$ to $t^{-1}$ would reverse that sign but would also exchange
+its prescribed zero and pole; it is not a harmless change at fixed ends.
+
+A different contour detects the interior rather than the circle degree:
+\begin{equation}
+ w\,dv=\zeta\frac{dz}{z},\qquad
+ \frac1{2\pi i}\oint w\,dv=\zeta.
+\label{eq:VIIA6-interiorresidue}
+\end{equation}
+For the $n=2$ example the two values are $+2\ell_0^2$ and $-2\ell_0^2$
+although their logarithmic winding integrals are identical. The residue
+is a holomorphic invariant of the embedding; by itself it does not supply
+a normalized four-dimensional gluino condensate or superpotential.
+
+Both ends and the full divisor matter. For instance, multiplying $t$ by
+$(z-a)/\ell_0$, with $a\ne0$ a fixed length, leaves its winding on a
+sufficiently small circle about zero unchanged. But it introduces an
+interior zero and changes the order at infinity:
+\begin{equation}
+ \operatorname{div}\!\left(t\frac{z-a}{\ell_0}\right)
+ =n[0]+[a]-(n+1)[\infty].
+\label{eq:VIIA6-extrazero}
+\end{equation}
+It no longer defines the same map into the ambient $\mathbb C^*$
+coordinate. A small contour at one end alone cannot establish the full
+boundary problem.
+
+The ambient transverse space has the topology
+$Y\simeq\mathbb R^5\times S^1$, while $\Sigma\simeq\mathbb C^*$ has one
+noncontractible loop. A membrane string can be represented by a path in
+$Y$ whose boundary lies on $\Sigma$. Paths differing by a deformation
+through the fivebrane belong to the same relative class. The relevant
+part of the long exact sequence is
+\begin{equation}
+ \begin{aligned}
+ H_1(\Sigma;\mathbb Z)&\xrightarrow{\iota_*}H_1(Y;\mathbb Z)
+ \longrightarrow H_1(Y,\Sigma;\mathbb Z)\\
+ &\longrightarrow H_0(\Sigma;\mathbb Z)\longrightarrow H_0(Y;\mathbb Z).
+ \end{aligned}
+\label{eq:VIIA6-relative-sequence}
+\end{equation}
+Both spaces are connected, so the final map is an isomorphism. The two
+first homology groups are each $\mathbb Z$, and
+\eqref{eq:VIIA6-winding} identifies the inclusion map:
+\begin{equation}
+ \iota_*:\mathbb Z\longrightarrow\mathbb Z,\qquad m\longmapsto-nm.
+\label{eq:VIIA6-inclusion}
+\end{equation}
+Exactness then yields
+\begin{equation}
+ H_1(Y,\Sigma;\mathbb Z)
+ =\mathbb Z/ n\mathbb Z=\mathbb Z_n.
+\label{eq:VIIA6-relativecharge}
+\end{equation}
+The orientation sign does not change the quotient. For $n=3$, classes
+$0,1,2$ add modulo three; three unit relative paths can be absorbed into
+a loop on the fivebrane. For $n=2$ and $4$ the groups are $\mathbb Z_2$
+and $\mathbb Z_4$, while for the algebraic $n=1$ case the quotient is
+trivial. These statements determine relative topological charge. They do
+not determine the tension of its lightest representative, its excitation
+spectrum, or the dynamics of confinement in ordinary SYM.
+\label{endsec:VIIA6-topology}
+
+\section{A rational degeneration of the parent curve}
+\label{sec:VIIA6-degeneration}
+
+The genus-zero surface also has a useful holomorphic connection to the
+$\mathcal N=2$ construction of Chapter 5. Use a dimensionless normalization
+of the parent curve in this section, with its nonzero scale absorbed into
+the coordinates. This is a fresh local normalization, not the length
+assignment of \eqref{eq:VIIA6-vw}. Write
+\begin{equation}
+ t^2+P_n(v)t+1=0.
+\label{eq:VIIA6-N2curve}
+\end{equation}
+Generically this is a two-sheeted curve over $v$. At special coefficients
+it admits a rational parametrization. To find them rather than assume
+them, introduce $\lambda\in\mathbb C^*$ and a nonzero constant $c$:
+\begin{equation}
+ v=\lambda+\frac c\lambda,\qquad t=-\lambda^n.
+\label{eq:VIIA6-rational}
+\end{equation}
+The involution $\lambda\mapsto c/\lambda$ leaves $v$ fixed. Symmetric
+combinations of its two preimages should therefore be polynomials in
+$v$. Define
+\begin{equation}
+ S_n=\lambda^n+c^n\lambda^{-n},\qquad S_0=2,\quad S_1=v.
+\label{eq:VIIA6-Sn}
+\end{equation}
+Multiplication by $v=\lambda+c/\lambda$ gives the recurrence
+\begin{equation}
+ vS_{n-1}=S_n+cS_{n-2},\qquad
+ P_0=2,\quad P_1=v,\quad P_n=vP_{n-1}-cP_{n-2}.
+\label{eq:VIIA6-recurrence}
+\end{equation}
+Thus $P_n(v)=S_n$ on the parametrization. The first nontrivial polynomials
+are obtained without solving for $\lambda$:
+\begin{equation}
+ P_2=v^2-2c,\qquad
+ P_3=v^3-3cv,\qquad
+ P_4=v^4-4cv^2+2c^2.
+\label{eq:VIIA6-smallpolys}
+\end{equation}
+Substitution into the parent equation now gives a constant residual:
+\begin{equation}
+ t^2+P_n(v)t+1
+ =\lambda^{2n}-(\lambda^n+c^n\lambda^{-n})\lambda^n+1
+ =1-c^n.
+\label{eq:VIIA6-residual}
+\end{equation}
+The fixed constant term of the parent curve therefore requires
+\begin{equation}
+ c^n=1.
+\label{eq:VIIA6-cconstraint}
+\end{equation}
+This condition is not an arbitrary root count added after parametrizing
+the curve: it enforces its second asymptotic coefficient.
+
+For example, with $n=2$ and $c=1$, the parent equation becomes
+$t^2+(v^2-2)t+1=0$. Setting $v=\lambda+\lambda^{-1}$ and
+$t=-\lambda^2$ gives zero identically. With the same parametrization but
+$c=2$, the residual is $1-4=-3$, so it is not the fixed parent curve.
+For $n=3$ the allowed $c$ values are the cube roots of unity, and for
+$n=4$ they are $1,-1,i,-i$. These are dimensionless degeneration
+parameters; they have not been identified with the length-squared
+$\zeta$ of the previous section.
+
+To rotate the rational curve holomorphically, add
+$w=\zeta/\lambda$ in these dimensionless coordinates. For $\zeta\ne0$
+the change of variables
+\begin{equation}
+ v'=v-\frac c\zeta w=\lambda,\qquad
+ t'=-t=\lambda^n,\qquad v'w=\zeta
+\label{eq:VIIA6-shear}
+\end{equation}
+has the form of the rotated pure curve with $A=1$. It gives a controlled
+algebraic bridge from a rational degeneration of the parent to the
+holomorphic rotated surface.
+
+The word holomorphic is essential here. For $a=c/\zeta$, the old flat
+metric in the two transverse complex coordinates becomes
+\begin{equation}
+ \begin{aligned}
+ |dv|^2+|dw|^2&=|dv'+a\,dw|^2+|dw|^2\\
+ &=|dv'|^2+(1+|a|^2)|dw|^2
+       +2\operatorname{Re}(\overline{dv'}a\,dw).
+ \end{aligned}
+\label{eq:VIIA6-shearmetric}
+\end{equation}
+This is not the flat metric $|dv'|^2+|dw|^2$ in general. The shear is not
+a unitary spatial rotation, and does not provide a canonical mass--angle
+relation or an equality of nonprotected spectra. Its use is to relate
+complex equations with their chosen ends.
+\label{endsec:VIIA6-degeneration}
+
+\section{The extra circle scale in MQCD}
+\label{sec:VIIA6-scales}
+
+The holomorphic curve makes a sharp statement about vacua at fixed ends.
+Can its semiclassical geometry also calculate the ordinary-SYM spectrum?
+A scale comparison shows the difficulty. An ordinary four-dimensional
+pure gauge theory has an infrared scale $\Lambda$. To obtain its
+nonprotected spectrum from a larger construction, extra excitations
+would need masses parametrically above $\Lambda$ in a regime where the
+calculation remains controlled.
+
+In the curve $t=Av^n$, a single turn of the $t$ circle permutes the $n$
+preimages of $t$. If $f_j$ denotes a mode on sheet $j$, with the index
+understood modulo $n$, the identification takes the form
+\begin{equation}
+ f_j(\vartheta+2\pi)=f_{j+1}(\vartheta),\qquad
+ f_j(\vartheta+2\pi n)=f_j(\vartheta).
+\label{eq:VIIA6-sheetperiod}
+\end{equation}
+The sign of the sheet permutation depends on the orientation assigned
+to the circle; its order is $n$ in either orientation. The effective
+radius is therefore $nR$ and its momentum scale is
+\begin{equation}
+ m_k\sim\frac{|k|}{nR},\qquad m_{\rm KK}=\frac\kappa{nR},
+ \qquad\kappa=O(1).
+\label{eq:VIIA6-KK}
+\end{equation}
+The existence and interpretation of light fivebrane modes use the
+semiclassical MQCD description. The covering argument explains the
+factor of $n$; it is not a full fluctuation-spectrum calculation.
+Figure~\ref{fig:VIIA6-scales} displays the sheet identification.
+
+Restore a common physical length frame and let
+$Z=|\zeta_{\rm curve}|$ have dimension length squared. The semiclassical
+string and domain-wall tension estimates, with order-one coefficients
+absorbed into their matching constants, scale as
+\begin{equation}
+ T\sim\frac{Z^{1/2}}{n\ell_p^3},\qquad
+ T_D\sim\frac{RZ}{\ell_p^6},
+\label{eq:VIIA6-tensions}
+\end{equation}
+where $\ell_p$ is the eleven-dimensional Planck length. Their dimensions
+are mass squared and mass cubed, respectively. To attempt matching to
+ordinary-SYM scales, write the proportionality equations as
+\begin{equation}
+ \frac{Z^{1/2}}{n\ell_p^3}=\alpha\Lambda^2,
+ \qquad
+ \frac{RZ}{\ell_p^6}=\beta n\Lambda^3,
+ \qquad \alpha,\beta>0\text{ of order one}.
+\label{eq:VIIA6-matchscales}
+\end{equation}
+The first equation fixes $Z$ and the second then fixes $R$:
+\begin{equation}
+ Z=\alpha^2n^2\ell_p^6\Lambda^4,\qquad
+ R=\frac{\beta}{\alpha^2n\Lambda}.
+\label{eq:VIIA6-Rsolution}
+\end{equation}
+The unwanted circle modes consequently obey
+\begin{equation}
+ \frac{m_{\rm KK}}\Lambda
+ =\frac{\kappa}{nR\Lambda}
+ =\frac{\kappa\alpha^2}{\beta}=O(1).
+\label{eq:VIIA6-obstruction}
+\end{equation}
+There is no parameter in these equations that separates the extra modes
+from the gauge-theory scale while keeping the matching constants bounded
+and nonzero. In particular, large $n$ does not help: $R$ shrinks as $1/n$
+and the effective product $nR$ stays fixed.
+
+As a scaling illustration, taking $\alpha=\beta=\kappa=1$ gives
+\begin{equation}
+ \begin{array}{c|ccc}
+ n&2&3&4\\\hline
+ R\Lambda&1/2&1/3&1/4\\
+ nR\Lambda&1&1&1\\
+ m_{\rm KK}/\Lambda&1&1&1
+ \end{array}
+\label{eq:VIIA6-scaletable}
+\end{equation}
+The numerical ones are illustrative choices of unknown coefficients,
+not predictions for particle masses. If the wrapping factor were
+incorrectly omitted, the same matching would appear to give
+$(R\Lambda)^{-1}=n$ and a false large-rank separation.
+
+Semiclassical fivebrane control asks for geometric scales large in
+Planck units, whereas an ordinary weak-IIA gauge-theory limit lies in a
+different regime. The obstruction just derived is conditional on the
+stated semiclassical mode and tension estimates; it is not a theorem
+excluding every possible string realization of SYM. It does prevent
+using those estimates as a controlled calculation of the ordinary-SYM
+nonprotected spectrum.
+\begin{figure}[htbp]
+\centering\input{chapter-IX.6/figures/scales.tex}
+\caption{The circle acts cyclically on the sheets of $t=Av^n$. A mode
+returns to the same sheet after $n$ turns, producing the scale $1/(nR)$.
+Matching the two stated tension scalings leaves this scale of order
+$\Lambda$. No normalized string tension or glueball mass is plotted.}
+\label{fig:VIIA6-scales}
+\end{figure}
+
+The surviving conclusion is substantial but specific. The two fixed
+asymptotic coefficients determine the holomorphic curve and its distinct
+interiors; its divisor determines winding and the relative charge group.
+Their physical interpretation uses the supersymmetric M-theory lift and
+protected continuation. Those statements do not require identifying the
+entire semiclassical spectrum with that of ordinary SYM. Likewise, the
+electric-to-magnetic brane motion organizes ranks, mesons and couplings,
+while its infrared-continuity assumption remains separate from endpoint
+conservation. Keeping these distinctions permits both constructions to
+be used without asking them to determine observables outside their
+controlled scope.
+\label{endsec:VIIA6-scales}
+
+\section{Exercises}
+\label{sec:VIIA6-exercises}
+
+\textbf{Rotation and elimination.}
+For the rigid boundary problem, construct the right tangent projector at
+$\theta=0,\pi/4,\pi/2$ and solve the affine zero-mode equations before
+using the nonzero-frequency determinant. Give the light gap in units of
+$\pi/L$ and compare $\mu/\mu_0$ in the regulated model. For
+$X=\left(\begin{smallmatrix}2&3\\5&7\end{smallmatrix}\right)$,
+$m_\Phi=2$ and $y=3$, submit the quadratic and Yukawa coefficients of
+$W$, the stationary adjoint and the substituted superpotential for both
+$U(2)$ and $SU(2)$. Explain why neither calculation fixes a universal
+canonical mass from an angle. The finite nonzero quartic must remain
+visible in the answer.
+
+\textbf{Attachments and the separate anomaly comparison.}
+Reconstruct every attachment in the nine states of
+Table~\ref{tab:VIIA6-states}, using the reconnection choice $D_2,D_4,D_5$.
+Compute each brane's linking number from those attachments. Read the final
+flavors from the $D_i$--$P$ segments and construct all matrix units
+$E_{ij}$ of the meson space. Then use Table~\ref{tab:VIIA6-reps} to
+calculate both twelve-component anomaly vectors for the undeformed
+$SU$ comparison. Repeat the magnetic sum after removing the meson row.
+Identify an attachment change that conserves linking but violates the
+specified path. State separately the creation and infrared-continuity
+premises.
+
+\textbf{Fixed ends and oriented winding.}
+In units of $\ell_0$, take $A=2$, $B=2^{n+1}$ and $n=2,3,4$.
+Starting from the prescribed poles, determine $v,w,t$, their full divisors,
+the polynomial for $\zeta$ and its complete root set. Derive the winding
+of $t$ and of the physical circle, and the relative charge group. Repeat
+for $n=1$ as an algebraic example, for $B=0$ as a degenerate boundary,
+and with reversed physical-circle orientation at $n=3$. Keep
+$m_{\rm KK}=\kappa/(nR)$ and derive its ratio to $\Lambda$ under the
+stated tension matching. Explain which step would fail if an interior
+zero of $t$ were inserted.
+
+The accompanying exercise instructions specify finite rational matrices,
+labeled graphs and algebraic-number coordinates for submitting these
+answers. They distinguish a wrong calculation from a missing answer or
+an expression outside the declared interface.
+
+\clearpage
+\section*{Status and sources}
+\label{sec:VIIA6-status}
+\addcontentsline{toc}{section}{Status and sources}
+
+WS means a physical-worldsheet derivation in the untwisted string.
+No WS derivation is supplied here. The physical spectrum and meson
+identifications remain sourced premises with an unassigned physical primary
+classification in the companion inventory. MATH below refers to the stated
+boundary, matrix, meromorphic or topological problem and its displayed
+argument. It does not classify the physical identification of that problem.
+The conditional duality statements and the separate anomaly comparison
+retain the scopes specified below.
+
+\textbf{1. Native IIA supersymmetry and endpoint spectrum.}
+Sections~\ref{sec:VIIA6-spinors}--\ref{sec:VIIA6-interval} implement
+The brane axes and physical four-supercharge system are
+\textcite{Elitzur:1997fh}, hep-th/9702014v2, \S2,
+(2.1)--(2.4), printed p.~2, and the spectrum discussion on p.~3
+(source anchors E1--E2). The declared mostly-plus equations
+\eqref{eq:VIIA6-native} are a native calculation, not a literal transport
+of EGK's RR/gamma signs. EGK prints plus D4 and D6 relations but does not
+supply the correlated signature/orientation dictionary needed for that
+identification. The native relative minus neither corrects the paper nor
+assigns an anti-D6 charge. Exact Clifford/reality and rigid endpoint
+identities are MATH; the physical brane spectrum uses the sourced
+four-ND string input, with physical primary classification left unassigned
+until a complete construction payload is supplied. The finite-angle calculation is the stated scalar
+boundary model, not an interacting fermionic boundary spectrum.
+
+\textbf{2. Mass and quartic normalization.}
+Section~\ref{sec:VIIA6-quartic}, Q2b, is exact tree holomorphic elimination
+for $m_\Phi\ne0$ with the written kinetic reference. The regulated
+comparison \eqref{eq:VIIA6-regulated} is
+\textcite{Barbon:1997zu}, hep-th/9703051v2, \S3,
+(3.1)--(3.6), printed pp.~4--5, particularly (3.6). It retains that
+model's regulator, zero-mode truncation and field normalization; no
+universal canonical angle--mass map is claimed. Its \S4, pp.~7--8 also
+discusses the baryon-gauging and infrared-continuity issues. The stated field normalization fixes the mass, Yukawa, trace subtraction and meson scale.
+
+\textbf{3. Endpoint motion and magnetic matter.}
+Sections~\ref{sec:VIIA6-move}--\ref{sec:VIIA6-matter}, Q3/Q4,
+use EGK \S3, steps (a)--(d), printed pp.~4--5, and (3.1), p.~5;
+item 4 on p.~6 supplies the deformation comparison (E3--E5). The complete
+nine-state endpoint sequence conserves each declared linking number and
+ends with rank two, five flavor pairs and 25 mesons. The linking formula
+uses the stated IIA endpoint convention; it is
+not attributed as a printed equation in EGK. The physical flavor and meson dictionary remains source-only with
+unassigned physical primary classification. The matrix count and cubic
+contraction do not calculate a canonical disk Yukawa. Equation
+\eqref{eq:VIIA6-massdeformation} retains an unspecified matching scale.
+
+\textbf{4. Creation, continuity and the gauge-group boundary.}
+The infrared comparison is DUAL and uses two physical assumptions:
+A-001-HW-CREATION, pinned to EGK \S3 pp.~4--5 and \S4 pp.~6--7 for
+creation/reconnection and occupancy; and A-002-HW-CONT, pinned to \S3
+p.~4 and \S5 item 1, p.~8 for the infrared-continuity assumption.
+Endpoint conservation does not prove either physical premise. The
+charged-center action is an elementary representation calculation.
+The brane $U$ systems and the undeformed $SU$ comparison remain distinct;
+weak gauging, global quotients and nonnormalizable trace modes have not
+been identified with deleting a free central photon. The IX.5
+finite-chain boundary qualification is reused only for the stated finite chain.
+
+\textbf{5. Anomaly comparison.}
+Section~\ref{sec:VIIA6-anomalies}, Q6, has status ANOM. It compares the
+standard undeformed SQCD descriptions of \textcite{Seiberg:1994pq}, with
+representation and charge conventions from Volume I, Chapter~3. That
+field-theory comparison is not evidence that the brane construction
+exists. Twelve continuous-symmetry tensor components are calculated,
+with six nonredundant nonzero structures after conjugation and three
+zero traces. The finite quartic breaks the full chiral flavor symmetry
+and is relevant at the undeformed $(3,5)$ fixed point. No equality of
+full anomaly polynomials for all quotient backgrounds is claimed.
+
+\textbf{6. Frame, asymptotics and holomorphic vacua.}
+Section~\ref{sec:VIIA6-curve} covers Q8, Q9a, Q9b and Q9c. It uses
+\textcite{Witten:1997ep}, hep-th/9706109v2, \S2.1 pp.~3--4 for the
+$78$ source plane and trace-mode qualification; \S2.2, (2.2)--(2.4),
+pp.~5--6 for the circle and curve; and the fixed-infinity discussion
+pp.~6--7, including (2.6), p.~7 (W1--W3). Algebraic curve and root
+statements are MATH under their meromorphic hypotheses. Their protected
+MQCD interpretation is DUAL conditional on the nonperturbative M-theory lift at \S2.2 pp.~5--7. Supporting supersymmetry is four of
+32 bulk real supercharges. Both nonzero asymptotic coefficients are
+fixed. The $n=1$ example is algebra only. The complex curve parameter
+\texttt{zeta\_curve} is not an FI level.
+
+\textbf{7. Winding and relative charge.}
+Section~\ref{sec:VIIA6-topology}, Q10, uses Witten \S3.1,
+(3.4)--(3.7), printed pp.~12--13 (W5). The physical-circle sign follows
+$t=e^{-s}$ and is also printed explicitly in \S6, \emph{(6.3), printed
+p.~35}: $x^{10}=-n\operatorname{Im}\log\lambda$ in angular units.
+Equation (6.2) is not that coordinate locator. The divisor, contour and
+relative-homology calculations establish topology, not a tension.
+
+\textbf{8. Rational degeneration.}
+Section~\ref{sec:VIIA6-degeneration}, Q11, uses Witten \S2.3,
+(2.10)--(2.11) and the rational parametrization, printed p.~9 (W4).
+The recurrence and residual $1-c^n$ are explicit algebra. The coordinate
+shear is holomorphic and nonunitary; it is not a metric or mass
+identification. The normalized parent curve is specified afresh and
+does not import the distinct period/charge conventions of IX.5.
+
+\textbf{9. The nonprotected boundary.}
+Section~\ref{sec:VIIA6-scales}, Q12, uses Witten \S4, (4.16), p.~29,
+footnote 17 and p.~30 for the effective $nR$ scale; \S5,
+(5.1)--(5.3), pp.~30--31 and discussion through pp.~32--33 for the
+semiclassical comparison (W6--W7). The conditional scaling calculation
+retains bounded order-one constants. No ordinary-SYM glueball spectrum,
+normalized string tension or complete domain-wall solution is obtained.
+Those extensions remain confinement and MQCD strings, with a planned discussion of confinement and MQCD strings. General Seiberg
+duality and the comparison of its separate construction routes remain
+the field-theory derivation of Seiberg duality/XVI.3; brane endpoint and projector foundations and global gauge groups and line operators retain the wider brane/global-form work.
+
+The flavored $U/SU$ comparison, rotated-brane examples and MQCD calculations for $n=1,2,3,4$ use the endpoint, normalization and supersymmetry conditions stated above. The M-theory interpretation concerns protected data.
+
+\clearpage
+\printbibliography[heading=subbibliography,title={References}]
+\label{sec:VIIA6-references}

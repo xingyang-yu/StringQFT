@@ -1,0 +1,865 @@
+\chapter{Worldsheet actions and quantization of the bosonic string}
+\label{FI-I-1-chapter}
+
+\section{A vibrating string and its particle spectrum}
+\label{FI-I-1-opening}
+
+A plucked string has many frequencies, but a string in spacetime poses a more
+surprising question. Which of its vibrations appear as particles to a
+spacetime observer? The answer needs more than a wave equation. Reparametrizing
+the two coordinates on the swept surface cannot change the particle, and the
+equations enforcing that redundancy remove oscillations that point along time
+or along the direction of propagation. The remaining frequencies give a
+sequence of masses and polarizations.
+
+An embedding $X^\mu(\tau,\sigma)$ assigns a target-space position to each
+point of a worldsheet. The time coordinate $\tau$ orders the motion and
+$\sigma$ runs along the string. For an open string $0\leq\sigma\leq\pi$;
+for a closed string $\sigma$ is periodic with period $2\pi$. Figure~\ref{FI-I-1-fig-worldsheets}
+shows these two surfaces and the same increasing-$\tau$ direction. We work in
+flat $D$-dimensional Minkowski target space with mostly-plus metric, and set
+$\hbar=c=1$. The string tension is $T=1/(2\pi\alpha')$ with $\alpha'>0$.
+
+By the end of this chapter the reader should be able to
+\begin{itemize}
+\item recover the area action from the auxiliary-metric action on its
+positive, nondegenerate classical branch and retain the stress constraints;
+\item normalize closed, NN and fixed-DD modes on their respective
+$\sigma$ intervals, including the different momentum zero modes;
+\item derive transverse level counts and open/closed mass shells with
+the intercept and any DD stretching term in the right place;
+\item distinguish the regulated zero-point energy from the cited
+quantum consistency and no-ghost results.
+\end{itemize}
+
+\begin{figure}[H]\centering
+\input{chapter-II.1/figures/worldsheets.tex}
+\caption{An open string traces a strip with two endpoint histories; a closed
+string traces a cylinder whose $\sigma=0$ and $2\pi$ edges are identified.
+Both diagrams orient $\tau$ upward. The drawings are coordinate surfaces,
+not target-space trajectories.}\label{FI-I-1-fig-worldsheets}
+\end{figure}
+
+For example, an open string with free transverse endpoints can carry a shape
+proportional to $\cos(2\sigma)\cos(2\tau)$. The endpoint slope vanishes, and
+the frequency is two in the coordinates used here. Quantization turns that
+shape into an oscillator of level two. Only after the metric constraints are
+solved can we call its transverse excitation a physical state. The chapter
+derives that chain from area to constraints, modes, oscillator levels and
+mass shells. The boundary language passes to D-branes in Chapter~III.1; the
+closed zero modes change on a circle in Chapter~3; worldsheet fermions
+change the spectrum in Chapter~4.
+
+\section{The auxiliary metric turns area into a usable action}
+\label{FI-I-1-area}
+
+What action measures the area swept by a string while still allowing us to
+solve for its waves? The tangent vectors $\partial_aX^\mu$, with
+$a,b\in\{\tau,\sigma\}$ and $\mu=0,\ldots,D-1$, induce the metric
+$h_{ab}=\partial_aX^\mu\partial_bX_\mu$. The Nambu--Goto action is the
+Lorentzian area of a nondegenerate timelike patch,
+\begin{equation}\label{FI-I-1-eq-NG}
+ h_{ab}=\partial_aX\cdot\partial_bX,\qquad
+ S_{\rm NG}=-T\int d^2\xi\,\sqrt{-\det h},\qquad \xi^a=(\tau,\sigma).
+\end{equation}
+The square root couples the embedding coordinates nonlinearly. Introduce an
+independent Lorentzian worldsheet metric $g_{ab}$ and instead consider
+\begin{equation}\label{FI-I-1-eq-Polyakov}
+ S_{\rm P}=-\frac{T}{2}\int d^2\xi\,\sqrt{-g}\,g^{ab}h_{ab}.
+\end{equation}
+Figure~\ref{FI-I-1-fig-area} separates the induced metric, which comes from
+the target embedding, from the auxiliary metric varied in this action.
+
+\begin{figure}[H]\centering
+\input{chapter-II.1/figures/area_metric.tex}
+\caption{The embedding tangents span a timelike worldsheet patch and form
+$h_{ab}$. The independent $g_{ab}$ multiplies their contractions in the
+Polyakov action. Classical elimination uses a nondegenerate patch and the
+positive conformal branch.}\label{FI-I-1-fig-area}
+\end{figure}
+
+The metric identity $\delta\sqrt{-g}=-\tfrac12\sqrt{-g}\,g_{ab}
+\delta g^{ab}$ makes the variation explicit. With the variational
+normalization of the stress tensor we obtain
+\begin{equation}\label{FI-I-1-eq-metric-variation}
+ \delta_g S_{\rm P}=-\frac{T}{2}\int d^2\xi\sqrt{-g}
+ \left(h_{ab}-\frac12g_{ab}g^{cd}h_{cd}\right)\delta g^{ab},
+ \qquad T_{ab}=T\left(h_{ab}-\frac12g_{ab}g^{cd}h_{cd}\right).
+\end{equation}
+Thus $g_{ab}$ imposes $T_{ab}=0$. Its trace vanishes identically in two
+dimensions, while its traceless components give genuine equations. On a
+nondegenerate Lorentzian patch, the equation says that $h$ and $g$ are
+conformal. Choose the branch that preserves the shared causal orientation,
+\begin{equation}\label{FI-I-1-eq-conformal-branch}
+ T_{ab}=0\quad\Longrightarrow\quad g_{ab}=e^{2\phi}h_{ab},
+ \qquad e^{2\phi}>0.
+\end{equation}
+On this branch $\sqrt{-g}=e^{2\phi}\sqrt{-h}$ and
+$g^{ab}h_{ab}=2e^{-2\phi}$. Their product cancels the auxiliary factor,
+\begin{equation}\label{FI-I-1-eq-elimination}
+ S_{\rm P}\big|_{g=e^{2\phi}h}
+ =-\frac{T}{2}\int d^2\xi\,
+ e^{2\phi}\sqrt{-h}\,(2e^{-2\phi})=S_{\rm NG}.
+\end{equation}
+This is a classical local equivalence, not an equality of quantum path
+integrals. It does not eliminate the metric at degenerate folds.
+
+A numerical patch exposes the branch condition. Take
+$h=\left(\begin{smallmatrix}-3&2\\2&5\end{smallmatrix}\right)$, so
+$\det h=-19$. At $e^{2\phi}=2$, the auxiliary metric is
+$g=\left(\begin{smallmatrix}-6&4\\4&10\end{smallmatrix}\right)$,
+$\sqrt{-g}=2\sqrt{19}$ and $g^{ab}h_{ab}=1$; the density is therefore
+$-T\sqrt{19}$. The algebraic choice $g=-2h$ also makes the metric equation
+zero, but its inverse contraction is $-1$ while $\sqrt{-g}=2\sqrt{19}$,
+giving $+T\sqrt{19}$. The positive branch is a real physical restriction,
+not an optional sign hidden in the square root. The next section uses the
+auxiliary metric before eliminating it. Chapter~2 will ask what survives
+when that metric and the coordinate symmetry are quantized.
+
+\section{Conformal gauge leaves the physical constraints}
+\label{FI-I-1-gauge}
+
+Locally on a Lorentzian worldsheet we can choose conformal coordinates
+$g_{ab}=e^{2\phi}\eta_{ab}$ with $\eta_{ab}=\operatorname{diag}(-1,1)$.
+The Weyl factor cancels from $\sqrt{-g}g^{ab}$ in two dimensions. The
+embedding then obeys a simple wave equation,
+\begin{equation}\label{FI-I-1-eq-gauge-action}
+ S_{\rm P}=\frac{T}{2}\int d\tau d\sigma\,
+ (\dot X^2-X'^2),\qquad
+ \dot X=\partial_\tau X,\quad X'=\partial_\sigma X.
+\end{equation}
+Varying $X$ and integrating by parts in the interior gives
+\begin{equation}\label{FI-I-1-eq-wave}
+ \delta_XS_{\rm P}=-T\int d^2\xi\,
+ (\ddot X-X'')\cdot\delta X+\text{boundary term},
+ \qquad \ddot X-X''=0.
+\end{equation}
+The boundary term will decide which open-string endpoint conditions are
+allowed. Gauge fixing before metric variation would lose the independent
+metric equations, so we retain $T_{ab}=0$ from
+\eqref{FI-I-1-eq-metric-variation}.
+
+It is useful to see directly how the two descriptions of the wave equation
+fit together. Set $\xi^\pm=\tau\pm\sigma$ and define the coordinate
+derivatives $\partial_\pm=\tfrac12(\partial_\tau\pm\partial_\sigma)$.
+Writing $X=X_R(\tau-\sigma)+X_L(\tau+\sigma)$ gives
+\begin{equation}\label{FI-I-1-eq-chiral-wave}
+ (\partial_\tau^2-\partial_\sigma^2)X
+ =4\partial_+\partial_-X=0,
+ \qquad \partial_-X=\frac{dX_R}{d(\tau-\sigma)},\quad
+ \partial_+X=\frac{dX_L}{d(\tau+\sigma)}.
+\end{equation}
+The wave equation only prevents one chiral function from depending on
+the other characteristic. The stress equations additionally demand
+that each chiral tangent be null in target space. A superposition of
+perfectly valid traveling waves need not meet that demand.
+
+In this gauge the two independent stress components are
+\begin{equation}\label{FI-I-1-eq-stress-components}
+ T_{\tau\tau}=T_{\sigma\sigma}=\frac{T}{2}
+ (\dot X^2+X'^2),\qquad
+ T_{\tau\sigma}=T\dot X\cdot X'.
+\end{equation}
+The same two equations are the null constraints
+\begin{equation}\label{FI-I-1-eq-null-constraints}
+ T_{++}=T(\partial_+X)^2=0,
+ \qquad T_{--}=T(\partial_-X)^2=0.
+\end{equation}
+Figure~\ref{FI-I-1-fig-characteristics} shows why the two signs correspond
+to independent traveling waves. Residual changes $\xi^+\mapsto f(\xi^+)$
+and $\xi^-\mapsto k(\xi^-)$ preserve the local conformal form, subject to
+the global periodicity or endpoint restrictions. These residual symmetries
+are the reason for the constraints on states.
+
+\begin{figure}[H]\centering
+\input{chapter-II.1/figures/characteristics.tex}
+\caption{In $(\tau,\sigma)$ coordinates the two null families have
+$\tau+\sigma$ or $\tau-\sigma$ constant. The wave equation carries both;
+the corresponding stress components must separately vanish. Arrows mark
+increasing $\tau$.}\label{FI-I-1-fig-characteristics}
+\end{figure}
+
+For a concrete off-constraint configuration in a mostly-plus
+three-component target, set $\dot X=(2,1,0)$ and $X'=(0,2,1)$ at one point,
+and take $T=2$. Their contractions are $\dot X^2=-3$,
+$X'^2=5$ and $\dot X\cdot X'=2$. Equation~\eqref{FI-I-1-eq-stress-components}
+therefore gives $T_{\tau\tau}=T_{\sigma\sigma}=2$ and
+$T_{\tau\sigma}=4$, while $\eta^{ab}T_{ab}=-2+2=0$.
+Tracelessness did not impose either constraint. For comparison,
+$X^\mu=k^\mu F(\tau-\sigma)$ with $k^2=0$ solves the wave equation and
+both stress constraints: $\partial_+X=0$ and
+$(\partial_-X)^2=(kF')^2=0$. This local example is not a complete
+closed-string solution unless $F$ also has the required periodicity.
+The distinction between the Weyl trace identity and the two residual
+constraints is essential when Chapter~2 introduces quantum stress
+tensors.
+
+\section{Loops and endpoints select different modes}
+\label{FI-I-1-modes}
+
+The same wave equation gives different particles when its boundary data
+change. Its general local solution is a sum of functions of
+$\tau-\sigma$ and $\tau+\sigma$. For a nonwinding closed coordinate,
+$X(\tau,\sigma+2\pi)=X(\tau,\sigma)$. A useful normalization is
+\begin{equation}\label{FI-I-1-eq-closed-modes}
+\begin{split}
+ X^\mu={}&x^\mu+\alpha'p^\mu\tau
+ +i\sqrt{\frac{\alpha'}{2}}\sum_{n\ne0}\frac1n
+ \left(\alpha_n^\mu e^{-in(\tau-\sigma)}
+ +\widetilde\alpha_n^\mu e^{-in(\tau+\sigma)}\right),\\
+ \alpha_0^\mu={}&\widetilde\alpha_0^\mu
+ =\sqrt{\frac{\alpha'}2}\,p^\mu.
+\end{split}
+\end{equation}
+The untilded family travels with $\tau-\sigma$, and the tilded family
+with $\tau+\sigma$. Each chiral zero mode contributes half of the total
+$\alpha'p\tau$ drift. This assignment will fix the two factors of four
+in the closed mass shell.
+
+To derive the zero-mode split, write a linear chiral solution as
+$X_R=A_R(\tau-\sigma)$ and $X_L=A_L(\tau+\sigma)$.
+The nonwinding periodicity requires their $\sigma$ slopes to cancel,
+so $A_R=A_L$ when the same target momentum is carried by both.
+The total momentum integral below fixes $A_R+A_L=\alpha'p$, hence
+\begin{equation}\label{FI-I-1-eq-chiral-zero-split}
+ X_{R,0}=\frac{\alpha'p}{2}(\tau-\sigma),\qquad
+ X_{L,0}=\frac{\alpha'p}{2}(\tau+\sigma),\qquad
+ X_{R,0}+X_{L,0}=\alpha'p\tau.
+\end{equation}
+This simple cancellation fails when a compact target coordinate admits
+winding. Chapter~3 will restore the distinct chiral zero-mode slopes
+in that case.
+
+For an open string, the $X$ variation has boundary contribution
+\begin{equation}\label{FI-I-1-eq-boundary-variation}
+ \delta S_{\partial\Sigma}=-T\int d\tau\,
+ [X'\cdot\delta X]_{\sigma=0}^{\sigma=\pi}.
+\end{equation}
+It vanishes when an endpoint is free in a direction and $X'=0$
+(Neumann, N), or when that endpoint has fixed position and $\delta X=0$
+(Dirichlet, D). For NN data the cosine eigenfunctions have zero endpoint
+slope. The zero mode and oscillators are
+\begin{equation}\label{FI-I-1-eq-open-NN}
+ X^\mu_{\rm NN}=x^\mu+2\alpha'p^\mu\tau
+ +i\sqrt{2\alpha'}\sum_{n\ne0}\frac{\alpha_n^\mu}{n}
+ e^{-in\tau}\cos(n\sigma),\qquad
+ \alpha_0^\mu=\sqrt{2\alpha'}\,p^\mu.
+\end{equation}
+Figure~\ref{FI-I-1-fig-endpoints} compares the $n=2$ NN shape with
+the $n=3$ fixed-endpoint shape on the same interval. The latter direction
+may have unequal fixed values $y_0$ and $y_\pi$. A compatible expansion is
+\begin{equation}\label{FI-I-1-eq-open-DD}
+ X_{\rm DD}=y_0+\frac{\Delta y}{\pi}\sigma
+ -\sqrt{2\alpha'}\sum_{n\ne0}\frac{\alpha_n}{n}
+ e^{-in\tau}\sin(n\sigma),\qquad \Delta y=y_\pi-y_0.
+\end{equation}
+The DD oscillator has a real overall coefficient. With
+$\alpha_n^\dagger=\alpha_{-n}$, replacing $n$ by $-n$ in the adjoint
+of each term gives the same sum. Inserting the NN factor $i$ instead
+would make the $n, -n$ sine pair anti-Hermitian. Fixed endpoints also
+remove the translational DD momentum zero mode; the linear slope remains.
+
+The elementary modes make the endpoint rule visible without taking it on
+faith. For an NN wave $u_n=\cos(n\sigma)\cos(n\tau)$, the wave operator
+annihilates $u_n$ and
+\begin{equation}\label{FI-I-1-eq-NN-mode-check}
+ u_n'= -n\sin(n\sigma)\cos(n\tau),
+ \qquad u_n'(\tau,0)=u_n'(\tau,\pi)=0
+ \quad(n\in\mathbb Z_{>0}).
+\end{equation}
+For $n=2$, the two endpoints move together at $\tau=0$ while the
+midpoint moves oppositely. A DD fluctuation
+$v_n=\sin(n\sigma)\cos(n\tau)$ instead obeys
+\begin{equation}\label{FI-I-1-eq-DD-mode-check}
+ v_n(\tau,0)=v_n(\tau,\pi)=0,
+ \qquad (\partial_\tau^2-\partial_\sigma^2)v_n=0.
+\end{equation}
+At $n=3$ it has two interior nodes, while its endpoints stay fixed on
+the sloped line $y_0+\Delta y\,\sigma/\pi$. A closed left mode at
+$n=2$ and a right mode at $n=3$ both return to their initial value
+under $\sigma\mapsto\sigma+2\pi$. Their independent frequencies show
+why periodicity by itself does not impose level matching; the
+closed-string zero-mode constraints will do that.
+
+\begin{figure}[H]\centering
+\input{chapter-II.1/figures/endpoints.tex}
+\caption{On the shared interval $0\leq\sigma\leq\pi$, a Neumann
+$\cos(2\sigma)$ mode has zero endpoint slope, while a Dirichlet
+$\sin(3\sigma)$ mode has zero endpoint displacement. The DD panel
+plots the total $X=y_{\rm cl}+\text{fluctuation}$ on one vertical axis;
+the dashed classical profile and red profile meet at $y_0$ and $y_\pi$.
+Vertical amplitudes are schematic.}\label{FI-I-1-fig-endpoints}
+\end{figure}
+
+Why are the two drifts different? The momentum density is
+$P^\mu=T\dot X^\mu$. The nonzero periodic closed modes and open NN
+cosine modes integrate to zero on their respective intervals. Thus,
+for closed coordinates and open NN directions respectively,
+\begin{equation}\label{FI-I-1-eq-momentum-integrals}
+ p^\mu_{\rm closed}=\int_0^{2\pi}\!d\sigma\,P^\mu
+ =\frac{2\pi\alpha'p^\mu}{2\pi\alpha'}=p^\mu,
+ \qquad
+ p^\mu_{\rm open,NN}=\int_0^\pi\!d\sigma\,P^\mu
+ =\frac{\pi(2\alpha'p^\mu)}{2\pi\alpha'}=p^\mu.
+\end{equation}
+There is no conserved DD translation zero mode: fixed endpoints break
+translation in that direction and can exchange momentum with the string.
+This does not make the instantaneous integral of DD momentum density
+zero. For $X_{\rm DD}=y_{\rm cl}+\sin\sigma\cos\tau$,
+$\int_0^\pi d\sigma\,P_{\rm DD}=-\sin\tau/(\pi\alpha')$;
+its endpoint displacement is still zero. Its rate of change equals the
+net endpoint force $T[X'_{\rm DD}]_0^\pi=-\cos\tau/(\pi\alpha')$.
+The canonical brackets for
+the periodic and NN sectors reflect their interval choices. The periodic
+delta function has constant and nonzero coefficients $1/(2\pi)$,
+whereas the NN cosine resolution has constant $1/\pi$ and positive-mode
+coefficients $2/\pi$,
+\begin{equation}\label{FI-I-1-eq-deltas}
+ \delta_{2\pi}(\sigma-\sigma')=\frac1{2\pi}
+ \sum_{n\in\mathbb Z}e^{in(\sigma-\sigma')},\qquad
+ \delta_{\rm NN}(\sigma,\sigma')=\frac1\pi+
+ \frac2\pi\sum_{n\geq1}\cos(n\sigma)\cos(n\sigma').
+\end{equation}
+This Fourier comparison tests the normalizations once the oscillator
+algebra is specified; it is not a proof of that algebra. Chapter~III.1
+will interpret NN directions as motion along a D-brane and DD directions
+as transverse positions. Chapter~3 will replace the closed nonwinding
+zero mode when a target direction is compact.
+
+\section{Oscillator algebra and stress modes}
+\label{FI-I-1-virasoro}
+
+Quantization asks how the waves become a level count. Equal-time
+canonical brackets for an NN coordinate are
+\begin{equation}\label{FI-I-1-eq-canonical}
+ [X^\mu(\tau,\sigma),P_\nu(\tau,\sigma')]
+ =i\delta^\mu{}_{\nu}\delta_{\rm NN}(\sigma,\sigma'),
+ \qquad P_\nu=T\dot X_\nu.
+\end{equation}
+Substituting the normalized expansion and comparing cosine coefficients
+gives $[x^\mu,p_\nu]=i\delta^\mu{}_{\nu}$ and
+\begin{equation}\label{FI-I-1-eq-oscillator-brackets}
+ [\alpha_m^\mu,\alpha_n^\nu]
+ =m\eta^{\mu\nu}\delta_{m+n,0}.
+\end{equation}
+For a closed string the two families separately obey this relation and
+commute with each other. The minus sign of $\eta^{00}$ creates
+negative-norm states in the unconstrained covariant Fock space. This
+is why the constraints cannot be replaced by the instruction to keep
+all embedding oscillators as particles.
+For $n>0$, $\alpha_n^\mu$ annihilates the momentum vacuum
+$|0;p\rangle$, while $\alpha_{-n}^\mu$ creates a covariant excitation;
+the tilded closed family follows the same convention. Normal ordering
+moves these annihilators to the right. The vacuum is an algebraic
+starting point, not yet a physical state.
+
+For example, a positive-frequency NN term has coordinate coefficient
+$i\sqrt{2\alpha'}\alpha_n/n$. Its momentum-density coefficient is
+$\alpha_n/(\pi\sqrt{2\alpha'})$. Pairing it with the
+$-n$ term in the commutator produces the coefficient
+\begin{equation}\label{FI-I-1-eq-Fourier-bracket-check}
+ \frac{2i}{\pi}\sum_{n>0}\cos(n\sigma)\cos(n\sigma')
+ +\frac{i}{\pi}
+ =i\delta_{\rm NN}(\sigma,\sigma').
+\end{equation}
+The displayed equality uses $[\alpha_n,\alpha_{-n}]=n$ and the
+zero-mode bracket. It checks the coefficient of the oscillator
+expansion against the endpoint delta resolution; without the
+$\sqrt{2\alpha'}$ factor the canonical normalization would fail.
+
+Consider the open string. Its chiral derivative can be expressed using
+the same oscillators, and the Fourier coefficients of the quadratic
+stress tensor define unshifted, normally ordered modes. Indeed,
+the cosine and sine derivatives of \eqref{FI-I-1-eq-open-NN}
+combine into one exponential,
+\begin{equation}\label{FI-I-1-eq-stress-Fourier-step}
+ \partial_-X=\frac{\dot X-X'}2
+ =\sqrt{\frac{\alpha'}2}\sum_{n\in\mathbb Z}
+ \alpha_n e^{-in(\tau-\sigma)},\qquad
+ T_{--}=\frac1{4\pi}\sum_{m,n\in\mathbb Z}
+ \alpha_{m-n}\cdot\alpha_n e^{-im(\tau-\sigma)}.
+\end{equation}
+The coefficient follows from $T=1/(2\pi\alpha')$. With the
+stress-mode normalization $2\pi T_{--}=\sum_mL_m e^{-im(\tau-\sigma)}$,
+the quadratic sum becomes
+\begin{equation}\label{FI-I-1-eq-Virasoro}
+ L_m=\frac12\sum_{n\in\mathbb Z}
+ :\alpha_{m-n}\cdot\alpha_n:.
+\end{equation}
+In particular, separate the $n=0$ term from positive and negative
+oscillators, moving annihilators to the right,
+\begin{equation}\label{FI-I-1-eq-L0}
+ L_0=\frac12\alpha_0^2+N_{\rm cov},\qquad
+ N_{\rm cov}=\sum_{n>0}\alpha_{-n}\cdot\alpha_n.
+\end{equation}
+The closed string has independent $L_m$ and $\widetilde L_m$.
+For the covariant free-boson modes, the sourced unshifted Virasoro
+relation is
+\begin{equation}\label{FI-I-1-eq-Virasoro-algebra}
+ [L_m,L_n]=(m-n)L_{m+n}
+ +\frac{D}{12}(m^3-m)\delta_{m+n,0}.
+\end{equation}
+The tilded closed copy obeys the same relation and commutes with the
+untilded copy. Physical covariant states obey $L_n|\mathrm{phys}\rangle=0$
+for $n>0$ and $(L_0-a)|\mathrm{phys}\rangle=0$; closed states obey
+both sets of conditions, including $(\widetilde L_0-a)|\mathrm{phys}\rangle=0$.
+We identify physical states differing by a physical null state.
+The positive-mode conditions avoid imposing all Virasoro modes as
+strong operator equations in the presence of the central term. The
+intercept is a physical-state condition, not a shift in the definition
+of the $L_m$ above.
+
+The same quadratic definition specifies how a stress mode changes an
+oscillator. Commuting the two factors in $L_m$ with $\alpha_n$ gives two
+equal contributions, each supported where its mode index sums to $-n$.
+After the factor $1/2$ removes their duplication,
+\begin{equation}\label{FI-I-1-eq-L-alpha}
+ [L_m,\alpha_n^\mu]=-n\alpha_{m+n}^\mu,
+ \qquad [L_0,\alpha_{-n}^\mu]=n\alpha_{-n}^\mu\quad(n>0).
+\end{equation}
+Thus one creation operator of frequency two raises $L_0$ by two,
+whereas two frequency-one operators also raise it by two. This
+operator relation explains the level partitions below rather than
+merely assigning their weights by name.
+
+The zero modes obtained from the momentum integrals make the distinct
+kinetic terms immediate,
+\begin{equation}\label{FI-I-1-eq-zero-terms}
+ \frac12\alpha_{0,\rm open}^2=\alpha'p^2,
+ \qquad \frac12\alpha_{0,\rm closed}^2
+ =\frac12\widetilde\alpha_{0,\rm closed}^2
+ =\frac{\alpha'p^2}{4}.
+\end{equation}
+This is the first place the open/closed factor of four enters. A
+cylinder vacuum-energy shift belongs to a different choice of stress
+modes and cannot silently replace the plane-mode definition above.
+
+At open level one, let $p^\mu$ be nonzero target momentum and
+$\epsilon_\mu$ a polarization vector. The state
+$|\epsilon;p\rangle=\epsilon_\mu\alpha_{-1}^\mu|0;p\rangle$
+has $L_1|\epsilon;p\rangle=
+(\alpha_0\cdot\epsilon)|0;p\rangle$
+by \eqref{FI-I-1-eq-L-alpha}. Since
+$\alpha_0=\sqrt{2\alpha'}p$, the positive-mode condition gives
+$p\cdot\epsilon=0$. At the critical intercept $a=1$, the zero-mode
+condition makes $p^2=0$. The state
+$L_{-1}|0;p\rangle=\alpha_0\cdot\alpha_{-1}|0;p\rangle$
+is then physical and null. Indeed $L_1L_{-1}|0;p\rangle
+=2L_0|0;p\rangle=0$ at $p^2=0$; higher positive modes also
+annihilate this level-one state. Thus
+$\epsilon^\mu\sim\epsilon^\mu+c p^\mu$
+for a scalar gauge parameter $c$. This sourced level-one quotient
+explains the massless vector; it is not an all-level no-ghost proof.
+
+The free-scalar central term illustrates what normal ordering contributes.
+In \eqref{FI-I-1-eq-Virasoro-algebra} with $n=-m$ and $m>0$,
+$[L_m,L_{-m}]=2mL_0+D(m^3-m)/12$. The c-number comes from the
+double contraction of the two quadratic modes, a finite sum of $D$
+identical coordinate contributions,
+\begin{equation}\label{FI-I-1-eq-central-sum}
+ \frac D2\sum_{k=1}^{m-1}k(m-k)
+ =\frac D2\left[m\frac{m(m-1)}2
+ -\frac{m(m-1)(2m-1)}6\right]
+ =\frac D{12}(m^3-m).
+\end{equation}
+Here the identities for $\sum k$ and $\sum k^2$ prove the finite
+arithmetic step; the operator derivation and its ghost counterpart
+belong to Chapter~2. The covariant $N_{\rm cov}$ includes target
+indices with indefinite metric. Only after solving the constraints
+will $N$ count $D-2$ transverse families.
+
+Within that physical free-oscillator premise, level counting is an
+elementary partition problem. Each transverse color can occupy any
+positive frequency $n$ any nonnegative number $r_n$ of times, adding
+$nr_n$ to the level. For $q$ colors,
+\begin{equation}\label{FI-I-1-eq-partition-product}
+ \sum_{N\geq0}d_N(q)z^N
+ =\prod_{n\geq1}\left(\sum_{r\geq0}z^{nr}\right)^q
+ =\prod_{n\geq1}(1-z^n)^{-q}.
+\end{equation}
+Figure~\ref{FI-I-1-fig-partitions} displays the two ways to make
+level two and the three ways to make level three before color choices.
+At level two, two frequency-one quanta have $q(q+1)/2$ symmetric
+color assignments, and one frequency-two quantum has $q$,
+\begin{equation}\label{FI-I-1-eq-level-two-count}
+ d_2(q)=\binom{q+1}{2}+q=\frac{q(q+3)}2.
+\end{equation}
+At level three the partitions $1+1+1$, $2+1$ and $3$ give
+\begin{equation}\label{FI-I-1-eq-level-three-count}
+ d_3(q)=\binom{q+2}{3}+q^2+q.
+\end{equation}
+For $q=3$ these formulas yield $d_2=9$ and $d_3=22$.
+Truncation of the product at frequency $N$ is exact for $d_N$ because
+higher frequencies cannot enter. No no-ghost theorem follows from
+this combinatorial statement.
+
+\begin{figure}[H]\centering
+\input{chapter-II.1/figures/partitions.tex}
+\caption{Occupation partitions of levels two and three. A box labeled
+$n$ contributes frequency $n$; each box also carries one of $q$
+transverse colors. Repeated frequency-one boxes are bosonic symmetric
+occupations.}\label{FI-I-1-fig-partitions}\end{figure}
+
+\section{Transverse states, intercept and criticality}
+\label{FI-I-1-critical}
+
+Which of the covariant oscillators are physical? On a patch with
+$p^+\ne0$, choose light-cone coordinates $X^\pm=(X^0\pm X^{D-1})/\sqrt2$
+and fix $X^+$ proportional to $\tau$. The constraints
+$(\partial_\pm X)^2=0$ then determine each $\partial_\pm X^-$ in
+terms of the transverse coordinates,
+\begin{equation}\label{FI-I-1-eq-light-cone-constraint}
+ -2\partial_\pm X^+\partial_\pm X^-
+ +\partial_\pm X^i\partial_\pm X^i=0,
+ \qquad
+ \partial_\pm X^-=
+ \frac{\partial_\pm X^i\partial_\pm X^i}
+ {2\partial_\pm X^+},\quad i=1,\ldots,D-2.
+\end{equation}
+The two longitudinal coordinates do not provide independent oscillator
+families. For an open string the resulting transverse number operator is
+\begin{equation}\label{FI-I-1-eq-transverse-N}
+ N=\sum_{n>0}\alpha_{-n}^i\alpha_n^i,
+ \qquad q=D-2.
+\end{equation}
+For a closed string we call the tilded $\tau+\sigma$ level $N_L$ and
+the untilded $\tau-\sigma$ level $N_R$.
+
+Each transverse boson has a formal zero-point contribution
+$\tfrac12\sum_{n\geq1}n$. It is a divergent sum, so assign a regulated
+value through the analytic continuation $\zeta(-1)=-1/12$. The result
+for one chiral sector is
+\begin{equation}\label{FI-I-1-eq-intercept}
+ E_0\stackrel{\rm reg}{=}\frac{D-2}{2}\zeta(-1)
+ =-\frac{D-2}{24},\qquad a=\frac{D-2}{24}.
+\end{equation}
+The equality with the regulated value is not an ordinary summation of
+$1+2+3+\cdots$, nor does this calculation establish the critical
+dimension. Figure~\ref{FI-I-1-fig-consistency} distinguishes the
+intercept calculation from two quantum consistency questions.
+
+\begin{figure}[H]\centering
+\input{chapter-II.1/figures/consistency.tex}
+\caption{The upper branch combines the regulated transverse zero-point
+energy with the sourced light-cone Lorentz-commutator test for $D\geq4$.
+The lower branch independently tests Weyl consistency using $D$ embedding
+bosons and $bc$ ghosts. Both select $D=26$; at that dimension the
+regulated sum gives $a=1$. The arrows are not operator proofs.}
+\label{FI-I-1-fig-consistency}\end{figure}
+
+In the light-cone calculation, the sourced commutator
+$[M^{i-},M^{j-}]$ contains an antisymmetric transverse oscillator
+bilinear multiplied, mode by mode, by
+\begin{equation}\label{FI-I-1-eq-Lorentz-coefficient}
+ C_n=\left(\frac{D-2}{24}-1\right)n
+ +\frac{a-(D-2)/24}{n}.
+\end{equation}
+When $D\geq4$, there are at least two distinct transverse indices,
+so the antisymmetric operator sector is nontrivial. Its independent
+mode coefficients must vanish. Writing $A=(D-2)/24-1$ and
+$B=a-(D-2)/24$, the conditions $C_2=C_5=0$ give $4A+B=0$ and
+$25A+B=0$. Subtracting yields $21A=0$ and then $B=0$, hence
+\begin{equation}\label{FI-I-1-eq-Lorentz-solution}
+ \frac{D-2}{24}-1=0,
+ \qquad a-\frac{D-2}{24}=0,
+ \qquad (D,a)=(26,1).
+\end{equation}
+The full quantum commutator is a cited result, not derived by this
+two-mode comparison. At $D=3$ there is only one transverse index, so
+the antisymmetric $i,j$ operator vanishes identically. That logical
+exception does not turn a three-dimensional light-cone Nambu--Goto
+construction into the standard anomaly-free Polyakov theory.
+
+The comparison only has force when the antisymmetric operator it
+multiplies exists. The number of index pairs is $\binom{D-2}{2}$,
+equal to zero at $D=3$ and positive at $D\geq4$.
+
+The conformal-gauge route instead counts central charge for $D$ free
+flat embedding bosons and the reparametrization $bc$ ghosts. For that
+specific matter and ghost content, the sourced ghost calculation gives
+$c_{bc}=-26$ per chiral sector, hence
+\begin{equation}\label{FI-I-1-eq-central-charge}
+ c_X=D,\qquad c_{bc}=-26,\qquad c_{\rm total}=D-26.
+\end{equation}
+Cancellation selects $D=26$ for the standard flat Polyakov quantization.
+For a comparison, at $D=27$ the regulated free-oscillator formula gives
+$a=25/24$, while $c_{\rm total}=1$. An unstretched formal open level-one
+mass formula would give $\alpha'M^2=1-25/24=-1/24$; it is not a
+consistent critical flat spectrum. The two routes test different
+quantum requirements, and neither follows merely from the regulated
+sum. Chapter~2 derives the CFT ingredients of the second route;
+Chapter~4 changes the matter content and therefore the criticality
+calculation.
+
+\section{Mass shells and the first spacetime states}
+\label{FI-I-1-spectrum}
+
+The zero-mode coefficients in Section~\ref{FI-I-1-virasoro} now turn a
+transverse level into a spacetime mass. Define $M^2=-p^2$ for conserved
+flat target momentum. In the all-NN open sector, after the constraints
+are solved, the physical zero-mode equation becomes
+\begin{equation}\label{FI-I-1-eq-open-mass}
+ \alpha'p^2+N-a=0,
+ \qquad \alpha'M^2=N-a.
+\end{equation}
+For a nonwinding closed string there is one equation in each chiral
+sector,
+\begin{equation}\label{FI-I-1-eq-closed-shells}
+ \frac{\alpha'p^2}{4}+N_L-a=0,
+ \qquad \frac{\alpha'p^2}{4}+N_R-a=0.
+\end{equation}
+Subtracting them gives level matching, and solving either one gives
+\begin{equation}\label{FI-I-1-eq-closed-mass}
+ N_L=N_R,\qquad
+ \alpha'M^2=4(N_L-a)=4(N_R-a).
+\end{equation}
+There is one intercept per chiral equation. Writing $N_L+N_R-2a$
+in one of them would double-count the shift. These are physical
+equations after constraint solving, not new definitions of the
+covariant $L_0$.
+
+At $D=26$, $a=1$. For an unstretched open string, $N=0$ has
+$M^2=-1/\alpha'$, while $N=1$ has $M^2=0$. In a space-filling NN
+sector and at nonzero null momentum, the level-one oscillator carries
+the 24 transverse polarizations of a massless vector. On a D$p$-brane,
+the same excitations split into worldvolume vector components and
+transverse scalar components. For a nonwinding closed string,
+$(N_L,N_R)=(0,0)$ has $M^2=-4/\alpha'$, and $(1,1)$ is massless.
+Figure~\ref{FI-I-1-fig-masses} keeps the two mass scales separate.
+
+\begin{figure}[H]\centering
+\input{chapter-II.1/figures/masses.tex}
+\caption{Critical flat, unstretched open NN and nonwinding closed mass
+levels on separate $\alpha'M^2$ axes. Only matched closed pairs appear.
+The dotted open displacement illustrates a DD stretching contribution
+for parallel matching-brane boundary conditions; it is not another
+oscillator level.}\label{FI-I-1-fig-masses}\end{figure}
+
+At nonzero null momentum, the closed $(1,1)$ states are products of
+left and right transverse vectors. Their $24^2=576$ components split
+under $SO(24)$ into symmetric traceless, antisymmetric and trace parts,
+\begin{equation}\label{FI-I-1-eq-tensor-count}
+ 24\otimes24=
+ \left(\frac{24\cdot25}{2}-1\right)
+ \oplus\frac{24\cdot23}{2}\oplus1
+ =299\oplus276\oplus1.
+\end{equation}
+They are the linearized graviton, antisymmetric tensor and dilaton
+sectors. This free-state classification does not compute their
+interactions or establish stability of the tachyonic vacuum.
+
+Fixed DD endpoints add a separate classical energy. For parallel
+branes with matching NN/DD assignments and no ND directions, set
+$X_{\rm cl}=y_0+\Delta y\,\sigma/\pi$ in one spatial DD direction.
+The static contribution to the open worldsheet Hamiltonian is
+\begin{equation}\label{FI-I-1-eq-stretch-H}
+ H_{\rm stretch}=
+ \frac1{4\pi\alpha'}\int_0^\pi d\sigma
+ \left(\frac{\Delta y}{\pi}\right)^2
+ =\frac{(\Delta y)^2}{4\pi^2\alpha'}.
+\end{equation}
+Dividing the zero-mode condition by $\alpha'$ yields the mass of the
+conserved brane momentum,
+\begin{equation}\label{FI-I-1-eq-stretch-mass}
+ M^2=\frac{N-a}{\alpha'}
+ +\left(\frac{\Delta y}{2\pi\alpha'}\right)^2.
+\end{equation}
+The independent classical check is $E=T|\Delta y|=|\Delta y|/(2\pi\alpha')$;
+its square matches the added term. Thus an open-string ground state
+stretched far enough need not retain the unstretched tachyonic mass.
+For $N=0$ and $a=1$, the threshold $M^2=0$ is
+\begin{equation}\label{FI-I-1-eq-stretch-threshold}
+ -\frac1{\alpha'}+
+ \frac{(\Delta y)^2}{4\pi^2\alpha'^2}=0
+ \quad\Longleftrightarrow\quad
+ |\Delta y|=2\pi\sqrt{\alpha'}.
+\end{equation}
+This threshold uses the same flat parallel-brane assumptions as the
+mass formula. It is not a statement about the dynamics of brane
+separation or the stability of the entire bosonic background.
+
+For a numerical example keep lengths fixed and set $\alpha'=2$,
+$y_0=-\pi$, $y_\pi=3\pi$, $N=3$ and $D=26$. The DD slope is
+$\Delta y/\pi=4$ and $\Delta y=4\pi$. The oscillator contribution
+is $(3-1)/2=1$, while the stretching contribution is
+$(4\pi/(4\pi))^2=1$, so $M^2=2$. If we had set $\alpha'=1$
+prematurely, the denominator error would have been harder to see.
+
+For a closed example at $\alpha'=2$, the candidate $(N_L,N_R)=(2,1)$
+fails level matching. The matched $(2,2)$ state has
+$M^2=4(2-1)/2=2$. Each 24-color chiral side has
+$d_2(24)=24\cdot27/2=324$ states, so the product has
+$324^2=104976$ oscillator states before further spacetime
+interpretation. Counting only one side or squaring a level-one count
+would answer a different question. Toroidal momentum and winding in
+Chapter~3 alter these zero-mode and matching equations; Chapter~III.1
+uses the stretched formula as a distance-to-mass dictionary.
+
+\section{What this model supplies and where its proof stops}
+\label{FI-I-1-boundary}
+
+The bosonic string gives a controlled route from worldsheet action to
+free-state masses, but the tachyonic ground states show that flat
+bosonic perturbation theory is not a stable vacuum model. It also has
+no spacetime fermions. The lesson for later constructions is more
+specific than an inventory of states. Boundary conditions determine
+available zero modes, residual constraints remove unphysical
+polarizations, and the remaining oscillator levels determine masses.
+
+The cited no-ghost comparison between covariant and light-cone physical
+states requires the critical flat theory, nonzero target momentum, a
+light-cone patch with $p^+\ne0$, and the appropriate physical
+ghost-number or relative-cohomology sector. The theorem itself is not
+proved here. In the level-one example above, $p$ is target momentum,
+$\epsilon$ is polarization and $c$ parametrizes its null-state
+equivalence. At $p=0$, $p\cdot\epsilon=0$ and
+$\epsilon\sim\epsilon+cp$ lose both a constraint and a gauge direction.
+That exceptional sector cannot be counted using the nonzero-momentum
+polarization argument. The full BRST construction and ghost OPE belong
+to Chapter~2.
+
+The three-dimensional exception is likewise a boundary on an inference.
+The antisymmetric light-cone Lorentz commutator cannot force a
+coefficient to vanish when only one transverse index exists. Known
+three-dimensional light-cone Nambu--Goto strings illustrate that point.
+The standard Weyl test for $D$ embedding bosons and $bc$ ghosts still
+has $c_{\rm total}=D-26$; the two premises must not be conflated.
+Compactification, Wilson lines, a background $B$ field and superstring
+matter are outside the flat noncompact model used for the equations
+above.
+
+\section{Exercises}
+\label{FI-I-1-exercises}
+
+For Exercises 1--5, submit an $\texttt{answer}$ object with the fields
+specified in the companion question file. Rational numbers may be exact
+fractions. The written explanations are part of the exercise even when
+only the numerical fields receive automatic grading. Exercises 1--5
+reproduce parameters worked above; a correct submitted number alone
+does not test transfer to a new configuration.
+
+\begin{enumerate}
+\item In a mostly-plus three-component target, let
+$\dot X=(2,1,0)$, $X'=(0,2,1)$ and $T=2$. Compute
+$T_{\tau\tau}$, $T_{\tau\sigma}$, $T_{\sigma\sigma}$ and
+$\eta^{ab}T_{ab}$ using the variational tensor in
+\eqref{FI-I-1-eq-metric-variation}. Explain why vanishing trace
+does not impose the physical constraints.
+\item For parallel matching-brane NN/DD data with no ND direction,
+take $y(0)=-\pi$, $y(\pi)=3\pi$, $\alpha'=2$, $D=26$ and $N=3$.
+Find the slope in $y_{\rm cl}=y(0)+s\sigma$ and the full open
+$M^2$ of the conserved brane momentum. Keep endpoint separation fixed
+in length units. As an ungraded transfer variation, repeat the mass
+calculation at $\alpha'=1$ with the same endpoints and level.
+\item With three transverse colors, derive the numbers of open Fock
+states at levels two and three by listing oscillator partitions and
+their color multiplicities. Submit $d_2$ and $d_3$. As an ungraded
+variation, find $d_2$ for four transverse colors.
+\item As formal flat free-field algebra, set $D=27$, $\alpha'=1$ and
+$N=1$. Compute $a$, $c_{\rm total}$ and the formal open NN $M^2$.
+Explain why these numbers are not a consistent critical flat spectrum.
+\item At $D=26$ and $\alpha'=2$, decide whether nonwinding closed
+levels $(N_L,N_R)=(2,1)$ are allowed. Then find the mass squared and
+the two-sector oscillator degeneracy at $(2,2)$.
+\item Explain in writing how the light-cone Lorentz and conformal-gauge
+Weyl tests select the critical flat bosonic model. Include the
+$D\geq4$ restriction of the antisymmetric Lorentz test, the $D=3$
+exception, the role of the regulated intercept, and the place of
+BRST cohomology and the no-ghost theorem. Identify the cited source
+sections supporting the quantum statements. This answer requires
+human reading.
+\end{enumerate}
+
+\section{Take-home message}
+\label{FI-I-1-takehome}
+
+\begin{keybox}{Take-home message}
+The auxiliary worldsheet metric makes the embedding equations linear
+while preserving the area action on its positive nondegenerate classical
+branch. Its constraints remove longitudinal oscillators. Open and closed
+zero modes differ because their $\sigma$ intervals differ; that difference
+produces $\alpha'M^2=N-a$ and $\alpha'M^2=4(N_L-a)=4(N_R-a)$.
+At critical flat bosonic content, $D=26$ and $a=1$, the first massless
+open and closed sectors carry vector and tensor states. Their tachyonic
+ground states and the separate quantum consistency theorems limit what
+this free-spectrum calculation establishes.
+\end{keybox}
+
+\section*{Status and sources}
+\addcontentsline{toc}{section}{Status and sources}
+\markboth{Status and sources}{Status and sources}
+
+\noindent\textbf{Sections 1--2.} The action uses a flat, mostly-plus target metric, the displayed string tension, and the stated local coordinates and positive branch. The classical area action,
+auxiliary metric equation and positive-branch reduction are \ec{WS}
+statements from \textcite[physical PDF pp.~25--26, eqs.~(1.22)--(1.25)]{FI_I_01_Tong2009}
+and \textcite[physical PDF pp.~48--49, eqs.~(2.2.1)--(2.2.3)]{FI_I_01_Polchinski1994}.
+Classical elimination and the displayed non-diagonal patch are
+\ec{MATH} on the stated nondegenerate positive branch. Quantum
+equivalence is not claimed.
+
+\noindent\textbf{Section 3.} Gauge equations and stress constraints
+are scoped classical \ec{WS} statements following
+\textcite[physical PDF pp.~29--31, eqs.~(1.27), (1.31)--(1.34)]{FI_I_01_Tong2009}.
+The stress-component fixture and trace comparison are \ec{MATH}.
+Our variational $T_{ab}$ includes $T$; Tong's eq.~(1.32) divides by
+that factor. Residual global maps depend on the surface.
+
+\noindent\textbf{Section 4.} Closed periodic and open NN/DD mode profiles
+are \ec{WS} under their stated boundary conditions, following
+\textcite[physical PDF pp.~32--34 and 57--60, eqs.~(1.35)--(1.41)
+and (3.1)--(3.5)]{FI_I_01_Tong2009}. The unequal fixed-DD profile is on
+\textcite[physical PDF p.~66, Sec.~3.3, displays before (3.7)]{FI_I_01_Tong2009}.
+The interval normalization, real DD sine Hermiticity, restricted
+closed/NN momentum integrals and Fourier coefficients are \ec{MATH}
+within those sourced modes. DD endpoint forces permit a nonzero
+instantaneous integrated momentum density without a conserved DD zero mode.
+The brane interpretation used later is \ec{GEO-E} for the standard
+parallel-brane setting.
+
+\noindent\textbf{Section 5.} The oscillator algebra, vacuum convention,
+unshifted Virasoro relation and physical-mode conditions are sourced
+\ec{WS} statements from \textcite[physical PDF pp.~36--38,
+eqs.~(2.2)--(2.7), and p.~102, unnumbered Virasoro relation]{FI_I_01_Tong2009}.
+The level-one transversality and physical-null quotient follow
+\textcite[physical PDF pp.~52--53, eqs.~(2.3.10)--(2.3.13)]{FI_I_01_Polchinski1994}
+at nonzero null momentum and $a=1$; they are \ec{WS} in this scope.
+The finite central-term sum is \ec{MATH} conditional on the sourced
+free-boson operator contraction, whose central-charge coefficient is
+\ec{ANOM}. Colored partitions are \ec{MATH} conditional on the physical
+transverse Fock premise. These finite steps do not prove the full
+Virasoro representation or no-ghost theorem. The unshifted modes and
+separate physical intercept use the normalizations defined above.
+
+\noindent\textbf{Section 6.} Light-cone reduction and the regulated
+intercept are \ec{WS} inputs from
+\textcite[physical PDF pp.~42--47, eqs.~(2.17)--(2.26)]{FI_I_01_Tong2009}.
+The full Lorentz commutator is a sourced \ec{WS} result from
+\textcite[physical PDF pp.~53--55, Sec.~2.4]{FI_I_01_Tong2009}; the
+$D\geq4$ coefficient comparison is \ec{MATH} conditional on that
+operator result. The $D=3$ exception is described in
+\textcite[version 2, physical PDF p.~2, Introduction]{FI_I_01_MezincescuTownsend2011}.
+The conformal-gauge ghost coefficient $c_{bc}=-26$ and matter
+coefficient $c_X=D$ are sourced \ec{ANOM} inputs following
+\textcite[physical PDF pp.~123--124, Secs.~5.2--5.3]{FI_I_01_Tong2009}
+and \textcite[physical PDF p.~58, eq.~(2.4.17)]{FI_I_01_Polchinski1994}.
+The vanishing-Weyl-anomaly criterion for this field content is a
+sourced \ec{ANOM} statement. The full quantum closure and ghost OPE
+are not local derivations; $D=27$ is formal algebra only.
+
+\noindent\textbf{Sections 7--8.} The free open/closed mass shells,
+nonzero-momentum vector/tensor interpretation and matched-level
+conditions are scoped \ec{WS} claims following
+\textcite[physical PDF pp.~47--52 and 60--62]{FI_I_01_Tong2009} and
+\textcite[physical PDF pp.~52--54]{FI_I_01_Polchinski1994}.
+The unequal-DD mass shift and threshold specifically follow
+\textcite[physical PDF p.~66, Sec.~3.3, displays before (3.7)]{FI_I_01_Tong2009}
+for parallel matching NN/DD endpoints. Mass-shell substitution, the
+stretch integral and $SO(24)$ counts are \ec{MATH} in that sourced scope.
+The BRST construction is a sourced \ec{WS} input, and the
+nonzero-momentum no-ghost comparison is a cited \ec{MATH} theorem from
+\textcite[physical PDF pp.~61--65, eqs.~(2.5.9)--(2.5.27)]{FI_I_01_Polchinski1994};
+the theorem is not proved here. The physical sector, nonzero $p^+$
+patch and exceptional zero-momentum limitation are stated above.
+No compactification or superstring claim is admitted by these sections.
+
+\printbibliography[heading=subbibliography]

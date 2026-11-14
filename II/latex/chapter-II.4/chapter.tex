@@ -1,0 +1,734 @@
+\chapter{RNS superstrings, GSO projection, type IIA/IIB spectra}
+\label{FI-I-4-chapter}
+
+\section{A fermion on the string}
+\label{FI-I-4-opening}
+
+The bosonic string of Chapter~1 has transverse oscillations but no
+spacetime fermions. Its open-string ground state is also tachyonic. Adding
+a fermion to the two-dimensional worldsheet changes both features: its
+boundary condition determines whether a target-space spinor can appear,
+and its vacuum energy shifts the first physical level. We will follow
+one open string from boundary signs to its first vector and spinor, then
+tensor two chiral copies to obtain the massless type-II fields. The
+resulting Ramond--Ramond fields supply the potentials to which the branes
+of Chapter~III.1 couple.
+
+The setting is the flat critical RNS string in ten-dimensional mostly-plus
+Minkowski space. We use the open strip $0\leq\sigma\leq\pi$, with time
+$\tau$, and the same $\alpha'$ and oscillator mass normalization as
+Chapter~1. A light-cone count uses eight transverse bosons and eight
+transverse real fermions. This physical-state reduction is an input of the
+critical RNS theory; counting these oscillators does not establish the
+full no-ghost theorem. The Ramond spinor argument below always has a
+\emph{nonzero} null momentum.
+
+By the end of the chapter the reader can derive NS and R mode sets and
+vacuum energies, implement the specified first-level GSO selection,
+translate a covariant Dirac condition into a transverse chirality, count
+the massless IIA and IIB sectors, and map RR form degree to electric
+source dimension. Chapter~5 will combine chiral sectors differently;
+Chapter~8 and Chapter~III.1 use the bulk fields and brane couplings obtained
+here.
+
+\section{Boundary signs make two fermion sectors}
+\label{FI-I-4-boundary}
+
+How can a field living on a strip know whether its ground state is a
+spinor? Introduce the real worldsheet fermions $\psi_+^\mu$ and
+$\psi_-^\mu$. Their free equations propagate in opposite worldsheet
+directions, while the boundary term in the first-order action requires
+the two to agree up to a sign at an endpoint. Choose the sign at
+$\sigma=0$ to be plus; its simultaneous reversal at both ends is a
+field redefinition. The remaining relative sign $\eta=\pm1$ is physical:
+\begin{equation}\label{FI-I-4-eq-endpoints}
+ \psi_+^\mu(\tau,0)=\psi_-^\mu(\tau,0),\qquad
+ \psi_+^\mu(\tau,\pi)=\eta\,\psi_-^\mu(\tau,\pi).
+\end{equation}
+The flat RNS matter action contains a first-order fermion kinetic term.
+Suppressing an overall normalization that does not affect the mode lattice,
+its structure is
+\begin{equation}\label{FI-I-4-eq-fermion-action}
+ S_F\propto\int d\tau\,d\sigma\,
+ \bigl(i\psi_-\cdot\partial_+\psi_-+i\psi_+\cdot\partial_-\psi_+\bigr),
+ \qquad\partial_\pm=\partial_\tau\pm\partial_\sigma.
+\end{equation}
+The equations $\partial_+\psi_-=0$ and $\partial_-\psi_+=0$ give
+$\psi_-^\mu(\tau,\sigma)=f^\mu(\tau-\sigma)$ and
+$\psi_+^\mu(\tau,\sigma)=g^\mu(\tau+\sigma)$. At $\sigma=0$,
+$f^\mu(t)=g^\mu(t)$; at $\sigma=\pi$,
+$g^\mu(t+\pi)=\eta f^\mu(t-\pi)$. Substituting the first relation
+into the second, with $u=t-\pi$, gives $g^\mu(u+2\pi)=\eta g^\mu(u)$.
+Thus the two endpoint conditions determine the monodromy of one chiral
+wave, rather than imposing periodicity on either strip field separately.
+
+To display the reflection, let $s$ run from $0$ to $2\pi$ at fixed
+$\tau$, and set $u=\tau+s$. Define the doubled wave by
+$\Psi^\mu(\tau+s)=\psi_+^\mu(\tau,s)$ for $0\leq s\leq\pi$ and
+$\Psi^\mu(\tau+s)=\eta\psi_-^\mu(\tau,2\pi-s)$ for
+$\pi\leq s\leq2\pi$. The two branches agree at $s=\pi$ by the
+second endpoint condition. At $s=2\pi$ the first endpoint condition
+gives $\Psi^\mu(u+2\pi)=\eta\Psi^\mu(u)$, or
+\begin{equation}\label{FI-I-4-eq-monodromy}
+ \Psi^\mu(u+2\pi)=\eta\,\Psi^\mu(u),
+ \qquad \eta=+1\ (\mathrm R),\quad \eta=-1\ (\mathrm{NS}).
+\end{equation}
+The Ramond sector is periodic on the \emph{doubled open strip}; the
+Neveu--Schwarz sector is antiperiodic there. Closed strings instead have
+independent left and right spin-structure choices. Figure~\ref{FI-I-4-fig-doubling}
+shows the reflected segment and its endpoint identifications.
+
+\begin{figure}[H]\centering
+\input{chapter-II.4/figures/doubling.tex}
+\caption{The open strip has time $\tau$ upward and $\sigma$ to the right.
+The signs at $0$ and $\pi$ identify the two chiral fermions. Reflection
+across the endpoints gives one doubled coordinate $s\in[0,2\pi]$;
+$\eta=+1$ closes the fermion periodically (R), whereas $\eta=-1$
+reverses it (NS). This is a worldsheet boundary statement, not a claim
+about every closed-string sector.}\label{FI-I-4-fig-doubling}
+\end{figure}
+
+A Fourier wave in the chiral argument $u=\tau+s$ transported around the doubled interval acquires
+$e^{-2\pi i r}=\eta$. Thus periodic and antiperiodic boundary data give
+different mode lattices:
+\begin{equation}\label{FI-I-4-eq-modes}
+ \Psi^\mu(u)=\sum_r\psi_r^\mu e^{-iru},\qquad
+ r\in\mathbb Z\ (\mathrm R),\qquad
+ r\in\mathbb Z+\tfrac12\ (\mathrm{NS}).
+\end{equation}
+With the standard free-field normalization the modes obey
+\begin{equation}\label{FI-I-4-eq-anticomm}
+ \{\psi_r^\mu,\psi_s^\nu\}=\eta^{\mu\nu}\delta_{r+s,0},
+ \qquad
+ \{\psi_0^\mu,\psi_0^\nu\}=\eta^{\mu\nu}\quad(\mathrm R).
+\end{equation}
+The NS set begins at $|r|=1/2$, so its vacuum has no fermionic zero-mode
+degeneracy. The R set includes $r=0$. Identifying
+$\psi_0^\mu=\Gamma^\mu/\sqrt2$ turns its zero-mode algebra into
+$\{\Gamma^\mu,\Gamma^\nu\}=2\eta^{\mu\nu}$, the ten-dimensional
+Clifford algebra. A target spinor is therefore already present before
+one excites a positive-energy oscillator. For a concrete comparison, the
+first NS creation modes are $\psi_{-1/2}^i$, each raising the transverse
+level by $1/2$, whereas the first nonzero R creation modes
+$\psi_{-1}^i$ raise it by $1$. The R zero modes change the ground-state
+spin index without changing its level.
+
+For $r>0$, the vacuum condition is $\psi_r^i\lvert0\rangle=0$.
+A negative mode creates a quantum; applying the same component twice
+vanishes because $\{\psi_{-r}^i,\psi_{-r}^i\}=0$ for $r\ne0$.
+The R zero modes instead form a nondegenerate Clifford algebra. In ten
+dimensions its covariant complex Dirac module and chiral halves have
+\begin{equation}\label{FI-I-4-eq-dirac-dimension}
+ \dim S_{10}=2^{10/2}=32,\qquad \dim S_{10}^{\pm}=16.
+\end{equation}
+These numbers precede the massless physical equation. Neither
+sixteen-dimensional chirality space should be identified with the final
+eight polarizations until the null Dirac reduction is performed.
+
+This step connects the chiral free-field language of Chapter~2 to
+target spin. Periodicity by itself gives a Clifford module; the physical
+Dirac condition and GSO choice will reduce it. In particular, reading
+``periodic'' as a guarantee that all 32 covariant spinor components
+propagate would miss both reductions.
+
+\section{Vacuum energies and first massless levels}
+\label{FI-I-4-vacuum}
+
+Which level can be massless after adding eight fermions? The answer must
+use the zero-point contribution of the same transverse modes whose
+excitations we count. Let $E_0$ be that regularized oscillator energy and
+define the intercept $a=-E_0$ in the unstretched open-string equation
+\begin{equation}\label{FI-I-4-eq-open-mass}
+ \alpha'M^2=N-a=N+E_0.
+\end{equation}
+This definition fixes the sign. A negative NS vacuum energy means a
+positive intercept, even if a source uses a different shorthand for its
+normal-ordering constant. We use zeta regularization of the oscillator
+sums, not a claim that their unregulated sums converge.
+
+For one transverse boson the ground energy is one half of the positive
+integer frequency sum. For one real NS fermion, anticommutation reverses
+the zero-point sign and its frequencies are positive half-integers. The
+Hurwitz values $\zeta(-1)=-1/12$ and
+$\zeta(-1,1/2)=1/24$ give
+\begin{equation}\label{FI-I-4-eq-pair-energy}
+ E_B=\frac12\sum_{n=1}^{\infty}n\ \widehat{=}\ -\frac1{24},\qquad
+ E_{F,\mathrm{NS}}=-\frac12\sum_{r=1/2,3/2,\ldots}r
+ \ \widehat{=}\ -\frac1{48}.
+\end{equation}
+The hat marks regulated equality. In the R sector the positive fermionic
+frequencies are integers; the zero modes contribute no frequency. Hence
+\begin{equation}\label{FI-I-4-eq-r-energy}
+ E_{F,\mathrm R}=-\frac12\sum_{n=1}^{\infty}n
+ \ \widehat{=}\ +\frac1{24},\qquad
+ E_{B+F,\mathrm{NS}}=-\frac1{16},\quad
+ E_{B+F,\mathrm R}=0.
+\end{equation}
+The cancellation in the R pair is mode by mode after the compatible
+regularization; it is not obtained by inserting the bosonic-string
+intercept from Chapter~1.
+
+The half-integer sum can be recovered from the Hurwitz relation
+$\zeta(s,1/2)=(2^s-1)\zeta(s)$. At $s=-1$ it yields
+\begin{equation}\label{FI-I-4-eq-half-sum}
+ \zeta(-1,1/2)=\left(\frac12-1\right)\left(-\frac1{12}\right)
+ =\frac1{24},\qquad E_{F,\mathrm{NS}}=-\frac12\zeta(-1,1/2).
+\end{equation}
+This is analytic continuation of the oscillator sum. Rearranging an
+ordinary divergent series would not establish it. The NS and R results
+differ because their positive mode lattices differ, while their
+fermionic zero-point sign is the same.
+
+There are $D-2$ physical pairs in this light-cone count. Multiplication
+by eight in the critical $D=10$ theory gives
+\begin{equation}\label{FI-I-4-eq-intercepts}
+ E_{0,\mathrm{NS}}=-\frac{8}{16}=-\frac12,
+ \quad a_{\mathrm{NS}}=+\frac12;\qquad
+ E_{0,\mathrm R}=0,\quad a_{\mathrm R}=0.
+\end{equation}
+Thus the bare NS ground state has $\alpha'M^2=-1/2$ and the first
+$\psi^i_{-1/2}$ state has $N=1/2$ and $M^2=0$. The R ground state has
+$N=0$ and is also massless. It is still subject to its Dirac condition.
+Figure~\ref{FI-I-4-fig-levels} keeps levels and masses distinct so that
+discarding a state cannot be mistaken for shifting its mass.
+
+\begin{figure}[H]\centering
+\input{chapter-II.4/figures/levels.tex}
+\caption{First open-string levels at ten-dimensional criticality.
+The NS bare vacuum has $N=0$ and $\alpha'M^2=-1/2$; the one-fermion
+state has $N=1/2$ and $M^2=0$. The R ground state has $N=M^2=0$.
+Crossing out the NS vacuum depicts the stated GSO parity choice, not a
+change of its intercept. For nonzero null $p$, $\not p$ is a nonzero
+rank-16 operator and $\not p\,u=0$ leaves a 16-state kernel. The R GSO
+arrow then selects one chirality from that kernel.}\label{FI-I-4-fig-levels}
+\end{figure}
+
+As a check that the number $-1/2$ has a physical origin, repeat the
+calculation with four transverse pairs. The same sums give
+\begin{equation}\label{FI-I-4-eq-four-pairs}
+ E_{0,\mathrm{NS}}(4)=4\left(-\frac1{24}-\frac1{48}\right)
+ =-\frac14,\quad a_{\mathrm{NS}}(4)=\frac14,
+ \qquad E_{0,\mathrm R}(4)=0.
+\end{equation}
+At that pair count, the first half-integer excitation would have
+$\alpha'M^2=1/2-1/4=1/4$, not zero. This arithmetic is a diagnostic of
+the ten-dimensional balance; it does not define a consistent critical
+four-pair RNS theory. Exercise~\ref{FI-I-4-ex-E1} repeats the actual
+critical calculation with submitted values. The massless NS vector and
+R spinor can now be compared only after specifying which states survive
+the projection.
+
+The critical dimension has an independent worldsheet diagnostic. A
+free boson contributes chiral central charge one, and a real Majorana
+fermion contributes one half. The reparametrization and superconformal
+ghosts contribute $-26$ and $+11$. Thus
+\begin{equation}\label{FI-I-4-eq-central-charge}
+ c_{\rm tot}=D+\frac D2-26+11=\frac32(D-10).
+\end{equation}
+At $D=10$ this anomaly vanishes. This connects the eight-pair light-cone
+calculation to Chapter~2's conformal central-charge count. It does not prove
+all physical-state and modular properties. The four-pair arithmetic
+example also changes this anomaly and so is not a second critical model.
+
+\section{GSO selection and the physical Ramond spinor}
+\label{FI-I-4-gso}
+
+How do we retain the first NS vector without retaining its tachyonic
+vacuum? Assign the NS bare vacuum $(-1)^F=-1$ and let every fermionic
+creation oscillator flip that sign. Projecting onto $(-1)^F=+1$ gives
+\begin{equation}\label{FI-I-4-eq-ns-parity}
+ (-1)^F\lvert0\rangle_{\mathrm{NS}}=-\lvert0\rangle_{\mathrm{NS}},
+ \qquad
+ (-1)^F\psi_{-1/2}^i\lvert0\rangle_{\mathrm{NS}}
+ =+\psi_{-1/2}^i\lvert0\rangle_{\mathrm{NS}}.
+\end{equation}
+Two fermionic creation operators restore the odd sign. The first retained
+NS level therefore has eight transverse vector polarizations,
+$8_v$. The higher spectrum needs its own physical constraints; the
+first-level parity test is only a local part of the GSO construction.
+
+The R ground state begins with a 32-component covariant Dirac module.
+Its physical zero-mode condition is a massless Dirac equation. The
+index placement matters: with mostly-plus metric choose the native
+\emph{contravariant} nonzero null ray
+\begin{equation}\label{FI-I-4-eq-native-ray}
+ \begin{aligned}
+ p^\mu&=(E,-E,0,\ldots,0),\quad E\ne0,\\
+ p_\mu&=(-E,-E,0,\ldots,0),\\
+ \not p&=p_\mu\Gamma^\mu=-E(\Gamma^0+\Gamma^1).
+ \end{aligned}
+\end{equation}
+Multiplication by $\Gamma^0$ converts the kernel equation into an
+eigenvalue equation. Since $(\Gamma^0)^2=-1$ and
+$(\Gamma^1)^2=+1$,
+\begin{equation}\label{FI-I-4-eq-projector}
+ \not p\lvert u\rangle=0
+ \ \Longleftrightarrow\
+ (1-\Gamma^0\Gamma^1)\lvert u\rangle=0,
+ \qquad
+ P_{\rm phys}=\frac{1+\Gamma^0\Gamma^1}{2}.
+\end{equation}
+The involution $\Gamma^0\Gamma^1$ has equally large positive and
+negative eigenspaces, so this nonzero-momentum kernel is 16-dimensional.
+At $p=0$ the Dirac operator vanishes and its kernel is 32-dimensional;
+the above rank argument must not be reused there. This is a state-count
+at generic massless momentum, not a statement about a zero-momentum
+gauge or collective mode.
+
+One can verify the rank without choosing explicit gamma matrices.
+The Clifford algebra gives $(\Gamma^0\Gamma^1)^2=1$, and conjugation
+by $\Gamma^0$ changes the sign of $\Gamma^0\Gamma^1$, so its trace
+vanishes. Therefore
+\begin{equation}\label{FI-I-4-eq-projector-rank}
+ P_{\rm phys}^2=P_{\rm phys},\qquad
+ \operatorname{tr}P_{\rm phys}=\frac12\operatorname{tr}1=16.
+\end{equation}
+This confirms the physical kernel dimension for $E\ne0$. At $E=0$
+the operator $\not p$ vanishes, and the displayed projector is no longer
+equivalent to the Dirac equation.
+
+To relate the sixteen states to ten-dimensional chirality, order the
+transverse planes as $(2,3),(4,5),(6,7),(8,9)$ and define their spin
+weights by
+\begin{equation}\label{FI-I-4-eq-spin-weights}
+ 2S_i=-i\Gamma^{2i}\Gamma^{2i+1}\quad(i=1,2,3,4),
+ \qquad 2S_i=\pm1,
+ \qquad W=\prod_{i=1}^{4}(2S_i).
+\end{equation}
+Using the ten-dimensional ordered Clifford product, rather than just
+the names $8_s$ and $8_c$, yields
+\begin{equation}\label{FI-I-4-eq-chirality-bridge}
+ \Gamma_{11}=\Gamma^0\Gamma^1\cdots\Gamma^9
+ =(\Gamma^0\Gamma^1)W,
+ \qquad \Gamma_{11}\big|_{P_{\rm phys}}=W.
+\end{equation}
+There are $\binom40+\binom42+\binom44=8$ weight assignments with an
+even number of minus signs, $W=+1$, and
+$\binom41+\binom43=8$ with $W=-1$. In this local naming they are
+$8_s$ and $8_c$. On our selected ray the even-minus $8_s$ has positive
+ten-dimensional chirality. A Ramond GSO chirality choice retains one of
+these eight-dimensional physical spaces. The usual positive choice
+therefore pairs with the eight NS vector states at this massless level.
+
+For example, $(+,+,+,+)$, $(-,-,+,+)$ and $(-,-,-,-)$ all have $W=+1$,
+whereas $(-,+,+,+)$ has $W=-1$. Flipping one chosen sign pairs every
+even-minus assignment with an odd-minus assignment. In the native frame
+the physical sequence of dimensions is
+\begin{equation}\label{FI-I-4-eq-r-sequence}
+ 32\xrightarrow{\not p\,u=0,\ E\ne0}16=8_s\oplus8_c
+ \xrightarrow{\Gamma_{11}=+1}8_s.
+\end{equation}
+The first arrow imposes the massless physical-state equation; the second
+chooses one chirality. This order exposes the connection between
+transverse weights and ten-dimensional chirality.
+
+The opposite null ray provides a useful sign control. For
+$p^\mu=(E,E,0,\ldots)$ one has
+$p_\mu=(-E,E,0,\ldots)$ and
+$\not p=E(-\Gamma^0+\Gamma^1)$, which selects
+$\Gamma^0\Gamma^1=-1$. A source using this ray may instead write
+$\Gamma_0\Gamma_1=+1$: indeed
+$\Gamma_0=-\Gamma^0$ and $\Gamma_1=\Gamma^1$.
+Then $\Gamma_{11}=-W$ on that ray. The label $8_s$ alone cannot
+determine ten-dimensional chirality until the ray, index placement and
+ordered planes are fixed. It also cannot determine the sign of an RR
+Hodge constraint.
+
+The two rays give a compact sign control:
+\begin{equation}\label{FI-I-4-eq-ray-compare}
+ \begin{array}{c|c|c}
+ p^\mu&\Gamma^0\Gamma^1\text{ on }\ker\not p
+       &\Gamma_{11}\text{ on }\ker\not p\\ \hline
+ (E,-E,0,\ldots)&+1&W\\
+ (E,E,0,\ldots)&-1&-W
+ \end{array}\qquad(E\ne0).
+\end{equation}
+An apparent mismatch between spinor tables can therefore arise just
+from transferring an upper-index gamma product across opposite rays.
+The momentum must first be lowered with the metric.
+
+Exercise~\ref{FI-I-4-ex-E2} tests the projection using actual state
+counts. Removing the tachyon while keeping both R chiralities would
+leave sixteen R polarizations against eight NS polarizations at the
+first massless level; it would not give the stated vector--spinor
+matching. Conversely, obtaining $8+8$ does not prove the all-level
+spacetime supercharge construction, modular invariance or a no-ghost
+theorem. Those are physical inputs of the critical RNS/GSO theory, not
+consequences of these finite calculations. The spinor selected on each
+side now determines which closed type-II spectrum we obtain.
+
+\section{Tensoring the two sides into type IIA and IIB}
+\label{FI-I-4-typeii}
+
+What changes when two copies of the massless open-sector building
+blocks form a closed string? A closed state has independent left and
+right movers, subject to their own physical conditions and level
+matching. At the first massless level the allowed choices are NS--NS,
+R--R, NS--R and R--NS. We write $8_v$ for an NS vector and one
+eight-dimensional chiral spinor for each R side. Their tensor-product
+dimensions are $8\times8=64$ in every sector. The two Ramond
+ten-dimensional chiralities are opposite for IIA and equal for IIB;
+the common positive-Majorana--Weyl choice in IIB is our orientation
+convention, not a consequence of an unlabeled $SO(8)$ character.
+
+At the massless level each chiral side contributes zero to its own
+physical oscillator mass. In the notation of the open building blocks,
+this statement is level matching of the two zero contributions:
+\begin{equation}\label{FI-I-4-eq-chiral-massless}
+ N_L-a_L=N_R-a_R=0,
+ \qquad (N-a)_{\mathrm{NS}}=\tfrac12-\tfrac12=0,
+ \quad (N-a)_{\mathrm R}=0-0=0.
+\end{equation}
+The equation compares levels only; the closed-string mass normalization
+is not the open formula $\alpha'M^2=N-a$. It shows concretely why a
+mixed NS--R state can be level matched despite different ground energies.
+
+The NS--NS product is shared. The tensor of two vectors splits into a
+trace, an antisymmetric tensor and a symmetric traceless tensor:
+\begin{equation}\label{FI-I-4-eq-nsns}
+ 8_v\otimes8_v=1\oplus28\oplus35_v,
+ \qquad 1+\binom82+\left[\frac{8\cdot9}{2}-1\right]=64.
+\end{equation}
+These are the dilaton, two-form $B_2$ and graviton polarizations.
+The number 35 is a transverse, on-shell count, not the number of
+components of an unconstrained ten-dimensional symmetric tensor.
+For example, $8\cdot9/2=36$ counts symmetric transverse matrices and
+subtracting the one trace leaves 35. This is the exact reason the three
+familiar bulk fields fit in one 64-state sector.
+
+The Ramond tensor product depends on chirality. The sourced
+spinor-to-form correspondence gives the transverse decompositions
+\begin{equation}\label{FI-I-4-eq-rr-decomp}
+ \mathrm{IIA}:\quad8_s\otimes8_c=8_v\oplus56_v,
+ \qquad
+ \mathrm{IIB}:\quad8_s\otimes8_s=1\oplus28\oplus35_+.
+\end{equation}
+For IIA, the independent $C_1$ and $C_3$ potentials have
+$\binom81=8$ and $\binom83=56$ physical polarizations. For IIB,
+$C_0$ gives one, $C_2$ gives $\binom82=28$, and the constrained
+$C_4$ sector gives half of $\binom84=70$, namely 35. The half-count
+arises from self-duality of the associated five-form \emph{field
+strength}. A ten-dimensional four-form potential itself is not being
+equated to its Hodge dual. Figure~\ref{FI-I-4-fig-sectors} displays the
+four-sector count without silently adding an independent copy
+of a dual potential.
+
+The representation dimensions and the spacetime field identification
+play distinct roles. Opposite transverse spinor chiralities give the
+$8+56$ decomposition; equal chiralities give $1+28+35$ after the
+middle-form constraint. These products fix the on-shell sizes. The
+sourced RR bispinor dictionary identifies the pieces with ten-dimensional
+strengths and potentials. The finite $SO(8)$ tensor product alone does
+not establish the nonlinear field equations of those potentials.
+
+\begin{figure}[H]\centering
+\input{chapter-II.4/figures/sectors.tex}
+\caption{Massless closed-string sectors. Each box has 64 on-shell
+polarizations. The NS--NS and mixed-sector totals are common; the RR box
+distinguishes opposite IIA and equal IIB ten-dimensional R chiralities.
+The $35_+$ in IIB records the five-form field-strength constraint, not
+a self-duality equation for $C_4$.}\label{FI-I-4-fig-sectors}
+\end{figure}
+
+The mixed sectors contain a transverse vector-spinor $\psi_i$ with
+$i=2,\ldots,9$. Write $S_s,S_c$ for the two transverse spinor spaces.
+Gamma contraction is the map $T:S_s\otimes8_v\to S_c$ given by
+$T(\psi)=\Gamma^i\psi_i$, and likewise with $s$ and $c$ exchanged.
+It flips chirality since each transverse $\Gamma^i$ anticommutes with
+the transverse chirality operator. For any $\chi$ of the target
+chirality, $\psi_i=\Gamma_i\chi/8$ is a right inverse, because the
+transverse Clifford relation gives
+\begin{equation}\label{FI-I-4-eq-gamma-right-inverse}
+ T\left(\left\{\frac{\Gamma_i\chi}{8}\right\}\right)
+ =\frac18\sum_{i=2}^{9}\Gamma^i\Gamma_i\chi=\chi.
+\end{equation}
+Hence the trace has rank eight and its gamma-traceless kernel has
+dimension $64-8=56$:
+\begin{equation}\label{FI-I-4-eq-mixed-reduction}
+ 8_v\otimes8_s=8_c\oplus56_s,
+ \qquad 8_v\otimes8_c=8_s\oplus56_c.
+\end{equation}
+The trace image supplies the spin-$1/2$ polarizations; the
+gamma-traceless $56_s$ or $56_c$ supplies gravitino polarizations.
+With the left R factor named $8_s$ as above, IIB uses $8_s$ on the
+right too: NS--R and R--NS each give $8_c\oplus56_s$.
+IIA uses $8_c$ on the right: NS--R gives $8_s\oplus56_c$ while
+R--NS gives $8_c\oplus56_s$. Thus their dimensions agree although the
+two IIA gravitinos have opposite chiralities and the IIB pair have
+the same chirality. This remains an on-shell transverse
+count; it does not replace the covariant gauge and field equations.
+Summing sectors gives
+\begin{equation}\label{FI-I-4-eq-totals}
+ \begin{aligned}
+ N_{\rm bos}&=N_{\rm NSNS}+N_{\rm RR}=64+64=128,\\
+ N_{\rm ferm}&=N_{\rm NSR}+N_{\rm RNS}=64+64=128.
+ \end{aligned}
+\end{equation}
+For a numerical combinatorial check in IIB, the bosonic side is
+$(1+28+35)+(1+28+35)=128$ and the fermionic side is
+$(8+56)+(8+56)=128$. IIA replaces only the second parenthesis by
+$8+56$, leaving the same total. Exercise~\ref{FI-I-4-ex-E3}
+asks for the component counts, including the constrained 35.
+
+These are linearized on-shell massless spectra of the flat critical
+theories. They explain which fields Chapter~8 and Chapter~III.1 can use; they
+do not derive nonlinear supergravity interactions from the first
+oscillator level. In particular, one must not apply the open-string
+mass equation of the previous section separately to each closed
+chiral sector: closed-string normalization and level matching are
+independent inputs. The RR form degrees next turn the spectrum into a
+brane coupling dictionary.
+
+\section{RR potentials and electric brane dimensions}
+\label{FI-I-4-rr}
+
+Which bulk field can an electrically charged $D p$-brane source? The
+Ramond spin fields form a bispinor. The physical RR identification
+decomposes that bispinor into differential-form \emph{field strengths}:
+even ranks in IIA and odd ranks in IIB. This identification is a sourced
+physical premise, rather than a theorem obtained solely from the
+$SO(8)$ dimensions. Write $C_q$ for a $q$-form potential and, at the
+free linearized level, $F_{q+1}=dC_q$. Taking one derivative reverses
+the parity of the potential rank relative to the strength rank:
+\begin{equation}\label{FI-I-4-eq-rank-parity}
+ \begin{array}{c|c|c}
+ &\deg F&\deg C=\deg F-1\\ \hline
+ \mathrm{IIA}&2,4,6,8&1,3,5,7\\
+ \mathrm{IIB}&1,3,5,7,9&0,2,4,6,8
+ \end{array}
+\end{equation}
+The full lists are democratic descriptions. The independent local
+massless degrees can be represented by $C_1,C_3$ in IIA and by
+$C_0,C_2$ together with a $C_4$ whose five-form strength obeys its
+constraint in IIB. Magnetic dual partners in the remaining entries
+describe the same on-shell quanta.
+
+The rank relation can be read in both directions. An IIA strength of
+rank four comes from $C_3$ and couples electrically to a $D2$.
+Its dual strength has rank six and can be represented by $C_5$,
+which couples electrically to a $D4$. The two potentials are
+presentations of the same free field:
+\begin{equation}\label{FI-I-4-eq-dual-rank}
+ F_{q+1}=dC_q,\qquad *F_{q+1}\sim F_{9-q}=dC_{8-q},
+ \qquad q\longleftrightarrow8-q.
+\end{equation}
+The symbol $\sim$ leaves action-dependent normalization and signs
+unstated; the oscillator count does not prove a duality equation.
+The equality of complementary ranks explains the braces in
+Figure~\ref{FI-I-4-fig-ladder}.
+
+An electric source fills a $(p+1)$-dimensional worldvolume $W_{p+1}$.
+The minimal rank-matching coupling has the form
+\begin{equation}\label{FI-I-4-eq-electric-coupling}
+ S_{\rm electric}\supset\mu_p\int_{W_{p+1}}C_{p+1},
+ \qquad q=p+1,\qquad p=q-1.
+\end{equation}
+The integral requires the potential degree to equal the worldvolume
+dimension. It does not determine $\mu_p$, its minimal quantum, or the
+existence of a consistent brane boundary state by dimensional
+degree matching alone. For $q=0$, $p=-1$ names the Euclidean $D(-1)$
+instanton coupling to the scalar $C_0$; it is not a negative-dimensional
+Lorentzian worldvolume. The mapping and its dual identifications are
+laid out in Figure~\ref{FI-I-4-fig-ladder}.
+
+\begin{figure}[htbp]\centering
+\input{chapter-II.4/figures/ladder.tex}
+\caption{The massless RR rank sequence. Each line reads
+$C_q\longrightarrow F_{q+1}\longrightarrow D(q-1)$, where the last
+entry is the electric source dimension. Braces connect Hodge-dual
+descriptions $q$ and $8-q$; they do not indicate extra propagating
+polarizations. The IIB $C_4$ line is constrained by
+$*\widetilde F_5=\widetilde F_5$. The displayed rank sequence excludes the
+separate massive-IIA $D8$ and top-form $D9$ extensions.}
+\label{FI-I-4-fig-ladder}
+\end{figure}
+
+Take IIB as a worked example. $C_0,C_2,C_4$ lead to
+$F_1,F_3,F_5$ and to $D(-1),D1,D3$ electric couplings. Their
+independent transverse counts are $1,28,35$, summing to 64. The
+democratic $C_6$ and $C_8$ supply magnetic dual descriptions of the
+$C_2$ and $C_0$ data, often phrased as $D5$ and $D7$ electric
+couplings to those dual potentials. In IIA, $C_1,C_3$ produce
+$F_2,F_4$ and $D0,D2$, with $8+56=64$ states; $C_5,C_7$ describe
+their $D4,D6$ dual couplings. Exercise~\ref{FI-I-4-ex-E4} asks the
+reader to reconstruct the full IIA rank list rather than memorize the
+names.
+
+The degree counts can be checked without adding particles. A free
+$q$-form potential in ten dimensions has $\binom8q$ transverse
+polarizations at its propagating massless level. In a dual pair,
+$\binom8q=\binom8{8-q}$, so counting both would double the same data.
+
+The identity follows by choosing occupied or complementary unoccupied
+directions among eight transverse directions. In IIA it gives
+\begin{equation}\label{FI-I-4-eq-iia-dual-count}
+ \binom81=\binom87=8,\qquad
+ \binom83=\binom85=56,\qquad 8+56=64.
+\end{equation}
+The $C_7$ description repeats the $C_1$ eight and $C_5$ repeats the
+$C_3$ fifty-six. Counting all four democratic entries independently
+would incorrectly give 128 RR bosonic states before even adding the
+NS--NS sector.
+The middle IIB case has $q=4$: $\binom84=70$, and the self-dual
+five-form halves it to 35. On oriented transverse $\mathbb R^8$,
+the Hodge star pairs each four-index subset with its complementary
+subset. Its plus and minus eigenspaces therefore have equal dimension:
+\begin{equation}\label{FI-I-4-eq-middle-split}
+ \Lambda^4(\mathbb R^8)=\Lambda^4_+\oplus\Lambda^4_-,
+ \qquad 70=35+35.
+\end{equation}
+The two halves are transverse polarization spaces. The selected half
+is fixed by the ten-dimensional strength constraint together with the
+spacetime orientation, not by a free choice to delete half the
+components of $C_4$.
+Write $H_3=dB_2$ and the bare RR strengths $F_3=dC_2$ and
+$F_5=dC_4$. These are the strengths used in the free linearized count.
+In the interacting IIB convention it is
+the modified strength $\widetilde F_5$, rather than the bare $F_5$,
+that obeys $*\widetilde F_5=\widetilde F_5$, with
+\begin{equation}\label{FI-I-4-eq-five-form}
+ \widetilde F_5=F_5-\frac12 C_2\wedge H_3
+                   +\frac12 B_2\wedge F_3.
+\end{equation}
+The free-field counting uses its linearization. The sign of the
+interacting Hodge equation is part of the spacetime convention; it is
+not inferred from calling a transverse spinor $8_s$.
+
+This rank map is the prerequisite for a later dynamical question: why
+the relevant boundary conditions and worldvolume fields produce D-branes.
+That construction belongs to Chapter~III.1. The massless rank sequence here
+also does not infer the Romans mass and $D8$ of massive IIA, or a
+$D9$/top-form extension in IIB. Their existence requires additional
+premises beyond propagating massless RR states. Similarly, the sourced
+RR coupling establishes the type of charge, while charge normalization
+and quantization require more than the rank map.
+
+\section{Exercises}
+\label{FI-I-4-exercises}
+
+The reader companion grades the exact submitted fields for Exercises
+1--4 through the chapter's public JSON interface. Show intermediate
+steps in written work; those steps and the interpretation in Exercise~5
+need reading beyond the numerical result.
+
+\begin{enumerate}
+\item\label{FI-I-4-ex-E1} In the ten-dimensional flat RNS light-cone
+theory, evaluate the regulated boson, NS fermion and R fermion vacuum
+contributions for eight pairs. Submit $D$, $E_{\rm NS}$, $E_{\rm R}$,
+$a_{\rm NS}$ and the first surviving NS level. Explain why the
+unstretched open-string mass equation demands $a=-E_0$.
+
+\item\label{FI-I-4-ex-E2} With an odd NS bare vacuum and positive
+projected parity, determine whether zero, one and two fermion creation
+operators survive. Give the first NS vector count and the Ramond
+physical counts before and after one chirality choice at nonzero null
+momentum. Derive the physical projector for the native contravariant
+ray before interpreting the counts.
+
+\item\label{FI-I-4-ex-E3} Tensor the IIB massless left and right spaces.
+Submit the NS--NS scalar, two-form and traceless-symmetric counts; the
+RR $C_0,C_2$ and constrained $C_4$ counts; the two mixed-sector totals;
+and the final boson and fermion totals. Explain in writing why the
+middle RR contribution is 35 and identify the field to which the
+self-duality equation applies.
+
+\item\label{FI-I-4-ex-E4} Starting from even RR field-strength parity
+in massless IIA, submit the independent potential ranks, the full
+democratic potential ranks, their field-strength ranks and the electric
+$D p$ values in matching order. Explain why listing a dual potential
+does not add another propagating state. Do not add the massive-IIA
+$D8$ extension to this massless list.
+
+\item\label{FI-I-4-ex-E5} A student removes the bare NS tachyon and
+announces that the full type-II theory is supersymmetric and modular
+invariant. State precisely what the first-level calculation establishes.
+Identify the additional physical-state, all-level GSO and spacetime
+charge premises needed for the stronger claim. Give a written argument;
+this question has no numerical score.
+\end{enumerate}
+
+\section{Take-home message}
+\label{FI-I-4-takehome}
+
+\begin{keybox}{Take-home message}
+Open-string endpoint signs give integer Ramond modes or half-integer
+Neveu--Schwarz modes. Eight transverse boson--fermion pairs produce
+$E_{0,\rm NS}=-1/2$ and $E_{0,\rm R}=0$, so the specified GSO choice
+retains the NS massless vector and one physical Ramond eight-spinor.
+At nonzero null momentum, the covariant Dirac equation must be reduced
+before relating $SO(8)$ weights to ten-dimensional chirality. Tensoring
+two chiral copies gives the shared NS--NS sector and distinct IIA/IIB
+RR forms, with 128 bosonic and 128 fermionic on-shell states. A
+$q$-form RR potential couples electrically to a $D(q-1)$ source;
+democratic dual potentials do not double those states. The IIB
+self-duality condition constrains $\widetilde F_5$, not $C_4$.
+\end{keybox}
+
+\section*{Status and sources}
+\addcontentsline{toc}{section}{Status and sources}
+\markboth{Status and sources}{Status and sources}
+
+\noindent\textbf{Section 1.} The critical RNS physical-state and
+light-cone eight-pair frame is sourced \ec{WS} from
+\textcite[physical PDF pp.~85--87, Sec.~5.1]{FI_I_04_Johnson2000Dbranes}
+and \textcite[physical PDF p.~66, eqs.~(2.6.2)--(2.6.6)]{FI_I_04_Polchinski1994WhatIsString}.
+The target metric is mostly plus and the Clifford convention is the one stated above;
+the chiral plane/cylinder naming uses the II.2 convention.
+
+\noindent\textbf{Section 2.} Endpoint signs, doubling, mode sets and
+zero-mode Clifford algebra are \ec{WS} at the free RNS scope, anchored to
+\textcite[physical PDF pp.~85--86, eqs.~(224)--(227)]{FI_I_04_Johnson2000Dbranes}.
+The Fourier consequence of the sign is \ec{MATH}. The diagram depicts
+the open doubled strip only.
+
+\noindent\textbf{Section 3.} The transverse zero-point sums and
+physical mass formula are \ec{WS} inputs from
+\textcite[physical PDF p.~87, eqs.~(231)--(233)]{FI_I_04_Johnson2000Dbranes}.
+Our explicitly defined $a=-E_0$ gives $a_{\rm NS}=+1/2$ in the
+subtractive equation; the source's nearby prose uses the opposite
+shorthand sign. The zeta values, pair sums and four-pair check are
+\ec{MATH} under that regularization. Criticality and the light-cone
+reduction remain sourced rather than proved by these sums.
+
+\noindent\textbf{Section 4.} The NS vacuum parity, first retained vector,
+Ramond Dirac condition and eight-state chirality selection are sourced
+\ec{WS} from \textcite[physical PDF pp.~88--90, eqs.~(234)--(243)]{FI_I_04_Johnson2000Dbranes}.
+The explicit native-ray covariant contraction, projector and ordered
+weight count are \ec{MATH} under the stated Clifford convention and the local
+conventions. Johnson physical p.~89 uses the opposite contravariant ray
+and lower-index gamma product in eq.~(241); its spinor names cannot be
+transferred without that translation. The all-level GSO, no-ghost,
+modular-consistency and spacetime-charge statements are source-level
+physical premises, not consequences of the finite count. The original
+Gliozzi--Scherk--Olive article was not read or used as a page anchor.
+
+\noindent\textbf{Section 5.} The NS--NS, RR and mixed-sector representation
+identifications are sourced \ec{WS} from
+\textcite[physical PDF pp.~90--93, eqs.~(243)--(250) and Insert~9]{FI_I_04_Johnson2000Dbranes}.
+Binomial dimensions and the $128+128$ sum are \ec{MATH} given those
+identifications. The $C_4$ count uses self-duality of its five-form
+strength, with the displayed Clifford convention; the transverse label alone
+does not set the signed Hodge equation.
+
+\noindent\textbf{Section 6.} RR strength parity and the bispinor reading
+are sourced \ec{WS} from
+\textcite[physical PDF pp.~92--93, eqs.~(248)--(250)]{FI_I_04_Johnson2000Dbranes}.
+Potential parity and electric brane coupling are separately sourced by
+\textcite[physical PDF pp.~2--4, eqs.~(1)--(7), and p.~6, eqs.~(12)--(15)]{FI_I_04_Polchinski1995RRCharge}.
+The $q\mapsto q+1\mapsto q-1$ rank map and binomial comparisons
+are \ec{MATH}. The original RR source leaves potential normalization
+arbitrary at physical p.~6 and discusses a historical normalization
+comparison at physical p.~7; neither the coefficient nor its charge
+quantum follows from this chapter. Massive/top-form extensions and
+nonlinear RR dynamics are outside this massless count. The interacting
+$\widetilde F_5$ sign uses the stated chirality and orientation conventions.
+
+\noindent\textbf{Section 7.} Exercises 1--4 request \ec{MATH} consequences
+of the sourced flat-spectrum and RR-identification premises. The
+submitted fields test finite results; the written steps and Exercise~5
+ask for physical interpretation, without certifying the source premises.
+
+\noindent\textbf{Section 8.} The take-home message summarizes the
+section-scoped \ec{WS} inputs and \ec{MATH} reductions above.
+
+\printbibliography[heading=subbibliography]

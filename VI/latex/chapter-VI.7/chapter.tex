@@ -1,0 +1,1345 @@
+
+\chapter{Tadpoles, anomalies, and quiver consistency}
+\label{ch:V7-consistency}
+
+\section{Why a drawable quiver still needs consistency checks}
+\label{sec:V7-intro}
+
+A brane quiver specifies charged fields and their interactions. Changing the number of
+branes at one node leaves the arrows in place, but changes how many fermions the neighbouring
+gauge factors see. A projection that produces a sensible spectrum at regular ranks can
+therefore produce a gauge anomaly at other ranks. The first task of this chapter is to
+turn the arrows into conditions on those ranks.
+
+There is a second description of the same branes. Their Chan--Paton representation determines
+which twisted Ramond--Ramond fields they source. In sectors localized at the orbifold point,
+the familiar nondegenerate D3-only examples reproduce the full quiver rank equations.
+When nodes are absent, their gauge anomalies supply no equation and the string constraints
+must be analyzed for that configuration. Sectors supported along a
+fixed complex line carry additional information that the four-dimensional cubic anomaly does
+not measure. Finally, abelian gauge bosons can couple to these closed-string fields and become
+massive even when their mixed gauge anomalies vanish.
+
+We take the Chapter~6 spectrum and cubic superpotential as given, in four-dimensional
+$\mathcal{N}{=}1$ notation, allowing enhanced supersymmetry for special embeddings. We derive
+the fermion counts, solve representative rank constraints, and evaluate twisted traces.
+For abelian masses we identify the relevant couplings and state the kinetic assumptions needed
+to turn them into a mass matrix. Compact charge cancellation requires the rest of the
+compactification. Table~\ref{tab:V7-levels} separates these questions.
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{lll}
+\toprule
+consistency notion & gauge-theory side & string side\\
+\midrule
+non-abelian anomaly & $SU(N_i)^3$ cancellation & localized chiral RR tadpoles\\
+$U(1)$ anomaly / mass & anomalous or massive $U(1)$ & Green--Schwarz / St\"uckelberg\\
+global tadpole & compact charge neutrality & orientifolds / flux / flavour\\
+\bottomrule
+\end{tabular}
+\caption{Three levels of consistency. The chapter computes local anomaly coefficients and twisted traces. Abelian masses also
+require the dynamical closed-string modes and their kinetic terms; compact completion requires
+global charge data.}
+\label{tab:V7-levels}
+\end{table}
+
+\begin{keybox}{Take-home message of this chapter}
+A quiver is not consistent merely because it can be drawn. For a directed $\mathbb{C}^3/\Gamma$
+quiver the \emph{antisymmetric} part of the adjacency, $a-a^{\mathsf T}$, controls the
+four-dimensional non-abelian gauge anomaly, while Chan--Paton traces in the twisted sectors
+control the Ramond--Ramond tadpoles. The regular brane passes both basic checks automatically;
+fractional ranks, orientifold projections, or compact embeddings impose real conditions.
+\emph{Anomaly-freedom is necessary, not sufficient, and ``local'' is not ``compact''.}
+\end{keybox}
+
+The chapter is more computational than the slogan suggests, and it helps to say up front which
+quantities we will actually evaluate. Three objects do all of the work. The first is the
+\emph{anomaly vector} $(a-a^{\mathsf T})N$, an integer vector read off the antisymmetric
+adjacency acting on the ranks; it gives the cubic coefficient at occupied nodes with $N_i\geq3$. The second is the family
+of \emph{twisted Chan--Paton traces} $\operatorname{Tr}\gamma_g=\sum_i N_i\chi_i(g)$, one
+complex number per group element, which control the twisted Ramond--Ramond tadpoles. The third
+is the \emph{$U(1)$ coupling matrix} $K_{\lambda,g}$ tying the abelian gauge bosons to the
+twisted axions, which determines masses once the dynamical axions and their kinetic metric are specified. The rest of the chapter is learning
+how these three are related, where they differ, and how to compute each in an example. We
+develop them in turn (\S\ref{sec:V7-anomaly}--\ref{sec:V7-abelian}) and then apply the relevant calculations
+to three groups (\S\ref{sec:V7-dP0worked}--\ref{sec:V7-D27worked}) before
+drawing the local/compact boundary (\S\ref{sec:V7-localvscompact}).
+
+\section[Non-abelian anomalies]{Non-abelian anomalies from the antisymmetric adjacency}
+\label{sec:V7-anomaly}
+
+Recall the field content. To each node $i$ the construction assigns a factor $U(N_i)$, and to
+each arrow $i\to j$ a chiral multiplet $X_{ij}$ transforming as $(\Box_i,\overline{\Box}_j)$,
+a fundamental of $U(N_i)$ and an antifundamental of $U(N_j)$; the number of such arrows is the
+McKay multiplicity $a_{ij}$. The cubic anomaly of a four-dimensional gauge theory is carried by
+the chiral fermions, and only the bifundamentals contribute: the $\mathcal{N}{=}1$ vector
+multiplet's gaugino sits in the adjoint, a real representation, whose cubic anomaly vanishes.
+
+Fix a node $i$ and count the chiral fermions charged under $SU(N_i)$. Each outgoing arrow
+$i\to j$ carries $X_{ij}$, an $N_j$-plet of fundamentals of $SU(N_i)$; there are $a_{ij}$ such
+arrows, contributing $a_{ij}N_j$ fundamentals. Each incoming arrow $j\to i$ carries $X_{ji}$ in
+$(\Box_j,\overline{\Box}_i)$, an $N_j$-plet of \emph{anti}fundamentals of $SU(N_i)$; there are
+$a_{ji}$ of these, contributing $a_{ji}N_j$ antifundamentals. The cubic anomaly index of a
+representation $R$ is $A(R)$ with $A(\Box)=+1$, $A(\overline{\Box})=-1$; collecting the matter
+node by node, the $SU(N_i)^3$ anomaly coefficient is the difference,
+\begin{equation}
+  \mathcal{A}_i \;=\; \sum_j a_{ij}N_j - \sum_j a_{ji}N_j
+  \;=\; \sum_j (a_{ij}-a_{ji})\,N_j
+  \;=\; \bigl[(a-a^{\mathsf T})\,N\bigr]_i.
+  \label{eq:V7-anomaly}
+\end{equation}
+Table~\ref{tab:V7-anomalyfields} is the same count laid out as a count of arrows, the format
+we will reuse. The object that controls the anomaly is therefore the antisymmetric part of the
+adjacency, $a-a^{\mathsf T}$. (We write it out rather than abbreviate it; the letter $B$ is
+reserved for the Neveu--Schwarz two-form.) Its rows acting on the rank vector $N=(N_i)$ give
+the anomaly vector $\mathcal{A}$, and, if every node has $N_i\geq3$, cancellation of all perturbative cubic anomalies is
+equivalent to
+\begin{equation}
+  (a-a^{\mathsf T})\,N \;=\; 0.
+  \label{eq:V7-anomalyfree}
+\end{equation}
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{llcc}
+\toprule
+arrow at node $i$ & representation of $SU(N_i)$ & multiplicity & anomaly sign\\
+\midrule
+$i\to j$ (outgoing) & fundamental $\Box_i$ & $a_{ij}N_j$ & $+$\\
+$j\to i$ (incoming) & antifundamental $\overline{\Box}_i$ & $a_{ji}N_j$ & $-$\\
+\midrule
+\multicolumn{2}{l}{net $SU(N_i)^3$ anomaly $\mathcal{A}_i$} &
+   \multicolumn{2}{l}{$\displaystyle\sum_j (a_{ij}-a_{ji})N_j=\bigl[(a-a^{\mathsf T})N\bigr]_i$}\\
+\bottomrule
+\end{tabular}
+\caption{The $SU(N_i)^3$ anomaly as a count of arrows at node $i$. Outgoing arrows bring
+fundamentals (anomaly $+$), incoming arrows bring antifundamentals (anomaly $-$); each
+arrow's multiplicity is weighted by the rank $N_j$ at its far end. The cubic interpretation
+applies to $N_i\geq3$. The net is the antisymmetric
+adjacency acting on the ranks.}
+\label{tab:V7-anomalyfields}
+\end{table}
+
+Chapter~6 established that the regular brane satisfies \eqref{eq:V7-anomalyfree} identically,
+and the argument is worth recalling in one line because the rest of the chapter leans on it.
+With $d_i=\dim R_i$ the dimension vector, the regular ranks are $N_i=N d_i$, and two
+rank-weighted sums coincide,
+\begin{equation}
+  \sum_j a_{ij}\,d_j \;=\; 3\,d_i \;=\; \sum_j a_{ji}\,d_j,
+  \label{eq:V7-regsum}
+\end{equation}
+the first because tensoring $R_i$ with the three-dimensional $Q$ multiplies its dimension by
+three, the second because the regular representation obeys $Q\otimes\mathbb{C}[\Gamma]=
+\mathbb{C}[\Gamma]^{\oplus 3}$. Subtracting the two halves of \eqref{eq:V7-regsum} gives, at
+the regular ranks,
+\begin{equation}
+  (a-a^{\mathsf T})\,d = 0 ,\qquad \mathcal{A} = N\,(a-a^{\mathsf T})\,d = 0,
+  \label{eq:V7-regfree}
+\end{equation}
+so the regular brane passes the perturbative cubic test for every such $\Gamma$. This is the statement
+Chapter~6 made; here it is the first of the consistency conditions, and the new point is that
+it is a property of the \emph{direction} $d$, not of every direction. Where Chapter~6 stopped
+at the regular ranks, we now ask the general-rank question, and the rank-weighted vector
+$(a-a^{\mathsf T})N$ is the answer.
+
+The interpretation of this vector depends on the rank at the node being tested.
+For $N_i\geq3$ it is the cubic $SU(N_i)$ coefficient in the stated normalization.
+An $SU(2)$ node has no independent cubic invariant. Its separate Witten anomaly tests the
+parity of the number of doublets. In a quiver with only bifundamentals between distinct nodes,
+that count is $\sum_{j\ne i}(a_{ij}+a_{ji})N_j$ modulo two; adjoints do not change it.
+At $N_i=1$ there is only an abelian factor, and at $N_i=0$ there is no gauge factor.
+Thus the full equation \eqref{eq:V7-anomalyfree} is a useful rank constraint, but at small or
+absent nodes it is stronger than the perturbative non-abelian anomaly test itself. Its
+string interpretation must be supplied by the tadpole conditions, not by a nonexistent cubic
+Casimir. For example, the formal vector at $N=(1,1,2)$ is nonzero, although there is no
+$SU(N_i\geq3)$ factor; the $SU(2)$ node has six doublets and passes the parity test.
+
+\subsection*{The smallest chiral example: \texorpdfstring{$dP_0$}{dP0}}
+
+The contrast between ``automatic for the regular brane'' and ``a real condition'' is sharpest on
+the smallest chiral case. For $dP_0=\mathbb{C}^3/\mathbb{Z}_3$ the weights are $(1,1,1)$ and the
+adjacency is $a_{ij}=3\,\delta_{j,i+1}$ on three nodes: a single directed triangle, traversed
+thrice. Its antisymmetric part is $a-a^{\mathsf T}=3(P-P^{\mathsf T})$ with $P$ the cyclic
+shift, so explicitly
+\begin{equation}
+  a=\begin{pmatrix}0&3&0\\0&0&3\\3&0&0\end{pmatrix},
+  \qquad
+  a-a^{\mathsf T}=\begin{pmatrix}0&3&-3\\-3&0&3\\3&-3&0\end{pmatrix},
+  \label{eq:V7-dP0adj}
+\end{equation}
+and the anomaly vector reads
+\begin{equation}
+  \mathcal{A} \;=\; (a-a^{\mathsf T})\,N \;=\; 3\,(N_1-N_2,\ N_2-N_0,\ N_0-N_1).
+  \label{eq:V7-dP0anomaly}
+\end{equation}
+Demanding $\mathcal{A}=0$ forces, reading the three components in turn, $N_1=N_2$, $N_2=N_0$,
+$N_0=N_1$, that is
+\begin{equation}
+  N_0=N_1=N_2.
+  \label{eq:V7-dP0ranks}
+\end{equation}
+When every node has rank at least three, the cubic anomalies therefore force the ranks
+onto the regular line. At smaller positive ranks one may impose the same full equation as the stronger
+string rank constraint used here; this is not derived from a cubic index. Empty-node
+configurations need their own string analysis. At $(2,2,2)$ the cubic coefficients have no independent anomaly
+interpretation, while each $SU(2)$ has twelve doublets and passes the separate parity test.
+These distinctions will matter when a fractional configuration leaves a node empty.
+
+\section{Fractional ranks and the integer kernel}
+\label{sec:V7-fractional}
+
+The anomaly condition \eqref{eq:V7-anomalyfree} is a linear equation on the ranks, so its
+solution set is a question in lattice algebra, and it is worth turning into a method one can run
+on any quiver. Write a general rank vector as the regular direction plus a deformation,
+\begin{equation}
+  N \;=\; N\,d + M ,\qquad d_i=\dim R_i,
+  \label{eq:V7-fractional}
+\end{equation}
+where $N\,d$ is the movable bulk of $N$ regular branes and $M$ is a \emph{fractional-rank}
+deformation, a redistribution of branes among the nodes that need not be a multiple of $d$.
+Because $(a-a^{\mathsf T})\,d=0$, the anomaly of \eqref{eq:V7-fractional} depends on $M$ alone,
+\begin{equation}
+  \mathcal{A} \;=\; (a-a^{\mathsf T})\,N \;=\; (a-a^{\mathsf T})\,M,
+  \label{eq:V7-fractanomaly}
+\end{equation}
+and the full rank equation becomes $(a-a^{\mathsf T})\,M=0$.
+
+The solutions of the full rank equation form the kernel of the antisymmetric adjacency, but the
+arithmetic must be done over the integers, not the rationals, because a rank vector is a tuple of
+nonnegative integers. Two refinements matter. First, the relevant object is the \emph{integer}
+kernel
+\begin{equation}
+  \ker_{\mathbb{Z}}(a-a^{\mathsf T})
+   =\{M\in\mathbb{Z}^{r+1}:(a-a^{\mathsf T})M=0\},
+  \label{eq:V7-intkernel}
+\end{equation}
+a sublattice of $\mathbb{Z}^{r+1}$ ($r+1$ the number of nodes), computed in practice from the
+Smith normal form of $a-a^{\mathsf T}$: the number of zero invariant factors is the rank of the
+kernel, and the corresponding columns of the transforming matrix are a lattice basis. The diagonal Smith form alone gives the nullity, not the transforming columns.
+Clearing denominators in a rational basis gives integral kernel vectors, but does not in
+general prove that they generate the saturated integer kernel. For $dP_0$, the equations
+themselves say $M_0=M_1=M_2$, proving that $(1,1,1)$ is a primitive lattice generator.
+For the symmetric four-node example there are no equations, so the standard basis generates
+all of $\mathbb{Z}^4$. Second, a kernel vector with a
+negative entry is not by itself a brane configuration; only $N=N\,d+M\geq0$ component by
+component is an admissible rank vector. The lattice $\ker_{\mathbb{Z}}(a-a^{\mathsf T})$ records
+the directions solving the full rank equation; intersecting the total-rank lattice with
+the nonnegative orthant gives the allowed ranks for that equation.
+
+The method has three regimes, set by the chirality. Table~\ref{tab:V7-kernels} records them on
+the chapter's examples, and the reader can reproduce each entry directly. Chirality makes the antisymmetric matrix nonzero, but does not fix its nullity. For $dP_0$ it is one-dimensional, spanned by $d=(1,1,1)$ itself, as
+\eqref{eq:V7-dP0anomaly} showed, so there is no further fractional direction solving the full rank equation beyond
+rescaling the regular brane. For a non-chiral quiver the antisymmetric part vanishes outright,
+$a=a^{\mathsf T}$, the anomaly is identically zero, and the kernel is the whole lattice
+$\mathbb{Z}^{r+1}$: every rank vector passes the cubic test. A genuinely chiral quiver with a kernel
+larger than the regular line is the interesting intermediate case; the cleanest small instance
+is a circulant $\mathbb{C}^3/\mathbb{Z}_n$, which we use as a method drill below.
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{lll}
+\toprule
+example & $\ker_{\mathbb{Z}}(a-a^{\mathsf T})$ & physical meaning\\
+\midrule
+$dP_0=\mathbb{C}^3/\mathbb{Z}_3$ & $\mathbb{Z}\cdot(1,1,1)$ & only the regular direction\\
+$\mathbb{C}^3/(\mathbb{Z}_2\times\mathbb{Z}_2)$ & all of $\mathbb{Z}^4$ & no cubic anomaly constraint\\
+chiral $\mathbb{C}^3/\mathbb{Z}_n$ & circulant kernel (below) & regular line, sometimes larger\\
+\bottomrule
+\end{tabular}
+\caption{The anomaly-free rank lattice in the three regimes. The chiral examples shown restrict the ranks; a non-chiral quiver imposes no cubic constraint at all; a circulant chiral quiver
+can have a kernel larger than the regular line, computed from the discrete Fourier transform.}
+\label{tab:V7-kernels}
+\end{table}
+
+\subsection*{A method drill: the circulant kernel of a chiral \texorpdfstring{$\mathbb{C}^3/\mathbb{Z}_n$}{C3/Zn}}
+
+\emph{(Optional computational aside, skippable on a first reading.)} The mainline argument needs
+only the integer kernel $\ker_{\mathbb{Z}}(a-a^{\mathsf T})$ and the distinction between its
+rational span and its integral, nonnegative rank vectors; this drill shows how the Fourier
+diagonalization of a circulant makes that kernel explicit for the abelian series.
+For an abelian $\mathbb{C}^3/\mathbb{Z}_n$ with weights $(w_1,w_2,w_3)$ summing to zero mod $n$,
+the nodes are labeled by $i\in\mathbb{Z}_n$ and the three arrows out of node $i$ go to
+$i+w_1,i+w_2,i+w_3$, so the adjacency is a sum of three cyclic-shift powers,
+\begin{equation}
+  a \;=\; P^{w_1}+P^{w_2}+P^{w_3},\qquad (P)_{ij}=\delta_{j,i+1},
+  \label{eq:V7-circulant}
+\end{equation}
+a circulant matrix. Circulants are diagonalized by the discrete Fourier transform: the
+eigenvectors are $v^{(\ell)}_i=\zeta^{\ell i}$ with $\zeta=e^{2\pi i/n}$, and $P$ has eigenvalue
+$\zeta^{\ell}$ on $v^{(\ell)}$, so
+\begin{equation}
+  (a-a^{\mathsf T})\,v^{(\ell)}
+  =\Bigl(\sum_{c}\zeta^{\ell w_c}-\sum_{c}\zeta^{-\ell w_c}\Bigr)v^{(\ell)}
+  =2i\sum_{c=1}^{3}\sin\!\frac{2\pi\ell w_c}{n}\;v^{(\ell)}.
+  \label{eq:V7-circeig}
+\end{equation}
+The mode $v^{(\ell)}$ is in the kernel exactly when the bracket vanishes,
+\begin{equation}
+  v^{(\ell)}\in\ker(a-a^{\mathsf T})
+  \quad\Longleftrightarrow\quad
+  S(\ell)\equiv\sum_{c=1}^{3}\sin\!\frac{2\pi\ell w_c}{n}=0.
+  \label{eq:V7-circkernel}
+\end{equation}
+The mode $\ell=0$, the constant vector, is the regular direction $d=(1,\dots,1)$ and is always
+there, $S(0)=0$; whether any other mode survives is an arithmetic question about the weights.
+Take the chiral $\mathbb{C}^3/\mathbb{Z}_5$ with weights $(1,1,3)$ (which sum to $5\equiv0$): the
+bracket is $S(\ell)=2\sin(2\pi\ell/5)+\sin(6\pi\ell/5)$, and evaluating it on the four nonzero
+modes,
+\begin{equation}
+  S(1)=2\sin\tfrac{2\pi}{5}+\sin\tfrac{6\pi}{5},\quad
+  S(2)=2\sin\tfrac{4\pi}{5}+\sin\tfrac{12\pi}{5},\quad
+  S(3)=-S(2),\quad S(4)=-S(1),
+  \label{eq:V7-Z5bracket}
+\end{equation}
+none of which vanishes ($S(1)\approx1.31$, $S(2)\approx2.13$), so the kernel is again only the
+regular line. By contrast the weights $(1,2,2)$, summing
+to $5$, give the bracket $\sin(2\pi\ell/5)+2\sin(4\pi\ell/5)$, and pairing $\ell$ with $5-\ell$
+shows the same: nonzero off $\ell=0$. Fourier diagonalization determines the complex kernel and hence the rational nullity of this
+integer matrix. It does not by itself supply a saturated integer basis. Both weight choices
+above have only the constant mode, so their integer kernel is exactly the regular line.
+For a larger kernel, real and imaginary parts of individual Fourier modes need not be
+rational vectors. One must solve the rational equations and determine the integral lattice,
+for instance using Smith transformations, before imposing nonnegative ranks.
+
+A deformation $M$ with a nonzero component of $(a-a^{\mathsf T})M$ at an occupied
+$SU(N_i\geq3)$ node gives a perturbative gauge anomaly in the stated spectrum. Its field-theory anomaly must be
+cancelled by additional charged sources: flavour branes passing through the singularity, or an
+orientifold plane (Chapter~8). Noncompact boundary conditions can accommodate suitable fixed-line flux, but do not
+remove the fully localized tadpole constraint. Neither kind of background choice is a
+substitute for cancelling a perturbative gauge anomaly.
+An anomalous gauge theory is not made consistent by tolerating a noncompact tadpole, and one may
+then no longer claim a compact or standalone model. Flavour branes are
+noncompact branes that intersect the probe stack and add fundamental (rather than bifundamental)
+matter to selected nodes, shifting the anomaly of those nodes by the flavour count; their
+systematic treatment belongs to the model-building and compact-embedding part of the book and is
+not developed here. We identify the kernel
+and stop; the completions, and the renormalization-group cascades that relate different
+anomaly-free ranks, are not pursued here.
+
+\section{Twisted Ramond--Ramond tadpoles from the annulus}
+\label{sec:V7-tadpole}
+
+The gauge-theory anomaly has a string-theoretic origin, and seeing it requires the cylinder
+amplitude. A pair of D-branes exchange open strings around a loop; read in the dual closed-string
+channel, the same cylinder is a tree-level exchange of closed strings, including the twisted
+Ramond--Ramond fields localized at the orbifold fixed locus (Figure~\ref{fig:V7-cylinder}). The
+coefficient with which a brane configuration sources a given twisted field is its \emph{tadpole},
+and it must be accounted for exactly as a charge must be conserved. We assemble the tadpole one
+factor at a time, because each factor teaches a different lesson.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=1.0]
+  \draw[thick] (-3.4,0.55) ellipse (0.16 and 0.55);
+  \draw[thick] (-1.5,0.55) ellipse (0.16 and 0.55);
+  \draw[thick] (-3.4,1.1)--(-1.5,1.1); \draw[thick] (-3.4,0)--(-1.5,0);
+  \node[font=\scriptsize] at (-2.45,1.4) {open string};
+  \node[font=\scriptsize] at (-3.4,-0.4) {brane}; \node[font=\scriptsize] at (-1.5,-0.4) {brane};
+  \node[font=\large] at (-0.4,0.55) {$=$};
+  \draw[thick] (0.7,0.55) ellipse (0.16 and 0.55);
+  \draw[thick] (0.7,1.1)--(2.2,1.1); \draw[thick] (0.7,0)--(2.2,0);
+  \draw[thick] (2.2,0) arc (-90:90:0.16 and 0.55);
+  \draw[thick,dashed] (2.2,0) arc (270:90:0.16 and 0.55);
+  \draw[bifund,RoyalBlue] (2.36,0.55)--(3.5,0.55);
+  \fill[RoyalBlue] (3.65,0.55) circle (2.2pt);
+  \node[font=\scriptsize,RoyalBlue] at (3.35,1.0) {twisted RR};
+  \node[font=\scriptsize] at (3.65,0.1) {fixed locus};
+\end{tikzpicture}
+\caption{The cylinder two ways. In the open channel (left) it is a one-loop diagram of open strings
+stretched between branes; in the dual closed channel (right) it is a tree exchange in which the
+branes emit a closed string, including the twisted Ramond--Ramond field localized at the orbifold
+fixed locus. The tadpole is the coefficient of that emission.}
+\label{fig:V7-cylinder}
+\end{figure}
+
+\subsection*{The Chan--Paton trace and the regular representation}
+
+The piece of the amplitude that depends on the branes is a trace over the open-string
+Chan--Paton labels of the orbifold group action. In the sector twisted by $g\in\Gamma$ the
+annulus inserts the Chan--Paton matrix $\gamma_g$ that represents $g$ on the brane labels, and
+the boundary contributes its trace. For a configuration carrying $N_i$ branes of type $R_i$, the
+representation on the Chan--Paton space is $\bigoplus_i N_i\,R_i$, so the trace is the ranks
+weighted by characters,
+\begin{equation}
+  \operatorname{Tr}\gamma_g \;=\; \sum_i N_i\,\chi_i(g).
+  \label{eq:V7-cptrace}
+\end{equation}
+This single number per group element is the central object of the section, and three lessons
+follow from it. First, at the regular ranks $N_i=\dim R_i$ the weighted sum is the character of
+the regular representation,
+\begin{equation}
+  \operatorname{Tr}\gamma_g \;=\; \sum_i (\dim R_i)\,\chi_i(g) \;=\; |\Gamma|\,\delta_{g,e},
+  \label{eq:V7-regchar}
+\end{equation}
+the standard fact that $\chi_{\text{reg}}=\sum_i(\dim R_i)\chi_i$ vanishes off the identity by
+column orthogonality. So a stack of regular branes sources \emph{no} twisted Ramond--Ramond
+field, consistent with its being a mobile bulk brane that can leave the singularity. Second, a
+fractional brane, with $N_i$ not proportional to $\dim R_i$, gives a nonzero
+$\operatorname{Tr}\gamma_g$ for some $g\neq e$ and so does source twisted flux; it is pinned to
+the fixed locus precisely because it carries a charge that lives there. Third, in a
+\emph{compact} model the total twisted charge summed over all sources must cancel; a noncompact
+model can retain appropriate fixed-line sources with boundary conditions at infinity.
+A fully localized uncancelled source cannot be dismissed in that way. The reader can verify the first lesson on the smallest
+case directly: for $\mathbb{Z}_3$ with characters $1,\omega^k,\omega^{2k}$ on the element
+$\theta^k$, the regular sum is $1+\omega^k+\omega^{2k}$, which is $3$ at $k=0$ and $0$ at
+$k=1,2$.
+
+\subsection*{The kinematic sine factors}
+
+For an abelian $\mathbb{C}^3/\mathbb{Z}_n$, let $g=\theta^k$ rotate the transverse planes
+by $e^{2\pi i k v_a}$. The annulus factorization gives a weighted cancellation condition
+of the following form in fully localized sectors. We use $\mathcal{T}_k$ for this weighted
+condition, rather than a canonically normalized boundary-state charge,
+\begin{equation}
+  \mathcal{T}_k \;\sim\; \Bigl(\textstyle\prod_{a=1}^{3} 2\sin\pi k v_a\Bigr)\,
+  \operatorname{Tr}\gamma_{\theta^k},
+  \label{eq:V7-tadpole}
+\end{equation}
+one sine factor per transverse plane times the Chan--Paton trace. Each factor of the formula now
+has a meaning we can read off: $\operatorname{Tr}\gamma_{\theta^k}$ counts how the branes carry
+the group action, and the sine factors record how the transverse geometry responds to it. The relation to the anomaly can also be seen algebraically. Choose real lifts of the
+$SU(3)$ weights with $v_1+v_2+v_3=0$. If $x_a=\pi k v_a$, then $x_3=-x_1-x_2$ gives
+\[
+ \sum_a\sin(2x_a)=-4\sin x_1\sin x_2\sin x_3.
+\]
+Thus the Fourier eigenvalue $2i\sum_a\sin(2x_a)$ is $-i\prod_a2\sin x_a$ in this lift.
+Integer shifts of the weight representatives can change the product's sign, so the
+schematic condition \eqref{eq:V7-tadpole} does not fix an absolute charge normalization.
+Its vanishing is unambiguous. If one eigenvalue of $g$ is one, a sine vanishes and the
+fully localized expression ceases to measure the sector's full source. We now examine the
+fixed directions that distinguish those cases.
+
+\section{Localized tadpoles versus fixed-line sectors}
+\label{sec:V7-fixedline}
+
+The four-dimensional anomaly and the twisted tadpole are not the same statement, and the
+difference is the most delicate point of the chapter. It turns on which group elements act
+\emph{freely} away from the origin, and the sine factors in \eqref{eq:V7-tadpole} decide it.
+
+The multiplicity of the eigenvalue $1$ of $g=\theta^k$ on $\mathbb{C}^3$ counts the fixed
+directions,
+\begin{equation}
+  m_1(g) = \#\{a: k v_a\in\mathbb{Z}\} = \dim_{\mathbb{C}}(\text{fixed locus}),
+  \label{eq:V7-fixeddim}
+\end{equation}
+and the corresponding sine factor $2\sin\pi k v_a$ vanishes exactly on those directions, since
+$\sin\pi k v_a=0$ iff $k v_a\in\mathbb{Z}$. Two cases organize everything. An element with
+$m_1(g)=0$, so that no $2\sin\pi k v_a$ vanishes, fixes only the origin: its sector is fully
+localized and of $\mathcal{N}{=}1$ type. The whole quotient is isolated only if every
+nonidentity element has this property. These fully localized sectors are the string-theoretic carriers of
+the four-dimensional non-abelian cubic anomaly: for the nondegenerate D3-only setup their cancellation gives the full rank condition
+\eqref{eq:V7-anomalyfree}. Its identification with the perturbative cubic test retains
+the occupied-node and rank restrictions stated above. An element with $m_1(g)=1$, one integral sector weight $k v_a\in\mathbb{Z}$,
+leaves the $a$-th complex plane fixed. The corresponding sine factor vanishes, and the sector is
+supported on a whole complex \emph{line}. Along that line the transverse geometry is a
+surface singularity with $\mathcal{N}{=}2$ supersymmetry. A fixed-line sector does not produce a
+four-dimensional cubic anomaly; it produces logarithmic running, the beta-function data of an
+$\mathcal{N}{=}2$-like subsector.
+
+This is the point where the vanishing of a sine factor must be read correctly, and the warning
+is sharp enough to box. A zero sine factor does not mean ``nothing happens'' in that sector; it
+means the schematic localized-tadpole formula \eqref{eq:V7-tadpole} is computing the wrong
+quantity for it. The fixed-line sector is genuinely present, carries genuine physics, and needs
+a different regularization (a six-dimensional or running tadpole, not a four-dimensional
+localized one); the zero is the signal that we have left the regime in which
+\eqref{eq:V7-tadpole} is a four-dimensional localized charge.
+
+\begin{keybox}{Localized versus fixed-line sectors}
+A twisted sector of $g\in\Gamma$ is \emph{fully localized} (isolated, $\mathcal{N}{=}1$) when
+$g$ has no eigenvalue $1$ on $\mathbb{C}^3$, equivalently when every $2\sin\pi k v_a\neq0$.
+These sectors carry the four-dimensional $SU(N_i)^3$ cubic anomaly. A sector whose $g$ fixes a
+complex line ($k v_a\in\mathbb{Z}$, one sine factor zero) is $\mathcal{N}{=}2$-like and encodes
+logarithmic running, not a cubic anomaly. Cancelling the localized tadpoles is therefore dual
+to the full rank equation, with its small-rank qualifications; it is \emph{not} the same as cancelling every tadpole. The
+vanishing sine factor is a sign that the sector is not a four-dimensional localized tadpole, not
+a sign that the sector is physically absent.
+\end{keybox}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=1.0]
+  \begin{scope}[xshift=-3.4cm]
+    \draw[thick] (0,1.4)--(-1.1,-1.2) arc (200:340:1.17 and 0.32) -- cycle;
+    \draw[thick,dashed] (-1.1,-1.2) arc (200:340:1.17 and 0.32);
+    \fill[RoyalBlue] (0,1.4) circle (2.6pt);
+    \node[font=\scriptsize,RoyalBlue] at (0.95,1.62) {fixed point};
+    \node[font=\footnotesize] at (0,-1.95) {isolated ($\mathcal{N}{=}1$): $dP_0$};
+  \end{scope}
+  \begin{scope}[xshift=3.4cm]
+    \draw[thick] (0,1.4)--(-1.1,-1.2) arc (200:340:1.17 and 0.32) -- cycle;
+    \draw[thick,dashed] (-1.1,-1.2) arc (200:340:1.17 and 0.32);
+    \draw[very thick,RoyalBlue] (0,1.4)--(0,-1.25);
+    \node[font=\scriptsize,RoyalBlue] at (1.5,0.55) {fixed line};
+    \node[font=\footnotesize] at (0,-1.95) {fixed line ($\mathcal{N}{=}2$): $\mathbb{Z}_2\!\times\!\mathbb{Z}_2$};
+  \end{scope}
+\end{tikzpicture}
+\caption{The geometric difference behind the two kinds of twisted sector. A group element with no
+eigenvalue $1$ fixes only the apex (left): an isolated point, an $\mathcal{N}{=}1$ sector probing a
+four-dimensional cubic anomaly whose coefficient can vanish. An element with one eigenvalue $1$ fixes a whole complex line
+(right): an $\mathcal{N}{=}2$-like locus of $\mathbb{C}^2/\mathbb{Z}_2$ singularities carrying
+logarithmic running. The cones are schematic; the apex is the orbifold tip.}
+\label{fig:V7-fixedlocus}
+\end{figure}
+
+The two running examples make the difference concrete, and we set them side by side because the
+contrast is the lesson. The isolated quiver $dP_0=\mathbb{C}^3/\mathbb{Z}_3$ has weights
+$(1,1,1)$ scaled by $1/3$; no nontrivial power of the generator has an integral weight, since
+$k/3\notin\mathbb{Z}$ for $k=1,2$, so every sector is fully localized, every sine factor
+$2\sin(\pi k/3)=\sqrt3\neq0$, the anomaly equations \eqref{eq:V7-dP0ranks} bite, and the regular
+direction is singled out. The non-isolated quiver
+$\mathbb{C}^3/(\mathbb{Z}_2\times\mathbb{Z}_2)$ behaves oppositely. Its three nontrivial elements
+are $\operatorname{diag}(1,-1,-1)$ and its two partners; each has exactly one weight equal to
+zero, hence fixes a complex line of $\mathbb{C}^2/\mathbb{Z}_2$ singularities, the corresponding
+sine factor $2\sin(\pi\cdot0)=0$ vanishes, and the defining $\mathbf{3}$ restricts to three real
+characters, so the adjacency is symmetric, $a=a^{\mathsf T}$. The cubic $SU(N_i)^3$ anomaly then
+vanishes for \emph{any} ranks, by \eqref{eq:V7-anomalyfree} with $a-a^{\mathsf T}=0$; yet the
+three fixed-line sectors persist, and they still constrain the running and any eventual compact
+completion. The lesson is a slogan with teeth:
+\begin{equation}
+  \text{(non-abelian) anomaly-free} \;\not\Rightarrow\; \text{tadpole-free (compact)}.
+  \label{eq:V7-slogan}
+\end{equation}
+
+\begin{keybox}{Common misconception: every tadpole is a 4d anomaly}
+It is tempting to read ``twisted tadpole'' and ``gauge anomaly'' as synonyms. They coincide
+only for the fully localized sectors. A sector that fixes a complex line is $\mathcal{N}{=}2$-like;
+its tadpole is logarithmic-running data, not a four-dimensional cubic anomaly. So a quiver can
+be free of all $SU(N_i)^3$ anomalies, as $\mathbb{C}^3/(\mathbb{Z}_2\times\mathbb{Z}_2)$ is for
+every rank, and still carry fixed-line tadpoles that matter for the physics and for any compact
+embedding.
+\end{keybox}
+
+\section[The abelian sector]{The abelian sector: mixed anomalies, St\"uckelberg masses, FI terms}
+\label{sec:V7-abelian}
+
+The construction outputs unitary gauge factors, and each $U(N_i)$ contains an abelian piece,
+\begin{equation}
+  U(N_i) \;\simeq\; \frac{SU(N_i)\times U(1)_i}{\mathbb{Z}_{N_i}}.
+  \label{eq:V7-uniti}
+\end{equation}
+A general abelian gauge boson is a combination of the node charges,
+\begin{equation}
+  Q_\lambda \;=\; \sum_i \lambda_i\,Q_i,
+  \label{eq:V7-Qlambda}
+\end{equation}
+and unlike the non-abelian factors its infrared fate is not visible on the diagram. This section
+computes the mixed anomaly carefully, because the naive guess for the anomaly-free condition is
+wrong away from equal ranks, and then assembles the St\"uckelberg mass and the
+Fayet--Iliopoulos partner that decide which abelian factors survive.
+
+\subsection*{Charges of the bifundamentals}
+
+For distinct nodes $i\ne j$, fix the normalization so that the bifundamental $X_{ij}$ carries charge
+$+1$ under $U(1)_i$ and $-1$ under $U(1)_j$, the natural sign for a field in
+$(\Box_i,\overline{\Box}_j)$,
+\begin{equation}
+  Q_i(X_{ij}) = +1 ,\qquad Q_j(X_{ij}) = -1 ,\qquad Q_k(X_{ij})=0\ (k\neq i,j).
+  \label{eq:V7-bifundcharge}
+\end{equation}
+Under the combination $Q_\lambda$ of \eqref{eq:V7-Qlambda} the same field then has charge
+\begin{equation}
+  Q_\lambda(X_{ij}) = \lambda_i - \lambda_j,
+  \label{eq:V7-Qlambdacharge}
+\end{equation}
+the difference of the endpoint coefficients. One consequence is immediate, and worth stating now
+because it recurs. The diagonal combination $\lambda_i\propto1$ assigns $Q_\lambda(X_{ij})=0$ to
+\emph{every} bifundamental, so the diagonal $U(1)$ is charged on nothing. The reader can read
+this off \eqref{eq:V7-Qlambdacharge} directly: with all $\lambda_i$ equal the difference is
+zero on every arrow. At the regular ranks this is the gauge-theory statement that the overall
+$U(1)$ is the decoupled centre of mass, to which we return. Being uncharged on the bifundamentals
+is, however, not the same as being free. The diagonal combination can still carry a twisted
+St\"uckelberg coupling $K_{\text{diag},g}=\operatorname{Tr}\gamma_g$
+(the Green--Schwarz coupling \eqref{eq:V7-GSmatrix} below, at $\lambda_i=1$). This vanishes in
+the regular direction, by $\operatorname{Tr}\gamma_g=
+\sum_i N_i\chi_i(g)=N\chi_{\text{reg}}(g)=N|\Gamma|\delta_{g,e}$, but it need not vanish at a
+fractional rank vector. Away from the regular direction the diagonal $U(1)$ stays uncharged on
+bifundamentals yet can couple to twisted axions through $\operatorname{Tr}\gamma_g$.
+
+\subsection*{The mixed \texorpdfstring{$U(1)_\lambda$--$SU(N_k)^2$}{U(1)-SU(N)2} anomaly}
+
+The mixed anomaly of $U(1)_\lambda$ with a non-abelian factor $SU(N_k)^2$ is the sum over the
+matter charged under $SU(N_k)$ of its $U(1)_\lambda$ charge times its $SU(N_k)$ Dynkin index.
+The fields charged under $SU(N_k)$ are exactly the arrows touching node $k$. An outgoing arrow
+$k\to j$ is $a_{kj}$ copies of $(\Box_k,\overline{\Box}_j)$: as $SU(N_k)$ matter it is $N_j$
+fundamentals, with index $\tfrac12$ each, carrying $U(1)_\lambda$ charge $\lambda_k-\lambda_j$
+by \eqref{eq:V7-Qlambdacharge}. An incoming arrow $j\to k$ is $a_{jk}$ copies of
+$(\Box_j,\overline{\Box}_k)$: $N_j$ antifundamentals of $SU(N_k)$, also index $\tfrac12$,
+carrying $U(1)_\lambda$ charge $\lambda_j-\lambda_k$. The antifundamental contributes to the
+mixed $U(1)$--$SU(N_k)^2$ anomaly with the same sign as the fundamental (the
+$SU(N_k)^2$ factor is real, insensitive to conjugation; the $U(1)$ charge enters linearly), so
+both terms add with their own $U(1)$ charge. Define $A_k$ to be twice the standard triangle coefficient with
+$T(\Box)=\tfrac12$. With this convention the coefficient at node $k$ is
+\begin{equation}
+  A_k(\lambda) \;=\; \sum_j N_j\,\Bigl[\,a_{kj}\,(\lambda_k-\lambda_j)
+        \;+\; a_{jk}\,(\lambda_j-\lambda_k)\,\Bigr].
+  \label{eq:V7-mixedanomaly}
+\end{equation}
+This is the formula to derive and keep; the rest is algebra. Expand it by splitting the two
+brackets and collecting the $\lambda_k$ terms and the $\lambda_j$ terms,
+\begin{align}
+  A_k(\lambda)
+   &= \lambda_k\sum_j N_j\,(a_{kj}-a_{jk})
+      \;-\; \sum_j N_j\,(a_{kj}-a_{jk})\,\lambda_j \notag\\
+   &= \lambda_k\,\bigl[(a-a^{\mathsf T})\,N\bigr]_k
+      \;-\; \bigl[(a-a^{\mathsf T})\,(N\!\circ\!\lambda)\bigr]_k,
+  \label{eq:V7-mixedclosed}
+\end{align}
+where $(N\!\circ\!\lambda)_j=N_j\lambda_j$ is the componentwise (Hadamard) product. The first
+term is $\lambda_k$ times the \emph{non-abelian} anomaly vector $[(a-a^{\mathsf T})N]_k$ of
+\eqref{eq:V7-anomaly}; the second is the antisymmetric adjacency acting on the rank-weighted
+charge vector $N\!\circ\!\lambda$. Now impose the non-abelian anomaly-free condition
+\eqref{eq:V7-anomalyfree}, $(a-a^{\mathsf T})N=0$, as an explicit hypothesis on the full rank vector. The
+first term drops, and the mixed anomaly reduces to
+\begin{equation}
+  A_k(\lambda) \;=\; -\,\bigl[(a-a^{\mathsf T})\,(N\!\circ\!\lambda)\bigr]_k.
+  \label{eq:V7-mixedreduced}
+\end{equation}
+For the full rank constraint and with $N_k\geq2$ at every tested node, the combination $Q_\lambda$ is free of mixed anomalies
+exactly when the \emph{rank-weighted} charge vector lies in the kernel of the antisymmetric
+adjacency,
+\begin{equation}
+  Q_\lambda \ \text{mixed-anomaly-free} \quad\Longleftrightarrow\quad
+  (a-a^{\mathsf T})\,(N\!\circ\!\lambda) = 0.
+  \label{eq:V7-u1anomaly}
+\end{equation}
+
+The rank factor counts the multiplicity of charged fermions at the other end of each arrow.
+Consequently the condition is
+$(a-a^{\mathsf T})(N\!\circ\!\lambda)=0$, the rank-weighted statement, \emph{not}
+$(a-a^{\mathsf T})\lambda=0$. The two reduce to the same equation when all ranks are equal, $N_i=N$, for then
+$N\!\circ\!\lambda=N\lambda$ and the common factor pulls out. At equal ranks, as in $dP_0$, the
+naive condition is correct and we lose nothing by it. But for a quiver whose nodes carry
+different ranks the dimension weights are essential, and the naive criterion misidentifies the
+anomalous combinations. The clean diagnostic is the diagonal $U(1)$ itself. We saw from
+\eqref{eq:V7-Qlambdacharge} that $\lambda=(1,\dots,1)$ is charged on nothing, so it must be
+anomaly-free; and indeed the rank-weighted condition certifies it, because $N\!\circ\!(1,\dots,1)
+=N=N d$ at the regular ranks and $(a-a^{\mathsf T})d=0$ by \eqref{eq:V7-regfree}. The naive
+condition, on the other hand, would test $(a-a^{\mathsf T})(1,\dots,1)$, which for a chiral
+quiver is the vector of out-degree minus in-degree and need not vanish at all. We make this
+failure explicit on $\Delta(27)$ in \S\ref{sec:V7-D27worked}, where the naive condition wrongly
+flags the harmless diagonal $U(1)$ as anomalous.
+
+\begin{keybox}{Warning: the mixed-anomaly condition is rank-weighted}
+Assuming $(a-a^{\mathsf T})N=0$ and testing occupied $SU(N_k)$ factors with $N_k\geq2$,
+the combination $Q_\lambda=\sum_i\lambda_i Q_i$ is mixed-anomaly-free when
+$(a-a^{\mathsf T})(N\!\circ\!\lambda)=0$ with $(N\!\circ\!\lambda)_j=N_j\lambda_j$, \emph{not}
+when $(a-a^{\mathsf T})\lambda=0$. Equal ranks guarantee agreement. For regular ranks
+$N_j=N\dim R_j$ the dimension weights are decisive: the diagonal centre-of-mass $U(1)$ is always
+anomaly-free, but the unweighted criterion can fail on it for a chiral quiver. Always weight the
+charge vector by the ranks before testing the kernel.
+\end{keybox}
+
+\subsection*{The Green--Schwarz coupling and the St\"uckelberg mass}
+
+In the string construction, a $U(1)$ with a nonzero matter anomaly can be consistent
+because suitable axionic couplings cancel that anomaly by a generalized
+Green--Schwarz mechanism, a coupling of the abelian gauge field to the twisted-sector
+Ramond--Ramond axions $c_g$ that already appeared in the tadpole. The coupling is governed by a
+matrix that pairs the abelian directions $\lambda$ with the group elements $g$,
+\begin{equation}
+  K_{\lambda,g} \;=\; \sum_i N_i\,\lambda_i\,\chi_i(g),
+  \label{eq:V7-GSmatrix}
+\end{equation}
+the rank-and-charge-weighted version of the Chan--Paton trace \eqref{eq:V7-cptrace}: it is
+$\operatorname{Tr}(Q_\lambda\gamma_g)$, the trace of the abelian charge against the twisted group
+action. The two-derivative coupling and the resulting mass take the schematic form
+\begin{equation}
+  S_{\mathrm{BF}} \;\sim\; \sum_g K_{\lambda,g}\int C_{2,g}\wedge F_\lambda,
+  \qquad
+  m^2_{\lambda\lambda'} \;\sim\; \sum_{A,B} q_{A\lambda}\,G_{AB}\,q_{B\lambda'},
+  \label{eq:V7-stueckelberg}
+\end{equation}
+where $C_{2,g}$ is a Ramond--Ramond two-form, dual in four dimensions to an axion.
+For the mass formula, $q_{A\lambda}$ denotes the coupling in a real basis of dynamical
+axions and $G_{AB}$ their positive-definite kinetic metric; gauge-field normalizations
+are suppressed. Conjugate character sectors must be combined into real modes before this
+formula is used. The mass term follows from the axion kinetic expression
+\[
+ -\frac12 G_{AB}(dc_A+q_{A\lambda}A_\lambda)
+       \wedge *(dc_B+q_{B\lambda'}A_{\lambda'}).
+\]
+Under $A_\lambda\mapsto A_\lambda+d\epsilon_\lambda$ and
+$c_A\mapsto c_A-q_{A\lambda}\epsilon_\lambda$, the displayed covariant derivative
+is invariant. Interpreting these fields as the duals of the RR two-forms requires their
+kinetic terms. Cancellation of a matter anomaly additionally requires the axionic
+couplings to gauge-field densities with the matching coefficients.
+In unitary gauge the shifting axion supplies the longitudinal polarization of the massive
+vector. Its low-energy selection rule can survive perturbatively; this does not establish
+an exact continuous global symmetry against nonperturbative effects.
+
+For any real vector $u$ of abelian coefficients,
+\[
+ u^{\mathsf T}m^2u\ \sim\ (qu)^{\mathsf T}G(qu),\qquad
+ \ker m^2=\ker q\quad(G>0).
+\]
+This is a conditional linear-algebra statement. The traces in \eqref{eq:V7-GSmatrix}
+fix Chan--Paton dependence, while the choice of normalizable modes, their kinetic terms,
+and possible untwisted couplings depend on the background. In particular, fixed-line
+fields need not be four-dimensional dynamical axions in a noncompact limit. Nonzero
+$K$ alone is not a complete mass calculation there.
+At regular ranks the diagonal twisted overlap is
+$K_{\mathrm{diag},g}=N|\Gamma|\delta_{g,e}$. It vanishes for $g\ne e$; in the
+four-dimensional field-theory limit this is compatible with the free centre of mass.
+
+The distinction between an anomaly and a mass is visible in the two matrices: \eqref{eq:V7-GSmatrix} can be nonzero even when the
+mixed anomaly \eqref{eq:V7-mixedreduced} vanishes. A non-anomalous combination can therefore
+still be lifted, by the analogous Bianchi/St\"uckelberg coupling to a Ramond--Ramond form with
+no anomaly to cancel; these are the ``baryonic'' abelian factors, massive but anomaly-free. For specified dynamical modes with positive kinetic metric, massless combinations must
+lie in $\ker q$ as well as satisfy the anomaly constraints. Counting them requires those
+closed-string data. Table~\ref{tab:V7-u1} lays out the four fates after the derivation, so
+that each row now corresponds to a computed condition rather than a name.
+
+\begin{table}[ht]
+\centering
+\footnotesize
+\begin{tabular}{lccl}
+\toprule
+$U(1)$ type & anomaly $A_k(\lambda)$ & real coupling $q\lambda$ & infrared role\\
+\midrule
+regular diagonal / centre & $0$ & $0$ & centre of mass\\
+anomalous & $\neq0$ & $\neq0$ & massive; selection rule\\
+non-anomalous massive & $0$ & $\neq0$ & possible selection rule\\
+truly massless & $0$ & $0$ & special; condition-dep.\\
+\bottomrule
+\end{tabular}
+\caption{The four fates of an abelian gauge boson, keyed to the two computed quantities: the
+mixed anomaly $A_k(\lambda)$ of \eqref{eq:V7-mixedreduced} and the real dynamical coupling
+$q\lambda$ entering \eqref{eq:V7-stueckelberg}. With finite positive kinetic metrics,
+$\lambda^{\mathsf T}m^2\lambda=0$ precisely when $q\lambda=0$, in the stated gauge basis.
+The regular-diagonal row also assumes the D3 field-theory limit and decoupled bulk modes.
+This table describes a four-dimensional axion theory; it does not determine the normalizable spectrum of a
+noncompact fixed line.}
+\label{tab:V7-u1}
+\end{table}
+
+\begin{keybox}{Warning: anomaly-free is not massless}
+An anomaly-free $U(1)$ need not remain massless. A St\"uckelberg / Bianchi coupling to a
+dynamical Ramond--Ramond form, with real coupling obtained from $K_{\lambda,g}$, can lift a non-anomalous combination, leaving
+a massive ``baryonic'' gauge boson and potentially a perturbative global selection rule. The genuinely massless abelian factors
+are those that are anomaly-free \emph{and} carry no such dynamical coupling, under the positive kinetic assumptions above. This can be a smaller set.
+``Anomaly-free'' is a necessary, not a sufficient, condition for ``massless''.
+\end{keybox}
+
+\subsection*{Fayet--Iliopoulos terms as the NSNS partner}
+
+The abelian factors carry one more piece of data relevant to consistency. Each $U(1)_i$ admits a
+Fayet--Iliopoulos parameter $\zeta_i$, and the D-term condition of the worldvolume theory is
+\begin{equation}
+  \mu_i \;=\; \zeta_i,
+  \label{eq:V7-fi}
+\end{equation}
+with $\mu_i$ the moment map of the $i$-th node. These parameters are not free decorations: in
+the string theory the $\zeta_i$ depend on twisted Neveu--Schwarz blow-up scalars.
+They are not identified here with arbitrary $B$-field periods; those also enter other
+closed-string couplings. Taking the trace of the node D-term equations gives
+$\sum_i N_i\zeta_i=0$, since every bifundamental contributes opposite traces at its
+two endpoints. The pairing
+is the cleanest way to see that the abelian story has two halves of one set of twisted fields:
+the same twisted multiplet that supplies the Ramond--Ramond axion $c_g$ eaten by an anomalous
+$U(1)$ in \eqref{eq:V7-stueckelberg} supplies its Neveu--Schwarz partner $\zeta_i$, the
+Fayet--Iliopoulos coupling. An anomalous $U(1)$ and a Fayet--Iliopoulos term are thus two faces
+of one twisted closed-string mode, and a complete accounting of the abelian sector tracks both
+together. We are not, in this chapter, resolving the singularity or constructing the moduli
+space; that was the geometry of Chapter~4 in two complex dimensions and is identified for
+$\mathbb{C}^3/\Gamma$ in Chapter~6, with the toric and crepant-resolution machinery routed to
+Volume~VI. Here \eqref{eq:V7-fi} identifies the scalar partner of the axionic coupling and the
+constraint on its allowed node values.
+
+Before running the worked examples, we collect the three quantities and the geometric input the analysis uses. The examples emphasize different parts of the calculation: the localized rank constraint,
+the fixed-line sector classification, and the effect of unequal ranks on mixed anomalies.
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{p{0.21\textwidth}p{0.36\textwidth}p{0.33\textwidth}}
+\toprule
+object & formula & what it determines\\
+\midrule
+non-abelian coefficient & $(a-a^{\mathsf T})\,N$ & cubic anomaly at occupied $SU(N_i\geq3)$ nodes\\
+sector geometry & $\ker(Q(g)-I)$ & fixed locus of the specified sector\\
+twisted source overlap & $\operatorname{Tr}\gamma_g=\sum_i N_i\,\chi_i(g)$ & CP source coefficient in that sector\\
+$U(1)$ coupling overlap & $K_{\lambda,g}=\sum_i N_i\,\lambda_i\,\chi_i(g)$ & input to $q$; mass needs dynamical modes and $G>0$\\
+\bottomrule
+\end{tabular}
+\caption{Quiver coefficients and the geometric input that distinguishes twisted sectors.
+The trace does not determine the fixed locus. The abelian overlap is a coupling, with a
+mass consequence only after the real dynamical axions and their positive kinetic metric
+have been specified. Sections~\ref{sec:V7-dP0worked}--\ref{sec:V7-D27worked} apply these quantities.}
+\label{tab:V7-ledgers}
+\end{table}
+
+\section{Worked example I: \texorpdfstring{$dP_0$}{dP0} in full}
+\label{sec:V7-dP0worked}
+
+We now run the entire apparatus on three groups, in order of increasing structure. The point is
+not new geometry but practice: the first example relates the rank kernel to the twisted traces; the second shows what
+the cubic anomaly misses; the third tests the rank weights in a nonabelian orbifold.
+
+The chiral isolated case is $dP_0=\mathbb{C}^3/\mathbb{Z}_3$, with the input data of
+Table~\ref{tab:V7-dP0data}. The generator $\theta$ acts as $\omega\mathds{1}$ with
+$\omega=e^{2\pi i/3}$; the three irreducibles are one-dimensional, $\chi_k(\theta)=\omega^k$ for
+$k=0,1,2$; and the adjacency is $a_{ij}=3\delta_{j,i+1}$, the matrix \eqref{eq:V7-dP0adj}.
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{ll}
+\toprule
+group & $\mathbb{Z}_3$, weights $(1,1,1)/3$ (order $3$, isolated, chiral)\\
+irreducibles & $R_0,R_1,R_2$, all $\dim 1$; $\chi_k(\theta^m)=\omega^{km}$\\
+adjacency & $a_{ij}=3\delta_{j,i+1}$, a triple-arrow $3$-cycle\\
+$a-a^{\mathsf T}$ & $3(P-P^{\mathsf T})$, eq.~\eqref{eq:V7-dP0adj}\\
+regular ranks & $d=(1,1,1)$, so $N_i=N$\\
+\bottomrule
+\end{tabular}
+\caption{Input data for the $dP_0$ consistency check.}
+\label{tab:V7-dP0data}
+\end{table}
+
+The quiver is three $U(N_i)$ nodes joined cyclically by a triple arrow on each edge
+(Figure~\ref{fig:V7-dP0quiver}). Before the consistency checks proper, it is worth running the
+first checklist item, the gauge invariance of the superpotential, since it is the cheapest
+condition and the only one that does not need the ranks. The cubic coupling inherited from the
+$\mathcal{N}{=}4$ parent is the single $\varepsilon$-contracted triangle
+\begin{equation}
+  W \;=\; \varepsilon_{abc}\,\operatorname{Tr}\bigl(X^a_{01}X^b_{12}X^c_{20}\bigr),
+  \label{eq:V7-dP0W}
+\end{equation}
+with $a,b,c$ the three transverse flavour indices and $X^a_{i,i+1}$ the three chiral fields on
+the edge $i\to i{+}1$. The word is gauge invariant because the gauge indices close: $X_{01}$
+runs from node $0$ to node $1$, $X_{12}$ from $1$ to $2$, $X_{20}$ from $2$ back to $0$, so the
+product is an oriented loop whose trace is a singlet of $\prod_i U(N_i)$. Any open string of
+arrows, or a loop traversed against an arrow, would fail to contract and is forbidden; the
+only cubic path shape, up to cyclic rotation, is $0\to1\to2\to0$. There are nevertheless
+$3^3$ flavour-labelled cubic traces. The antisymmetric $\varepsilon$ contraction is selected
+by the inherited interaction, not by gauge invariance alone. With step~1 passed, the rank-dependent checks
+follow.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=1.5]
+  \node[gaugenode,label={[font=\scriptsize]above:$U(N_0)$}] (a0) at (90:1.4) {$0$};
+  \node[gaugenode,label={[font=\scriptsize]right:$U(N_1)$}] (a1) at (-30:1.4) {$1$};
+  \node[gaugenode,label={[font=\scriptsize]left:$U(N_2)$}] (a2) at (210:1.4) {$2$};
+  \draw[bifund] (a0) to[bend left=10] node[midway,above right,font=\scriptsize]{$\times 3$} (a1);
+  \draw[bifund] (a1) to[bend left=10] node[midway,below,font=\scriptsize]{$\times 3$} (a2);
+  \draw[bifund] (a2) to[bend left=10] node[midway,above left,font=\scriptsize]{$\times 3$} (a0);
+\end{tikzpicture}
+\caption{The $dP_0=\mathbb{C}^3/\mathbb{Z}_3$ quiver: three $U(N_i)$ nodes joined cyclically
+$0\to1\to2\to0$ by a triple bifundamental arrow on each edge ($\times3$ denotes three chiral
+fields, $a_{ij}=3\delta_{j,i+1}$). No reverse arrows: the theory is chiral, and the only closed
+cubic path shape is the triangle. Its flavour-labelled traces allow many cubic
+invariants; the inherited superpotential \eqref{eq:V7-dP0W} selects their
+$\varepsilon$ contraction.}
+\label{fig:V7-dP0quiver}
+\end{figure}
+
+Table~\ref{tab:V7-dP0fields} lays out the matter at node $0$ as the anomaly count of
+\S\ref{sec:V7-anomaly}, so the cancellation can be read directly off the arrows.
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{llcc}
+\toprule
+arrow at node $0$ & rep of $SU(N_0)$ & multiplicity & anomaly\\
+\midrule
+$0\to1$ (three flavours) & fundamental $\Box_0$ & $a_{01}N_1=3N_1$ & $+3N_1$\\
+$2\to0$ (three flavours) & antifundamental $\overline{\Box}_0$ & $a_{20}N_2=3N_2$ & $-3N_2$\\
+\midrule
+\multicolumn{3}{l}{net $\mathcal{A}_0=3N_1-3N_2$} & $=0$ iff $N_1=N_2$\\
+\bottomrule
+\end{tabular}
+\caption{The anomaly count at the $dP_0$ node $0$. The triple arrow $0\to1$ brings three
+fundamentals (sign $+$), the triple arrow $2\to0$ brings three antifundamentals (sign $-$); the
+net vanishes when $N_1=N_2$, and the three nodes together force $N_0=N_1=N_2$. There are no
+arrows $1\to0$ or $0\to2$, so no further contributions.}
+\label{tab:V7-dP0fields}
+\end{table}
+
+\paragraph*{Anomaly vector and kernel.}
+The anomaly vector is \eqref{eq:V7-dP0anomaly},
+$\mathcal{A}=3(N_1-N_2,N_2-N_0,N_0-N_1)$, and $\mathcal{A}=0$ forces $N_0=N_1=N_2$. The integer
+kernel of $a-a^{\mathsf T}$ is therefore one-dimensional. We can confirm its rank from the Smith
+normal form: row- and column-reducing \eqref{eq:V7-dP0adj} over $\mathbb{Z}$ gives invariant
+factors $(3,3,0)$, so the kernel has rank one and is generated by $(1,1,1)$, the regular
+direction. There is no additional direction solving the full rank equation; its nonnegative solutions
+are exactly the nonnegative multiples of the regular brane.
+
+\paragraph*{Twisted Chan--Paton traces.}
+The two nontrivial sectors are $k=1,2$. Both generators act as $\omega^k\mathds{1}$ with no
+eigenvalue $1$, so both are fully localized, every sine factor $2\sin(\pi k/3)=\sqrt3\neq0$, and
+both tadpoles are of the four-dimensional type. The Chan--Paton trace in the sector $\theta^k$
+is, by \eqref{eq:V7-cptrace} with $\chi_k(\theta)=\omega^k$,
+\begin{equation}
+  \operatorname{Tr}\gamma_{\theta^k}
+   \;=\; \sum_{i=0}^{2} N_i\,\omega^{ik}
+   \;=\; N_0+\omega^k N_1+\omega^{2k}N_2.
+  \label{eq:V7-dP0cptrace}
+\end{equation}
+This is the discrete Fourier transform of the rank vector, and it vanishes for both $k=1$ and
+$k=2$ exactly when $N_0=N_1=N_2$: setting the $k=1$ trace $N_0+\omega N_1+\omega^2 N_2$ to zero,
+its real and imaginary parts give two independent linear relations that, with the reality of the
+$N_i$, force the three ranks equal. So
+\begin{equation}
+  \operatorname{Tr}\gamma_{\theta}=\operatorname{Tr}\gamma_{\theta^2}=0
+  \quad\Longleftrightarrow\quad N_0=N_1=N_2,
+  \label{eq:V7-dP0tadfree}
+\end{equation}
+and the twisted tadpole cancellation reproduces the anomaly condition
+\eqref{eq:V7-dP0ranks}, exactly as the localized-tadpole/anomaly duality predicts. At the
+regular ranks $N_i=N$ this is the special case of \eqref{eq:V7-regchar}: $\sum_i N\omega^{ik}=N
+(1+\omega^k+\omega^{2k})=0$ for $k\neq0$. A fractional brane breaks it: one brane on node $0$
+alone, $N=(1,0,0)$, gives $\operatorname{Tr}\gamma_\theta=1\neq0$, so it sources twisted flux
+and carries a localized twisted charge. This example has no non-abelian gauge factor,
+so the nonzero trace is not evidence of a cubic gauge anomaly.
+
+\paragraph*{Abelian fates.}
+The ranks are equal, so the rank-weighted and naive conditions coincide here and we may use the
+simpler one. With $a-a^{\mathsf T}=3(P-P^{\mathsf T})$, the criterion \eqref{eq:V7-u1anomaly}
+separates the diagonal from the relative combinations,
+\begin{equation}
+  (a-a^{\mathsf T})\,(1,1,1)^{\mathsf T} = 0,
+  \qquad
+  (a-a^{\mathsf T})\,(1,-1,0)^{\mathsf T} = 3\,(-1,-1,2)^{\mathsf T}\neq0.
+  \label{eq:V7-dP0u1}
+\end{equation}
+For $N\geq2$, the diagonal $U(1)$ is the free centre of mass in the field-theory limit;
+the relative combination $(1,-1,0)$ has a nonzero mixed anomaly and is lifted by a Green--Schwarz coupling and massive, leaving a global selection
+rule. We can confirm the diagonal's masslessness from the St\"uckelberg overlap
+\eqref{eq:V7-GSmatrix}: $K_{\text{diag},\theta^k}=\sum_i N\omega^{ik}=0$ for $k=1,2$, so it
+couples to no twisted axion. The relative combination's overlap is nonzero, consistent with its
+being eaten. With the localized twisted modes retained and the four-dimensional field-theory limit
+understood, the abelian analysis gives one massless $U(1)$, the centre of mass, and two
+relative factors lifted, so the interacting gauge group at the singularity is $\prod_i SU(N)$
+with a single decoupled abelian centre, matching the count Chapter~2 anticipated.
+
+\section{Worked example II: \texorpdfstring{$\mathbb{C}^3/(\mathbb{Z}_2\times\mathbb{Z}_2)$}{C3/(Z2xZ2)} in full}
+\label{sec:V7-Z2worked}
+
+The non-chiral non-isolated case is $\mathbb{C}^3/(\mathbb{Z}_2\times\mathbb{Z}_2)$, with the
+input data of Table~\ref{tab:V7-Z2data}. The group is generated by the three diagonal sign
+matrices, has four one-dimensional real characters, and its McKay adjacency is the doubled $K_4$,
+$a=J-\mathds{1}_4$.
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{ll}
+\toprule
+group & $\mathbb{Z}_2\times\mathbb{Z}_2$, gens $\operatorname{diag}(1,-1,-1)$, etc.\\
+ & (order $4$, non-isolated, non-chiral)\\
+irreducibles & four $\dim 1$, real characters $\chi_{(s,t)}$\\
+adjacency & $a=J-\mathds{1}_4$ (doubled $K_4$), symmetric\\
+$a-a^{\mathsf T}$ & $0$\\
+fixed loci & three lines of $\mathbb{C}^2/\mathbb{Z}_2$, one per generator\\
+\bottomrule
+\end{tabular}
+\caption{Input data for the $\mathbb{C}^3/(\mathbb{Z}_2\times\mathbb{Z}_2)$ consistency check.}
+\label{tab:V7-Z2data}
+\end{table}
+
+\paragraph*{Anomaly vector and kernel.}
+Because the three transverse characters are real, $a=a^{\mathsf T}$, so the antisymmetric part
+vanishes identically and
+\begin{equation}
+  \mathcal{A}=(a-a^{\mathsf T})\,N=0 \quad\text{for every }N.
+  \label{eq:V7-Z2anomaly}
+\end{equation}
+Every rank vector passes this perturbative cubic test; and the integer kernel of
+$a-a^{\mathsf T}$ is all of $\mathbb{Z}^4$. The reader can confirm the symmetry directly from
+$a=J-\mathds{1}$: the all-ones matrix $J$ is symmetric, so $a-a^{\mathsf T}=0$ with no
+computation, and every node has three arrows in and three out, so even the per-node count of
+Table~\ref{tab:V7-anomalyfields} balances trivially.
+
+\paragraph*{Fixed-line classification.}
+The cubic anomaly being empty, the content is in the twisted sectors, and these are the
+fixed-line sectors that \eqref{eq:V7-Z2anomaly} cannot see. There are three nontrivial elements,
+and we classify each by its weights. The generator $g_1=\operatorname{diag}(1,-1,-1)$ has weights
+$v=(0,\tfrac12,\tfrac12)$: the first weight is integral, so $g_1$ fixes the $z_1$-line, the first
+sine factor $2\sin(\pi\cdot0)=0$ vanishes, and along that line $g_1$ acts as
+$\operatorname{diag}(-1,-1)$ on $(z_2,z_3)$, an $\mathbb{C}^2/\mathbb{Z}_2$ surface singularity.
+The partners $g_2=\operatorname{diag}(-1,1,-1)$ and $g_3=\operatorname{diag}(-1,-1,1)$ fix the
+$z_2$- and $z_3$-lines the same way. So all three nontrivial sectors are $\mathcal{N}{=}2$-like
+fixed-line sectors,
+\begin{equation}
+  m_1(g_1)=m_1(g_2)=m_1(g_3)=1,
+  \label{eq:V7-Z2fixed}
+\end{equation}
+none of them isolated, in flat contradiction to the heuristic that an abelian orbifold should be
+a point singularity. The reader can verify directly that no nontrivial element acts freely: each
+has eigenvalue $+1$ on one axis. Table~\ref{tab:V7-Z2sectors} classifies all three nontrivial
+elements at once, and Figure~\ref{fig:V7-Z2fixedlines} draws the three lines meeting at the
+origin.
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{lcccc}
+\toprule
+element & weights $v$ & fixed locus & sine factor & sector type\\
+\midrule
+$g_1=\operatorname{diag}(1,-1,-1)$ & $(0,\tfrac12,\tfrac12)$ & $z_1$-line & $0$ & $\mathcal{N}{=}2$-like\\
+$g_2=\operatorname{diag}(-1,1,-1)$ & $(\tfrac12,0,\tfrac12)$ & $z_2$-line & $0$ & $\mathcal{N}{=}2$-like\\
+$g_3=\operatorname{diag}(-1,-1,1)$ & $(\tfrac12,\tfrac12,0)$ & $z_3$-line & $0$ & $\mathcal{N}{=}2$-like\\
+\bottomrule
+\end{tabular}
+\caption{The three nontrivial twisted sectors of
+$\mathbb{C}^3/(\mathbb{Z}_2\times\mathbb{Z}_2)$. Each element has one integral weight, fixes a
+complex line of $\mathbb{C}^2/\mathbb{Z}_2$ singularities, has a vanishing sine factor, and is
+$\mathcal{N}{=}2$-like. None is fully localized, so none contributes to the four-dimensional
+cubic anomaly, consistent with $a=a^{\mathsf T}$.}
+\label{tab:V7-Z2sectors}
+\end{table}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=1.0]
+  \draw[very thick,RoyalBlue,-{Stealth[length=2mm]}] (0,0) -- (2.8,0)
+    node[right,font=\footnotesize]{$z_1$ ($g_1$ fixes)};
+  \draw[very thick,RoyalBlue,-{Stealth[length=2mm]}] (0,0) -- (-1.5,-1.1)
+    node[below left,font=\footnotesize]{$z_2$ ($g_2$)};
+  \draw[very thick,RoyalBlue,-{Stealth[length=2mm]}] (0,0) -- (0,2.3)
+    node[above,font=\footnotesize]{$z_3$ ($g_3$)};
+  \fill (0,0) circle (1.8pt);
+  \node[font=\scriptsize] at (0.55,-0.3) {origin};
+  \node[font=\scriptsize,align=center] at (2.1,0.5) {$\mathbb{C}^2/\mathbb{Z}_2$\\in $(z_2,z_3)$};
+\end{tikzpicture}
+\caption{The non-isolated singular locus of $\mathbb{C}^3/(\mathbb{Z}_2\times\mathbb{Z}_2)$:
+three complex lines of $\mathbb{C}^2/\mathbb{Z}_2$ singularities meeting at the origin, one fixed
+by each nontrivial generator. Each line is a fixed-line ($\mathcal{N}{=}2$-like) sector with a
+vanishing sine factor. (Schematic: the three complex lines are drawn as real axes.)}
+\label{fig:V7-Z2fixedlines}
+\end{figure}
+
+\paragraph*{Twisted traces and the running.}
+Order the character labels as $(0,0)$, $(1,0)$, $(0,1)$, $(1,1)$, with
+$\chi_{(s,t)}(g_1^a g_2^b)=(-1)^{sa+tb}$. Then the three traces are
+\begin{equation}
+ \bigl(\operatorname{Tr}\gamma_{g_1},\operatorname{Tr}\gamma_{g_2},
+       \operatorname{Tr}\gamma_{g_3}\bigr)
+ = (N_0-N_1+N_2-N_3,\ N_0+N_1-N_2-N_3,\ N_0-N_1-N_2+N_3).
+ \label{eq:V7-Z2traces}
+\end{equation}
+For example, ranks $(3,4,5,6)$ give $(-2,-4,0)$ despite the vanishing cubic vector.
+This explicitly separates the trace condition from the cubic test.
+
+The Chan--Paton traces are still given by \eqref{eq:V7-cptrace}, now with the real characters of
+$\mathbb{Z}_2\times\mathbb{Z}_2$. At the regular ranks $N_i=N$ they vanish off the identity by
+\eqref{eq:V7-regchar}, so a regular brane sources no twisted field as always. But because the
+sine factors vanish, even a nonzero trace in one of these sectors is multiplied by zero in the
+schematic localized tadpole \eqref{eq:V7-tadpole}: that is not the statement that the sector is
+absent, only that its data are not a four-dimensional localized tadpole. What the three sectors
+carry instead is the logarithmic running of three $\mathcal{N}{=}2$-like
+$\mathbb{C}^2/\mathbb{Z}_2$ subsectors, beta-function data for the gauge couplings rather than a
+cubic anomaly. This is the example that forces the slogan \eqref{eq:V7-slogan}: the quiver is
+anomaly-free for \emph{all} ranks, the cubic count is empty at every rank, and yet it is far
+from a complete compact model, because the three fixed-line sectors still constrain any
+embedding. The abelian sector adds nothing chiral here: with $a-a^{\mathsf T}=0$ every
+$Q_\lambda$ is mixed-anomaly-free by \eqref{eq:V7-u1anomaly}, so a possible axionic mass would be independent of this mixed-anomaly test.
+Its presence depends on which fixed-line modes become dynamical.
+
+For a bounded illustration of the mass question, take regular ranks $N_i=3$ and
+\emph{suppose} that three real axions with kinetic metric $G=\mathds{1}_3$ are dynamical,
+with the character couplings just computed. In the node basis their charge matrix is
+\begin{equation}
+ q=3\begin{pmatrix}1&-1&1&-1\\1&1&-1&-1\\1&-1&-1&1\end{pmatrix},\qquad
+ q^{\mathsf T}q=9(4\mathds{1}_4-J),\qquad
+ \ker q=\mathbb{R}(1,1,1,1).
+ \label{eq:V7-masskernel}
+\end{equation}
+The rows of $q/3$ are orthogonal to the constant vector and span its three-dimensional
+complement. Thus the diagonal is the only massless direction in this stipulated kinetic
+model, even though every direction passes the mixed-anomaly test. This calculation does
+not assert that the three axions are normalizable in the noncompact orbifold. It isolates
+the extra physical assumption needed to turn the traces into masses.
+
+\section{Worked example III: \texorpdfstring{$\Delta(27)$}{Delta(27)} regular ranks}
+\label{sec:V7-D27worked}
+
+The non-abelian case is the trihedral group $\Delta(27)$, which we use to show that the rank
+weights of \S\ref{sec:V7-abelian} are not optional. The input data are in
+Table~\ref{tab:V7-D27data}: nine one-dimensional irreducibles $\mathbf{1}_{r,s}$
+($r,s\in\mathbb{Z}_3$) and a complex-conjugate pair $\mathbf{3},\overline{\mathbf{3}}$, with the
+directed arrows $\mathbf{1}_{r,s}\to\mathbf{3}\to\overline{\mathbf{3}}\to\mathbf{1}_{r,s}$ and a
+triple arrow $\mathbf{3}\to\overline{\mathbf{3}}$.
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{ll}
+\toprule
+group & $\Delta(27)=(\mathbb{Z}_3\times\mathbb{Z}_3)\rtimes\mathbb{Z}_3$ (order $27$, chiral)\\
+irreducibles & nine $\mathbf{1}_{r,s}$ ($\dim 1$), $\mathbf{3}$, $\overline{\mathbf{3}}$ ($\dim 3$)\\
+arrows & $\mathbf{1}_{r,s}\to\mathbf{3}$, $\mathbf{3}\xrightarrow{\times3}\overline{\mathbf{3}}$,
+        $\overline{\mathbf{3}}\to\mathbf{1}_{r,s}$\\
+regular ranks & $N_{\mathbf{1}_{r,s}}=N$, $N_{\mathbf{3}}=N_{\overline{\mathbf{3}}}=3N$\\
+\bottomrule
+\end{tabular}
+\caption{Input data for the $\Delta(27)$ regular-rank check. The dimension vector is
+$d=(1,\dots,1,3,3)$ over the eleven nodes.}
+\label{tab:V7-D27data}
+\end{table}
+
+The arrows close into one directed cycle through three layers, drawn schematically in
+Figure~\ref{fig:V7-D27quiver}: the nine $\mathbf{1}_{r,s}$ each emit one arrow to $\mathbf{3}$,
+the $\mathbf{3}$ emits a triple arrow to $\overline{\mathbf{3}}$, and $\overline{\mathbf{3}}$
+emits one arrow back to each $\mathbf{1}_{r,s}$. The asymmetry of the layers is the chirality,
+and it is also what makes the unweighted and rank-weighted $U(1)$ criteria disagree below.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=1.0,font=\footnotesize]
+  \foreach \i in {0,1,2,3,4,5,6,7,8}{
+    \node[gaugenode,minimum size=4.5mm,font=\tiny] (a\i) at ({-3.6+0.9*\i},2.0) {$\mathbf{1}$};
+  }
+  \node[gaugenode,label={[font=\scriptsize]left:$U(3N)$}] (3) at (-1.6,-0.1) {$\mathbf{3}$};
+  \node[gaugenode,label={[font=\scriptsize]right:$U(3N)$}] (3b) at (1.6,-0.1) {$\overline{\mathbf{3}}$};
+  \foreach \i in {0,1,2,3,4,5,6,7,8}{
+    \draw[bifund,gray!65] (a\i) -- (3);
+    \draw[bifund,gray!65] (3b) -- (a\i);
+  }
+  \draw[bifund] (3) to[bend right=38] node[midway,below,font=\footnotesize]{$\times3$} (3b);
+\end{tikzpicture}
+\caption{The $\Delta(27)$ quiver (schematic). Nine one-dimensional nodes (top, each a $U(N)$
+factor) send one arrow each to the $\mathbf{3}$; the $\mathbf{3}$ sends a triple arrow to
+$\overline{\mathbf{3}}$; and $\overline{\mathbf{3}}$ sends one arrow back to each
+$\mathbf{1}_{r,s}$. The two lower nodes carry $U(3N)$ at regular ranks. The directed cycle
+$\{\mathbf{1}\}\to\mathbf{3}\to\overline{\mathbf{3}}\to\{\mathbf{1}\}$ is chiral.}
+\label{fig:V7-D27quiver}
+\end{figure}
+
+\paragraph*{Regular-rank anomaly.}
+The regular ranks are $N_i=N\dim R_i$, so
+\begin{equation}
+  N_{\mathbf{1}_{r,s}}=N ,\qquad N_{\mathbf{3}}=N_{\overline{\mathbf{3}}}=3N,
+  \label{eq:V7-D27ranks}
+\end{equation}
+and $\sum_i N_i\dim R_i = N\sum_i(\dim R_i)^2 = N(9\cdot1+9+9)=27N=N|\Gamma|$, the size of the
+regular representation, a first arithmetic check that no irreducible was dropped. The chiral
+arrows make the quiver directed, but at the regular ranks the rank-weighted incoming and outgoing
+indices agree node by node, by \eqref{eq:V7-regsum}, so $(a-a^{\mathsf T})N=0$ holds
+automatically. The reader can check the two most informative nodes by hand. At the $\mathbf{3}$
+node the only outgoing arrows are the triple arrow to $\overline{\mathbf{3}}$, contributing
+$a_{\mathbf{3},\overline{\mathbf{3}}}\,N_{\overline{\mathbf{3}}}=3\cdot3N=9N$ fundamentals, while
+the incoming arrows are the nine from the $\mathbf{1}_{r,s}$, contributing
+$\sum_{r,s}a_{\mathbf{1}_{r,s},\mathbf{3}}\,N_{\mathbf{1}_{r,s}}=9\cdot1\cdot N=9N$
+antifundamentals: equal, so the node is anomaly-free. At a $\mathbf{1}_{r,s}$ node the single
+outgoing arrow to $\mathbf{3}$ gives $1\cdot N_{\mathbf{3}}=3N$ and the single incoming arrow
+from $\overline{\mathbf{3}}$ gives $1\cdot N_{\overline{\mathbf{3}}}=3N$: equal again. Thus the
+regular brane passes the cubic test.
+
+\paragraph*{The rank weights are decisive.}
+Now the point of the example. Consider the diagonal centre-of-mass $U(1)$, $\lambda=(1,\dots,1)$.
+By \eqref{eq:V7-Qlambdacharge} it is charged on no bifundamental, so it is manifestly
+mixed-anomaly-free, and the direct count \eqref{eq:V7-mixedanomaly} gives $A_k=0$ at every node.
+The rank-weighted criterion \eqref{eq:V7-u1anomaly} agrees: $N\!\circ\!\lambda=N=N d$, and
+$(a-a^{\mathsf T})d=0$ certifies it. But the \emph{naive} criterion fails here. Test
+$(a-a^{\mathsf T})\lambda$ with $\lambda=(1,\dots,1)$: this is the vector of out-degree minus
+in-degree at each node, and the quiver is chiral, so it does not vanish. At the $\mathbf{3}$
+node, for instance, the out-degree is $a_{\mathbf{3},\overline{\mathbf{3}}}=3$ (the triple arrow)
+while the in-degree is $\sum_{r,s}a_{\mathbf{1}_{r,s},\mathbf{3}}=9$ (nine incoming arrows), so
+\begin{equation}
+  \bigl[(a-a^{\mathsf T})\,(1,\dots,1)\bigr]_{\mathbf{3}}
+   = 3-9 = -6 \;\neq\; 0.
+  \label{eq:V7-D27naivefail}
+\end{equation}
+The naive condition would therefore brand the harmless diagonal $U(1)$ as anomalous, which is
+wrong; the rank-weighted condition, which restores the factor $N_{\overline{\mathbf{3}}}=3N$ on
+the outgoing arrow and $N_{\mathbf{1}_{r,s}}=N$ on the incoming ones, gives $3\cdot3N-9\cdot1
+\cdot N=0$ correctly. This is exactly the failure mode the warning box named: at unequal ranks
+the dimension weights matter, and $\Delta(27)$, with its mix of $\dim 1$ and $\dim 3$ nodes, is
+the smallest place in the chapter where one sees it. We are \emph{not} classifying all
+anomaly-free fractional ranks of $\Delta(27)$ here; this example exists only to expose the
+rank-weighting that is invisible in the equal-rank abelian quivers. Solving the full anomaly-free
+$U(1)$ lattice and the fractional-rank kernel is a larger exercise; the remaining kernel directions require a separate calculation. The rank weights already
+explain why the diagonal charge is harmless.
+
+A non-diagonal charge tests more than the neutral diagonal does. Take three regular branes,
+so the nine singlet nodes have rank $3$ and the last two nodes have rank $9$. Set
+$\lambda_{\mathbf{1}_{0,0}}=1$, the other eight singlet coefficients to zero,
+$\lambda_{\mathbf3}=2$, and $\lambda_{\overline{\mathbf3}}=-1$. At any singlet node,
+\[
+ A_{\mathbf1}=9(\lambda_{\mathbf1}-2)+9(-1-\lambda_{\mathbf1})=-27.
+\]
+At the other two nodes the same arrow count gives
+\begin{equation}
+ A_{\mathbf3}=3\cdot9(2+1)+3(1-2)+8\cdot3(0-2)=30,
+ \qquad A_{\overline{\mathbf3}}=51.
+ \label{eq:V7-D27nondiagonal}
+\end{equation}
+These are the doubled coefficients $A_k$; with $T(\Box)=1/2$ the standard triangle
+coefficients are $-27/2$, $15$, and $51/2$. Here all nodes carry a genuine cubic
+non-abelian factor, and the charge differences are nonzero, so neither small ranks nor
+neutrality can hide a sign or normalization error.
+
+\section{What the consistency analysis gives}
+\label{sec:V7-gap}
+
+The directed matter spectrum determines a rank-weighted cubic coefficient. Solving its
+full rank equation gives a lattice, from which nonnegative ranks must be selected.
+The Chan--Paton traces express the same rank data in a basis adapted to twisted sectors.
+Their interpretation changes with the fixed locus. Finally, the mixed abelian anomaly and
+the axionic mass matrix answer different questions: one counts charged fermions, while the
+other needs dynamical closed-string modes and their kinetic terms.
+
+\label{sec:V7-localvscompact}%
+These calculations impose necessary conditions on the local construction. They do not by
+themselves establish every gauge consistency condition or a complete string background.
+A compact embedding must cancel total Ramond--Ramond charge, including untwisted charge,
+over its cycles and all its sources. Global anomalies and discrete charge constraints also
+require their own tests. The next chapter introduces orientifold contributions; a complete
+embedding additionally specifies the other branes, fluxes, and global geometry.
+
+\begin{keybox}{Consistency checklist}
+Given an adjacency $a_{ij}$, ranks $N_i$, and the cubic $W$:
+\begin{enumerate}\itemsep0pt
+\item check that $W$ is gauge invariant (closed oriented loops, $\varepsilon$-contracted);
+\item form $(a-a^{\mathsf T})N$; interpret cubic coefficients at $N_i\geq3$, check
+$SU(2)$ parity separately, and state when the full rank equation is imposed;
+\item compute the integer kernel $\ker_{\mathbb{Z}}(a-a^{\mathsf T})$ (Smith normal form) for the
+fractional directions, then impose nonnegative total ranks;
+\item compute the Chan--Paton traces $\operatorname{Tr}\gamma_g=\sum_i N_i\chi_i(g)$;
+\item separate the fully localized sectors (no fixed line) from the fixed-line
+$\mathcal{N}{=}2$-like ones via the sine factors;
+\item for each $U(1)$ direction $\lambda$, test the rank-weighted
+$(a-a^{\mathsf T})(N\!\circ\!\lambda)=0$ and identify the dynamical axionic couplings needed for its mass;
+\item state the local conditions tested and the additional data needed for compact completion.
+\end{enumerate}
+\end{keybox}
+
+\begin{keybox}{Common misconception: local consistency is global consistency}
+Passing local anomaly and trace conditions does not arrange global charge neutrality.
+Anomaly cancellation also does not by itself make an abelian gauge boson massless.
+Each assertion requires the corresponding spectrum, couplings, and boundary conditions.
+\end{keybox}
+
+The annulus derivation of the localized tadpole relation and the closed-string kinetic
+normalizations have been used as physical inputs. The chapter derives their quiver arithmetic,
+not the full worldsheet amplitude. It classifies fixed sectors but does not compute their
+exact running. Those dynamics and compact completion require the additional constructions
+and background data described above.
+
+\section*{Status and sources}
+\addcontentsline{toc}{section}{Status and sources}
+\markboth{Status and sources}{Status and sources}
+{\footnotesize
+\noindent This section is for source tracking and internal consistency, not part of the first
+reading. The evidence-code tags (\ec{WS} a physical-worldsheet derivation in the untwisted string,
+\ec{MATH} a mathematical theorem with stated hypotheses and proof status), the convention pointers, and the anchors are collected here, keyed by
+section. The chapter completes the $\mathbb{C}^3/\Gamma$ ($\mathcal{N}{=}1$)
+construction of Chapter~6 by its consistency conditions, after the quiver-from-projection of
+\textcite{Douglas:1996sw}, the chiral orbifold daughters of \textcite{Lawrence:1998ja}, the
+orbifold tadpole/anomaly relation of \textcite{Aldazabal:1998mr}, the bottom-up D-branes at
+singularities of \textcite{Aldazabal:2000sa}, and the anomalous-$U(1)$ St\"uckelberg mechanism
+of \textcite{Ibanez:1998qp}. It reuses the McKay adjacency, the arrow orientation
+(fundamental-at-tail arrows), the gauge/rank data, the superpotential inheritance, and the
+Fayet--Iliopoulos / discrete-data conventions; the relative-$U(1)$ infrared fate
+that quiver gauge groups and ranks routed forward is analyzed subject to the closed-string kinetic premises. No new convention is introduced. Selected arithmetic
+follows from the stated dimension and charge conventions.
+
+\medskip\noindent\textsf{\textcolor{RoyalBlue}{\textbf{\S\ref{sec:V7-intro}\enspace Why a drawable quiver still needs consistency checks.}}}\enspace
+Framing: the place in Volume~VI, the three levels of consistency
+(Table~\ref{tab:V7-levels}), the regime of each, and the computational roadmap (the three
+objects: the anomaly vector, the twisted Chan--Paton traces, the $U(1)$ coupling matrix). The overview inherits the premises and limitations of the detailed claims; it supplies
+no additional physical evidence.
+
+\medskip\noindent\textsf{\textcolor{RoyalBlue}{\textbf{\S\ref{sec:V7-anomaly}\enspace Non-abelian anomalies.}}}\enspace
+The cubic $SU(N_i)^3$ anomaly as the antisymmetric adjacency acting on the ranks
+\eqref{eq:V7-anomaly} (with the matter-content Table~\ref{tab:V7-anomalyfields}), anomaly freedom
+\eqref{eq:V7-anomalyfree}, the regular-rank identity \eqref{eq:V7-regsum} and automatic
+cancellation, the $SU(2)$/Witten qualifier, and the $dP_0$ rank quantization
+\eqref{eq:V7-dP0ranks}. have field-theory index premises and mathematical arithmetic, not a
+worldsheet proof from these checks. Primary physical classification remains unassigned (McKay multiplicities, fundamental-at-tail arrows, quiver gauge groups and ranks;
+\textcite{Lawrence:1998ja}). $\mathcal{A}$ two ways and the regular-rank
+vanishing; the $dP_0$ kernel $=$ the line $N_0=N_1=N_2$.
+
+\medskip\noindent\textsf{\textcolor{RoyalBlue}{\textbf{\S\ref{sec:V7-fractional}\enspace Fractional ranks and the integer kernel.}}}\enspace
+The decomposition \eqref{eq:V7-fractional}, the reduced anomaly \eqref{eq:V7-fractanomaly}, the
+integer kernel \eqref{eq:V7-intkernel} as a method (Smith normal form; nonnegativity), the three
+regimes (Table~\ref{tab:V7-kernels}), and the circulant $\mathbb{C}^3/\mathbb{Z}_n$ drill
+\eqref{eq:V7-circeig}. is lattice algebra, derived under the full rank equation (McKay multiplicities, quiver gauge groups and ranks). the
+rational nullity and a generator for $dP_0$ (dimension one) and
+$\mathbb{C}^3/(\mathbb{Z}_2\times\mathbb{Z}_2)$ (full), while a rank vector outside the kernel gives a nonzero anomaly.
+
+\medskip\noindent\textsf{\textcolor{RoyalBlue}{\textbf{\S\ref{sec:V7-tadpole}\enspace Twisted RR tadpoles from the annulus.}}}\enspace
+The cylinder in the closed channel, the Chan--Paton trace \eqref{eq:V7-cptrace}, the
+regular-representation vanishing \eqref{eq:V7-regchar}, and the kinematic sine factors / twisted
+tadpole \eqref{eq:V7-tadpole}. uses a sourced physical-worldsheet amplitude; the character identity is separate algebra (orbifold action; \textcite{Douglas:1996sw},
+\textcite{Douglas:1997de}, \textcite{Aldazabal:2000sa}). Foundations for the orbifold
+cylinder/boundary-state amplitudes are finite-group character theory and the new anomaly inflow and the Green--Schwarz mechanism (anomaly inflow and the
+tadpole/anomaly dictionary, with the Green--Schwarz/St\"uckelberg mass; developed further in the treatment of orientifold anomalies and in the planned
+anomaly volume). $\operatorname{Tr}\gamma_g=\sum_i N_i\chi_i(g)$ from the
+character tables, the regular-rep vanishing off $e$, while a fractional-brane character can be nonzero.
+
+\medskip\noindent\textsf{\textcolor{RoyalBlue}{\textbf{\S\ref{sec:V7-fixedline}\enspace Localized versus fixed-line sectors.}}}\enspace
+The fully localized ($\mathcal{N}{=}1$) versus fixed-line ($\mathcal{N}{=}2$-like) split via the
+sine factors / eigenvalue $1$ \eqref{eq:V7-fixeddim}, the duality of the localized tadpoles with
+the cubic anomaly, the ``vanishing sine factor is not absence'' warning, and the slogan
+\eqref{eq:V7-slogan}. uses the sourced localized-tadpole relation; fixed-locus arithmetic alone does not derive it (\textcite{Lawrence:1998ja},
+\textcite{Aldazabal:1998mr}; anomaly inflow and the Green--Schwarz mechanism). This files (only fully localized
+twisted tadpoles are four-dimensional cubic anomalies; fixed-line sectors are
+$\mathcal{N}{=}2$-like running). the per-element fixed-line classification for
+$dP_0$ (all isolated) and $\mathbb{C}^3/(\mathbb{Z}_2\times\mathbb{Z}_2)$ (three fixed lines),
+tied to the vanishing sine factor.
+
+\medskip\noindent\textsf{\textcolor{RoyalBlue}{\textbf{\S\ref{sec:V7-abelian}\enspace The abelian sector.}}}\enspace
+The decomposition \eqref{eq:V7-uniti}, the bifundamental charges \eqref{eq:V7-Qlambdacharge}, the
+\emph{full mixed-anomaly derivation} \eqref{eq:V7-mixedanomaly}--\eqref{eq:V7-mixedreduced} with
+the \textbf{rank-weighted} anomaly-free condition \eqref{eq:V7-u1anomaly} (the correction: the
+naive $(a-a^{\mathsf T})\lambda=0$ is a uniform simplification at equal ranks), the Green--Schwarz coupling
+matrix \eqref{eq:V7-GSmatrix}, the St\"uckelberg mass \eqref{eq:V7-stueckelberg}, the four fates
+keyed to the two computed quantities (Table~\ref{tab:V7-u1}), and the Fayet--Iliopoulos D-term
+$\mu_i=\zeta_i$ \eqref{eq:V7-fi} as the twisted-NSNS partner of the RR axion. use sourced RR and NSNS couplings; the mass-kernel result is conditional
+on dynamical real axions and a positive kinetic metric (quiver gauge groups and ranks, resolution and discrete data; \textcite{Ibanez:1998qp}, \textcite{Douglas:1997de};
+anomaly inflow and the Green--Schwarz mechanism). This files (anomaly-free does not imply massless; local does not
+imply compact). the mixed anomaly two ways (bifundamental count vs the closed
+form), the diagonal COM anomaly-free, and the \emph{rank-weighted} criterion versus the failing
+naive one on $\Delta(27)$.
+
+\medskip\noindent\textsf{\textcolor{RoyalBlue}{\textbf{\S\ref{sec:V7-dP0worked}--\ref{sec:V7-D27worked}\enspace Worked examples.}}}\enspace
+$dP_0$ in full (anomaly vector and one-dimensional kernel, the twisted CP traces
+$\operatorname{Tr}\gamma_{\theta^k}=N_0+\omega^k N_1+\omega^{2k}N_2$ \eqref{eq:V7-dP0cptrace}
+vanishing iff equal ranks, the diagonal-vs-relative $U(1)$ fates);
+$\mathbb{C}^3/(\mathbb{Z}_2\times\mathbb{Z}_2)$ in full ($a=a^{\mathsf T}$, anomaly-free for all
+ranks \eqref{eq:V7-Z2anomaly}, the three fixed-line sectors classified \eqref{eq:V7-Z2fixed}, the
+running); and $\Delta(27)$ (regular ranks \eqref{eq:V7-D27ranks}, the per-node regular-rank
+check, and the explicit failure of the naive $U(1)$ criterion \eqref{eq:V7-D27naivefail} that
+the rank weights repair). worked. 
+
+\medskip\noindent\textsf{\textcolor{RoyalBlue}{\textbf{\S\ref{sec:V7-gap}\enspace What the consistency analysis gives.}}}\enspace
+The summary of the anomaly and trace calculations and conditional mass criterion, the local/compact boundary, the consistency
+checklist, and what is deferred: anomaly inflow and
+the Green--Schwarz mass (cited, anomaly inflow and the Green--Schwarz mechanism), the fixed-line running (Part~III), and the compact
+completions and orientifold charges (Chapter~8 and beyond). states the local/compact boundary; primary classification is left unassigned. No
+worldsheet derivation of a compact completion is supplied. This files (local consistency $\neq$ compact consistency).
+\medskip\noindent\textbf{Further sources and calculation scope.}
+For the weighted tadpole constraint use \textcite{Aldazabal:2000sa},
+\S2.2, equations (2.14)--(2.18); the absent-factor qualification and the mixed anomaly
+normalization appear in \S2.3, before (2.19). The two-form coupling and its NSNS partner
+are respectively (2.2) and (5.1) of \textcite{Ibanez:1998qp}.
+The symbol $\mathcal{T}_k$ is a weighted cancellation condition, not a normalized emission
+amplitude. The exact examples establish the identities and Smith nullity for the stated lattices. A general saturated-basis construction requires a separate argument. The detailed Witten-anomaly
+derivation locator and a general nonabelian fixed-line amplitude derivation remain outstanding.
+For the abelian fixed-line amplitude and running relation, see \textcite{Leigh:1998hj},
+\S4, (21) and (28), printed pp.~10--11. This is the brane-box/orbifold route, not a
+general nonabelian amplitude theorem. For volume-dependent axion masses and
+four-dimensional anomaly-free massive factors, see \textcite{Antoniadis:2002cs},
+\S1, points 2--3, and \S5, printed pp.~24--25. Those orientifold examples do not
+supply a normalizable mode spectrum for the noncompact example here.
+The doublet-parity obstruction is stated in the primary abstract of
+\textcite{Witten:1982fp}, p.~324; its detailed derivation and general-representation
+extension have not been checked here. The BF source coupling has worldsheet support;
+the kinetic identification, dual axion shift, and anomaly-canceling coefficients are
+separate physical inputs. The Gram-kernel equality is only linear algebra once the
+real charge matrix and positive metric are given.
+No arithmetic check proves a compact completion.
+\par}
+
+\section*{References}
+\addcontentsline{toc}{section}{References}
+\nocite{Douglas:1996sw,Lawrence:1998ja,Douglas:1997de,Aldazabal:1998mr,Aldazabal:2000sa,Ibanez:1998qp,Johnson:2003gi}
+\printbibliography[heading=none]

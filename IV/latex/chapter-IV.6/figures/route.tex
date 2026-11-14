@@ -1,0 +1,14 @@
+\begin{tikzpicture}[>=Latex, font=\small, node distance=10mm]
+\tikzset{routebox/.style={draw=blue!55!black,rounded corners=2pt,align=center,minimum width=32mm,minimum height=12mm,fill=blue!5}}
+\node[routebox] (form) {closed form and\\plane bound};
+\node[routebox,right=14mm of form] (cycle) {realized compact\\saturating cycle};
+\node[routebox,right=14mm of cycle] (volume) {minimal volume\\in homology class};
+\draw[->,thick] (form.north) .. controls +(0,9mm) and +(0,9mm) .. node[above,align=center]{Stokes and inequality} (volume.north);
+\draw[->,thick] (cycle) -- (volume);
+\node[routebox,below=15mm of form] (action) {specified wrapped\\brane action};
+\node[routebox,right=14mm of action] (energy) {leading wrapped\\rest energy};
+\node[routebox,right=14mm of energy] (state) {spacetime BPS\\state, if present};
+\draw[->,thick] (action) -- (energy);
+\draw[->,thick] (volume.south) -- (energy.north);
+\draw[->,thick] (energy) -- (state);
+\end{tikzpicture}

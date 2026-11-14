@@ -1,0 +1,372 @@
+\chapter{Calabi--Yau manifolds: holonomy, moduli, Hodge structure}
+\label{FI-III-2-chapter}
+
+\section{A compact space and a cone}
+\label{FI-III-2-opening}
+
+Suppose the six internal directions of a ten-dimensional string background form a compact Kähler manifold. Its local metric determines a Ricci form, but a supersymmetry parameter has to return to itself after transport around every loop. A holomorphic volume form must likewise be defined on the whole space, not merely in one chart. Those are three different tests. The contrast becomes visible on a flat torus and on a freely acting quotient of that torus: both are Ricci-flat, while the quotient loses its global holomorphic top form.
+
+Brane constructions also meet noncompact Calabi--Yau cones. A cone has a radial direction, a compact link, and a Reeb flow that grades holomorphic functions; for irrational weights its orbits need not close. Its character can measure link volume under geometric hypotheses. Neither compact Ricci-flat existence nor physical supersymmetry follows from that character. We will develop the compact and cone routes with the same habit: name the condition actually used, calculate it on a simple object, and then identify the additional hypothesis needed for a physical conclusion.
+
+Chapter 1 supplied the Kähler form and Ricci conventions. The present chapter turns them into global holonomy, deformation, Hodge, and cone data. Chapter 3 will revisit quotient singularities; Chapters 4 and 11 will use the grading and periods respectively.
+
+\section{From the Ricci form to a global volume form}
+\label{FI-III-2-global}
+
+When does a compact Kähler space support the geometric data sought in a supersymmetric compactification? Let $X$ be a connected complex $n$-fold with complex structure $I$. Its canonical bundle $K_X=\Lambda^nT^{*(1,0)}X$ has local frame $dz^1\wedge\cdots\wedge dz^n$. A holomorphic trivialization means a nowhere-vanishing holomorphic section $\Omega$ of this bundle. It is stronger than a vanishing first Chern class in real cohomology. We retain the Chapter 1 convention
+\begin{equation}\label{FI-III-2-eq-metric}
+ ds^2=2g_{a\bar b}dz^a d\bar z^{\bar b},\qquad
+ J=i g_{a\bar b}dz^a\wedge d\bar z^{\bar b},\qquad dJ=0.
+\end{equation}
+The Ricci form of this Kähler metric is
+\begin{equation}\label{FI-III-2-eq-rho}
+ \rho=-i\partial\bar\partial\log\det(g_{a\bar b}),\qquad
+ [\rho/(2\pi)]=c_1(TX)_{\mathbb R}=-c_1(K_X)_{\mathbb R}.
+\end{equation}
+The last equality concerns real de Rham classes. It cannot detect a flat bundle with a finite nontrivial holomorphic transition character. In a holomorphic coordinate change $z\mapsto w$, a top-form frame changes by $\det(\partial w/\partial z)$. Equation~\eqref{FI-III-2-eq-rho} measures the curvature of the induced canonical connection, while that transition determinant also records its global gluing.
+
+The compact existence theorem has precise input. On a closed connected Kähler manifold, choose a Kähler class $[J]$ and a real closed $(1,1)$ form representing $2\pi c_1(TX)$. The Calabi--Yau theorem gives a unique Kähler metric in that class whose Ricci form is the chosen form. In particular, when $c_1(TX)_{\mathbb R}=0$, we may choose the target form to be zero and obtain
+\begin{equation}\label{FI-III-2-eq-yau}
+ c_1(TX)_{\mathbb R}=0,\quad [J]\text{ fixed}
+ \quad\Longrightarrow\quad \rho(J_{\rm RF})=0,\quad [J_{\rm RF}]=[J].
+\end{equation}
+This is a cited compact theorem, not a solution of its nonlinear Monge--Ampère equation here. Its uniqueness is within the selected complex structure and Kähler class. The theorem does not apply directly to an affine singularity or an incomplete noncompact metric.
+
+Parallel transport along contractible loops generates the restricted holonomy $\operatorname{Hol}^0(g)$; transport along all loops generates the full group $\operatorname{Hol}(g)$. For a Kähler metric, holonomy starts inside $U(n)$. Its determinant acts on $K_X$, and the determinant connection has curvature proportional to $\rho$. Consequently
+\begin{equation}\label{FI-III-2-eq-hol0}
+ \rho=0\quad\Longleftrightarrow\quad
+ \operatorname{Hol}^0(g)\subseteq SU(n).
+\end{equation}
+Flat curvature removes infinitesimal determinant rotation. It need not remove a finite determinant acquired around a noncontractible loop. If $K_X$ has a nowhere-vanishing holomorphic $\Omega$ on compact Ricci-flat Kähler $X$, the Bochner argument makes $\Omega$ parallel, and then $\operatorname{Hol}(g)\subseteq SU(n)$. Conversely, full holonomy contained in $SU(n)$ fixes a nonzero top tensor; parallel transport carries it to a global parallel complex top form. Even this inclusion need not be equality: a flat complex torus has trivial holonomy, and $K3\times T^2$ has smaller product holonomy than $SU(3)$. Exact $SU(n)$ holonomy needs further irreducibility and exclusion of smaller special holonomy.
+
+An explicit free quotient tests the global step. Take a square product torus
+\begin{equation}\label{FI-III-2-eq-torus-quotient}
+ T=\mathbb C^2/(\mathbb Z+i\mathbb Z)^2,\qquad
+ g(z_1,z_2)=(-z_1,z_2+\tfrac12),\qquad g^2=1\ \text{on }T.
+\end{equation}
+The translation in $z_2$ makes $g$ free: a fixed point would require $1/2$ to be a lattice element. Thus $X=T/\langle g\rangle$ is a smooth compact flat Kähler manifold. On the cover, $\Omega_T=dz_1\wedge dz_2$, but
+\begin{equation}\label{FI-III-2-eq-quotient-character}
+ g^*\Omega_T=(-dz_1)\wedge dz_2=-\Omega_T.
+\end{equation}
+Any holomorphic top form on $T$ has constant coefficient, so no nonzero one is invariant and descends. The quotient has $\rho=0$ and $\operatorname{Hol}^0=\{1\}$, yet its full holonomy includes a determinant $-1$ element and its holomorphic canonical bundle has order two. It is useful to check the topological claim more carefully. In real coordinates $z_2=x_2+i y_2$, the smooth nowhere-zero form
+\begin{equation}\label{FI-III-2-eq-smooth-section}
+ \widetilde\Omega=e^{2\pi i x_2}\,dz_1\wedge dz_2,\qquad
+ g^*\widetilde\Omega=(-1)(-1)\widetilde\Omega=\widetilde\Omega
+\end{equation}
+descends as a smooth canonical section. It is not holomorphic. Hence $c_1(K_X)=0$ even integrally in this example, despite the nontrivial holomorphic bundle. The example distinguishes holomorphic triviality from both real and integral Chern-class vanishing; it is not an example of nonzero integral torsion.
+
+Figure~\ref{FI-III-2-fig-global} keeps these implications distinct. The flat torus has $\Omega$ and trivial holonomy; K3 has a global holomorphic two-form and, for its Ricci-flat metric, $SU(2)$ holonomy; the free quotient blocks the descent of $\Omega$. The next section asks which of these geometric distinctions a spinor can see. Chapter 3 will revisit finite actions with fixed points, where even smoothness of the quotient must be checked separately.
+
+\begin{figure}[htbp]\centering
+\input{chapter-IV.2/figures/global.tex}
+\caption{Curvature and global transport test different data. The horizontal implication uses the compact Kähler theorem in a fixed class; the vertical branch needs a globally defined holomorphic top form. The free affine quotient of the flat torus has zero Ricci form but a sign around its quotient loop. The arrows show the involution on both torus factors; the half shift makes the quotient action free.}
+\label{FI-III-2-fig-global}
+\end{figure}
+
+\section{Top forms, quotient weights and invariant spinors}
+\label{FI-III-2-spinors}
+
+Which part of a diagonal quotient can be calculated before solving a compactification? Let $\omega_k=e^{2\pi i/k}$ and let the generator act on $\mathbb C^n$ by $z_a\mapsto\omega_k^{a_a}z_a$, where the integers $a_a$ are understood modulo $k$. Differentiating each coordinate gives
+\begin{equation}\label{FI-III-2-eq-det-test}
+ g^*(dz_1\wedge\cdots\wedge dz_n)
+ =\omega_k^{\sum_a a_a}(dz_1\wedge\cdots\wedge dz_n),\qquad
+ g\in SU(n)\ \Longleftrightarrow\ \sum_a a_a\equiv0\pmod{k}.
+\end{equation}
+The second statement concerns this unitary diagonal representation. It says a local top form is invariant on the smooth quotient locus. It does not make the affine quotient smooth: a scalar action fixes the origin. Nor does it choose a spin structure on a later compact global space.
+
+For a specified subgroup $\Gamma\subset SU(n)$ and its canonical $SU(n)$ spin lift, the complex spin module has the exterior-algebra realization
+\begin{equation}\label{FI-III-2-eq-spin-fock}
+ S\simeq\bigoplus_{p=0}^{n}\Lambda^p\mathbb C^n,\qquad
+ S^+=\bigoplus_{p\ {\rm even}}\Lambda^p\mathbb C^n,\quad
+ S^-=\bigoplus_{p\ {\rm odd}}\Lambda^p\mathbb C^n.
+\end{equation}
+Its basis vector $e_A=e_{a_1}\wedge\cdots\wedge e_{a_p}$ is indexed by a subset $A\subset\{1,\ldots,n\}$. Under the diagonal action it acquires phase $\omega_k^{\sum_{a\in A}a_a}$. Therefore the count of invariant complex components in each chirality is the finite enumeration
+\begin{equation}\label{FI-III-2-eq-subset-count}
+ N_\pm=\#\{A\subset\{1,\ldots,n\}:\ \sum_{a\in A}a_a\equiv0\pmod{k},\quad |A|\ \text{even/odd}\}.
+\end{equation}
+This counts components in the chosen lift. A different allowed lift can multiply a generator by $-1$, when compatible with the group relation, changing which subsets are invariant. A global parallel spinor must also survive the full lifted holonomy of a genuine spin bundle.
+
+For the scalar $\mathbb Z_3$ action with weights $(1,1,1)$, the invariant subsets are $\varnothing$ and $\{1,2,3\}$, since subset sums of sizes one and two are one and two modulo three. Thus
+\begin{equation}\label{FI-III-2-eq-z3-spin}
+ (a_1,a_2,a_3)=(1,1,1)\pmod3,\qquad
+ \sum a_a=3\equiv0,\qquad (N_+,N_-)=(1,1).
+\end{equation}
+The action is effective and has an isolated fixed point at the affine origin. For the $SU(2)$ subgroup embedded in $SU(3)$ with $\mathbb Z_4$ weights $(1,3,0)$, the invariant subsets are $\varnothing,\{3\},\{1,2\},\{1,2,3\}$. Their parities split evenly:
+\begin{equation}\label{FI-III-2-eq-z4-spin}
+ (1,3,0)\pmod4,\qquad \sum a_a=4\equiv0,\qquad
+ (N_+,N_-)=(2,2).
+\end{equation}
+The zero-weight coordinate is a fixed complex line, so the quotient singular locus differs from the isolated scalar case. The action $(1,1,2)$ modulo four illustrates a separate failure: $\sum a_a=4$ actually preserves the top form, whereas $(1,1,1)$ modulo four has determinant phase $\omega_4^3$ and fails it. One must compute the determinant with the actual modulus rather than infer it from a familiar-looking list of weights.
+
+To connect the geometric count with a physical question, specify a ten-dimensional $N=1$ heterotic product background: unwarped four-dimensional Minkowski space times a smooth compact internal six-manifold, zero flux in the stated specialization, and constant dilaton. A candidate supersymmetry parameter is an external spinor tensored with an internal parallel spinor. Under the standard real ten-dimensional Majorana--Weyl reduction, the $SU(3)$, $SU(2)$-embedded, and trivial-holonomy cases above supply respectively one, two, and four candidate four-dimensional Weyl parameters, or
+\begin{equation}\label{FI-III-2-eq-heterotic-count}
+ N_{\rm internal}=1,2,4
+ \quad\longmapsto\quad Q_{\rm geom}=4,8,16\ \text{real four-dimensional charges}.
+\end{equation}
+The first two affine quotients provide the representation count, not themselves smooth compact solutions. To saturate these numbers physically, a smooth global spin lift and the full background are needed. In particular every counted $\eta$ must satisfy the gaugino condition
+\begin{equation}\label{FI-III-2-eq-gaugino}
+ \nabla_m\eta=0,\qquad F_{mn}\Gamma^{mn}\eta=0,
+\end{equation}
+and the chosen gauge field and background must obey the appropriate anomaly and Bianchi consistency conditions. A gauge bundle can remove candidates. Equation~\eqref{FI-III-2-eq-heterotic-count} is therefore a geometric upper bound in this physical specialization, not an unconditional vacuum count. Type-II and eleven-dimensional charge counts require their own premises. The same warning applies to the affine torus quotient in the preceding section: its determinant character already prevents the naive inference of a global top-form spinor from $\rho=0$.
+
+Figure~\ref{FI-III-2-fig-spinors} makes the two subset enumerations visible. Chapter 3 will use the same quotient weights to describe fixed loci, while Chapter II.4 supplies a fuller spinor toolkit.
+\begin{figure}[htbp]\centering
+\input{chapter-IV.2/figures/spinors.tex}
+\caption{The canonical $SU(3)$ lift grades exterior basis states by subset size. For the scalar $\mathbb Z_3$, only the empty and full subsets survive. For weights $(1,3,0)$ modulo four, the unchanged third direction doubles the invariant pair. The boxes show a local representation calculation; the physical background and global spin lift remain separate.}
+\label{FI-III-2-fig-spinors}
+\end{figure}
+
+\section{Complex and Kähler directions in familiar spaces}
+\label{FI-III-2-moduli}
+
+What can change while the manifold remains Kähler with a trivial holomorphic canonical bundle? Two elementary changes already appear on a marked two-torus: its complex shape changes, and its area changes. Write $z=x+\tau y$ with $x,y$ periodic modulo one and $\operatorname{Im}\tau>0$. A flat metric of area $A>0$ is
+\begin{equation}\label{FI-III-2-eq-torus-metric}
+ ds^2=\frac{A}{\operatorname{Im}\tau}|dx+\tau dy|^2,
+ \qquad J=A\,dx\wedge dy.
+\end{equation}
+The Hermitian coefficient in the convention of \eqref{FI-III-2-eq-metric} is $g_{z\bar z}=A/(2\operatorname{Im}\tau)$. The associated form is $i g_{z\bar z}dz\wedge d\bar z=A\,dx\wedge dy$, since $i\,dz\wedge d\bar z=2\operatorname{Im}\tau\,dx\wedge dy$. Thus the two formulas carry the same area normalization. Expanding the real line element gives
+\begin{equation}\label{FI-III-2-eq-torus-matrix}
+ (g_{\mathbb R})=\frac{A}{\operatorname{Im}\tau}
+ \begin{pmatrix}1&\operatorname{Re}\tau\\
+ \operatorname{Re}\tau&|\tau|^2\end{pmatrix},\quad
+ \det g_{\mathbb R}=A^2,\quad\int_{T^2}J=A.
+\end{equation}
+At $A=7/3$ and $\tau=1/2+2i$, the prefactor is $7/6$, so
+\begin{equation}\label{FI-III-2-eq-torus-numeric}
+ (g_{xx},g_{xy},g_{yy})=(7/6,7/12,119/24),\qquad
+ \det g_{\mathbb R}=\frac{7}{6}\frac{119}{24}-\left(\frac7{12}\right)^2=\frac{49}{9}.
+\end{equation}
+The determinant gives $\sqrt{\det g}=A$ on the unit coordinate square in $(x,y)$. Its image under $z=x+\tau y$ is the parallelogram spanned by $1$ and $\tau$ in the complex $z$-plane. That drawing has Euclidean area $\operatorname{Im}\tau$, while the metric factor $A/\operatorname{Im}\tau$ converts it to metric area $A$. Changing $A$ scales the metric at fixed complex chart; changing $\tau$ shears the marked parallelogram and changes complex shape at fixed area. Modular changes of the marked lattice can describe the same unmarked torus. A string compactification also has a $B$ field and other data; this metric example isolates the two geometric directions.
+
+The general infinitesimal complex-structure question uses the holomorphic tangent bundle $TX$. A first-order deformation is represented by a class $[\mu]\in H^1(X,TX)$, locally a $(0,1)$ form valued in $(1,0)$ vectors. If $K_X$ is holomorphically trivial and $\Omega$ is its nowhere-zero section, contraction lowers one holomorphic degree:
+\begin{equation}\label{FI-III-2-eq-contraction}
+ \mu=\mu^a{}_{\bar b}\,d\bar z^{\bar b}\otimes\partial_a
+ \quad\longmapsto\quad
+ \mu\lrcorner\Omega\in\Omega^{n-1,1}(X),\qquad
+ H^1(X,TX)\simeq H^{n-1,1}(X).
+\end{equation}
+The final isomorphism is the compact Kähler cohomological identification under the stated trivialization. In a local frame $\Omega=f\,dz^1\wedge\cdots\wedge dz^n$, the contraction removes $dz^a$ with sign $(-1)^{a-1}$ and inserts $d\bar z^{\bar b}$. Because $f$ never vanishes, the operation is invertible on bundles. This linear algebra explains the tangent-space count. It does not solve the nonlinear deformation equation.
+
+For smooth compact Kähler $X$ with holomorphically trivial $K_X$, the local Bogomolov--Tian--Todorov statement says the Kuranishi base is unobstructed near the given complex structure: sufficiently small infinitesimal complex deformations occur in actual local families. We cite Popovici's published Theorem 1.2 at precisely this compact Kähler specialization. Its theorem is stated for compact Calabi--Yau $\partial\bar\partial$ manifolds; compact Kähler manifolds satisfy the required $\partial\bar\partial$ condition. The theorem includes the nonlinear existence and local convergence missing from \eqref{FI-III-2-eq-contraction}. It says nothing by itself about continuation to arbitrary finite distance, singular quotients, or a smooth global coarse moduli space.
+
+At fixed complex structure, Kähler forms move differently. Their cohomology classes lie in the open Kähler cone
+\begin{equation}\label{FI-III-2-eq-kahler-cone}
+ \mathcal K_X=\{[J]\in H^{1,1}(X,\mathbb R):[J]\text{ contains a positive closed }(1,1)\text{ form}\}.
+\end{equation}
+Its tangent dimension is $h^{1,1}$, but the entire vector space is not positive: on a compact curve $C$, a Kähler class obeys $\int_C J>0$. The class $-[J]$ gives a direct counterexample. The compact Ricci-flat theorem assigns a metric to each class in this cone when its real Chern hypothesis holds; varying the class is not the fixed-class uniqueness statement.
+
+K3 exposes another common conflation. For a marked smooth K3 surface, $H^2(K3,\mathbb R)$ has intersection signature $(3,19)$. The real and imaginary parts of its holomorphic two-form span an oriented positive two-plane $P$; the period line obeys
+\begin{equation}\label{FI-III-2-eq-k3-period}
+ [\Omega]^2=0,\qquad [\Omega]\cdot[\bar\Omega]>0,
+ \qquad P=\operatorname{span}_{\mathbb R}\{\operatorname{Re}\Omega,\operatorname{Im}\Omega\}.
+\end{equation}
+For a Ricci-flat hyperkähler metric, the Kähler class supplies a positive direction orthogonal to that chosen complex period plane. The self-dual three-plane $\Pi=\operatorname{span}_{\mathbb R}\{\operatorname{Re}\Omega,\operatorname{Im}\Omega,J\}$, together with a separate positive scale, describes metric data in this marked setting. Rotating the complex structure within a fixed hyperkähler metric changes which two-plane is called the complex period plane; it need not change the metric three-plane. These are different moduli questions, and neither treats all of $H^{1,1}(K3,\mathbb R)$ as positive. Figure~\ref{FI-III-2-fig-moduli} contrasts this geometry with the torus area and shape. Mirror geometry in Chapter 11 will compare complex and Kähler directions after additional string data are included.
+
+\begin{figure}[htbp]\centering
+\input{chapter-IV.2/figures/moduli.tex}
+\caption{Left: the unit-period $(x,y)$ square maps under $z=x+\tau y$ to the $1,\tau$ parallelogram in the complex plane. Its Euclidean area is $\operatorname{Im}\tau$ and its metric area is $A$. Right: on a marked K3, $\operatorname{Re}\Omega$ and $\operatorname{Im}\Omega$ span a positive two-plane; adjoining a compatible Kähler direction gives a metric positive three-plane, with scale recorded separately. The diagram indicates types of data, not a globally fixed coordinate chart on either moduli space.}
+\label{FI-III-2-fig-moduli}
+\end{figure}
+
+\section{Hodge structure and a quintic count}
+\label{FI-III-2-hodge}
+
+Can one count geometric deformation directions without writing an explicit Ricci-flat metric? On a compact Kähler manifold, complex cohomology decomposes by type, $H^k(X,\mathbb C)=\bigoplus_{p+q=k}H^{p,q}(X)$, with $h^{p,q}=\dim H^{p,q}$. For a smooth compact threefold with holomorphically trivial $K_X$, the top form occupies $H^{3,0}$ and its conjugate occupies $H^{0,3}$. The Hodge symmetries give
+\begin{equation}\label{FI-III-2-eq-hodge-cy3}
+ h^{3,0}=h^{0,3}=1,\qquad h^{p,q}=h^{q,p}=h^{3-p,3-q},\qquad
+ \chi(X)=2\bigl(h^{1,1}-h^{2,1}\bigr)
+\end{equation}
+for the usual connected Calabi--Yau threefold setting with $h^{1,0}=h^{2,0}=0$. The vanishing conditions matter: a complex three-torus also has trivial canonical bundle but a different Hodge diamond.
+
+Let $Q\subset\mathbb P^4$ be a smooth degree-five hypersurface and let $H$ be the hyperplane class restricted to $Q$. Adjunction uses $K_{\mathbb P^4}=\mathcal O(-5)$ and the normal bundle $N_{Q/\mathbb P^4}=\mathcal O(5)|_Q$:
+\begin{equation}\label{FI-III-2-eq-adjunction}
+ K_Q=(K_{\mathbb P^4}\otimes\mathcal O(5))|_Q\simeq\mathcal O_Q,\qquad
+ c(TQ)=\frac{(1+H)^5}{1+5H}.
+\end{equation}
+The first equality gives a holomorphically trivial canonical bundle, not an explicit metric. To see the Euler number, expand the total Chern class through degree three. The inverse denominator is $1-5H+25H^2-125H^3+\cdots$, so
+\begin{equation}\label{FI-III-2-eq-chern-expand}
+ c(TQ)=(1+5H+10H^2+10H^3)(1-5H+25H^2-125H^3)+\cdots
+ =1+10H^2-40H^3+\cdots.
+\end{equation}
+Because $[Q]=5H$ in $\mathbb P^4$, $\int_QH^3=\int_{\mathbb P^4}5H^4=5$. The top Chern number is therefore
+\begin{equation}\label{FI-III-2-eq-quintic-euler}
+ \chi(Q)=\int_Qc_3(TQ)=-40\int_QH^3=-200.
+\end{equation}
+This is a topological calculation; it neither constructs nor approximates the Ricci-flat metric guaranteed for each Kähler class by the compact theorem.
+
+The complex-deformation count starts with polynomial coefficients. Degree-five homogeneous monomials in five variables number $\binom{9}{4}=126$. Multiplying the defining equation by a nonzero scalar changes no hypersurface, and a generic projective coordinate transformation contributes $\dim PGL(5)=25-1=24$ redundant directions. Hence the polynomial family has
+\begin{equation}\label{FI-III-2-eq-quintic-count}
+ 126-1-24=101\quad\text{independent polynomial directions}.
+\end{equation}
+Why identify this count with $h^{2,1}$? Restricting the ambient tangent bundle to $Q$, the normal sequence and its cohomology sequence contain
+\begin{equation}\label{FI-III-2-eq-quintic-normal}
+\begin{gathered}
+0\longrightarrow TQ\longrightarrow T\mathbb P^4|_Q
+ \longrightarrow\mathcal O_Q(5)\longrightarrow0,\\
+H^0(Q,TQ)\longrightarrow H^0(Q,T\mathbb P^4|_Q)
+ \longrightarrow H^0(Q,\mathcal O_Q(5))
+ \longrightarrow H^1(Q,TQ)
+ \longrightarrow H^1(Q,T\mathbb P^4|_Q).
+\end{gathered}
+\end{equation}
+For a smooth generic quintic, the cited cohomological inputs are $H^0(Q,TQ)=0$ and $H^1(Q,T\mathbb P^4|_Q)=0$, together with $h^0(Q,\mathcal O_Q(5))=125$ and $h^0(Q,T\mathbb P^4|_Q)=24$. Exactness therefore gives $H^1(Q,TQ)\simeq H^0(Q,\mathcal O_Q(5))/H^0(Q,T\mathbb P^4|_Q)$ and dimension $125-24=101$. The first vanishing excludes infinitesimal automorphisms; it does not exclude all finite automorphisms. Contraction with $\Omega$ identifies this space with $H^{2,1}(Q)$. The cited cohomology bridge, rather than subtraction alone, shows that these polynomial directions exhaust the abstract first-order deformations. Independently, the Lefschetz hyperplane theorem gives $h^{1,1}(Q)=1$. We obtain
+\begin{equation}\label{FI-III-2-eq-quintic-hodge}
+ h^{2,1}(Q)=101,\qquad h^{1,1}(Q)=1,\qquad
+ 2(1-101)=-200=\chi(Q).
+\end{equation}
+The last equality checks the two routes against each other. It is not used as a substitute for the normal-sequence bridge or Lefschetz input. The resulting middle cohomology has $b_3=2+2h^{2,1}=204$, giving a sizeable period space even though $h^{1,1}=1$.
+
+Figure~\ref{FI-III-2-fig-quintic} separates the coefficient arithmetic from the cited cohomological step. Periods refine the numerical Hodge data. In a smooth proper holomorphic family $X_t$ of compact Kähler threefolds, choose a local marking and a nowhere-zero relative holomorphic top form $\Omega(t)$. The groups $H^3(X_t,\mathbb Z)$ form a Gauss--Manin local system; quotienting torsion gives the lattice embedded in complex cohomology. Choose a local parallel basis $\{\gamma_I\}$ of the free part of integral three-cycle homology and integrate the varying form (torsion cycles have zero periods):
+\begin{equation}\label{FI-III-2-eq-periods}
+ \Pi_I(t)=\int_{\gamma_I}\Omega(t),\qquad
+ \nabla_{\partial_t}\Omega\in H^{3,0}(X_t)\oplus H^{2,1}(X_t).
+\end{equation}
+The second inclusion is a statement in complex cohomology using the Gauss--Manin connection: the first-order variation of Hodge structure. It can also be seen locally: differentiating the changing complex structure inserts one antiholomorphic index into a three-form, precisely the contraction in \eqref{FI-III-2-eq-contraction}, while rescaling $\Omega$ contributes the $(3,0)$ part. A cycle basis is locally fixed by the Gauss--Manin connection, but transport around a loop in parameter space may return a different integral basis. Thus periods vary and can have monodromy even where the Hodge numbers stay constant. This bounded framework is the starting point for Chapter 11 and later topological sectors; an explicit mirror map or worldsheet vacuum statement does not follow from the Hodge diamond alone.
+
+\begin{figure}[htbp]\centering
+\input{chapter-IV.2/figures/quintic.tex}
+\caption{The smooth quintic's two counts meet at $h^{2,1}=101$: homogeneous coefficients are divided by equation rescaling and projective automorphisms, with a separate normal-sequence cohomology step; adjunction and $\int_QH^3=5$ give $\chi=-200$. The diagram labels the logical bridge rather than treating subtraction as a proof of the cohomological claim.}
+\label{FI-III-2-fig-quintic}
+\end{figure}
+
+\section{The cone, its link and the Reeb charge}
+\label{FI-III-2-cone}
+
+What geometric data replace compactness near a brane at a singularity? A Kähler metric cone has a radial coordinate $r>0$ and a compact link $Y$ with
+\begin{equation}\label{FI-III-2-eq-cone-metric}
+ C(Y)\setminus\{o\}=\mathbb R_{>0}\times Y,\qquad
+ ds^2_C=dr^2+r^2ds_Y^2,\qquad \xi=I(r\partial_r).
+\end{equation}
+The Reeb field $\xi$ is tangent to $Y$ and rotates holomorphic functions. This is geometric data on the smooth cone locus; the vertex may be singular. Ricci-flatness alone implies only $\operatorname{Hol}^0\subseteq SU(n)$. For the Calabi--Yau/Gorenstein cone framework used below, additionally assume a globally nowhere-zero holomorphic top form $\Omega$ on that smooth locus and choose the homogeneous normalization $\mathcal L_\xi\Omega=i n\Omega$ in complex dimension $n$. The link is Sasaki--Einstein when the cone metric is Ricci-flat. These metric assertions require an actual metric and cannot be inferred from a graded coordinate ring alone.
+
+For $\mathbb C^n$ choose $z_a=r_a e^{i\phi_a}$ and positive coordinate Reeb weights $b_a$. Acting on holomorphic functions, $Q_\xi(z_a)=b_a$ and $\mathcal L_\xi z_a=i b_a z_a$. Since the exterior derivative commutes with Lie differentiation, each $dz_a$ has the same charge:
+\begin{equation}\label{FI-III-2-eq-reeb-top}
+ \Omega=dz_1\wedge\cdots\wedge dz_n,\qquad
+ \mathcal L_\xi\Omega=i\Bigl(\sum_{a=1}^n b_a\Bigr)\Omega,\qquad
+ \sum_a b_a=n.
+\end{equation}
+For the flat metric the Reeb field has $b_a=1$, so the threefold top form has charge three and the fourfold top form charge four. A nonunit positive vector can define a grading and a compatible Sasakian deformation, but its top-form normalization alone does not say it is the Reeb field of a Ricci-flat cone. The weights approaching zero reach a boundary at which the positive grading and finite-volume description fail.
+
+The link of flat $\mathbb C^n$ at $r=1$ is $S^{2n-1}$. The cone curvature identity is transparent from the warped metric: tangential Ricci curvature of the link enters $\operatorname{Ric}_C|_{TY}$ as $\operatorname{Ric}_Y-(2n-2)g_Y$. Thus a Ricci-flat cone requires
+\begin{equation}\label{FI-III-2-eq-link-einstein}
+ \operatorname{Ric}_C=0\quad\Longrightarrow\quad
+ \operatorname{Ric}_Y=2(n-1)g_Y.
+\end{equation}
+The unit round $S^5$ has $\operatorname{Ric}=4g$ and the unit round $S^7$ has $\operatorname{Ric}=6g$, matching $n=3,4$. This verifies the coefficient on actual links, not the existence of an Einstein metric for an arbitrary proposed algebraic cone.
+
+Finite scalar quotients give controlled noncompact examples. Let $\mathbb Z_n$ act on $\mathbb C^n$ by the common phase $\omega_n$. Its determinant is $\omega_n^n=1$, and the action is effective. Every nonidentity element fixes only the origin, so the action on the unit sphere is free. The Euclidean quotient cone has a Ricci-flat orbifold metric on its smooth locus and link $S^{2n-1}/\mathbb Z_n$ with inherited Einstein metric. Explicitly,
+\begin{equation}\label{FI-III-2-eq-quotient-links}
+ \mathbb C^3/\mathbb Z_3:\quad Y=S^5/\mathbb Z_3,\quad
+ \mathcal L_\xi\Omega=3i\Omega;\qquad
+ \mathbb C^4/\mathbb Z_4:\quad Y=S^7/\mathbb Z_4,\quad
+ \mathcal L_\xi\Omega=4i\Omega.
+\end{equation}
+The smooth-link conclusion follows from this specific free sphere action and inherited metric. A determinant-one test for a different finite action would not establish these properties.
+
+The geometric normalization needs translation before entering later physical dictionaries. In the height-one toric chart used for the threefold construction in Chapter VII.6, the fixed coordinate is $b_3=3$. The cone formulas in Martelli--Sparks--Yau use a first-coordinate height convention, $b_1=3$; this is a permutation of torus-coordinate conventions, not a change of charge. For the fourfold convention used later in Volume VIII, the geometric weight of a holomorphic coordinate is $b_a=2R_a$ in the stated three-dimensional physical normalization, with $\sum b_a=4$. One must not apply this $2R$ conversion to the threefold chart. Figure~\ref{FI-III-2-fig-cone} places the radial and Reeb directions on the same links. The next section uses these weights to count functions, while leaving the physical $R$ conversion outside the geometric volume calculation.
+
+\begin{figure}[htbp]\centering
+\input{chapter-IV.2/figures/cone.tex}
+\caption{Two metric cones with radial direction $r$ and tangent Reeb orbit $\xi=I(r\partial_r)$ on their links. For the flat scalar quotients, the smooth links are $S^5/\mathbb Z_3$ and $S^7/\mathbb Z_4$ and the top forms have charges three and four. The vertex is singular; the threefold toric height coordinate and the fourfold physical $2R$ conversion are separate conventions.}
+\label{FI-III-2-fig-cone}
+\end{figure}
+
+\section{Character poles and link volume}
+\label{FI-III-2-character}
+
+How can holomorphic functions report the volume of a link without an explicit integration over the metric? For a positive Reeb grading, write $Q_\xi f=qf$ and count eigenfunctions with $H_b(s)=\operatorname{Tr}_{\mathbb C[X]}e^{-sQ_\xi}$ for $s>0$. On the polynomial ring of $\mathbb C^n$, the monomials $z_1^{m_1}\cdots z_n^{m_n}$ have charge $\sum_a m_ab_a$. Summing the independent geometric series yields
+\begin{equation}\label{FI-III-2-eq-character-free}
+ H_{\mathbb C^n,b}(s)=\sum_{m_a\geq0}e^{-s\sum_a m_ab_a}
+ =\prod_{a=1}^n(1-e^{-sb_a})^{-1},\qquad
+ \lim_{s\to0^+}s^nH_{\mathbb C^n,b}(s)=\frac1{\prod_a b_a}.
+\end{equation}
+The limit uses $1-e^{-sb_a}=sb_a+O(s^2)$, and therefore requires every $b_a>0$. For unit weights the leading coefficient is one. It is a property of the graded ring; relating it to volume requires the compatible Kähler cone and link setting of Martelli--Sparks--Yau.
+
+An independent normalization starts from the Euclidean Gaussian integral in $2n$ real dimensions. In Cartesian coordinates it is $\pi^n$; in polar coordinates it is $\operatorname{Vol}(S^{2n-1})\int_0^\infty e^{-r^2}r^{2n-1}dr$. With $u=r^2$, the radial integral is $\Gamma(n)/2=(n-1)!/2$. Hence
+\begin{equation}\label{FI-III-2-eq-sphere-volume}
+ \operatorname{Vol}(S^{2n-1})=\frac{2\pi^n}{(n-1)!},\qquad
+ \operatorname{Vol}(S^5)=\pi^3,\qquad
+ \operatorname{Vol}(S^7)=\frac{\pi^4}{3}.
+\end{equation}
+The geometric character-volume relation in the specified Sasakian cone family, with $\mathcal L_\xi\Omega=in\Omega$, identifies the leading coefficient with $\operatorname{Vol}(Y_b)/\operatorname{Vol}(S^{2n-1})$ in these conventions. For the flat sphere, both are one. A formal pole by itself does not establish the family of metrics needed for this identification.
+
+For an effective finite diagonal group $\Gamma$, invariants are selected by averaging characters. In the scalar action of $\mathbb Z_n$ on $\mathbb C^n$, the Molien average at unit weights is
+\begin{equation}\label{FI-III-2-eq-molien}
+ H_{\mathbb C^n/\mathbb Z_n}(s)
+ =\frac1n\sum_{j=0}^{n-1}\frac1{(1-\omega_n^j e^{-s})^n}.
+\end{equation}
+Only $j=0$ has an order-$n$ pole as $s\to0^+$: all nonidentity phases have nonzero denominators. Thus
+\begin{equation}\label{FI-III-2-eq-quotient-leading}
+ \lim_{s\to0^+}s^nH_{\mathbb C^n/\mathbb Z_n}(s)=\frac1n,\qquad
+ \frac{\operatorname{Vol}(S^{2n-1}/\mathbb Z_n)}
+ {\operatorname{Vol}(S^{2n-1})}=\frac1n.
+\end{equation}
+The second equality also follows directly because this particular effective action is free on the unit sphere and the round metric descends. The agreement is an actual control of the character normalization. It would fail as a naive division by the displayed group order if a nominal group acted with a kernel. For example, present the same sign action on $\mathbb C^2$ using $\mathbb Z_4$ with generator $-1$: its image has order two. In the Molien sum the identity character appears twice and the leading coefficient is $1/2$, not $1/4$.
+
+The two examples now give concrete numbers rather than only a scaling rule:
+\begin{equation}\label{FI-III-2-eq-volume-examples}
+ \begin{aligned}
+ \mathbb C^3/\mathbb Z_3:&\quad [s^{-3}]H=\frac13,\quad
+ \operatorname{Vol}(S^5/\mathbb Z_3)=\frac{\pi^3}{3},\\
+ \mathbb C^4/\mathbb Z_4:&\quad [s^{-4}]H=\frac14,\quad
+ \operatorname{Vol}(S^7/\mathbb Z_4)=\frac{\pi^4}{12}.
+ \end{aligned}
+\end{equation}
+Here $[s^{-n}]H$ denotes the leading pole coefficient. If one changes positive coordinate weights while keeping $\sum b_a=n$, equation~\eqref{FI-III-2-eq-character-free} changes the leading coefficient to $1/\prod b_a$. For example, at $n=3$ take $(b_1,b_2,b_3)=(1/2,1,3/2)$; the formal coefficient is $4/3$. As $b_1\to0^+$ with the others finite, it diverges. This indicates the boundary of a positive grading, not a new finite-volume Einstein link. The extra metric hypotheses and, for a physical dual, a separate field-theory dictionary must be checked at each use.
+
+Figure~\ref{FI-III-2-fig-character} shows the route that has actually been computed: an effective action and positive Reeb weights determine a character, and a compatible cone metric permits a normalized geometric volume. A threefold central charge or fourfold free energy belongs to an additional physical argument in Chapters VII.6 or Volume VIII. A Hilbert pole cannot prove either a Sasaki--Einstein metric exists for arbitrary weights or an AdS dual exists.
+
+\begin{figure}[htbp]\centering
+\input{chapter-IV.2/figures/character.tex}
+\caption{The unit-weight scalar quotients give leading Molien coefficients $1/3$ and $1/4$; the normalized smooth-link volumes agree because the effective actions are free on the spheres and inherit the round metric. A compatible cone/link metric is the condition for the general geometric volume arrow. The separate physical $R$ and field-theory arrows are intentionally outside this geometric computation.}
+\label{FI-III-2-fig-character}
+\end{figure}
+
+\section{Exercises}
+\label{FI-III-2-exercises}
+
+The reader companion lists the exact submitted fields for Exercises 1--5, under task identifiers \texttt{FI-III-2-E1} through \texttt{FI-III-2-E5}. Rational answers use exact strings such as \texttt{"2/3"}. The numerical checker assesses these fields; the requested derivations and interpretations are written work. Exercise 6 requires a written argument and has no numerical score.
+\begin{enumerate}
+\item\label{FI-III-2-ex1} For the diagonal $\mathbb Z_5$ action on $\mathbb C^3$ with weights $(1,1,3)$, calculate the exponent of its action on $dz_1\wedge dz_2\wedge dz_3$ modulo five and whether that form is invariant. Explain why the result alone establishes neither a smooth quotient nor a global spin structure.
+\item\label{FI-III-2-ex2} In the canonical $SU(n)$ spin lift, count invariant even and odd complex exterior components for $\mathbb Z_3$ weights $(1,1,1)$ and $\mathbb Z_4$ weights $(1,3,0)$ on $\mathbb C^3$. List the invariant subsets and identify the extra global and heterotic-background hypotheses before calling the components supercharges.
+\item\label{FI-III-2-ex3} Use the Molien average at unit geometric Reeb weights for the effective scalar $\mathbb Z_3$ action on $\mathbb C^3$ and $\mathbb Z_4$ on $\mathbb C^4$. Give the leading $s^{-n}$ coefficient and the link volume divided by $\pi^n$ in each case. Show why nonidentity sectors have no leading pole. Explain why these geometric results do not establish a holographic equality.
+\item\label{FI-III-2-ex4} At $A=7/3$ and $\tau=1/2+2i$, expand the marked torus metric \eqref{FI-III-2-eq-torus-metric}. Supply $g_{xx}$, $g_{xy}$, $g_{yy}$ and $\det g_{\mathbb R}$ as exact rationals. Use $J$ and the marked parallelogram to distinguish a change of area from a change of complex shape.
+\item\label{FI-III-2-ex5} For a smooth generic quintic $Q\subset\mathbb P^4$, expand adjunction to obtain the coefficient of $H^3$ in $c_3(TQ)$, then compute $\chi(Q)$, $h^{2,1}$ and $h^{1,1}$. Show $126-1-24$ explicitly and identify which normal-sequence and Lefschetz facts are cited rather than obtained by arithmetic.
+\item\label{FI-III-2-ex6} A colleague claims that real $c_1=0$ on a compact quotient implies a global holomorphic top form, exact full $SU(3)$ holonomy, four-dimensional $N=1$ supersymmetry, and a Sasaki--Einstein AdS dual from its Hilbert series. For each arrow identify the missing hypothesis. Use the free affine torus quotient in \eqref{FI-III-2-eq-torus-quotient} as one counterexample and distinguish its integral Chern class from its holomorphic canonical bundle. This is a written reasoning task.
+\end{enumerate}
+
+\section{Take-home message}
+\label{FI-III-2-takehome}
+
+\begin{keybox}{Take-home message}
+For a compact Kähler manifold, real $c_1=0$ gives a Ricci-flat metric in each fixed Kähler class and restricted holonomy in $SU(n)$. A global holomorphic top form and full lifted holonomy are further global data. Under a specified heterotic background, invariant spinors provide geometric upper bounds on supercharges. Complex and Kähler variations are different directions: the quintic has $(h^{1,1},h^{2,1})=(1,101)$ without an explicit Ricci-flat metric. On a compatible noncompact cone, positive Reeb grading and a character pole encode normalized link volume; physical $R$ charge and dual dynamics need separate input.
+\end{keybox}
+
+The reader should now be able to test a quotient top-form character, enumerate invariant exterior spinors, separate torus area from shape, reconstruct the quintic Euler and Hodge counts, and calculate the leading Molien pole for the two scalar cone quotients. These operations feed the quotient, toric, and mirror constructions of Chapters 3, 4, and 11. The compact theorem, local deformation theorem, cohomological identifications, and cone-volume theorem have been cited at their hypotheses, not proved by the numerical examples.
+
+\section*{Status and sources}
+\addcontentsline{toc}{section}{Status and sources}
+\markboth{Status and sources}{Status and sources}
+
+\noindent\textbf{From the Ricci form to a global volume form.}
+The Ricci and Chern conventions continue Chapter 1. The compact fixed-class existence and uniqueness result is a cited mathematical theorem, stated at \cite[PDF p.~94, Theorem~7.1 and Corollary~7.2]{FI_III_02_BallmannKahler}; \cite[PDF p.~1, Theorem~1]{FI_III_02_Yau1977CalabiAnnouncement} is Yau's announcement, while the full 1978 proof was not inspected \ec{MATH}. The restricted/full holonomy and parallel-form framework is at \cite[PDF pp.~63--64, eqs.~(4.67)--(4.70)]{FI_III_02_BallmannKahler}; the compact Bochner implication for holomorphic forms is \cite[PDF p.~90, printed p.~84, Theorem~6.11]{FI_III_02_BallmannKahler}. These are cited mathematical inputs \ec{MATH}. The free torus action, canonical sign and smooth nonholomorphic section are explicit calculations here \ec{MATH}. They show holomorphic nontriviality with integral $c_1(K)=0$, not nonzero integral torsion.
+
+\noindent\textbf{Top forms, quotient weights and invariant spinors.}
+For the displayed diagonal action, the determinant and subset counts are direct calculations for the chosen $SU(n)$ lift \ec{MATH}. The exterior/Fock spinor basis is the cited construction in \cite[physical PDF pp.~14--15, printed pp.~59--60, eqs.~(3.7)--(3.8)]{FI_III_02_CHSW1985Vacua}; \cite[PDF pp.~39--40]{FI_III_02_Aspinwall1999K3} supplies the compactification representation and reality discussion \ec{MATH}. The ten-dimensional $N=1$ heterotic parallel-spinor, gaugino and Bianchi conditions are physical supergravity premises from \cite[physical PDF p.~9, printed p.~54, eqs.~(2.39)--(2.41); physical PDF pp.~14--15, printed pp.~59--60, eqs.~(3.7)--(3.10)]{FI_III_02_CHSW1985Vacua} \ec{SUGRA}. The conditional $4/8/16$ arithmetic follows from the selected representation counts \ec{MATH}; it does not establish the supergravity premise, and no gauge bundle or full physical background is constructed.
+
+\noindent\textbf{Complex and Kähler directions in familiar spaces.}
+The torus complex-shape example is in \cite[PDF p.~101, Example~6.2.1]{FI_III_02_HoriEtAl2003Mirror}; its area-normalized metric and numerical matrix are calculated here \ec{MATH}. The linear contraction identification is in \cite[physical PDF p.~101, printed p.~81, Example~6.2.2]{FI_III_02_HoriEtAl2003Mirror}; its bundle-level calculation here is \ec{MATH}. Local unobstructedness under the stated compact Kähler and trivial-canonical hypotheses is a separately cited mathematical theorem from \cite[physical PDF pp.~3--4, printed pp.~674--675, Definition~1.1 and Theorem~1.2]{FI_III_02_Popovici2019}; its local convergence passage is at physical PDF p.~17, printed p.~688 \ec{MATH}. This published modern theorem was inspected, while the historical Tian and Todorov originals and the full analytic estimates were not independently checked. Linear contraction does not prove nonlinear unobstructedness, and no finite-distance or singular extension is asserted. K3's complex positive two-plane and metric positive three-plane with scale use the cited period/metric framework in \cite[PDF pp.~10--15]{FI_III_02_Aspinwall1999K3} \ec{MATH}.
+
+\noindent\textbf{Hodge structure and a quintic count.}
+The quintic Chern and Hodge data are in \cite[physical PDF p.~74, printed p.~54; physical PDF p.~102, printed p.~82, Example~6.3.1 and footnote~2]{FI_III_02_HoriEtAl2003Mirror}. Adjunction expansion, $-40\int_QH^3=-200$, and $126-1-24=101$ are displayed calculations \ec{MATH}; the normal-sequence vanishings, section dimensions and Lefschetz identification are cited mathematical inputs, not consequences of subtraction \ec{MATH}. The smooth proper family, local $H^3$ system, Gauss--Manin connection, periods and first variation use \cite[physical PDF pp.~103--106, printed pp.~83--86]{FI_III_02_HoriEtAl2003Mirror} \ec{MATH}. The free-lattice/torsion refinement follows from the integral pairing with cycles; it is not attributed to that source \ec{MATH}. These family hypotheses exclude a singular-fiber inference.
+
+\noindent\textbf{The cone, its link and the Reeb charge.}
+The cone/Reeb definitions, assumed global top form and its homogeneous normalization are the cited geometric framework in \cite[physical PDF pp.~7--10, eqs.~(1.4)--(1.9); physical PDF p.~20, eq.~(2.17)]{FI_III_02_MSY2008Volume}; p.~20 also distinguishes nonclosed irregular Reeb flows \ec{MATH}. The flat-sphere and effective scalar-quotient examples are calculated here \ec{MATH}. The threefold toric height and the fourfold geometric $2R$ conversion use the normalizations stated above. Neither conversion asserts a physical dual in this chapter.
+
+\noindent\textbf{Character poles and link volume.}
+The general character-volume relation is a cited mathematical result under the Sasakian cone hypotheses in \cite[physical PDF pp.~13--14, eqs.~(1.16)--(1.17); physical PDF pp.~55--58, eqs.~(6.8)--(6.22)]{FI_III_02_MSY2008Volume} \ec{MATH}. The free-ring product, Gaussian sphere normalization, Molien averages and non-effective control are derived here \ec{MATH}. The two quotient links inherit actual round quotient metrics; a general positive grading or determinant-one action does not prove Einstein metric existence. No central-charge, free-energy or holographic equality is established.
+
+\noindent\textbf{Exercises.}
+E1--E5 assess the displayed determinant, subset, cone, torus and quintic calculations through exact short-answer fields. Their requested explanations and E6 are written mathematical and physical reasoning; the numerical checker does not grade those proofs.
+
+\printbibliography[heading=subbibliography,title={References}]

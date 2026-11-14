@@ -1,0 +1,1813 @@
+\chapter[Marginal families and local limits]{Marginal families, discriminants,\\ and local RG limits}
+\label{GE-IX-B-6-chapter}
+
+\section{Two ways to change a singularity}
+In the hypersurface construction of Chapter~3, the Jacobi
+algebra tells us what can be varied in the equation. The
+residue of the threefold tells us which variations introduce
+a scale. Here we use both tools on a suspension of a binary
+quartic. Its mixed quartic term has the same weight as its
+two pure quartic terms. We can therefore move its coefficient
+while keeping the same scaling action. The first problem is
+to find where this family of isolated singularities breaks
+down, and to count the independent deformations elsewhere.
+
+A mass deformation changes the problem. We now choose a
+fiber of the deformed equation, locate a singular point on
+that fiber, and scale about it. In the example below one
+quartic variable acquires a quadratic term and the other does
+not. The resulting local geometry has a new scaling action
+and a smaller deformation space. Tracking the coefficient of
+the surviving quadratic monomial through the two calculations
+will show why its ultraviolet and infrared dimensions differ.
+
+The reader should be able to start with a permitted value of the
+quartic coefficient, compute its deformation dimensions, and then
+repeat the local calculation at a fixed nonzero mass coefficient.
+The tools needed are the Jacobi quotient and period normalization
+of Chapter~3, and the distinction between a singular central fiber
+and nearby smooth fibers from Chapter~4. The main new step is to
+keep track of three choices in order: the fiber, the point on that
+fiber, and the scaling used to resolve its neighborhood.
+
+We then compare a second mass with a relevant cubic coupling.
+Their critical fibers and compact periods connect a \(D_5\)
+principal sector to the \(A_3\) germ and its finer node limit.
+
+\section{The isolated part of the quartic family}
+\label{GE-IX-B-6-s-isolation}
+When does the origin stop being an isolated singular point?
+We take complex coordinates \((x,y,z,w)\), work at finite
+\(\lambda\in\mathbb C\), and use the zero fiber of the polynomial
+\begin{equation}
+ f_\lambda=x^2+y^2+g_\lambda(z,w),\qquad
+ g_\lambda(z,w)=z^4+\lambda z^2w^2+w^4 .
+ \label{GE-IX-B-6-family}
+\end{equation}
+The quadratic variables are spectators in the isolation test:
+their derivatives force \(x=y=0\). The weights
+\(q=(1/2,1/2,1/4,1/4)\) give \(f_\lambda\) degree one at fixed
+\(\lambda\). With \(D_q=\sum_{v=x,y,z,w}q_v v\partial_v\),
+the weighted Euler identity reads
+\begin{equation}
+ D_q f_\lambda=f_\lambda .
+ \label{GE-IX-B-6-euler}
+\end{equation}
+Thus every critical point is on the central fiber. We will
+need to check the fiber condition again once the equation
+contains terms of different weights.
+
+The remaining derivative equations are
+\begin{equation}
+ z(2z^2+\lambda w^2)=0,\qquad
+ w(2w^2+\lambda z^2)=0 .
+ \label{GE-IX-B-6-gradient}
+\end{equation}
+If either variable is zero, the other equation forces the
+other variable to be zero. A nonzero critical point must then
+give a nonzero solution for the squared coordinates:
+\begin{equation}
+ \begin{pmatrix}2&\lambda\\ \lambda&2\end{pmatrix}
+ \begin{pmatrix}z^2\\w^2\end{pmatrix}=0,
+ \qquad \det=4-\lambda^2 .
+ \label{GE-IX-B-6-gradient-matrix}
+\end{equation}
+At \(\lambda=0\) the equations are just \(z^3=w^3=0\),
+so the Fermat quartic is an isolated example. At the two
+exceptional values the binary form becomes a square:
+\begin{equation}
+ \begin{aligned}
+  g_{-2}&=(z^2-w^2)^2, & z&=\pm w,\\
+  g_{2}&=(z^2+w^2)^2,  & z&=\pm i w .
+ \end{aligned}
+ \label{GE-IX-B-6-lines}
+\end{equation}
+Each indicated direction gives a whole line of singular
+points with \(x=y=0\), including arbitrarily small points.
+These lines explain the loss of isolation.
+
+To see the same event in the projective directions of
+the \((z,w)\)-plane, use \(t=z/w\). The direction \(w=0\)
+is not a root, since \(g_\lambda(z,0)=z^4\). The binary
+form in the remaining chart becomes the monic polynomial
+\begin{equation}
+ P_\lambda(t)=t^4+\lambda t^2+1,\qquad
+ P_\lambda'(t)=4t(t^2+\lambda/2).
+ \label{GE-IX-B-6-binary}
+\end{equation}
+A repeated root means a binary direction at which the
+derivative also vanishes. In a resultant, we can evaluate
+\(P_\lambda\) at the three roots of its derivative, counted
+with multiplicity. At \(t=0\) its value is one. At either
+root of \(t^2=-\lambda/2\), it is \(1-\lambda^2/4\).
+The leading coefficient of the derivative contributes \(4^4\).
+The sign of the resultant under exchanging the two
+polynomials is \((-1)^{4\cdot3}=1\), and the discriminant
+sign for a monic quartic is \((-1)^6=1\). Hence
+\begin{equation}
+ \operatorname{disc}(P_\lambda)
+ =\operatorname{Res}_t(P_\lambda,P_\lambda')
+ =4^4\left(1-\frac{\lambda^2}{4}\right)^2
+ =16(\lambda^2-4)^2 .
+ \label{GE-IX-B-6-binary-discriminant}
+\end{equation}
+There is a useful way to follow the roots before they collide.
+Set \(v=t^2\). The four roots of \(P_\lambda\) come from two
+roots of a quadratic, followed by taking both square roots:
+\begin{equation}
+ v_\pm=\frac{-\lambda\pm\sqrt{\lambda^2-4}}{2},\qquad
+ v_+v_-=1,\qquad t=\pm\sqrt{v_+},\ \pm\sqrt{v_-}.
+ \label{GE-IX-B-6-squared-roots}
+\end{equation}
+For finite \(\lambda\), neither \(v_\pm\) is zero. The only
+possible collision is therefore \(v_+=v_-\). Each of the two
+square roots then becomes double, which accounts for the square
+of \(\lambda^2-4\) in the quartic discriminant. Choosing a branch
+of the square root in this expression only orders the roots;
+it does not change their set.
+
+For a changed isolated input, take \(\lambda=1\). The quadratic
+roots are the two nontrivial cube roots of unity, so the four
+binary directions are
+\begin{equation}
+ v_\pm=e^{\pm2\pi i/3},\qquad
+ \{t:P_1(t)=0\}
+ =\{e^{i\pi/3},e^{2i\pi/3},e^{4i\pi/3},e^{5i\pi/3}\},
+ \qquad \operatorname{disc}(P_1)=144.
+ \label{GE-IX-B-6-roots-one}
+\end{equation}
+All four roots are distinct. A root of the binary form is a
+direction on the quartic zero set; it becomes a singular direction
+only when the derivative vanishes there as well. This explains
+why following the roots is a convenient picture of the isolation
+test, while counting roots of \(P_\lambda\) alone is insufficient.
+
+This calculation also holds at \(\lambda=0\), when all
+three derivative roots coincide at zero. Figure~\ref{GE-IX-B-6-fig-roots}
+compares that isolated example with the two collisions.
+The threefold central fiber already has a singularity at the
+origin for every \(\lambda\). The binary discriminant detects
+the values at which it acquires singular lines.
+
+\begin{figure}[H]
+ \centering
+ \input{chapter-XII.6/figures/quartic_roots.tex}
+ \caption{The finite parameter plane (top) and the binary root
+ chart \(t=z/w\) at three selected parameters (bottom). Filled dots mark
+ simple roots and rings mark double roots. The double roots give
+ the slopes of the two singular lines in each exceptional fiber.}
+ \label{GE-IX-B-6-fig-roots}
+\end{figure}
+
+We restrict the next calculation to \(\lambda^2\ne4\).
+Within this locus the two cubics in
+\eqref{GE-IX-B-6-gradient} vanish together only at the origin.
+This fact both limits the degree of the independent
+deformations and lets us count them without choosing a
+different basis at each point of the family.
+
+The exceptional lines also explain why a finite Jacobi count
+requires isolation. At \(\lambda=-2\), evaluation on the line
+\(z=w\) kills both derivative relations. It therefore defines a
+surjection
+\begin{equation}
+ \frac{\mathbb C[z,w]}{\bigl(z(z^2-w^2),w(w^2-z^2)\bigr)}
+ \longrightarrow\mathbb C[w],\qquad [h(z,w)]\longmapsto h(w,w).
+ \label{GE-IX-B-6-exceptional-quotient}
+\end{equation}
+The target has independent powers of \(w\) of arbitrarily high
+degree. The source quotient must thus be infinite-dimensional.
+The same relation that obstructs an isolated singularity prevents
+the finite deformation count used below.
+
+\section{Which deformations carry a scale?}
+\label{GE-IX-B-6-s-spectrum}
+How many independent deformations remain, and which
+preserve the degree-one scaling? An infinitesimal coordinate
+change adds a combination of the first derivatives of the
+equation. Multiplication of the equation by a unit adds a
+multiple of the equation itself. By
+\eqref{GE-IX-B-6-euler} the latter contributes no extra
+relation at the homogeneous base point. The first derivatives
+of \(x^2+y^2\) eliminate \(x,y\) from the Jacobi algebra.
+For the remaining variables we obtain
+\begin{equation}
+ J_\lambda=\mathbb C[z,w]/(R_z,R_w),\qquad
+ R_z=z^3+\tfrac{\lambda}{2}zw^2,\qquad
+ R_w=w^3+\tfrac{\lambda}{2}z^2w .
+ \label{GE-IX-B-6-jacobi}
+\end{equation}
+The quotient is graded by the ordinary total degree
+\(d=i+j\) of \(z^iw^j\). Its cubic relations replace the
+pure cubes with mixed cubics. To see what happens one
+degree higher, write in the quotient
+\begin{equation}
+ z^3w=-\tfrac{\lambda}{2}zw^3
+       =\tfrac{\lambda^2}{4}z^3w,\qquad
+ zw^3=-\tfrac{\lambda}{2}z^3w .
+ \label{GE-IX-B-6-cubic-reduction}
+\end{equation}
+Since \(1-\lambda^2/4\ne0\), both monomials vanish.
+The pure fourth powers obey
+\begin{equation}
+ z^4=w^4=-\tfrac{\lambda}{2}z^2w^2,\qquad
+ z(z^2w^2)=w(z^2w^2)=0 .
+ \label{GE-IX-B-6-quartic-reduction}
+\end{equation}
+In the last equality the two products are multiples of
+\(z^3w\) and \(zw^3\), respectively. Thus \(z^2w^2\)
+spans degree four, and all monomials of higher degree
+vanish. Together with the relations in degree three this
+proves that the nine monomials \(z^iw^j\), \(0\le i,j\le2\),
+span the quotient.
+
+For independence, the cubics \(R_z,R_w\) have no common
+factor: over \(\mathbb C\) a common homogeneous factor would
+give a common zero on a line. In particular, after quotienting
+by \(R_z\), multiplication by \(R_w\) has no kernel.
+To see this, if \(R_z\) divides \(R_wh\) for a polynomial
+\(h\), coprimality forces \(R_z\) to divide \(h\). Each
+quotient by one of the cubics subtracts a degree-three
+shift of the Hilbert series of the preceding ring. With
+\(s\) the counting variable for total degree, this gives
+\begin{equation}
+ H_{J_\lambda}(s)=\frac{(1-s^3)^2}{(1-s)^2}
+  =(1+s+s^2)^2=1+2s+3s^2+2s^3+s^4 .
+ \label{GE-IX-B-6-hilbert}
+\end{equation}
+The sum of the coefficients is the Milnor number
+\(\mu=9\). It equals the number of spanning monomials,
+which therefore form a basis. At the Fermat point this can
+be seen without a Hilbert series:
+\begin{equation}
+ J_0=\mathbb C[z]/(z^3)\otimes_{\mathbb C}\mathbb C[w]/(w^3).
+ \label{GE-IX-B-6-fermat}
+\end{equation}
+Here the two mixed cubics survive while both pure cubes
+are zero. Keeping the mixed cubics in the basis avoids
+losing these two directions at \(\lambda=0\).
+
+The basis describes classes of perturbations rather than a ban
+on writing other monomials in the equation. For instance, at
+\(\lambda=1\) consider the quartic perturbation
+\(h=z^4+zw^3\). Reducing it gives
+\begin{equation}
+ [z^4]= -\tfrac12[z^2w^2],\qquad [zw^3]=0,
+ \qquad [h]= -\tfrac12[z^2w^2]\quad\text{in }J_1.
+ \label{GE-IX-B-6-perturbation-reduction}
+\end{equation}
+Thus an infinitesimal term \(\eta h\) has the same first-order
+class as a shift \(\delta\lambda=-\eta/2\). The removed terms
+are generated by infinitesimal coordinate changes. This is a
+statement about tangent directions at the chosen base equation;
+it does not identify finite polynomial families term by term.
+
+Degree three illustrates why the choice of representatives
+matters. The relations give
+\begin{equation}
+ \begin{pmatrix}[z^3]\\ {}[w^3]\end{pmatrix}
+ =-\frac{\lambda}{2}
+ \begin{pmatrix}0&1\\1&0\end{pmatrix}
+ \begin{pmatrix}[z^2w]\\ {}[zw^2]\end{pmatrix},\qquad
+ \det\!\left[-\frac{\lambda}{2}
+ \begin{pmatrix}0&1\\1&0\end{pmatrix}\right]
+ =-\frac{\lambda^2}{4}.
+ \label{GE-IX-B-6-cubic-chart}
+\end{equation}
+For \(\lambda\ne0\), either pair spans degree three on the
+isolated locus. At \(\lambda=0\), the pure cubes both vanish,
+while the mixed cubics remain independent. The degree-three
+space has not lost a dimension; the proposed pure-cube
+coordinates have ceased to describe it. Keeping the nine
+representatives in Table~\ref{GE-IX-B-6-tab-UV} avoids this
+coordinate failure.
+
+Let \(u_{ij}\) multiply the representative \(z^iw^j\) in
+a deformation of \eqref{GE-IX-B-6-family}. Rescale the
+coordinates by \(v\mapsto\rho^{q_v}v\), where \(\rho\) is the
+degree-one scaling parameter. If the varied polynomial is
+to transform with degree one under a combined action on
+coordinates and coefficients, the coefficient of \(z^iw^j\)
+must transform as
+\begin{equation}
+ u_{ij}\longmapsto \rho^{1-(i+j)/4}u_{ij}.
+ \label{GE-IX-B-6-weights}
+\end{equation}
+The residue \(\Omega_F=\operatorname{Res}(dx\wedge dy\wedge
+dz\wedge dw/F)\) on the smooth locus scales by the
+coordinate volume factor divided by the equation's scaling
+factor. Here its geometric weight is
+\begin{equation}
+ Q_\Omega=q_x+q_y+q_z+q_w-1=\tfrac12 .
+ \label{GE-IX-B-6-uv-residue}
+\end{equation}
+In the local IIB period prescription of Chapter~3, the
+periods of \(\Omega_F\) set the mass scale, so
+\([\Omega_F]=1\). One unit of geometric weight therefore
+counts as two units of mass dimension, and
+\begin{equation}
+ [u_{ij}]_{\mathrm{UV}}
+  =\frac{1-(i+j)/4}{Q_\Omega}
+  =2-\frac{i+j}{2}.
+ \label{GE-IX-B-6-uv-dimensions}
+\end{equation}
+
+\begin{table}[H]
+ \centering
+ \begin{tabular}{lccc l}
+  \toprule
+  Jacobi representatives & \(d\) & \(1-d/4\) & \([u_{ij}]_{\mathrm{UV}}\) & Local IIB role \\
+  \midrule
+  \(1\) & 0 & 1 & 2 & Coulomb vev \\
+  \midrule
+  \(z,w\) & 1 & \(3/4\) & \(3/2\) & Coulomb vevs \\
+  \midrule
+  \(z^2,zw,w^2\) & 2 & \(1/2\) & 1 & Mass parameters \\
+  \midrule
+  \(z^2w,zw^2\) & 3 & \(1/4\) & \(1/2\) & Relevant couplings \\
+  \midrule
+  \(z^2w^2\) & 4 & 0 & 0 & Dimensionless parameter \\
+  \bottomrule
+ \end{tabular}
+ \caption{The nine deformations at any isolated finite member of the
+ quartic family. The weight and dimension columns refer to the
+ coefficients of the displayed representatives. The role column
+ uses the local IIB parameter dictionary.}
+ \label{GE-IX-B-6-tab-UV}
+\end{table}
+
+The dimension is that of the coefficient, not that of the
+monomial considered as a field-theory operator. Applying the
+local IIB role map gives three Coulomb expectation value coordinates above
+dimension one, three masses at dimension one, and two
+relevant coupling coefficients between zero and one.
+There is one dimensionless geometric direction. At a chosen
+base point its coordinate is \(u_{22}\), which shifts
+\(\lambda\) rather than adding a second direction. We will
+use \(a=u_{20}\), one of the dimension-one coefficients, to
+change the quadratic part of the local equation.
+
+\section{From geometric parameters to physical couplings}
+\label{GE-IX-B-6-s-couplings}
+A dimensionless coefficient changes the shape of a
+homogeneous equation without introducing a scale in that
+equation. Even as a coordinate on geometries it need not
+distinguish isomorphic members. Let \(T(x,y,z,w)=(x,y,iz,w)\).
+Since \(i^4=1\) and \(i^2=-1\), the pullbacks are
+\begin{equation}
+ T^*f_\lambda=f_{-\lambda},\qquad
+ T^*\Omega_{f_\lambda}=i\,\Omega_{f_{-\lambda}} .
+ \label{GE-IX-B-6-sign}
+\end{equation}
+The residue factor follows from the factor \(i\) in \(d(iz)\).
+The two polynomials thus describe the same germ after a
+coordinate change. If one instead compactifies the
+\emph{binary pencil}, one writes
+\begin{equation}
+ [s:t]\longmapsto s(z^4+w^4)+tz^2w^2,\qquad
+ \lambda=t/s\quad(s\ne0).
+ \label{GE-IX-B-6-pencil}
+\end{equation}
+The binary form at \(s=0\) has double roots on the two
+coordinate axes. This uses a different normalization of
+the pencil at its boundary; the coefficient of
+\(z^2w^2\) in \eqref{GE-IX-B-6-family} does not have a
+finite limit there with the other coefficients unchanged.
+
+The residue factor in \eqref{GE-IX-B-6-sign} contains information
+beyond equality of the polynomial zero sets. If a compact cycle
+is transported by \(T\) between corresponding smooth local
+fibers, then the change-of-variables formula gives
+\begin{equation}
+ \int_{T(\Gamma)}\Omega_{f_\lambda}
+ =i\int_\Gamma\Omega_{f_{-\lambda}}.
+ \label{GE-IX-B-6-sign-period}
+\end{equation}
+All periods compared in this way receive the same factor, so
+their ratios with nonzero denominator are unchanged and their complex phases rotate
+together. Determining a physical identification still requires
+the relevant charge and coupling information. This simple
+coordinate calculation only tells us how the local forms and
+their transported integrals transform.
+
+A physical exactly marginal coupling parametrizes fixed
+points: the beta functions must continue to vanish as it
+varies. To describe a conformal manifold one must also
+establish which coupling values label the same physical
+theory. A weak gauge limit requires further information,
+such as a period calculation that identifies a gauge sector
+with a small coupling and specifies the matter to which it
+couples. The zero weight in
+Table~\ref{GE-IX-B-6-tab-UV}, the coordinate change
+\eqref{GE-IX-B-6-sign}, and the collisions of the binary
+roots answer geometric questions. The physical
+fixed-point and duality analyses belong to the planned atlas of four-dimensional SCFTs
+and the planned treatment of Class S duality webs. To obtain a different scaling geometry here, we
+hold \(\lambda\) fixed and turn on \(a\).
+
+\section{Zooming in on the tuned origin}
+\label{GE-IX-B-6-s-zoom}
+Which singularity remains on the zero fiber after the
+chosen mass deformation? Fix finite \(\lambda\) with
+\(\lambda^2\ne4\) and a nonzero complex \(a\).
+Keep only the coefficient \(a=u_{20}\) besides
+\(\lambda\) and set the constant deformation to zero:
+\begin{equation}
+ F_a=f_\lambda+az^2,\qquad F_a=0 .
+ \label{GE-IX-B-6-deformed}
+\end{equation}
+Here \(a\) is a mass coefficient in the UV period frame.
+The zero level in \eqref{GE-IX-B-6-deformed} selects the
+fiber on which we want to find the local geometry.
+Stationarity determines a point and its \emph{critical
+value}, the value of \(F_a\) there. A stationary point
+is singular on the selected fiber only if that value is zero.
+
+The new term has UV geometric weight \(1/2\) with \(a\)
+held fixed. Applying the same Euler operator as before gives
+\begin{equation}
+ D_qF_a=F_a-\tfrac{a}{2}z^2
+ \quad\Longrightarrow\quad
+ F_a\big|_{dF_a=0}=\tfrac{a}{2}z^2 .
+ \label{GE-IX-B-6-deformed-euler}
+\end{equation}
+On the zero fiber this forces \(z=0\). The remaining
+gradient equations then give \(x=y=w=0\). To see where
+the other stationary points went, the nontrivial
+equations at \(x=y=0\) are
+\begin{equation}
+ z(2z^2+\lambda w^2+a)=0,\qquad
+ w(2w^2+\lambda z^2)=0 .
+ \label{GE-IX-B-6-deformed-gradient}
+\end{equation}
+If \(w=0\) and \(z\ne0\), the first equation gives
+\(z^2=-a/2\). If \(zw\ne0\), the second gives
+\(w^2=-\lambda z^2/2\); substitution in the first yields
+\((2-\lambda^2/2)z^2=-a\). The critical values now follow
+from \eqref{GE-IX-B-6-deformed-euler}:
+\begin{equation}
+ \begin{array}{c|ccc}
+ & z^2 & w^2 & F_a \\
+ \hline
+ w=0,\ z\ne0 & -a/2 & 0 & -a^2/4 \\
+ \hline
+ zw\ne0 & -2a/(4-\lambda^2) & \lambda a/(4-\lambda^2)
+         & -a^2/(4-\lambda^2)
+ \end{array}
+ \label{GE-IX-B-6-critical-values}
+\end{equation}
+The second row is a separate branch only for \(\lambda\ne0\).
+At the Fermat point it reduces to the first. Either nonzero
+critical value could occur on another level set, but neither
+is on the tuned zero fiber. This is why solving the gradient
+alone, as we did for the homogeneous family, would now
+give too many points.
+
+For example, choose \(a=2\) and \(\lambda=1\). The axis
+branch has \(z=\pm i,w=0\); the mixed branch has
+\(z=\pm2i/\sqrt3\), \(w=\pm\sqrt{2/3}\), with independent
+signs. Their critical values are
+\begin{equation}
+ F_2(0,0,\pm i,0)=-1,\qquad
+ F_2\!\left(0,0,\pm\frac{2i}{\sqrt3},
+                     \pm\sqrt{\frac23}\right)=-\frac43.
+ \label{GE-IX-B-6-critical-example}
+\end{equation}
+Both sets solve the derivative equations. Neither lies on
+\(F_2=0\). Adding a constant \(c=1\) or \(c=4/3\) to the
+polynomial would move the corresponding critical value to zero;
+the origin would then have value \(c\) and leave that fiber.
+The constant deformation selects a level of the same function,
+so it changes which stationary points are singularities of the
+chosen hypersurface.
+
+Near the origin \(az^2\) is quadratic along with \(x^2\)
+and \(y^2\), while the first pure \(w\)-term is still
+quartic. In the order \(x,y,z,w\) the Hessian is
+\begin{equation}
+ \operatorname{Hess}_0 F_a=\operatorname{diag}(2,2,2a,0).
+ \label{GE-IX-B-6-Hessian}
+\end{equation}
+Its rank is three, compared with two for the UV equation.
+The missing quadratic direction accounts for the single
+fourth power in the local model. To balance these four terms at order
+\(a^2\epsilon^4\), let the quadratic variables shrink with
+\(\epsilon^2\) and the quartic variable with \(\epsilon\).
+Fix a branch of \(\sqrt a\) and define the map \(\Psi_\epsilon\) by
+\begin{equation}
+ x=a\epsilon^2X,\qquad y=a\epsilon^2Y,\qquad
+ z=\sqrt a\,\epsilon^2 Z,\qquad w=\sqrt a\,\epsilon W .
+ \label{GE-IX-B-6-blowup}
+\end{equation}
+The powers of \(\epsilon\) can be recovered without guessing
+\(\Psi_\epsilon\). Suppose \(w\) scales as \(\epsilon\), and
+require all terms in the retained polynomial to have the same
+power. Since \(w^4\) has power four and \(a\) is fixed, the
+conditions are
+\begin{equation}
+ 2\nu_x=2\nu_y=2\nu_z=4\nu_w=4,
+ \qquad (\nu_x,\nu_y,\nu_z,\nu_w)=(2,2,2,1).
+ \label{GE-IX-B-6-balance}
+\end{equation}
+The mixed quartic then has power \(2\nu_z+2\nu_w=6\),
+and the pure \(z^4\) term has power eight. Their suppression
+follows from this balance. A uniform shrink of all four
+coordinates would instead lose \(w^4\) relative to the
+quadratic terms and fail to retain the singularity we want
+to study.
+
+The factors of \(a\) put the four leading coefficients on the
+same footing. For instance, \(az^2=a^2\epsilon^4 Z^2\),
+whereas \(z^2w^2=a^2\epsilon^6 Z^2W^2\). Division by the
+common leading factor gives
+\begin{equation}
+ \begin{aligned}
+ G_\epsilon
+   &=\frac{F_a\circ\Psi_\epsilon}{a^2\epsilon^4}\\
+   &=X^2+Y^2+Z^2+W^4+
+            \lambda\epsilon^2 Z^2W^2+\epsilon^4 Z^4 .
+ \end{aligned}
+ \label{GE-IX-B-6-normalized}
+\end{equation}
+With \(a,\lambda\) fixed, \(\epsilon\to0\) keeps the first
+four terms on bounded sets of the scaled coordinates.
+This convergence has a precise local domain. On a scaled
+patch with \(|Z|,|W|\le R\), the omitted terms obey
+\begin{equation}
+ |G_\epsilon-(X^2+Y^2+Z^2+W^4)|
+ \le R^4\bigl(|\lambda|\,|\epsilon|^2+|\epsilon|^4\bigr).
+ \label{GE-IX-B-6-remainder-bound}
+\end{equation}
+For \(\lambda=1\), \(\epsilon=1/10\) and \(R=1\), the
+bound is \(101/10000\). At \(Z=W=1\) it is attained for
+these real positive choices. Reducing \(\epsilon\) by a factor
+two reduces the mixed correction by four and the pure quartic
+correction by sixteen. The bound requires fixed \(R\) and
+fixed finite \(\lambda\); allowing the patch or \(\lambda\)
+to grow with \(\epsilon^{-1}\) would be a different limit.
+
+Figure~\ref{GE-IX-B-6-fig-scaling} shows the different
+shrinking rates. Setting \(a=0\) first removes the quadratic
+term used for the balance and makes \(\Psi_\epsilon\)
+singular. In that case the quartic UV scaling is the one
+appropriate to the origin.
+
+\begin{figure}[H]
+ \centering
+ \input{chapter-XII.6/figures/local_scaling.tex}
+ \caption{The fixed-\(a\) scaling viewed in a real two-dimensional
+ coordinate slice. The rectangle of unit half-widths in \((Z,W)\)
+ maps to half-widths proportional to \(\epsilon^2\) in \(z\) and
+ \(\epsilon\) in \(w\). The omitted \(x,y\) directions also scale
+ as \(\epsilon^2\). The rectangles mark coordinate patches, not
+ sections of the hypersurface.}
+ \label{GE-IX-B-6-fig-scaling}
+\end{figure}
+
+The limiting polynomial is the standard \(A_3\) suspension.
+One can also exhibit this germ at fixed \(a\) without a
+limit. On a neighborhood where the holomorphic square root
+can be chosen, take
+\begin{equation}
+ Z_{\rm loc}=z\sqrt{a+z^2+\lambda w^2},\qquad
+ F_a=x^2+y^2+Z_{\rm loc}^2+w^4 .
+ \label{GE-IX-B-6-square-root}
+\end{equation}
+Since \(\partial Z_{\rm loc}/\partial z|_0=\sqrt a\ne0\),
+this is an invertible local coordinate change. The exact
+change identifies the germ; the scaling in
+\eqref{GE-IX-B-6-blowup} also tells us how the residue
+changes. The four coordinate differentials contribute
+\(a^3\epsilon^7\) in the given wedge order, and the equation
+contributes \(a^2\epsilon^4\) in the denominator. On
+the smooth locus, for \(\epsilon\ne0\),
+\begin{equation}
+ \Psi_\epsilon^*\Omega_{F_a}
+ =\frac{a^3\epsilon^7}{a^2\epsilon^4}\,\Omega_{G_\epsilon}
+ =a\epsilon^3\Omega_{G_\epsilon}.
+ \label{GE-IX-B-6-IR-period-factor}
+\end{equation}
+Nonzero vanishing-cycle periods are read on nearby smooth fibers of
+the locally deformed family introduced in
+Section~\ref{GE-IX-B-6-s-tracking}. The same residue scaling applies
+to the corresponding deformed polynomials.
+If \(\Gamma_\epsilon\) is a compact cycle in a smooth bounded
+scaled patch, its image in the original coordinates has period
+\begin{equation}
+ \int_{\Psi_\epsilon(\Gamma_\epsilon)}\!\Omega_{F_a}
+ =a\epsilon^3\int_{\Gamma_\epsilon}\!\Omega_{G_\epsilon}.
+ \label{GE-IX-B-6-relative-period}
+\end{equation}
+For cycles whose scaled integral tends to a finite, nonzero
+limit, this gives a period of order \(a\epsilon^3\).
+Relative to the fixed scale set by \(a\), this period
+goes to zero. For the limiting equation itself the
+degree-one weights and residue weight are
+\begin{equation}
+ q^{\mathrm{IR}}=(\tfrac12,\tfrac12,\tfrac12,\tfrac14),
+ \qquad Q_\Omega^{\mathrm{IR}}=\tfrac34 .
+ \label{GE-IX-B-6-IR-weight}
+\end{equation}
+The factor \(\epsilon^3\) in
+\eqref{GE-IX-B-6-IR-period-factor} agrees with this weight:
+the degree-one scaling parameter for the limiting equation
+is \(\rho=\epsilon^4\).
+
+It is useful to check the scale in the same mass units used in
+the UV. Dividing the coordinate weights by \(Q_\Omega=1/2\)
+gives the ambient coordinate scaling dimensions. The powers of
+\(a\) in \eqref{GE-IX-B-6-blowup} then have exactly the
+required dimensions:
+\begin{equation}
+ [x]_{\mathrm{UV}}=[y]_{\mathrm{UV}}=1,\qquad
+ [z]_{\mathrm{UV}}=[w]_{\mathrm{UV}}=\tfrac12,
+ \qquad [a]_{\mathrm{UV}}=1,\qquad [\epsilon]=0.
+ \label{GE-IX-B-6-scale-units}
+\end{equation}
+These are scaling assignments of geometric coordinates, not
+additional local field-theory operators. The rescaled coordinates
+are dimensionless with respect to this fixed reference scale.
+The new IR weights describe how they scale when the leading
+local polynomial is considered in its own period frame. A period
+with a finite nonzero limiting integral therefore has both the
+correct UV mass unit, supplied by \(a\), and the small relative
+factor \(\epsilon^3\). The Jacobian calculation does not give
+the limiting integral itself.
+
+To interpret this limit as a four-dimensional sector, we
+assume the direct IIB low-energy limit in which the
+normalizable local sector decouples from gravity and bulk
+and string modes. At energies small compared with the
+fixed mass scale we retain the sector of the selected germ.
+With the local IIB identification, the \(A_3\) geometry
+gives the \((A_1,A_3)\) sector. The coordinate calculation
+does not establish decoupling or identify the full
+infrared theory. We can, however, determine which
+deformations of the original polynomial enter the new
+local geometry and what their dimensions are.
+
+\section{Parameters that survive the local limit}
+\label{GE-IX-B-6-s-tracking}
+What can be varied independently in the surviving local
+geometry? Start with the nine representatives of
+\(J_\lambda\) and vary their coefficients about the
+deformed point \(F_a\). To first order we must now
+divide out coordinate changes of the \emph{new} germ.
+Work in the ring \(\mathbb C\{x,y,z,w\}\) of holomorphic
+germs at the origin. In this ring
+\begin{equation}
+ \partial_z F_a=2z(a+2z^2+\lambda w^2),\qquad
+ \partial_w F_a=4w^3+2\lambda z^2w .
+ \label{GE-IX-B-6-local-derivatives}
+\end{equation}
+The first factor in parentheses is a unit because its
+constant term is \(a\ne0\). It follows that \(z\)
+itself belongs to the local Jacobi ideal. The other
+derivatives put \(x,y\) in the ideal and reduce
+\(\partial_wF_a\) to \(4w^3\). Conversely all four
+derivatives lie in \((x,y,z,w^3)\), so
+\begin{equation}
+ (\partial F_a)=(x,y,z,w^3),\qquad
+ J_{a,0}=\mathbb C\{x,y,z,w\}/(\partial F_a)
+       \simeq \mathbb C[w]/(w^3) .
+ \label{GE-IX-B-6-local-jacobi}
+\end{equation}
+Also \(F_a\in(\partial F_a)\), so allowing multiplication
+of the equation by a unit gives the same quotient. The
+three independent classes give the local Milnor number
+\(\mu=3\). The map on the chosen representatives is
+particularly simple:
+\begin{equation}
+ z^i w^j\longmapsto
+ \begin{cases}
+   w^j & i=0,\\
+   0 & i>0
+ \end{cases}
+ \qquad(0\le i,j\le2).
+ \label{GE-IX-B-6-tangent}
+\end{equation}
+In this slice the projection even descends from the UV
+Jacobi quotient: the only derivative that changed differs
+from its UV value by \(2az\), already in the local
+ideal. A zero image means that the first-order change
+can be removed at the selected germ. It gives no general
+rule for finite changes of the coefficients or for other
+regions of the fiber.
+
+Localization is doing physical work in this count: we have
+chosen the origin before asking which perturbations remain there.
+The factor \(a+2z^2+\lambda w^2\) can be inverted as a
+holomorphic germ near the origin. It cannot be inverted at every
+point of the global polynomial critical scheme, since it vanishes
+at some off-origin stationary points. The quotient
+\eqref{GE-IX-B-6-local-jacobi} therefore counts the selected
+local singularity, rather than all stationary points in the
+polynomial chart.
+
+A short calculation shows how a class with zero tangent image
+can still affect the equation beyond first order. Set
+\(\lambda=0\) and add \(hz\) to \(F_a\), keeping \(a\ne0\).
+The stationary point near the origin has \(x=y=w=0\).
+The equation for its \(z\) coordinate and its solution to leading
+order are
+\begin{equation}
+ 4z_*^3+2az_*+h=0,\qquad
+ z_*(h)=-\frac{h}{2a}+O(h^3),\qquad
+ (F_a+hz)(z_*)=-\frac{h^2}{4a}+O(h^4).
+ \label{GE-IX-B-6-moving-point}
+\end{equation}
+The analytic solution exists for sufficiently small \(h\)
+because the derivative of the left-hand side with respect to
+\(z_*\) is \(2a\ne0\) at \(h=z_*=0\). The linear
+perturbation moves the point, and the critical value changes at
+second order. To keep this moving point on the zero fiber one
+must also tune the constant coefficient by
+\begin{equation}
+ u_{00}(h)=\frac{h^2}{4a}+O(h^4).
+ \label{GE-IX-B-6-moving-fiber}
+\end{equation}
+The vanishing class \([z]=0\) correctly says that there is
+no new first-order deformation of the chosen germ. It does not
+say that a finite \(hz\) can be added while holding the point
+and fiber fixed. Here the induced constant shift is invisible
+to the linear tangent projection.
+
+The quotient tells us which directions to keep; the scaling
+tells us how to keep them. To find the size of a term after
+the zoom in Figure~\ref{GE-IX-B-6-fig-scaling}, substitute
+\eqref{GE-IX-B-6-blowup} and divide by \(a^2\epsilon^4\):
+\begin{equation}
+ \frac{u_{ij}z^iw^j}{a^2\epsilon^4}
+   = u_{ij}a^{(i+j)/2-2}\epsilon^{2i+j-4}Z^iW^j .
+ \label{GE-IX-B-6-raw-tuning}
+\end{equation}
+For each surviving representative the power of
+\(\epsilon\) is negative, so a fixed nonzero coefficient
+would overwhelm the leading polynomial. Set the other
+perturbations to zero, hold \(a,\lambda\) fixed, and tune
+the three coefficients as
+\begin{equation}
+ u_{0j}=a^{2-j/2}\epsilon^{4-j}U_j,\qquad j=0,1,2 .
+ \label{GE-IX-B-6-tuning}
+\end{equation}
+For a concrete tuning, take \(a=4\), choose \(\sqrt a=2\),
+and let \((U_0,U_1,U_2)=(1,-1,2)\). Then
+\begin{equation}
+ (u_{00},u_{01},u_{02})
+  =(16\epsilon^4,-8\epsilon^3,8\epsilon^2),\qquad
+ \frac{u_{00}+u_{01}w+u_{02}w^2}{16\epsilon^4}
+   =1-W+2W^2.
+ \label{GE-IX-B-6-tuning-example}
+\end{equation}
+All three UV perturbations approach zero, at different rates,
+yet each contributes a finite term after magnification. If instead
+\(u_{02}\) were held fixed and nonzero, its coefficient in the
+normalized equation would grow like \(\epsilon^{-2}\). Thus
+the finite \(U_j\) family describes a specified correlated
+approach to the deformed point.
+
+The \(U_j\) remain finite. Their dimensions in the
+new local period frame are determined by
+\eqref{GE-IX-B-6-IR-weight}:
+\begin{equation}
+ [U_j]_{\mathrm{IR}}
+   =\frac{1-j/4}{3/4}=\frac{4-j}{3}.
+ \label{GE-IX-B-6-IR-dimensions}
+\end{equation}
+In particular the same surviving quadratic monomial
+has coefficient dimension one in the UV frame and
+\(2/3\) in the IR frame. It is a UV mass direction and
+an IR relevant coupling direction under the respective
+local IIB role maps. The weight of the monomial itself
+has not changed; it is the geometric weight of the
+residue that has changed. A fixed mass dimension of one
+for the residue then gives a different conversion factor.
+
+\begin{table}[H]
+ \centering
+ \begin{tabular}{lccc}
+  \toprule
+  Representative & \([u_{0j}]_{\mathrm{UV}}\) &
+  Power of \(\epsilon\) in \(u_{0j}\) & \([U_j]_{\mathrm{IR}}\) \\
+  \midrule
+  \(1\)   & 2 & 4 & \(4/3\) \\
+  \midrule
+  \(w\)   & \(3/2\) & 3 & 1 \\
+  \midrule
+  \(w^2\) & 1 & 2 & \(2/3\) \\
+  \bottomrule
+ \end{tabular}
+ \caption{The three tangent directions that survive in the selected
+ germ. The tuning column uses fixed nonzero \(a\); the last column
+ normalizes the residue of the leading local family.}
+ \label{GE-IX-B-6-tab-tracking}
+\end{table}
+
+We can now ask which fibers of the leading local family
+are singular. The tuned parameters give the equation
+\begin{equation}
+ X^2+Y^2+Z^2+p(W)=0,\qquad
+ p(W)=W^4+U_2W^2+U_1W+U_0 .
+ \label{GE-IX-B-6-local-family}
+\end{equation}
+The three quadratic derivatives force \(X=Y=Z=0\);
+stationarity in \(W\) requires \(p'(r)=0\) and the
+fiber condition requires \(p(r)=0\).
+First solve the derivative equation for \(U_1\), then
+substitute it in the fiber equation:
+\begin{equation}
+ \begin{aligned}
+ U_1&=-4r^3-2U_2r,\\
+ 0&=r^4+U_2r^2+(-4r^3-2U_2r)r+U_0
+   =-3r^4-U_2r^2+U_0 .
+ \end{aligned}
+ \label{GE-IX-B-6-double-root}
+\end{equation}
+For \(U_1=0\) the derivative condition splits into
+\(r=0\) and \(r^2=-U_2/2\). The two branches of the
+singular-fiber discriminant are
+\begin{equation}
+ \begin{array}{c|c|c}
+  \text{Stationary root condition} & \text{Fiber condition} & p(W) \\
+  \hline
+  r=0 & U_0=0 & W^2(W^2+U_2) \\
+  r^2=-U_2/2 & U_0=U_2^2/4 & (W^2+U_2/2)^2
+ \end{array}
+ \label{GE-IX-B-6-local-discriminant}
+\end{equation}
+For example, at \(U_2=2\) the first branch gives a
+double root at zero and two simple roots. The second
+gives two double roots at \(W=\pm i\). At \(U_2=0\)
+the two branches meet at the quartic root at zero.
+
+The repeated-root parametrization also works away from the even
+slice. For instance, retain \(U_2=2\) and choose the repeated
+root \(r=1\). Equation~\eqref{GE-IX-B-6-double-root} fixes
+\(U_1=-8\) and \(U_0=5\), and the polynomial factors as
+\begin{equation}
+ p(W)=W^4+2W^2-8W+5
+     =(W-1)^2(W^2+2W+5).
+ \label{GE-IX-B-6-noneven-example}
+\end{equation}
+The other two roots are \(-1\pm2i\), both simple. Near the
+repeated root set \(W=1+\xi\). Since
+\(p''(1)=16\), the local equation begins as
+\begin{equation}
+ X^2+Y^2+Z^2+8\xi^2+4\xi^3+\xi^4=0.
+ \label{GE-IX-B-6-double-root-local}
+\end{equation}
+Its quadratic part has rank four. The higher terms can be removed
+locally by the holomorphic Morse lemma, giving an ordinary
+quadratic node at this fiber. This is a calculation of a local
+geometric type; a spectrum is not determined by counting its
+repeated roots.
+
+A small constant change \(U_0=5+\delta\), with \(U_1,U_2\)
+fixed, changes the repeated-root equation to
+\begin{equation}
+ \delta+8\xi^2+4\xi^3+\xi^4=0,\qquad
+ \xi_\pm=\pm\sqrt{-\delta/8}+O(\delta).
+ \label{GE-IX-B-6-root-splitting}
+\end{equation}
+Thus the double root separates with a square-root scale. The
+critical point near \(W=1\) is still a stationary point of
+the quartic, but its value is now \(\delta\), so it no
+longer gives a singularity on the zero fiber. This repeats, in
+the leading local family, the distinction between stationarity
+and a tuned singular fiber that controlled the mass deformation.
+This discriminant locates singular fibers of the
+leading deformation \eqref{GE-IX-B-6-local-family}.
+The UV binary discriminant
+\eqref{GE-IX-B-6-binary-discriminant} instead locates
+loss of isolation in a family whose central fiber
+is always singular. In the exercises we use both
+tests, and change the quadratic perturbation itself
+to see how much of the argument depends on its rank.
+
+\section{Two masses and the choice of a critical fiber}
+\label{GE-IX-B-6-s-two-masses}
+The single mass \(a\) left one quartic direction at the origin.
+What happens if that direction also receives a mass? We can follow
+the answer on the same quartic, including the stationary points
+that do not lie on the original zero fiber. Choose the Fermat
+member \(\lambda=0\) and introduce a second mass coefficient \(b\)
+and a constant \(c\):
+\begin{equation}
+ H_{a,b,c}=x^2+y^2+V_a(z)+V_b(w)+c,\qquad
+ V_a(z)=z^4+az^2,\qquad V_b(w)=w^4+bw^2 .
+ \label{GE-IX-B-6-two-mass-family}
+\end{equation}
+Both \(a\) and \(b\) have UV dimension one, while \(c\) has
+dimension two. Holding \(a,b\) fixed and varying \(c\) selects a
+Coulomb fiber. We first take \(ab\ne0\). The two derivative
+problems separate:
+\begin{equation}
+ V_a'(z)=2z(2z^2+a)=0,\qquad
+ V_b'(w)=2w(2w^2+b)=0 .
+ \label{GE-IX-B-6-two-mass-critical}
+\end{equation}
+There are three choices for each coordinate, with independent
+square-root signs. The coordinate values and function values
+before adding \(c\) are
+\begin{equation}
+ \begin{array}{c|c|c|c}
+  z^2&w^2&H_{a,b,0}&\text{Number of points}\\
+  \hline
+  0&0&0&1\\
+  \hline
+  -a/2&0&-a^2/4&2\\
+  \hline
+  0&-b/2&-b^2/4&2\\
+  \hline
+  -a/2&-b/2&-(a^2+b^2)/4&4
+ \end{array}
+ \label{GE-IX-B-6-two-mass-values}
+\end{equation}
+For example, substituting \(z^2=-a/2\) gives
+\(z^4+az^2=a^2/4-a^2/2=-a^2/4\). Thus the singular
+fibers occur when \(c\) cancels one of the four values.
+This also illustrates why the constant coefficient is physically
+useful: it selects which local degenerations are reached while
+the two mass parameters remain fixed.
+
+The type of each degeneration follows from its Hessian, rather
+than from its multiplicity in the table. At a critical point
+\(p=(0,0,z_*,w_*)\),
+\begin{equation}
+ \operatorname{Hess}_p H_{a,b,c}
+  =\operatorname{diag}\bigl(2,2,12z_*^2+2a,12w_*^2+2b\bigr),
+ \qquad
+ 12z_*^2+2a=
+ \begin{cases}2a&z_*=0,\\-4a&z_*^2=-a/2.\end{cases}
+ \label{GE-IX-B-6-two-mass-Hessian}
+\end{equation}
+The analogous \(w\) entry is \(2b\) or \(-4b\).
+All four entries are nonzero for \(ab\ne0\). On its tuned
+fiber every point in the table is therefore an ordinary
+quadratic node. Each has local Milnor number one. The number
+of distinct points on a fiber and the local Milnor number at
+one point answer different questions.
+
+A concrete comparison keeps the fiber choices visible. For
+\(a=2,b=4\), the values of \(c\) that give singular fibers are
+\begin{equation}
+ \begin{array}{c|rrrr}
+  c&0&1&4&5\\
+  \hline
+  \text{Number of nodes}&1&2&2&4
+ \end{array}
+ \label{GE-IX-B-6-mass-example-levels}
+\end{equation}
+At \(c=1\), for instance, the two singular points are
+\((z,w)=(i,0),(-i,0)\). At \(c=4\), they are
+\((0,i\sqrt2),(0,-i\sqrt2)\). All four combinations
+\((\pm i,\pm i\sqrt2)\) occur at \(c=5\). These are
+points of three different hypersurfaces in the family.
+
+Now tune the masses so that \(a^2=b^2\ne0\). The two axis
+critical values in \eqref{GE-IX-B-6-two-mass-values} agree.
+Taking \(a=b=2\) gives
+\begin{equation}
+ \begin{array}{c|rrr}
+  c&0&1&2\\
+  \hline
+  \text{Number of nodes}&1&4&4
+ \end{array},\qquad
+ \operatorname{Sing}(H_{2,2,1}=0)
+ =\{(0,0,\pm i,0),(0,0,0,\pm i)\} .
+ \label{GE-IX-B-6-multiple-fiber}
+\end{equation}
+Four nodes now lie on the same fiber. Their positions remain
+distinct, and their Hessians remain nonsingular. Tuning a
+critical \emph{value} to coincide with another value has not
+made the corresponding critical \emph{points} collide.
+The same equality occurs at \(b=-a\); it is the squares of the
+mass coefficients that enter the fiber levels.
+
+Complex masses allow another coincidence in the same table. At
+\(b=\pm ia\) the mixed critical value is zero, so
+\begin{equation}
+ \operatorname{Sing}(H_{a,\pm ia,0}=0)
+  =\{(0,0,0,0)\}\cup
+   \{(0,0,z,w):z^2=-a/2,\ w^2=\mp ia/2\} .
+ \label{GE-IX-B-6-complex-mass-coincidence}
+\end{equation}
+There are five distinct nodes. Their Hessians remain nonsingular
+because both masses are nonzero. The two coincidences,
+\(b^2=a^2\) and \(b^2=-a^2\), identify different pairs of
+critical values without changing any local node type.
+
+There is a separate way to make points collide: let \(b\to0\)
+at fixed \(a\ne0\). The three stationary \(w\) coordinates
+approach zero. For each of the three stationary \(z\) coordinates,
+a group of three points approaches a single point. Expanding at
+\(z=z_*+\zeta\) gives
+\begin{equation}
+ \begin{aligned}
+ V_a(z_*+\zeta)-V_a(z_*)&=
+  \begin{cases}
+   a\zeta^2+\zeta^4,&z_*=0,\\
+   -2a\zeta^2+4z_*\zeta^3+\zeta^4,&z_*^2=-a/2,
+  \end{cases}\\
+ V_0(w)&=w^4 .
+ \end{aligned}
+ \label{GE-IX-B-6-mass-collision-expansion}
+\end{equation}
+The \(\zeta\) direction remains quadratic in each neighborhood.
+Removing its higher powers by a local holomorphic coordinate
+change leaves an \(A_3\) suspension at each point, on the fiber
+that cancels its own critical value. Thus the origin has an
+\(A_3\) germ at \(c=0\), and the two off-origin points have
+\(A_3\) germs at \(c=a^2/4\). Locally, three Morse points
+have merged into one germ of Milnor number three. Across these
+three neighborhoods the geometric counts read
+\begin{equation}
+ 9=1+2+2+4=3+3+3 .
+ \label{GE-IX-B-6-mass-local-count}
+\end{equation}
+This organizes the deformation geometry. To compare physical
+sectors one must also specify the chosen fiber and the local
+low-energy limit, as in the preceding sections. The count
+alone supplies neither a product decomposition of the theory
+nor its spectrum.
+
+\section{From quartic scaling to a node}
+\label{GE-IX-B-6-s-crossover}
+The mass \(b\) makes the origin a node for every nonzero value,
+yet the \(b=0\) limit has an \(A_3\) germ. How does the
+vanishing-period scale change between them? Introduce a small
+nonzero constant smoothing \(c=\delta\), and keep \(a\ne0\)
+fixed. We use a simply connected sector of the \(\delta\)-plane
+so that the required roots are chosen consistently.
+
+First hold \(b\ne0\) fixed. Balancing the four quadratic terms
+against \(\delta\) suggests the coordinates
+\begin{equation}
+ x=\delta^{1/2}X,\qquad y=\delta^{1/2}Y,\qquad
+ z=\frac{\delta^{1/2}}{\sqrt a}Z,\qquad
+ w=\frac{\delta^{1/2}}{\sqrt b}W .
+ \label{GE-IX-B-6-node-smoothing-map}
+\end{equation}
+The normalized equation is
+\begin{equation}
+ \frac{H_{a,b,\delta}}{\delta}
+  =X^2+Y^2+Z^2+W^2+1
+       +\frac{\delta}{a^2}Z^4+\frac{\delta}{b^2}W^4 .
+ \label{GE-IX-B-6-node-smoothing-polynomial}
+\end{equation}
+Both quartics disappear on bounded scaled patches when
+\(|\delta|\ll|a|^2,|b|^2\). The coordinate Jacobian is
+\(\delta^2/\sqrt{ab}\), while the equation contributes
+\(\delta\) to the residue denominator. For a transported compact
+cycle whose normalized period tends to a finite nonzero
+constant \(C_{\rm n}\),
+\begin{equation}
+ \Omega_H=\frac{\delta}{\sqrt{ab}}\Omega_{\rm n,\delta},
+ \qquad
+ \Pi_{\rm n}(\delta)=\frac{\delta}{\sqrt{ab}}
+                 \bigl(C_{\rm n}+o(1)\bigr).
+ \label{GE-IX-B-6-node-period-crossover}
+\end{equation}
+Here and below equalities of forms mean pullbacks by the displayed
+coordinate map. The period has UV dimension one, since
+\([\delta]=2\) and \([a]=[b]=1\).
+The dimensionless constant is a period of a specified cycle;
+its value is not fixed by homogeneity.
+
+For the quartic regime we instead retain \(w^4\). Use
+\begin{equation}
+ x=\delta^{1/2}X,\qquad y=\delta^{1/2}Y,\qquad
+ z=\frac{\delta^{1/2}}{\sqrt a}Z,\qquad
+ w=\delta^{1/4}W .
+ \label{GE-IX-B-6-A3-smoothing-map}
+\end{equation}
+Now the family and residue become
+\begin{equation}
+ \begin{aligned}
+ \frac{H_{a,b,\delta}}{\delta}
+   &=X^2+Y^2+Z^2+W^4+1
+      +\frac{\delta}{a^2}Z^4+\beta W^2,\qquad
+       \beta=\frac{b}{\delta^{1/2}},\\
+ \Omega_H&=\frac{\delta^{3/4}}{\sqrt a}\Omega_{\rm A,\delta,\beta}.
+ \end{aligned}
+ \label{GE-IX-B-6-A3-crossover-polynomial}
+\end{equation}
+The first correction is small if \(|\delta|\ll|a|^2\).
+For \(|\beta|\ll1\), the second mass is also a small
+perturbation of the smoothed \(A_3\) geometry. Its compact
+periods with finite nonzero limiting normalized integrals obey
+\begin{equation}
+ \Pi_{\rm A}(\delta)
+   =\frac{\delta^{3/4}}{\sqrt a}
+       \bigl(C_{\rm A}+o(1)\bigr),
+ \qquad |b|^2\ll|\delta|\ll|a|^2 .
+ \label{GE-IX-B-6-A3-period-crossover}
+\end{equation}
+The \(3/4\) exponent is the \(A_3\) residue weight.
+This window exists when the two mass coefficients are separated,
+\(|b|\ll|a|\). At fixed nonzero \(b\), taking \(\delta\)
+still closer to zero eventually leaves the window and resolves
+the node instead.
+
+The interpolation also remembers the other critical fibers.
+For the leading quartic \(P_\beta(W)=W^4+\beta W^2+1\),
+\begin{equation}
+ P_\beta=P_\beta'=0
+ \quad\Longleftrightarrow\quad
+ \beta=\pm2,\qquad W^2=-\beta/2 .
+ \label{GE-IX-B-6-crossover-exceptions}
+\end{equation}
+At those values the smoothing is singular at the off-origin
+stationary points. A comparison of transported cycles must use
+a complex parameter path avoiding these values. For positive
+real masses, reducing positive real \(\delta\) crosses the
+critical fiber \(\delta=b^2/4\); it cannot define a smooth
+transport through that value.
+
+The dimensionless quantity \(\beta\) allows a direct comparison
+of the two local descriptions. In the leading family in
+\eqref{GE-IX-B-6-A3-crossover-polynomial}, for large
+\(|\beta|\) the neighborhood of the central stationary point
+has \(W=\beta^{-1/2}V\). Substitution gives
+\begin{equation}
+ W^4+\beta W^2+1
+   =\beta^{-2}V^4+V^2+1,\qquad
+ \Omega_{\rm A,\beta}=\beta^{-1/2}\Omega_{\rm n,\beta}.
+ \label{GE-IX-B-6-crossover-matching}
+\end{equation}
+Consequently its prefactor matches the node result:
+\begin{equation}
+ \frac{\delta^{3/4}}{\sqrt a}\,\beta^{-1/2}
+   =\frac{\delta}{\sqrt{ab}} .
+ \label{GE-IX-B-6-period-prefactor-match}
+\end{equation}
+The powers agree because the node scaling is a further zoom
+inside the quartic scaling patch. This comparison concerns
+cycles in the central neighborhood, transported on smooth
+fibers along an admissible path. The two other stationary
+points can lie outside that further zoom.
+
+For a numerical hierarchy, take \(a=1\), \(b=10^{-4}\).
+A smoothing with \(\delta=10^{-4}\) has
+\(\delta/a^2=10^{-4}\) and \(\beta=10^{-2}\), so the quartic
+patch is controlled. At \(\delta=10^{-12}\), the node patch
+has quartic corrections \(10^{-12}\) and \(10^{-4}\).
+The switch is governed by \(|\delta|\) relative to \(|b|^2\),
+not by whether \(b\) is numerically small in isolation.
+Equivalently, in period mass units the crossover is of order
+\begin{equation}
+ M_{\rm cross}\sim\frac{|b|^{3/2}}{|a|^{1/2}},\qquad
+ M_{\rm cross}\ll |a|\quad\text{when } |b|\ll|a| .
+ \label{GE-IX-B-6-crossover-mass}
+\end{equation}
+The estimate suppresses the dimensionless cycle period. Under
+the same local IIB premise as before, these shrinking periods
+set local particle central-charge scales. Thus a small second
+UV mass can leave an intermediate range governed by the quartic
+sector, while the closest neighborhood of the final tuned
+singularity has quadratic scaling.
+
+\section{Turning on a relevant coupling}
+\label{GE-IX-B-6-s-relevant}
+A mass made one of the quartic variables quadratic. A relevant
+coupling can instead leave both variables in the leading
+singularity, with a different balance between them. Turn off the
+mass coefficients for the moment and choose the mixed cubic
+representative \(z^2w\). At fixed finite \(\lambda^2\ne4\),
+consider the zero fiber
+\begin{equation}
+ F_h=x^2+y^2+z^4+w^4+\lambda z^2w^2+hz^2w,
+ \qquad h\ne0,\qquad [h]_{\rm UV}=\tfrac12 .
+ \label{GE-IX-B-6-relevant-family}
+\end{equation}
+Unlike \(a\), this coefficient is a relevant coupling already
+in the UV period frame. The corresponding mass unit is \(h^2\).
+We again select the origin before taking a local limit.
+The Hessian there has rank two, so replacing the cubic by a
+quadratic mass would change the leading problem.
+
+The first balance to try keeps \(w^4\) and \(hz^2w\)
+together. With \(h\) fixed, give \(w\) dilation power two.
+The cubic then fixes the power of \(z\), and the quadratic
+variables fix those of \(x,y\):
+\begin{equation}
+ 4\nu_w=2\nu_z+\nu_w=2\nu_x=2\nu_y=8,
+ \qquad (\nu_x,\nu_y,\nu_z,\nu_w)=(4,4,3,2).
+ \label{GE-IX-B-6-D5-balance}
+\end{equation}
+The UV mass units supply the remaining powers of \(h\).
+Define the map \(\Theta_\epsilon\) by
+\begin{equation}
+ x=h^2\epsilon^4X,\qquad y=h^2\epsilon^4Y,\qquad
+ z=h\epsilon^3Z,\qquad w=h\epsilon^2W .
+ \label{GE-IX-B-6-D5-map}
+\end{equation}
+All four retained terms are then of order \(h^4\epsilon^8\).
+The normalized polynomial is
+\begin{equation}
+ \begin{aligned}
+ K_\epsilon=\frac{F_h\circ\Theta_\epsilon}{h^4\epsilon^8}
+  &=D+\lambda\epsilon^2Z^2W^2+\epsilon^4Z^4,\\
+ D&=X^2+Y^2+Z^2W+W^4 .
+ \end{aligned}
+ \label{GE-IX-B-6-D5-normalized}
+\end{equation}
+On a bounded scaled patch the two omitted terms vanish.
+The principal polynomial is the \(D_5\) suspension. Its
+critical equations force \(X=Y=0\), \(ZW=0\), and
+\(Z^2+4W^3=0\), so its origin is isolated. Its degree-one
+weights and residue weight follow from the retained terms:
+\begin{equation}
+ q_D=(\tfrac12,\tfrac12,\tfrac38,\tfrac14),\qquad
+ 2q_Z+q_W=4q_W=1,\qquad Q_D=\sum q_D-1=\tfrac58 .
+ \label{GE-IX-B-6-D5-weights}
+\end{equation}
+The discarded monomials have weights \(5/4\) and \(3/2\).
+Thus the scale change has been derived from the equation,
+rather than obtained by dropping whichever terms have higher
+ordinary polynomial degree.
+
+The residue distinguishes this limit from the mass limit.
+The four-coordinate Jacobian in
+\eqref{GE-IX-B-6-D5-map} is \(h^6\epsilon^{13}\), giving
+\begin{equation}
+ \Theta_\epsilon^*\Omega_{F_h}
+   =h^2\epsilon^5\Omega_{K_\epsilon},\qquad
+ \int_{\Theta_\epsilon(\Gamma_\epsilon)}\Omega_{F_h}
+   =h^2\epsilon^5\int_{\Gamma_\epsilon}\Omega_{K_\epsilon}.
+ \label{GE-IX-B-6-D5-period}
+\end{equation}
+As before, the cycles are compact cycles of nearby smooth,
+locally deformed fibers. For a bounded scaled cycle with finite
+nonzero limiting normalized integral, its period is of order
+\(h^2\epsilon^5\), small compared with \(h^2\). The factor
+\(\epsilon^5\) agrees with degree-one scaling parameter
+\(\rho=\epsilon^8\) and residue weight \(5/8\).
+Using the same direct IIB local-sector prescription and decoupling
+premise, this principal scaling describes a selected \(D_5\)
+Argyres--Douglas sector. The conclusion is about that sector;
+the polynomial and its principal weights do not establish a
+complete IR theory or an exact analytic equivalence of the full
+\(F_h\) germ to \(D\).
+
+It remains necessary to check the chosen fiber. The quadratic
+derivatives set \(x=y=0\). At \(\lambda=0\) the remaining
+stationary equations are
+\begin{equation}
+ 2z(2z^2+hw)=0,\qquad 4w^3+hz^2=0 .
+ \label{GE-IX-B-6-relevant-stationary}
+\end{equation}
+The branch \(z=0\) gives the origin. On the other branch,
+\(z^2=-hw/2\), so the second equation becomes
+\(w(4w^2-h^2/2)=0\). The off-origin solutions and their
+critical values are
+\begin{equation}
+ w=\pm\frac{h}{2\sqrt2},\qquad
+ z=\pm\sqrt{-\frac{hw}{2}},\qquad
+ F_h=-\frac{h^4}{64},\qquad
+ \det\operatorname{Hess}F_h=-16h^3w\ne0 .
+ \label{GE-IX-B-6-relevant-remote}
+\end{equation}
+The two signs of \(z\) are independent for each choice of
+\(w\). There are four distinct Morse points, all on another
+critical level. A constant \(c=h^4/64\) brings them onto the
+zero fiber of \(F_h+c\); the origin then leaves that fiber.
+For \(h=2\), for example, their coordinates satisfy
+\(w=\pm1/\sqrt2\), \(z^2=\mp1/\sqrt2\), and the required
+constant is \(c=1/4\). The \(c=0\) scaling above has selected
+the origin, not these four points.
+
+One can see the separation directly in the critical algebra.
+At \(\lambda=0,h=1\), let \(g=z^4+w^4+z^2w\).
+The derivative relations imply
+\begin{equation}
+ \frac12g_z-2zg_w=zw(1-8w^2),\qquad
+ g_w=z^2+4w^3 .
+ \label{GE-IX-B-6-D5-local-unit}
+\end{equation}
+The factor \(1-8w^2\) is a unit at the origin but vanishes
+at the four remote points. Inverting it gives the origin
+component. In that local algebra, \(zw=0\); multiplying
+\(z^2+4w^3=0\) by \(w\) gives \(w^4=0\).
+The global and localized quotients consequently have different
+sizes:
+\begin{equation}
+ \begin{aligned}
+ J_{\rm global}\colon\quad&
+  z^2+4w^3=0,\quad 8zw^3-zw=0,\quad8w^6-w^4=0,
+       &&\dim J_{\rm global}=9,\\
+ J_{\rm origin}\colon\quad&zw=0,\quad z^2+4w^3=0,\quad w^4=0,
+       &&\dim J_{\rm origin}=5 .
+ \end{aligned}
+ \label{GE-IX-B-6-D5-global-local}
+\end{equation}
+For example, the global leading monomials in lexicographic order
+are \(z^2,zw^3,w^6\), leaving \(1,w,\ldots,w^5\) and
+\(z,zw,zw^2\). Locally only \(1,w,w^2,w^3,z\) remain.
+The geometric decomposition is five at the origin and one at
+each remote Morse point. Localization, not a count of physical
+states, is what has reduced nine to five. We now track those five
+local directions through the original polynomial family.
+
+\section{Parameters of the local sector}
+\label{GE-IX-B-6-s-D5-parameters}
+Which of the original perturbations can independently deform
+the selected \(D_5\) sector? The limiting derivative ideal
+eliminates \(X,Y\). For the remaining variables,
+\begin{equation}
+ \partial_Z D=2ZW,\qquad \partial_W D=Z^2+4W^3,
+ \qquad
+ J_D=\frac{\mathbb C[Z,W]}{(ZW,Z^2+4W^3)} .
+ \label{GE-IX-B-6-D5-Jacobi}
+\end{equation}
+Multiplying the second relation by \(W\) and using the first
+sets \(W^4\) to zero. Multiplying it by \(Z\) sets
+\(Z^3\) to zero. Thus powers of \(W\) reduce at degree four,
+and any mixed monomial containing both \(Z,W\) vanishes.
+A basis and its geometric weights are
+\begin{equation}
+ \begin{array}{c|ccccc}
+  \phi&1&W&W^2&W^3&Z\\
+  \hline
+  Q(\phi)&0&1/4&1/2&3/4&3/8
+ \end{array} .
+ \label{GE-IX-B-6-D5-basis}
+\end{equation}
+Independence also follows by taking the leading monomials
+\(Z^2,ZW,W^4\) of the derivative ideal. Exactly those five
+monomials avoid its multiples. In the local period frame,
+the parameter multiplying \(\phi\) has dimension
+\begin{equation}
+ \Delta(t_\phi)=\frac{1-Q(\phi)}{5/8},\qquad
+ (\Delta(t_1),\Delta(t_W),\Delta(t_{W^2}),
+      \Delta(t_{W^3}),\Delta(t_Z))
+ =\left(\frac85,\frac65,\frac45,\frac25,1\right).
+ \label{GE-IX-B-6-D5-dimensions}
+\end{equation}
+Under the local IIB dictionary, this gives two Coulomb
+coordinates, two relevant coupling directions, and one mass
+direction. The dimensions pair as \(8/5+2/5=2\) and
+\(6/5+4/5=2\), with the mass at dimension one.
+There is no dimensionless parameter in this local basis.
+The original \(\lambda\) remains in the suppressed term of
+\eqref{GE-IX-B-6-D5-normalized}.
+
+We now express these five variations using the original chosen
+UV representatives. At the \(D_5\) scale keep the coefficients
+of \(1,w,w^2,z,z^2\). To obtain finite normalized variations,
+set
+\begin{equation}
+ \begin{aligned}
+ u_{00}&=h^4\epsilon^8T_0,&
+ u_{01}&=h^3\epsilon^6T_1,&
+ u_{02}&=h^2\epsilon^4T_2,\\
+ u_{10}&=h^3\epsilon^5S,&
+ u_{20}&=h^2\epsilon^2A .
+ \end{aligned}
+ \label{GE-IX-B-6-D5-retained-tuning}
+\end{equation}
+All other perturbations are set to zero while \(h,\lambda\)
+remain fixed. For example, the quadratic coefficient gives
+\begin{equation}
+ \frac{u_{20}z^2}{h^4\epsilon^8}=AZ^2
+ \label{GE-IX-B-6-D5-tuning-example}
+\end{equation}
+under \eqref{GE-IX-B-6-D5-map}. The finite limiting family in
+these coordinates is
+\begin{equation}
+ D+T_0+T_1W+T_2W^2+SZ+AZ^2 .
+ \label{GE-IX-B-6-D5-retained-family}
+\end{equation}
+At first order its last variation represents \(-4AW^3\) in
+\(J_D\). This supplies the fifth independent tangent direction
+without introducing a UV \(w^3\) parameter.
+
+This last observation exposes a limitation of reducing in the
+UV quotient first. At the Fermat point its relation is
+\([w^3]_{\rm UV}=0\), whereas \([W^3]_D\ne0\).
+Hence there is no map obtained by sending every UV polynomial
+class to its identically named \(D_5\) class:
+\begin{equation}
+ w^3\in(\partial f_0),\qquad
+ W^3\notin(\partial D),\qquad
+ [Z^2]_D=-4[W^3]_D\ne0 .
+ \label{GE-IX-B-6-D5-no-quotient-map}
+\end{equation}
+What we have tracked is the derivative of the chosen
+polynomial family, followed by local reduction at the new
+point and scaling. The descent from the old quotient that
+happened for \(az^2\) was a property of that particular slice.
+It is not an extra step that can be assumed for every deformation.
+
+The role changes can be compared without identifying the UV
+and IR scaling actions. With the above choices they read
+\begin{equation}
+ \begin{array}{c|c|c|c}
+ \text{UV representative}&\Delta_{\rm UV}&
+       \text{Local class}&\Delta_D\\
+ \hline
+ 1&2&1&8/5\\
+ \hline
+ w&3/2&W&6/5\\
+ \hline
+ z&3/2&Z&1\\
+ \hline
+ w^2&1&W^2&4/5\\
+ \hline
+ z^2&1&-4W^3&2/5
+ \end{array}
+ \label{GE-IX-B-6-D5-role-table}
+\end{equation}
+The mass coefficient \(u_{20}\), in particular, is a relevant
+coupling in the selected \(D_5\) frame. A UV Coulomb coordinate
+\(u_{10}\) supplies its local mass direction. These statements
+compare roles of coefficients in two local descriptions; they
+do not equate operators with different dimensions in a single
+fixed-point theory.
+
+It also matters that tangent reduction is infinitesimal. Suppose
+\(A\ne0\) is held fixed and consider just the last term in
+\eqref{GE-IX-B-6-D5-retained-family}. Near the origin,
+\begin{equation}
+ D+AZ^2=X^2+Y^2+Z^2(W+A)+W^4
+       =X^2+Y^2+\bigl(Z\sqrt{W+A}\bigr)^2+W^4 .
+ \label{GE-IX-B-6-D5-A3-exact}
+\end{equation}
+The square-root change is invertible since its derivative in
+\(Z\) at the origin is \(\sqrt A\ne0\). The resulting
+\(A_3\) germ has local Milnor number three. Replacing the
+finite perturbation \(AZ^2\) by \(-4AW^3\) would instead give
+\begin{equation}
+ \widetilde D=X^2+Y^2+Z^2W+W^4-4AW^3,
+ \qquad
+ J_{\widetilde D,0}
+   =\frac{\mathbb C\{Z,W\}}{(ZW,Z^2+4W^3-12AW^2)} .
+ \label{GE-IX-B-6-D5-wrong-finite}
+\end{equation}
+Multiplying the second relation by \(W\) yields
+\(4W^3(W-3A)=0\). The last factor is a local unit for
+\(A\ne0\), so \(W^3=0\) and \(Z^2=12AW^2\).
+The basis is \(1,W,W^2,Z\), of length four. Thus two
+infinitesimally equivalent representatives give different finite
+germs when the higher induced coefficient changes are omitted.
+For a finite deformation one must retain the actual polynomial,
+as we do in the next scaling.
+
+\section{Nested scales and the surviving local sector}
+\label{GE-IX-B-6-s-nested}
+The direct mass deformation and the relevant-coupling deformation
+now meet in one equation. After first resolving the \(D_5\)
+scale, fix \(A\ne0\) and zoom further into
+\eqref{GE-IX-B-6-D5-A3-exact}. Introduce a second small
+parameter \(\eta\) and coordinates \((\xi,\upsilon,\zeta,\omega)\)
+by
+\begin{equation}
+ X=\eta^2\xi,\qquad Y=\eta^2\upsilon,\qquad
+ Z=\frac{\eta^2}{\sqrt A}\zeta,\qquad W=\eta\omega .
+ \label{GE-IX-B-6-nested-map}
+\end{equation}
+The new leading polynomial and relative residue are
+\begin{equation}
+ \begin{aligned}
+ \frac{(D+AZ^2)\circ\Upsilon_\eta}{\eta^4}
+   &=\xi^2+\upsilon^2+\zeta^2+\omega^4
+                       +\frac{\eta}{A}\zeta^2\omega,\\
+ \Upsilon_\eta^*\Omega_{D+AZ^2}
+   &=\frac{\eta^3}{\sqrt A}\Omega_{\rm nested,\eta}.
+ \end{aligned}
+ \label{GE-IX-B-6-nested-polynomial}
+\end{equation}
+The cubic interaction becomes a higher-weight correction at
+this finer scale. Uniform scaling of all four coordinates
+would give quadratic terms proportional to \(\eta^{-2}\)
+after division by \(\eta^4\). The anisotropic zoom is needed
+to retain the quartic direction together with the three
+quadratic directions.
+
+The comparison survives in the full UV polynomial, rather than
+only in its principal part. Set the UV mass coefficient to
+\(a=h^2\epsilon^2A\), as in
+\eqref{GE-IX-B-6-D5-retained-tuning}, and compose the two maps.
+Division by \(h^4\epsilon^8\eta^4\) yields
+\begin{equation}
+ \begin{aligned}
+ \mathcal G_{\epsilon,\eta}
+  ={}&\xi^2+\upsilon^2+\zeta^2+\omega^4
+       +\frac{\eta}{A}\zeta^2\omega\\
+    &+\frac{\lambda\epsilon^2\eta^2}{A}\zeta^2\omega^2
+       +\frac{\epsilon^4\eta^4}{A^2}\zeta^4,\\
+ (\Theta_\epsilon\circ\Upsilon_\eta)^*\Omega
+  ={}&\frac{h^2\epsilon^5\eta^3}{\sqrt A}
+           \Omega_{\mathcal G_{\epsilon,\eta}} .
+ \end{aligned}
+ \label{GE-IX-B-6-full-nested}
+\end{equation}
+At fixed \(h,A\ne0\) and fixed finite \(\lambda\), the
+suppressed terms vanish on bounded patches. This equation makes
+the order of choices explicit. A fixed nonzero UV \(a\)
+would make \(A=a/(h^2\epsilon^2)\) grow as the \(D_5\)
+zoom proceeds. Tuning \(a\) along with \(\epsilon\) is what
+keeps a finite deformation of that intermediate sector.
+
+There is also a useful way to see both scales in a single
+smoothed UV family. Take \(\lambda=0\), fix \(h\ne0\), and
+assume a smaller mass coefficient, \(|a|\ll|h|^2\). Write
+\begin{equation}
+ \mathcal F=x^2+y^2+z^4+w^4+hz^2w+az^2+\delta,
+ \qquad \delta\ne0 .
+ \label{GE-IX-B-6-nested-smoothed-family}
+\end{equation}
+The \(D_5\) balance with the smoothing term uses
+\(x,y=\delta^{1/2}(X,Y)\),
+\(z=\delta^{3/8}Z/\sqrt h\), and
+\(w=\delta^{1/4}W\). It gives
+\begin{equation}
+ \begin{aligned}
+ \frac{\mathcal F}{\delta}
+   &=X^2+Y^2+Z^2W+W^4+1
+       +\frac{\delta^{1/2}}{h^2}Z^4
+       +\frac{a}{h\delta^{1/4}}Z^2,\\
+ \Omega_{\mathcal F}&=
+       \frac{\delta^{5/8}}{\sqrt h}\Omega_{D,\delta,a}.
+ \end{aligned}
+ \label{GE-IX-B-6-D5-smoothing-window}
+\end{equation}
+The quartic correction and the quadratic perturbation are both
+small in the intermediate window
+\begin{equation}
+ \left|\frac{a}{h}\right|^4\ll|\delta|\ll|h|^4 .
+ \label{GE-IX-B-6-D5-window}
+\end{equation}
+It exists precisely when the smaller mass does not already
+remove the relevant-coupling scaling range. Compact cycles with
+finite nonzero normalized limiting periods then have period
+scale \(\delta^{5/8}/\sqrt h\).
+
+Closer to the tuned fiber, balance \(az^2\) against the
+smoothing and keep \(w^4\). The \(A_3\) coordinates of
+\eqref{GE-IX-B-6-A3-smoothing-map} give
+\begin{equation}
+ \begin{aligned}
+ \frac{\mathcal F}{\delta}
+    &=X^2+Y^2+Z^2+W^4+1
+       +\frac{\delta}{a^2}Z^4
+       +\frac{h\delta^{1/4}}{a}Z^2W,\\
+ \Omega_{\mathcal F}&=
+       \frac{\delta^{3/4}}{\sqrt a}\Omega_{A,\delta,h}.
+ \end{aligned}
+ \label{GE-IX-B-6-nested-A3-window}
+\end{equation}
+Both corrections are small when
+\begin{equation}
+ |\delta|\ll\left|\frac{a}{h}\right|^4,
+ \qquad |a|\ll|h|^2 .
+ \label{GE-IX-B-6-nested-A3-domain}
+\end{equation}
+The second inequality ensures that this also implies
+\(|\delta|\ll|a|^2\). The local model has changed because
+the same fixed \(az^2\) term that was small in
+\eqref{GE-IX-B-6-D5-smoothing-window} now dominates the
+coefficient of \(z^2\). Figure~\ref{GE-IX-B-6-fig-crossover}
+places this crossover beside the two-mass example.
+
+\begin{figure}[H]
+ \centering
+ \input{chapter-XII.6/figures/period_crossover.tex}
+ \caption{Two local period crossovers in smoothed quartic families.
+ The horizontal coordinate is \(\log|\delta|\), increasing to the
+ right; positions are schematic. Each shaded interval is a regime
+ where the displayed normalized equation has small corrections.
+ The transition bands do not carry a single asymptotic power.
+ The diagrams describe scales of selected compact periods, along
+ paths avoiding singular fibers, rather than a complete QFT flow.}
+ \label{GE-IX-B-6-fig-crossover}
+\end{figure}
+
+At the boundary of the two windows, the prefactors have the
+same parametric size. With consistent local root choices,
+\begin{equation}
+ \left.\frac{\delta^{5/8}}{\sqrt h}\right|_{\delta=(a/h)^4}
+  =\left.\frac{\delta^{3/4}}{\sqrt a}\right|_{\delta=(a/h)^4}
+  =\frac{a^{5/2}}{h^3},\qquad
+ M_{D\to A}\sim\frac{|a|^{5/2}}{|h|^3}\ll |h|^2 .
+ \label{GE-IX-B-6-nested-crossover-scale}
+\end{equation}
+This matches scale estimates, not the two dimensionless limiting
+cycle integrals. Roots and cycles are chosen locally and
+transported along smooth complex fibers avoiding the discriminant.
+The singular values between asymptotic regimes can produce
+monodromy under continuation, so this comparison alone does
+not specify one global period function.
+
+These calculations join the local limits in a useful sequence.
+The UV relevant coefficient \(h\) exposes the \(D_5\)
+principal sector. The smaller UV mass \(a\) is relevant with
+dimension \(2/5\) in that sector and leaves an \(A_3\) germ
+at the origin. A further coefficient of \(w^2\) is relevant
+with dimension \(2/3\) in the \(A_3\) frame and yields the
+node regime derived above. Each step follows a chosen point
+and fiber and uses a new period normalization. Thus deformation
+roles and scales can change even though we have followed explicit
+coefficients of one UV polynomial. The conditional physical
+interpretation is a sequence of retained local sectors; additional
+sectors and global couplings require information beyond these
+local normal forms.
+
+\begin{figure}[H]
+ \centering
+ \input{chapter-XII.6/figures/sector_limits.tex}
+ \caption{Selected local limits and the dimensions of the coefficients
+ at the starting sector of each arrow. The lower arrow is the direct
+ mass slice. Here \(\mu\) is a local Milnor number; the arrows retain
+ a local sector under the stated IIB premise and do not count physical
+ states or identify the complete endpoint. The coefficient called
+ \(b\) on the last arrow is written in the local \(A_3\) frame.}
+ \label{GE-IX-B-6-fig-sector-limits}
+\end{figure}
+
+\section{Exercises}
+Explain the calculation in each problem. Use \path{benchmark/tasks.json} to find the question IDs and \path{benchmark/PROTOCOL.md} for submission.
+
+\begin{enumerate}
+ \item \textbf{Find the exceptional directions.}
+ For finite \(\lambda\), give the exceptional values and
+ the value of \((z/w)^2\) at each, for nonzero singular points.
+ Use the two gradient equations and explain why the chart
+ \(w=0\) supplies no other finite exception.
+
+ \item \textbf{Interpret the zero weight.}
+ Find the coefficient dimensions of all nine representatives
+ \(z^iw^j\), \(0\le i,j\le2\), in the UV period frame.
+ What does the zero weight show about the geometry?
+ Explain what it leaves open about beta functions, physical
+ identifications of coupling values, and a weak gauge limit.
+
+ \item \textbf{Change the rank of the quadratic part.}
+ At finite \(\lambda^2\ne4\), replace \(az^2\) by \(bzw\)
+ and consider the germ at the origin on the zero fiber.
+ Find the determinant and rank of the full Hessian at \(b=2\),
+ its rank at \(b=0\), and the local Milnor number at \(b=2\).
+ Use the holomorphic Morse lemma to explain the change of local
+ type relative to the \(az^2\) deformation.
+ Recall its implication: a holomorphic critical point with a
+ nonsingular Hessian has a local nondegenerate quadratic normal form.
+
+ \item \textbf{Track the surviving coefficients.}
+ With \(a\ne0\) fixed, reduce all nine UV representatives at the
+ tuned origin. Give the surviving pairs \((i,j)\), the powers
+ of \(\epsilon\) on the corresponding \(u_{ij}\) that retain
+ finite coefficients, and the resulting IR coefficient
+ dimensions. Order the powers and dimensions by increasing
+ \(j\). Explain the change in role for the coefficient of
+ \(w^2\) and why a zero tangent image does not settle the
+ effect of a finite deformation.
+
+ \item \textbf{Test both branches of the local discriminant.}
+ In the leading family take \(U_1=0\) and \(U_2=-2\).
+ List the repeated roots of \(p\) for each of
+ \(U_0=0,1,2\), giving an empty list if there are none.
+ Derive the two branches and explain how their interpretation
+ differs from that of the exceptional points in the UV
+ \(\lambda\)-plane.
+\end{enumerate}
+
+For written transfer practice, keep the same models and explain
+the role of each tuning. These tasks supplement the bounded
+submissions above.
+\begin{enumerate}
+ \item At \(\lambda=1\), reduce \(z^4+zw^3\) in the UV
+ Jacobi quotient. Explain why its first-order effect is a change
+ of \(\lambda\), and why the pure cubes cease to be useful
+ coordinates at the Fermat point.
+ \item In the leading local family take \(r=1\), \(U_2=-1\).
+ Determine \(U_1,U_0\), factor the resulting polynomial, and
+ locate its singular point on the zero fiber. Add a small constant
+ \(\delta\) and derive the leading separation of the colliding
+ roots. State which of the fixed-point, fiber and coefficient
+ choices has changed.
+ \item In the two-mass family set \(a=2\), \(b=2i\).
+ Determine all singular points on the zero fiber and the full
+ Hessian determinant at each. Explain why five nodes on this fiber
+ do not make a germ of Milnor number five at the origin. Then compare
+ this situation with the length-five origin of the relevant-coupling
+ slice at \(h=1\), identifying which localization is needed.
+\end{enumerate}
+
+
+\section*{Status and sources}
+\small
+\noindent\textcolor{RoyalBlue}{\S\ref{GE-IX-B-6-s-isolation}.}
+The Euler identity, isolation test, and finite discriminant in
+\eqref{GE-IX-B-6-euler}--\eqref{GE-IX-B-6-binary-discriminant}
+are \ec{MATH}. The weighted hypersurface frame is
+\textcite[arXiv v1, \S2.1, eqs.~(2.2)--(2.8)]{GEIXB6XieYau}.
+The quartic presentation also appears in
+\textcite[arXiv v2, \S3.2, eqs.~(3.7)--(3.8)]{GEIXB6BGNP},
+with \(x,z,q\) there corresponding to \(z,w,\lambda\) here.
+The line, resultant, squared-root and exceptional-quotient calculations
+are derived above within the same binary-quartic family.
+
+\smallskip
+\noindent\textcolor{RoyalBlue}{\S\ref{GE-IX-B-6-s-spectrum}.}
+The Jacobi reduction, Hilbert series and combined weights in
+\eqref{GE-IX-B-6-jacobi}--\eqref{GE-IX-B-6-uv-residue}
+are \ec{MATH}. For the graded method see
+\textcite[arXiv v1, \S2.2, eqs.~(2.11)--(2.13)]{GEIXB6XieYau}.
+The normalization of the dimensions and assignment of parameter
+roles in \eqref{GE-IX-B-6-uv-dimensions} and
+Table~\ref{GE-IX-B-6-tab-UV} are \ec{GEO-E}, using
+\textcite[arXiv v1, \S\S2.1--2.2, eqs.~(2.6)--(2.16)]{GEIXB6XieYau}
+and \textcite[arXiv v2, \S2.2 and eqs.~(2.4)--(2.6)]{GEIXB6SV}.
+The concrete perturbation reduction and cubic-coordinate comparison
+in \eqref{GE-IX-B-6-perturbation-reduction}--\eqref{GE-IX-B-6-cubic-chart}
+are algebraic consequences of the displayed polynomial normal form \ec{MATH}.
+The period and coefficient conventions are those of Chapter~3.
+
+\smallskip
+\noindent\textcolor{RoyalBlue}{\S\ref{GE-IX-B-6-s-couplings}.}
+The pullback \eqref{GE-IX-B-6-sign} and the binary pencil
+\eqref{GE-IX-B-6-pencil} and the transported-period identity
+\eqref{GE-IX-B-6-sign-period} are \ec{MATH}.
+\textcite[arXiv v1, \S2.7]{GEIXB6XieYau} discusses
+geometric equivalences; the worked example there uses a different
+polynomial. For a separate period and scaling analysis of limits
+of this quartic, see \textcite[arXiv v2, \S3.2,
+eqs.~(3.9)--(3.13), (3.19)--(3.23)]{GEIXB6BGNP}.
+No physical exact marginality, conformal-manifold quotient, or
+weak-cusp identification is inferred here.
+
+\smallskip
+\noindent\textcolor{RoyalBlue}{\S\ref{GE-IX-B-6-s-zoom}.}
+The selected fiber, coordinate scaling, residue factor and IR
+weights in \eqref{GE-IX-B-6-deformed-euler}--\eqref{GE-IX-B-6-IR-weight}
+are \ec{MATH}. Compare
+\textcite[arXiv v1, \S2.8, eqs.~(2.58)--(2.60)]{GEIXB6XieYau}
+for principal-part scaling. The worked flow in that source
+uses a different deformation; here \(a\) has UV dimension one.
+The balance, bounded remainder estimate and concrete critical-value
+example are algebraic consequences of the scaling calculation \ec{MATH}. The mass-unit assignment
+in \eqref{GE-IX-B-6-scale-units} uses \ec{GEO-E}.
+The conditional \((A_1,A_3)\) sector identification is \ec{GEO-E}; see
+\textcite[arXiv v1, \S2.2, eqs.~(2.17)--(2.18)]{GEIXB6XieYau}.
+The decoupling and retention of the local sector are \ec{DEC},
+a premise of the IIB application, not independently established
+by the residue calculation; compare
+\textcite[arXiv v1, \S\S2.1 and 2.8]{GEIXB6XieYau}
+and \textcite[arXiv v2, \S2.2]{GEIXB6SV}.
+
+\smallskip
+\noindent\textcolor{RoyalBlue}{\S\ref{GE-IX-B-6-s-tracking}.}
+The local quotient, tuning and leading singular-fiber
+discriminant in \eqref{GE-IX-B-6-local-derivatives}--\eqref{GE-IX-B-6-local-discriminant}
+are \ec{MATH}, apart from the period-normalized
+dimensions and the comparison of IIB roles, \ec{GEO-E}.
+For the repeated-root method compare
+\textcite[arXiv v1, \S2.3, eqs.~(2.22)--(2.23)]{GEIXB6XieYau}.
+The alternative Hessian calculation in Exercise 3 is \ec{MATH}.
+The moving-point expansion, explicit coefficient tuning, non-even
+repeated-root example and its local splitting are algebraic consequences
+of the displayed local polynomial calculations \ec{MATH}.
+The fixed-\(a\) calculation concerns the chosen local sector
+only; it yields neither a complete IR spectrum nor a global
+charge lattice.
+
+
+\smallskip
+\noindent\textcolor{RoyalBlue}{\S\ref{GE-IX-B-6-s-two-masses}--\S\ref{GE-IX-B-6-s-crossover}.}
+The separated critical equations, coincident values and colliding
+points, and local node/\(A_3\) smoothing maps are
+\ec{MATH}. The two masses use the stated UV family and its coefficient-role assignment. All period estimates retain the displayed
+bounded-cycle, smooth-transport and finite nonzero normalized-period
+conditions. Their interpretation as local central-charge scales
+uses the same \ec{GEO-E} dictionary and \ec{DEC} premise as above;
+compare \textcite[arXiv v2, \S2 and \S2.2]{GEIXB6SV}.
+
+\smallskip
+\noindent\textcolor{RoyalBlue}{\S\ref{GE-IX-B-6-s-relevant}.}
+The relevant-coupling balance, full normalized polynomial, relative
+residue, four remote points, and global versus localized critical
+algebras are \ec{MATH}.
+The \(D_5\) principal normal form and its conditional local IIB
+interpretation are \ec{GEO-E}, using
+\textcite[arXiv v1, eq.~(2.18) and \S2.8, eqs.~(2.58)--(2.60)]{GEIXB6XieYau}.
+Source \(z_2,z_3\) there are \(W,Z\) here. That source does
+not print this specific quartic-plus-cubic example. Its use here
+retains \ec{DEC}, the assumed decoupling of the selected local
+sector, rather than a derivation of bulk decoupling or a full IR
+endpoint.
+
+\smallskip
+\noindent\textcolor{RoyalBlue}{\S\ref{GE-IX-B-6-s-D5-parameters}--\S\ref{GE-IX-B-6-s-nested}.}
+The five local directions, chosen-representative tunings, failure of
+UV quotient descent, finite-deformation comparison, composed full
+UV scaling and smoothing windows are \ec{MATH}. The conditional coefficient-role comparisons use
+the local IIB interpretation \ec{GEO-E}, the residue normalization in
+\textcite[arXiv v1, eqs.~(2.4)--(2.8), (2.18)]{GEIXB6XieYau}
+and \textcite[arXiv v2, eqs.~(2.4)--(2.6) and \S2.2]{GEIXB6SV}.
+The crossover scales match parametric powers for the selected local
+periods. They supply no absolute period integral, global spectrum,
+conformal-manifold identification or complete QFT trajectory.
+Decoupling remains \ec{DEC} for each retained sector.
+
+\normalsize
+\printbibliography[heading=subbibliography,title={References}]

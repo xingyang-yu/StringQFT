@@ -1,0 +1,785 @@
+\chapter{Completing the \texorpdfstring{\(SU(5)\)}{SU(5)} construction}
+\label{ch:XA11}
+
+\section{The data already constructed}
+\label{sec:XA11-data}
+
+A gauge field can survive the breaking of a nonabelian group and still acquire a mass. In the quadric model of Chapter~2 we would like to break \(SU(5)\) by a field strength along the hypercharge generator. The commutant of that generator includes a \(U(1)\), but a compactification also has axions. If any dynamical axion shifts under this \(U(1)\), its kinetic term can give the vector a mass without a charged Higgs expectation value. This makes the embedding of the gauge surface relevant even when the field strength is specified entirely on the surface.
+
+We will follow one ruling difference from a line bundle on the surface to a four-cycle in the resolved fourfold. There are two useful normalizations. One comes from an honest \(SU(5)\) cocharacter and gives an integral Cartan cycle. The other gives the smallest nontrivial line seen by an off-diagonal root. It removes charged bulk modes in the local calculation. The main question is whether either choice can accompany the chirality background of Chapter~3. To answer it we will need a pairing with inherited divisors, a pairing with a particular matter surface, and an integral quantization test. The three have different domains.
+
+Recall the input. The base is \(\mathbb P^3\) and the gauge surface \(S\) is the smooth quadric \(X_0X_3-X_1X_2=0\). The residual Tate coefficients \(b_5,b_4,b_3,b_2,b_0\) give a split \(I_5\) along \(S\). In the affine fiber chart the leading matter equations are \(b_5=0\) and \(P=b_4b_3^2-b_2b_3b_5+b_0b_5^2=0\). We use the phase-I resolution and its four strict Cartan divisors \(D_1,\ldots,D_4\). The compact intersection and quantization calculations assume a smooth projective crepant member. The construction of a special curve on \(S\) will not prove regularity of every fiber of the associated compact fourfold.
+
+Two results will enter as inputs. Chapter~3 gave an algebraic shifted class \(G_*\), an integral witness \(\alpha=G_*+c_2/2\), and the inherited intersection matrix. Chapter~4 identified the complex-oriented common matter surface \(V=D_2D_4\) over the smooth ten curve. Its geometric Cartan row is \((1,-1,1,-1)\); the electric row is the negative of this vector. Our new calculation will restrict \(G_*\) to that surface and push to the curve. We will then compare the resulting line with a line on a local spectral cover.
+
+Keep three other computations separate from this restriction. The smooth-curve example will change a quartic at fixed degree to show why an index does not count pairs. The split-five example uses a different coefficient specialization and a separately chosen starting line, so it has its own matching conditions. The classical Yukawa computation of Chapter~5 uses another specified local coefficient and Higgs system. It gives neither a global space of sections of the lines used here nor their normalized couplings. These distinctions will matter when we ask which outputs can be put together into one background.
+
+\section{Hypercharge as a background}
+\label{sec:XA11-hypercharge}
+
+Which normalization of hypercharge removes the charged modes on the surface? Begin with the action of the generator itself. Put the three color entries first and the two weak entries last, and use integer charges \(q\) for \(T=6Y\):
+\begin{equation}
+ T=\operatorname{diag}(-2,-2,-2,3,3),\qquad
+ T=\sum_{i=1}^4 t_i\alpha_i^\vee,\qquad
+ t=(-2,-4,-6,-3).
+ \label{eq:XA11-T}
+\end{equation}
+Here \(\alpha_i^\vee\) is the diagonal matrix with \(1,-1\) in positions \(i,i+1\). Its coefficient is the sum of the first \(i\) entries of \(T\), since those partial sums cancel the intermediate diagonal terms in the expansion. In particular \(T\) exponentiates to a circle in the simply connected matrix group. Dividing it by five does not give another cocharacter of that group.
+
+A vector in the fundamental transforms with the charge of its entry; the dual transforms with the opposite charge. A wedge of two fundamental vectors transforms with the sum of their charges. This gives
+\begin{align}
+ \mathbf5 &=(\mathbf3,\mathbf1)_{-2}\oplus(\mathbf1,\mathbf2)_3,\\
+ \overline{\mathbf5}
+   &=(\overline{\mathbf3},\mathbf1)_2\oplus(\mathbf1,\mathbf2)_{-3},\\
+ \mathbf{10}
+   &=(\overline{\mathbf3},\mathbf1)_{-4}
+      \oplus(\mathbf3,\mathbf2)_1\oplus(\mathbf1,\mathbf1)_6.
+ \label{eq:XA11-branching}
+\end{align}
+There are three ways to take two different color entries, six ways to take one of each kind, and one weak pair. In the adjoint, a matrix entry maps one basis vector to another, so its charge is a difference. Thus the neutral blocks contain dimensions \(8+3+1\), and the two rectangular blocks have charges \(\pm5\) and dimension six each:
+\begin{equation}
+ \mathbf{24}
+ =(\mathbf8,\mathbf1)_0\oplus(\mathbf1,\mathbf3)_0
+   \oplus(\mathbf1,\mathbf1)_0
+   \oplus(\mathbf3,\mathbf2)_{-5}
+   \oplus(\overline{\mathbf3},\mathbf2)_5 .
+ \label{eq:XA11-adjoint}
+\end{equation}
+The centralizer in the simply connected \(SU(5)\) is \(S(U(3)\times U(2))\). The determinant constraint links the two block phases. To see the resulting quotient, send \((A_3,A_2,z)\) in \(SU(3)\times SU(2)\times U(1)\) to \(\operatorname{diag}(z^{-2}A_3,z^3A_2)\). The map is onto: choose a sixth root of the inverse determinant of the color block and then strip the block phases. Its kernel is
+\begin{equation}
+ (A_3,A_2,z)=(z^2 I_3,z^{-3}I_2,z),\qquad z^6=1 .
+ \label{eq:XA11-kernel}
+\end{equation}
+This quotient follows from the specified starting matrix group. It does not determine the global form of a compact physical gauge group with further sectors.
+
+The weights also tell us what it means to preserve this subalgebra. In a connection with curvature proportional to \(T\), the internal covariant derivative of an adjoint entry \(a_{ij}\) contains the difference of the diagonal connections. In a local line-bundle frame, if \(\nabla_L=d+A_L\), then
+\begin{equation}
+ \nabla a_{ij}=d a_{ij}+(T_i-T_j)A_L a_{ij},\qquad
+ \nabla^2 a_{ij}=(T_i-T_j)F_L a_{ij}.
+ \label{eq:XA11-adjoint-connection}
+\end{equation}
+In particular a block generator can be covariantly constant while the off-diagonal entries see a magnetic field. A covariantly constant off-diagonal section would have to be annihilated by that curvature, which a nonzero parallel section cannot be if the corresponding curvature is nonzero. This is the local breaking mechanism. The axion charge of the remaining diagonal generator is a separate question because it depends on fields that propagate outside the seven-brane.
+
+On \(S=\mathbb P^1_u\times\mathbb P^1_v\), write \(u,v\) for the two pulled-back point classes. For a line \(\mathcal O_S(a,b)\) these are its first Chern class coordinates. Write \(h=u+v=H|_S\) and choose \(L=\mathcal O_S(1,-1)\) with \(f=c_1(L)\). The basic intersections and normal data are
+\begin{equation}
+ \begin{gathered}
+ u^2=v^2=0,\qquad \int_Suv=1,\qquad f^2=-2,\\
+ K_S=\mathcal O_S(-2,-2),\qquad N_{S/\mathbb P^3}=\mathcal O_S(2,2).
+ \end{gathered}
+ \label{eq:XA11-rulings}
+\end{equation}
+The normal class is the degree-two equation restricted to \(S\). Adjunction gives the canonical class by adding it to \(-4h\). The two bundles enter different constructions below.
+
+An honest flux along \(T\) gives each fundamental component the line associated to its charge. The bundle and its determinant are therefore
+\begin{equation}
+ E=(L^{-2})^{\oplus3}\oplus(L^3)^{\oplus2},\qquad
+ \det E=L^{-6+6}=\mathcal O_S .
+ \label{eq:XA11-E}
+\end{equation}
+The charged roots see the Hom lines \(L^{\pm5}\). To relate this holomorphic bundle to the local gauge equations, let the polarization be \(J_S=a u+b v\), with \(a,b>0\). The slope of a line \(L^m\), in a convention without dividing by volume, is
+\begin{equation}
+ \mu_{J_S}(L^m)=\int_S J_S c_1(L^m)=m(b-a).
+ \label{eq:XA11-slope}
+\end{equation}
+For \(a=b\) the summands of \(E\) have the same zero slope. The split bundle is polystable for the ordinary zero-Higgs problem. For \((a,b)=(1,2)\) the color and weak slopes are \(-2,3\); their weighted sum still vanishes. That cancellation in the determinant does not solve the individual slope conditions. The holomorphic cohomology calculated next is unchanged when the polarization changes.
+
+There is a direct realization of the slope comparison at the level of differential forms on the product. Take the volume forms \(\omega_u,\omega_v\) on the two factors normalized to have integral one, pull them back to \(S\), and use the product polarization. In the convention \(c_1(L)=[iF_L/(2\pi)]\), the product of the unit monopole and its inverse has
+\begin{equation}
+ \frac{iF_L}{2\pi}=\omega_u-\omega_v,\qquad
+ J_S\wedge\frac{iF_L}{2\pi}=(b-a)\omega_u\wedge\omega_v .
+ \label{eq:XA11-local-primitive}
+\end{equation}
+This flux is of type \((1,1)\) and is primitive at equal areas. Tensor powers multiply both terms by the same integer. With unequal areas one cannot correct the nonzero integrated slope by changing the Hermitian metric on the same holomorphic summand. This local product construction explains why the induced polarization is useful, but it is a statement about the surface equation at zero Higgs field. It does not solve the fourfold primitivity equations.
+
+The surface twist with zero Higgs field associates bulk chiral fields to \(H^1(S,M)\) and \(H^0(S,K_S\otimes M)\), and vector fields to \(H^0(S,M)\), for a given adjoint line \(M\). Take \(M=L^k\) for \(k\ge1\). One projective line contributes sections of \(\mathcal O(k)\) and the other contributes \(H^1(\mathcal O(-k))\). Serre duality on \(\mathbb P^1\) turns the latter into the dual of sections of \(\mathcal O(k-2)\):
+\begin{align}
+ h^0(\mathbb P^1,\mathcal O(k))&=k+1,\qquad
+ h^1(\mathbb P^1,\mathcal O(-k))=k-1,\\
+ h^1(S,L^k)&=(k+1)(k-1),\\
+ h^0(S,L^k)&=h^2(S,L^k)=h^0(S,K_S\otimes L^k)=0 .
+ \label{eq:XA11-bulk}
+\end{align}
+In the last line the negative degree prevents \(H^0\); for \(H^2\), the nonnegative factor has no \(H^1\). Interchanging the two projective lines gives the same dimensions for \(L^{-k}\). The adjoint branching now has a useful test: \(k=1\) gives no charged bulk fields of this type, \(k=2\) gives three copies of each charged representation, and \(k=5\) gives twenty-four copies of each. These are copies of the six-dimensional representations in \eqref{eq:XA11-adjoint}, not counts obtained by interpreting every matrix entry as an independent copy. The two signs contribute in conjugate pairs in this ordinary zero-Higgs interpretation.
+
+Can we use the first root size in a split rank-five \(SU(5)\) bundle? If the common color and weak line classes are \(a_c,a_w\), the determinant condition and the color-to-weak charge difference require
+\begin{equation}
+ 3a_c+2a_w=0,\qquad a_c-a_w=-f
+ \quad\Longrightarrow\quad
+ a_c=-2f/5,\qquad a_w=3f/5 .
+ \label{eq:XA11-fifth}
+\end{equation}
+The primitive class \(f\) has no fifth root in \(\operatorname{Pic}(S)\simeq\mathbb Z^2\). This prevents the proposed standalone bundle. It still makes sense to compare two integral component lines on a curve by a relative factor \(L|_C\) when their \(T\)-charges differ by five. That comparison assigns no fractional bundle to an individual weight. Figure~\ref{fig:XA11-weights} shows why the distinction matters: the charge gap determines the line seen by a root, whereas the determinant constrains both block lines.
+
+\begin{figure}[htbp]
+ \centering\input{chapter-XIV.11/figures/weights.tex}
+ \caption{The two charge blocks of the fundamental and the two oppositely directed Hom lines. The arrows show the charge of the target minus that of the source.}
+ \label{fig:XA11-weights}
+\end{figure}
+
+A compact flux could in principle use additional data to satisfy quantization without a standalone split bundle of root size one. The next step is to construct the integral cocharacter cycle and determine what the compact geometry can measure about it.
+
+\section{Masslessness and ambient pushforward}
+\label{sec:XA11-masslessness}
+
+When does the ambient geometry detect the ruling difference? Use the Segre coordinates
+\begin{equation}
+ (X_0,X_1,X_2,X_3)=(u_0v_0,u_1v_0,u_0v_1,u_1v_1).
+ \label{eq:XA11-segre}
+\end{equation}
+The divisor \(u\) is a fixed point of the first projective line times the second line, and \(v\) is the opposite ruling. Their images in the base are both lines, so both represent the generator of \(\mathrm{CH}_1(\mathbb P^3)\). Writing \(i:S\hookrightarrow\mathbb P^3\), we obtain
+\begin{equation}
+ i_* \operatorname{PD}_S(f)=[\mathrm{line}]-[\mathrm{line}]=0,
+ \qquad
+ \left(\int_S f u,\int_S f v\right)=(-1,1).
+ \label{eq:XA11-basepush}
+\end{equation}
+The first equality holds already for integral cycles modulo rational equivalence. The second shows how the surface itself detects \(f\). Inherited divisor classes on \(S\) are multiples of \(h\), for which the two periods cancel.
+
+In the ordinary classical reduction, the coupling of a bulk two-form to the four-dimensional field strength is linear in \(\int_S i^*\omega_\alpha f\) for the inherited two-form classes \(\omega_\alpha\). The trace along the generator is nonzero:
+\begin{equation}
+ \operatorname{tr}_{\mathbf5} T^2=3\cdot4+2\cdot9=30,\qquad
+ Q_\alpha\ \propto\ 30\int_S i^*\omega_\alpha f .
+ \label{eq:XA11-axion}
+\end{equation}
+After dualizing the two-forms, the axion kinetic terms have the form \(g_{\alpha\beta}(da^\alpha+Q^\alpha A)(da^\beta+Q^\beta A)\) in an axion basis. A positive metric on these dynamical axions gives zero vector mass from this mechanism precisely for the vanishing charge vector. Equation~\eqref{eq:XA11-basepush} makes that vector vanish in the inherited \(\mathbb P^3\) sector. It does not replace the other conditions on a compact background.
+
+The distinction can also be seen without dualizing explicitly. In a basis of normalized vector kinetic terms, the quadratic mass associated to one gauged direction is proportional to \(Q^{\mathsf T}gQ\). After diagonalizing \(g\) with positive eigenvalues \(g_\alpha\),
+\begin{equation}
+ Q^{\mathsf T}gQ=\sum_\alpha g_\alpha |Q'_\alpha|^2 .
+ \label{eq:XA11-mass-square}
+\end{equation}
+Opposite charges for two independent axions do not cancel in this expression. The cancellation in the quadric model takes place earlier, in the period of one inherited class, since \(i^*H=u+v\). In the ruled comparison the independent periods do not first add to a single charge. The distinction is between the linear map that defines \(Q\) and the positive quadratic map that sets the mass.
+
+The normal bundle alone cannot predict this kernel. For comparison put the same \(S\) in \(B'=\mathbb P_{\rm lines}(\mathcal O\oplus\mathcal O(2,2))\) as the section of lines in the first summand. Its normal line is the Hom from the first summand to the second, \(\mathcal O(2,2)\). But \(p:B'\to S\) is a retraction of the section \(i'\), so
+\begin{equation}
+ p_*i'_*=\operatorname{id}\quad\text{on curve cycles},\qquad
+ \int_{i'_*\operatorname{PD}_S(f)} (p^*u,p^*v)=(-1,1).
+ \label{eq:XA11-retraction}
+\end{equation}
+Now the ambient space measures both periods. This is a comparison of two embeddings with the same normal line. It neither transports the Tate coefficients to the ruled base nor assumes that the compact theories have the same spectra.
+
+To lift \(f\) to the resolved fourfold, let \(j_i:D_i\hookrightarrow\widetilde Y\) be the inclusion and \(p_i:D_i\to S\) the projection. Above a generic point of \(S\), the four divisors supply the four simple exceptional curves of the split fiber. Sweeping the \(i\)-th curve over each of the two rulings and taking the difference produces a surface class. The precise definition uses Cartier intersection:
+\begin{equation}
+ \Gamma_i(a)=(j_i)_*
+ \bigl(c_1(p_i^*\mathcal O_S(a))\cap[D_i]\bigr),
+ \qquad a\in\operatorname{Pic}(S).
+ \label{eq:XA11-cylinder}
+\end{equation}
+For \(a=f\) this is the difference of two integral algebraic cycles. Pullback here is the pullback of a line bundle followed by capping with the divisor cycle. The definition does not need a smooth \(D_i\) or a flat fibration over every point of \(S\).
+
+\begin{figure}[htbp]
+ \centering\input{chapter-XIV.11/figures/rulings.tex}
+ \caption{Two transverse rulings on the quadric meet at a generic point of \(S\). Over that point the Cartan fiber curves are paired in an elliptic surface slice. Two distinct representatives of a single ruling can be made disjoint, and the two opposite-ruling terms enter the square of the difference with minus signs.}
+ \label{fig:XA11-rulings}
+\end{figure}
+
+To compute the pairing, first choose two ruling representatives with transverse intersections away from all enhanced points. Moving inside each ruling system permits this choice; two different representatives of the same ruling can be made disjoint. At a crossing of opposite rulings, intersect the two pulled-back base equations first. The remaining intersection is the pairing of the two exceptional curves on the ordinary elliptic surface normal slice. The self-intersection of a simple exceptional curve is \(-2\); adjacent curves meet once and nonadjacent curves miss each other. Thus with \(A_4\) the positive Cartan matrix,
+\begin{equation}
+ \Gamma_i(a)\cdot\Gamma_j(b)=-(A_4)_{ij}\int_S ab,\qquad
+ \bigl(\Gamma_i(f)\cdot\Gamma_j(f)\bigr)=2A_4 .
+ \label{eq:XA11-gram}
+\end{equation}
+The sign in the second identity comes from two signs: the surface pairing is negative on the simple roots, and the two cross terms in \(f^2\) give \(-2\). Bilinearity proves the formula from the moved ruling calculation. A crossing in the base alone would supply only the multiplicity \(\int_S ab\); it would miss the Cartan matrix.
+
+We now use the electric convention to fix the sign of the four-cycle. If \(\gamma_w\) has geometric Cartan row \(d_w\), its \(T\)-charge is \(-t\cdot d_w\). Define
+\begin{equation}
+ K=\sum_{i=1}^4(-t_i)\Gamma_i(f),\qquad -t=(2,4,6,3).
+ \label{eq:XA11-K}
+\end{equation}
+For the push to \(S\), test the restriction of \(K\) to each \(D_i\) against the two rulings. Applying the slice argument again gives
+\begin{equation}
+ \bigl((p_i)_*(j_i^*K)\bigr)_{i=1}^4
+ =-A_4(-t)\,f=(0,0,-5,0)\,f .
+ \label{eq:XA11-cartanpush}
+\end{equation}
+The push is written in the geometric convention. It vanishes for the simple directions within the two blocks and measures the full root gap for the direction joining them. Pairing it with \(h\) would give zero in all four positions. That weaker compact test would lose the third component. The square tests the same nonzero direction:
+\begin{equation}
+ K^2=2\,t^{\mathsf T}A_4t
+     =2\,(2,4,6,3)\cdot(0,0,5,0)=60 .
+ \label{eq:XA11-Ksquare}
+\end{equation}
+
+For a concrete period test, consider the third Cartan over a curve of class \(u\). The two terms from \(K\) are weighted by the third row of \(-A_4\), and the curve period of \(f\) is \(-1\). Over \(v\) the same local row is weighted by \(+1\):
+\begin{equation}
+ \int_{\Gamma_3(u)}K=+5,\qquad
+ \int_{\Gamma_3(v)}K=-5,\qquad
+ \int_{\Gamma_3(h)}K=0 .
+ \label{eq:XA11-root-periods}
+\end{equation}
+The last cycle uses both rulings. The opposite signs are periods on two complex-oriented surfaces; no individual surface orientation has been reversed. These are enough to see how a nonzero root flux may be invisible to the compact inherited base test.
+
+We need a stronger vanishing than the four \(H D_i\) tests: the mixed products with all inherited divisor pairs, including those of two Cartans. Work in the ambient projective bundle after its four coordinate blowups, and call the strict ambient exceptional divisors \(T_i\). On the stipulated ordinary phase-I member the Cartans are their proper restrictions. In cycle notation in the ambient space,
+\begin{equation}
+ [D_i]=[T_i]\cap[\widetilde Y].
+ \label{eq:XA11-restriction}
+\end{equation}
+The restriction is the Cartier intersection with the proper cubic; in the ordinary strict Cartan geometry it is the indicated divisor, with multiplicity one. In particular the enhanced fibers are not extra components of this ambient divisor restriction.
+
+Let \(P_2\) be a degree-two polynomial in the inherited ambient divisor classes. These are \(H\), the cubic class \(r=[W=0]\), and the total exceptional classes \(A\), \(B\), \(C\), and \(D\). Write \(\widehat p_i:T_i\to S\) for the ambient map. Equations~\eqref{eq:XA11-cylinder} and \eqref{eq:XA11-restriction} let us push the product down before applying \(f\):
+\begin{equation}
+ \int_{\widetilde Y}\Gamma_i(f)P_2
+ =\int_S f\,\rho_i(P_2),\qquad
+ \rho_i(P_2)=(\widehat p_i)_*
+ \bigl(P_2[\widetilde Y]\cap[T_i]\bigr).
+ \label{eq:XA11-projection}
+\end{equation}
+Here \(\rho_i(P_2)\) is a divisor class on \(S\). Transposition of the Segre matrix exchanges the two rulings. It is linear on \(\mathbb P^3\) and preserves the determinant equation. It lifts to the ambient bundle since its coordinate lines are powers of \(H\), and to each blowup because the coordinate centers are preserved. It fixes all six ambient divisor classes and the proper cubic class. Equivariance of proper pushforward therefore fixes \(\rho_i(P_2)\) under \(u\leftrightarrow v\), even if transposition changes the chosen Tate coefficients. The formula uses the class of the hypersurface and does not require an automorphism of the hypersurface. We get
+\begin{equation}
+ \rho_i(P_2)=m_i h,\qquad
+ \int_{\widetilde Y}\Gamma_i(f)P_2=m_i\int_S (u-v)(u+v)=0 .
+ \label{eq:XA11-equivariance}
+\end{equation}
+
+There is a small additional step for the zero section \(Z\). In the ordinary cubic, \(W=0\) implies \(x=0\) on the fiber, leaving the section in the chart with \(y\ne0\). In that chart the cubic has \(W\) times a unit equal to \(x^3\), so \(W\) cuts the section with multiplicity three. The centers lie off this chart near the section. Thus
+\begin{equation}
+ r|_{\widetilde Y}=3[Z],\qquad
+ Z=\tfrac13r|_{\widetilde Y}\quad\text{in rational Chow}.
+ \label{eq:XA11-zero-section}
+\end{equation}
+This gives an ambient rational representative for the actual integral section. It does not make \(r/3\) an integral ambient class. The inherited products \(H^2,ZH,HD_i,D_iD_j\) now all have zero \(K\)-pairing by \eqref{eq:XA11-equivariance}. The Chern polynomial of the fourfold also comes from this ambient ring by the coordinate blowup factors and adjunction. Since \(G_*\) is built from these products and \(c_2/2\), the result includes
+\begin{equation}
+ G_*\cdot K=0 .
+ \label{eq:XA11-cross}
+\end{equation}
+In particular the inherited test for \(G_*\) and the one for \(K\) do not conceal the same local Cartan data. The class \(G_*\) has an ambient polynomial representative. Its local Cartan push is \(\rho_i(G_*^{\rm amb})\), hence lies in \(\mathbb Q h\) by the same transposition argument. The inherited \(HD_i\) moment is zero and \(h^2=2\), so the coefficient of \(h\) is zero. In contrast \(K\) has the antisymmetric push in \eqref{eq:XA11-cartanpush}. For the sum \(G_k=G_*+kK\) we can therefore write
+\begin{equation}
+ (p_i)_*(j_i^*G_*)=0,\qquad
+ \bigl((p_i)_*(j_i^*G_k)\bigr)_{i=1}^4
+   = k(0,0,-5,0) f .
+ \label{eq:XA11-local-total}
+\end{equation}
+The vanishing inherited test for \(G_k\) measures neither the separate coefficients in the local Cartan push nor the class on a single split matter component.
+
+This is an orthogonality statement for the named classes. Arbitrary extra vertical classes need not come from invariant ambient polynomials. Indeed \(K\) cannot itself be in the rational span of the tested products: it would then have zero square, contrary to \eqref{eq:XA11-Ksquare}. A matter restriction will exhibit directly what the inherited tests leave undetermined.
+
+\section{Splitting the matter spectrum}
+\label{sec:XA11-splitting}
+
+What line does the shared ten weight see, and which part of a matter count does it determine? First we must compute a divisor on the matter curve. Integrating it would give a number, but would discard the distinction between line classes of the same degree. Then we will choose other lines explicitly to see how a change invisible to the degree can alter the cohomology.
+
+Use \(r\) for the cubic coordinate class, and \(A,B,C,D\) for the total exceptional classes in the order of the blowups. The original \(x,y\) classes are \(r+8H,r+12H\). The strict Cartans have classes \(A-B,C-D,D,B-C\). The common ambient locus \(W_0=(e_2=e_4=0)\) lies in the \(W=1\) chart, where \(r=0\). In the first exceptional plane the third center eventually selects the direction \([x_1:y_1:w_1]=[0:0:1]\). This is the line of class \(2h\) in the first normal bundle, since it is the direction of the quadric equation \(w\). The first exceptional normal is tautological, so \(A|_{W_0}=2h\).
+
+At the second blowup the normal directions are cut by \(y_1=0\) and \(e_1=0\). They are transverse coordinate divisors. The classes of their normal lines on the selected section are \(12h-2h=10h\) and \(2h\). This is a split normal bundle: for a transverse complete intersection, the two defining equations give the direct sum description of its conormal, and dualizing gives the two lines. The remaining projective directions \([y_1:e_1]\) therefore give
+\begin{equation}
+ p:W_0\simeq\mathbb P_{\rm lines}
+       \bigl(\mathcal O_S(10h)\oplus\mathcal O_S(2h)\bigr)\longrightarrow S,
+ \qquad B|_{W_0}=c_1\bigl(\mathcal O_{W_0}(-1)\bigr).
+ \label{eq:XA11-W}
+\end{equation}
+Figure~\ref{fig:XA11-normal} locates the two lines and the directions chosen in the last two blowups. In the third exceptional line the strict second divisor meets it at \([x_1:e_4]=[1:0]\). This keeps every second exceptional direction. The fourth center meets this locus at the Cartier section where the current \(y\) vanishes. Blowing up a Cartier divisor on the relative line leaves it isomorphic to the original relative line. On its strict transform the direction of that last blowup is the \(y\) direction. Thus the final strict \(x,y\) never vanish there. Their classes on \(W_0\) are respectively \(6h-C\) and \(10h-B-D\), which proves
+\begin{equation}
+ r=0,\qquad A=2h,\qquad C=6h,\qquad D=10h-B
+ \quad \text{on }W_0 .
+ \label{eq:XA11-W-classes}
+\end{equation}
+
+\begin{figure}[htbp]
+ \centering\input{chapter-XIV.11/figures/normal.tex}
+ \caption{The first selected direction sets the class of \(A\). The two normal lines at the second center give the full projective line of directions. The third direction and fourth Cartier modification preserve that relative line. The last cut restricts its base to \(C_{10}\).}
+ \label{fig:XA11-normal}
+\end{figure}
+
+The two projections of the tautological line to the summands in \eqref{eq:XA11-W} cannot vanish simultaneously. Their divisor product vanishes, giving the projective-bundle relation. The degree of \(B\) on the fiber is \(-1\):
+\begin{equation}
+ (B-10h)(B-2h)=0,\qquad
+ p_*1=0,\qquad p_*B=-1 .
+ \label{eq:XA11-W-relation}
+\end{equation}
+On substituting \eqref{eq:XA11-W-classes} the four Cartans restrict as
+\begin{equation}
+ (D_1,D_2,D_3,D_4)|_{W_0}
+   =(2h-B,\ B-4h,\ 10h-B,\ B-6h).
+ \label{eq:XA11-W-cartans}
+\end{equation}
+Their fiber degrees give \((1,-1,1,-1)\), as expected for the common weight. The \(h\) terms in the same expressions are essential for the Chow calculation. They do not enter the fiber row.
+
+The proper Tate polynomial on the common locus is \(b_5xy\). To see the origin of this cut, use the total transform
+\begin{equation}
+ (x_{\rm old},y_{\rm old},w_{\rm old})
+ =\bigl(xe_1e_4e_2^2e_3^2,\ 
+ ye_1e_4^2e_2^2e_3^3,\ e_0e_1e_2e_3e_4\bigr).
+ \label{eq:XA11-W-transform}
+\end{equation}
+After the common exceptional factor is removed, all terms other than \(b_5xy\) still contain \(e_2\) or \(e_4\). Since \(x,y\) are units here, the cut is exactly the pullback of \(b_5=0\). The curve is smooth and the cut has multiplicity one. This identifies \(V\) as the restriction of \(W_0\) over \(C_{10}\), with no additional vertical component in this common stratum.
+
+We can now do the Chern calculation directly on \(W_0\). For a blowup with exceptional class \(E\) and normal divisor classes \(z_j\) of its center, the multiplicative Chern factor is
+\begin{equation}
+ (1+E)\prod_{j=1}^{k}\frac{1+z_j-E}{1+z_j}.
+ \label{eq:XA11-Chern-factor}
+\end{equation}
+For the degree-two Newton sum this adds \(E^2+\sum_j[(z_j-E)^2-z_j^2]=(k+1)E^2-2E\sum_j z_j\). The initial Chern roots restricted to \(W_0\) are four \(h\)'s and \(0,8h,12h\), from the base and cubic bundle. The four ordered center lists on restriction and their contributions are
+\begin{equation}
+\begin{array}{c|c|r}
+ E & (z_j)|_{W_0} & \Delta p_2\\ \hline
+ 2h & (8h,12h,2h) & -72h^2\\
+ B & (10h,2h) & 3B^2-24Bh\\
+ 6h & (6h,B) & -12Bh+36h^2\\
+ 10h-B & (10h-B,6h) & B^2-8Bh-20h^2 .
+\end{array}
+ \label{eq:XA11-Chern-table}
+\end{equation}
+The normal lists are taken in the spaces at the respective blowups, with their classes then pulled back. For example, the second list comes from \(r+12H-A,A\); substituting the final strict \(y\) at that earlier stage would erase the \(10h\).
+
+Adjunction for the proper hypersurface subtracts its class \(3r+24H-2A-B-C-D\), which restricts to \(4h\). The resulting virtual first Newton sum is zero. Adding \eqref{eq:XA11-Chern-table} to the initial \(212h^2\) and subtracting \(16h^2\) gives
+\begin{align}
+ p_2|_{W_0}&=4B^2-44Bh+140h^2
+          =4Bh+60h^2,\\
+ c_2|_{W_0}&=-\tfrac12 p_2|_{W_0}=-2Bh-30h^2 .
+ \label{eq:XA11-c2}
+\end{align}
+The last equality in the first line uses \(B^2=12Bh-20h^2\). Here \(c_2|_{W_0}\) denotes evaluation of the ambient polynomial for \(c_2(\widetilde Y)\); its restriction to \(V\) is the actual restricted Chern class.
+
+For the witness \(\alpha\), the ambient expression uses the vector \((91,24,-12,-18,-30,-14)\) on \(H^2,ZH,HD_1,\ldots,HD_4\), and a further term \(-2D_2D_4\). The section term drops because \(r=0\). The linear Cartan terms give \(10Bh-168h^2\) before \(91h^2\) is added. Inserting the last term gives
+\begin{align}
+ \alpha|_{W_0}
+ &=10Bh-77h^2-2(B-4h)(B-6h) \notag\\
+ &=-2B^2+30Bh-125h^2=6Bh-85h^2 .
+ \label{eq:XA11-alpha}
+\end{align}
+Only terms proportional to \(B\) survive the relative push. The projective bundle restricts to \(C_{10}\) with the same relation and tautological line, so the push commutes with this restriction:
+\begin{equation}
+ p_*c_2=2h,\qquad p_*\alpha=-6h,\qquad
+ p_*(\alpha-c_2/2)=-7h .
+ \label{eq:XA11-Chow-push}
+\end{equation}
+To check the sensitivity to the normal lines, keep the same two degree conventions and test the counterfactual relation \((B-10h)(B+2h)=0\) in the push computation. It changes \(B^2\) to \(8Bh+20h^2\), so the unreduced expressions in \eqref{eq:XA11-c2} and \eqref{eq:XA11-alpha} give pushes \(-6h\) and \(-14h\) for \(c_2,\alpha\). The resulting \(-11h\) disagrees with \eqref{eq:XA11-Chow-push}. This calculation changes the projective-bundle reduction; it does not supply another compact Tate resolution. The fiber row would be the same in this test because the degree of \(B\) is unchanged.
+
+The divisor \(-7h|_{C_{10}}\) has degree \(-56\), recovering the earlier period. It also specifies the representative \(\mathcal O_C(-7,-7)\) in rational Chow, with \(C=C_{10}\). Now choose ruling representatives meeting \(C\) transversely away from the further enhancements. The restriction of \(\Gamma_i(a)\) to \(V\) pushes to \(a|_C\) times the \(i\)-th shared fiber degree, by intersecting each ruling with \(C\) before taking the fiber pairing. The \(K\)-correction is therefore
+\begin{equation}
+ (2,4,6,3)\cdot(1,-1,1,-1)=1,\qquad
+ (p|_V)_*(K|_V)=f|_C .
+ \label{eq:XA11-shared-charge}
+\end{equation}
+The integral representative for the resulting rational Chow line class of \(G_*+K\) is \(\mathcal O_C(-6,-8)\). The spin line enters once: by adjunction \(K_C=\mathcal O_C(2,2)\), and we choose \(\Theta=\mathcal O_C(1,1)\). On the smooth curve of bidegree \((4,4)\), the degree of \(\mathcal O_C(a,b)\) is \(4(a+b)\) and the genus is nine. Thus
+\begin{align}
+ M_{\rm sh}&=\Theta\otimes\mathcal O_C(-6,-8)
+          =\mathcal O_C(-5,-7),\\
+ \deg M_{\rm sh}&=-48,\qquad
+ (h^0,h^1)(C,M_{\rm sh})=(0,56).
+ \label{eq:XA11-shared-line}
+\end{align}
+There are no sections at negative degree and the index is \(-48+1-9=-56\). The smooth defect dictionary would assign the two cohomologies to a representation and its conjugate given a compatible refined background. This calculation supplies a Chow representative and its cohomology. It does not fix a differential lift or all the component lines. For example \(\Theta\otimes\mathcal O_C(-7,-7)\otimes L|_C^{\,q}\) at the other ten weights is an explicit comparison ansatz, giving the same degree and cohomology, not an induced compact pushforward for those weights.
+
+More generally, if a smooth matter support has class \((d_u,d_v)\), the flux degrees from this ruling difference obey
+\begin{equation}
+ \begin{gathered}
+ \deg(L|_C)=\int_S (u-v)(d_u u+d_v v)=d_v-d_u,\\
+ \chi(M\otimes L|_C^{\,q})-\chi(M)=q(d_v-d_u).
+ \end{gathered}
+ \label{eq:XA11-index-change}
+\end{equation}
+The second equality is Riemann--Roch for a line \(M\) on that curve. A diagonal support cannot show the splitting in its degree even when a particular representative changes. A nondiagonal component, such as one of the graphs below, can respond in degree as well. On a union the total degree adds those contributions, but the sections must still agree at intersections. A zero degree change on the full support is therefore compatible both with nonzero changes on individual components and with rank changes at fixed degree.
+
+To see how a degree-zero difference can affect matter pairs, choose a new baseline \(\Theta\), without the negative-degree factor just computed. Take the actual quartic \(b_5=X_0^4+X_1^4+X_2^4+2X_3^4+\epsilon X_0^2X_3^2\). With \(x=u_1/u_0,\ y=v_1/v_0\) now base coordinates, its Segre restriction is
+\begin{equation}
+ F_\epsilon=1+x^4+y^4+2x^4y^4+\epsilon x^2y^2,\qquad \epsilon=0,1 .
+ \label{eq:XA11-quartic}
+\end{equation}
+Both curves are smooth. On a boundary of the torus the remaining coordinate satisfies a quartic with simple nonzero roots; at the four corners the constant coefficient in the corresponding chart is nonzero. In the torus set \(a=x^2,b=y^2\). The two derivative equations, multiplied by \(a,b\) and subtracted, imply \(a^2=b^2\). If \(b=s a\), \(s=\pm1\), a critical point has \(a^2=-(2+\epsilon s)/4\) and hence
+\begin{equation}
+ F_\epsilon=1-(2+\epsilon s)^2/8\ne0 .
+ \label{eq:XA11-quartic-smooth}
+\end{equation}
+Replacing the coefficient \(2\) of \(x^4y^4\) by \(1\) at \(\epsilon=0\) instead gives \((1+x^4)(1+y^4)\), a reducible curve with crossings. It is outside the smooth calculation.
+
+Write \(M_q=\Theta\otimes L|_C^{\,q}=\mathcal O_C(1+q,1-q)\). All these lines have degree eight, so Riemann--Roch only gives \(h^0=h^1\). To determine both dimensions, use the divisor exact sequence on \(S\):
+\begin{equation}
+ 0\longrightarrow\mathcal O_S(a-4,b-4)
+ \xrightarrow{\ F_\epsilon\ }\mathcal O_S(a,b)
+ \longrightarrow\mathcal O_C(a,b)\longrightarrow0 .
+ \label{eq:XA11-Cech}
+\end{equation}
+In the two affine charts of \(\mathbb P^1\), a negative degree \(m\le-2\) contributes the Laurent classes with exponents \(m+1,\ldots,-1\) to \(H^1\). Terms outside that range are coboundaries. A nonnegative degree \(n\) contributes the ordinary powers \(0,\ldots,n\) to \(H^0\). Taking products of these bases determines the two possible \(H^1\) blocks on \(S\). To form the map one multiplies by \(F_\epsilon\) and keeps only the monomials in the target block.
+
+For \(q=-4\), the map is from \(H^1(\mathcal O_S(-7,1))\) to \(H^1(\mathcal O_S(-3,5))\). Both spaces have dimension twelve. Each target \(x\) exponent \(j=-2,-1\) receives independent source terms from \(j,j-4,j-2\) with coefficients \(1+y^4,\ 1+2y^4,\ \epsilon y^2\). Each source is a linear polynomial in \(y\). The first two groups span \(1,y,y^4,y^5\); the third adds \(y^2,y^3\) when \(\epsilon=1\). The two target exponents use disjoint source exponents. Thus
+\begin{equation}
+ \operatorname{rk}\bigl(H^1(-7,1)\to H^1(-3,5)\bigr)
+ =\begin{cases}8&\epsilon=0,\\12&\epsilon=1.\end{cases}
+ \label{eq:XA11-rank-minus4}
+\end{equation}
+The neighboring \(H^0\) spaces vanish, so the kernel gives four or zero sections.
+
+For the \(q=6\) line we can compute the \(q=-6\) case instead: the swap \(x\leftrightarrow y\) is a symmetry of these quartics and exchanges the two bidegrees. Equivalently Serre duality interchanges \(h^0(M_{-6})\) and \(h^1(M_6)\), which here equal \(h^0(M_6)\). For \(q=-6\), the \(H^1\) map is from \((-9,3)\) to \((-5,7)\), of size \(32\) by \(32\). At \(\epsilon=0\) each target \(x\) exponent independently receives cubics in \(y\) multiplied by \(1+y^4\) and \(1+2y^4\). Their images span all degrees \(0,\ldots,7\), giving rank \(32\). At \(\epsilon=1\) split by the parity of \(x\) and \(y\). There are four identical blocks. With \(z=y^2\), write the four source polynomials \(A_0,B_0,C_0,D_0\), each of degree at most one in \(z\), in ascending \(x\) order. The two target \(x\) exponents give the kernel equations
+\begin{align}
+ (1+2z^2)A_0+zB_0+(1+z^2)C_0&=0,\\
+ (1+2z^2)B_0+zC_0+(1+z^2)D_0&=0 .
+ \label{eq:XA11-rank-block}
+\end{align}
+The constant and cubic coefficients imply \(C_{0,0}=-A_{0,0},\ C_{0,1}=-2A_{0,1}\) and \(D_{0,0}=-B_{0,0},\ D_{0,1}=-2B_{0,1}\), where the second subscript denotes the power of \(z\). The first quadratic and the second linear coefficients then give \(B_{0,1}=-A_{0,0}\) and \(B_{0,1}=C_{0,0}\). The first linear and second quadratic coefficients give \(B_{0,0}=A_{0,1}\) and \(B_{0,0}=2A_{0,1}\); these force both to zero. The kernel in each block is therefore the span of \((1,-z,-1,2z)\), and the rank is \(4\cdot7=28\). This time the perturbed curve gains four sections. A matrix of the same size need not retain its rank when the map is changed.
+
+For \(q=1\), the target line on \(S\) is \(\mathcal O_S(2,0)\). Its three sections restrict isomorphically on \(H^0\), since \(\mathcal O_S(-2,-4)\) has no \(H^0\) or \(H^1\). The same argument with the exchanged rulings, or with \(\mathcal O_S(1,1)\), gives \(h^0(M_{-1})=3\) and \(h^0(M_0)=4\). In particular the complete comparison at the three cocharacter weights is
+\begin{equation}
+\begin{array}{c|ccc}
+ & q=-4 & q=1 & q=6\\ \hline
+ \epsilon=0 &(4,4)&(3,3)&(0,0)\\
+ \epsilon=1 &(0,0)&(3,3)&(4,4)
+\end{array}
+ \label{eq:XA11-ten-counts}
+\end{equation}
+If we use root-sized relative differences and anchor the \(q=1\) line at \(\Theta\), the twists are \(L|_C^{-1},\mathcal O_C,L|_C\), with counts \((3,3),(4,4),(3,3)\). All entries in \eqref{eq:XA11-ten-counts} have the same index. Neither these entries nor the root-sized comparison can be substituted for \eqref{eq:XA11-shared-line}; the baseline line in that calculation has degree \(-48\).
+
+The three calculations on the ten curve may now be compared without identifying their inputs. For the shared weight, the common shift by \(-7h\) comes from the compact intersection. The new rank calculation removes that common shift as a choice of starting line, and so lands at degree \(g-1=8\), where sections and their duals can coexist. For the root-sized comparison, the charge differences are divided by five only after choosing the line at \(q=1\). In formulas the respective assignments are
+\begin{align}
+ \text{shared weight only:}\quad &\mathcal O_C(-5,-7),\\
+ \text{cocharacter comparison:}\quad &\Theta\otimes L|_C^{\,q},\\
+ \text{root-sized comparison:}\quad &\Theta\otimes L|_C^{\,(q-1)/5},
+ \qquad q=-4,1,6 .
+ \label{eq:XA11-baselines}
+\end{align}
+In the last line the exponent is always integral, although \(q/5\) is not. This is the curve version of the distinction between assigning relative twists and constructing a rank-five split bundle. The choices in the last two lines are useful calculations of possible line cohomology. Neither asserts the corresponding compact background.
+
+We next change the support, not just a smooth-curve multiplication map. The actual homogeneous cubic
+\begin{equation}
+ R=X_0^2X_3-2X_1^3-X_2^3+2X_0X_3^2
+ \label{eq:XA11-five-cubic}
+\end{equation}
+restricts to \((x-y^2)(y-2x^2)\) in the finite Segre chart. Its two components \(D_A,D_B\) are graphs isomorphic to \(\mathbb P^1\), of classes \((1,2),(2,1)\), respectively. Setting \(b_3=Rc_3,\ b_2=Rc_2,\ b_0=Rc_0\) with \(c_3,c_2,c_0\) of degrees \(5,7,11\) respects the Tate section classes. The five equation factors as
+\begin{equation}
+ P=R\{R(b_4c_3^2-c_2c_3b_5)+c_0b_5^2\}.
+ \label{eq:XA11-five-factor}
+\end{equation}
+For general remaining coefficients the residual does not contain either graph: on each, its equation restricts to \(c_0b_5^2\), not identically zero. The residual class is \((19,19)\), since \(P\) has degree \(22\) and \(R\) degree \(3\). The \(f\)-periods on the graphs are \(1,-1\), and on the residual are zero. Their sum vanishes, even though the graph degrees respond with opposite signs. We will compute on the graph union \(D_{\rm gr}=D_A\cup D_B\), without matching to the residual or assuming the entire tuned fourfold is regular.
+
+In the finite chart the intersections satisfy \(y-2y^4=0,\ x=y^2\). The four roots are distinct, with derivative \(1\) at zero and \(-3\) at the nonzero roots. At the point at infinity use \(x'=1/x,\ y'=1/y\). The equations become \(x'=y'^2,\ y'=x'^2/2\), with independent linear parts. The finite intersections and infinity exhaust the intersection product \((1,2)\cdot(2,1)=5\). The normalization therefore has two rational branches with five transverse nodes, giving arithmetic genus \(5-2+1=4\). Figure~\ref{fig:XA11-gluing} gives both the parameterization and the two types of matching conditions.
+
+\begin{figure}[htbp]
+ \centering\input{chapter-XIV.11/figures/gluing.tex}
+ \caption{The two normalized graph components, with four identifications in the finite chart and one at infinity. Each joining segment stands for one condition on the common fiber of the restricted ambient line, not for a new component of the curve.}
+ \label{fig:XA11-gluing}
+\end{figure}
+
+An ambient line \(\mathcal O_S(a,b)\) gives branch degrees \(d_A=2a+b,\ d_B=a+2b\). Use the coordinates \(t=y\) on \(D_A\), \(s=x\) on \(D_B\), so \(x=t^2\) and \(y=2s^2\) respectively. A section on the normalization is given by polynomials \(F_A(t),F_B(s)\) bounded by the two degrees, with zero section on a branch of negative degree. The common finite frame is the one from \(u_0^a v_0^b\). In the infinity frame \(u_1^a v_1^b\), the polynomial is multiplied by \(x^{-a}y^{-b}\). Its value at infinity is the degree-\(d_A\) coefficient on \(D_A\), and \(2^{-b}\) times the degree-\(d_B\) coefficient on \(D_B\). Thus the five conditions are
+\begin{equation}
+ F_A(t)=F_B(t^2)\quad(t-2t^4=0),\qquad
+ [t^{d_A}]F_A=2^{-b}[s^{d_B}]F_B .
+ \label{eq:XA11-matching}
+\end{equation}
+The infinity condition uses the actual transition factor. It is part of the gluing even when four finite conditions are already imposed.
+
+Prescribe the already twisted \(\overline{\mathbf5}\) triplet line \(\mathcal O_{D_{\rm gr}}(2,-1)\). Its degrees are \((3,0)\); the finite conditions force \(F_A\) equal to the constant \(F_B\), since a cubic vanishing at four distinct points is zero. The left side of the infinity condition is then zero, so the constant also vanishes. This proves the rank-five matching map for the triplet. The relative doublet charge is \(-5\); at root size one the twist is \(-f\), and the line has \((a,b)=(1,0)\). The finite conditions now force \(F_A(t)=F_B(t^2)\) as polynomials of degree at most two. The infinity condition holds automatically because \(b=0\), leaving both coefficients of \(F_B\). The matching map has rank three.
+
+At cocharacter size the doublet twist is \(-5f\), giving \((a,b)=(-3,4)\) and branch degrees \((-2,5)\). Only \(F_B\) can be nonzero. The four distinct values of \(s=t^2\) at the finite nodes obey \(s(s^3-1/4)=0\). The infinity condition kills the degree-five term. Hence \(F_B\) is a multiple of \(s(s^3-1/4)\), and the rank is again five. If the conjugate charge difference \(+5\) is used with the same triplet baseline as a sign test, the line is instead \(\mathcal O_{D_{\rm gr}}(7,-6)\), with degrees \((8,-5)\). Now only \(F_A\) survives. The four finite zeros and vanishing of its degree-eight coefficient leave four independent coefficients.
+
+It is useful to check one of the glued counts directly on the surface. The graph union is a Cartier divisor of class \((3,3)\), so the restriction sequence now uses multiplication by
+\begin{equation}
+ \begin{gathered}
+ R|_S=xy-2x^3-y^3+2x^2y^2,\\
+ 0\to\mathcal O_S(a-3,b-3)\xrightarrow{\ R\ }
+       \mathcal O_S(a,b)\to\mathcal O_{D_{\rm gr}}(a,b)\to0 .
+ \end{gathered}
+ \label{eq:XA11-graph-Cech}
+\end{equation}
+For the cocharacter doublet \((-3,4)\), the source \(H^1(-6,1)\) and target \(H^1(-3,4)\) both have dimension ten. Write a source representative as \(\sum_{j=-5}^{-1}x^j(a_j+b_j y)\). On the target only \(x^{-2},x^{-1}\) remain. If \(P_j=a_j+b_jy\), the coefficients of those two powers are
+\begin{align}
+ -2P_{-5}+2y^2P_{-4}+yP_{-3}-y^3P_{-2}&=0,\\
+ -2P_{-4}+2y^2P_{-3}+yP_{-2}-y^3P_{-1}&=0 .
+ \label{eq:XA11-graph-Cech-map}
+\end{align}
+The displayed equalities impose the kernel conditions. Reading coefficients from \(y^0\) to \(y^4\) gives \(a_{-5}=a_{-4}=b_{-2}=b_{-1}=0\), then \(a_{-3}=b_{-5}=b_{-3}=a_{-1}=0\) and \(a_{-2}=2b_{-4}\). Only \(b_{-4}\) is free. Thus the surface calculation also leaves one section. It reaches the glued answer without using a normalization, because the exact sequence restricts the line to the Cartier union as a scheme.
+
+For a line \(M\) restricted from \(S\), the normalization sequence subtracts one common fiber at each node. In particular
+\begin{align}
+ 0\longrightarrow M\longrightarrow
+ \nu_*(M_A\oplus M_B)\longrightarrow
+ \bigoplus_{i=1}^5 M|_{p_i}\longrightarrow0,\\
+ \chi(M)&=(d_A+1)+(d_B+1)-5 .
+ \label{eq:XA11-normalization}
+\end{align}
+All four comparisons have \(a+b=1\), so \(\chi=0\). The triplet, root-sized doublet, and cocharacter doublet give \((0,0),(2,2),(1,1)\); the changed sign gives \((4,4)\). Reading sections on the normalization alone would give \(5,5,6\) for the first three. These counts measure an induced line and its node matching on the connected union. They do not specify the Higgs or sheaf data of the full nodal matter locus or a physical triplet and doublet spectrum. In the next section we test which proposed flux sizes can even pass compact quantization.
+
+\section{Quantization and combined flux}
+\label{sec:XA11-quantization}
+
+Can the compact cocharacter cycle coexist with the chirality class? We now have its integral representative and its mixed pairings. Write \(G_k=G_*+kK\), and keep the characteristic shift of Chapter~3. For \(k\in\mathbb Z\),
+\begin{equation}
+ G_k+\tfrac12c_2(\widetilde Y)=\alpha+kK
+ \quad\text{is integral}.
+ \label{eq:XA11-shift}
+\end{equation}
+This argument uses an actual witness \(\alpha\) and an integral algebraic cycle \(K\). It does not require \(c_2/2\) to be integral. On the stipulated smooth projective member the classes are of type \((2,2)\) by algebraicity. The base and section transversality conditions, and the bulk Cartan gaugings tested against inherited base classes, are unchanged:
+\begin{align}
+ \int_{\widetilde Y}G_k H^2&=\int_{\widetilde Y}G_k ZH=0,\\
+ \int_{\widetilde Y}G_k D_iH&=0\qquad(i=1,\ldots,4).
+ \label{eq:XA11-transverse}
+\end{align}
+These are inherited periods, not the individual Cartan pushes to \(S\). In particular \eqref{eq:XA11-cartanpush} describes a nontrivial Cartan background despite \eqref{eq:XA11-transverse}.
+
+The charge from \(G_k\) enters the leading compact D3 relation quadratically. In the ordinary normalization and with \(\chi(\widetilde Y)=6768,\ G_*^2=140\) from Chapter~3, \eqref{eq:XA11-cross} and \eqref{eq:XA11-Ksquare} give
+\begin{align}
+ \tfrac12G_k^2
+   &=\tfrac12G_*^2+kG_*\cdot K+\tfrac12k^2K^2=70+30k^2,\\
+ N_{\rm D3}^{\rm formal}(k)
+   &=\tfrac{\chi}{24}-\tfrac12G_k^2=212-30k^2 .
+ \label{eq:XA11-budget}
+\end{align}
+For \(k=1\) the formal budget is \(182\); for \(k=2\) it is \(92\); for \(k=3\) it is \(-58\). The last value cannot be supplied by a nonnegative count of mobile D3-branes in the stated leading budget. The first two values pass that necessary sign test. Increasing \(k\) changes the self-pairing while leaving all the inherited mixed pairings unchanged. This is why a vanishing axion charge does not imply vanishing induced D3 charge.
+
+The Kähler test asks a different question. At finite resolution, if \(J\wedge G_k=0\) in cohomology then pairing it with every divisor must give zero. In the span
+\begin{equation}
+ J=aH+bZ+\sum_{i=1}^4 j_iD_i
+ \label{eq:XA11-J}
+\end{equation}
+the \(H\) and \(Z\) contributions to the Cartan equations vanish. For \(ZD_i\) this also follows from disjointness of the section and the Cartans. The Cartan--Cartan matrix for \(G_k\) is unchanged from \(G_*\) by the ambient projection proof. Explicitly the necessary equations are
+\begin{equation}
+ 56\begin{pmatrix}
+ 0&0&0&0\\0&1&0&-1\\0&0&-1&1\\0&-1&1&0
+ \end{pmatrix}
+ \begin{pmatrix}j_1\\j_2\\j_3\\j_4\end{pmatrix}=0,
+ \qquad j_2=j_3=j_4 .
+ \label{eq:XA11-wall-matrix}
+\end{equation}
+Now evaluate the area of the effective fibral component with geometric row \((0,-1,0,1)\). Neither \(H\) nor \(Z\) pairs with it, so
+\begin{equation}
+ J\cdot\gamma_{\rm wall}= -j_2+j_4=0 .
+ \label{eq:XA11-wall}
+\end{equation}
+An effective curve on a smooth projective member has positive area for an interior Kähler class. Thus the tested span contains no interior \(J\) satisfying the necessary primitivity pairings. This curve is not the shared component with row \((1,-1,1,-1)\). Testing that other component would not reproduce the wall. Setting all resolution parameters to zero can satisfy the inherited pairings on the base face; an equality there is not a supersymmetric F-theory limit, which would need separate control of the limiting background. In particular \(182\) is a charge budget, not a count of D3-branes in a constructed vacuum.
+
+One can see which conditions are independent by solving the Cartan equations in a different order. The second and third rows say that the fourth coefficient equals the second and the third; the fourth row is then automatic. Thus the coefficient directions that survive the Cartan pairings are
+\begin{equation}
+ (j_1,j_2,j_3,j_4)=j_1(1,0,0,0)+j_2(0,1,1,1).
+ \label{eq:XA11-J-kernel}
+\end{equation}
+The wall row annihilates each of these two directions separately. The shared row instead evaluates to \(j_1-j_2\); it need not vanish throughout this kernel. Neither \(a\) nor \(b\) can reopen the wall since the two inherited divisors have zero degree on that component. In particular a test using only the shared surface and the charge budget would miss an effective curve with zero area. This failure persists on both sides of the budget sign change between \(k=2\) and \(k=3\), since \(k\) drops out of the matrix entirely.
+
+What about the root size that removed the charged bulk fields? It uses \(K/5\). Its square gives an obstruction before any choice of Kähler class:
+\begin{equation}
+ (K/5)^2=60/25=12/5 .
+ \label{eq:XA11-root-square}
+\end{equation}
+The square of an integral class on the free middle cohomology lattice is integral by the cup product evaluated on the fundamental class. A nonintegral square is sufficient to exclude integrality, though an integral square would not establish it. The difference of two classes obeying the same characteristic shift has to be integral. Therefore \(G_*+K/5\) fails the shift since \(G_*\) obeys it.
+
+Separate quantization of pieces of a total flux is not required. Can a rational increment along the existing chirality direction compensate for \(K/5\)? Consider \(G_*+\rho G_*+K/5\), with \(\rho\in\mathbb Q\). If it is shifted integral, then
+\begin{equation}
+ I=\rho G_*+K/5
+ \quad\text{is integral on the free lattice}.
+ \label{eq:XA11-compensator}
+\end{equation}
+Pair \(I\) with the integral surface \(V\). Its \(K\)-pairing vanishes by \eqref{eq:XA11-shared-charge}, since \(f|_C\) has degree zero. The earlier period gives
+\begin{equation}
+ \int_V I=-56\rho\in\mathbb Z
+ \quad\Longrightarrow\quad v_5(\rho)\ge0 .
+ \label{eq:XA11-valuation}
+\end{equation}
+Here \(v_5\) is the exponent of five in a rational number, and \(v_5(0)=+\infty\). The implication follows because \(56\) is prime to five. This is the use of the shared surface in the integral argument; testing inherited base periods would give no denominator bound.
+
+By orthogonality the square of the difference would be
+\begin{equation}
+ I^2=140\rho^2+\frac{12}{5}.
+ \label{eq:XA11-comp-square}
+\end{equation}
+The first term has \(v_5\ge1\) and the second has \(v_5=-1\). With unequal valuations the valuation of a sum is the lesser one. Equivalently, for \(\rho=m/n\) in lowest terms with \(5\nmid n\), the numerator of the square over \(5n^2\) is \(700m^2+12n^2\), nonzero modulo five. Thus the sum cannot be integral for any rational \(\rho\). This calculation tests the whole single rational direction \(G_*\), rather than a finite sample of coefficients or an assumption that both summands quantize separately.
+
+\begin{figure}[htbp]
+ \centering\input{chapter-XIV.11/figures/obstruction.tex}
+ \caption{The shared surface period constrains the denominator of the putative compensator. The two terms in the cup-square have different orders in five, so no cancellation can make the total square integral in this family.}
+ \label{fig:XA11-obstruction}
+\end{figure}
+
+There is a useful way to see how much information each of the two integral tests contributes. All rational increments \(\rho=m/56\), \(m\in\mathbb Z\), pass the shared-period test. In this family the term from \(\rho G_*\) alone is \(5m^2/112\). It can have other denominators but never a pole at five. Taking \(\rho=1/56\), for instance, gives
+\begin{equation}
+ \int_V I=-1,\qquad I^2=\frac{5}{112}+\frac{12}{5}.
+ \label{eq:XA11-allowed-period}
+\end{equation}
+At the other extreme, \(\rho=1/5\) has a denominator at five but already fails the period test. Passing a single period does not certify a class as integral; here it makes the square test decisive for all remaining rational choices.
+
+The compact exclusion applies to this specified compensation space. It gives no exclusion for a class outside it. In the local spectral construction there is another, independent compensation space: line increments inherited from the projective bundle containing the spectral surface. Its obstruction is a condition on a norm map, which we can calculate without assuming a map into the compact fourfold.
+
+\section{Global extension and the resulting theory}
+\label{sec:XA11-extension}
+
+How much of the shared compact line can a local spectral construction reproduce? Over \(b_0\ne0\) the polynomial in the canonical bundle \(K_S\) can be made monic by dividing by \(b_0\). Its roots give the finite local Higgs eigenvalue data. Compactify \(K_S\) in
+\(\mathcal P=\mathbb P_{\rm lines}(\mathcal O_S\oplus K_S)\).
+Along \(b_0=0\) the homogenized equation has a point at infinity. The compactified finite-flat cover alone does not give the spectral cover of an everywhere holomorphic Higgs field on \(S\).
+This is a different ambient bundle from the gauge normal model of \eqref{eq:XA11-retraction}. It also has a different role from the compact elliptic fourfold. Write \(c=c_1(S)=2h\), and write \(\sigma,\sigma_\infty\) for the zero and infinity sections. They are disjoint, and the zero section has normal \(K_S\). The two section classes and the relative canonical class satisfy
+\begin{equation}
+ \sigma^2=-\sigma c,\qquad \sigma_\infty=\sigma+c,\qquad
+ K_{\mathcal P/S}=-\sigma-\sigma_\infty .
+ \label{eq:XA11-spectral-ring}
+\end{equation}
+The relative canonical formula follows in the finite chart from the simple poles of the relative logarithmic differential at the two sections. Adding \(K_S=-c\) gives \(K_{\mathcal P}=-2\sigma-2c\).
+
+Use \(U,V_{\rm sp}\) for homogeneous coordinates vanishing at \(\sigma,\sigma_\infty\), respectively. The actual equation for the cover is
+\begin{align}
+ 0={}&b_5V_{\rm sp}^5+b_4UV_{\rm sp}^4+b_3U^2V_{\rm sp}^3
+       +b_2U^3V_{\rm sp}^2+b_0U^5 .
+ \label{eq:XA11-spectral-eq}
+\end{align}
+The trace term of fiber degree four in \(U\) is absent. To check that all displayed terms are global, recall that the \(i\)-th Tate coefficient is a section of \(4iH\) before removing its prescribed power of the quadric equation. The respective residual degrees are
+\begin{equation}
+ (4-0,\ 8-2,\ 12-4,\ 16-6,\ 24-10)=(4,6,8,10,14).
+ \label{eq:XA11-degrees}
+\end{equation}
+Their restrictions are full diagonal linear systems on \(S\): any bidegree \((d,d)\) monomial is a product of \(d\) Segre coordinates. In \eqref{eq:XA11-spectral-eq}, \(U^{5-j}V_{\rm sp}^{j}\) contributes \(5\sigma+jc\), and \(b_j\) contributes \((14-2j)h\). Thus every term has class \(5\sigma+\eta\) for \(\eta=14h\). Intersecting with the zero section leaves \(b_5=0\) and has class
+\begin{equation}
+ [C_{\rm sp}]=5\sigma+\eta,\qquad
+ \sigma\cap C_{\rm sp}\simeq C_{10},\qquad
+ \delta=\eta-5c=4h .
+ \label{eq:XA11-spectral-class}
+\end{equation}
+
+Fix a smooth \(b_5\) as in \eqref{eq:XA11-quartic} and choose the remaining coefficients generally in the indicated systems. Along \(\sigma\) the derivative of the defining equation in a base direction transverse to \(b_5=0\) is nonzero. Away from \(\sigma\), the variable \(b_0U^5\) has a nonzero value available at each point, because \(U\ne0\) and the base linear system is base point free. Bertini for this family therefore gives smoothness there for general choices. To exclude a whole fiber, choose \(b_4\) to meet \(b_5\) at finitely many points and choose \(b_0\) to avoid all of them. There is then no point at which every coefficient vanishes. The relative Cartier divisor has length five in each fiber, counting roots with multiplicity, and the projection \(p_{\rm sp}:C_{\rm sp}\to S\) is proper and quasi-finite, hence finite. Flatness can be checked from the relative divisor sequence: the defining equation stays a nonzero divisor in each \(\mathbb P^1\) fiber. Equivalently, after a local change of fiber coordinates putting infinity away from the five roots at a base point, the equation in the finite chart is monic of degree five over a base neighborhood. Its quotient is free of rank five. This proves finite flatness for the chosen family, without requiring five distinct sheets everywhere. It does not assert smoothness or flatness for the separate split-five or Yukawa tuning.
+
+\begin{figure}[htbp]
+ \centering\input{chapter-XIV.11/figures/spectral.tex}
+ \caption{The local spectral surface in the compactified canonical bundle. Over a general point there are five points counted by the finite map; the marked zero-section slice lies over \(C_{10}\). The same slice restricts the tautological section class to \(K_S|_{C_{10}}\).}
+ \label{fig:XA11-spectral}
+\end{figure}
+
+We can now use the canonical divisor formula for the finite map. Adjunction gives \(K_{C_{\rm sp}}=(3\sigma+\eta-2c)|_{C_{\rm sp}}\). Subtract \(p_{\rm sp}^*K_S\) to obtain the ramification class:
+\begin{equation}
+ R_{\rm sp}=(3\sigma+\eta-c)|_{C_{\rm sp}},\qquad
+ (p_{\rm sp})_*\sigma=\delta,\qquad
+ (p_{\rm sp})_*p_{\rm sp}^*a=5a .
+ \label{eq:XA11-ramification}
+\end{equation}
+The second identity is the actual zero-section intersection \eqref{eq:XA11-spectral-class}; the third follows from degree five.
+
+For a line \(N_{\rm sp}\), the degree-one part of Grothendieck--Riemann--Roch gives
+\begin{equation}
+ c_1\bigl((p_{\rm sp})_*N_{\rm sp}\bigr)
+  =(p_{\rm sp})_*\bigl(c_1(N_{\rm sp})-R_{\rm sp}/2\bigr).
+ \label{eq:XA11-spectral-GRR}
+\end{equation}
+In fact the degree-one Todd correction on the source minus the pullback of the target correction is \((-K_{C_{\rm sp}}+p_{\rm sp}^*K_S)/2=-R_{\rm sp}/2\). A traceless increment is therefore
+\begin{equation}
+ \gamma=\tfrac12(5\sigma-\delta),\qquad
+ (p_{\rm sp})_*\gamma=\tfrac12(5\delta-5\delta)=0 .
+ \label{eq:XA11-gamma}
+\end{equation}
+This line computation is sensitive to the order of the two operations. For example the structure sheaf of the cover has determinant class
+\begin{equation}
+ c_1\bigl((p_{\rm sp})_*\mathcal O_{C_{\rm sp}}\bigr)
+   =-\tfrac12(3\delta+5(\eta-c))=-36h .
+ \label{eq:XA11-structure-det}
+\end{equation}
+A direct degree check comes from pushing the relative divisor sequence. Let \(q:\mathcal P\to S\) and \(Q=5\sigma+\eta\). Then \(q_*\mathcal O_{\mathcal P}(-Q)=0\) by fiber degree and \(R^1 q_*\mathcal O_{\mathcal P}=0\). Relative duality gives
+\begin{equation}
+ \bigl(R^1q_*\mathcal O_{\mathcal P}(-Q)\bigr)^\vee
+   =q_*\mathcal O_{\mathcal P}(3\sigma+\eta-c).
+ \label{eq:XA11-det-relative}
+\end{equation}
+The four monomials of fiber degree three split the latter push into lines of classes \(\eta-c-jc\) for \(j=0,1,2,3\): \(U^{3-j}V_{\rm sp}^j\) has class \(3\sigma+jc\), so its coefficient accounts for the remainder. Their sum is \(4(\eta-c)-6c=36h\). The divisor sequence adjoins one trivial summand in the determinant computation, so the dual has determinant class \(-36h\), agreeing with \eqref{eq:XA11-structure-det}. This nonzero determinant is why one cannot impose tracelessness by simply taking \(c_1(N_{\rm sp})=0\).
+
+The half-shift and \(\gamma\) need not each be integral; their sum in this example is integral:
+\begin{equation}
+ \tfrac12R_{\rm sp}+\gamma
+   =4\sigma+\tfrac12(\eta-c-\delta)=4\sigma+4h,\qquad
+ N_{\rm sp}=\mathcal O_{C_{\rm sp}}(4\sigma+4h).
+ \label{eq:XA11-spectral-line}
+\end{equation}
+The cover line realizes a half-ramification condition on a surface. This operation is different from the fourfold characteristic shift in \eqref{eq:XA11-shift}. Taking just \(\gamma=0\) in this construction would leave the half-integral coefficient \(3/2\) on \(\sigma\) in the inherited expression and would miss the chosen trace-free contribution on the ten curve.
+
+For the numerical square, integration over \(C_{\rm sp}\) inserts \(5\sigma+\eta\) into the projective bundle. Use \(\sigma^2=-c\sigma\) and push \(\sigma\) to one on \(S\). This yields
+\begin{align}
+ \int_{C_{\rm sp}}\sigma^2&=-\int_S c\delta,\qquad
+ \int_{C_{\rm sp}}\sigma\delta=\int_S\delta^2,\qquad
+ \int_{C_{\rm sp}}\delta^2=5\int_S\delta^2,\\
+ \int_{C_{\rm sp}}\gamma^2
+   &=\tfrac14\int_S(-25c\delta-5\delta^2)
+     =-\tfrac54\int_S\eta\delta=-140 .
+ \label{eq:XA11-spectral-square}
+\end{align}
+There is also a line comparison, stronger on this slice than comparing two numbers. On \(\sigma\cap C_{\rm sp}\), the restriction of \(\sigma\) is \(-c\). Thus \(N_{\rm sp}\) restricts to \(-8h+4h=-4h\), \(R_{\rm sp}/2\) to \((-6h+12h)/2=3h\), and \(\gamma\) to \(-7h\):
+\begin{equation}
+ \bigl(N_{\rm sp}|_{C_{10}},\ \tfrac12R_{\rm sp}|_{C_{10}},
+             \ \gamma|_{C_{10}}\bigr)
+ \ \leftrightarrow\
+ \bigl(\mathcal O_C(-4,-4),\ \mathcal O_C(3,3),\
+                         \mathcal O_C(-7,-7)\bigr).
+ \label{eq:XA11-spectral-restrict}
+\end{equation}
+The last representative matches \eqref{eq:XA11-Chow-push}. Tensoring it with \(L|_C\) for the shared weight matches the representative of \(G_*+K\), and twisting once by \(\Theta\) then gives \eqref{eq:XA11-shared-line}. The coincidence of this slice and the opposite numerical squares of \(G_*\) and \(\gamma\) do not give a correspondence of cycles between the compact fourfold and the spectral cover. In particular there is no comparison yet of the restrictions at the other weights or of the gluing in the full Higgs system.
+
+There is one more local extension test. In an \(S(U(5)\times U(1))\) compensation construction a proposed determinant increment of \(\pm f\) needs a line increment on the five sheets with trace \(\pm f\), with the sign depending on the chosen compensating direction. For finite flat \(p_{\rm sp}\), the norm of a line is \(\det(p_*\mathcal L)\otimes\det(p_*\mathcal O)^{-1}\). Its first Chern class is the push of \(c_1(\mathcal L)\); the ramification terms cancel because the two bundles have rank one on the same cover. Restrict now to increments inherited from \(\mathcal P\), with divisor \(a\sigma+b u+d v\). The norm map in coordinates is
+\begin{equation}
+ \begin{pmatrix}m\\n\end{pmatrix}
+ =\begin{pmatrix}4&5&0\\4&0&5\end{pmatrix}
+   \begin{pmatrix}a\\b\\d\end{pmatrix}
+ =\begin{pmatrix}4a+5b\\4a+5d\end{pmatrix}.
+ \label{eq:XA11-norm}
+\end{equation}
+Every output satisfies \(m\equiv n\pmod5\). Conversely, if this congruence holds, take \(a\equiv4m\pmod5\) and solve \(b=(m-4a)/5,\ d=(n-4a)/5\) in integers. Since \(\operatorname{Pic}(S)=\mathbb Z^2\), this is the exact image in the Picard group:
+\begin{equation}
+ \operatorname{im}\operatorname{Nm}_{\rm inh}
+   =\{(m,n)\in\mathbb Z^2:m-n\equiv0\pmod5\}.
+ \label{eq:XA11-norm-image}
+\end{equation}
+Both \(f=(1,-1)\) and \(-f\) miss it; their differences are \(\pm2\). But the pullback of \(L\) gives norm \(5f\). The half-ramification of the fixed cover cannot change this congruence for an increment. The exclusion concerns inherited lines only, and does not determine all Picard classes on the cover or all possible refined data. It is a different calculation from the cup-square obstruction in \eqref{eq:XA11-comp-square}.
+
+The congruence measures one direction in the target lattice. The image contains \((1,1)\), for example as \(4(4,4)-3(5,5)\), and contains \((5,0)\). These two classes generate all pairs with difference divisible by five. Hence the quotient is cyclic of order five, detected by the difference of the ruling degrees. For the subgroup generated by \(f\) itself,
+\begin{equation}
+ kf\in\operatorname{im}\operatorname{Nm}_{\rm inh}
+   \quad\Longleftrightarrow\quad 2k\equiv0\pmod5
+   \quad\Longleftrightarrow\quad 5\mid k.
+ \label{eq:XA11-norm-subgroup}
+\end{equation}
+This is an obstruction even if one allows all three inherited generators of the cover Picard sublattice and any integral combination of them. It would be weaker to test only pullbacks from \(S\), whose norm has each coordinate divisible by five. For instance the inherited section class has norm \((4,4)\), allowed by the exact image but not by the pullback-only test. That distinction parallels the compact need to specify precisely which compensation space is being tested.
+
+One can also see why a change in the local trace does not automatically give a compatible compact increment. In the inherited local group the diagonal direction can be adjusted with the section generator and the two base generators. To obtain \(f\) would require
+\begin{equation}
+ 4a+5b=1,\qquad 4a+5d=-1,\qquad 5(b-d)=2 .
+ \label{eq:XA11-inconsistent-norm}
+\end{equation}
+The last equation fails over integral line classes even though the first two admit rational solutions. Conversely the compact argument permits a \emph{rational} compensating coefficient but tests the resulting fourfold class against the integral lattice. A rational solution of the local equations would still lack a line bundle; a local integral solution for a different determinant would still lack a compact cycle construction. The two obstructions concern different maps and cannot be combined to enlarge either exclusion.
+
+The compact ruling cycles here realize the geometrical operation of fibering exceptional curves over a curve difference. Other realizations use different compact geometries: a weak-coupling quadric or a surface with an additional \(U(1)\), or a stable-degeneration setting with a projected cylinder and compensating line. Those settings do not furnish a cylinder map for the \(\mathbb P^3\) model. The common slice in \eqref{eq:XA11-spectral-restrict} identifies exactly what the two descriptions agree on here.
+
+We have an integral Cartan cycle, a shifted-integral cohomology sum, and vanishing inherited axion gaugings. At \(k=1\) its D3 budget is positive, but it fails the finite-resolution Kähler test in the indicated span and has charged pairs in the local zero-Higgs bulk calculation. The root-sized choice avoids those local pairs and fails in the two tested compensation spaces. A compact differential gauge background, a compatible Higgs and matter sheaf including their gluing, and a stable F-theory limit are still needed before a physical compact spectrum or physical couplings can be extracted. Neither a complete Standard Model supersymmetric spectrum nor an isolated four-dimensional theory follows.
+
+Finally, the classical base cone has \(J_B=tH\) with \(t>0\). In the leading volume dictionary at fixed microscopic couplings the gauge kinetic term measures \(\operatorname{Vol}(S)\) and the gravitational term measures \(\operatorname{Vol}(B)\). The two powers of the same parameter give
+\begin{equation}
+ \operatorname{Vol}(S)=\tfrac12(2H)(tH)^2=t^2,\qquad
+ \operatorname{Vol}(B)=\tfrac16(tH)^3=t^3/6
+ \label{eq:XA11-volume}
+\end{equation}
+with integration understood. Sending the bulk volume to infinity at fixed surface volume is impossible on this ray. A different compact embedding or a noncompact model would need its own kinetic and boundary analysis. The absence of this particular volume limit does not exclude every other decoupling mechanism.
+
+\section{Exercises}
+\label{sec:XA11-exercises}
+
+\begin{enumerate}
+\item \textbf{Change the polarization and the root size.}
+\label{ex:XA11-bulk}
+Take \(J_S=2u+5v\). Give the color and weak slopes of the bundle in \eqref{eq:XA11-E}. Compute the charged bulk dimensions for the two signs of root size three. Explain why the cohomology calculation does not certify the split zero-Higgs solution at this polarization.
+\item \textbf{Change the ruling class.}
+\label{ex:XA11-ruling}
+Use \(a=2u-v\) instead of \(f\), with the same \(T\). Find the two ruling periods in the order \(u,v\), the hyperplane period, the four Cartan pushes as multiples of \(a\), and the cycle square. Explain which of the inherited gauging and local root tests detect the change.
+\item \textbf{Change the bundle relation.}
+\label{ex:XA11-normal}
+For a formal test replace only the relation on \(W_0\) by \((B-10h)(B-4h)=0\). Keep the unreduced Newton and witness polynomials in \eqref{eq:XA11-c2} and \eqref{eq:XA11-alpha} and \(p_*B=-1\). Compute the three push coefficients of \(h\) and the fiber row. Explain why this test cannot establish the existence of another phase-I geometry.
+\item \textbf{Change the ten curve.}
+\label{ex:XA11-cech}
+In \eqref{eq:XA11-quartic} set \(\epsilon=2\). Check smoothness by the same boundary and torus argument. For the \(\Theta\) baseline, compute the \(H^1\) map ranks and \(h^0,h^1\) at \(q=-4,1,6\). For the parity blocks of \eqref{eq:XA11-rank-block}, multiply the two terms linear in \(z\) by the new \(\epsilon\) before solving.
+\item \textbf{Transport the graph matching.}
+\label{ex:XA11-gluing}
+Replace \(2\) by \(3\) in the graph \(y-2x^2\) and in the corresponding two coefficients of \(R\). Keep the triplet baseline \((2,-1)\) and compare the two relative twists \(+3f,-3f\). Give both branch degrees, the factor on the second branch in the infinity condition, the node-map rank, and the glued pair for each twist. Explain why knowing only the two branch degrees would not specify the evaluation map.
+\item \textbf{Test both compensation spaces.}
+\label{ex:XA11-compensation}
+For \(k=4\), compute the formal D3 budget and the area of \(\gamma_{\rm wall}\) after imposing the Cartan equations. For \(\rho=3/14\) and \(1/5\) give the \(V\)-period of the proposed integral increment and say whether that period alone excludes it. For the local inherited norm, test \((7,2)\) and \((3,-3)\), and give an integral preimage for the attainable target with \(0\le a<5\). Explain why either restricted obstruction leaves possible flux or line classes outside the tested space.
+\end{enumerate}
+
+Use \path{benchmark/tasks.json} to find the question IDs and \path{benchmark/PROTOCOL.md} for submission. Include the specified numerical results. The written smoothness, geometry, and physics explanations are human assessed.
+
+\section*{Status and sources}
+\label{sec:XA11-status}
+
+\noindent\textcolor{RoyalBlue}{\textbf{\S1. Geometry and inputs.}}
+The Segre and Tate class data are \ec{MATH}; see Chapters~2--4 and \textcite{XA11-HLS}, arXiv:1304.1678v2, PDF pp.~15--17, \S3, and pp.~36--37, Appendix A through (A.9). Their \(b_1\) is our \(b_5\). The calculation uses the Weierstrass convention $\Delta_{\rm book}=4f^3+27g^2$, the phase and electric sign of Chapter~2, the smooth projective crepant member and shifted class of Chapter~3, and the shared surface of Chapter~4. Whole-fourfold regularity at each coefficient choice is not claimed. The imported classical holomorphic Yukawa scope is \ec{GEO-E}, under the local twisted seven-brane premises of Chapter~5; it is not evaluated on the lines in this chapter.
+
+\medskip\noindent\textcolor{RoyalBlue}{\textbf{\S2. Hypercharge and bulk lines.}}
+The matrix weights, conditional group centralizer, slope and line integrality are \ec{MATH}. The bulk multiplet assignment is \ec{GEO-E} under the local twisted, zero-Higgs assumptions, with the cohomology calculated explicitly. See \textcite{XA11-BHV}, arXiv:0802.3391v2, PDF pp.~33--34, (3.46)--(3.49), and \textcite{XA11-DW}, arXiv:0808.2223v2, PDF pp.~9--16, (2.7)--(2.22), (3.2), for the primitive root-size and compact quantization distinction.
+
+\medskip\noindent\textcolor{RoyalBlue}{\textbf{\S3. Pushforward and inherited moments.}}
+The ambient push, integral cycles, slice intersection and ambient orthogonality are \ec{MATH}. The specified classical mass mechanism is \ec{GEO-E} in the ordinary reduction with a positive dynamical axion metric. See \textcite{XA11-DW}, PDF pp.~9--10, (2.7)--(2.12), and \textcite{XA11-BCV}, arXiv:1402.4096v1, PDF pp.~9--13 and 16--18, (33)--(51), (65)--(76). The latter examples are a distinct weak-coupling quadric and a different \(SU(5)\times U(1)\) construction; the geometric sign here uses the electric sign of Chapter~2 directly. The equivariance calculation concerns the named ambient products only.
+
+\medskip\noindent\textcolor{RoyalBlue}{\textbf{\S4. Line restriction and cohomology.}}
+The common stratum, relative Chow push, line and smooth and nodal curve calculations are \ec{MATH}. See \textcite{XA11-HLS}, \S3 and Appendix A, for the phase-I fiber data. The smooth physical interpretation is conditional \ec{GEO-E}; see \textcite{XA11-BMW}, arXiv:1706.04616v1, PDF pp.~12--13, (2.19)--(2.25), and \textcite{XA11-BHV}, PDF p.~71, (4.98)--(4.103). The computed shared line is an explicit rational Chow representative. No assertion of a unique flat or differential lift, a full nodal defect sheaf, or a compact multiplet count is needed for the cohomology calculations.
+
+\medskip\noindent\textcolor{RoyalBlue}{\textbf{\S5. Shift, budget and wall.}}
+The shifted lattice, charge arithmetic, finite Kähler obstruction and rational one-direction test are \ec{MATH} with the integral witness and intersections of Chapter~3. The leading D3 relation is the conditional compact charge law of Chapter~3. The effective wall row and the shared row describe distinct components. The numerical test is not a finite-radius or limiting vacuum criterion.
+
+\medskip\noindent\textcolor{RoyalBlue}{\textbf{\S6. Local cover and comparison.}}
+The finite-flat family, ramification line, matching slice, inherited norm and volume-ray calculations are \ec{MATH}. See \textcite{XA11-MSS}, arXiv:0906.4672v2, PDF pp.~13, 18--21, (2.21)--(2.24), (2.37)--(2.48), (2.56)--(2.61); our \(C_{\rm sp}\) is their spectral surface, while \(C_{10}\) denotes the base curve. For the sign choice of the compensating determinant in a separate compact geometry, see \textcite{XA11-DW}, PDF p.~65, (A.10)--(A.12). No compact spectral lift or refined background is constructed here. The two compensation exclusions have different, explicitly restricted domains.
+
+\printbibliography[heading=subbibliography]

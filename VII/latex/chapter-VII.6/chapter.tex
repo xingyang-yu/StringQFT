@@ -1,0 +1,1038 @@
+
+\chapter{Volume minimization and \texorpdfstring{$a$}{a}-maximization}
+\label{ch:VI6-amax}
+
+\section{Two extremization problems and one number}
+\label{sec:VI6-intro}
+
+Chapters~1--5 built the construction. A stack of D3-branes was placed at the tip of a toric
+Calabi--Yau threefold, the quiver and its superpotential were read from the dimer
+(Chapters~2 and~3), the brane tiling was given its physical origin as a configuration of
+NS5 and D5 branes (Chapter~4), and the perfect-matching, moduli-space, and Hilbert-series
+machinery was assembled (Chapter~5). At the end of all that the theory has a name, a quiver,
+a superpotential, a moduli space, and a global symmetry, but it does not yet have a single
+number that a physicist would call dynamical. This chapter computes the first one: the
+conformal central charge $a$ of the infrared superconformal field theory, the quantity that
+counts its degrees of freedom and that decreases along unitary four-dimensional
+renormalization-group flows between conformal fixed points.
+
+The central charge is worth this chapter for two reasons. It is the cleanest invariant the
+construction can compute on its own, without leaving the world of toric data and 't~Hooft
+anomalies, and it is the place where the gauge theory and the dual geometry meet most
+sharply. On the gauge side, $a$ is fixed by a field-theory extremization principle: $a$-maximization, due
+to Intriligator and Wecht. Among all the candidate R-symmetries consistent with the anomalies,
+the true superconformal one \emph{locally maximizes} a certain cubic in the R-charges. On the geometry
+side, the same number is fixed by a dual extremization: volume minimization, due to Martelli,
+Sparks, and Yau. The Sasaki--Einstein metric on the link is the one whose Reeb vector
+\emph{minimizes} a volume functional, and $a$ is inversely proportional to that minimal volume. Butti and Zaffaroni
+related the two problems after extremizing the baryonic mixing directions,
+for the toric charge and multiplicity prescription used here. The conclusion is the slogan of the volume: \emph{the geometry computes the
+central charge}.
+
+\begin{keybox}{Take-home message of this chapter}
+For regular-brane toric quivers with an interacting fixed point and no omitted accidental
+symmetries, the leading large-$N$ central charge is compared on the gauge and geometry sides. Gauge side: maximize the
+trial $a$-function locally, $a(R)=\tfrac{3}{32}(3\operatorname{Tr}R^3-\operatorname{Tr}R)$ over the
+R-symmetries the anomalies allow ($a$-maximization). Geometry side: minimize the
+Martelli--Sparks--Yau volume function $Z(b)$ over the Reeb vector $b$, and read
+$a=\pi^3N^2/(4\operatorname{Vol}(Y))$. The toric dictionary relates the two extrema after baryonic extremization.
+We compute both sides for the conifold and $dP_0$; for $Y^{2,1}$ we compute the
+geometry and import the gauge-side result.
+\end{keybox}
+
+A word on what this chapter does and does not establish, because the boundary is sharp and is
+part of the design of the volume. It \emph{states} the Intriligator--Wecht principle (that the
+superconformal R is the one maximizing $a$) and the Martelli--Sparks--Yau principle (that the
+Sasaki--Einstein Reeb vector minimizes the volume), and it \emph{works} the resulting
+finite-dimensional extremization on toric examples. It does \emph{not} prove either principle. The
+field-theory derivation that $a$ is the maximized quantity, the $a$-theorem, and the
+unitarity-bound subtleties belong to the superconformal-dynamics material of Part~III. The
+existence of the Sasaki--Einstein metric realizing the minimizing Reeb vector belongs to the
+geometry of Part~I. What is load-bearing here is the calculation, not a proof of the theorems,
+and the worked toric matches are the evidence. Anything beyond the leading central charge is
+Part~III: the Kaluza--Klein spectrum, the subleading corrections in $N$, and the
+operator-by-operator holographic dictionary.
+
+The plan is to build each side as a self-contained calculation and then collide them. First we
+assign trial R-charges from the dimer data and impose the two linear constraints they must satisfy
+(\S\ref{sec:VI6-trialR}). We state the $a$-maximization principle and write the cubic that is
+extremized (\S\ref{sec:VI6-amax}). We give the Butti--Zaffaroni toric parametrization, which turns
+the constrained maximization into a clean problem on the corners of the toric diagram
+(\S\ref{sec:VI6-bz}). We write the Martelli--Sparks--Yau volume function from the toric legs and
+state volume minimization (\S\ref{sec:VI6-zmin}). We identify the two extremizations as one and
+record $a\propto1/\operatorname{Vol}(Y)$ (\S\ref{sec:VI6-match}). Then we run all of it on three
+examples: the conifold (\S\ref{sec:VI6-conifold}), $dP_0=\mathbb{C}^3/\mathbb{Z}_3$
+(\S\ref{sec:VI6-dp0}), and the irrational $Y^{2,1}$ (\S\ref{sec:VI6-ypq}); the chapter closes with
+what was and was not done (\S\ref{sec:VI6-gap}). The conifold completes the preview left open in
+Chapter~1. $dP_0$ makes the Volume~VI orbifold-inheritance relation geometric. And $Y^{2,1}$ is the
+historic test: the central charge is an irrational number, and the geometry reproduces it exactly.
+
+\section{Trial R-charges from the dimer data}
+\label{sec:VI6-trialR}
+
+Everything begins with the superconformal R-symmetry. In a four-dimensional
+$\mathcal{N}{=}1$ superconformal theory the R-symmetry sits inside the superconformal algebra,
+and it fixes the dimensions of all chiral primaries through $\Delta=\tfrac32 R$ and the central
+charges through its 't~Hooft anomalies. The construction does not hand us the superconformal R
+directly; it hands us a whole family of \emph{candidate} R-symmetries, and the work of the
+chapter is to select the right one. This section sets up the family.
+
+A trial R-symmetry assigns an R-charge $R_a$ to each chiral field $X_a$ of the quiver (the
+gauginos always carry $R=1$, fixed by supersymmetry). Not every assignment is admissible. Two
+linear conditions cut the candidates down to the physically allowed ones.
+
+\medskip\noindent\textbf{The superpotential constraint.}\enspace
+The superpotential is an integral over half of superspace, $\int\!\mathrm{d}^2\theta\,W$, and
+$\mathrm{d}^2\theta$ carries R-charge $-2$, so $W$ must carry R-charge $+2$ for the term to be
+R-invariant. Since $W$ is a sum of gauge-invariant traces, this is a condition on each term: if
+a monomial of $W$ is the product of fields $X_{a_1}\cdots X_{a_k}$, then
+\begin{equation}
+\label{eq:VI6-Wconstraint}
+R(W\text{-term})=\sum_{a\in\text{term}}R_a=2.
+\end{equation}
+For the conifold quartic $\operatorname{Tr}(A_iB_kA_jB_l)$ this reads $2R(A)+2R(B)=2$; for the
+$dP_0$ cubic $\operatorname{Tr}(XYZ)$ it reads $R(X)+R(Y)+R(Z)=2$. The constraint is the same
+linear equation that marginality of $W$ imposed in Chapter~1.
+
+\medskip\noindent\textbf{The anomaly-free node constraint.}\enspace
+A trial R-symmetry must also be free of the mixed R--gauge anomaly at every gauge node, or it
+cannot be a symmetry of the quantum theory. The mixed $U(1)_R\,SU(N_i)^2$ anomaly at node $i$ is
+the sum over the fermions charged under that node of their R-charge times their Dynkin index.
+The gaugino is in the adjoint with R-charge $1$ and index $N_i$; a bifundamental fermion is in
+the fundamental with index $\tfrac12$, R-charge $R_a-1$, and the partner from the far node
+supplies the multiplicity. For $N$ regular branes, with all interacting nonabelian ranks equal to $N$,
+this is proportional to the Novikov--Shifman--Vainshtein--Zakharov (NSVZ) numerator
+at a conformal point, using $\gamma_a=3R_a-2$, and demanding it vanish gives the clean
+condition
+\begin{equation}
+\label{eq:VI6-nodeconstraint}
+2+\sum_{a\ \text{bifund.\ at node }i}\bigl(R_a-1\bigr)=0,
+\end{equation}
+the $2$ being twice the gaugino contribution and the sum running over the bifundamentals incident
+to node $i$, each once at the endpoint it touches. The weights are index-weighted. A bifundamental
+enters with weight one. An adjoint chiral would enter with weight \emph{two}, because its Dynkin
+index $T(\mathrm{adj})=N$ is twice the $T(\mathrm{fund})\,N=\tfrac12 N$ that a bifundamental supplies
+(the fundamental index $\tfrac12$ times the far-node multiplicity $N$). So the general node
+condition reads
+\begin{equation}
+\label{eq:VI6-nodeadj}
+2+\sum_{a\ \text{bifund.}}\bigl(R_a-1\bigr)+2\sum_{\phi\ \text{adj.}}\bigl(R_\phi-1\bigr)=0.
+\end{equation}
+For the adjoint-only $\mathbb{C}^3$ (the $\mathcal{N}{=}4$ node, three adjoints at $R=\tfrac23$) this
+reads $2+2\cdot3\bigl(\tfrac23-1\bigr)=0$, the adjoint weight $2$ load-bearing. The toric quivers
+worked below carry only bifundamentals, so \eqref{eq:VI6-nodeconstraint} is the operative form: for a
+node with $n_i$ incident bifundamentals all of the same R-charge $R$ it collapses to the single
+linear equation $2+n_i(R-1)=0$, i.e. $R=1-2/n_i$.
+
+Work the two fixtures. The conifold node carries four incident bifundamentals
+($A_1,A_2,B_1,B_2$, two arrows in and two out), so $n_i=4$ and the node condition is
+\begin{equation}
+\label{eq:VI6-coninode}
+2+4(R-1)=0\ \Longrightarrow\ R=\tfrac12,
+\end{equation}
+while the superpotential is the quartic $\operatorname{Tr}(A_iB_kA_jB_l)$, four fields per term,
+so \eqref{eq:VI6-Wconstraint} reads $4R=2$ and gives the same $R=\tfrac12$. At a $dP_0$ node there are
+six incident arrows in total, three incoming (from one neighbour) and three outgoing (to the other),
+so $n_i=6$ ($N_f=3N$) and
+\begin{equation}
+\label{eq:VI6-dp0node}
+2+6(R-1)=0\ \Longrightarrow\ R=\tfrac23,
+\end{equation}
+while the superpotential is the cubic $\operatorname{Tr}(XYZ)$, three fields per term, so
+\eqref{eq:VI6-Wconstraint} reads $3R=2$ and again gives $R=\tfrac23$. In both cases the two linear
+conditions agree. This verifies the mixed R--gauge constraints on these symmetric assignments; cancellation
+of a pure gauge anomaly is a separate condition on the quiver representations. A general
+toric quiver need not admit one common R-charge solving both sets of equations.
+
+\medskip\noindent\textbf{What the constraints leave.}\enspace
+The two conditions \eqref{eq:VI6-Wconstraint} and \eqref{eq:VI6-nodeconstraint} are linear, so
+they leave an affine space of trial R-charges. The dimension of that space is the number of
+non-anomalous abelian flavor symmetries the R-charge can mix with. For a toric quiver this count
+is read off the toric diagram. For the isolated toric cones considered here, the maximal abelian subgroup of the
+continuous non-R global symmetry of the interacting theory has rank $d-1$ and is
+\begin{equation}
+\label{eq:VI6-flavor}
+U(1)^{d-1}\quad\bigl(d=\#\{\text{external legs / corner perfect matchings of the toric diagram}\}\bigr),
+\end{equation}
+The count is $(d-3)+2$: $d-3$ baryonic directions and two mesonic flavor
+Cartan directions. Enhanced nonabelian flavor groups can be present. This count is
+not obtained by removing a diagonal gauge $U(1)$ from $d$ gauge nodes. The brane
+construction supplies $\prod_i U(N)$; its decoupled or massive abelian gauge factors
+are distinguished here from global baryonic symmetries of the interacting sector.
+A trial R-symmetry is the superconformal R plus an arbitrary mixture with these $U(1)^{d-1}$,
+so after imposing $R(W)=2$ the trial space is $(d-1)$-dimensional. For the conifold $d=4$,
+leaving three parameters; for $dP_0$ a triangle has $d=3$, leaving two. The superconformal R is
+one point in this space, and the next two sections say which point.
+
+This is the seam with Chapter~5. The perfect matchings, the external legs / corners, and the
+non-anomalous global symmetry data are exactly what the moduli-space machine of Chapter~5
+produced. There the symmetries graded the Hilbert series as a \emph{counting} device; here the
+same data parametrizes the trial R, and $a$-maximization fixes the one R-charge that is the
+\emph{superconformal} grading. The chapter does not recompute the matchings or the Hilbert
+series; it uses their global-symmetry output.
+
+\section{The principle: \texorpdfstring{$a$}{a}-maximization}
+\label{sec:VI6-amax}
+
+Among the $(d-1)$-parameter family of admissible trial R-symmetries, which one is the
+superconformal R of the infrared fixed point? The answer is the Intriligator--Wecht principle.
+
+\medskip\noindent\textbf{The trial central charge.}\enspace
+To each trial R-symmetry assign the cubic 't~Hooft-anomaly combination
+\begin{equation}
+\label{eq:VI6-afunction}
+a(R)=\frac{3}{32}\bigl(3\operatorname{Tr}R^3-\operatorname{Tr}R\bigr),
+\end{equation}
+where the traces run over the Weyl fermions of the theory: each gaugino contributes with
+$R=1$, and the fermion in a chiral field of scalar R-charge $R_a$ contributes with
+$R=R_a-1$. At the superconformal point $a(R)$ is the genuine conformal central charge, one of
+the two Weyl-anomaly coefficients of the stress tensor (the combination
+$3\operatorname{Tr}R^3-\operatorname{Tr}R$ is the one that computes $a$; a different combination
+computes the second coefficient $c$). Off the superconformal point, evaluated on a wrong trial
+R, $a(R)$ is just a number built from anomalies, and that is what makes it useful as an
+objective function.
+
+\medskip\noindent\textbf{The principle.}\enspace
+Assuming the full set of infrared abelian flavor currents is included, the exact
+superconformal R-symmetry is a local maximum of $a(R)$ on the non-anomalous trial space:
+\begin{equation}
+\label{eq:VI6-principle}
+R_{\text{superconformal}}=\operatorname*{arg\,local\,max}_{R\ \text{non-anomalous}}\,a(R),\qquad
+\frac{\partial a}{\partial R}\Big|_{R_\ast}=0,\quad
+\frac{\partial^2 a}{\partial R^2}\Big|_{R_\ast}<0.
+\end{equation}
+The extremum is a local maximum: the second variation is negative definite on the constraint
+surface, which both selects the correct critical point when there are several and is the
+consequence of positivity of flavor-current two-point functions in a unitary SCFT. This is the precise content the chapter
+\emph{states}. The proof that the maximizing combination is the superconformal R, and the
+separate $a$-theorem (that $a$ decreases between fixed points along unitary flows), are field-theory results derived in
+Part~III; here \eqref{eq:VI6-principle} is the input, justified there and tested by the matches
+below.
+
+\medskip\noindent\textbf{Why a maximum, concretely.}\enspace
+To see that $a(R)$ has the right shape, write it as a function of the trial R-charges. Using
+$R=R_a-1$ for the chiral fermions, the chiral contribution to $a$ is
+$\tfrac{3}{32}\sum_a\bigl[3(R_a-1)^3-(R_a-1)\bigr]$, a sum of cubics, and the gauginos add a
+constant $\tfrac{3}{32}\cdot 2G$ for $G$ gauge nodes (each adjoint fermion at $R=1$ contributing
+$3\cdot1-1=2$). Thus, at leading order in $N$ and in units of $N^2$,
+\begin{equation}
+\label{eq:VI6-aexplicit}
+\frac{a(R)}{N^2}=\frac{3}{32}\Bigl[\,2G+\sum_{a}\bigl(3(R_a-1)^3-(R_a-1)\bigr)\Bigr].
+\end{equation}
+Restricted to the constraint surface it is a polynomial of degree at most three.
+Nondegeneracy must be checked at the proposed extremum; a generic cubic is not
+globally bounded above. To see the shape directly, take a theory with two field types of
+trial charges $R_1,R_2$ tied by one superpotential relation, say $R_1+R_2=1$ so $R_2=1-R_1$, and
+multiplicities $m_1,m_2$. Then $a/N^2$ is a cubic in the single free charge $R_1$, and its
+derivative,
+\begin{equation}
+\label{eq:VI6-acubic}
+\frac{\partial}{\partial R_1}\frac{a}{N^2}
+=\frac{3}{32}\Bigl[\,9\,m_1(R_1-1)^2-m_1-9\,m_2 R_1^2+m_2\Bigr]\Big|_{R_2=1-R_1}=0,
+\end{equation}
+has degree at most two. Its roots and the sign of its second derivative depend on
+$m_1,m_2$; the cubic sign alone does not establish a maximum. In the conifold,
+$R(A_i)=r$, $R(B_j)=1-r$ preserves $SU(2)_A\times SU(2)_B$ and obeys every
+superpotential and mixed node constraint. This leaves baryonic mixing unfixed.
+Substitution with $m_1=m_2=2$ gives
+\begin{equation}
+\label{eq:VI6-coni-constrained}
+\frac{a(r)}{N^2}=\frac{27}{16}r(1-r),\qquad
+r_\ast=\frac12,\qquad \frac{a(r_\ast)}{N^2}=\frac{27}{64},\qquad
+\frac{\mathrm{d}^2(a/N^2)}{\mathrm{d}r^2}=-\frac{27}{8}.
+\end{equation}
+This is an actual constrained maximum. If exchange symmetry is imposed first,
+$r=1/2$ is already fixed and its location cannot test the objective function.
+The value and curvature still discriminate the anomaly combination. Allowing all
+four individual charges with $R_4=2-R_1-R_2-R_3$ gives the Hessian
+$-\tfrac{27}{32}(I_3+\boldsymbol{1}\boldsymbol{1}^{T})$ at $R_a=1/2$,
+with eigenvalues $-27/8,-27/32,-27/32$. Thus the remaining flavor Cartan
+directions are also locally maximal. These algebraic checks use the specified
+fermion content; the identification with the superconformal current uses the
+Intriligator--Wecht result.
+
+\section{The toric parametrization}
+\label{sec:VI6-bz}
+
+The constrained maximization of \S\ref{sec:VI6-amax} can be run brute-force, solving
+\eqref{eq:VI6-Wconstraint}--\eqref{eq:VI6-nodeconstraint} for the free parameters and
+extremizing. For toric quivers there is a much cleaner parametrization, due to Butti and
+Zaffaroni, that organizes the trial R-charges by the corners of the toric diagram and makes the
+match to the geometry transparent. It is the gauge-side half of the dictionary that the next two
+sections complete.
+
+\medskip\noindent\textbf{One charge per external leg.}\enspace
+Assign a single trial parameter $a_i$ to each external leg / boundary perfect matching of the
+toric diagram, $i=1,\dots,d$ (in the primitive examples of this chapter, where every boundary
+lattice point is a polygon corner, these are the corners; non-corner boundary points, the
+$\mathbb{C}^2/\mathbb{Z}_n$ lines of Chapter~8, are absent here), subject to
+\begin{equation}
+\label{eq:VI6-cornercharges}
+a_i\ge 0,\qquad \sum_{i=1}^{d}a_i=2.
+\end{equation}
+The R-charge of a chiral field is then the sum of the $a_i$ over the legs the field
+``sweeps''. Concretely, each bifundamental of a toric quiver corresponds to a chain of
+consecutive external legs (the legs between the two zig-zag paths bounding the field), and
+\begin{equation}
+\label{eq:VI6-fieldR}
+R_a=\sum_{i\,\in\,\text{legs swept by }a}a_i,
+\end{equation}
+a sum of \emph{consecutive} external-leg charges. The assignment is geometric: the same zig-zag /
+$(p,q)$-leg data that Chapter~4 attached to the fields now distributes the corner charges among
+them.
+
+\medskip\noindent\textbf{Vertex and face constraints.}\enspace
+A boundary perfect matching covers every dimer vertex once. Thus the edges in each
+superpotential term receive every corner charge once, and $\sum_i a_i=2$ gives the
+vertex condition $\sum_{e\in\partial v}R_e=2$. A gauge group corresponds instead to a
+\emph{face}, whose mixed R anomaly requires
+$\sum_{e\in\partial f}R_e=n_f-2$, where $n_f$ counts its incident edges with multiplicity.
+The face edges do not generally partition the corners. For the conifold, four incident
+fields of charge $1/2$ sum to $2=4-2$; for $dP_0$, six fields of charge $2/3$ sum to
+$4=6-2$, with each of its three corner charges occurring twice. The Butti--Zaffaroni
+charge prescription is used here for a consistent physical toric phase whose face
+conditions hold; vertex coverage alone does not establish those conditions for an
+arbitrary tiling. Their Section~5.4 checks the face condition in examples and leaves
+its general proof open. Within this specified assignment the normalization
+$\sum_i a_i=2$ leaves $d$ nonnegative $a_i$, hence
+\begin{equation}
+\label{eq:VI6-dminus1}
+\#\{\text{free trial parameters}\}=d-1,
+\end{equation}
+the same count \eqref{eq:VI6-flavor} arrived at from the global symmetry. The $a$-maximization
+of \S\ref{sec:VI6-amax} becomes a maximization of $a$, now a function of the $a_i$, over the
+$(d-1)$-simplex \eqref{eq:VI6-cornercharges}: a clean, finite-dimensional problem posed entirely
+on the toric diagram.
+
+\medskip\noindent\textbf{The corner charges of the two fixtures.}\enspace
+Make the parametrization concrete on the symmetric examples, where the count and the constraint
+fix the corners outright. The conifold square has $d=4$ corners, so $\sum_{i=1}^{4}a_i=2$ leaves
+$d-1=3$ free parameters; the $SU(2)_A\times SU(2)_B$ symmetry together with $A\leftrightarrow B$ exchange
+equates all four, and the
+normalization gives
+\begin{equation}
+\label{eq:VI6-conicorners}
+a_1=a_2=a_3=a_4=\tfrac12,\qquad \sum_{i=1}^{4}a_i=4\cdot\tfrac12=2,
+\end{equation}
+with every bifundamental sweeping a single corner so that $R_a=a_i=\tfrac12$, recovering
+\eqref{eq:VI6-coninode}. The $dP_0$ triangle has $d=3$ corners, so $\sum_{i=1}^{3}a_i=2$ leaves
+$d-1=2$ free parameters; the $SU(3)$ flavor symmetry equates the three corner charges, and
+\begin{equation}
+\label{eq:VI6-dp0corners}
+a_1=a_2=a_3=\tfrac23,\qquad \sum_{i=1}^{3}a_i=3\cdot\tfrac23=2,
+\end{equation}
+each of $X,Y,Z$ sweeping a single corner so that $R_a=\tfrac23$, recovering
+\eqref{eq:VI6-dp0node}. In both cases the symmetry collapses the $(d-1)$-simplex to its center and
+no maximization is needed to locate the symmetric point. Equation~\eqref{eq:VI6-coni-constrained}
+retains a mixing direction to test the objective; the later $Y^{2,1}$ calculation
+keeps the two Reeb coordinates and gives an irrational extremum.
+
+\medskip\noindent\textbf{The shape of the answer.}\enspace
+Because the $a_i$ live on the corners of the polygon and the volume function of the next section
+also sums over those corners, the toric charge prescription allows the baryonic directions to be eliminated.
+The resulting two-variable function equals the inverse volume with its stated
+normalization. This identity is an additional result, not a consequence of both
+expressions being sums over corners. The next section
+builds the geometry side in the same language.
+
+\section{Volume minimization}
+\label{sec:VI6-zmin}
+
+Cross to the dual geometry. A stack of $N$ D3-branes at the tip of a toric Calabi--Yau cone
+$C(Y)$, when the link admits the required Sasaki--Einstein metric, has a near-horizon $AdS_5\times Y$ with $Y$ a five-dimensional Sasaki--Einstein space
+(Chapter~1 named this for the conifold, $Y=T^{1,1}$). The central charge of the dual theory is
+holographic and inversely proportional to the volume of $Y$,
+\begin{equation}
+\label{eq:VI6-avol}
+a=\frac{\pi^3 N^2}{4\operatorname{Vol}(Y)},
+\end{equation}
+at leading order in large $N$, with $\operatorname{Ric}(Y)=4g_Y$ and
+$\operatorname{Vol}(S^5)=\pi^3$, in the regime admitting the classical gravity description.
+This is the formula previewed in Chapter~1. To use it we need $\operatorname{Vol}(Y)$, and the
+remarkable fact, due to Martelli, Sparks, and Yau, is that the volume can be computed from the
+toric data alone, by a second extremization that needs no metric.
+
+\medskip\noindent\textbf{The Reeb vector and the volume function.}\enspace
+A Sasaki--Einstein structure on $Y$ determines a \emph{Reeb vector} $b$, a vector in the
+interior of the toric cone that picks out the contact / R-symmetry direction. For a toric
+threefold the cone is described by its toric diagram, a height-one lattice polygon: the
+$d$ corners are lifted to three-vectors
+\begin{equation}
+\label{eq:VI6-corners}
+v_a=(1,x_a,y_a),\qquad a=1,\dots,d,
+\end{equation}
+listed counterclockwise, and the Reeb vector is $b=(b_1,b_2,b_3)$ with its first component
+fixed,
+\begin{equation}
+\label{eq:VI6-b1}
+b_1=3,
+\end{equation}
+by normalizing the holomorphic three-form to have Reeb charge $3$. The
+height-one convention makes this the first component. Height one alone does not
+fix the scale of an arbitrary Reeb vector. The Martelli--Sparks--Yau
+volume function is the rational sum over the corners
+\begin{equation}
+\label{eq:VI6-Zfunction}
+Z(b)=\sum_{a=1}^{d}
+\frac{\langle v_{a-1},v_a,v_{a+1}\rangle}{\langle v_{a-1},v_a,b\rangle\,\langle v_a,v_{a+1},b\rangle},
+\end{equation}
+where $\langle\,\cdot\,,\cdot\,,\cdot\,\rangle$ is the $3\times3$ determinant and the corner
+labels are cyclic ($v_0=v_d$, $v_{d+1}=v_1$). The normalized volume of the trial Sasaki space is
+$\operatorname{Vol}(Y;b)=(\pi^3/3)\,Z(b)$. Each term is the contribution of one corner, built
+from the corner and its two neighbours; the denominator pairs the corner with the Reeb vector,
+which requires $\langle v_a,v_{a+1},b\rangle>0$ for every consecutive pair.
+Equivalently, $(b_2,b_3)/3$ lies strictly inside the polygon. The volume diverges
+at its boundary; an exterior point need not be a pole, but the rational
+continuation there is not a Sasaki volume. The relation $\operatorname{Vol}=(\pi^3/3)Z$
+is used only on the slice $b_1=3$.
+
+\medskip\noindent\textbf{The principle.}\enspace
+The volume-minimization principle is that the \emph{actual} Sasaki--Einstein metric is the one
+whose Reeb vector minimizes $Z$:
+\begin{equation}
+\label{eq:VI6-zminprinciple}
+b_\ast=\operatorname*{arg\,min}_{b\ \text{interior},\ b_1=3}\,Z(b),\qquad
+\operatorname{Vol}(Y)=\frac{\pi^3}{3}\,Z(b_\ast),\qquad
+a=\frac{3}{4}\frac{N^2}{Z(b_\ast)},
+\end{equation}
+the last equality combining \eqref{eq:VI6-avol} with $\operatorname{Vol}(Y)=(\pi^3/3)Z(b_\ast)$.
+The minimization is over the two free components $(b_2,b_3)$, $b_1$ being fixed; $Z$ is a convex
+function on the normalized interior Reeb slice, with a unique minimum for the
+strictly convex good toric cones in question. A minimum of this function by itself
+does not prove existence of a Sasaki--Einstein metric. As with $a$-maximization,
+the chapter \emph{states} this principle and \emph{uses} it. The derivation of the volume
+functional from the Sasaki--Einstein metric, the localization formula behind
+\eqref{eq:VI6-Zfunction}, and the existence of a metric realizing $b_\ast$ are the geometry of
+Part~I, routed there and cited, not constructed; the function \eqref{eq:VI6-Zfunction} needs
+only the leg data, so the chapter can minimize it without ever writing a metric.
+
+The structural relation of the gauge side is already visible: both \eqref{eq:VI6-aexplicit} and
+\eqref{eq:VI6-Zfunction} are rational/polynomial functions summed over the corners of the same
+polygon, one maximized, one minimized. The next section states the relation precisely.
+
+\section{The match: \texorpdfstring{$a$}{a}-maximization is volume minimization}
+\label{sec:VI6-match}
+
+The two extremizations become equivalent after eliminating baryonic mixing.
+The Butti--Zaffaroni algebraic identity assumes the stated toric assignment of
+field charges and multiplicities. Its physical application also assumes an
+interacting SCFT with no omitted accidental currents. These are distinct premises.
+
+\medskip\noindent\textbf{The dictionary.}\enspace
+Identify the gauge-side corner charges $a_i$ with the geometry-side Reeb data. The clean statement
+is that the corner R-charge of the $i$-th external leg is, at the Reeb vector, that leg's share of
+the volume function. Write the $i$-th summand of the volume function \eqref{eq:VI6-Zfunction} as
+\begin{equation}
+\label{eq:VI6-li}
+\ell_i(b)=\frac{\langle v_{i-1},v_i,v_{i+1}\rangle}{\langle v_{i-1},v_i,b\rangle\,\langle v_i,v_{i+1},b\rangle},
+\qquad Z(b)=\sum_{i=1}^{d}\ell_i(b),
+\end{equation}
+so that $Z$ is the sum of the corner contributions $\ell_i$. The Butti--Zaffaroni dictionary then
+assigns the corner charge
+\begin{equation}
+\label{eq:VI6-aiZ}
+a_i=\frac{2\,\ell_i(b)}{\sum_{j}\ell_j(b)}=\frac{2\,\ell_i(b)}{Z(b)},
+\end{equation}
+a \emph{ratio} of the volume-function summands, not a single determinant. The normalization
+$\sum_i a_i=2$ is then automatic. The point is that the gauge-side corner charges are built from the
+\emph{same} determinants $\langle v_{a-1},v_a,b\rangle$ as the geometry-side volume function. This is
+the Butti--Zaffaroni identification. The $d-1$ trial charges have $d-3$ baryonic directions in addition to two
+mesonic directions. On $a_i=2\ell_i/Z$ the baryonic derivatives vanish; after
+this elimination the trial coefficient obeys $a(a_i(b))/N^2=3/(4Z(b))$.
+Thus the two-dimensional Reeb domain parametrizes the baryonically extremized
+surface, not the full trial space. The identity is cited; it is not inferred
+from a term-by-term identification of two sums. On the symmetric
+fixtures \eqref{eq:VI6-li}--\eqref{eq:VI6-aiZ} reproduce the corner charges directly: the conifold's
+four equal summands $\ell_i=\tfrac49$ at $b_\ast=(3,\tfrac32,\tfrac32)$ give
+$a_i=2\cdot\tfrac49/\tfrac{16}{9}=\tfrac12$, and $dP_0$'s three equal $\ell_i=\tfrac13$ at $Z=1$ give
+$a_i=\tfrac23$, matching \eqref{eq:VI6-conicorners}--\eqref{eq:VI6-dp0corners}.
+
+\medskip\noindent\textbf{The consequence.}\enspace
+Locally maximizing $a$ over the physical trial charges, including baryonic
+directions, therefore reduces to minimizing $Z$ on its normalized domain. The maximizing corner charges correspond, under the dictionary, to the
+minimizing Reeb vector, and the central charges agree:
+\begin{equation}
+\label{eq:VI6-match}
+\max_{a_i}\,a(a_i)\ \Longleftrightarrow\ \min_{b}\,Z(b),\qquad
+a=\frac{\pi^3 N^2}{4\operatorname{Vol}(Y)}\ \propto\ \frac{1}{\operatorname{Vol}(Y)}.
+\end{equation}
+This is the precise sense of ``geometry computes the central charge'': a purely field-theory
+quantity, fixed by the anomalies and a maximization, equals a purely geometric quantity, fixed by
+a volume and a minimization.
+
+\medskip\noindent\textbf{The match, computed both ways.}\enspace
+The load-bearing content is that the two computations return the same number. Write the gauge side
+and the geometry side as the two functions whose extrema we compare,
+\begin{equation}
+\label{eq:VI6-twoways}
+\frac{a}{N^2}\Big|_{\text{gauge}}=\frac{3}{32}\Bigl[\,2G+\sum_{a}\bigl(3(R_a-1)^3-(R_a-1)\bigr)\Bigr],
+\qquad
+\frac{a}{N^2}\Big|_{\text{geom}}=\frac{3}{4\,Z(b_\ast)},
+\end{equation}
+the second following from $a=\pi^3N^2/(4\operatorname{Vol})$ with $\operatorname{Vol}=(\pi^3/3)Z(b_\ast)$,
+so that $a/N^2=\pi^3/(4\operatorname{Vol})=3/(4Z)$. On the conifold ($G=2$, four fields at the
+maximizing $R=\tfrac12$, so $R-1=-\tfrac12$, and $Z(b_\ast)=16/9$) the two sides read
+\begin{equation}
+\label{eq:VI6-coni-twoways}
+\frac{3}{32}\Bigl[\,2\cdot2+4\bigl(3(-\tfrac12)^3-(-\tfrac12)\bigr)\Bigr]
+=\frac{3}{32}\cdot\frac92=\frac{27}{64}
+\;\overset{!}{=}\;
+\frac{3}{4\cdot\frac{16}{9}}=\frac{27}{64}.
+\end{equation}
+On $dP_0$ ($G=3$, nine fields at $R=\tfrac23$, so $R-1=-\tfrac13$, and $Z(b_\ast)=1$) they read
+\begin{equation}
+\label{eq:VI6-dp0-twoways}
+\frac{3}{32}\Bigl[\,2\cdot3+9\bigl(3(-\tfrac13)^3-(-\tfrac13)\bigr)\Bigr]
+=\frac{3}{32}\cdot 8=\frac34
+\;\overset{!}{=}\;
+\frac{3}{4\cdot 1}=\frac34.
+\end{equation}
+The agreement is the test. A word on what is and is not claimed: the Butti--Zaffaroni dictionary
+is the \emph{principle} that identifies the variational problems, and the chapter's checks verify
+that the two computed central charges \emph{agree} (here $27/64$ both ways, $3/4$ both ways), not
+that a literal term-by-term map of summands was carried out. It is the equality of the answers,
+on rational and (below) irrational cones alike, that is the evidence.
+
+\medskip\noindent\textbf{$a$ is an invariant of the cone.}\enspace
+One corollary is worth stating, because the next chapter rests on it. The central charge $a$
+depends only on $\operatorname{Vol}(Y)$, a property of the geometry, so it is an invariant of the
+toric cone. Two different quivers presenting the same cone, different dimers with the same Newton
+polygon, have the same leading coefficient of $a$ when they are consistent regular-brane
+phases with the same rank $N$ and flow to the stipulated SCFT. This is what makes $a$ phase-independent across
+Seiberg-dual toric phases, and Chapter~7 uses exactly that invariance as a check of toric
+duality. Here the point is registered, not exploited: volume minimization fixes $a$ from the
+cone, so any field theory dual to that cone inherits the same number.
+
+The conifold and $dP_0$ run both sides explicitly: rational and symmetric, the maximization
+collapses and the match is arithmetic. For $Y^{2,1}$ the geometry side (the $Z$-minimization)
+is computed here and the gauge-side equality is invoked through Butti--Zaffaroni; the match is
+the historic test, between an irrational metric volume and an irrational central charge.
+
+Table~\ref{tab:VI6-dictionary} collects the dictionary: $a$-maximization and volume minimization
+are one variational problem written in two languages.
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{ll}
+\toprule
+Gauge theory & Geometry \\
+\midrule
+trial R-symmetry & trial Reeb vector $b$ \\
+constraints $R(W)=2$, node anomaly & normalization $b_1=3$, interior chamber \\
+external-leg charges $a_i$ & volume summands $\ell_i(b)$ \\
+\emph{maximize} $a(R)$ & \emph{minimize} $Z(b)$ \\
+central charge from 't~Hooft anomalies & central charge from $1/\operatorname{Vol}(Y)$ \\
+\bottomrule
+\end{tabular}
+\caption{The gauge-side / geometry-side dictionary (Butti--Zaffaroni): $a$-maximization and volume
+minimization have matching extrema at leading large $N$, after baryonic
+extremization using the toric charge and multiplicity prescription. The Reeb
+coordinates do not parametrize all $d-1$ trial directions.}
+\label{tab:VI6-dictionary}
+\end{table}
+
+\section{The conifold: completing the Chapter 1 preview}
+\label{sec:VI6-conifold}
+
+Chapter~1 fixed the conifold R-charge $R(A)=R(B)=\tfrac12$ by the $A\leftrightarrow B$ exchange
+symmetry and a beta-function check, and previewed the central charge from the volume of
+$T^{1,1}$. This section recovers the same numbers from the two extremization principles, the
+rational, symmetry-fixed warm-up.
+
+\medskip\noindent\textbf{Gauge side.}\enspace
+The conifold quiver has two nodes and four bifundamentals $A_1,A_2,B_1,B_2$, with the quartic
+superpotential $\operatorname{Tr}(A_iB_kA_jB_l)$. The toric diagram is the unit square, $d=4$,
+so the trial space is three-dimensional before symmetry. The $SU(2)_A\times SU(2)_B$ flavor
+symmetry equates the two $A$ charges and the two $B$ charges separately.
+Adding $A\leftrightarrow B$ exchange forces a common charge $R$, and the superpotential constraint
+\eqref{eq:VI6-Wconstraint} is $4R=2$, so
+\begin{equation}
+\label{eq:VI6-coniR}
+R(A)=R(B)=\tfrac12,
+\end{equation}
+with nothing left to maximize: the symmetry collapses the trial space to a point. (The node
+constraint \eqref{eq:VI6-nodeconstraint}, $2+4(R-1)=0$, gives the same $R=\tfrac12$, the
+consistency of \S\ref{sec:VI6-trialR}.) Evaluating the trial central charge \eqref{eq:VI6-aexplicit}
+at $G=2$ and four fermions of $R-1=-\tfrac12$,
+\begin{equation}
+\label{eq:VI6-conia}
+\frac{a}{N^2}=\frac{3}{32}\Bigl[\,2\cdot2+4\bigl(3(-\tfrac12)^3-(-\tfrac12)\bigr)\Bigr]
+=\frac{3}{32}\Bigl[\,4+4\cdot\tfrac18\Bigr]=\frac{27}{64},
+\end{equation}
+the Klebanov--Witten central charge, matching the field-theory anomaly of Chapter~1. Although the symmetry pins $R=\tfrac12$ for any objective function, the \emph{value}
+$27/64$ is sensitive to using the correct combination: the swapped function
+$3\operatorname{Tr}R-\operatorname{Tr}R^3$ at the same $R=\tfrac12$ gives $-9/64$, not $27/64$, so
+it is genuinely \eqref{eq:VI6-afunction} that the geometry will reproduce.
+
+\medskip\noindent\textbf{Geometry side.}\enspace
+The conifold cone has the unit-square diagram, with corners (counterclockwise)
+$(0,0),(1,0),(1,1),(0,1)$ lifted to $v_a=(1,x_a,y_a)$. The Reeb vector is $b=(3,b_2,b_3)$, and
+inserting the four corners into the volume function \eqref{eq:VI6-Zfunction} gives the explicit
+rational function
+\begin{equation}
+\label{eq:VI6-coniZfn}
+Z(b_2,b_3)=\frac{9}{b_2\,b_3\,\bigl(b_2 b_3-3b_2-3b_3+9\bigr)},
+\end{equation}
+the simplest polygon worked all the way into $Z$. Setting $\partial_{b_2}Z=\partial_{b_3}Z=0$ and
+using the $b_2\leftrightarrow b_3$ symmetry of the square gives the unique interior critical point
+\begin{equation}
+\label{eq:VI6-conib}
+b_\ast=\bigl(3,\tfrac32,\tfrac32\bigr),\qquad Z(b_\ast)=\frac{16}{9},
+\end{equation}
+manifestly interior: the projected Reeb point $(b_2/b_1,b_3/b_1)=(\tfrac12,\tfrac12)$ sits at
+the centre of the unit-square diagram. The minimal volume is then
+\begin{equation}
+\label{eq:VI6-conivol}
+\operatorname{Vol}(T^{1,1})=\frac{\pi^3}{3}\,Z(b_\ast)=\frac{\pi^3}{3}\cdot\frac{16}{9}
+=\frac{16\pi^3}{27},
+\end{equation}
+the value quoted in Chapter~1, to be compared with $\operatorname{Vol}(S^5)=\pi^3$. The central
+charge from the volume is
+\begin{equation}
+\label{eq:VI6-coniavol}
+a=\frac{\pi^3 N^2}{4\operatorname{Vol}(T^{1,1})}=\frac{3}{4}\frac{N^2}{Z(b_\ast)}
+=\frac{3}{4}\cdot\frac{9}{16}\,N^2=\frac{27}{64}\,N^2,
+\end{equation}
+exactly \eqref{eq:VI6-conia}. The two sides meet: the gauge-side $a$-maximization (here trivial,
+fixed by symmetry) and the geometry-side volume minimization give the same $27/64$, completing
+the preview Chapter~1 left open.
+
+\section{\texorpdfstring{$dP_0=\mathbb{C}^3/\mathbb{Z}_3$}{dP0 = C3/Z3}: the orbifold inheritance}
+\label{sec:VI6-dp0}
+
+The second rational example is $dP_0$, the cone over $\mathbb{P}^2$, equivalently the orbifold
+$\mathbb{C}^3/\mathbb{Z}_3$. It is the bridge to Volume~VI: the central charge it computes is the
+geometric face of the orbifold-inheritance relation that Volume~VI derived from the parent
+$\mathcal{N}{=}4$ theory.
+
+\medskip\noindent\textbf{Gauge side.}\enspace
+The $dP_0$ quiver has three nodes and nine bifundamentals $X,Y,Z$ (three of each), with the cubic
+superpotential $\operatorname{Tr}(XYZ)$ antisymmetrized over the flavor indices. The toric
+diagram is a triangle, $d=3$. The $SU(3)$ flavor symmetry and cyclic node symmetry select the symmetric
+assignment, with common corner charge $a_i=\tfrac23$, hence a common field R-charge, and the superpotential constraint
+\eqref{eq:VI6-Wconstraint} reads $3R=2$, so
+\begin{equation}
+\label{eq:VI6-dp0R}
+R(X)=R(Y)=R(Z)=\tfrac23,
+\end{equation}
+again with nothing left to maximize (the node constraint $2+6(R-1)=0$, six fields at a node,
+gives the same $R=\tfrac23$). The trial central charge \eqref{eq:VI6-aexplicit} at $G=3$ and nine
+fermions of $R-1=-\tfrac13$ is
+\begin{equation}
+\label{eq:VI6-dp0a}
+\frac{a}{N^2}=\frac{3}{32}\Bigl[\,2\cdot3+9\bigl(3(-\tfrac13)^3-(-\tfrac13)\bigr)\Bigr]
+=\frac{3}{32}\Bigl[\,6+9\cdot\tfrac29\Bigr]=\frac{3}{32}\cdot 8=\frac{3}{4}.
+\end{equation}
+
+\medskip\noindent\textbf{Geometry side.}\enspace
+The $dP_0$ cone is the orbifold $\mathbb{C}^3/\mathbb{Z}_3$, whose link is the quotient
+$S^5/\mathbb{Z}_3$ of the round five-sphere by a free $\mathbb{Z}_3$ action. The volume of a free
+quotient is the volume divided by the order of the group,
+\begin{equation}
+\label{eq:VI6-dp0vol}
+\operatorname{Vol}(S^5/\mathbb{Z}_3)=\frac{\operatorname{Vol}(S^5)}{3}=\frac{\pi^3}{3},
+\end{equation}
+which is also what volume minimization gives directly: inserting the three triangle corners
+$v_a=(1,x_a,y_a)$ into the volume function \eqref{eq:VI6-Zfunction} gives a $\mathbb{Z}_3$-symmetric
+$Z(b)$ whose interior minimum sits at $b_\ast=(3,0,0)$ with $Z(b_\ast)=1$, so
+$\operatorname{Vol}=(\pi^3/3)\cdot1=\pi^3/3$.
+The central charge from the volume is
+\begin{equation}
+\label{eq:VI6-dp0avol}
+a=\frac{\pi^3 N^2}{4\cdot(\pi^3/3)}=\frac34\,N^2,
+\end{equation}
+matching \eqref{eq:VI6-dp0a}.
+
+\medskip\noindent\textbf{The inheritance.}\enspace
+This number makes the Volume~VI orbifold-daughter relation geometric. The parent
+$\mathcal{N}{=}4$ super Yang--Mills with gauge group $SU(M)$ has, at large $M$, central charge
+\begin{equation}
+\label{eq:VI6-N4a}
+a\bigl(\mathcal{N}{=}4,\ SU(M)\bigr)=\frac{\dim G}{4}=\frac{M^2-1}{4}\ \xrightarrow{\ M\to\infty\ }\ \frac{M^2}{4},
+\end{equation}
+(a vector multiplet plus three adjoint chirals at $R=\tfrac23$, evaluated through
+\eqref{eq:VI6-afunction}). The $dP_0$ theory is the $\mathbb{Z}_3$ orbifold daughter of the
+parent $SU(3N)$ theory, keeping the $1/|\Gamma|=\tfrac13$ slice, so
+\begin{equation}
+\label{eq:VI6-inheritance}
+a(dP_0)\big|_{N^2}=\frac34\,N^2=\frac{1}{3}\,a\bigl(\mathcal{N}{=}4,\ SU(3N)\bigr)\big|_{N^2}
+=3\,a\bigl(\mathcal{N}{=}4,\ SU(N)\bigr)\big|_{N^2},
+\end{equation}
+since $\tfrac13\cdot\tfrac{(3N)^2}{4}=\tfrac{3}{4}N^2$ and $3\cdot\tfrac{N^2}{4}=\tfrac34 N^2$.
+The rank must be held explicit. At fixed rank $N$, dividing the link volume by
+three multiplies the leading central charge by three. Relative to the parent
+rank $3N$, the daughter instead has one-third of the leading central charge.
+These statements are consistent because the numerator of the holographic formula
+is the square of the flux, hence of the rank.
+
+For the interacting $SU(N)^3$ sector, retaining $\dim SU(N)=N^2-1$
+in the gaugino contribution gives
+\begin{equation}
+\label{eq:VI6-finiteN}
+a_{dP_0}=\frac34N^2-\frac9{16},\qquad
+\frac13a_{\mathcal N=4,SU(3N)}=\frac34N^2-\frac1{12}.
+\end{equation}
+The two differ by $-23/48$. Similarly the interacting conifold sector has
+$a=27N^2/64-3/8$. Free abelian multiplets would add their own contributions;
+these formulas specify the nonabelian interacting sector, for ranks where that
+SCFT description applies. The classical volume comparison concerns the
+$N^2$ term, not these constant terms.
+
+\section{\texorpdfstring{$Y^{2,1}$}{Y(2,1)}: the irrational case}
+\label{sec:VI6-ypq}
+
+The conifold and $dP_0$ are rational because they are highly symmetric. The decisive test of the
+$a$-maximization / volume-minimization correspondence came from a family where the symmetry is
+too small to fix the R-charges by inspection, and the answer is irrational: the
+$Y^{p,q}$ Sasaki--Einstein manifolds. This section works the simplest nontrivial member,
+$Y^{2,1}$: the geometry-side volume minimization explicitly, with the Butti--Zaffaroni equivalence
+identifying the gauge-side $a$-maximization result.
+
+\medskip\noindent\textbf{The cone.}\enspace
+$Y^{2,1}$ is a Sasaki--Einstein metric on $S^2\times S^3$, a member of the $Y^{p,q}$
+family (the conifold is the degenerate $Y^{1,0}$ limit). Its toric diagram is the quadrilateral
+\begin{equation}
+\label{eq:VI6-y21diagram}
+\Delta_{Y^{2,1}}=\bigl\{(0,0),(2,1),(1,2),(0,1)\bigr\},
+\end{equation}
+with $d=4$ corners, one interior lattice point, and twice-area $4=2p$ (so the quiver has
+$G=2\cdot\operatorname{Area}=4$ gauge nodes). Figure~\ref{fig:VI6-y21} draws the lattice polygon; the minimizing
+Reeb vector is computed below. The field theory is a four-node toric quiver (the
+Benvenuti--Franco--Hanany--Martelli--Sparks theory); its R-charges are exactly what the corner
+parametrization \eqref{eq:VI6-cornercharges}--\eqref{eq:VI6-fieldR} produces once the maximization
+is done.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=1.25]
+  \foreach \x in {0,1,2} \foreach \y in {0,1,2} \fill[gray!55] (\x,\y) circle (1.0pt);
+  \fill (0,0) circle (1.7pt);
+  \fill (2,1) circle (1.7pt);
+  \fill (1,2) circle (1.7pt);
+  \fill (0,1) circle (1.7pt);
+  \draw[thick] (0,0)--(2,1)--(1,2)--(0,1)--cycle;
+  \fill[RoyalBlue] (1,1) circle (1.7pt);
+  \node[font=\scriptsize,RoyalBlue] at (1.34,0.82) {interior};
+  \node[font=\scriptsize] at (-0.28,-0.05) {$(0,0)$};
+  \node[font=\scriptsize] at (2.3,1.0) {$(2,1)$};
+  \node[font=\scriptsize] at (1.05,2.25) {$(1,2)$};
+  \node[font=\scriptsize] at (-0.3,1.05) {$(0,1)$};
+  \node[font=\scriptsize] at (0.9,-0.45) {$\Delta_{Y^{2,1}}$, $d=4$, $2\,\mathrm{Area}=4=2p$};
+\end{tikzpicture}
+\caption{The $Y^{2,1}$ toric diagram, a lattice quadrilateral with four corners and one
+interior lattice point. Read it as the toric input to both extremizations: the four corners
+carry the trial R-charges $a_i$ of the gauge-side parametrization and index the four facets of
+the geometry-side volume function. Twice the Euclidean lattice area, $4=2p$, is the number of gauge
+nodes ($G=4$). The Reeb vector $b=(3,b_2,b_3)$ that minimizes the volume sits at an
+\emph{irrational} interior point (schematic; the figure shows the lattice, not $b$, which is not
+a lattice vector).}
+\label{fig:VI6-y21}
+\end{figure}
+
+\medskip\noindent\textbf{The computation.}\enspace
+Run volume minimization on \eqref{eq:VI6-y21diagram}. Lift the four corners to $v_a=(1,x_a,y_a)$ and
+the Reeb vector to $b=(3,b_2,b_3)$; the volume function \eqref{eq:VI6-Zfunction} is the explicit
+rational function
+\begin{equation}
+\label{eq:VI6-y21Zfn}
+Z(b_2,b_3)=\frac{6\,(2b_2-b_3+9)}{b_2\,(b_2-2b_3)\,(b_2-b_3+3)\,(b_2+b_3-9)},
+\end{equation}
+whose four denominator factors are the four corner pairings $\langle v_{a-1},v_a,b\rangle$ with the
+Reeb vector. Its interior critical point solves the stationarity equations
+$\partial_{b_2}Z=\partial_{b_3}Z=0$. Set $b_3=3$ as a candidate slice and require both gradient components to vanish.
+On this slice their numerators have the common factor $b_2^2+2b_2-12$.
+An unreduced polynomial condition can be written as
+\begin{equation}
+\label{eq:VI6-y21stationarity}
+(b_2-6)\,(b_2^2+2b_2-12)=0,
+\end{equation}
+whose factor $b_2=6$ is a boundary pole of $Z$, where a corner denominator
+$\langle v_{a-1},v_a,b\rangle$ vanishes (a spurious root left by clearing denominators, not an
+interior critical point), while the genuine interior root is $b_2=\sqrt{13}-1$.
+Unlike the symmetric fixtures the answer is \emph{not} a lattice point but carries a surd,
+\begin{equation}
+\label{eq:VI6-y21bstar}
+b_\ast=\bigl(3,\ \sqrt{13}-1,\ 3\bigr),\qquad
+Z(b_\ast)=\frac{23}{54}+\frac{13\sqrt{13}}{108}\approx 0.85992747,
+\end{equation}
+an algebraic irrational. Substitution in both derivatives verifies stationarity;
+the positive-definite Hessian and strict convexity on the normalized Reeb
+chamber select the minimum. The four chamber inequalities are
+$b_2>0$, $2b_3-b_2>0$, $9-b_2-b_3>0$, and $b_2-b_3+3>0$. Thus the projected Reeb point $(b_2,b_3)/3$ lies inside
+the quadrilateral, and the irrationality follows from the nonsquare discriminant $13$. The minimal volume follows,
+\begin{equation}
+\label{eq:VI6-y21Z}
+\operatorname{Vol}(Y^{2,1})=\frac{\pi^3}{3}Z(b_\ast)\approx 0.28664249\,\pi^3.
+\end{equation}
+The number is not a numerical accident: it agrees to all computed digits with the
+Gauntlett--Martelli--Sparks--Waldram closed-form volume, which for general $(p,q)$ is
+\begin{equation}
+\label{eq:VI6-y21closed}
+\frac{\operatorname{Vol}(Y^{p,q})}{\pi^3}
+=\frac{q^2\bigl(2p+\sqrt{4p^2-3q^2}\bigr)}{3p^2\bigl(3q^2-2p^2+p\sqrt{4p^2-3q^2}\bigr)},
+\end{equation}
+for coprime integers $0<q<p$, which give the smooth family used here.
+It is not irrational for every admissible pair; the discriminant can be a square.
+The displayed quotient is $0/0$ at $q=0$, but rationalizing first gives
+$\operatorname{Vol}/\pi^3=(2p+\sqrt{4p^2-3q^2})^2/[9p^2(p+\sqrt{4p^2-3q^2})]$,
+whose continuous $q\to0$ limit is $16/(27p)$. For $p=1$ it recovers $T^{1,1}$. At $(p,q)=(2,1)$ the discriminant is $4p^2-3q^2=16-3=13$, so the closed form
+carries an explicit $\sqrt{13}$,
+\begin{equation}
+\label{eq:VI6-y21surd}
+\frac{\operatorname{Vol}(Y^{2,1})}{\pi^3}
+=\frac{1\cdot\bigl(4+\sqrt{13}\bigr)}{3\cdot4\cdot\bigl(3-8+2\sqrt{13}\bigr)}
+=\frac{4+\sqrt{13}}{12\,\bigl(2\sqrt{13}-5\bigr)}\approx 0.28664249,
+\end{equation}
+an algebraic irrational, matching the symbolic minimum \eqref{eq:VI6-y21Z} to all computed digits.
+The central charge follows from \eqref{eq:VI6-avol},
+\begin{equation}
+\label{eq:VI6-y21a}
+\frac{a(Y^{2,1})}{N^2}=\frac{\pi^3}{4\operatorname{Vol}(Y^{2,1})}=\frac{3}{4\,Z(b_\ast)}
+\approx 0.872167,
+\end{equation}
+itself irrational. The contrast with the first two examples is the whole point:
+\begin{equation}
+\label{eq:VI6-rational-contrast}
+\frac{a}{N^2}=\frac{27}{64}\ (\text{conifold}),\quad
+\frac{a}{N^2}=\frac34\ (dP_0),\quad
+\frac{a}{N^2}=\frac{3}{4Z(b_\ast)}\notin\mathbb{Q}\ (Y^{2,1}),
+\end{equation}
+the symmetric cones giving rational central charges and $Y^{2,1}$ giving an irrational one
+carrying the same $\sqrt{13}$ on the gauge side and the geometry side.
+
+\medskip\noindent\textbf{Why this was decisive.}\enspace
+On the field-theory side the gauge $a$-maximization gives the same irrational $a$ and the same
+irrational R-charges: the Butti--Zaffaroni equivalence ties it to the $Z$-minimization computed
+here, and the four-node $Y^{2,1}$ quiver maximization was carried out in the literature, with the
+$\sqrt{13}$ appearing as the root of the constrained cubic. This is the strongest evidence the construction
+offers that the two sides describe the same physics. This field theory's central charge is an
+irrational number, with no reason to be guessable. Yet it is reproduced exactly by minimizing a
+volume function read off a lattice quadrilateral. The field-theory calculation is imported from the literature, where the full
+$Y^{p,q}$ quiver charges and multiplicities are specified. No independent
+$Y^{2,1}$ gauge maximization is carried out in this chapter. Two cautions belong with the result. The match is exact
+at leading order in $N$; the irrationality is a feature of the leading central charge, not a
+subleading correction. And $Y^{2,1}$ is chosen, like the conifold and $dP_0$, to have no
+accidental symmetry that would invalidate the bare toric $a$-maximization; the general treatment
+of accidental symmetries is named in the next section and routed to Part~III.
+
+\section{What has been computed, and what is deferred}
+\label{sec:VI6-gap}
+
+The chapter has compared the leading central charge using explicit gauge and
+geometry calculations for the conifold and $dP_0$. For $Y^{2,1}$ the geometric
+extremum is calculated and the gauge-side equality is imported. On the gauge side, trial R-charges were assigned from the
+dimer data subject to two linear constraints (the superpotential carries R-charge $2$, every
+node is anomaly-free), parametrized cleanly by one charge per corner of the toric diagram, and
+the superconformal R was selected by maximizing the cubic $a$-function
+$a(R)=\tfrac{3}{32}(3\operatorname{Tr}R^3-\operatorname{Tr}R)$. On the geometry side, the same
+number was obtained by minimizing the Martelli--Sparks--Yau volume function $Z(b)$ over the Reeb
+vector and reading $a=\pi^3N^2/(4\operatorname{Vol}(Y))$. The Butti--Zaffaroni dictionary
+identified the two extremizations as one. The conifold recovered $R=\tfrac12$ and
+$\operatorname{Vol}(T^{1,1})=16\pi^3/27$, completing the Chapter~1 preview; $dP_0$ gave
+$R=\tfrac23$ and $a=\tfrac34 N^2=\tfrac13\,a(\mathcal{N}{=}4,SU(3N))$, making the Volume~VI
+orbifold inheritance geometric; and $Y^{2,1}$ produced an irrational central charge matching the
+closed-form Sasaki--Einstein volume, the historic test of the correspondence.
+
+A reader leaving the chapter should be able to do the following without looking ahead: write the
+two linear constraints on a trial R-symmetry and count the $d-1$ free parameters from the toric
+diagram; assign the Butti--Zaffaroni corner charges and see $\sum_i a_i=2$ make the
+superpotential constraint automatic; write the cubic $a$-function from the fermion content and
+state that the superconformal R maximizes it; write the Martelli--Sparks--Yau volume function
+from the corners and minimize it with $b_1=3$ fixed; recover $\operatorname{Vol}(T^{1,1})$ and
+$a=\tfrac{27}{64}N^2$ for the conifold and $\operatorname{Vol}(S^5/\mathbb{Z}_3)$ and
+$a=\tfrac34 N^2$ for $dP_0$; explain why $a(dP_0)$ is one-third of the $SU(3N)$ parent; and
+explain why $Y^{2,1}$ gives an irrational answer on both sides.
+
+What has been deferred, and to where, is the boundary that the volume is built around.
+\begin{itemize}
+\item The \emph{proof} that the superconformal R maximizes $a$, the $a$-theorem, and the
+treatment of accidental symmetries and the unitarity bound (when a gauge-invariant chiral primary reaches $\Delta=1$, or a trial assignment
+would put it below that bound, requiring a free sector and an accidental current) are field-theory results of Part~III. The toric
+examples here were chosen so that no accidental symmetry intervenes and the bare toric
+$a$-maximization is exact; the chapter does not claim that bare toric $a$-maximization is always
+exact.
+\item The \emph{existence} of the Sasaki--Einstein metric realizing the minimizing Reeb vector,
+and the explicit $Y^{p,q}$ and $L^{a,b,c}$ metrics, are the geometry of Part~I, cited not
+constructed. The chapter used only the volume \emph{functional} \eqref{eq:VI6-Zfunction}, which
+needs the leg data and no metric.
+\item The match was exhibited at leading order in $N$, for the central charge
+$a=\pi^3N^2/(4\operatorname{Vol})$. The subleading-in-$N$ corrections, the Kaluza--Klein and
+string spectrum, and the operator-by-operator holographic dictionary are Part~III. The leading
+classical central charge carries the $\alpha'/g_s$ probe caveats inherited from Volume~V.
+\item The central charge $a$ was shown to depend only on $\operatorname{Vol}(Y)$, hence to be an
+invariant of the cone. Chapter~7 uses that invariance as a check across Seiberg-dual toric phases
+(the toric-duality move itself, urban renewal of the dimer, is Chapter~7's); this chapter names
+the invariance and does not run the duality.
+\item The central charge was fixed at the conformal fixed point. The renormalization-group flow,
+the duality cascade along which $a$ decreases, and the deformed-conifold infrared are
+Chapter~8.
+\end{itemize}
+At leading large $N$, with the SCFT and toric-prescription hypotheses retained,
+the lesson to carry forward is the keybox at the start: the field theory's central charge,
+an anomaly computed by maximizing a cubic, equals the geometry's, a volume computed by minimizing
+a rational function, and for the toric quivers considered here the two extrema are related after
+baryonic extremization. The next chapter
+turns the resulting invariance of $a$ into a test of duality.
+
+\section*{Status and sources}
+\addcontentsline{toc}{section}{Status and sources}
+\markboth{Status and sources}{Status and sources}
+{\footnotesize
+\noindent The evidence-code tags (\ec{WS}
+controlled physical-worldsheet derivation in the untwisted string,
+\ec{MATH} mathematical result with stated hypotheses and proof basis), the
+convention pointers, and the source anchors are collected here, keyed by section.
+The chapter opens the construction-intrinsic dynamics chapters (VII.6--VII.8) by computing the
+infrared central charge of a toric-quiver fixed point two ways and matching them: gauge-side
+$a$-maximization after \textcite{Intriligator:2003jj}, geometry-side volume / Z-minimization
+after \textcite{Martelli:2005tp} and \textcite{Martelli:2006yb}, with the toric corner-charge
+parametrization and the equivalence of the two extremizations after \textcite{Butti:2005vn}.
+The worked examples are the conifold (recalled from Chapter~1, after \textcite{Klebanov:1998hh}
+and \textcite{Gubser:1998vd}), $dP_0=\mathbb{C}^3/\mathbb{Z}_3$ (the Volume~VI orbifold-inheritance
+bridge), and the irrational $Y^{2,1}$ (after \textcite{Benvenuti:2004dy} for the gauge theory and
+\textcite{Gauntlett:2004yd} for the Sasaki--Einstein metric). It introduces the new
+convention~$a$-maximization and volume minimization (the $a$-maximization / volume-minimization normalization; this is
+its first load-bearing use) and reuses the toric-diagram conventions (toric lattice orientation, the height-one
+polygon and external legs), the dimer conventions (bipartite tiling conventions, the corner perfect matchings and
+external legs (distinct sets with the same count in these examples)), the superpotential store (superpotential normalization, the R$(W)=2$ constraint), the gauge/rank data
+(quiver gauge groups and ranks, $\prod_i U(N_i)$, the $d-3$ baryonic $U(1)$'s), the supercharge count
+(spinor and supersymmetry counting, $\mathcal{N}{=}1$), and the arrow convention. The trial-charge and volume comparisons use the stated finite toric data.
+
+
+\medskip\noindent\textbf{Evidence and assumptions.}\enspace
+The legacy Q1--Q5 groupings below identify source topics, not a single evidence
+class. No physical-worldsheet derivation is supplied by the anomaly polynomial,
+a rational volume function or its algebraic extremum. These calculations leave
+physical primary classifications null where a the physical derivation is
+absent. Local mathematical results have the precise finite polynomial or Reeb
+chamber hypotheses stated in the text. The Intriligator--Wecht principle is
+imported from \textcite{Intriligator:2003jj}, equations (1.5)--(1.7); the toric
+volume and normalized minimization from \textcite{Martelli:2005tp}, section 3.3;
+and baryonic elimination and inverse-volume equality from
+\textcite{Butti:2005vn}, equations (4.11)--(4.16), appendices A.3--A.4.
+The $Y^{p,q}$ gauge-side answer is imported from \textcite{Benvenuti:2004dy},
+section 4.2, equations (4.10)--(4.13); it is not recomputed here.
+The legacy suites remain unchanged and test their encoded objects. Their passing
+results neither supply independent physical evidence nor establish full trial-space
+coverage. In particular a numerical noninteger is not a proof of irrationality.
+
+\medskip\noindent\textbf{Executable exercises.}\enspace
+The chapter-local companion supplies three structured-answer families: the
+conifold constrained polynomial with value and Hessian; the exact conifold Reeb
+extremum with chamber and normalization; and the asymmetric $Y^{2,1}$ geometry
+in $\mathbb Q(\sqrt{13})$. Each family grades new submitted quantities. Current
+text and source identities are distinct from these mathematical checks.
+The companion does not parse arbitrary printed formulas, establish metric
+existence, or supply the missing gauge-side $Y^{2,1}$ derivation.
+
+\medskip\noindent\textsf{\textcolor{RoyalBlue}{\textbf{\S\ref{sec:VI6-intro}\enspace Two extremization problems and one number.}}}\enspace
+Framing: $a$ as the cleanest construction-intrinsic invariant; the two dual extremization
+principles ($a$-maximization on the gauge side, volume minimization on the geometry side) and the
+Butti--Zaffaroni equivalence; the reader contract and the dynamics boundary.
+
+\medskip\noindent\textsf{\textcolor{RoyalBlue}{\textbf{\S\ref{sec:VI6-trialR}\enspace Trial R-charges from the dimer data.}}}\enspace
+The superpotential constraint $\sum R_a=2$ \eqref{eq:VI6-Wconstraint}, the anomaly-free node
+constraint $2+\sum(R_a-1)=0$ \eqref{eq:VI6-nodeconstraint} and its $R=1-2/n_i$ solution, the
+consistency of the two on the symmetric examples, and the maximal non-R abelian subgroup $U(1)^{d-1}$
+leaving $(d-1)$ free trial parameters \eqref{eq:VI6-flavor}; the seam with the Chapter~5
+moduli/global-symmetry machine. physical classification pending ($a$-maximization and volume minimization, superpotential normalization, quiver gauge groups and ranks;
+\textcite{Intriligator:2003jj}, \textcite{Butti:2005vn}). Carries (the
+baryonic count is $d-3$, the gauge group $\prod_i U(N_i)$ not bare $SU$). on the
+conifold and $dP_0$ the W-constraint and the node-anomaly condition give the same symmetric
+R-charge ($\tfrac12$, $\tfrac23$), and the corner count gives $d-1=3,2$ free parameters.
+
+\medskip\noindent\textsf{\textcolor{RoyalBlue}{\textbf{\S\ref{sec:VI6-amax}\enspace The principle: $a$-maximization.}}}\enspace
+The trial central charge $a(R)=\tfrac{3}{32}(3\operatorname{Tr}R^3-\operatorname{Tr}R)$ over the
+fermions \eqref{eq:VI6-afunction}, the Intriligator--Wecht maximization principle with the
+negative-definite Hessian \eqref{eq:VI6-principle}, and the explicit cubic
+\eqref{eq:VI6-aexplicit}. Legacy Q2 ($a$-maximization and volume minimization; \textcite{Intriligator:2003jj}).
+The proof that the maximizing combination is the superconformal R, and the $a$-theorem, are
+the dynamics of $a$-maximization (Part~III), stated and cited not proved. Maximizing $a(R)$ over the constrained trial R returns the known
+R-charges and central charges in the examples. The actual constrained Hessian is displayed in
+\eqref{eq:VI6-coni-constrained}, and the swapped combination
+$3\operatorname{Tr}R-\operatorname{Tr}R^3$ gives the wrong $a$.
+
+\medskip\noindent\textsf{\textcolor{RoyalBlue}{\textbf{\S\ref{sec:VI6-bz}\enspace The toric parametrization (Butti--Zaffaroni).}}}\enspace
+One corner charge $a_i\ge0$ per external leg with $\sum_i a_i=2$ \eqref{eq:VI6-cornercharges};
+each field's R-charge a sum of consecutive $a_i$ \eqref{eq:VI6-fieldR}; the dimer-vertex
+W-constraint follows from perfect-matching coverage, while each gauge-face anomaly condition
+must hold for the specified consistent charge assignment; the $(d-1)$ free parameters
+\eqref{eq:VI6-dminus1}. physical classification pending
+($a$-maximization and volume minimization, toric lattice orientation, bipartite tiling conventions; \textcite{Butti:2005vn}). $\sum_i a_i=2$ and the
+$d-1$ count on the fixtures.
+
+\medskip\noindent\textsf{\textcolor{RoyalBlue}{\textbf{\S\ref{sec:VI6-zmin}\enspace Volume minimization (Martelli--Sparks--Yau).}}}\enspace
+The holographic $a=\pi^3N^2/(4\operatorname{Vol}(Y))$ \eqref{eq:VI6-avol}; the Reeb vector with
+$b_1=3$ fixed by the holomorphic three-form normalization in the height-one basis \eqref{eq:VI6-b1}; the MSY corner-sum volume
+function $Z(b)$ \eqref{eq:VI6-Zfunction}; the minimization principle and
+$\operatorname{Vol}(Y)=(\pi^3/3)Z(b_\ast)$ \eqref{eq:VI6-zminprinciple}. Legacy Q3
+ ($a$-maximization and volume minimization, toric lattice orientation; \textcite{Martelli:2005tp}, \textcite{Martelli:2006yb}).
+The Sasaki--Einstein metric existence, the localization derivation of the volume functional, and
+the geometric side of the minimization theorem are Sasaki--Einstein metric existence (Vol~III), cited not constructed.
+$Z(b)$ minimizes (with $b_1=3$ fixed and load-bearing,
+$Z(b_1{=}3)\neq Z(b_1{=}2)$) to $\operatorname{Vol}(S^5)=\pi^3$ ($\mathbb{C}^3$),
+$16\pi^3/27$ ($T^{1,1}$), $\pi^3/3$ ($S^5/\mathbb{Z}_3$), at interior Reeb vectors
+($b_\ast=(3,\tfrac32,\tfrac32)$ for the conifold); F2 compares the non-minimizing but interior point $(b_2,b_3)=(1,1)$,
+while the separate scale check changes $b_1$.
+
+\medskip\noindent\textsf{\textcolor{RoyalBlue}{\textbf{\S\ref{sec:VI6-match}\enspace The match: $a$-maximization is volume minimization.}}}\enspace
+The baryonically extremized corner-R $\leftrightarrow$ Reeb dictionary $a_i=2\ell_i(b)/Z(b)$ with $\ell_i$ the $i$-th
+volume-function summand \eqref{eq:VI6-li}--\eqref{eq:VI6-aiZ} (the corner charge a ratio of the
+same determinants as $Z$, not a single determinant), the Butti--Zaffaroni identification of the two
+variational problems (the equality of the computed central charges being the test, beyond the
+dictionary), the equivalence \eqref{eq:VI6-match} and $a\propto1/\operatorname{Vol}(Y)$, and the
+corollary that $a$ is an invariant of the cone (phase-independent, Chapter~7). Legacy Q4
+ ($a$-maximization and volume minimization; \textcite{Butti:2005vn}). the gauge-side
+$a$-max and the geometry-side $3/(4Z_{\min})$ agree on the conifold and $dP_0$, the BZ corner
+charges $a_i=2\ell_i/Z$ reproduce $\tfrac12$ (conifold) and $\tfrac23$ ($dP_0$), and the constant
+$a\operatorname{Vol}/N^2=\pi^3/4$ is the same across fixtures; the wrong volume normalization
+($\pi^3$ instead of $\pi^3/3$) breaks the match.
+
+\medskip\noindent\textsf{\textcolor{RoyalBlue}{\textbf{\S\ref{sec:VI6-conifold}\enspace The conifold.}}}\enspace
+The symmetry-fixed $R=\tfrac12$ \eqref{eq:VI6-coniR}, the gauge-side $a=\tfrac{27}{64}N^2$
+\eqref{eq:VI6-conia}, the geometry-side $b_\ast=(3,\tfrac32,\tfrac32)$, $Z=16/9$, and
+$\operatorname{Vol}(T^{1,1})=16\pi^3/27$ \eqref{eq:VI6-conib}--\eqref{eq:VI6-conivol}, and the
+match \eqref{eq:VI6-coniavol}, completing the Chapter~1 preview. physical classification pending
+($a$-maximization and volume minimization; \textcite{Klebanov:1998hh}, \textcite{Gubser:1998vd}). the conifold
+$a$-max returns $R=\tfrac12$, $a/N^2=\tfrac{27}{64}$, and the Z-min gives
+$b_\ast=(3,\tfrac32,\tfrac32)$, $\operatorname{Vol}=16\pi^3/27$.
+
+\medskip\noindent\textsf{\textcolor{RoyalBlue}{\textbf{\S\ref{sec:VI6-dp0}\enspace $dP_0=\mathbb{C}^3/\mathbb{Z}_3$.}}}\enspace
+The flavor-symmetric $R=\tfrac23$ \eqref{eq:VI6-dp0R}, $a=\tfrac34 N^2$ \eqref{eq:VI6-dp0a};
+$\operatorname{Vol}(S^5/\mathbb{Z}_3)=\operatorname{Vol}(S^5)/3=\pi^3/3$
+\eqref{eq:VI6-dp0vol}--\eqref{eq:VI6-dp0avol}; the leading-$N^2$ orbifold-inheritance relation $a(dP_0)=\tfrac13
+a(\mathcal{N}{=}4,SU(3N))=3a(\mathcal{N}{=}4,SU(N))$ \eqref{eq:VI6-N4a}--\eqref{eq:VI6-inheritance},
+the Volume~VI (VI.10) bridge made geometric. physical classification pending. Volume~VI, Chapter~10 gives the same leading central charge through planar inheritance. the $dP_0$ $a$-max returns $R=\tfrac23$, $a/N^2=\tfrac34$; the Z-min gives
+$\operatorname{Vol}=\pi^3/3$; the orbifold relation $a(dP_0)=3a(\mathcal{N}{=}4,SU(N))=\tfrac13
+a(\mathcal{N}{=}4,SU(3N))$ holds at leading order, and the factor is $\tfrac13$ not $1$.
+
+\medskip\noindent\textsf{\textcolor{RoyalBlue}{\textbf{\S\ref{sec:VI6-ypq}\enspace $Y^{2,1}$: the irrational case.}}}\enspace
+The $Y^{2,1}$ toric quadrilateral with one interior point and $G=4$
+\eqref{eq:VI6-y21diagram} (Figure~\ref{fig:VI6-y21}); the irrational volume minimum
+\eqref{eq:VI6-y21Z}, its agreement with the Gauntlett--Martelli--Sparks--Waldram closed form (a
+surd in $\sqrt{13}$) \eqref{eq:VI6-y21closed}, and the irrational central charge
+\eqref{eq:VI6-y21a}; the historic point that the gauge-side and geometry-side surds agree. Legacy
+Q5 ($a$-maximization and volume minimization; \textcite{Benvenuti:2004dy}, \textcite{Gauntlett:2004yd}). The SE
+metric existence is Sasaki--Einstein metric existence (Vol~III). Files (toric central charges /
+R-charges are not always rational, and $a$-maximization needs no gravity dual; the match to
+$\operatorname{Vol}(Y)$ is a check, not an input). The finite toric calculation
+Z-min volume matches the GMSW closed form, and the central charge is irrational, not rational.
+
+\medskip\noindent\textsf{\textcolor{RoyalBlue}{\textbf{\S\ref{sec:VI6-gap}\enspace What is and is not given.}}}\enspace
+Scope and limitations. the
+chapter computes both sides for two symmetric cones and computes the
+$Y^{2,1}$ geometry while importing its gauge-side match; it routes the
+$a$-theorem and the accidental-symmetry treatment to Part~III (the dynamics of $a$-maximization), the Sasaki--Einstein metric
+existence to Vol~III (Sasaki--Einstein metric existence), the subleading-$N$ and Kaluza--Klein spectrum to Part~III,
+the toric-duality use of the invariance to Chapter~7, and the renormalization-group flow / cascade
+to Chapter~8.
+
+\medskip\noindent\textbf{Related constructions.}\enspace
+For toric quivers the Butti--Zaffaroni comparison relates the maximized gauge-theory $a$-function to the minimized Sasaki--Einstein volume, giving $a=\pi^3N^2/(4\operatorname{Vol}(Y))$ at leading order. For $dP_0$ this yields $a=\tfrac13 a(\mathcal N=4,SU(3N))$, also obtained by planar inheritance in Volume~VI, Chapter~10. Part~III discusses the holographic spectrum.
+}
+
+\section*{References}
+\addcontentsline{toc}{section}{References}
+\markboth{References}{References}
+\printbibliography[heading=none]

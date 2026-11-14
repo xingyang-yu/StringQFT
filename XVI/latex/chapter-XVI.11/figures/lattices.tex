@@ -1,0 +1,8 @@
+\begin{tikzpicture}[scale=.58,>=stealth]
+\foreach \k/\title in {0/{$SU(2)$},1/{$SO(3)_+$},2/{$SO(3)_-$}} {
+\begin{scope}[xshift=7*\k cm]
+\draw[->] (-2.6,0)--(2.9,0) node[right] {$e$};\draw[->] (0,-2.5)--(0,2.8) node[above] {$m$};
+\foreach \e in {-2,...,2} {\foreach \m in {-2,...,2} {\pgfmathtruncatemacro{\ok}{mod(abs((1-\k)*(2-\k)*\m/2+\k*(2-\k)*\e+\k*(\k-1)*(\e+\m)/2),2)}
+\ifnum\ok=0 \fill (\e,\m) circle (3pt);\else \draw[gray] (\e,\m) circle (2pt);\fi}}
+\node at (0,-3.2) {\title};\end{scope}}
+\end{tikzpicture}

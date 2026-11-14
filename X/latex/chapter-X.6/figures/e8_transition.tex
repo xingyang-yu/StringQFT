@@ -1,0 +1,107 @@
+\begin{tikzpicture}[x=0.62cm,y=0.57cm,>=stealth,
+ every node/.style={font=\scriptsize}]
+\definecolor{dSix}{RGB}{176,87,24}
+\definecolor{nFive}{RGB}{31,82,163}
+\definecolor{dEight}{RGB}{105,56,142}
+\definecolor{mirrorFour}{RGB}{24,115,107}
+\begin{scope}[shift={(0,0)}]
+\node[font=\small,anchor=west] at (0,3.35) {(a) outside M9, one orientifold side};
+\draw[->,gray] (0,0.4)--(8.9,0.4) node[right] {$x^6$};
+\draw[->,gray] (0,0.4)--(0,2.8) node[left] {$x^{7,8,9}$};
+\node[nFive] at (1.2,2.75) {half NS5};
+\draw[nFive,thick] (1.2,1.65) circle (0.18);
+\draw[dSix,very thick] (0.5,1.65)--(3.2,1.65);
+\foreach \i in {0,...,7} {
+ \pgfmathsetmacro{\xx}{3.2+0.57*\i}
+ \draw[dEight,thick] (\xx,1.0)--(\xx,2.1);
+}
+\draw[thick,dashed] (8.1,0.8)--(8.1,2.4);
+\node at (5.25,2.5) {eight local D8s};
+\node[anchor=west] at (8.15,1.65) {O8};
+\end{scope}
+\begin{scope}[shift={(10.2,0)}]
+\node[font=\small,anchor=west] at (0,3.35) {(b) pull in one external D8 cap};
+\draw[dEight,thick] (0.65,0.9)--(0.65,2.2);
+\foreach \i in {0,...,7} {
+ \pgfmathsetmacro{\xx}{2.05+0.57*\i}
+ \draw[dEight,thick] (\xx,0.9)--(\xx,2.2);
+}
+\draw[thick,dashed] (7.25,0.75)--(7.25,2.35);
+\draw[dSix,very thick] (0.67,1.6)--(2.03,1.6);
+\draw[nFive,thick] (1.25,2.35) circle (0.18);
+\node[dEight] at (0.65,0.55) {cap};
+\node[dEight] at (4.05,0.55) {local $D8_{1\ldots8}$};
+\node at (4.2,2.75) {$U(1)_{\rm D6}-U(1)_{\rm NS5}$};
+\node at (4.2,0.05) {effective rank $1$, free $\mathbb H$};
+\end{scope}
+\begin{scope}[shift={(0,-4.5)}]
+\node[font=\small,anchor=west] at (0,3.5) {(c) half NS5 crosses all eight local D8s};
+\draw[dEight,thick] (0.4,0.55)--(0.4,2.7);
+\draw[dSix,very thick] (0.42,1.1)--(1.25,1.1);
+\foreach \i in {0,...,7} {
+ \pgfmathsetmacro{\xx}{1.28+0.72*\i}
+ \draw[dEight,thick] (\xx,0.55)--(\xx,2.7);
+ \pgfmathsetmacro{\yy}{1.32+0.17*\i}
+ \draw[dSix,thick] (\xx,\yy)--(6.85,\yy)--(7.39,2.0);
+}
+\draw[nFive,thick] (7.65,2.0) circle (0.26);
+\draw[thick,dashed] (8.45,0.55)--(8.45,2.8);
+\node at (4.1,0.1) {$1\mid1,2,3,4,5,6,7\mid8$};
+\node at (4.2,3.0) {one new D6 from each local D8};
+\node at (8.45,0.2) {O8};
+\end{scope}
+\begin{scope}[shift={(10.2,-4.5)}]
+\node[font=\small,anchor=west] at (0,3.5) {(d) meet mirror, split on O8, reconnect};
+\draw[dEight,thick] (0.6,0.65)--(0.6,2.6);
+\draw[dEight,thick] (3.0,0.65)--(3.0,2.6);
+\draw[dEight,thick] (5.3,0.65)--(5.3,2.6);
+\draw[thick,dashed] (7.55,0.55)--(7.55,2.75);
+\node at (0.6,0.3) {$D8_6$};
+\node at (3.0,0.3) {$D8_7$};
+\node at (5.3,0.3) {$D8_8$};
+\node at (8.12,0.35) {O8};
+\foreach \i in {0,...,5} {
+ \pgfmathsetmacro{\yy}{0.9+0.26*\i}
+ \draw[dSix,thin] (0.6,\yy)--(3.0,\yy);
+}
+\foreach \i in {0,...,2} {
+ \pgfmathsetmacro{\yy}{1.28+0.17*\i}
+ \draw[dSix,thick] (3.0,\yy)--(5.3,\yy);
+}
+\foreach \i in {0,...,3} {
+ \pgfmathsetmacro{\upper}{1.94+0.16*\i}
+ \pgfmathsetmacro{\lower}{0.76+0.12*\i}
+ \pgfmathsetmacro{\pairx}{7.78+0.10*\i}
+ \draw[mirrorFour,thick] (3.0,\upper)--(7.55,\upper);
+ \draw[mirrorFour,thick] (5.3,\lower)--(7.55,\lower);
+ \draw[mirrorFour,densely dotted] (7.55,\upper)
+  .. controls (\pairx,\upper) and (\pairx,\lower) .. (7.55,\lower);
+}
+\draw[nFive,thick,fill=white] (7.55,2.78) circle (0.16);
+\draw[nFive,thick,fill=white] (7.55,0.55) circle (0.16);
+\node[anchor=west] at (0.1,3.0) {$6\rightarrow (3+4)=7\rightarrow 2\times4=8$};
+\node[font=\tiny] at (4.2,-0.15) {three orange D6s; four green mirror pairs};
+\end{scope}
+\begin{scope}[shift={(0,-9.0)}]
+\node[font=\small,anchor=west] at (0,3.4) {(e) large magnetic graph};
+\draw[thick] (0.5,1.7)--(8.5,1.7);
+\draw[thick] (6.5,1.7)--(6.5,2.7);
+\foreach \x/\r in {0.5/1,1.5/1,2.5/2,3.5/3,4.5/4,5.5/5,6.5/6,7.5/4,8.5/2}{
+ \node[circle,draw,fill=white,minimum size=5mm] at (\x,1.7) {\r};
+}
+\node[circle,draw=dSix,fill=white,minimum size=5mm] at (6.5,2.7) {$3$};
+\node[font=\tiny] at (4.5,0.9) {fork $U(3),U(4)$ from D6; terminal $U(2)$ from NS5};
+\node at (4.5,0.25) {$\sum r_i-1=30$; terminal $U(2)$ has no adjoint loop};
+\end{scope}
+\begin{scope}[shift={(10.2,-9.0)}]
+\node[font=\small,anchor=west] at (0,3.4) {(f) specified transverse slice};
+\draw[thick] (0.7,1.7)--(7.7,1.7);
+\draw[thick] (5.7,1.7)--(5.7,2.7);
+\foreach \x/\r in {0.7/1,1.7/2,2.7/3,3.7/4,4.7/5,5.7/6,6.7/4,7.7/2}{
+ \node[circle,draw,fill=white,minimum size=5mm] at (\x,1.7) {\r};
+}
+\node[circle,draw,fill=white,minimum size=5mm] at (5.7,2.7) {$3$};
+\node at (4.2,0.8) {balanced affine $E_8$};
+\node at (4.2,0.2) {$\sum r_i-1=29=30-1$};
+\end{scope}
+\end{tikzpicture}

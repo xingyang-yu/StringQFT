@@ -1,0 +1,448 @@
+\chapter{The $T_N$ theories and non-Lagrangian fixtures}
+\label{ch:XIA6}
+
+A gauge tube needs matter at its ends. For the $A_1$ compactification that matter was a free trifundamental. The same three-punctured sphere at higher rank supplies an interacting sector. How can we calculate with such a sector before knowing a vector and hypermultiplet action for it? The punctures still specify Coulomb differentials, background masses and flavor currents. These quantities let us construct a block, gauge a flavor subgroup, and compare the resulting description with a familiar gauge theory.
+
+We begin with three full punctures and derive the Coulomb spectrum of $T_N$. Protected Higgs operators then explain why $T_3$ is special. We construct the relevant exceptional root system explicitly, while taking its physical current interpretation from the class-S construction. Finally we study the Argyres--Seiberg frame of $SU(3)$ with six flavors and sew two $T_4$ blocks. The calculations use the spectral curve of Chapter~4, full punctures from Chapter~5, and the $\mathcal N=2$ multiplets and gauge screening recalled in Chapter~3. The aim is to use a strongly coupled block with the same care about charges and parameters as an elementary hypermultiplet.
+
+\section{Three full punctures}
+\label{sec:XIA6-three}
+
+The first question is how many Coulomb coordinates a trinion actually carries. Put the punctures at $0,1,\infty$ on $\mathbb P^1$. Fix their masses to zero. A full puncture then permits a pole of order $k-1$ for the degree-$k$ invariant differential. With $K$ the canonical bundle, the coefficient is a section of
+\begin{equation}
+ c_k\in H^0\!\left(\mathbb P^1,K^k((k-1)(0+1+\infty))\right),
+ \qquad 2\leq k\leq N.
+ \label{eq:XIA6-bundle}
+\end{equation}
+We use $c_k$ as the coefficient of $\det(x-\Phi)$, so that the spectral convention of Chapter~4 is $\phi_k=-c_k$. This sign does not change the section count. Since $\lambda=x\,dz$ has mass dimension one and $z$ is dimensionless, a variable coefficient of $c_k$ has dimension $k$.
+
+The allowed poles at the two finite punctures can be removed by multiplying by $[z(z-1)]^{k-1}$. The resulting coefficient has no finite pole, hence is a polynomial $P_k$. Thus
+\begin{equation}
+ c_k=\frac{P_k(z)}{[z(z-1)]^{k-1}}(dz)^k,
+ \qquad P_k(z)=\sum_{j\geq0}u_{k,j}z^j.
+ \label{eq:XIA6-polynomial}
+\end{equation}
+The infinity puncture limits this polynomial. Set $w=1/z$, including the Jacobian of the differential rather than transforming its coefficient alone. Each monomial becomes
+\begin{equation}
+ \frac{z^j(dz)^k}{[z(z-1)]^{k-1}}
+ =(-1)^k\frac{w^{-j-2}}{(1-w)^{k-1}}(dw)^k.
+ \label{eq:XIA6-infinity}
+\end{equation}
+Its pole has order $j+2$. The full-puncture condition gives the decisive degree bound
+\begin{equation}
+ j+2\leq k-1\quad\Longleftrightarrow\quad 0\leq j\leq k-3,
+ \qquad d_k=k-2.
+ \label{eq:XIA6-bound}
+\end{equation}
+For $k=2$ the interval is empty, so $d_2=0$. Distinct monomials have distinct leading pole orders at infinity. Their independence also follows by multiplying any proposed linear relation by the common denominator. We have therefore obtained a basis, rather than just an upper bound on its size.
+
+The bundle degree reproduces the answer and explains why the count grows linearly with $k$.
+\begin{equation}
+ \deg K^k((k-1)\textstyle\sum p_i)=-2k+3(k-1)=k-3,
+ \qquad h^0(\mathbb P^1,\mathcal O(k-3))=k-2.
+ \label{eq:XIA6-degree}
+\end{equation}
+The last formula includes $k=2$, since $\mathcal O(-1)$ has no section. Summing the graded multiplicities gives the Coulomb rank
+\begin{equation}
+ r(T_N)=\sum_{k=2}^N(k-2)=\frac{(N-1)(N-2)}2.
+ \label{eq:XIA6-rank}
+\end{equation}
+The first examples teach more than the total rank alone. $T_2$ has no Coulomb coordinate, $T_3$ has one coordinate of dimension three, and $T_4$ has one of dimension three and two of dimension four. Explicitly,
+\begin{equation}
+ c_2=0,\qquad c_3=\frac{u_{3,0}(dz)^3}{z^2(z-1)^2},\qquad
+ c_4=\frac{(u_{4,0}+u_{4,1}z)(dz)^4}{z^3(z-1)^3}.
+ \label{eq:XIA6-first}
+\end{equation}
+The last expression exists only when $N\geq4$. In its infinity chart the two terms have orders two and three, both permitted for $k=4$. A quadratic numerator would give order four and fail. For $T_5$ the changed degree adds
+\begin{equation}
+ c_5=\frac{(u_{5,0}+u_{5,1}z+u_{5,2}z^2)(dz)^5}{z^4(z-1)^4},
+ \qquad (d_2,d_3,d_4,d_5)=(0,1,2,3).
+ \label{eq:XIA6-tfive}
+\end{equation}
+This is the calculation a reader can repeat for any $N$.
+
+\begin{figure}[tb]
+ \centering\input{chapter-XVI.6/figures/trinion.tex}
+ \caption{A three-full-puncture sphere and its rational differential. The finite charts remove the denominator, while the infinity chart restricts its numerator. Each dot in the right panel is one independent Coulomb coordinate of the indicated dimension for $T_5$. The absence of a dimension-two dot is common to all $T_N$.}
+ \label{fig:XIA6-trinion}
+\end{figure}
+
+Masses are different parameters. Each full puncture has a traceless Cartan residue with $N-1$ independent eigenvalues. For three punctures,
+\begin{equation}
+ M_i=\operatorname{diag}(m_{i,1},\ldots,m_{i,N}),\qquad
+ \sum_{a=1}^Nm_{i,a}=0,\qquad r_{\mathrm{mass}}=3(N-1).
+ \label{eq:XIA6-masses}
+\end{equation}
+These are dimension-one backgrounds, not the variable $u_{k,j}$. Replacing the massless poles by poles of order $k$ would count the larger bundle $K^k(k\sum p_i)$ as if every leading coefficient were free.
+\begin{equation}
+ d_k^{\mathrm{unfixed}}=h^0(\mathcal O(k))=k+1,
+ \qquad d_k^{\mathrm{unfixed}}-d_k=3.
+ \label{eq:XIA6-wrongmass}
+\end{equation}
+At each degree the three extra leading coefficients are fixed by the three mass residues. Across degrees they are functions of the same mass eigenvalues. This explains why the larger section space cannot be called the Coulomb branch at fixed masses. The absence of Coulomb coordinates for $T_2$ likewise says nothing by itself about whether its matter is free; that identification requires the physical fixture construction.
+
+\section{Protected operators and the exceptional $T_3$ symmetry}
+\label{sec:XIA6-operators}
+
+Which operators couple a block to background flavor fields? Each full leg has a dimension-two moment map $\mu_i$ in its $SU(N)$ adjoint. The protected operators conventionally called $Q_{(k)}$ have the sourced assignments
+\begin{equation}
+ Q_{(k)}\in(\wedge^k\mathbf N,\wedge^k\mathbf N,\wedge^k\mathbf N),
+ \qquad \Delta(Q_{(k)})=k(N-k),\qquad 1\leq k\leq N-1.
+ \label{eq:XIA6-q}
+\end{equation}
+All three fundamental orientations are chosen together; $Q_{(N-k)}$ is conjugate to $Q_{(k)}$. These assignments specify named operators, not a presentation of their full chiral ring.
+
+For $N=2$, the representation $(\mathbf2,\mathbf2,\mathbf2)$ is pseudoreal. The physical $T_2$ fixture is a free half-hypermultiplet in this representation. Its eight complex representation components give four full-hyper equivalents for anomaly counting.
+\begin{equation}
+ \Delta(Q_{(1)})=1,\qquad \dim(\mathbf2,\mathbf2,\mathbf2)=8,
+ \qquad n_h(T_2)=\tfrac12\,8=4.
+ \label{eq:XIA6-ttwo}
+\end{equation}
+Its moment maps are quadratic composites of these fields. Counting them as additional independent free hypers would double count operators. Freeness here is the fixture identification, consistent with the spectrum derived above.
+
+For $N=3$, both $Q$ representations instead have dimension two. Together with the three moment maps they fit the decomposition
+\begin{equation}
+ \mathbf{78}=(\mathbf8,\mathbf1,\mathbf1)\oplus
+ (\mathbf1,\mathbf8,\mathbf1)\oplus(\mathbf1,\mathbf1,\mathbf8)
+ \oplus(\mathbf3,\mathbf3,\mathbf3)\oplus
+ (\overline{\mathbf3},\overline{\mathbf3},\overline{\mathbf3}),
+ \qquad 24+27+27=78.
+ \label{eq:XIA6-branching}
+\end{equation}
+The physical $T_3$ identification assigns these operators to the moment maps of an enhanced $\mathfrak e_6$ flavor algebra. Counting 78 components is not enough to establish that assignment. We can, however, derive the associated root algebra and expose what the dimension count leaves out.
+
+Take three orthogonal copies of the plane in $\mathbb R^3$ whose coordinates sum to zero. In each copy, let $e_a$ be the orthonormal coordinate vectors and define the weights of the fundamental representation
+\begin{equation}
+ w_a=e_a-\tfrac13(e_1+e_2+e_3),\qquad
+ w_a\cdot w_b=\delta_{ab}-\tfrac13,\qquad \sum_aw_a=0.
+ \label{eq:XIA6-weights}
+\end{equation}
+The six $SU(3)$ roots in a given plane are $w_a-w_b$ with $a\ne b$. Adding the trifundamental weights and their negatives produces the set
+\begin{equation}
+ \mathcal R=\bigcup_{i=1}^3\{(w_a-w_b)_i\mid a\ne b\}
+ \ \cup\ \{\ \pm(w_a,w_b,w_c)\mid a,b,c=1,2,3\ \}.
+ \label{eq:XIA6-roots}
+\end{equation}
+There are $18+54=72$ distinct vectors. Each has squared length two, since a triple weight has length $3(2/3)=2$. They span six dimensions, the sum of the three planes.
+
+The nontrivial test is reflection closure. For roots of length two the reflection is
+\begin{equation}
+ s_\alpha(v)=v-(v\cdot\alpha)\alpha.
+ \label{eq:XIA6-reflect}
+\end{equation}
+Reflections in roots of one $SU(3)$ permute its three weights, preserving the displayed set. It remains to check a triple-weight root $\alpha=(w_a,w_b,w_c)$. For another positive triple $v=(w_d,w_e,w_f)$, let $m$ be the number of equal indices in corresponding positions. Then
+\begin{equation}
+ v\cdot\alpha=m-1,\qquad m=0,1,2,3.
+ \label{eq:XIA6-match}
+\end{equation}
+For $m=0$, $v+\alpha$ is a negative triple, using $w_1+w_2+w_3=0$ in each plane. For $m=1$ the reflection fixes $v$. For $m=2$, $v-\alpha$ is a root in the remaining plane. For $m=3$ it gives $-\alpha$. A root $\beta$ in one plane has $\beta\cdot\alpha=0,\pm1$; a nonzero value sends it to a triple or its negative by the same weight-sum identity. Negating $v$ completes the cases. Thus the whole set is reflection closed.
+
+A simple system makes the Dynkin type explicit. Let $r_1=e_2-e_1$, $r_2=e_3-e_2$ in one plane, with subscripts indicating the plane, and choose
+\begin{equation}
+ (\alpha_1,\ldots,\alpha_6)=
+ \bigl((r_1)_1,(r_2)_1,(r_1)_2,(r_2)_2,(r_1)_3,
+ (-w_3,-w_3,-w_2)\bigr).
+ \label{eq:XIA6-simple}
+\end{equation}
+The inner products give the Cartan matrix
+\begin{equation}
+ A_{ij}=\alpha_i\cdot\alpha_j=
+ \begin{pmatrix}
+ 2&-1&0&0&0&0\\-1&2&0&0&0&-1\\
+ 0&0&2&-1&0&0\\0&0&-1&2&0&-1\\
+ 0&0&0&0&2&-1\\0&-1&0&-1&-1&2
+ \end{pmatrix},\qquad \det A=3.
+ \label{eq:XIA6-cartan}
+\end{equation}
+Its three arms have lengths two, two and one. This is the $E_6$ diagram shown in Figure~\ref{fig:XIA6-roots}. Removing a positive triple while retaining its negative immediately destroys reflection closure, since reflecting the negative in itself requires the missing positive vector. A dimension count would not detect this failure of algebraic structure.
+
+\begin{figure}[tb]
+ \centering\input{chapter-XVI.6/figures/roots.tex}
+ \caption{The $E_6$ simple roots of \eqref{eq:XIA6-simple}. An edge denotes inner product $-1$, and absent edges denote zero inner product. The three $SU(3)$ weight planes supply 18 roots; the triple weights and their negatives supply 54 more. The graph identifies a root algebra, while the physical flavor-current assignment uses the $T_3$ construction.}
+ \label{fig:XIA6-roots}
+\end{figure}
+
+Changing $N$ shows why this enhancement argument is special. For $T_4$ the three $Q$ dimensions and representation sizes are
+\begin{equation}
+ \begin{gathered}
+ (\Delta Q_{(1)},\Delta Q_{(2)},\Delta Q_{(3)})=(3,4,3),\\
+ (\dim R_1,\dim R_2,\dim R_3)=(4^3,6^3,4^3)=(64,216,64).
+ \end{gathered}
+ \label{eq:XIA6-tfourq}
+\end{equation}
+They are not dimension-two moment maps. The $T_3$ root calculation therefore cannot simply be repeated as a current enhancement argument for $T_4$. For $T_3$ the three puncture Cartans give six independent masses, in agreement with the rank-six enhanced algebra; the global form of its flavor group requires further information.
+
+\section{Gauging a flavor subgroup}
+\label{sec:XIA6-gauge}
+
+To attach a vector multiplet we need the current two-point normalization, not a list of elementary fields inside the block. Normalize $SU(n)$ generators in the fundamental by
+\begin{equation}
+ \operatorname{tr}_{\mathbf n}(T_aT_b)=\tfrac12\delta_{ab},\qquad
+ T(\mathbf n)=\tfrac12,\qquad T(\mathrm{adj})=n.
+ \label{eq:XIA6-trace}
+\end{equation}
+Here $h^\vee$ is the dual Coxeter number, with $h^\vee_{SU(n)}=n$ and $h^\vee_{E_6}=12$. The normalized invariant form is $\operatorname{Tr}_{\mathrm{adj}}/(2h^\vee)$. Write $k$ for the flavor level in which a full fundamental hyper has $k=2$. An interacting sector at level $k$ contributes $k/2$ to screening. For independent sectors and ordinary full hypers the one-loop coefficient is
+\begin{equation}
+ b_0=2h^\vee-\sum_{\mathrm{sectors}}\frac{k_i}2
+                    -\sum_{\mathrm{full\ hypers}}2T(R),
+ \qquad \beta(g)=-\frac{b_0}{16\pi^2}g^3+\cdots.
+ \label{eq:XIA6-beta}
+\end{equation}
+The level already includes all current-carrying degrees of freedom of the specified sector. Adding the block's protected operators as extra matter would count its screening twice. A full $T_N$ leg has the sourced level
+\begin{equation}
+ k_{SU(N)}(T_N)=2N,\qquad \frac{k_{SU(N)}}2=N.
+ \label{eq:XIA6-fulllevel}
+\end{equation}
+Thus its contribution is equivalent to $N$ full fundamental flavors for this purpose. It need not consist of $N$ free hypers.
+
+For $T_3$ we will gauge a different subgroup, a root $SU(2)\subset E_6$. The roots perpendicular to its root $\alpha$ form an $A_5$ root system. For $\alpha^2=2$, the coroot $H_\alpha$ acts on a root vector of root $\beta$ with eigenvalue $\beta\cdot\alpha$. The physical $SU(2)$ generator is $H_\alpha/2$. One way to see the commutant size is to count its charges $q=\beta\cdot\alpha/2$ on the 72 roots in \eqref{eq:XIA6-roots}.
+\begin{equation}
+ \begin{array}{c|rrrrr}
+ q&-1&-\frac12&0&\frac12&1\\\hline
+ \#\text{ roots}&1&20&30&20&1
+ \end{array}
+ \qquad \mathfrak e_6\supset\mathfrak{su}(2)\oplus\mathfrak{su}(6).
+ \label{eq:XIA6-charges}
+\end{equation}
+Of the six Cartan generators, one completes the $SU(2)$ triplet, and five complete the $SU(6)$ adjoint from its 30 roots. Consequently
+\begin{equation}
+ \mathbf{78}=(\mathbf3,\mathbf1)\oplus(\mathbf1,\mathbf{35})
+                 \oplus(\mathbf2,\mathbf{20})
+ \label{eq:XIA6-su2branch}
+\end{equation}
+under $SU(2)\times SU(6)$. To verify the commutant type directly, choose $\alpha=(e_3-e_1)_1$. A triple root is perpendicular precisely when its first weight is $\pm w_2$. Together with the roots in planes two and three, these give $18+12=30$ perpendicular roots. In the notation of Section~\ref{sec:XIA6-operators}, set
+\begin{equation}
+ \begin{gathered}
+ \gamma_1=(w_2,w_1,w_3),\quad \gamma_2=(r_1)_2,\quad
+ \gamma_3=(r_2)_2,\\
+ \gamma_4=(-w_2,-w_3,-w_2),\quad \gamma_5=(r_1)_3.
+ \end{gathered}
+ \label{eq:XIA6-commutant}
+\end{equation}
+Their only off-diagonal nonzero inner products are $\gamma_i\cdot\gamma_{i+1}=-1$, giving the five-node $A_5$ chain. Their span is the rank-five perpendicular Cartan. The embedding has index one because the subgroup roots retain squared length two. For the $SU(2)$ generator $H_\alpha/2$, the same normalization can be read from the charge trace,
+\begin{equation}
+ \operatorname{tr}_{\mathbf{78}}(H_\alpha/2)^2
+ =2+40\left(\tfrac12\right)^2=12,\qquad
+ \frac{12}{2h^\vee_{E_6}}=\frac{12}{24}=\frac12.
+ \label{eq:XIA6-embeddingtrace}
+\end{equation}
+This equals the normalized $SU(2)$ fundamental trace. The sourced $E_6$ level six therefore restricts to the same numerical level on this $SU(2)$ and on the index-one commuting $SU(6)$.
+
+Now couple that $SU(2)$ current to an $\mathcal N=2$ vector and one full hypermultiplet in its fundamental. Let $q^a,\widetilde q_a$, $a=1,2$, be the two complex scalars in conjugate representations. The matter content and its contributions are
+\begin{equation}
+ q\in\mathbf2_g,\quad\widetilde q\in\overline{\mathbf2}_g,
+ \qquad n_h(q,\widetilde q)=2,\qquad 2T(\mathbf2)=1.
+ \label{eq:XIA6-doublet}
+\end{equation}
+Although $\mathbf2$ is pseudoreal, the specified matter is a full hyper, not a half-hyper. It is charged at nonzero gauge coupling. Calling it a neutral free hyper would give both the wrong screening and the wrong anomaly contribution. Its coupling to the adjoint chiral $\varphi_g$ illustrates the charge explicitly,
+\begin{equation}
+ W=\sqrt2\,\widetilde q_a(\varphi_g)^a{}_bq^b
+       +\sqrt2\,\varphi_g^A\mu^A_{T_3},\qquad
+ b_0=4-\frac62-1=0.
+ \label{eq:XIA6-coupling}
+\end{equation}
+The second term denotes the coupling to the block's moment map in the same generator convention. Its existence is part of the proposed gauging, not a constituent-field action for $T_3$.
+
+Changing the added matter makes the cancellation discriminating. If $n$ is the number of full-doublet equivalents, then
+\begin{equation}
+ b_0(n)=1-n,\qquad
+ b_0(0)=1,\quad b_0(\tfrac12)=\tfrac12,\quad b_0(1)=0.
+ \label{eq:XIA6-changedbeta}
+\end{equation}
+Only the full doublet supplies the missing unit. The Argyres--Seiberg trace convention has $T_{\mathrm{AS}}(\mathbf2)=1=2T(\mathbf2)$. Its displayed current-algebra coefficient, denoted here by $B_{\mathrm{AS}}$, obeys
+\begin{equation}
+ B_{\mathrm{AS}}=-4h^\vee+\sum_i k_i+\sum_R4T(R)=-2b_0.
+ \label{eq:XIA6-asconversion}
+\end{equation}
+The sign and factor cannot be fixed by a zero alone. Pure $SU(2)$ has $(b_0,B_{\mathrm{AS}})=(4,-8)$, while the $T_3$ gauging without the doublet has $(1,-2)$. These nonzero examples fix the conversion. The source extracts $k_{E_6}=6$ by assuming the proposed conformal frame, so reinserting that level into \eqref{eq:XIA6-coupling} is a conditional consistency calculation, not independent evidence for the duality. Vanishing $b_0$ alone also does not establish existence of an arbitrary proposed gauging.
+
+\section{The Argyres--Seiberg comparison}
+\label{sec:XIA6-as}
+
+Can the charged $T_3$ construction describe a familiar gauge theory? The Argyres--Seiberg proposal relates $SU(3)$ with six full fundamental hypers to $SU(2)$ gauging the root subgroup of $T_3$, together with precisely the full doublet just described. Figure~\ref{fig:XIA6-as} keeps this doublet visible. We compare Coulomb degrees, anomalies and continuous flavor data. A matching list constrains the proposal but does not determine the entire infrared theory or its coupling map.
+
+\begin{figure}[tb]
+ \centering\input{chapter-XVI.6/figures/as.tex}
+ \caption{The two proposed frames. The left circle is an $SU(3)$ vector coupled to six full fundamental hypers. The right circle gauges the root $SU(2)$ of the $T_3$ block and also couples to a full fundamental hyper $q,\widetilde q$. The latter is charged under the displayed gauge group. The commuting $SU(6)$ flavor currents lie in $T_3$.}
+ \label{fig:XIA6-as}
+\end{figure}
+
+First count ordinary multiplets in the weak frame. For a full hyper, $n_h$ is the complex dimension of its gauge representation, not just the number of flavor labels. Hence
+\begin{equation}
+ (n_v,n_h)_{SU(3),N_f=6}=(3^2-1,6\cdot3)=(8,18).
+ \label{eq:XIA6-weakcount}
+\end{equation}
+The interacting $T_3$ sector has effective anomaly coordinates $(5,16)$. These coordinates are defined by its two conformal anomalies,
+\begin{equation}
+ a=\frac{5n_v+n_h}{24},\qquad c=\frac{2n_v+n_h}{12},
+ \qquad (n_v,n_h)_{T_3}=(5,16).
+ \label{eq:XIA6-effective}
+\end{equation}
+They do not assert that $T_3$ contains five elementary vectors and sixteen elementary hypers. For this frame the same numbers follow by source-based subtraction of the ordinary gauge and doublet contributions,
+\begin{equation}
+ (n_v,n_h)_{T_3}=(8,18)-(3,0)-(0,2)=(5,16).
+ \label{eq:XIA6-subtract}
+\end{equation}
+The spectral relation $n_v=\sum_k(2k-1)d_k$ also gives $5\cdot1=5$ for its single cubic coordinate. That relation supplies a protected anomaly comparison; it does not provide constituent fields for the sector.
+
+Adding the gauging back gives the two independent anomaly coefficients of the full system,
+\begin{equation}
+ (n_v,n_h)_{\mathrm{gauged}}=(5+3,16+2)=(8,18),\qquad
+ a=\frac{40+18}{24}=\frac{29}{12},\quad
+ c=\frac{16+18}{12}=\frac{17}{6}.
+ \label{eq:XIA6-ac}
+\end{equation}
+The doublet alone has $a=1/12$ and $c=1/6$. Replacing it with one gauge-neutral full hyper would change $n_h$ by $-1$ and fail both the anomaly and screening calculations.
+
+A different erroneous addition is suggested by the preceding chapter. Its two external nilpotent closures gave four neutral Goldstone hypers, alongside an $SU(3)$ six-flavor residual frame. Those hypers belong to that Higgs-flow endpoint. The present comparison concerns the six-flavor theory itself. Adding them on only one side would give
+\begin{equation}
+ (n_v,n_h)_{\mathrm{wrong}}=(8,22),\qquad
+ a_{\mathrm{wrong}}=\frac{31}{12},\qquad
+ c_{\mathrm{wrong}}=\frac{19}{6}.
+ \label{eq:XIA6-goldstoneerror}
+\end{equation}
+The shifts are $4/24$ and $4/12$, respectively. Keeping separate infrared sectors visible prevents this mistaken use of the earlier closure example.
+
+The Coulomb degrees also agree without identifying coordinates absolutely. The weak $SU(3)$ vector supplies its quadratic and cubic Casimirs. In the proposed frame the $SU(2)$ vector supplies degree two and the $T_3$ block supplies degree three.
+\begin{equation}
+ \{\Delta u\}_{SU(3)}=\{2,3\}
+ =\{2\}_{SU(2)}\cup\{3\}_{T_3}.
+ \label{eq:XIA6-cbmatch}
+\end{equation}
+This comparison fixes graded dimensions. It does not fix a multiplicative normalization of Seiberg--Witten periods or a map between the two gauge couplings.
+
+In the weak frame the six flavor labels give $\mathfrak{su}(6)\oplus\mathfrak u(1)$. In the proposed frame the root $SU(2)$ leaves the $\mathfrak{su}(6)$ commutant of Section~\ref{sec:XIA6-gauge}. The full pseudoreal doublet has continuous flavor algebra $\mathfrak{so}(2)\simeq\mathfrak u(1)$. Thus
+\begin{equation}
+ \mathfrak f_{\mathrm{weak}}=\mathfrak{su}(6)\oplus\mathfrak u(1),\qquad
+ \mathfrak f_{\mathrm{gauged}}=\mathfrak{su}(6)\oplus\mathfrak{so}(2),
+ \qquad \operatorname{rank}\mathfrak f=5+1=6.
+ \label{eq:XIA6-flavormatch}
+\end{equation}
+The nonabelian level has a simple weak-frame trace calculation. Regarding the hypers as a bifundamental of gauge $SU(3)$ and flavor $SU(6)$, the flavor generator is $I_3\otimes t_A$. Its index is
+\begin{equation}
+ \operatorname{tr}_{\mathbf3\otimes\mathbf6}
+ [(I_3\otimes t_A)(I_3\otimes t_B)]
+ =3\,\operatorname{tr}_{\mathbf6}(t_At_B)=\tfrac32\delta_{AB},
+ \qquad k_{SU(6)}=4\cdot\tfrac32=6.
+ \label{eq:XIA6-flavortrace}
+\end{equation}
+The index-one commutant in $T_3$ has the same sourced level. This is a third anomaly coefficient, distinct from $a,c$. Its extraction and the effective anomaly subtraction nevertheless share the proposed dual-frame premises. These agreements check the charge assignments and normalization consistently; they do not constitute an independent derivation of the Argyres--Seiberg duality. We have compared continuous algebras and local protected quantities, leaving global flavor quotients, line operators and the full BPS spectrum unspecified.
+
+\section{Two $T_4$ blocks and a complete gluing}
+\label{sec:XIA6-tfour}
+
+We can now use a higher-rank block in a full construction. Take two $T_4$ fixtures and gauge one full leg from each diagonally by $SU(4)$. Four external full punctures remain. The two trinions and the tube form a four-punctured sphere, as in Figure~\ref{fig:XIA6-gluing}. Both blocks contribute level eight to the gauge current, so
+\begin{equation}
+ b_0=2h^\vee_{SU(4)}-\tfrac12(k_L+k_R)=8-4-4=0.
+ \label{eq:XIA6-tfourbeta}
+\end{equation}
+The physical class-S sewing supplies the candidate gauging. This cancellation is its screening check.
+
+Each $T_4$ has $(d_2,d_3,d_4)=(0,1,2)$. The vector on the tube adds one Casimir at each of degrees two, three and four. Consequently
+\begin{equation}
+ (d_2,d_3,d_4)_{\mathrm{sewn}}
+ =2(0,1,2)+(1,1,1)=(1,3,5),\qquad r=1+3+5=9.
+ \label{eq:XIA6-tfourspectrum}
+\end{equation}
+The same result follows directly on the four-full-puncture sphere. The degree-$k$ bundle has four pole divisors instead of three,
+\begin{equation}
+ \deg L_k=-2k+4(k-1)=2k-4,\qquad
+ d_k=h^0(\mathcal O(2k-4))=2k-3.
+ \label{eq:XIA6-fourbundle}
+\end{equation}
+At $k=2,3,4$ this is precisely $(1,3,5)$. Omitting the gauge Casimirs would give $(0,2,4)$ and rank six. The tube therefore carries Coulomb information as well as the coupling used to join the blocks.
+
+For an explicit changed surface calculation, put the four punctures at $0,1,t,\infty$ with $t\ne0,1$. Removing the three finite denominators gives
+\begin{equation}
+ c_k=\frac{P_k(z)(dz)^k}{[z(z-1)(z-t)]^{k-1}},\qquad
+ \deg P_k\leq2k-4.
+ \label{eq:XIA6-fourbasis}
+\end{equation}
+Indeed a monomial $z^j$ transforms at infinity into a coefficient proportional to $w^{k-3-j}$, and the pole bound is $j-(k-3)\leq k-1$. Thus there are $2k-3$ monomials. This verifies each graded multiplicity rather than only the total rank.
+
+\begin{figure}[tb]
+ \centering\input{chapter-XVI.6/figures/gluing.tex}
+ \caption{Two $T_4$ blocks joined by an $SU(4)$ tube. Filled ends are full punctures, and four external legs remain after gluing. The tube adds one gauge Casimir in each degree $2,3,4$ and one dimensionless plumbing parameter. Each external full puncture retains three mass directions.}
+ \label{fig:XIA6-gluing}
+\end{figure}
+
+The effective anomalies can also be assembled without introducing fictitious elementary fields. The source-based trinion anomaly subtraction uses an ordinary comparison quiver and its tail. For $T_4$, the original $SU(4)^3$ quiver has two adjacent bifundamentals and four fundamentals at each end. The $SU(2)$--$SU(3)$--$SU(4)$ tail has adjacent bifundamentals and one fundamental at each end. These are comparison-frame matter assignments, not constituents of $T_4$. Their finite counts are
+\begin{equation}
+ n_v^{\mathrm{original}}=3(4^2-1)=45,\qquad
+ n_h^{\mathrm{original}}=(4-2)4^2+2\cdot4^2=64,
+ \label{eq:XIA6-original}
+\end{equation}
+\begin{equation}
+ n_v^{\mathrm{tail}}=(2^2-1)+(3^2-1)+(4^2-1)=26,\qquad
+ n_h^{\mathrm{tail}}=2+4+(2\cdot3+3\cdot4)=24.
+ \label{eq:XIA6-tail}
+\end{equation}
+Subtracting the tail gives the sourced block coordinates and their spectral consistency relation,
+\begin{equation}
+ (n_v,n_h)_{T_4}=(45-26,64-24)=(19,40),\qquad
+ \sum_{k=2}^4(2k-1)d_k=5+2\cdot7=19.
+ \label{eq:XIA6-tfouranomaly}
+\end{equation}
+The quiver subtraction assumes the corresponding source frames. The finite sums explain the numerical values used here; their agreement is conditional on those identifications. General anomaly integration will be developed in the next chapter.
+
+The sewn theory contains two such blocks and one fifteen-dimensional vector multiplet. Its anomalies are therefore
+\begin{equation}
+ \begin{gathered}
+ (n_v,n_h)=(2\cdot19+15,2\cdot40)=(53,80),\\
+ a=\frac{5\cdot53+80}{24}=\frac{115}{8},\qquad
+ c=\frac{2\cdot53+80}{12}=\frac{31}{2}.
+ \end{gathered}
+ \label{eq:XIA6-sewnanomaly}
+\end{equation}
+The spectral calculation checks $n_v=3\cdot1+5\cdot3+7\cdot5=53$. Four remaining full Cartans contribute masses, while the complex structure of the sphere contributes a coupling,
+\begin{equation}
+ r_{\mathrm{mass}}=4(4-1)=12,\qquad
+ \dim_{\mathbb C}\mathcal M_{0,4}=4-3=1.
+ \label{eq:XIA6-sewnparameters}
+\end{equation}
+The cross ratio $t$ is one coordinate on that complex-structure space. A plumbing parameter near a degeneration gives a weak gauge-coupling coordinate, without an absolute normalization of periods being implied. Twelve masses, nine Coulomb coordinates and one marginal parameter have different physical roles.
+
+Finally, why do we need blocks beyond ordinary $\mathcal N=2$ gauge matter? Any ordinary nonabelian gauge factor has a quadratic adjoint Casimir; an abelian factor has a dimension-one scalar coordinate. The isolated $T_N$ spectrum instead satisfies
+\begin{equation}
+ d_1(T_N)=d_2(T_N)=0,\qquad r(T_N)>0\quad(N\geq3).
+ \label{eq:XIA6-obstruction}
+\end{equation}
+Thus an ordinary weak vector/hyper frame cannot reproduce this Coulomb spectrum. With no vector factors, such an ordinary frame would consist of free hypers, incompatible with the sourced interacting $T_N$ sector. This is an obstruction within that specific class of manifest $\mathcal N=2$ descriptions. It does not exclude other ultraviolet constructions, including flows with less manifest supersymmetry. The two-$T_4$ example shows the practical consequence. A usable generalized quiver is built from flavor currents, protected spectra and anomaly coefficients even when its vertices are interacting sectors.
+
+\section*{Take-home message}
+
+Three full massless punctures give $d_k=k-2$ by the infinity-chart bound. The resulting block has neither dimension-one nor dimension-two Coulomb generators. $T_2$ is sourced free matter, while $T_3$ is the sourced interacting $E_6$ fixture. Its explicit roots explain the exceptional algebra available to the protected operators. Gauging uses a current level and actual charged matter. The Argyres--Seiberg comparison needs one full $SU(2)$ doublet; two $T_4$ blocks instead supply all screening of an $SU(4)$ tube. In both examples a complete construction retains block spectra, tube Casimirs, masses and anomaly contributions separately.
+
+\section*{Exercises}
+\label{sec:XIA6-exercises}
+\begin{enumerate}
+ \item Derive the complete $T_5$ differential basis and transform every monomial to $w=1/z$. Submit $(d_2,d_3,d_4,d_5)$, the rank, and the infinity pole orders of the three degree-five basis terms in increasing numerator degree. Explain in writing why allowing pole order $k$ would add fixed mass terms rather than new Coulomb coordinates.
+ \item Construct the 72 vectors in \eqref{eq:XIA6-roots} and the simple roots in \eqref{eq:XIA6-simple}. Submit their Cartan matrix, determinant, rank, and root count. Show the reflection cases classified by $m$ and exhibit a failed reflection after removing just one positive triple. Explain why even a correct root calculation does not prove the physical current enhancement.
+ \item Gauge the root $SU(2)$ of $T_3$ with zero, half, and one full fundamental hyper. Submit the three house $b_0$ values, the corresponding $B_{\mathrm{AS}}$ values, and the pure-$SU(2)$ pair. Derive the trace conversion including its factor of two. State why the source extraction of the level prevents treating the cancellation as independent duality evidence.
+ \item Reconstruct the anomaly subtraction in \eqref{eq:XIA6-subtract}. Submit the $T_3$ effective coordinates, the full gauged $(a,c)$ pair and its pair after wrongly adding four neutral Goldstone hypers. Derive the charged-doublet contribution. Explain which physical flow actually contains those four Goldstones and why replacing the full doublet by one neutral hyper fails.
+ \item Sew two $T_4$ fixtures. Submit the graded Coulomb multiplicities, rank, $b_0$, effective $(n_v,n_h)$, $(a,c)$, external mass rank and number of complex couplings. Derive the numerator bound in \eqref{eq:XIA6-fourbasis} in the infinity chart. Explain why the vector Casimirs and the plumbing parameter are different entries in this calculation.
+ \item For $N=2,3,4$, submit the ordered lists of dimensions and representation-component counts of $Q_{(k)}$. Derive the exterior-power component counts and distinguish composite moment maps in $T_2$ from independent free fields. Give the obstruction to an ordinary weak $\mathcal N=2$ vector/hyper frame for isolated interacting $T_N$, addressing both abelian and nonabelian factors and stating what other ultraviolet possibilities it leaves open.
+\end{enumerate}
+For benchmark submissions, see \texttt{benchmark/PROTOCOL.md}. Include the requested written derivations and explanations.
+
+\section*{Exit checklist}
+
+The reader should be able to recover a differential basis including its infinity bound, distinguish fixed masses from Coulomb coordinates, and identify exactly which physical statements turn a fixture spectrum into free matter or an enhanced current algebra. For a gauging, the reader should specify the subgroup, level and charged hypers before calculating screening. For a comparison of frames, the reader should track $a,c$, graded Coulomb dimensions and continuous flavor data without promoting their agreement to a proof of all infrared observables. These operations prepare the anomaly calculation of the next chapter.
+
+\section*{Sources and scope}
+\label{sec:XIA6-sources}
+\noindent\textcolor{RoyalBlue}{\textbf{Section 6.1.}}
+The full-puncture compactification and massless pole input are \ec{GEO-E}, using \textcite[arXiv v1, pp.~41--42, Fig.~37e]{Gaiotto:2009we}, the puncture dictionary of Chapter~5, and \textcite[arXiv v4, p.~5]{GaiottoMaldacena2009}. The rational bases, infinity transformation, graded counts and mass-rank arithmetic are \ec{MATH}. The spectrum agrees with \textcite[arXiv v2, eq.~(2.1)]{MaruyoshiTachikawaYanYonekura2013}. No physical existence or freeness theorem follows from the section count.
+
+\medskip\noindent\textcolor{RoyalBlue}{\textbf{Section 6.2.}}
+The physical $T_2$ and rank-one $T_3$ identifications are \ec{GEO-E}, from \textcite[arXiv v2, \S5.2, pp.~15--16]{ChacaltanaDistler2010} and \textcite[arXiv v1, \S3.1, pp.~23--24]{Gaiotto:2009we}. The named Higgs operators and their protected dimensions are \ec{BPS}, with protection by half-BPS shortening, from \textcite[arXiv v2, \S2.1, eqs.~(2.1), (2.3)--(2.4)]{MaruyoshiTachikawaYanYonekura2013}. The 72 roots, reflections, Cartan matrix and representation counts are \ec{MATH}. Their assignment to physical $E_6$ moment maps remains the sourced fixture identification. No complete Higgs ring or global flavor quotient is determined.
+
+\medskip\noindent\textcolor{RoyalBlue}{\textbf{Section 6.3.}}
+The flavor-level inputs are \ec{ANOM}, from \textcite[arXiv v4, p.~5]{GaiottoMaldacena2009} and \textcite[arXiv v3, eqs.~(3.1)--(3.8), pp.~10--12]{ArgyresSeiberg2007}. Their power here is one $E_6$ level and its index-one subgroup restrictions. The charge decomposition and trace conversion are \ec{MATH}. The beta cancellation is \ec{ANOM}, conditional on the level and actual full-doublet content of \textcite[arXiv v3, eq.~(2.1), p.~5]{ArgyresSeiberg2007}. In that source the displayed coefficient is $-2b_0$. Level extraction assumes the conformal frame and supplies no independent proof of it.
+
+\medskip\noindent\textcolor{RoyalBlue}{\textbf{Section 6.4.}}
+The Argyres--Seiberg dual-frame proposal is retained as \ec{CONJ+}, using \textcite[arXiv v3, \S2, eqs.~(2.1)--(2.2)]{ArgyresSeiberg2007}, \textcite[arXiv v1, pp.~23--25]{Gaiotto:2009we}, and \textcite[arXiv v2, p.~16]{ChacaltanaDistler2010}. It is used as a sourced proposal with bounded comparisons, not as a newly derived duality. Effective anomaly subtraction uses \textcite[arXiv v4, eqs.~(2.1)--(2.4), pp.~5--6]{GaiottoMaldacena2009}. The \ec{ANOM} comparisons have power two independent conformal anomaly coefficients $a,c$ and one flavor level. Their source premises overlap the dual-frame premise. Graded spectra and flavor-rank arithmetic are \ec{MATH}. No absolute period normalization, coupling map or full infrared equivalence is derived.
+
+\medskip\noindent\textcolor{RoyalBlue}{\textbf{Section 6.5.}}
+The gluing uses the \ec{GEO-E} full-leg construction of \textcite[arXiv v4, p.~5 and Fig.~2]{GaiottoMaldacena2009}. The $T_4$ anomaly input is also tabulated in \textcite[arXiv v2, \S5.3, p.~19]{ChacaltanaDistler2010}. Rational section dimensions are \ec{MATH}; the additive anomaly and beta calculations are \ec{ANOM}, with power two anomaly coordinates and one beta coefficient. The ordinary weak $\mathcal N=2$ obstruction combines the derived spectrum with the sourced interacting nature of $T_N$ for $N\geq3$. It is restricted to vector/hyper frames and does not exclude other ultraviolet realizations. General anomaly integration is deferred to Chapter~7.
+\printbibliography[heading=subbibliography]

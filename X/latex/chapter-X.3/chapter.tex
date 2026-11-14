@@ -1,0 +1,614 @@
+\chapter{Five-dimensional fixed points and exceptional symmetry}
+\label{VIIB-3-chapter}
+
+\section{What shrinks when a five-dimensional face collapses?}
+\label{VIIB-3-face}
+
+A finite face in a five-brane web has a size that can vary without moving the distant legs. In the pure $SU(2)$ example of Chapter~1 this motion gives a real Coulomb coordinate, while the separation of the external supporting lines fixes a coupling. The physical question is what remains when both scales approach zero. The local answer is concrete: a $W$ particle, an instanton particle and a magnetic string become light. Calling their common endpoint an interacting five-dimensional theory additionally uses the brane decoupling and BPS-state construction.
+
+We retain the charge convention $(p,q)=(D5,NS5)$, with rays directed away from junctions. For the finite rectangular face, let $\phi$ be the mass of the fundamental-string $W$ particle and let $m_A$ denote the source-normalized bare web parameter. Its horizontal and vertical dimensions and its D3 string tension are
+\begin{equation}\label{VIIB-3-eq-face-geometry}
+ L=m_A+\phi,\qquad h=\phi,\qquad T_m^A=Lh=\phi(m_A+\phi).
+\end{equation}
+These are the same objects as in Chapter~1. At fixed $m_A>0$, taking $\phi\to0$ leaves a segment of length $m_A$. At $m_A=0$ and $\phi>0$, it leaves a finite square. The point contraction needs both coordinates to vanish.
+
+The distinction between a modulus and a coupling can be checked without using the area. In the normalized $x^6$-$x^5$ drawing, the northeast corner is $(L/2,\phi/2)$ and the outgoing $(1,1)$ ray lies on $x^5-x^6=c_{\rm NE}$. Its supporting-line constant is
+\begin{equation}\label{VIIB-3-eq-ray-support}
+ c_{\rm NE}=\frac{\phi-L}{2}=-\frac{m_A}{2}.
+\end{equation}
+Varying $\phi$ at fixed $m_A$ slides that corner along the same asymptotic line. Varying $m_A$ moves the line itself. This is why one can let a finite face shrink dynamically while treating the external separation as a deformation of the theory. The same reasoning applies at the other three corners with corresponding signs. It also explains why a picture of a small face is ambiguous unless the distant legs are shown or their support constants stated.
+
+The area formula can be integrated in the web's source coordinate. With $\mathcal F_A(0)=\mathcal F'_A(0)=0$, the primitive magnetic-string convention of that comparison gives
+\begin{equation}\label{VIIB-3-eq-face-prepot}
+ \mathcal F'_A=T_m^A,\qquad
+ \mathcal F_A(\phi)=\frac12m_A\phi^2+\frac13\phi^3.
+\end{equation}
+The moving-edge metric agrees with the second derivative,
+\begin{equation}\label{VIIB-3-eq-face-metric}
+ g_A^{-2}(\phi)=\mathcal F_A''(\phi)=m_A+2\phi.
+\end{equation}
+For example, at $(m_A,\phi)=(2,1)$ the face has width $3$, height $1$, string tension $3$ and metric $4$. A zero string tension at $\phi=0$ with $m_A=2$ does not mean that the whole face has collapsed.
+
+The two particle probes make the distinction even more direct. In the same normalized web the vertical F1 sees $m_W=\phi$, while the horizontal D1 sees $m_{\rm inst}=m_A+\phi$. Their difference is the external separation,
+\begin{equation}\label{VIIB-3-eq-probe-difference}
+ m_{\rm inst}-m_W=m_A.
+\end{equation}
+At fixed positive $m_A$, only the $W$ particle can become massless as the Coulomb height reaches zero. At $m_A=0$ and positive $\phi$, neither particle is massless and the face has nonzero area. This probe calculation gives the reader a way to distinguish the two limits without trusting the visual size of a drawing. It also shows why a bare inverse coupling acts as a deformation rather than another Coulomb coordinate in this rank-one example.
+
+\begin{figure}[H]\centering
+\input{chapter-X.3/figures/face_limits.tex}
+\caption{The same four outward diagonal charges surround the pure $SU(2)$ face. The blue horizontal edges are D5s and the red vertical edges are NS5s in the $x^6$-$x^5$ plane. The first limit contracts only the Coulomb height; the second also removes the external separation. The local area and the source assignment of the $E_1$ endpoint have different logical roles.}
+\label{VIIB-3-fig-face}
+\end{figure}
+
+For comparison with the compact gauge calculation, write $\Phi=\operatorname{diag}(a,-a)$, $a\geq0$. The same $W$ mass sets $\phi=2a$. In the separately normalized primitive-coroot comparison for the pure web, $m_A=m_0^{\rm IMS}$ and
+\begin{equation}\label{VIIB-3-eq-ahk-ims-map}
+ \mathcal F_A(2a)=2\mathcal F_{\rm IMS}^{(0)}(a),\qquad
+ \mathcal F_A''(2a)=\tfrac12(\mathcal F_{\rm IMS}^{(0)})''(a).
+\end{equation}
+The factor two depends on the electric coordinate and magnetic-charge comparison. It is a relative statement in the chosen pure gauge phase; it does not determine an absolute five-brane action or a line-operator spectrum. The next section computes the gauge-side cubic directly. This distinction matters when flavor masses later split the Weyl ray into chambers.
+
+In particular, the face's two visually simple limits are not interchangeable. At $m_A=0$ and $\phi>0$, the instanton and $W$ masses are both $\phi$, but the magnetic string still has tension $\phi^2$. At $m_A>0$ and $\phi=0$, the string tension vanishes while the instanton particle retains mass $m_A$. Only the simultaneous point limit drives all three source-normalized quantities to zero. The endpoint interpretation requires the modes associated with the external legs and the ambient string theory to decouple in the intended energy limit. Geometry fixes the local configuration but does not perform that decoupling argument by itself.
+
+\section{The cubic prepotential and the flavor boundary}
+\label{VIIB-3-cubic}
+
+What can the compact gauge phase itself calculate? Five-dimensional $\mathcal N=1$ supersymmetry makes its effective Abelian prepotential piecewise cubic. The root-minus-weight expression contains the particle thresholds; differentiating twice gives the metric on the real Coulomb ray. Choose the primitive cocharacter $H=\operatorname{diag}(1,-1)$, $\Phi=aH$, $\operatorname{Tr}H^2=2$, and $N_f$ full fundamental hypermultiplets of masses $m_f$. In the IMS convention the source formula specializes to
+\begin{equation}\label{VIIB-3-eq-ims-formula}
+ \mathcal F(a)=\frac12m_0\operatorname{Tr}\Phi^2+
+ \frac1{12}\left[\sum_{\alpha\in\Delta}|\alpha(\Phi)|^3-
+ \sum_{f=1}^{N_f}\sum_{w\in\mathbf2}|w(\Phi)+m_f|^3\right].
+\end{equation}
+Here $m_0=m_0^{\rm IMS}$ is the bare inverse-coupling coordinate in this formula. A classical cubic invariant is absent for $SU(2)$. Roots are $\alpha=\pm2a$, while each full fundamental has the two weights $w=\pm a$. Explicitly counting both signs gives
+\begin{equation}\label{VIIB-3-eq-root-count}
+ \sum_{\alpha\in\Delta}|\alpha(\Phi)|^3=|2a|^3+|-2a|^3=16a^3,
+\end{equation}
+\begin{equation}\label{VIIB-3-eq-weight-count}
+ \sum_{f=1}^{N_f}\sum_{w\in\mathbf2}|w(\Phi)|^3
+ =N_f\bigl(|a|^3+|-a|^3\bigr)=2N_fa^3.
+\end{equation}
+The full weight pair is essential. Counting only one weight would shift the cubic coefficient and move the apparent flavor boundary.
+
+The coefficient is also insensitive to how one names the two weights. The Weyl reflection $a\mapsto-a$ exchanges them and exchanges the two roots. Restricting to $a\geq0$ avoids double counting the physical Coulomb ray, but it does not authorize dropping one member of either root or weight sum. A full five-dimensional hypermultiplet in the doublet supplies both signed electric masses in this effective formula. This is precisely why the root contribution is $16a^3$, not $8a^3$, and each flavor subtracts $2a^3$, not $a^3$.
+
+At zero masses the resulting polynomial and its first two derivatives are
+\begin{equation}\label{VIIB-3-eq-massless-F}
+ \mathcal F_{N_f}(a)=m_0a^2+\frac{8-N_f}{6}a^3,
+\end{equation}
+\begin{equation}\label{VIIB-3-eq-massless-tension}
+ \mathcal F'_{N_f}(a)=2m_0a+\frac{8-N_f}{2}a^2,
+\end{equation}
+\begin{equation}\label{VIIB-3-eq-massless-metric}
+ g^{-2}_{aa}=\mathcal F''_{N_f}(a)=2m_0+(8-N_f)a.
+\end{equation}
+In this compact coordinate the first derivative is the magnetic-string central-charge expression under the declared primitive charge normalization. The second derivative is the local kinetic coefficient; the two derivatives should not be confused with a full theory's global data.
+
+The quick test is to set $m_0=0$. Seven flavors give a positive metric at every $a>0$, whereas eight give zero everywhere on the ray,
+\begin{equation}\label{VIIB-3-eq-seven-eight}
+ \left.g^{-2}_{aa}\right|_{N_f=7,m_0=0}=a,
+ \qquad \left.g^{-2}_{aa}\right|_{N_f=8,m_0=0}=0.
+\end{equation}
+The $N_f=8$ limit has lost its rank-one kinetic scale throughout the putative strong-coupling phase. It does not supply another isolated five-dimensional $E$ fixed point by simply continuing the list. At positive $m_0$, its metric is the constant $2m_0$ for all $a$; when $m_0$ is set to zero, that coefficient collapses everywhere. The limiting problem is therefore more severe than an isolated charged threshold at one point of the ray.
+
+The two neighboring endpoint calculations display the difference at every derivative order. With $N_f=7$ and $m_0=0$, the cubic, primitive-coroot string expression and metric are respectively
+\begin{equation}\label{VIIB-3-eq-seven-hierarchy}
+ \mathcal F_7=\frac{a^3}{6},\qquad
+ \mathcal F'_7=\frac{a^2}{2},\qquad
+ \mathcal F''_7=a.
+\end{equation}
+They vanish at the origin at different rates but are nonzero on the open ray. With $N_f=8$ in the same formal limit, all three expressions vanish identically. A vanishing value of $\mathcal F'$ only at $a=0$ can signal a tensionless string localized at the endpoint; an identically vanishing $\mathcal F''$ deprives the entire ray of the gauge kinetic coefficient in this description. The difference is why the eight-flavor observation is not merely one more tensionless-string example.
+
+For a positive bare $m_0$, both examples regain a quadratic term, but that term is a deformation. Setting it to zero is the step that tests whether the candidate fixed-point description has a scale-free gauge phase. The field-theory formula tests that necessary local condition without constructing the would-be endpoint states. In the seven-flavor case the string construction supplies the separate $E_8$ identification; in the eight-flavor case the zero metric blocks the same rank-one five-dimensional inference. This is a comparison of controlled limits of one gauge formula, not a classification of all possible ultraviolet completions.
+
+The actual condition within the massless gauge chamber is
+\begin{equation}\label{VIIB-3-eq-positive-massless}
+ a\geq0,\qquad 2m_0+(8-N_f)a\geq0.
+\end{equation}
+This is necessary for a sensible local gauge-phase metric. It is not a sufficient existence criterion for a decoupled ultraviolet theory. The distinction is already visible in the $N_f=7$ example: $g^{-2}=a$ is an algebraic result, while identifying its endpoint with the $E_8$ theory uses a string construction and BPS flavor currents.
+
+The necessary character of this test can be phrased directly in terms of small displacements. If a slowly varying Coulomb scalar has a local kinetic term proportional to $g^{-2}_{aa}(a)(\partial a)^2$, negative $g^{-2}_{aa}$ is incompatible with the chosen weak gauge-phase description. A positive coefficient permits that local fluctuation but says nothing about additional states at $a=0$. When $N_f=8$ and $m_0=0$, the coefficient vanishes not just at the endpoint but for every positive $a$. The failure is therefore stronger than a single massless charged particle at a threshold. It signals that this rank-one five-dimensional gauge-phase metric no longer provides a nondegenerate direction in the putative limit.
+
+The prepotential also makes the scale of the deformation explicit. Since $a$ and each real mass carry mass dimension one, $m_0$ must also have dimension one and $\mathcal F$ has dimension three. At $m_0=0$, the surviving polynomial is homogeneous of degree three,
+\begin{equation}\label{VIIB-3-eq-homogeneity}
+ \mathcal F_{N_f}(\lambda a;0)=\lambda^3\mathcal F_{N_f}(a;0),
+ \qquad \lambda\geq0.
+\end{equation}
+That scale behavior is necessary for an endpoint with no bare inverse-coupling scale. It cannot identify its conserved currents. In particular, a homogeneous zero function for $N_f=8$ is not evidence of a new interacting fixed point.
+
+\begin{figure}[H]\centering
+\resizebox{\linewidth}{!}{\input{chapter-X.3/figures/weights_metric.tex}}
+\caption{The compact $SU(2)$ Cartan ray. Each full fundamental contributes both weights $\pm a$ against the roots $\pm2a$. At $m_0=0$ the $N_f=7$ Hessian rises linearly, while the $N_f=8$ Hessian vanishes on the whole ray. These slopes test the gauge phase and do not supply the endpoint symmetry.}
+\label{VIIB-3-fig-weights}
+\end{figure}
+
+As another arithmetic check, with $N_f=3$ the vector term contributes $4a^3/3$ and the three hypers subtract $a^3/2$. Thus $\mathcal F=m_0a^2+5a^3/6$ and $\mathcal F''=2m_0+5a$. Exercise~1 asks the reader to reproduce both coefficients, retaining a full hypermultiplet rather than one signed weight. Real masses now turn the single cubic into separate chamber polynomials.
+
+\section{A flavor threshold in two Coulomb chambers}
+\label{VIIB-3-threshold}
+
+One massive fundamental provides the smallest example in which the absolute values do work. Let $m>0$ and $a\geq0$. The two charge-one masses are $|a+m|$ and $|m-a|$. The point $a=m$ is a charged threshold inside the Weyl ray, so the relevant polynomial must be expanded on each side. Define
+\begin{equation}\label{VIIB-3-eq-weight-pair}
+ W(a,m)=|a+m|^3+|m-a|^3.
+\end{equation}
+For $a\geq m$, the pair is $2a^3+6am^2$; for $0\leq a\leq m$, it is $2m^3+6ma^2$,
+\begin{equation}\label{VIIB-3-eq-weight-chambers}
+ W(a,m)=\begin{cases}
+ 2m^3+6ma^2,&0\leq a\leq m,\\
+ 2a^3+6am^2,&a\geq m.
+ \end{cases}
+\end{equation}
+The $2m^3$ term is independent of the Coulomb coordinate. Keeping it makes the continuity of the prepotential transparent, while dropping it would leave the same derivatives.
+
+Substitution into the same root sum gives two actual cubic functions,
+\begin{equation}\label{VIIB-3-eq-inner-F}
+ \mathcal F_{\rm in}(a)=\left(m_0-\frac m2\right)a^2
+ +\frac43a^3-\frac16m^3,
+ \qquad 0\leq a\leq m,
+\end{equation}
+\begin{equation}\label{VIIB-3-eq-outer-F}
+ \mathcal F_{\rm out}(a)=m_0a^2+\frac76a^3-\frac12am^2,
+ \qquad a\geq m.
+\end{equation}
+They have different cubic coefficients because one weight changes sign across the threshold. Their gradients and Hessians are
+\begin{equation}\label{VIIB-3-eq-inner-derivatives}
+ \mathcal F'_{\rm in}=2\left(m_0-\frac m2\right)a+4a^2,
+ \qquad \mathcal F''_{\rm in}=2m_0-m+8a,
+\end{equation}
+\begin{equation}\label{VIIB-3-eq-outer-derivatives}
+ \mathcal F'_{\rm out}=2m_0a+\frac72a^2-\frac12m^2,
+ \qquad \mathcal F''_{\rm out}=2m_0+7a.
+\end{equation}
+At $a=m$, both polynomials give the same value and first derivative,
+\begin{equation}\label{VIIB-3-eq-wall-values}
+ \mathcal F(m)=m_0m^2+\frac23m^3,
+ \qquad \mathcal F'(m)=2m_0m+3m^2,
+\end{equation}
+while their Hessians meet at
+\begin{equation}\label{VIIB-3-eq-wall-metric}
+ \mathcal F''_{\rm in}(m)=\mathcal F''_{\rm out}(m)=2m_0+7m.
+\end{equation}
+The third derivative changes from $8$ inside to $7$ outside. That one-unit jump is the signature of the changing charged hypermultiplet contribution, not a discontinuity in the metric.
+
+One can see the regularity directly from the absolute-value term. The function $|a-m|^3$ and its first two derivatives vanish at $a=m$, while its third derivative is $-6$ on one side and $+6$ on the other. After the factor $-1/12$ in the prepotential, this produces the one-unit change in the cubic derivative. The other weight $|a+m|^3$ stays smooth throughout the nonnegative ray. Thus the threshold leaves $\mathcal F$ of class $C^2$ but changes its cubic coefficient,
+\begin{equation}\label{VIIB-3-eq-third-derivative}
+ \mathcal F'''_{\rm in}=8,\qquad
+ \mathcal F'''_{\rm out}=7.
+\end{equation}
+The magnetic-string central-charge expression $\mathcal F'$ is continuous as well. A drawing that jumps the metric at $a=m$ would contradict the source's exact cubic threshold form, even if its two asymptotic slopes were correct.
+
+\begin{figure}[H]\centering
+\input{chapter-X.3/figures/mass_chambers.tex}
+\caption{The same $m>0$ flavor in two Coulomb chambers. The mass $|a-m|$ closes at $a=m$; the piecewise Hessian is continuous and changes slope from $8$ to $7$. The right panel sends $m$ outward while holding $m_{\rm eff}=m_0-m/2$ fixed.}
+\label{VIIB-3-fig-chambers}
+\end{figure}
+
+For $m=2$ and $m_0=3$, $a=1$ lies inside, $a=3$ outside, and $a=2$ is the wall. Equation~\eqref{VIIB-3-eq-inner-derivatives} gives $12$, the outer formula gives $27$, and either formula at the wall gives $20$. The numbers test both the chamber assignment and the continuity condition.
+
+The same numerical choice can test more than the Hessian. At the wall, the full prepotential and its first derivative have the common values
+\begin{equation}\label{VIIB-3-eq-numeric-wall}
+ \mathcal F(2)=\frac{52}{3},\qquad
+ \mathcal F'(2)=24,\qquad \mathcal F''(2)=20.
+\end{equation}
+Substituting $a=2$ into the inner polynomial gives $2(2)^2+4(2)^3/3-8/6=52/3$; the outer polynomial gives $3(2)^2+7(2)^3/6-2(2)^2/2=52/3$. Their first derivatives likewise agree. This checks that the additive mass-dependent constant in the inner prepotential has been retained correctly. Omitting that constant would leave the metric exercise unchanged, but it would spoil continuity of the displayed prepotential as written.
+
+A formula is physically used only where its chamber and metric conditions hold. The inner interval has $0\leq a\leq m$ and $2m_0-m+8a\geq0$; the outer has $a\geq m$ and $2m_0+7a\geq0$,
+\begin{equation}\label{VIIB-3-eq-chamber-domain}
+ \begin{split}
+ \mathcal C_{\rm in}&=\{0\leq a\leq m:\;2m_0-m+8a\geq0\},\\
+ \mathcal C_{\rm out}&=\{a\geq m:\;2m_0+7a\geq0\}.
+ \end{split}
+\end{equation}
+If the entire inner interval is required to have nonnegative metric, its minimum at $a=0$ imposes $2m_0\geq m$. A positive metric only near the wall does not rescue a negative-metric interval near the origin.
+
+The numerical example gives a useful view of the wall as a physical location rather than a notation switch. At $m=2$, the inner polynomial applies from the origin through $a=2$ and the outer one from $a=2$ onward. Its intercept is $2m_0-m=4$, so every point in the inner interval has positive metric. The outer metric starts at $20$ on the wall and rises with slope $7$. Both chambers are admitted locally for this choice. If instead $m_0=1$ and $m=3$, the inner intercept is $-1$, even though the wall value $2m_0+7m=23$ is positive. The near-origin part of that formal chamber cannot be used as a healthy gauge phase. This is why the chamber inequalities must accompany the polynomial.
+
+When the flavor is sent far away, a fixed low-energy pure theory requires the shifted coefficient
+\begin{equation}\label{VIIB-3-eq-heavy-shift}
+ m_{\rm eff}=m_0-\frac m2,
+ \qquad m\to\infty\quad\text{with }m_{\rm eff}\text{ fixed}.
+\end{equation}
+For any finite $a$, one eventually remains in the inner chamber, and the $a$-dependent part tends to $m_{\rm eff}a^2+4a^3/3$. Holding $m_0$ fixed instead changes the pure theory's metric intercept without bound. This simple threshold prepares the signed mass flow, where the two pure endpoints have different physical theta data despite the same local cubic.
+
+The opposite limit returns the massless one-flavor polynomial. For fixed $a>0$, making $m$ small enough puts that point in the outer chamber, and
+\begin{equation}\label{VIIB-3-eq-massless-limit}
+ \lim_{m\to0^+}\mathcal F_{\rm out}(a)
+ =m_0a^2+\frac76a^3,\qquad
+ \lim_{m\to0^+}\mathcal F''_{\rm out}(a)=2m_0+7a.
+\end{equation}
+The wall itself moves to the origin. At $a=0$, the inner expression differs by the mass-only constant $-m^3/6$, which also vanishes in this limit. These checks show that the two chamber formulas rejoin the massless full-weight result without changing the source convention. They do not identify the strong-coupling symmetry after the flavor is removed; that question requires the signed physical flow of Section~\ref{VIIB-3-endpoints}.
+
+\section{Exceptional flavor symmetry needs a construction}
+\label{VIIB-3-flavor}
+
+At the massless origin the perturbative gauge phase makes $SO(2N_f)$ flavor transformations of the hypers and an instanton-number current visible. The proposed $E_{N_f+1}$ symmetry is larger. Where do its extra currents come from? The Hessian tests the gauge phase but does not count the states that become light at the string-theory endpoint. Seiberg's D4 probe construction supplies that missing physical step.
+
+The conserved topological current has the schematic form
+\begin{equation}\label{VIIB-3-eq-topological-current}
+ j_I\propto *\operatorname{Tr}(F\wedge F),\qquad d{*j_I}=0.
+\end{equation}
+Its charge is the instanton number. At finite coupling an instanton on the D4 is a massive particle. In Seiberg's local source variables, a BPS particle with electric charge $I_3$ and instanton charge $I$ has the central-charge expression
+\begin{equation}\label{VIIB-3-eq-source-instanton-charge}
+ \bigl.Z\bigr|_{\rm S96}=(I_3+cI)\phi+I m_0,
+ \qquad c=2(8-N_f).
+\end{equation}
+Here $m_0$ is the source's inverse-coupling parameter; the $cI$ term shows that an instanton can also carry gauge electric charge. The formula identifies a charge direction and its deformation, but does not count endpoint particles. Why should its current be related to the exceptional symmetry? Seiberg starts one frame earlier: in type I, the probe is a five-brane wrapped on a circle. The source relates its five-dimensional inverse coupling to the circle radius $R$, string scale $M_s$ and the two dual-frame couplings by
+\begin{equation}\label{VIIB-3-eq-source-circle-coupling}
+ g^{-2}\sim \frac{R M_s^2}{\lambda_I}\sim\frac{M_s}{\lambda_{I'}}.
+\end{equation}
+The proportionality is source-native; it is not an absolute normalization of the IMS prepotential. An instanton on the type-I five-brane is a string wrapped on that circle, identified there with a heterotic string. Thus the five-dimensional instanton number is tied to the winding $U(1)$ of the dual heterotic description. This identifies a charge carried by the probe particle; it does not compute its complete strong-coupling spectrum.
+
+The bulk enhancement has a separate starting point. Compactify the $SO(32)$ heterotic string on a circle and choose Wilson lines and radius so that an $SO(14)\times U(1)$ subgroup and the circle's left-moving $U(1)$ enhance to $E_8\times U(1)$. The new massless \emph{bulk gauge bosons} are heterotic winding modes. The extra $U(1)$ is retained in this statement; the source does not give a state-by-state winding spectrum here. Heterotic/type-I duality, followed by circle T-duality to type I$'$, places the corresponding bulk enhancement at an orientifold endpoint where the type-I$'$ coupling diverges. This is the source's nonperturbative duality step, rather than an implication of the D4 one-loop Hessian.
+
+In the type-I$'$ interval there are two orientifold endpoints and sixteen background D8-branes. The T-dual of the wrapped probe is a D4 localized along the interval. Its position is its real Coulomb coordinate: in the interior its gauge group is broken to $U(1)$, while at an endpoint it is $SU(2)$. To keep the source's two ends distinct, let $n_L$ D8-branes sit at the left, $p$ in the interior and $n_R$ at the right; its right-end coordinate and flavor count obey
+\begin{equation}\label{VIIB-3-eq-source-endpoint-count}
+ n_L+p+n_R=16,\qquad N_f=n_R<8,\qquad
+ \phi_R=R^{-1}-\phi\geq0.
+\end{equation}
+These are Seiberg's local interval coordinates, not the IMS scalar $a$. Strings stretching to D8-branes supply the probe quark hypermultiplets; the $N_f$ coincident right-end D8-branes give massless quarks there. Their positions away from it set real quark masses. By contrast, the circle size and endpoint dilaton control the inverse coupling deformation of the probe. The position-dependent probe coupling is related to that dilaton, and near the right endpoint the source obtains
+\begin{equation}\label{VIIB-3-eq-source-endpoint-coupling}
+ g_{\rm eff}^{-2}(\phi_R)=g_0^{-2}+2(8-N_f)\phi_R.
+\end{equation}
+The slope reads the net orientifold/D8 charge in this gauge phase. The vanishing endpoint intercept $g_0^{-2}$ is the local limit used in the strong-coupling argument; this equation does not identify its normalization with the IMS $m_0$ used above.
+
+At an endpoint with seven coincident D8-branes, the type-I$'$ bulk has the sourced $E_8$ enhancement. On an isolated D4 probe, transformations of that background gauge symmetry act as \emph{global flavor} transformations of the five-dimensional theory; the D4's $SU(2)$ remains its dynamical gauge group. Seiberg argues that the long-distance probe theory reaches an interacting fixed point as the endpoint coupling diverges. This physical endpoint and decoupling argument transfers the bulk enhancement to global $E_8$ flavor on the probe. Moving D8-branes away breaks it and gives quark masses, leading to the stated $E_{N_f+1}$ pattern for $N_f\leq7$. Neither the bulk-to-probe step nor the existence of the isolated fixed point is proved by the cubic metric.
+
+\begin{table}[H]\centering\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{p{.16\linewidth}p{.39\linewidth}p{.38\linewidth}}
+frame & charged object or local process & parameter and probe meaning \\
+\hline
+heterotic $S^1$ & winding modes become bulk gauge bosons at the special $E_8\times U(1)$ locus & circle radius and Wilson lines select the enhancement locus \\
+type I $S^1$ & instanton string on the wrapped five-brane winds the circle & its wrapped particle carries the D4 instanton charge $U(1)_I$ \\
+type I$'$ interval & one orientifold endpoint has divergent coupling; D8-branes can sit on it or move into the interval & endpoint coupling controls the probe inverse coupling; D8 displacements give quark masses \\
+D4 probe & D4--D8 strings give quarks; D4 instantons are particles & endpoint bulk gauge symmetry acts as probe flavor, distinct from the probe's dynamical $SU(2)$ \\
+\end{tabular}
+\caption{The states and parameters in the circle-to-endpoint argument. The rows are dual descriptions and a probe, not a computed one-to-one spectrum of winding states and endpoint particles.}
+\label{VIIB-3-tab-duality-frames}
+\end{table}
+
+The parameter count provides a useful check on what the enhanced symmetry must organize. The weak gauge frame has $N_f$ independent real flavor masses and one inverse-coupling deformation. At the proposed endpoint these are interpreted as Cartan deformations of the enhanced flavor algebra. In the two cases used below, the counts are
+\begin{equation}\label{VIIB-3-eq-flavor-ranks}
+ \operatorname{rank}(E_2)=2=1+1,\qquad
+ \operatorname{rank}(E_3)=3=2+1.
+\end{equation}
+The equalities test the number of deformation parameters, not the non-Abelian commutators of the missing currents. In particular, $SU(2)\times U(1)$ and two unrelated $U(1)$ factors have the same rank. The D4 endpoint construction supplies the enhancement claim; the rank check only locates its Cartan deformations.
+
+The one-flavor $E_2$ endpoint makes the missing generators explicit without requiring a winding-state formula. At finite coupling, its visible flavor algebra is $\mathfrak u(1)_{\rm quark}\oplus\mathfrak u(1)_I$. Morrison and Seiberg identify the source-native deformation $m$ with the $U(1)$ factor of $E_2$, while their $m_0^{\rm MS}=t_0^{\rm MS}-2m$ breaks its $SU(2)$ factor. At $m=m_0^{\rm MS}=0$ the proposed flavor algebra is therefore
+\begin{equation}\label{VIIB-3-eq-e2-generators}
+ \begin{aligned}
+ \mathfrak e_2&=\mathfrak{su}(2)_{\rm enh}\oplus\mathfrak u(1)_{\rm sp},
+ &\mathfrak{su}(2)_{\rm enh}&=\langle J_3,J_+,J_-\rangle,\\
+ [J_3,J_\pm]&=\pm J_\pm,
+ &[J_+,J_-]&=2J_3.
+ \end{aligned}
+\end{equation}
+Here $J_3$ is the Cartan direction selected by $m_0^{\rm MS}$, and $J_\pm$ are the two additional root currents with opposite charges under it. In the positive-$m$ flow, where $m_0^{\rm MS}=0$ leaves the $E_1$ $SU(2)$, Seiberg identifies its Cartan $U(1)_I$ with instanton number. The spectator label $\mathfrak u(1)_{\rm sp}$ refers to varying $m$ at fixed $m_0^{\rm MS}$; it does not identify that current with the weak quark current. Holding $m_0^{\rm MS}=t_0^{\rm MS}-2m$ fixed also changes $t_0^{\rm MS}$ as $m$ varies, so the dual current basis must change with the parameters. The displayed commutators fix only a Lie basis, not the primitive charge of a five-dimensional particle. Thus the enhancement adds two current generators, not just a second deformation parameter. Their physical existence is the source's strong-coupling claim; the cubic and the algebraic decomposition do not construct their BPS states.
+
+At weak coupling, the manifest mass rotations for the hypermultiplets give $SO(2N_f)$, while the instanton-number charge supplies an additional $U(1)_I$. The proposed endpoint enhancement can be represented schematically as
+\begin{equation}\label{VIIB-3-eq-flavor-enhancement}
+ SO(2N_f)\times U(1)_I\ \longrightarrow\ E_{N_f+1},
+ \qquad N_f\leq7,
+\end{equation}
+where the arrow records that string construction. For $N_f=2$ the left side has the Lie algebra of $SU(2)\times SU(2)\times U(1)$, while the endpoint algebra is $SU(3)\times SU(2)$. The extra generators depend on light states at the endpoint. A web with seven-brane endpoints gives a complementary geometric presentation of their charges, developed in Chapter~2.
+
+For orientation, the small-$E$ names used here mean
+\begin{equation}\label{VIIB-3-eq-small-E}
+ E_1=SU(2),\quad \widetilde E_1\text{ has }U(1)\text{ flavor},\quad
+ E_2=SU(2)\times U(1),\quad E_3=SU(3)\times SU(2).
+\end{equation}
+These are local source names for flavor symmetries. $E_2$ and $E_3$ are products, not simple exceptional Lie groups. The source also uses $E_0$ for a theory with no continuous flavor algebra. It would therefore be wrong to insert all these labels into one simple-group dual-Coxeter formula.
+
+A concrete one-flavor operation makes the distinction visible. DeWolfe, Hanany, Iqbal and Katz place a D7 inside the $E_1$ face, with its cut away from the web. Fundamental strings from that D7 to the two D5 edges give the quark. Sliding the D7 horizontally across the right NS5 creates a D5 prong ending on it; the string can then end on that prong. Its vertical displacement changes the quark length and hence the bare mass, while horizontal motion does not change that length. Figure~\ref{VIIB-3-fig-d7} follows this move on the same initial face. Tuning the flavor mass to zero and contracting the face yields the sourced $E_2$ endpoint. The field-theory calculation records the new weights $\pm a$,
+\begin{equation}\label{VIIB-3-eq-d7-masses}
+ M_{q,+}=|a+m|,\qquad M_{q,-}=|m-a|.
+\end{equation}
+At $m=0$ the pair becomes degenerate on the Weyl ray; at $a=m>0$ only one of these charge-one masses closes. The vertical D7 displacement is a deformation rather than a Coulomb modulus. The same weights shift the metric slope by one,
+\begin{equation}\label{VIIB-3-eq-e1-e2-metrics}
+ \mathcal F''_{N_f=0}=2m_0+8a,
+ \qquad \mathcal F''_{N_f=1}=2m_0+7a.
+\end{equation}
+The slope change checks the charged flavor threshold. The D7 move shows which physical object supplies the flavor; the endpoint enhancement still uses the string construction.
+
+\begin{figure}[htbp]\centering
+\resizebox{\linewidth}{!}{\input{chapter-X.3/figures/d7_flavor.tex}}
+\caption{Adding a D7 in the $x^6$-$x^5$ plane: blue horizontal edges are D5s, red vertical edges are NS5s and the diagonal legs are $(p,q)$ five-branes. The filled dot is the same D7, and its dashed cut points away from the web. Moving it horizontally past the right NS5 creates a D5 prong; changing its vertical position changes the quark mass. The drawing explains the flavor operation, while the $E_2$ current enhancement uses the source's endpoint construction.}
+\label{VIIB-3-fig-d7}
+\end{figure}
+
+The seven-flavor case is the D4 probe of the $E_8$ string endpoint just described. At $m_0=0$ its metric is $a$ for $a>0$; that positive slope is compatible with, but does not generate, the exceptional currents. Eight flavors instead give an identically zero metric in this rank-one strong-coupling gauge limit, so the same five-dimensional inference stops there.
+
+\begin{table}[H]\centering\small
+\begin{tabular}{ccl}
+$N_f$ & source name & input beyond the cubic \\
+\hline
+$0$ & $E_1$ or $\widetilde E_1$ & pure theta and asymptotic web choice \\
+$1$ & $E_2=SU(2)\times U(1)$ & D7 flavor and endpoint current identification \\
+$2$ & $E_3=SU(3)\times SU(2)$ & strong-coupling branch construction \\
+$7$ & $E_8$ & string construction and BPS currents \\
+$8$ & no isolated rank-one $E_9$ here & zero strong-coupling gauge metric \\
+\end{tabular}
+\caption{What the local cubic does and what the endpoint construction must supply. The $N_f=0$ row has two pure endpoints with the same cubic. The $N_f=8$ row records a limitation of this five-dimensional gauge phase, not a new flavor group.}
+\label{VIIB-3-tab-flavor}
+\end{table}
+
+The mass deformations are relevant at the candidate fixed point and carry flavor Cartan data. At weak coupling they simply move charged thresholds. At strong coupling they can select different endpoint phases. That selection is the next question, and the pure theory is the cleanest demonstration because its cubic cannot distinguish its two choices.
+
+\section{The two pure endpoints and the E0 transition}
+\label{VIIB-3-endpoints}
+
+Pure compact $SU(2)\simeq Sp(1)$ has a $\mathbb Z_2$ theta choice associated with $\pi_4(SU(2))=\mathbb Z_2$. Both choices have the same local root contribution and therefore the same pure prepotential,
+\begin{equation}\label{VIIB-3-eq-pure-theta-blind}
+ \mathcal F^{(\theta=0)}_{\rm pure}(a)
+ =\mathcal F^{(\theta=\pi)}_{\rm pure}(a)
+ =m_0a^2+\frac43a^3.
+\end{equation}
+This equality is a statement about the perturbative Coulomb function, not an equality of the resulting complete theories. With a massless fundamental, the theta parameter can be rotated away as an independent choice; after the fundamental acquires a mass, the determinant-mass sign can carry the distinction. The sourced theta-zero pure web is called $E_1$ and has $SU(2)$ flavor. The other pure endpoint is $\widetilde E_1$ with $U(1)$ flavor. This assignment uses physical source information, not a calculation of $\mathcal F''$.
+
+To track the signed flow, one must keep the Morrison--Seiberg coordinates separate from the IMS bare parameter. In the one-flavor source convention define $t_0^{\rm MS}$ and
+\begin{equation}\label{VIIB-3-eq-ms-native}
+ m_0^{\rm MS}=t_0^{\rm MS}-2m,
+\end{equation}
+so that the old gauge-phase formula reads
+\begin{equation}\label{VIIB-3-eq-ms-old}
+ t_{\rm MS}(\phi)=m_0^{\rm MS}+2m+16\phi
+ -|\phi-m|-|\phi+m|.
+\end{equation}
+Here $\phi$ is the source's charge-one matter-mass coordinate. Equation~\eqref{VIIB-3-eq-ms-old} has the source domain
+\begin{equation}\label{VIIB-3-eq-ms-domain}
+ s:=m_0^{\rm MS}+4m>0,\qquad m_0^{\rm MS}\geq0.
+\end{equation}
+The equality $s=0$ is its limiting wall. Continuing the old gauge expression to $s<0$ would assign a negative origin metric and would miss the proposed $E_0$ region.
+
+A relative map to our compact IMS gauge coordinate follows by comparing the actual Hessians. In common matter-mass units and one declared finite mass counterterm scheme, set $\phi_{\rm MS}=a$ and $m_{\rm MS}=m_{\rm IMS}=m$. The two formulas then obey
+\begin{equation}\label{VIIB-3-eq-ms-ims-map}
+ t_{\rm MS}(a)=2\mathcal F''_{\rm IMS}(a),
+ \qquad t_0^{\rm MS}=4m_0^{\rm IMS},
+\end{equation}
+\begin{equation}\label{VIIB-3-eq-ms-shift-map}
+ m_0^{\rm MS}=4m_0^{\rm IMS}-2m,
+ \qquad s=4m_0^{\rm IMS}+2m.
+\end{equation}
+For $m>0$ and $a<m$, the IMS metric is $2m_0^{\rm IMS}-m+8a$. Twice this is $4m_0^{\rm IMS}-2m+16a$, exactly the old MS expression there. For $a>m$, twice $2m_0^{\rm IMS}+7a$ gives $4m_0^{\rm IMS}+14a$, also the old expression after its absolute values are expanded. This is a kinetic or metric dictionary. The factors do not fix an absolute action, nor do they assign a primitive MS magnetic string to the IMS cocharacter.
+
+The coordinate map can be checked in the massless subcase before following a sign. Setting $m=0$ gives $t_{\rm MS}=t_0^{\rm MS}+14a$ for one flavor, while IMS gives $\mathcal F''=2m_0^{\rm IMS}+7a$. Their slopes and intercepts both obey the factor of two. For the pure theory the same comparison yields $t_{\rm MS}=t_0^{\rm MS}+16a$ and $\mathcal F''=2m_0^{\rm IMS}+8a$. The factor remains two even though the number of flavors changes,
+\begin{equation}\label{VIIB-3-eq-ms-massless-check}
+ t_{\rm MS}^{(N_f)}(a)=4m_0^{\rm IMS}+2(8-N_f)a
+ =2\mathcal F''_{\rm IMS}(a),\qquad m_f=0.
+\end{equation}
+This comparison guards against identifying $t_0^{\rm MS}$ with $m_0^{\rm IMS}$. It also isolates the finite mass-linear shift in the one-flavor problem: the source's $m_0^{\rm MS}$ already contains $-2m$, whereas IMS $m_0$ is the coefficient of $a^2$ before the hypermultiplet term is expanded.
+
+The signed origin exposes the two paths. Write $m=\mu>0$ or $m=-\mu<0$. Evaluating the old formula at $\phi=0$ gives
+\begin{equation}\label{VIIB-3-eq-signed-origin}
+ t_{\rm MS}(0)=\begin{cases}
+ m_0^{\rm MS},&m=+\mu,\\
+ m_0^{\rm MS}-4\mu,&m=-\mu.
+ \end{cases}
+\end{equation}
+Thus the positive-mass path reaches its $E_1$ wall at $m_0^{\rm MS}=0$, while the negative-mass path reaches the $\widetilde E_1$ wall at $m_0^{\rm MS}=4\mu$, or $s=0$. These wall locations are algebraic inside the flow picture. Their endpoint names and distinct flavor symmetries come from the source's physical construction.
+
+The signed origin formula is instructive because the two paths use the same absolute-value expression. For positive mass, both $|\phi-m|$ and $|\phi+m|$ equal $m$ at the origin, canceling the explicit $2m$ in $t_0^{\rm MS}$. For negative mass they contribute $2\mu$ while the explicit term is $-2\mu$, leaving a difference of $4\mu$. The asymmetric source coordinate and the physical mass flow together expose the two endpoints. Replacing every occurrence of $m$ by $|m|$ would erase the distinction.
+
+At $m=-\mu$ the old domain condition reads $m_0^{\rm MS}>4\mu$. Within that open region the gauge expression has a nonnegative origin value. As the boundary is approached from above, that value tends to zero. Beyond it, the old expression would produce a negative origin metric, so a different phase description is needed. The wall equation itself is exact within the old expression; the $E_0$ interpretation beyond it is sourced separately.
+
+The complete old piecewise metrics make the sign dependence visible away from the origin as well. With $M=m_0^{\rm MS}$ and $\mu>0$, expansion of the two absolute values gives
+\begin{equation}\label{VIIB-3-eq-ms-positive-chambers}
+ t_{\rm old}(\phi;m=+\mu)=
+ \begin{cases}M+16\phi,&0\leq\phi\leq\mu,\\
+ M+2\mu+14\phi,&\phi\geq\mu,
+ \end{cases}
+\end{equation}
+\begin{equation}\label{VIIB-3-eq-ms-negative-chambers}
+ t_{\rm old}(\phi;m=-\mu)=
+ \begin{cases}M-4\mu+16\phi,&0\leq\phi\leq\mu,\\
+ M-2\mu+14\phi,&\phi\geq\mu.
+ \end{cases}
+\end{equation}
+Each pair agrees at $\phi=\mu$, so the wall in the Coulomb ray remains continuous. The two origin intercepts differ by $4\mu$. It is this intercept, together with the source's endpoint construction, that separates the positive- and negative-mass paths. The displayed negative-mass pair remains an old gauge-phase expression only for $M>4\mu$.
+
+\begin{figure}[H]\centering
+\resizebox{\linewidth}{!}{\input{chapter-X.3/figures/endpoints.tex}}
+\caption{The one-flavor $E_2$ deformation has two signed-mass paths in source-native $(m_0^{\rm MS},m)$ coordinates. The old gauge expression ends at $s=0$; its $s<0$ continuation toward $E_0$ is separately sourced. Panels (b) and (c) show the local web deformation: the same three external charge supports surround a point at $\ell=0$ or a triangular face at $\ell>0$. The physical Coulomb branch is the source's web statement, beyond the charge sum.}
+\label{VIIB-3-fig-endpoints}
+\end{figure}
+
+For $s<0$, the source proposes a different expression, with the origin of $\phi$ held fixed and $m_0^{\rm MS}\geq0$,
+\begin{equation}\label{VIIB-3-eq-ms-new}
+ \begin{split}
+ t_{E_0}(\phi)={}&\frac{m_0^{\rm MS}}2
+ +3\left|m+\frac{m_0^{\rm MS}}4\right|+17\phi\\
+ &-|\phi+m|-|\phi-m|
+ -\left|\phi+m+\frac{m_0^{\rm MS}}4\right|.
+ \end{split}
+\end{equation}
+Its source argument follows the movement of an additional Abelian singularity away from the origin. As a concrete comparison, take $m_0^{\rm MS}=2$ and $m=-1$, so $s=-2$. The forbidden continuation of the old expression gives $t_{\rm old}(0)=-2$ and $t_{\rm old}(1)=14$. The separately proposed expression instead gives
+\begin{equation}\label{VIIB-3-eq-e0-example}
+ t_{E_0}(0)=0,\qquad t_{E_0}(1)=17.
+\end{equation}
+The example shows exactly where using the old chamber formula would change the physics. It does not independently establish that the proposed new phase exists.
+
+The new expression also illustrates why a continued effective metric need not have the same list of charged singularities as the old one. Besides $|\phi+m|$ and $|\phi-m|$, it contains $|\phi+m+m_0^{\rm MS}/4|$. For $m=-1$ and $m_0^{\rm MS}=2$, that last argument closes at $\phi=1/2$, while the old two-weight formula had only the $\phi=1$ positive threshold. A piecewise linear slope change at the additional location encodes the source's proposed Abelian particle leaving the origin. The value $t_{E_0}(0)=0$ is consistent with the proposed new endpoint, but the web or geometric argument is needed for its physical existence.
+
+The web realization supplies a second physical view. In the house outward-charge order, one sourced $E_0$ three-leg junction has
+\begin{equation}\label{VIIB-3-eq-e0-charges}
+ (1,1)+(-2,1)+(1,-2)=(0,0).
+\end{equation}
+Each component of the sum vanishes. The web deformation also opens this point into one finite triangular face. Let $\ell\geq0$ be its local size parameter. In Figure~\ref{VIIB-3-fig-endpoints}(c), its vertices lie at $\ell(1,1)$, $\ell(-2,1)$ and $\ell(1,-2)$ in the local $x^6$-$x^5$ plane: increasing $\ell$ opens the face while each external ray stays on its original supporting line. This is one real size modulus, and the source identifies its motion as the $E_0$ Coulomb branch. There is no ordinary weakly coupled $SU(2)$ gauge region assigned to it. Charge balance alone would hold for many junctions with no such branch. Nor does the absence of a Higgs branch at $\widetilde E_1$ make that endpoint a trivial theory. The three endpoints require physical construction data beyond their local cubic.
+
+\section{The E3 Higgs branch has two cones}
+\label{VIIB-3-e3}
+
+The two-flavor endpoint gives a different question. A five-dimensional real Coulomb metric describes a vector-multiplet scalar, while the Higgs branch consists of hypermultiplet vacua. In the finite configuration used for comparison the coupling is finite and both flavor masses and the Coulomb vev are nonzero. Its web moves as one object along the matching seven-branes; removing that common translation leaves no relative Higgs motion in this selected configuration. The sourced limit sends the inverse coupling, both masses and the Coulomb vev to zero together. At that origin, two inequivalent balanced partitions acquire independent motions transverse to the $x^6$-$x^5$ page. The physical result proposed for the five-dimensional Higgs space is
+\begin{equation}\label{VIIB-3-eq-e3-physical-union}
+ \mathcal H_{\infty}^{E_3}
+ =\overline{\mathcal O}_{\min}(\mathfrak{sl}_3)
+ \cup\overline{\mathcal O}_{\min}(\mathfrak{sl}_2),
+ \qquad \overline{\mathcal O}_{\min}(\mathfrak{sl}_3)
+ \cap\overline{\mathcal O}_{\min}(\mathfrak{sl}_2)=\{0\}.
+\end{equation}
+\begin{figure}[H]\centering
+\resizebox{\linewidth}{!}{\input{chapter-X.3/figures/e3_components.tex}}
+\caption{Two partitions of the same massless infinite-coupling $N_f=2$ web in the $x^6$-$x^5$ plane. Hollow circles are matching seven-branes; horizontal D5s carry $(\pm1,0)$, vertical NS5s $(0,\pm1)$, and green or assigned diagonal legs $(-1,1)$ or $(1,-1)$ outward. Orientation fixes the charge; color identifies a balanced movable subweb in each panel; $\odot$ denotes motion transverse to the page. Removing common translation gives $3-1=2$ in (a) and $2-1=1$ in (b). Panel (c) shows the two reduced cones meeting only at their common origin.}
+\label{VIIB-3-fig-e3}
+\end{figure}
+
+These are reduced one-instanton cones, with the free center-of-mass $\mathbb H$ removed. In Figure~\ref{VIIB-3-fig-e3}, hollow circles mark matching seven-branes: each horizontal D5 carries $(\pm1,0)$, each vertical NS5 carries $(0,\pm1)$, and the diagonal endpoints carry $(-1,1)$ or $(1,-1)$ according to their outward direction. In panel (a), each opposite pair is separately balanced and all three classes can move transversely. In panel (b), each colored trivalent set is balanced, and the two sets move independently. One motion in either partition translates all pieces together and is removed, leaving $3-1=2$ or $2-1=1$ relative quaternionic motions. Identifying those motions with five-dimensional Higgs branches is a physical source premise. The coordinate-ring calculation below starts from that premise.
+
+For $n=2,3$, represent the minimal $A_{n-1}$ cone by a traceless rank-one matrix $M=u v^{\mathsf T}$ with $u\in\mathbb C^n$, $v\in(\mathbb C^n)^*$ and $v\cdot u=0$. The rescaling $(u,v)\sim(\lambda u,\lambda^{-1}v)$ leaves $M$ unchanged. Thus its coordinate algebra can be written
+\begin{equation}\label{VIIB-3-eq-minimal-ring}
+ R_{A_{n-1}}=
+ \left(\mathbb C[u_1,\ldots,u_n,v_1,\ldots,v_n]/(v\cdot u)\right)^{\mathbb C^*}.
+\end{equation}
+The moment-map entries $M_i{}^j=u_i v^j$ have local degree one. This ring realizes the rank-one and trace-zero equations without imposing a separate arbitrary relation at each degree.
+
+Its dimension can be found before any series is summed. The pair $(u,v)$ has $2n$ complex coordinates. The nonzero trace condition $v\cdot u=0$ removes one dimension on the nonzero rank-one locus, and quotienting by the rescaling removes another. Closure adds the zero matrix but no new top-dimensional component, so
+\begin{equation}\label{VIIB-3-eq-minimal-dimension}
+ \dim_{\mathbb C}\overline{\mathcal O}_{\min}(\mathfrak{sl}_n)=2n-2,
+ \qquad n=2,3.
+\end{equation}
+For $n=2$, $M$ is a traceless $2\times2$ rank-one matrix; its determinant vanishes. This is the familiar $A_1$ surface cone. For $n=3$, the rank-one equations describe a four-complex-dimensional cone. They are different irreducible varieties, so writing their union does not turn them into one cone of an intermediate dimension.
+
+Before the trace equation, an invariant polynomial of degree $k$ in $M$ has bidegree $(k,k)$ in $(u,v)$. Its vector-space dimension is
+\begin{equation}\label{VIIB-3-eq-bidegree-count}
+ b_n(k)=\dim\operatorname{Sym}^k\mathbb C^n\,
+ \dim\operatorname{Sym}^k(\mathbb C^n)^*
+ =\binom{k+n-1}{n-1}^{\!2}.
+\end{equation}
+Multiplication by the nonzero invariant $v\cdot u$ injects the degree-$(k-1,k-1)$ space into degree $(k,k)$ of the polynomial domain. Quotienting by its ideal therefore subtracts exactly the previous degree,
+\begin{equation}\label{VIIB-3-eq-degree-subtract}
+ \dim R_{A_{n-1},k}=b_n(k)-b_n(k-1),
+ \qquad b_n(-1)=0.
+\end{equation}
+This is an all-degree derivation, not a fit to the first few coefficients.
+
+For the two cases, the subtraction can be made completely explicit. At $n=2$, $b_2(k)=(k+1)^2$, so every degree has $2k+1$ independent functions. At $n=3$, $b_3(k)=\binom{k+2}{2}^2$ and subtraction gives
+\begin{equation}\label{VIIB-3-eq-degree-A2}
+ \dim R_{A_2,k}=\binom{k+2}{2}^{\!2}-\binom{k+1}{2}^{\!2}
+ =(k+1)^3.
+\end{equation}
+The last equality follows by factoring the difference of squares. It offers a direct check of the rational expression below at every nonnegative degree. In degree one it gives the eight independent traceless $3\times3$ moment-map entries. In degree two it gives $27$ functions after the trace-generated relations are removed.
+
+Let $x$ count one moment-map degree. Summing the last equation gives
+\begin{equation}\label{VIIB-3-eq-H-general}
+ H_{A_{n-1}}(x)=(1-x)\sum_{k\geq0}
+ \binom{k+n-1}{n-1}^{\!2}x^k.
+\end{equation}
+For $n=2$, the summand is $(k+1)^2$. Its geometric-series derivatives yield
+\begin{equation}\label{VIIB-3-eq-H-A1}
+ \sum_{k\geq0}(k+1)^2x^k=\frac{1+x}{(1-x)^3},
+ \qquad H_{A_1}(x)=\frac{1+x}{(1-x)^2}.
+\end{equation}
+There is a familiar presentation of the $A_1$ result. Write the traceless matrix as
+\begin{equation}\label{VIIB-3-eq-A1-surface}
+ M=\begin{pmatrix}Z&X\\Y&-Z\end{pmatrix},\qquad
+ \det M=0\quad\Longleftrightarrow\quad XY+Z^2=0.
+\end{equation}
+The three degree-one generators have one degree-two relation, so their complete-intersection series is $(1-x^2)/(1-x)^3=(1+x)/(1-x)^2$. A change of sign of $Y$ gives the conventional $XY=Z^2$ equation. This small example turns the abstract invariant construction into a concrete surface and independently checks the $A_1$ generating function. Its complex dimension is $3-1=2$, as found from the general rank-one quotient.
+For $n=3$, the summand is $[(k+1)(k+2)/2]^2$. The same differentiation gives
+\begin{equation}\label{VIIB-3-eq-H-A2}
+ \sum_{k\geq0}\binom{k+2}{2}^{\!2}x^k
+ =\frac{1+4x+x^2}{(1-x)^5},
+ \qquad H_{A_2}(x)=\frac{1+4x+x^2}{(1-x)^4}.
+\end{equation}
+The denominator orders imply complex dimensions $2$ and $4$, hence quaternionic dimensions $1$ and $2$ for these hyperk\"ahler cones,
+\begin{equation}\label{VIIB-3-eq-e3-dimensions}
+ \dim_{\mathbb H}\overline{\mathcal O}_{\min}(\mathfrak{sl}_2)=1,
+ \qquad \dim_{\mathbb H}\overline{\mathcal O}_{\min}(\mathfrak{sl}_3)=2.
+\end{equation}
+The subtraction of the center-of-mass $\mathbb H$ is essential. Adding it back would increase both dimensions by one and change the Hilbert series by a free-factor contribution.
+
+The two factors $SU(3)$ and $SU(2)$ have distinct minimal nilpotent cones, and a generic point on one component cannot move into the other without returning to their common origin. In the specified finite-coupling comparison, the masses and Coulomb vev are also nonzero. The selected connected web therefore has only the removable common motion; the two relative partitions appear at the simultaneous massless, zero-Coulomb, infinite-coupling origin. Finite coupling alone is not a general criterion for absence of Higgs branches. The physical premise of the union is this specified source limit.
+
+To turn a set-theoretic union into a ring formula, specify the scheme at the intersection. If both cones are reduced and meet in one reduced origin, their coordinate ring is the fiber product
+\begin{equation}\label{VIIB-3-eq-fiber-product}
+ R_{E_3}=R_{A_2}\times_{\mathbb C}R_{A_1}
+ =\{(f,g):f(0)=g(0)\}.
+\end{equation}
+The difference of the two constant evaluations yields the exact sequence
+\begin{equation}\label{VIIB-3-eq-exact-sequence}
+ 0\longrightarrow R_{E_3}\longrightarrow R_{A_2}\oplus R_{A_1}
+ \xrightarrow{(f,g)\mapsto f(0)-g(0)}\mathbb C\longrightarrow0.
+\end{equation}
+Therefore the constant function is counted once,
+\begin{equation}\label{VIIB-3-eq-H-union}
+ H_{E_3}(x)=H_{A_2}(x)+H_{A_1}(x)-1.
+\end{equation}
+Expansion through degree four supplies a check of the ring statement,
+\begin{equation}\label{VIIB-3-eq-H-coefficients}
+ H_{E_3}(x)=1+11x+32x^2+71x^3+134x^4+O(x^5).
+\end{equation}
+For example, degree one consists of eight $A_2$ moment-map entries and three $A_1$ entries, giving $11$. Degree zero is $1$, rather than $2$, because the two branches share their origin.
+
+There is a second coefficient check that keeps the two branches visibly separate. Through local degree four, the component dimensions are
+\begin{equation}\label{VIIB-3-eq-component-coefficients}
+ \begin{array}{c|ccccc}
+ k&0&1&2&3&4\\\hline
+ \dim R_{A_2,k}&1&8&27&64&125\\
+ \dim R_{A_1,k}&1&3&5&7&9
+ \end{array}.
+\end{equation}
+For $k>0$ the union ring adds the component dimensions. For $k=0$ the exact sequence removes one of the two constants. This reproduces $11,32,71,134$ without manipulating a rational function. It also shows what a wrong direct sum would do: it would have constant coefficient two and would describe two disconnected origins rather than a union meeting at one point.
+
+The component dimensions yield an all-degree version of the same check. For every $k\geq1$, the degree-$k$ piece of the fiber product is the direct sum of the positive-degree pieces of the two factors. Consequently
+\begin{equation}\label{VIIB-3-eq-union-all-degree}
+ \dim R_{E_3,k}=(k+1)^3+(2k+1),\qquad k\geq1,
+ \quad \dim R_{E_3,0}=1.
+\end{equation}
+The cubic growth at large $k$ comes from the four-complex-dimensional $A_2$ component. The linear growth from $A_1$ is subleading but never absent. Thus a calculation that extracts only the dimension of the union would report the larger component and overlook the second cone. The full graded ring retains both. This is why the two-component source premise carries more information than one quoted quaternionic dimension.
+
+The book's Coulomb-ring fugacity is $t^{2\Delta}$. For these degree-one moment maps define the local polynomial variable $x=t^2$, so the same series begins
+\begin{equation}\label{VIIB-3-eq-book-grading}
+ H_{E_3}(t)=1+11t^2+32t^4+71t^6+134t^8+O(t^{10}).
+\end{equation}
+There are no odd powers of the book $t$ in this ring. The source associates each component separately with a three-dimensional $\mathcal N=4$ magnetic-quiver Coulomb ring. That protected-ring dictionary is a physical construction premise. It does not identify the entire five-dimensional QFT with either three-dimensional quiver, nor does a Hilbert series establish equality of metrics or an unexamined nonreduced scheme structure. Chapters~5--7 will calculate such three-dimensional Coulomb rings and study how their components intersect.
+
+\section{What remains beyond the fixed-point examples}
+\label{VIIB-3-bridge}
+
+The computations answer different questions. The compact real Coulomb coordinate $a$ gives a piecewise cubic $\mathcal F$ and a local metric. A choice of global theta data and a source construction distinguish pure endpoints that share that cubic. The massless two-flavor five-dimensional Higgs space is a proposed union; once the reduced-point premise is specified, its coordinate-ring series follows exactly. The three-dimensional magnetic-quiver Coulomb rings enter only as component-wise descriptions of that Higgs space.
+
+\begin{table}[H]\centering\small
+\begin{tabular}{>{\raggedright\arraybackslash}p{.23\linewidth}>{\raggedright\arraybackslash}p{.31\linewidth}>{\raggedright\arraybackslash}p{.34\linewidth}}
+Object & Direct result here & Further physical input \\
+\hline
+5d real Coulomb ray & $\mathcal F''=2m_0+(8-N_f)a$ and massive chambers & endpoint existence, global theta, current enhancement \\
+\hline
+Pure endpoints & same perturbative cubic and different signed-flow walls & $E_1$, $\widetilde E_1$ and $E_0$ identification \\
+\hline
+5d $E_3$ Higgs space & conditional fiber-product Hilbert series & reduced union and web branch identification \\
+\hline
+3d quiver Coulomb rings & candidate component rings & component-wise five-dimensional Higgs dictionary \\
+\end{tabular}
+\caption{Each calculation has a different target. The $E_0$ source web shows why balanced external legs alone are insufficient; the $E_3$ union shows why one dimension or one polynomial cannot represent every component.}
+\label{VIIB-3-tab-boundary}
+\end{table}
+
+These examples also set the transition to the next construction. Chapter~4 uses a six-dimensional IIA brane system with tensor and anomaly conditions, where a finite tensor vev and an SCFT limit again have distinct meanings. Chapters~5--7 take up the component-wise magnetic-quiver proposal and its graded rings. The useful common habit is to name the physical space first, then ask which calculation sees it and which premise connects the two.
+
+\section{Exercises}
+\label{VIIB-3-exercises}
+\begin{enumerate}
+\item Take compact $SU(2)$ with $\Phi=\operatorname{diag}(a,-a)$, $a\geq0$, three massless full fundamentals and the IMS quadratic term $m_0a^2$. Sum every root and weight in the one-loop formula. Find the coefficient of $a^3$ in $\mathcal F$ and the coefficient of $a$ in $\mathcal F''$. Explain why counting one weight per fundamental changes both answers.
+\item For one fundamental of positive mass $m=2$ and $m_0=3$ in the same convention, compute $\mathcal F''$ at $a=1$ in the inner chamber, at $a=3$ in the outer chamber and at $a=2$ on the wall. State the three values in that order and check the wall using both formulas.
+\item Suppose the infinite-coupling $E_3$ Higgs space is the union of reduced minimal $A_2$ and $A_1$ cones meeting only at a reduced origin. With moment maps of local degree one in $x$, derive the Hilbert-series coefficients through $x^4$. Translate those degrees into the book variable $x=t^2$, and explain why only one constant survives.
+\item Tabulate or draw the outward external five-brane charges $(1,1)$, $(-2,1)$ and $(1,-2)$ of the sourced $E_0$ junction. Check balance component by component. Using the physical endpoint construction, compare the $E_1$ and $\widetilde E_1$ theta choices and explain why neither charge balance nor the shared pure cubic certifies the hidden Coulomb direction or an isolated fixed point.
+\end{enumerate}
+
+\section{Take-home message}
+\label{VIIB-3-takehome}
+\begin{keybox}{Take-home message}
+The compact $SU(2)$ root and full-weight sums give $\mathcal F=m_0a^2+(8-N_f)a^3/6$ in the massless gauge phase. One mass produces two cubic chambers with a continuous metric at $a=m$. The $N_f=8$ zero metric is a boundary of this five-dimensional diagnostic. Source constructions supply the exceptional currents, pure theta endpoints and the $E_0$ continuation. At the sourced infinite-coupling $E_3$ origin, the two reduced Higgs components have quaternionic dimensions two and one. Under a reduced-point intersection, their exact coordinate ring has $H_{E_3}=H_{A_2}+H_{A_1}-1$. These are five-dimensional physical spaces and their associated protected rings, with three-dimensional magnetic-quiver Coulomb rings entering component by component.
+\end{keybox}
+
+\section*{Status and sources}
+\addcontentsline{toc}{section}{Status and sources}
+\markboth{Status and sources}{Status and sources}
+
+The pure finite-face quantities and the relative AHK/IMS charge-normalized comparison in Section~\ref{VIIB-3-face} use \textcite[PDF pp.~16--17, eqs.~(24)--(25)]{Aharony:1997bh} and the relative electric, magnetic and kinetic normalization of Chapter~1. The $E_1$ theta-zero source web is \textcite[PDF pp.~4--5, Fig.~1a]{DeWolfe:1999hj}. The web-to-five-dimensional endpoint and decoupling step is a construction premise \ec{DEC}, not an algebraic consequence of the face area.
+
+The compact root-minus-weight calculation, mass chambers, Hessian continuity and metric criterion in Sections~\ref{VIIB-3-cubic} and \ref{VIIB-3-threshold} use \textcite[PDF pp.~10--11, eq.~(2.22)]{Intriligator:1997pq}. Their displayed specializations and limits are \ec{MATH} within the specified Weyl chambers. The $N_f=8$ zero-metric discussion also follows \textcite[PDF pp.~5--6, eqs.~(2.6)--(2.7)]{Morrison:1996xf} and \textcite[PDF p.~5 and p.~10]{Seiberg:1996bd}. Metric positivity is necessary, not a UV theorem. The source-native MS/IMS comparison in Section~\ref{VIIB-3-endpoints} uses the stated relative metric and finite-counterterm scheme. It does not fix an absolute action or primitive string normalization.
+
+The $E_{N_f+1}$ endpoint construction and small-$E$ names in Section~\ref{VIIB-3-flavor} follow \textcite[PDF pp.~7--10, eqs.~(3.8) and (4.1)--(4.5)]{Seiberg:1996bd}; the source-native BPS charge expression is on PDF p.~7, the wrapped-instanton/winding identification is on PDF pp.~7--9, and the heterotic $E_8$ enhancement and probe flavor inference are on PDF p.~10. The $E_2$ deformation assignment and source-native $m_0^{\rm MS}$ are \textcite[PDF pp.~6--7, eqs.~(2.7)--(2.9)]{Morrison:1996xf}; the D7 flavor operation is \textcite[PDF pp.~5--6, Figs.~1--2]{DeWolfe:1999hj}. The string/BPS flavor-current argument is \ec{GEO-E} with decoupling input \ec{DEC}; the cubic only checks a local gauge-phase condition. The pure $\mathbb Z_2$ theta observation follows \textcite[PDF p.~5]{Intriligator:1997pq}. The signed source coordinates, $s>0$ domain, wall and separately proposed $E_0$ continuation are \textcite[PDF pp.~6--8, eqs.~(2.8)--(2.10) and Fig.~1]{Morrison:1996xf}. The alternative web and hidden real Coulomb branch are \textcite[PDF pp.~33--34, Figs.~11--12]{Aharony:1997ju}. The charge sum is \ec{MATH}; the endpoint identifications and Coulomb branch are sourced physical claims \ec{GEO-E}.
+
+The two-component five-dimensional $E_3$ Higgs premise in Section~\ref{VIIB-3-e3} is \textcite[PDF p.~6, eq.~(2.7)]{Morrison:1996xf} and \textcite[PDF pp.~7--9, eqs.~(2.1)--(2.3), Figs.~2--3]{Cabrera:2018jxt}. The rank-one matrix count and fiber-product series are \ec{MATH} conditional on a reduced-point intersection. Each component's identification with a three-dimensional magnetic-quiver Coulomb ring is the source's protected-space proposal \ec{GEO-E}; no full-QFT duality or metric identification follows.
+
+\printbibliography[heading=subbibliography]

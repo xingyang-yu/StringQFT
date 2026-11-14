@@ -1,0 +1,21 @@
+\begin{tikzpicture}[x=1cm,y=0.60cm,>=stealth,font=\small]
+  \draw[thick,->] (0,0) -- (0,6.85) node[above] {mass};
+  \draw[densely dotted,black!45] (0,0) -- (10.3,0);
+  \node[left=3pt] at (0,0) {\(0\)};
+  \foreach \m in {2,4,6}{
+    \draw (-0.08,\m) -- (0.08,\m);
+    \node[left=3pt] at (0,\m) {\(\m/R_0\)};
+  }
+  \foreach \x/\step in {2/2,5.2/1,8.4/0.5}{
+    \draw[thin,black!35] (\x,0) -- (\x,6.2);
+    \foreach \n in {0,1,2,3}{
+      \draw[very thick,blue!66!black] ({\x-0.7},{\step*\n})
+        -- ({\x+0.7},{\step*\n});
+      \node[right=2pt] at ({\x+0.7},{\step*\n}) {\(\n\)};
+    }
+  }
+  \node[below=4pt] at (2,0) {\(R_6=R_0/2\)};
+  \node[below=4pt] at (5.2,0) {\(R_6=R_0\)};
+  \node[below=4pt] at (8.4,0) {\(R_6=2R_0\)};
+  \node[right=4pt] at (9.25,3) {level \(\lvert n\rvert\)};
+\end{tikzpicture}

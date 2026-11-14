@@ -1,0 +1,661 @@
+\chapter{Gopakumar--Vafa invariants and BPS state counting}
+\label{FI-IV-8-chapter}
+
+\section{One curve and many rational numbers}
+\label{FI-IV-8-opening}
+
+A membrane wrapped on a compact curve looks like a particle to an observer who cannot resolve the curve. A string worldsheet can wrap the same curve more than once. These two descriptions suggest different kinds of numbers: multiplicities of particles and coefficients of a sum over maps. The distinction already matters for the smallest local Calabi--Yau example, a rigid sphere with normal bundle $\mathcal O(-1)\oplus\mathcal O(-1)$. Its degree-two genus-zero Gromov--Witten contribution is $1/8$. The fraction does not mean that the geometry contains one eighth of a particle.
+
+Chapter~2 explained why a virtual count of maps can be rational. Here we ask a further question: can the connected map amplitudes be organized by a protected particle observable with integer coefficients? The Gopakumar--Vafa organization answers this question through a circle reduction. A fixed five-dimensional particle contributes a tower of circle momenta. Rewriting that tower as worldline windings gives a universal sine factor and a winding measure. Together they turn simple protected inputs into rational amplitudes at many genera and degrees.
+
+The particle interpretation needs a supersymmetric compactification and actual normalizable short-particle sectors. We will state that input before computing its consequence. The mathematical route starts instead with virtual Gromov--Witten invariants and asks whether the transformed coefficients are integral and finite in genus. Theorems answer that question under their own hypotheses. Their conclusions and the physical interpretation meet in the same formula, but their premises are different.
+
+Our route keeps one example visible throughout. We first isolate the short representation and the signed trace, then derive the winding measure and expand the local sphere contribution. We invert a mixed rational table without rounding, compute a larger spin example, and finish by testing the domains of the integrality and finiteness theorems. In particular, the genus label of a protected coefficient will not be a positive particle multiplicity.
+
+\begin{keybox}{Reader contract}
+The prerequisites are the connected positive-degree GW series of Chapter~2 and the conditional IIA/M-theory circle dictionary of Volume~II, Chapter~9. By the end of this chapter the reader should be able to distinguish reduced from full short representations; derive the $1/k$ winding measure; expand, invert and reconstruct a finite GW/GV table in a specified coupling frame; compute a signed spin character separately from its ordinary dimension; and state where local, closed-target and physical conclusions apply. Chapter~7 supplies another computation of local amplitudes, while Chapter~10 develops their physical F-term role.
+\end{keybox}
+
+\section{The M-theory particle interpretation}
+\label{FI-IV-8-particle}
+
+What observable of a wrapped particle can survive in a topological amplitude? Begin with M-theory on a supersymmetric Calabi--Yau threefold $X$, giving a five-dimensional theory with eight real supercharges. In modern terminology this is five-dimensional $\mathcal N=1$; the original GV papers call it $\mathcal N=2$. Fix a nonzero effective curve charge $\beta$ of positive area and assume that its sector contains discrete, normalizable one-particle BPS states. A curve class by itself does not establish those states. Nor does a numerical integer extracted from amplitudes establish their normalizability.
+
+At zero center-of-mass momentum the massive spatial little group is
+\begin{equation}\label{FI-IV-8-little-group}
+ \operatorname{Spin}(4)=SU(2)_L\times SU(2)_R,
+ \qquad (j_L,j_R)\in\tfrac12\mathbb Z_{\geq0}\times\tfrac12\mathbb Z_{\geq0}.
+\end{equation}
+Both factors describe spatial spin. The $R$ subscript on $j_R$ does not denote the supersymmetry R-symmetry, which rotates the supercharges and is a different group. The double cover $\operatorname{Spin}(4)$ is needed because the states can have half-integral spins. The labels are not left- and right-moving worldsheet sectors either.
+
+Choose the BPS orientation for which the universal short factor carries left spin. The finite internal spin representation of a fixed-charge short sector is written
+\begin{equation}\label{FI-IV-8-full-short}
+ \mathcal H_\beta=\bigl([\tfrac12,0]+2[0,0]\bigr)
+ \otimes\mathcal H^{\rm red}_\beta,
+ \qquad
+ \mathcal H^{\rm red}_\beta=\sum_{j_L,j_R}N_\beta(j_L,j_R)[j_L,j_R].
+\end{equation}
+The translational continuum has been removed by working at fixed center-of-mass momentum. The superscript ``red'' means that the universal short factor has also been stripped, exactly once. The integers $N_\beta(j_L,j_R)$ in an actual finite short sector are nonnegative multiplicities. They are not the GV integers that we are about to define.
+
+The short factor can be understood from the two active fermionic creation operators of a left doublet. Their zero-, one- and two-occupation sectors transform as
+\begin{equation}\label{FI-IV-8-short-fock}
+ \Lambda^0[\tfrac12]\oplus\Lambda^1[\tfrac12]\oplus\Lambda^2[\tfrac12]
+ =[0]\oplus[\tfrac12]\oplus[0]\equiv I_1.
+\end{equation}
+The two singlets have even grading and the doublet has odd grading. This describes the universal representation factor after shortening has been assumed; it does not infer shortening from a curve count. Ordinary dimensions ignore that grading. Thus
+\begin{equation}\label{FI-IV-8-ordinary-dimensions}
+ \begin{gathered}
+ \dim I_1=1+2+1=4,\qquad \dim\mathcal H_\beta=4D_\beta,\\
+ D_\beta=\sum_{j_L,j_R}N_\beta(j_L,j_R)(2j_L+1)(2j_R+1).
+ \end{gathered}
+\end{equation}
+All three dimensions refer to the chosen fixed-charge sector. An opposite-charge sector is not automatically added. For a single reduced $[0,0]$, $D_\beta=1$ and the full short sector has four internal states. Confusing the reduced singlet with a full one-state particle would miss the factor four.
+
+The protected trace keeps left spin resolved and sums over right spin with a sign. For a right irrep, every magnetic weight has the same parity $(-1)^{2j_R}$. Consequently its signed dimension is
+\begin{equation}\label{FI-IV-8-right-trace}
+ \operatorname{Tr}_{[j_R]}(-1)^{2J_R^3}
+ =\sum_{m_R=-j_R}^{j_R}(-1)^{2m_R}
+ =(-1)^{2j_R}(2j_R+1).
+\end{equation}
+A right singlet contributes $1$, while a right doublet contributes $-2$. Taking this trace on the reduced sector leaves a virtual left representation,
+\begin{equation}\label{FI-IV-8-representation-index}
+ \sum_{j_L,j_R}(-1)^{2j_R}(2j_R+1)N_\beta(j_L,j_R)[j_L]
+ =\sum_{h\geq0} n_\beta^h I_h,
+ \qquad I_h=I_1^{\otimes h},\quad I_0=[0].
+\end{equation}
+This is a representation-ring equality. Negative coefficients are allowed on its right-hand side even though the original multiplicities were nonnegative. Tensor powers of $I_1$ form a useful integral basis for finite left representations: the highest spin in $I_h$ is $h/2$ with multiplicity one, so the top spin can be removed successively with integer coefficients. Section~\ref{FI-IV-8-spin} will perform this change of basis explicitly.
+
+To convert the representation to a function introduce the formal left-spin fugacity $y=e^{i\lambda}$. With $l=2j_L$ and $r=2j_R$, the left magnetic weights give
+\begin{equation}\label{FI-IV-8-left-character}
+ \chi_l(y)=\sum_{m=-l,-l+2,\ldots,l}y^m,
+ \qquad
+ \operatorname{Tr}_{[l/2]}(-1)^{2J_L^3}y^{2J_L^3}
+ =(-1)^l\chi_l(y).
+\end{equation}
+The sign $(-1)^l$ follows because $m$ and $l$ have the same parity. It is independent of the right sign just derived. Combining the two operations produces
+\begin{equation}\label{FI-IV-8-protected-polynomial}
+ P_\beta(y)=\sum_{l,r}N_\beta(l/2,r/2)(-1)^{l+r}(r+1)\chi_l(y).
+\end{equation}
+This formula determines every sign in the later finite spin examples. In particular, evaluating $P_\beta$ at $y=1$ still gives a signed index, not $D_\beta$.
+
+The character of the universal left factor is especially useful. The two singlets contribute $2$ and the doublet contributes $-(y+y^{-1})$, so
+\begin{equation}\label{FI-IV-8-z}
+ \operatorname{sch}I_1=2-y-y^{-1}\equiv z
+ =4\sin^2(\lambda/2),\qquad
+ \operatorname{sch}I_h=z^h.
+\end{equation}
+The sine follows from $y+y^{-1}=2\cos\lambda$, not from an additional sign choice. Applying the character to \eqref{FI-IV-8-representation-index} therefore gives
+\begin{equation}\label{FI-IV-8-index-z}
+ P_\beta(y)=\sum_{h\geq0}n_\beta^h z^h.
+\end{equation}
+The $I_1$ stripped in \eqref{FI-IV-8-full-short} must not be inserted again into this reduced numerator. Its effect is already included in the sourced particle-loop amplitude. The extra oscillator factor in that amplitude will lower the sine power from $2h$ to $2h-2$.
+
+Figure~\ref{FI-IV-8-fig-short} separates the three operations. Removing a universal tensor factor, tracing right spin, and evaluating a left character are different maps. Only the first has the simple ordinary dimension ratio four.
+\begin{figure}[H]\centering
+\resizebox{.96\linewidth}{!}{\input{ch08_gv_invariants/figures/short_reduction.tex}}
+\caption{Reduction of a fixed-charge short sector. The universal factor has ordinary dimension four and is stripped once. Right spin is replaced by $(-1)^{2j_R}(2j_R+1)$, while left spin survives until its graded character is taken. The bottom polynomial is expressed in $z=2-y-y^{-1}$; it cannot be interpreted as an ordinary dimension.}
+\label{FI-IV-8-fig-short}
+\end{figure}
+
+There is a representation-level reason to expect protection. The right short factor that occurs in a long representation has signed dimension
+\begin{equation}\label{FI-IV-8-long-cancellation}
+ \operatorname{sdim}\bigl(2[0]_R+[\tfrac12]_R\bigr)=2-2=0.
+\end{equation}
+A tensor factor with this trace removes the long representation from the resolved-left trace. The physical assertion is stronger than this finite equality: one needs a well-defined discrete trace in which long-multiplet recombination and deformations introduce no uncancelled continuum or boundary contribution. We use that protected-trace assertion as a physical input. The finite spin identities explain the cancellation once the relevant representations and trace exist.
+
+For the simplest reduced singlet the representation and character give
+\begin{equation}\label{FI-IV-8-singlet-example}
+ \mathcal H_\beta^{\rm red}=[0,0]
+ \quad\Longrightarrow\quad
+ P_\beta(y)=1,
+ \qquad n_\beta^0=1,\quad n_\beta^{h>0}=0.
+\end{equation}
+This is the input representation for an isolated spherical wrapped particle in the original physical discussion. A positive integer here specifies a protected contribution conditional on the particle interpretation. The separate local curve theorem will establish the same transform coefficient from enumerative geometry without deriving a physical Hilbert space.
+
+Finally, we must connect the curve weight to the conventions of Chapter~2. Write
+\begin{equation}\label{FI-IV-8-kahler-weight}
+ t_\beta=\frac{1}{4\pi^2\alpha'}\int_\beta(B+iJ),\qquad
+ Q_\beta=e^{2\pi i t_\beta},\qquad
+ Q_\beta\big|_{B=0}=e^{-2\pi\operatorname{Im}t_\beta}.
+\end{equation}
+If $A$ is the dimensionless area variable in the GV source, its weight $e^{-2\pi A}$ agrees with this expression at $A=\operatorname{Im}t_\beta$ and $B=0$. This is an action-weight translation, not an absolute particle-mass formula in book units. The IIA D2/D0 interpretation uses the inherited M-theory circle premise from Volume~II, Chapter~9. The formal topological parameter $\lambda$ includes the graviphoton normalization and is not identified with bare ten-dimensional $g_s$. These distinctions are needed before the circle-momentum sum can be interpreted correctly.
+
+\section{The multicover organization}
+\label{FI-IV-8-multicover}
+
+How can one particle produce contributions at many degrees? Compactify the five-dimensional particle theory on a circle. A fixed charged particle now has integer KK momentum $m$. Its protected one-loop contribution can be expressed using a proper-time integral. Reorganizing the sum over $m$ into windings changes the representation of the same contribution. It does not supply an independent elementary particle for every winding number.
+
+First fix the coupling frame, because the hyperbolic and trigonometric kernels have different Taylor signs. Before continuation the source uses a hyperbolic proper-time expression. Its simultaneous coupling and proper-time continuation can be written formally as
+\begin{equation}\label{FI-IV-8-continuation}
+ s_{\rm hyp}=i s,\qquad \lambda_{\rm hyp}=i\lambda,
+ \qquad \frac{s_{\rm hyp}}{\lambda_{\rm hyp}}=\frac{s}{\lambda},
+ \qquad \frac{ds_{\rm hyp}}{s_{\rm hyp}}=\frac{ds}{s}.
+\end{equation}
+Thus the charge exponential retains its ratio of proper time to coupling. The even integer power in the kernel satisfies
+\begin{equation}\label{FI-IV-8-sine-frame}
+ \left(2i\sinh\frac{i s}{2}\right)^{2h-2}
+ =\left(-2\sin\frac{s}{2}\right)^{2h-2}
+ =\left(2\sin\frac{s}{2}\right)^{2h-2}.
+\end{equation}
+This is the sine frame used below. We use the source's formal continued expression coefficientwise. We do not assert that this substitution alone deforms an integration contour without residues or specifies a nonperturbative completion.
+
+For a fixed class and a basis contribution $n_\beta^h$, the continued KK expression has the structure
+\begin{equation}\label{FI-IV-8-kk-integral}
+ n_\beta^h\sum_{m\in\mathbb Z}\int_{s>0}\frac{ds}{s}
+ \left(2\sin\frac{s}{2}\right)^{2h-2}
+ \exp\left[-\frac{2\pi s}{\lambda}(A+i m)\right].
+\end{equation}
+Here $A>0$, and the ultraviolet endpoint requires separate treatment. The numerator $z^h$ of the reduced character and the universal denominator $z$ of the sourced loop combine to give the exponent $h-1$. Formula~\eqref{FI-IV-8-kk-integral}, including that oscillator denominator and its protected-coupling interpretation, is physical input; the next step is the explicit winding calculation.
+
+The momentum-dependent exponential is a Fourier series. In the distributional identity with unit-spaced modes,
+\begin{equation}\label{FI-IV-8-poisson}
+ \sum_{m\in\mathbb Z}e^{-2\pi i m s/\lambda}
+ =\sum_{k\in\mathbb Z}\delta(s/\lambda-k),\qquad
+ \delta(s/\lambda-k)=\lambda\,\delta(s-k\lambda)
+ \quad(\lambda>0).
+\end{equation}
+The second equality is the delta-function Jacobian. For $k>0$, its integral with the proper-time measure is
+\begin{equation}\label{FI-IV-8-winding-measure}
+ \int_{s>0}\frac{ds}{s}\lambda\delta(s-k\lambda)f(s)
+ =\frac{\lambda}{k\lambda}f(k\lambda)
+ =\frac1k f(k\lambda).
+\end{equation}
+The $1/k$ does not come from guessing an automorphism factor after the answer is known. It follows from the combination of the Fourier delta function and $ds/s$. Omitting the Jacobian would introduce an erroneous coupling dependence.
+
+Negative $k$ do not lie in the chosen positive proper-time domain. The $k=0$ term sits at the ultraviolet endpoint and is excluded from this winding calculation. That exclusion is different from restricting to nonzero curve classes: a nonzero $\beta$ also has a zero-winding term in the Poisson representation. The associated ultraviolet/local terms and their regularization are not computed here. Restoring the $B$-field phase through $Q_\beta$ gives the connected positive-degree formula
+\begin{equation}\label{FI-IV-8-gv-formula}
+ F_+(\lambda,Q)=\sum_{\beta\ne0}\sum_{h\geq0}\sum_{k\geq1}
+ \frac{n_\beta^h}{k}
+ \left(2\sin\frac{k\lambda}{2}\right)^{2h-2}Q_\beta^k.
+\end{equation}
+The class sum is over the effective positive-area sector appropriate to the expansion. The disconnected function would be $\exp(F_+)$ after its degree-zero normalization is specified. Our coefficients and inversions concern $F_+$ itself.
+
+Figure~\ref{FI-IV-8-fig-winding} depicts the map $\theta=k\tau$ around the compactification circle. The degree of the monomial is multiplied by $k$, while the particle charge entering the starting sector remains $\beta$. A genuine one-particle sector of charge $2\beta$ would be an additional input to the class sum, distinct from the $k=2$ winding of charge $\beta$.
+\begin{figure}[H]\centering
+\resizebox{\linewidth}{!}{\input{ch08_gv_invariants/figures/wrapped_winding.tex}}
+\caption{A wrapped M2 particle and its circle winding. The oriented compact curve represents $\beta$; the arrow on $S^1$ chooses positive winding. With $\tau$ of period $2\pi$, $\theta=k\tau$ gives $Q_\beta^k=Q_{k\beta}$ and measure $1/k$. The particle input is fixed while $k$ varies. The diagram does not assert the existence of an additional charge-$k\beta$ one-particle sector.}
+\label{FI-IV-8-fig-winding}
+\end{figure}
+
+To read off genus, expand the kernel rather than retaining only its leading pole. Define the rational coefficients
+\begin{equation}\label{FI-IV-8-kernel-definition}
+ \left(2\sin\frac{x}{2}\right)^{2h-2}
+ =\sum_{g\geq h} C_{h,g}x^{2g-2},\qquad C_{h,h}=1.
+\end{equation}
+The first power is $x^{2h-2}$ because $2\sin(x/2)=x+O(x^3)$. Hence a reduced basis label $h$ starts at worldsheet genus $g=h$ but generally contributes at higher $g$. For the pole at $h=0$, start with
+\begin{equation}\label{FI-IV-8-sine-square}
+ \left(2\sin\frac{x}{2}\right)^2
+ =2(1-\cos x)
+ =x^2\left(1-\frac{x^2}{12}+\frac{x^4}{360}-\frac{x^6}{20160}+O(x^8)\right).
+\end{equation}
+Inverting the parenthesis yields
+\begin{equation}\label{FI-IV-8-kernel-zero}
+ \left(2\sin\frac{x}{2}\right)^{-2}
+ =\frac1{x^2}+\frac1{12}+\frac{x^2}{240}+\frac{x^4}{6048}+O(x^6).
+\end{equation}
+For example, the coefficient of $x^4$ inside the reciprocal parenthesis is $1/144-1/360=1/240$. This makes the first nontrivial mixing from $h=0$ to $g=2$ explicit. The other needed kernels follow from powers of the same sine square,
+\begin{equation}\label{FI-IV-8-higher-kernels}
+ \begin{gathered}
+ \left(2\sin\frac{x}{2}\right)^0=1,\qquad
+ \left(2\sin\frac{x}{2}\right)^2=x^2-\frac{x^4}{12}+O(x^6),\\
+ \left(2\sin\frac{x}{2}\right)^4=x^4+O(x^6).
+ \end{gathered}
+\end{equation}
+In particular $h=1$ contributes only to $g=1$, and the $h=2$ contribution to $g=3$ has a minus sign. These facts prevent a genus-by-genus divisor inversion from treating each row independently.
+
+\begin{table}[H]\centering
+\begin{tabular}{c|rrrr}
+ $h\backslash g$&0&1&2&3\\\hline
+ 0&$1$&$1/12$&$1/240$&$1/6048$\\
+ 1&$0$&$1$&$0$&$0$\\
+ 2&$0$&$0$&$1$&$-1/12$\\
+ 3&$0$&$0$&$0$&$1$
+\end{tabular}
+\caption{The sine coefficients $C_{h,g}$ through genus three. Columns are worldsheet genera and rows are reduced representation-basis labels. Entries with $g<h$ vanish by the lowest sine power; the further zeros in the $h=1$ row follow from its constant kernel. The negative entry is fixed by the sine frame.}
+\label{FI-IV-8-tab-kernel}
+\end{table}
+
+For finite arithmetic choose one free primitive charge ray, $\beta=b\beta_0$ with $b>0$, and put $Q=Q_{\beta_0}$. This specialization does not assert that every integral homology group is torsion-free. Define the coefficient table in the formal frame $\lambda=a u$, $a>0$, by
+\begin{equation}\label{FI-IV-8-gw-coefficients}
+ F_+(a u,Q)=\sum_{g\geq0}\sum_{d\geq1}N_{g,d}(a)u^{2g-2}Q^d,
+ \qquad N_{g,d}(1)=N_{g,d}.
+\end{equation}
+A single $(b,h,k)$ term of \eqref{FI-IV-8-gv-formula} has $d=kb$. Substitution of \eqref{FI-IV-8-kernel-definition} gives its genus-$g$ coefficient as
+\begin{equation}\label{FI-IV-8-one-term}
+ \frac{n_b^h}{k}C_{h,g}(k a)^{2g-2}
+ =a^{2g-2}C_{h,g}k^{2g-3}n_b^h.
+\end{equation}
+Summing all possibilities for the same monomial proves the full ray relation,
+\begin{equation}\label{FI-IV-8-forward}
+ N_{g,d}(a)=a^{2g-2}\sum_{k\mid d}k^{2g-3}
+ \sum_{h=0}^{g}C_{h,g}n_{d/k}^{h}.
+\end{equation}
+At $g=0$ the scaling factor is $a^{-2}$, not one. At $g=1$ it is one, and at $g=2$ it is $a^2$. The rational coefficients depend on the declared formal parameter even though the protected inventory does not.
+
+We can now use the local rigid sphere as a complete example. The relevant local theorem concerns an elementary cluster: the normal operator splits into two identical line operators, their pullbacks to nontrivial covers are injective, and all nonconstant maps in the chosen neighborhood are covers of the core. For the rational core with normal bundle $\mathcal O(-1)\oplus\mathcal O(-1)$, the local connected series under this obstruction theory has $n_1^0=1$ and all other $n_b^h=0$. This is a cited local theorem; the following expansion illustrates its consequence. It does not apply the closed-target theorem to an arbitrary noncompact target.
+
+The degree-$d$ piece in the nonunit frame $\lambda=2u$ is
+\begin{equation}\label{FI-IV-8-conifold-expansion}
+ [Q^d]F_+(2u,Q)=\frac1{4d^3u^2}+\frac1{12d}
+ +\frac{d}{60}u^2+\frac{d^3}{378}u^4+O(u^6).
+\end{equation}
+The genus-zero $d^{-3}$ combines the winding $d^{-1}$ and the leading sine pole $d^{-2}$. The genus-two coefficient instead grows as $d$, because the $x^2$ term of the same sine pole is multiplied by $1/d$. The complete finite table is
+\begin{table}[H]\centering
+\begin{tabular}{c|rrrr}
+ $g\backslash d$&1&2&3&4\\\hline
+ 0&$1/4$&$1/32$&$1/108$&$1/256$\\
+ 1&$1/12$&$1/24$&$1/36$&$1/48$\\
+ 2&$1/60$&$1/30$&$1/20$&$1/15$\\
+ 3&$1/378$&$4/189$&$1/14$&$32/189$
+\end{tabular}
+\caption{All sixteen coefficients $N_{g,d}(2)$ for the local sphere through $d=4$, $g=3$. The variable is $u$ with $\lambda=2u$. The nonunit scale changes genus zero as well as the positive powers of the coupling.}
+\label{FI-IV-8-tab-local}
+\end{table}
+
+For instance at degree two, $1/[2(2\sin 2u)^2]$ gives $u^{-2}/32+1/24+u^2/30+4u^4/189+O(u^6)$. In the unit frame its genus-zero coefficient is $1/8$, the fraction that opened the chapter. The single protected input therefore populates four distinct genus rows here. Replacing $1/k$ with $1/k^2$ would already change the genus-zero degree-two result to $1/16$ in that unit frame.
+
+The sphere is a local contribution at positive area. Taking the area to zero can invalidate integrating out a massive particle. Degree-zero and classical amplitudes, unrestricted noncompact integrals, and a prescription across massless thresholds are outside this computation. Within the declared positive-degree series, however, \eqref{FI-IV-8-forward} is a concrete linear transformation that the reader can invert. That is the next step beyond the rational GW organization of Chapter~2.
+
+\section{Recovering integer data}
+\label{FI-IV-8-inverse}
+
+Which part of a rational GW table remains after covers and lower-genus contributions are removed? The forward map mixes both degree and genus, so its inverse must account for both. We continue on the fixed free ray and assume exact rational input through $1\leq d\leq D$ and $0\leq g\leq G$. No integrality constraint is imposed. In particular, calling $n_d^h$ a primitive contribution below distinguishes it from a winding contribution; it does not require the charge $d\beta_0$ itself to be primitive in the homology lattice.
+
+Remove the known scale before subtracting covers. At a given degree $d$, define the residual
+\begin{equation}\label{FI-IV-8-degree-residual}
+ R_{g,d}=a^{2-2g}N_{g,d}(a)
+ -\sum_{\substack{k\mid d\\k>1}}k^{2g-3}
+ \sum_{h=0}^{g}C_{h,g}n_{d/k}^h.
+\end{equation}
+Every $d/k$ in the second term is smaller than $d$. If the complete lower-degree columns have been recovered, this is a known rational number. The remaining $k=1$ term is still mixed in genus,
+\begin{equation}\label{FI-IV-8-genus-residual}
+ R_{g,d}=\sum_{h=0}^{g}C_{h,g}n_d^h
+ =n_d^g+\sum_{h=0}^{g-1}C_{h,g}n_d^h.
+\end{equation}
+Thus the actual inverse is
+\begin{equation}\label{FI-IV-8-inverse-formula}
+ n_d^g=R_{g,d}-\sum_{h=0}^{g-1}C_{h,g}n_d^h.
+\end{equation}
+Order the unknowns first by increasing degree, and within each degree by increasing genus. The forward map is lower triangular in that order, with diagonal $a^{2g-2}C_{g,g}=a^{2g-2}\ne0$. This proves uniqueness of the finite rational inverse. The absence of higher $h$ terms follows from the lowest sine power, so no information beyond genus $G$ is needed to recover the table through genus $G$.
+
+The first four genus rows show what is being subtracted. In the unit frame,
+\begin{equation}\label{FI-IV-8-row-zero}
+ N_{0,d}=\sum_{k\mid d}\frac{n_{d/k}^0}{k^3}.
+\end{equation}
+Genus zero has only degree mixing, reproducing the multiple-cover structure familiar from Chapter~2. At genus one there is already a second source,
+\begin{equation}\label{FI-IV-8-row-one}
+ N_{1,d}=\sum_{k\mid d}\frac1k\left(\frac{n_{d/k}^0}{12}+n_{d/k}^1\right).
+\end{equation}
+The $h=0$ correction must be removed even if all the desired $h=1$ coefficients happen to be integers. The next rows are
+\begin{equation}\label{FI-IV-8-row-two}
+ N_{2,d}=\sum_{k\mid d}k\left(\frac{n_{d/k}^0}{240}+n_{d/k}^2\right),
+\end{equation}
+\begin{equation}\label{FI-IV-8-row-three}
+ N_{3,d}=\sum_{k\mid d}k^3\left(\frac{n_{d/k}^0}{6048}-\frac{n_{d/k}^2}{12}+n_{d/k}^3\right).
+\end{equation}
+The zero $h=1$ contributions in the last two rows and the minus sign in the fourth row come from the sine coefficients. They cannot be inferred from a genus-zero divisor formula alone.
+
+Figure~\ref{FI-IV-8-fig-mixing} resolves the dependencies of one component. At degree four, the possible input degrees are one, two and four. At genus two, only the $h=0,2$ terms survive. Read backwards, first divide the coefficient by $a^2$, then remove the degree-one and degree-two covers and the already known genus-zero term at degree four.
+\begin{figure}[H]\centering
+\resizebox{\linewidth}{!}{\input{ch08_gv_invariants/figures/triangular_mixing.tex}}
+\caption{The actual contributions to $N_{2,4}(a)$. The divisor condition is $kb=4$; the three arrows have $k=4,2,1$. Each carries $a^2 k(n_b^0/240+n_b^2)$, while $C_{1,2}=0$ removes $n_b^1$. After normalizing to $a^{-2}N_{2,4}(a)$, degree-first and genus-second subtraction isolates $n_4^2$ without rounding.}
+\label{FI-IV-8-fig-mixing}
+\end{figure}
+
+Consider the following mixed input in the unit frame. It is an algebraic example, with no asserted Calabi--Yau realization.
+\begin{table}[H]\centering
+\begin{tabular}{c|rrrr}
+ $g\backslash d$&1&2&3&4\\\hline
+ 0&$2$&$-11/4$&$2/27$&$149/32$\\
+ 1&$7/6$&$1/3$&$-29/18$&$7/12$\\
+ 2&$1/120$&$481/240$&$1/40$&$967/240$\\
+ 3&$1/3024$&$-995/6048$&$1/112$&$-7955/6048$
+\end{tabular}
+\caption{Rational GW input for the inverse example and Exercise E2. All entries are coefficients of $u^{2g-2}Q^d$ with $\lambda=u$. The negative entries are retained exactly.}
+\label{FI-IV-8-tab-mixed-gw}
+\end{table}
+
+At degree one there are no lower-degree covers. The first two subtractions give
+\begin{equation}\label{FI-IV-8-inverse-d1}
+ \begin{gathered}
+ n_1^0=2,\qquad n_1^1=\frac76-\frac2{12}=1,\\
+ n_1^2=\frac1{120}-\frac2{240}=0,\qquad
+ n_1^3=\frac1{3024}-\frac2{6048}=0.
+ \end{gathered}
+\end{equation}
+At degree two the genus-zero cover is $n_1^0/8=1/4$. Therefore
+\begin{equation}\label{FI-IV-8-inverse-d2-g0}
+ n_2^0=-\frac{11}{4}-\frac{2}{8}=-3.
+\end{equation}
+To recover genus one, first remove the $k=2$ term, which includes both lower-degree genus labels, and then remove the $h=0$ term at degree two,
+\begin{equation}\label{FI-IV-8-inverse-d2-g1}
+ n_2^1=\frac13-\frac12\left(\frac2{12}+1\right)-\frac{-3}{12}
+ =\frac4{12}-\frac7{12}+\frac3{12}=0.
+\end{equation}
+The cover subtraction alone would give $-1/4$, not the desired coefficient. The second subtraction is equally necessary.
+
+The higher-genus components test that the whole lower triangle is being used. At degree two, genus two gives
+\begin{equation}\label{FI-IV-8-inverse-d2-g2}
+ n_2^2=\frac{481}{240}-2\left(\frac2{240}+0\right)-\frac{-3}{240}
+ =\frac{481-4+3}{240}=2.
+\end{equation}
+At genus three the cover and the within-degree subtraction involve different factors,
+\begin{equation}\label{FI-IV-8-inverse-d2-g3}
+ \begin{split}
+ n_2^3&=\frac{-995}{6048}-8\left(\frac2{6048}\right)
+ -\left(\frac{-3}{6048}-\frac2{12}\right)\\
+ &=\frac{-995-16+3+1008}{6048}=0.
+ \end{split}
+\end{equation}
+A sign error in $C_{2,3}$ would remain invisible in the genus-zero row but fail this cancellation.
+
+At degree three the only proper divisor contribution has $k=3$, and at degree four both $k=2$ and $k=4$ contribute. For the genus-zero row the remaining entries are
+\begin{equation}\label{FI-IV-8-inverse-other-degrees}
+ n_3^0=\frac2{27}-\frac2{27}=0,\qquad
+ n_4^0=\frac{149}{32}-\frac{-3}{8}-\frac2{64}=5.
+\end{equation}
+The same two subtractions in every row yield the complete result
+\begin{table}[H]\centering
+\begin{tabular}{c|rrrr}
+ $h\backslash d$&1&2&3&4\\\hline
+ 0&$2$&$-3$&$0$&$5$\\
+ 1&$1$&$0$&$-2$&$0$\\
+ 2&$0$&$2$&$0$&$0$\\
+ 3&$0$&$0$&$0$&$0$
+\end{tabular}
+\caption{All sixteen rational candidates obtained from Table~\ref{FI-IV-8-tab-mixed-gw}. They happen to be integers. No positivity, integrality or existence condition was imposed while solving the triangular system.}
+\label{FI-IV-8-tab-mixed-gv}
+\end{table}
+
+Forward reconstruction checks a different operation from merely repeating the inverse. For example, the degree-four genus-two component receives a primitive contribution and two covers,
+\begin{equation}\label{FI-IV-8-reconstruct-g2}
+ N_{2,4}=\frac5{240}
+ +2\left(\frac{-3}{240}+2\right)
+ +4\left(\frac2{240}\right)
+ =\frac{5+954+8}{240}=\frac{967}{240}.
+\end{equation}
+At genus three the same classes give
+\begin{equation}\label{FI-IV-8-reconstruct-g3}
+ N_{3,4}=\frac5{6048}
+ +8\left(\frac{-3}{6048}-\frac2{12}\right)
+ +64\left(\frac2{6048}\right)
+ =\frac{5-8088+128}{6048}=-\frac{7955}{6048}.
+\end{equation}
+The large negative cover contribution comes from $n_2^2$, even though all $n_d^3$ vanish. A nonzero genus-three GW row therefore does not imply a nonzero genus-three GV row. Conversely, reconstructing only the leading pole would leave most of the input table untested.
+
+A second example changes the coupling as well as the inventory. Take the supplied rows $n^0=(3,-1,2,0)$, $n^1=(-2,4,0,1)$, $n^2=(1,0,-3,0)$ and $n^3=(0,0,0,2)$. These are again finite algebraic data. At $\lambda=(3/2)u$, the first entry must include the inverse scale square,
+\begin{equation}\label{FI-IV-8-nonunit-g0}
+ N_{0,1}(3/2)=\left(\frac32\right)^{-2}3=\frac43,
+ \qquad
+ N_{0,2}(3/2)=\frac49\left(-1+\frac38\right)=-\frac5{18}.
+\end{equation}
+Keeping the lower-$h$ terms at positive genus gives, for example,
+\begin{equation}\label{FI-IV-8-nonunit-high}
+ \begin{gathered}
+ N_{2,1}(3/2)=\frac94\left(\frac3{240}+1\right)=\frac{729}{320},\\
+ N_{3,1}(3/2)=\frac{81}{16}\left(\frac3{6048}-\frac1{12}\right)=-\frac{1503}{3584}.
+ \end{gathered}
+\end{equation}
+Exercise E3 asks for all sixteen entries. This example makes the frame visible at both the pole and the higher powers. No redefinition of the integer inventory is needed when only the formal expansion variable changes.
+
+Integrality does not follow from this triangular algebra. As a minimal counterexample, choose rational input $N_{0,1}=1/2$ in the unit frame. The first diagonal equation forces
+\begin{equation}\label{FI-IV-8-fractional-candidate}
+ N_{0,1}=\frac12\quad\Longrightarrow\quad n_1^0=\frac12.
+\end{equation}
+No higher-degree or higher-genus subtraction can change it. Rounding to one or zero would fail forward reconstruction. An empty inventory similarly gives a zero amplitude table, but the absence of a protected index contribution need not mean the absence of a nonempty underlying state space, as Section~\ref{FI-IV-8-spin} will show.
+
+We have established a unique rational inverse through any complete finite rectangle in degree and genus on the chosen ray. The special property that geometric GW data produce integers requires a theorem or a physical protected-state construction with its premises. Finite agreement with an integer table neither extends that claim to all orders nor constructs a new geometry. What the calculation supplies for later geometric engineering and instanton applications is a reliable separation of degree covers from genus mixing, with an exact reconstruction in the same frame.
+
+\section{Spin and genus}
+\label{FI-IV-8-spin}
+
+What does the GV genus label measure if it is not a positive particle multiplicity? It labels the tensor-power basis $I_h$ of the reduced left-spin representation after a right-spin trace. The worldsheet genus $g$ labels a power of the topological coupling. The two are related by the sine kernel, rather than identified term by term. We now compute a complete spin inventory so that this distinction can be seen without assuming a geometric realization.
+
+First make the basis change explicit. Since $I_1=[\tfrac12]+2[0]$ and $I_0=[0]$, the smallest half-integral irrep obeys
+\begin{equation}\label{FI-IV-8-half-basis}
+ [\tfrac12]=I_1-2I_0.
+\end{equation}
+The negative coefficient expresses a change of basis in the representation ring; there are still two ordinary states in $[\tfrac12]$. To obtain the spin-one irrep, use the Clebsch--Gordan product $[\tfrac12]\otimes[\tfrac12]=[1]+[0]$,
+\begin{equation}\label{FI-IV-8-one-basis}
+ I_1^{\otimes2}=([\tfrac12]+2[0])^{\otimes2}
+ =[1]+4[\tfrac12]+5[0],\qquad
+ [1]=I_2-4I_1+3I_0.
+\end{equation}
+Thus even a single positive spin-one irrep has both positive and negative coefficients in this basis. Ordinary dimensions check the equality independently: $3=16-4\cdot4+3$.
+
+The corresponding graded characters follow by applying the already fixed left sign. They are
+\begin{equation}\label{FI-IV-8-basis-characters}
+ \operatorname{sch}[\tfrac12]=-(y+y^{-1})=z-2,
+ \qquad
+ \operatorname{sch}[1]=y^2+1+y^{-2}=z^2-4z+3.
+\end{equation}
+For the second equality, set $y+y^{-1}=2-z$ and square it, subtracting one. This is an explicit dictionary between a positive ordinary irrep and a signed polynomial basis. It is also why omitting the left sign in the trace would alter the genus coefficients even when the right trace were correct.
+
+Take the reduced fixed-charge inventory of Exercise E4. It consists of five $(0,0)$ multiplets, two $(\tfrac12,0)$ multiplets, one $(0,\tfrac12)$ multiplet and one $(1,0)$ multiplet. Here and below a multiplet means a reduced little-group representation; the universal short factor has already been removed. Table~\ref{FI-IV-8-tab-spins} shows both operations on each summand.
+\begin{table}[H]\centering\small
+\begin{tabular}{c|r|r|l|r}
+ $(j_L,j_R)$&multiplicity&right factor&contribution to $P(y)$&ordinary dimension\\\hline
+ $(0,0)$&5&$1$&$5$&$5$\\
+ $(\tfrac12,0)$&2&$1$&$-2(y+y^{-1})$&$4$\\
+ $(0,\tfrac12)$&1&$-2$&$-2$&$2$\\
+ $(1,0)$&1&$1$&$y^2+1+y^{-2}$&$3$
+\end{tabular}
+\caption{Complete reduced spin data for E4. The right factor is $(-1)^{2j_R}(2j_R+1)$; the left sign is included in the character column. The last column uses unsigned dimensions and includes the stated multiplicities. The word ``nonnegative'' in the public coefficient-array name refers to powers of $y$, not to signs of coefficients.}
+\label{FI-IV-8-tab-spins}
+\end{table}
+
+Add the magnetic weights before changing basis. The full Laurent polynomial is
+\begin{equation}\label{FI-IV-8-e4-laurent}
+ \begin{split}
+ P(y)&=5-2(y+y^{-1})-2+(y^2+1+y^{-2})\\
+ &=4-2(y+y^{-1})+(y^2+y^{-2}).
+ \end{split}
+\end{equation}
+The nonnegative-power coefficients in order $y^0,y^1,y^2$ are therefore $(4,-2,1)$. Symmetry supplies the $y^{-1},y^{-2}$ coefficients. This records the entire polynomial, rather than only its value at one fugacity.
+
+For an independent change of basis, use
+\begin{equation}\label{FI-IV-8-z-square}
+ z^2=(2-y-y^{-1})^2
+ =6-4(y+y^{-1})+(y^2+y^{-2}).
+\end{equation}
+Subtracting the $y^{\pm2}$ term first, then the $y^{\pm1}$ term, gives
+\begin{equation}\label{FI-IV-8-e4-genus}
+ P(y)=2-2z+z^2,
+ \qquad (n^0,n^1,n^2)=(2,-2,1).
+\end{equation}
+The same result follows directly at the representation level,
+\begin{equation}\label{FI-IV-8-e4-representation}
+ 5[0]+2[\tfrac12]-2[0]+[1]
+ =3I_0+2(I_1-2I_0)+(I_2-4I_1+3I_0)
+ =2I_0-2I_1+I_2.
+\end{equation}
+This second route checks both the right signed dimension and the left basis conversion. It does not interpret $n^1=-2$ as a negative number of particles.
+
+The ordinary reduced dimension is a different sum,
+\begin{equation}\label{FI-IV-8-e4-dimension}
+ D=5\cdot1+2\cdot2+1\cdot2+1\cdot3=14,
+ \qquad \dim\mathcal H=4D=56.
+\end{equation}
+By contrast, $P(1)=4-4+2=2$, equal to $n^0$ because $z=0$ at $y=1$. There is no reason for $2$, $14$ and $56$ to agree: they respectively measure the signed trace, the reduced ordinary dimension and the full short ordinary dimension.
+
+Inserting the same supplied inventory at a single charge into the sine organization makes the difference between $h$ and $g$ visible. Its $k=1$ contribution is
+\begin{equation}\label{FI-IV-8-e4-amplitude}
+ 2\left(2\sin\frac{\lambda}{2}\right)^{-2}
+ -2+\left(2\sin\frac{\lambda}{2}\right)^2
+ =\frac2{\lambda^2}-\frac{11}{6}
+ +\frac{121}{120}\lambda^2-\frac{251}{3024}\lambda^4+O(\lambda^6).
+\end{equation}
+For example the $\lambda^4$ coefficient is $2/6048-1/12=-251/3024$. The polynomial basis stops at $h=2$ but this amplitude has higher-genus terms. Worldline oscillators and winding produce those terms; they do not require extra reduced spin representations at every genus.
+
+The converse failure is just as useful. Consider the E5 inventory $2[0,0]+[0,\tfrac12]$. The right trace cancels identically at every left fugacity,
+\begin{equation}\label{FI-IV-8-e5-zero}
+ P(y)=2\cdot1+1\cdot(-2)=0,
+ \qquad n^h=0\quad\hbox{for every }h.
+\end{equation}
+Its ordinary dimensions remain
+\begin{equation}\label{FI-IV-8-e5-dimensions}
+ D=2\cdot1+1\cdot2=4,\qquad \dim\mathcal H=4\cdot4=16.
+\end{equation}
+No CPT-conjugate sector has been added. Figure~\ref{FI-IV-8-fig-loss} compares this nonempty finite representation with the empty one. Both map to exactly the same polynomial, so even an all-orders knowledge of this trace could not distinguish them.
+\begin{figure}[H]\centering
+\resizebox{\linewidth}{!}{\input{ch08_gv_invariants/figures/information_loss.tex}}
+\caption{Noninjectivity of the signed trace for supplied fixed-charge representations. The upper input has no states; the lower input has reduced dimension four and full short dimension sixteen. Both give $P(y)=0$ and hence identical GV basis coefficients. This is a finite representation calculation, not a proposed wall-crossing event in a specific Calabi--Yau compactification.}
+\label{FI-IV-8-fig-loss}
+\end{figure}
+
+The information loss occurs before the GW/GV transform. The rational transform is invertible on complete finite tables in its declared frame; the right-spin trace is not invertible on representation inventories. Adding the E5 inventory to any supplied reduced inventory preserves its protected character while increasing its ordinary reduced dimension by four. Recovering exact GV coefficients therefore recovers a protected organization, not the multiplicities $N_\beta(j_L,j_R)$.
+
+The physical protected trace can remain unchanged when short states combine into long representations under deformations, as in the sourced GV construction. The finite E5 example illustrates a mathematical obstruction to reconstruction; it neither prescribes which states appear along a physical deformation nor supplies a four-dimensional stability-chamber formula. Those require physical state and stability information beyond this unrefined trace. The distinction will matter when Chapter~10 uses protected couplings rather than a full particle census.
+
+\section{Scope of integrality}
+\label{FI-IV-8-scope}
+
+When does the rational inverse actually produce integers, and what does genus finiteness mean? The answer depends on the input object. A finite rational table, a local curve contribution and a closed-target GW theory have different hypotheses. We begin with the closed case to identify the theorem's domain, then return to two local elementary clusters whose behavior differs already at degree two.
+
+Let $(X,\omega)$ be a closed symplectic real six-manifold with $c_1(X)=0$. For unmarked connected stable maps in a nonzero class $A$, the real virtual dimension is
+\begin{equation}\label{FI-IV-8-virtual-dimension}
+ \operatorname{vdim}_{\mathbb R}\overline{\mathcal M}_{g,0}(X,A)
+ =2\langle c_1(X),A\rangle+(6-6)(1-g)=0.
+\end{equation}
+Pairing the virtual class with $1$ therefore defines rational numbers,
+\begin{equation}\label{FI-IV-8-virtual-count}
+ \operatorname{GW}_{A,g}(X)
+ =\left\langle[\overline{\mathcal M}_{g,0}(X,A)]^{\rm vir},1\right\rangle\in\mathbb Q.
+\end{equation}
+This is a connected nonzero-class invariant with the virtual GW definition. The generating series is interpreted in the Novikov completion: below fixed energy and genus bounds the sums used in the structural decomposition are finite. Degree-zero terms are excluded. These conditions are part of the input, not optional choices of normalization for an unrestricted sum.
+
+In this domain the Ionel--Parker integrality theorem states that the unique coefficients in
+\begin{equation}\label{FI-IV-8-closed-transform}
+ \begin{gathered}
+ \sum_{A\ne0,g\geq0}\operatorname{GW}_{A,g}\lambda^{2g-2}Q_A
+ =\sum_{B\ne0,h\geq0}\sum_{k\geq1}\frac{n_B^h}{k}
+ \left(2\sin\frac{k\lambda}{2}\right)^{2h-2}Q_{kB},\\
+ n_B^h\in\mathbb Z.
+ \end{gathered}
+\end{equation}
+The class sums mean the positive-area part of the stated completed series. The analytic and geometric proof of this theorem is cited, not reproduced here. Unlike a fit to several rows, it is a statement about the transformed geometric series in its whole domain.
+
+General divisibility is a relation in integral homology, $kB=A$. Coefficient extraction is consequently
+\begin{equation}\label{FI-IV-8-general-divisibility}
+ \operatorname{GW}_{A,g}
+ =\sum_{\substack{k\geq1,\ B\ne0\\kB=A}}k^{2g-3}
+ \sum_{h=0}^g C_{h,g}n_B^h.
+\end{equation}
+There can be more than the simple free-ray divisor indexing used for our tables. The finite ray calculation is a declared specialization, not a replacement for the theorem when homology has torsion or several independent generators. In particular, nothing here restricts $B$ to primitive lattice classes.
+
+Finiteness in genus is an additional conclusion. The Doan--Ionel--Walpuski theorem applies to a closed symplectic real six-manifold and each nonzero class $A$ satisfying $\langle c_1(X),A\rangle=0$, with BPS coefficients defined by its GW transform on those classes. It yields
+\begin{equation}\label{FI-IV-8-classwise-finiteness}
+ \text{for each such }A\text{ there exists }g_A
+ \text{ such that }n_A^h=0\quad\text{for every }h\geq g_A.
+\end{equation}
+This is classwise finiteness. It is not a supplied effective value of $g_A$, nor a uniform bound valid for all positive classes at once. The earlier integrality paper explicitly did not establish this genus-finiteness conclusion. We cite the later theorem for it rather than infer it from a finite list of zero coefficients. The classwise condition $c_1(A)=0$ in this theorem is also weaker than requiring $c_1(X)=0$ globally.
+
+A smooth projective quintic threefold illustrates how to check the closed CY hypotheses without asserting any new numerical inventory. If $H$ is the hyperplane class on $\mathbb P^4$ and $X$ is cut out by a degree-five equation, the normal bundle is $\mathcal O_X(5)$. Adjunction gives
+\begin{equation}\label{FI-IV-8-quintic-adjunction}
+ K_X=\left(K_{\mathbb P^4}\otimes\mathcal O_{\mathbb P^4}(5)\right)\big|_X
+ =\mathcal O_{\mathbb P^4}(-5+5)\big|_X=\mathcal O_X,
+ \qquad c_1(X)=0.
+\end{equation}
+Smoothness makes it a manifold; projectivity makes it compact and supplies a K\"ahler, hence symplectic, form. Its complex dimension is $4-1=3$, so its real dimension is six. For every nonzero effective class, the stated integrality and classwise finiteness theorems apply to the connected virtual counts. This checks the hypotheses but computes no quintic GW or GV number and constructs no physical BPS state.
+
+Now consider the resolved-conifold local geometry $Y=\operatorname{Tot}(\mathcal O(-1)\oplus\mathcal O(-1)\to\mathbb P^1)$. The canonical bundle calculation is
+\begin{equation}\label{FI-IV-8-local-canonical}
+ K_Y=\pi^*\left(K_{\mathbb P^1}\otimes
+ \det(\mathcal O(-1)\oplus\mathcal O(-1))^{-1}\right)
+ =\pi^*\mathcal O(-2+2)=\mathcal O_Y.
+\end{equation}
+It is Calabi--Yau but noncompact: the vector-bundle fibers are noncompact. Thus this calculation does not place $Y$ in the closed-target theorem. Its compact-core contribution uses the separate local obstruction theory already stated in Section~\ref{FI-IV-8-multicover}. More precisely, an elementary cluster has a core curve $C$, a sufficiently small neighborhood, and an almost complex structure for which the normal operator splits as $D_0\oplus D_0$, the pullback of $D_0$ is injective on every nontrivial cover, and the nonconstant maps in that neighborhood are covers of $C$. These conditions let the local contribution be defined and computed. They are not consequences of the word ``noncompact.''
+
+For the rational elementary cluster, the local result is
+\begin{equation}\label{FI-IV-8-local-theorem}
+ F_{+,\mathrm{sphere}}(\lambda,Q)
+ =\sum_{k\geq1}\frac{Q^k}{k(2\sin(k\lambda/2))^2},
+ \qquad n_1^0=1,\quad n_b^h=0\ \text{otherwise}.
+\end{equation}
+The exact local theorem establishes this series; our sixteen-entry expansion is an illustration. The same local framework also contains a genus-one elementary cluster, with its balanced and super-rigid normal-operator hypotheses. This is a distinct model, not the rational curve with its genus-one amplitude selected.
+
+For that genus-one cluster the cited local disconnected series is the partition generating function. Calling it $Z^{\rm elem}_1$, its connected logarithm is
+\begin{equation}\label{FI-IV-8-genus-one-cluster}
+ Z^{\rm elem}_1(Q)=\prod_{b\geq1}(1-Q^b)^{-1},
+ \qquad F^{\rm elem}_1=\log Z^{\rm elem}_1
+ =\sum_{b\geq1}\sum_{k\geq1}\frac{Q^{kb}}{k}.
+\end{equation}
+The sine exponent for $h=1$ is zero. Comparison with the transform gives $n_b^1=1$ for every $b>0$, with the other $n_b^h$ vanishing. In particular there is an imprimitive input at degree two as well as a winding of the degree-one input.
+
+The degree-two connected coefficient can be checked in two independent ways. In the double sum there are exactly the pairs $(b,k)=(2,1)$ and $(1,2)$, so
+\begin{equation}\label{FI-IV-8-genus-one-degree-two}
+ [Q^2]F^{\rm elem}_1=1+\frac12=\frac32.
+\end{equation}
+Alternatively $Z^{\rm elem}_1=1+Q+2Q^2+O(Q^3)$ because the two degree-two partitions are $2$ and $1+1$. Taking its logarithm yields
+\begin{equation}\label{FI-IV-8-genus-one-log-check}
+ \log(1+Q+2Q^2+O(Q^3))
+ =Q+\left(2-\frac12\right)Q^2+O(Q^3)
+ =Q+\frac32Q^2+O(Q^3).
+\end{equation}
+Keeping only the primitive lattice class would give $1/2$ instead of $3/2$. This concrete local example explains why ``primitive contribution'' cannot mean that every imprimitive one-particle or transformed input has been discarded. It also illustrates classwise finiteness without finiteness of the number of nonzero degree classes: each $b$ has only $h=1$, while infinitely many $b$ occur.
+
+Figure~\ref{FI-IV-8-fig-domains} keeps the two theorem branches separate. The compact quintic lies in the closed branch. The local sphere and genus-one cluster lie in the elementary-cluster branch with their specified obstruction hypotheses. An arbitrary rational table lies in neither merely because its first extracted entries happen to be integral.
+\begin{figure}[H]\centering
+\resizebox{\linewidth}{!}{\input{ch08_gv_invariants/figures/theorem_domains.tex}}
+\caption{Two mathematical domains and the additional physical input. The left branch concerns elementary-cluster contributions with balanced normal operators and super-rigid covers. Here $C$ is the core, $\epsilon$ the neighborhood radius and $J$ the almost complex structure. The right branch uses a closed symplectic target and the connected virtual nonzero-class series. The stated IP theorem assumes $c_1(X)=0$; the DIW finiteness conclusion is classwise for $A\ne0$, $c_1(A)=0$. Neither branch alone identifies a physical particle Hilbert space.}
+\label{FI-IV-8-fig-domains}
+\end{figure}
+
+The common misconception is that an integral invariant is a positive number of all BPS particles in any compactification or chamber. The examples separate three failures of that inference. The rational inverse can return $1/2$ on arbitrary input. Positive reduced representations can have negative $I_h$ coefficients. A nonempty representation can have identically zero protected character. Even where a mathematical theorem establishes integrality and finiteness, the physical interpretation still needs actual normalizable discrete short sectors, the supersymmetric compactification and the protected one-loop coupling.
+
+A generic four-dimensional D-brane stability-chamber count is a further object. We have not computed its stability conditions or its wall crossing. Nor does this chapter construct the three-dimensional M2 probe theories of Volume~VIII. Chapter~5's conifold singularity and fixed-frame gap concern a separately specified light-particle limit; sending a positive-area curve to zero inside the present expansion does not establish that limit. Chapter~10 takes up the protected F-term dictionary, while the resolved-conifold and instanton applications in Volume~XVIII and the planned treatment of instanton partition functions require their own physical constructions. What can travel to those chapters without a new spectrum assertion is the explicit sine transform, its rational inverse, and the distinction between an index and an ordinary count.
+
+\section{Exercises}
+\label{FI-IV-8-exercises}
+
+Exercises E1--E5 have bounded numerical submissions; each accompanying explanation is written work. E6 is entirely written. In all matrix submissions the rows are $g$ or $h=0,1,2,3$ and the columns are $d=1,2,3,4$. Entries are exact rational strings such as \texttt{"-11/4"}, not rounded decimals. Unlisted inputs through the stated order vanish. The supplied finite inventories are algebraic examples unless a local theorem is explicitly assumed.
+
+\begin{enumerate}
+\item[\textbf{E1.}] Assume the positive-degree local $(-1,-1)$ contribution $n_1^0=1$ and no other inputs. At $\lambda=2u$, compute all sixteen coefficients of $u^{2g-2}Q^d$ in the connected free energy. Submit \texttt{\{"gw":table\}}. In the written calculation derive the delta-function Jacobian and explain how the winding measure combines with the leading sine pole into $k^{-3}$. Distinguish zero winding from zero curve degree.
+
+\item[\textbf{E2.}] At $\lambda=u$, use the rational GW input of Table~\ref{FI-IV-8-tab-mixed-gw}. Recover all sixteen $n_d^h$ by subtracting covers and lower-$h$ terms. Submit \texttt{\{"primitive":table\}}. Do not impose integrality. In the written calculation explain why degree-two genus one needs both subtractions and reconstruct at least one genus-three coefficient.
+
+\item[\textbf{E3.}] Start with the four input rows $n^0=(3,-1,2,0)$, $n^1=(-2,4,0,1)$, $n^2=(1,0,-3,0)$ and $n^3=(0,0,0,2)$. At $\lambda=(3/2)u$, reconstruct all sixteen rational GW coefficients. Submit \texttt{\{"gw":table\}}. In the written work explain why $h=0$ contributes above genus zero and how the nonunit scale acts on the pole.
+
+\item[\textbf{E4.}] The universal four-state factor is already stripped. The reduced inventory $(2j_L,2j_R,\text{multiplicity})$ is $(0,0,5)$, $(1,0,2)$, $(0,1,1)$, $(2,0,1)$. Compute the entire Laurent character and its expansion in $z=2-y-y^{-1}$. Submit integer arrays \texttt{n} $=(n^0,n^1,n^2)$ and \texttt{character\_nonnegative} containing the coefficients of $y^0,y^1,y^2$, together with integer \texttt{reduced\_dimension}, in one object with exactly those three fields. Negative powers follow by symmetry. Explain in writing why a negative $n^h$ is consistent with nonnegative multiplicities.
+
+\item[\textbf{E5.}] For the reduced inventory $2[0,0]+[0,\tfrac12]$, submit the integers \texttt{signed\_index}, \texttt{reduced\_dimension} and \texttt{full\_short\_dimension} as three fields of one object. Use the fixed-charge sector without an extra opposite-charge copy. Explain why a vanishing result for the first field does not force either dimension to vanish and why this finite example is not a physical wall-crossing prescription.
+
+\item[\textbf{E6.}] A rational GW table produces integer candidates through $d=4$, $g=3$. Explain separately what the finite extraction establishes, what the closed symplectic integrality theorem establishes, what classwise genus finiteness adds, and what the physical M2 interpretation requires. Compare a compact CY threefold, the local $(-1,-1)$ cluster with its specified obstruction theory, and a chamber-dependent four-dimensional D-brane count. Use the genus-one elementary cluster to explain why excluding every imprimitive input loses the degree-two value $3/2$. Explain why neither integer arithmetic nor a signed trace proves supersymmetry or state existence.
+\end{enumerate}
+
+The public question inventory gives the exact JSON schemas; submit through \path{benchmark/PROTOCOL.md}. Rational table tasks use strings for every entry, including integers and zeros. The spin tasks use JSON integer values. Numerical acceptance concerns the stated fields only; the written interpretations are not machine-certified.
+
+\section{Take-home message}
+\label{FI-IV-8-takehome}
+
+\begin{keybox}{Take-home message}
+A wrapped short particle supplies a protected spin observable after a universal factor is stripped and right spin is traced with a sign. Circle momenta reorganize into positive windings with measure $1/k$, while the continued sine kernel mixes a reduced label $h$ into worldsheet genera $g\geq h$. The resulting GW/GV map has a unique rational inverse in a fixed frame. Integrality and classwise genus finiteness are special theorems for geometric input under stated hypotheses, with separate local cluster formulas for the noncompact examples. The protected trace loses information before the invertible transform begins: it cannot recover ordinary state multiplicities. Rational amplitudes, signed protected integers and full particle counts are three different quantities.
+\end{keybox}
+
+\section*{Status and sources}
+\addcontentsline{toc}{section}{Status and sources}
+\markboth{Status and sources}{Status and sources}
+
+\noindent\textcolor{RoyalBlue}{\textbf{\S\ref{FI-IV-8-opening}--\ref{FI-IV-8-particle}.}}
+The wrapped-M2 compactification setup follows \textcite[physical PDF pp.~6--8, especially (3.3) on p.~8]{FI_IV_08_Gopakumar1998I} and \textcite[physical PDF pp.~8--9, index and (3.1)]{FI_IV_08_Gopakumar1998II}. Normalizable discrete short sectors, the supersymmetric CY3 compactification and the nonperturbative IIA/M lift are physical premises, independent of the representation arithmetic. The short-factor and right-trace protection assertion is \ec{BPS:1/2|idx} conditional on the sourced protected trace. Equations~\eqref{FI-IV-8-short-fock}--\eqref{FI-IV-8-index-z} are representation arithmetic \ec{MATH} once the sector is supplied. The action-weight translation is \ec{MATH}, using the stated curve weights and physical IIA/M circle units. It fixes neither an absolute source mass in book units nor $\lambda=g_s$.
+
+\medskip\noindent\textcolor{RoyalBlue}{\textbf{\S\ref{FI-IV-8-multicover}.}}
+The protected amplitude organization and its continuation are \ec{BPS:1/2|idx}, sourced from \textcite[physical PDF pp.~9--10, (3.2)--(3.3)]{FI_IV_08_Gopakumar1998II}. The Poisson/Jacobian derivation is conditional formal algebra; it supplies no integration contour or ultraviolet completion. The local sphere formula is a cited \ec{MATH} result from \textcite[Definition~3.1, physical PDF p.~9; Proposition~3.4(c) and proof, physical PDF p.~12]{FI_IV_08_IonelParker2018}, under elementary-cluster obstruction hypotheses. The scalar coefficients and ray transform are \ec{MATH}; the independent finite comparisons cover $0\leq h,g\leq5$ and degrees through six, at scales $1,2,3/2$. The local table illustrates the theorem rather than proving it.
+
+\medskip\noindent\textcolor{RoyalBlue}{\textbf{\S\ref{FI-IV-8-inverse}.}}
+The finite inverse and reconstruction are \ec{MATH} under the declared free-ray and exact rational truncation assumptions. Their lower-triangular origin is also explained in \textcite[physical PDF p.~10, (3.3)]{FI_IV_08_Gopakumar1998II}. The local calculations compare every returned component through degree six and genus five at scales $1,2,3/2$, alongside zero and nonintegral inputs. Graded E1--E3 consume all sixteen submitted coefficients per task, including scientific mutations of higher components. These bounded comparisons establish neither geometric realization nor an all-orders physical identity. The fractional-input example marks the difference from the cited closed-target theorem.
+
+\medskip\noindent\textcolor{RoyalBlue}{\textbf{\S\ref{FI-IV-8-spin}.}}
+The supplied character and dimension results, including E4's reduced dimension fourteen and E5's full fixed-charge dimension sixteen, are \ec{MATH}. The right-spin protected interpretation and its information-loss boundary are \ec{BPS:1/2|idx}, following \textcite[physical PDF pp.~8--9]{FI_IV_08_Gopakumar1998II}; finite representation noninjectivity does not supply a wall-crossing rule. The universal four-state factor, its single removal and the left/right signs are defined above.
+
+\medskip\noindent\textcolor{RoyalBlue}{\textbf{\S\ref{FI-IV-8-scope}.}}
+Closed-target integrality is the cited \ec{MATH} Structure Theorem and transform in \textcite[physical PDF pp.~1--4 and p.~33, (0.1), (8.9)]{FI_IV_08_IonelParker2018}. The exact hypotheses are closed symplectic real dimension six, $c_1(X)=0$, the connected nonzero-class virtual GW series and its Novikov completion. Classwise finiteness is a cited \ec{MATH} result from \textcite[v2, physical PDF pp.~1--2, (1.1), Conjecture~1.2 and Theorem~1.7]{FI_IV_08_DoanIonelWalpuski2025}, for $A\ne0$, $c_1(A)=0$ in a closed symplectic six-manifold. No effective uniform genus cutoff or physical Hilbert-space construction follows. The separate genus-one elementary-cluster formula and its hypotheses use \textcite[Definition~3.1 and Proposition~3.4(d), physical PDF pp.~9,12]{FI_IV_08_IonelParker2018}. Adjunction and the displayed degree-two logarithm are elementary consequences, not numerical quintic claims. Chapter~5 discusses the separate conifold-gap dictionary. Chapters~XI.7 and~XVIII.4 and the discussion of Nekrasov partition functions and the Omega background use these results.
+
+\medskip\noindent\textcolor{RoyalBlue}{\textbf{Source conventions.}}
+Two differences in the exact source editions affect transcription. In GV-II physical PDF p.~7 the general character is printed as $(-4)^r\sinh^{2r}(s/2)$, while its $r=1$ example is printed as $2-e^{-2s}-e^{2s}$; at the same $s$ the general expression instead gives $2-e^{-s}-e^s$. Our signs use the independently displayed representation identity (3.1), its direct character calculation and the continued sine formula (3.2). In IP v6 physical PDF p.~33, (8.8) names the transformed coefficients $e_{A,h}$, while (8.9) calls them $n_{A,h}$ and expresses them through the elementary-cluster coefficients and the structural virtual counts also named $e_{B,g}$. We use the Structure Theorem, (0.1) and (8.9), keeping the two roles distinct. These are statements about the printed editions, not assertions of published errata. In IP and DIW the source variable $t$ is our formal $\lambda$, not the book's K\"ahler coordinate $t_\beta$.
+
+\medskip\noindent\textcolor{RoyalBlue}{\textbf{Exercises and scope.}}
+Exercises E1--E5 are bounded calculations. E6 asks for written interpretation. These finite calculations do not establish the physical premises.
+
+\printbibliography[heading=subbibliography]

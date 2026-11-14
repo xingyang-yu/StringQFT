@@ -1,0 +1,36 @@
+\begin{tikzpicture}[x=0.78cm,y=0.78cm,>=Stealth,font=\small]
+ \begin{scope}[shift={(-3.9,0)}]
+  \node at (0,2.9) {Integral diagram};
+  \draw[->,gray] (-1.8,0)--(2.15,0) node[above] {$a$};
+  \draw[->,gray] (0,-.65)--(0,2.2) node[right] {$b$};
+  \fill[RoyalBlue!12] (0,0)--(0,1.5)--(-1.5,1.5)--cycle;
+  \fill[Orange!16] (0,0)--(1.5,0)--(0,1.5)--cycle;
+  \draw[thick] (0,0)--(1.5,0)--(0,1.5)--(-1.5,1.5)--cycle;
+  \draw[very thick,RoyalBlue] (0,0)--(0,1.5);
+  \foreach \x/\y in {0/0,1.5/0,0/1.5,-1.5/1.5}{\fill (\x,\y) circle (2pt);}
+  \node[below left] at (0,0) {$(0,0)$};
+  \node[below] at (1.5,-.1) {$(1,0)$};
+  \node[above right] at (0,1.5) {$(0,1)$};
+  \node[above] at (-1.5,1.6) {$(-1,1)$};
+  \node at (0,-1.25) {Each triangle has area $1/2$};
+ \end{scope}
+ \begin{scope}[shift={(3,0)}]
+  \node at (0,2.9) {Dual web};
+  \coordinate (L) at (-1.4,0);\coordinate (R) at (1.4,0);
+  \draw[thick] (L)--(R);
+  \draw[->,thick] (L)--(-.55,0);
+  \draw[->,thick] (R)--(.55,0);
+  \draw[->,thick] (L)--(-1.4,1.4) node[above] {$(0,1)$};
+  \draw[->,thick] (L)--(-2.65,-1.25) node[below] {$(-1,-1)$};
+  \draw[->,thick] (R)--(1.4,-1.4) node[below] {$(0,-1)$};
+  \draw[->,thick] (R)--(2.65,1.25) node[above] {$(1,1)$};
+  \fill (L) circle (2pt);\fill (R) circle (2pt);
+  \node[above] at (-.65,.05) {$(1,0)$};
+  \node[below] at (.65,-.05) {$(-1,0)$};
+  \node[above] at (0,.65) {$Q$};
+  \draw[->,RoyalBlue,dashed,thick] (-1.1,-.2)--(-1.8,-.9);
+  \node[RoyalBlue,below] at (-.9,-1.5) {$f_L=(-1,-1)$};
+  \draw[->,RoyalBlue,dashed,thick] (1.1,.2)--(1.8,.9);
+  \node[RoyalBlue,above] at (.7,1.6) {$f_R=(1,1)$};
+ \end{scope}
+\end{tikzpicture}

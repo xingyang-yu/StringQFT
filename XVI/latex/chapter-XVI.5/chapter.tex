@@ -1,0 +1,473 @@
+\chapter{Regular punctures and partial closure}
+\label{ch:XIA5}
+
+A puncture is part of the definition of a compactification. Its local boundary condition determines which singular differentials are allowed and which flavor symmetry a four-dimensional observer can couple to background fields. In the $A_1$ examples, all nontrivial regular punctures looked alike. Beginning with $A_2$, different boundary conditions give different matter sectors on the same three-punctured sphere. We need a way to calculate that difference.
+
+The useful label is an embedding of $SU(2)$ in $SU(N)$. We will turn this label into matrices, calculate the poles of their invariant polynomials, and count the resulting parameters on a sphere. We will then change the puncture by a Higgs-branch expectation value. The same example will distinguish the matter that remains from the Goldstone modes released by the flow. Finally, sewing two examples will recover the screening calculation of an $SU(3)$ gauge theory with six full fundamental hypermultiplets.
+
+The prerequisites are the twist and sewing operation of Chapters~2 and 3, $\mathcal N=2$ multiplets from Volume~I, and the Hermitian Nahm convention of Volume~VII-A. We define the local spectral coefficients here, so the calculation does not require an implicit choice of characteristic-polynomial sign. Our central example has $N=3$. The $N=4$ examples change a feature that $N=3$ alone cannot expose. The two partitions attached to a puncture need not coincide.
+
+\section{From a boundary condition to a partition}
+\label{sec:XIA5-partition}
+
+How can a boundary condition have a finite label? An embedding $\rho:SU(2)\to SU(N)$ makes the defining representation of $SU(N)$ a representation of $SU(2)$. Decompose it into irreducibles. Their dimensions sum to $N$.
+\begin{equation}
+ \mathbb C^N=\bigoplus_{d\geq1}V_d\otimes\mathbb C^{m_d},
+ \qquad \sum_d d m_d=N,
+ \qquad \lambda_N=[d^{m_d}]_{d\text{ decreasing}}.
+ \label{eq:XIA5-decomposition}
+\end{equation}
+Here $V_d$ is the $d$-dimensional irreducible representation and $m_d$ its multiplicity. The subscript $N$ means Nahm, rather than the integer $N$ specifying the rank. A partition in this chapter is written as row lengths. These choices matter because a second partition will describe the Hitchin residue.
+
+First construct the embedding explicitly. In the complexified algebra, use one block of dimension $d$ with matrices
+\begin{equation}
+ e_d=\sum_{i=1}^{d-1}E_{i,i+1},\qquad
+ f_d=\sum_{i=1}^{d-1}i(d-i)E_{i+1,i},\qquad
+ h_d=\operatorname{diag}(d-1,d-3,\ldots,1-d).
+ \label{eq:XIA5-triple}
+\end{equation}
+$E_{ij}$ has one unit entry in row $i$, column $j$. The difference of adjacent entries of $h_d$ is two, so multiplying each nonzero entry of $e_d$ gives
+\begin{equation}
+ {}[h_d,e_d]=2e_d,\qquad [h_d,f_d]=-2f_d,
+ \qquad (e_df_d-f_de_d)_{ii}=d+1-2i.
+ \label{eq:XIA5-commutators}
+\end{equation}
+The last expression includes the end entries by setting the missing off-diagonal terms to zero. It is exactly the $i$th diagonal entry of $h_d$. Thus $[e_d,f_d]=h_d$. Taking direct sums constructs the triple $(e_N,f_N,h_N)$ for the whole partition.
+
+For $\lambda_N=[2,1]$, all matrices fit on one line.
+\begin{equation}
+ e_N=\begin{pmatrix}0&1&0\\0&0&0\\0&0&0\end{pmatrix},\qquad
+ f_N=\begin{pmatrix}0&0&0\\1&0&0\\0&0&0\end{pmatrix},\qquad
+ h_N=\operatorname{diag}(1,-1,0).
+ \label{eq:XIA5-simple-triple}
+\end{equation}
+The doublet occupies the first two coordinates; the third is a singlet. For the other two partitions of three, $[1,1,1]_N$ gives the zero triple, while $[3]_N$ gives
+\begin{equation}
+ e_N=E_{12}+E_{23},\qquad f_N=2E_{21}+2E_{32},
+ \qquad h_N=\operatorname{diag}(2,0,-2).
+ \label{eq:XIA5-principal}
+\end{equation}
+The nilpotency orders are respectively one, two and three, with the convention that the zero matrix has order one. They distinguish the three Jordan decompositions directly.
+
+These complex matrices are convenient for polynomial calculations. They need not satisfy $f_N=e_N^\dagger$. To recover the compact embedding, start instead with Hermitian angular momentum matrices. On the $d$-dimensional block, their raising operator has entries $\sqrt{i(d-i)}$. A diagonal similarity transformation with diagonal entries $s_i$ sends them to unit entries if
+\begin{equation}
+ \frac{s_i}{s_{i+1}}\sqrt{i(d-i)}=1,
+ \qquad s_{i+1}=s_i\sqrt{i(d-i)}.
+ \label{eq:XIA5-similarity}
+\end{equation}
+It simultaneously sends the lowering operator to $f_d$. This explains why the complex triple and the compact embedding describe the same representation while their displayed adjoint conventions differ.
+
+The associated Hermitian Nahm pole uses $[J_i,J_j]=i\epsilon_{ijk}J_k$ and $X_i=J_i/s$. In a gauge with no connection along $s$, substitution checks the orientation.
+\begin{equation}
+ \frac{dX_i}{ds}-\frac{i}{2}\epsilon_{ijk}[X_j,X_k]
+ =-\frac{J_i}{s^2}
+ +\frac{\epsilon_{ijk}\epsilon_{jk\ell}J_\ell}{2s^2}=0.
+ \label{eq:XIA5-nahm}
+\end{equation}
+The identity $\epsilon_{ijk}\epsilon_{jk\ell}=2\delta_{i\ell}$ makes the cancellation explicit. Changing the sign of the commutator term would require changing the pole convention as well.
+
+For an untwisted regular $A$-type puncture, the massless Hitchin residue has the transpose partition. This is the physical dictionary relating the two local descriptions.
+\begin{equation}
+ \lambda_H=\lambda_N^t,\qquad
+ (\lambda_N^t)_j=\#\{i:(\lambda_N)_i\geq j\},\qquad
+ \Phi=\left(\frac{e_H}{z}+A+O(z)\right)dz.
+ \label{eq:XIA5-transpose}
+\end{equation}
+$e_H$ is the direct sum of unit Jordan blocks of sizes $\lambda_H$; $A$ is a generic traceless regular matrix. The Higgs field $\Phi$ is a meromorphic one-form. The transpose is not a matrix transpose of $e_N$. It changes the Jordan block sizes.
+
+The full puncture has a trivial Nahm embedding and a principal massless Hitchin residue. At the other end, the principal Nahm embedding describes a closed point.
+\begin{equation}
+ \begin{array}{c|c|c}
+ \lambda_N&\lambda_H&e_H\\\hline
+ {}[1,1,1]_N &[3]_H&E_{12}+E_{23}\\
+ {}[2,1]_N &[2,1]_H&E_{12}\\
+ {}[3]_N &[1,1,1]_H&0
+ \end{array}.
+ \label{eq:XIA5-three-labels}
+\end{equation}
+The middle partition happens to be self-transpose. It therefore gives no test of whether we have used the correct side of the dictionary.
+
+Change the defining representation to dimension four, $N=4$. A doublet and two singlets give a different massless residue.
+\begin{equation}
+ {}[2,1,1]_N\longmapsto[3,1]_H,
+ \qquad e_N=E_{12},\qquad e_H=E_{12}+E_{23}
+ \quad\text{in }\mathfrak{sl}_4.
+ \label{eq:XIA5-four-change}
+\end{equation}
+Conversely $[3,1]_N$ maps to $[2,1,1]_H$ and has $e_H=E_{12}$. This reversal will change the cubic pole in the next section. It provides a concrete reason to attach the labels $N$ and $H$ even when a diagram looks familiar.
+
+\begin{figure}[tb]
+ \centering\input{chapter-XVI.5/figures/partitions.tex}
+ \caption{Row diagrams for the Nahm partition $[2,1,1]_N$ and its transpose Hitchin partition $[3,1]_H$. The arrows specify the dictionary between boundary-condition labels, not transposition of a matrix. The corresponding nilpotent matrices have blocks $J_2\oplus0\oplus0$ and $J_3\oplus0$.}
+ \label{fig:XIA5-partitions}
+\end{figure}
+
+\section{Invariant poles and puncture flavor}
+\label{sec:XIA5-poles}
+
+A simple pole of a matrix does not mean every invariant has a simple pole. Nilpotency cancels many of the most singular terms. We can calculate the surviving orders using the determinant, without assigning a pole independently to every eigenvalue. Define the coefficient functions $c_k(z)$ by
+\begin{equation}
+ \det(xI-\Phi_z)=x^N+\sum_{k=2}^{N}c_k(z)x^{N-k},
+ \qquad \lambda_{\mathrm{geom}}=x\,dz,
+ \qquad \mathcal C_k=c_k(z)(dz)^k.
+ \label{eq:XIA5-characteristic}
+\end{equation}
+Tracelessness removes the degree-one term. Under a change of coordinate $x$ transforms as a cotangent coordinate, making $\mathcal C_k$ a $k$-differential. With dimensionless $z$, $x$ has mass dimension one and $c_k$ has dimension $k$. We keep the determinant sign. A convention writing $\lambda^N=\sum_k\phi_k\lambda^{N-k}$ has $\phi_k=-\mathcal C_k$.
+
+For $N=3$, Newton identities reduce the determinant to two traces.
+\begin{equation}
+ c_2=-\frac12\operatorname{tr}\Phi_z^2,
+ \qquad c_3=-\frac13\operatorname{tr}\Phi_z^3.
+ \label{eq:XIA5-newton}
+\end{equation}
+Set $t=1/z$ and initially keep only $\Phi_z=te_H+A$. Since $e_H$ is nilpotent, its positive powers have zero trace. Cyclicity of trace then gives
+\begin{align}
+ c_2&=-t\operatorname{tr}(e_H A)-\frac12\operatorname{tr}A^2,
+ \label{eq:XIA5-c2-expansion}\\
+ c_3&=-t^2\operatorname{tr}(e_H^2 A)
+       -t\operatorname{tr}(e_H A^2)-\frac13\operatorname{tr}A^3.
+ \label{eq:XIA5-c3-expansion}
+\end{align}
+These equations show which matrix entries make the orders generic, rather than merely upper bounds. For the full residue $e_H=E_{12}+E_{23}$, its square is $E_{13}$, so
+\begin{equation}
+ \operatorname{tr}(e_H A)=A_{21}+A_{32},\qquad
+ \operatorname{tr}(e_H^2 A)=A_{31},\qquad (p_2,p_3)_F=(1,2).
+ \label{eq:XIA5-full-poles}
+\end{equation}
+The independent regular entries can make both coefficients nonzero. For the simple residue $e_H=E_{12}$, its square vanishes. Instead the coefficient of $t$ in $c_3$ contains $(A^2)_{21}$.
+\begin{equation}
+ \operatorname{tr}(e_H A)=A_{21},\qquad
+ \operatorname{tr}(e_H A^2)=(A^2)_{21},\qquad (p_2,p_3)_S=(1,1).
+ \label{eq:XIA5-simple-poles}
+\end{equation}
+For example $A_{23}A_{31}$ is one contribution to $(A^2)_{21}$ and is not forced to vanish by tracelessness. The principal Nahm embedding has $e_H=0$, so both coefficients are holomorphic. Terms of positive order in $z$ in the regular part cannot raise a negative power. Each replaces a constant matrix entry by a term containing extra powers of $z$. Thus the generic constant matrix already detects the maximum pole.
+
+The row rule packages this determinant result. Number the boxes of the Hitchin diagram along successive rows, starting at one, and let $r(k)$ be the row containing box $k$. Then the allowed massless poles are
+\begin{equation}
+ p_k=k-r(k),\qquad k=2,\ldots,N.
+ \label{eq:XIA5-rowrule}
+\end{equation}
+For $[3,1]_H$ the row indices are $(1,1,1,2)$, giving $(1,2,2)$. For $[2,1,1]_H$ they are $(1,1,2,3)$, giving $(1,1,1)$. This is precisely the changed cubic order predicted by \eqref{eq:XIA5-four-change}. The determinant calculation extends to every partition at $N=4$.
+\begin{equation}
+ \begin{array}{c|c|c|c|c}
+ \lambda_N&\lambda_H&(p_2,p_3,p_4)&\mathfrak f&\dim_{\mathbb C}\mathcal O_{e_N}\\\hline
+ {}[1,1,1,1]_N &[4]_H&(1,2,3)&\mathfrak{su}(4)&0\\
+ {}[2,1,1]_N &[3,1]_H&(1,2,2)&\mathfrak{su}(2)\oplus\mathfrak u(1)&6\\
+ {}[2,2]_N &[2,2]_H&(1,1,2)&\mathfrak{su}(2)&8\\
+ {}[3,1]_N &[2,1,1]_H&(1,1,1)&\mathfrak u(1)&10\\
+ {}[4]_N &[1,1,1,1]_H&(0,0,0)&0&12
+ \end{array}.
+ \label{eq:XIA5-four-table}
+\end{equation}
+The last row is a closed point. To understand the flavor column, we must return to the Nahm embedding rather than commute with $e_H$.
+
+A transformation commuting with the whole $SU(2)$ representation acts on the multiplicity spaces in \eqref{eq:XIA5-decomposition}. Unitarity and the $SU(N)$ determinant condition give the compact matrix centralizer.
+\begin{equation}
+ \begin{aligned} F_\rho&=\left\{(g_d)\in\prod_d U(m_d):
+                  \prod_d\det(g_d)^d=1\right\},\\
+ \operatorname{Lie}F_\rho&=\bigoplus_d\mathfrak{su}(m_d)
+                   \oplus\mathfrak u(1)^{\#\{d:m_d>0\}-1}.\end{aligned}
+ \label{eq:XIA5-flavor}
+\end{equation}
+Its connected Lie algebra is the puncture flavor algebra; masses lie in a Cartan. We will not determine global quotients from this Lie algebra. For $[2,1,1]_N$, the singlets have multiplicity two and the doublet multiplicity one. They give $\mathfrak{su}(2)\oplus\mathfrak u(1)$. For $[2,2]_N$ only the doublet multiplicity space remains and the determinant condition removes its continuous scalar generator, leaving $\mathfrak{su}(2)$.
+
+There is a second centralizer relevant to orbit dimensions. It commutes only with $e_N$ and is generally larger. Solving $[B,E_{12}]=0$ for a traceless $3\times3$ matrix gives
+\begin{equation}
+ B=\begin{pmatrix}a&b&c\\0&a&0\\0&d&-2a\end{pmatrix},
+ \qquad \dim_{\mathbb C}Z_{\mathfrak{sl}_3}(e_N)=4.
+ \label{eq:XIA5-centralizer}
+\end{equation}
+Commuting also with $h_N$ kills $b,c,d$, and the remaining diagonal matrix commutes with $f_N$. Thus the triple centralizer has complex dimension one. Its compact form is the $U(1)$ flavor algebra of the simple puncture. Confusing these two linear systems would incorrectly assign four flavor generators to this example.
+
+Finally introduce a mass background for that $U(1)$. Its eigenvalue pattern may be represented by $M=\operatorname{diag}(m,m,-2m)$. Its leading characteristic polynomial is
+\begin{equation}
+ \det(xI-M/z)=(x-m/z)^2(x+2m/z)
+ =x^3-\frac{3m^2}{z^2}x+\frac{2m^3}{z^3}.
+ \label{eq:XIA5-masses}
+\end{equation}
+Writing the leading coefficients as $a_2=-3m^2$ and $a_3=2m^3$ eliminates the one mass parameter.
+\begin{equation}
+ 4a_2^3+27a_3^2=0.
+ \label{eq:XIA5-mass-relation}
+\end{equation}
+The second- and third-order poles are fixed background terms. They do not replace the massless Coulomb pole orders $(1,1)$ by two freely varying coefficients. This calculation determines leading invariants, not every subleading constraint of a massive puncture. Moreover, taking this diagonal representative to zero is not a derivation of the massless nilpotent representative in a fixed holomorphic frame.
+
+\section{Counting parameters on a trinion}
+\label{sec:XIA5-trinion}
+
+Local poles become four-dimensional parameters only when they fit into global differentials. Consider a sphere with marked points $z_i$ and massless pole bounds $p_k^{(i)}$. The coefficient differential belongs to the line bundle
+\begin{equation}
+ \mathcal C_k\in H^0(\mathbb P^1,L_k),\qquad
+ L_k=K^k\left(\sum_i p_k^{(i)}[z_i]\right),\qquad
+ \deg L_k=-2k+\sum_i p_k^{(i)}.
+ \label{eq:XIA5-bundle}
+\end{equation}
+The $-2k$ comes from the degree of the canonical bundle of the sphere. We can obtain its section count without an abstract Riemann--Roch computation. Put all finite marked points at distinct $z_i$ and write a differential with their maximum allowed denominators.
+\begin{equation}
+ \mathcal C_k=\frac{P(z)(dz)^k}{\prod_{i\ne\infty}(z-z_i)^{p_k^{(i)}}}.
+ \label{eq:XIA5-rational}
+\end{equation}
+Let $s=\sum_{i\ne\infty}p_k^{(i)}$ and $n=\deg P$. Under $z=1/w$, the largest numerator power contributes
+\begin{equation}
+ z^{n-s}(dz)^k=(-1)^k w^{s-n-2k}(dw)^k.
+ \label{eq:XIA5-infinity-transform}
+\end{equation}
+The order at infinity must be at most $p_k^{(\infty)}$. Therefore $n\leq s+p_k^{(\infty)}-2k=\deg L_k$. A polynomial of maximum degree $\ell\geq0$ has $\ell+1$ coefficients. If $\ell<0$ there is no nonzero polynomial. Consequently
+\begin{equation}
+ d_k^{\mathrm{virt}}=1-2k+\sum_i p_k^{(i)},\qquad
+ h^0(L_k)=\max(0,d_k^{\mathrm{virt}}).
+ \label{eq:XIA5-dimensions}
+\end{equation}
+The first is the virtual count. The second is an actual vector-space dimension. The distinction will diagnose an inadmissible ordinary fixture below.
+
+For three $A_2$ punctures, use $F=(1,2)$ for full and $S=(1,1)$ for simple. Their virtual counts are
+\begin{equation}
+ \begin{array}{c|c|c|c}
+ \text{punctures}&\sum p_2&\sum p_3&(d_2^{\mathrm{virt}},d_3^{\mathrm{virt}})\\\hline
+ FFF&3&6&(0,1)\\
+ FFS&3&5&(0,0)\\
+ FSS&3&4&(0,-1)
+ \end{array}.
+ \label{eq:XIA5-trinion-table}
+\end{equation}
+The $FFF$ trinion is denoted $T_3$. It has one degree-three parameter in this massless count. The absence of a degree-two parameter is already forced by the global degree. Three simple quadratic poles cannot compensate the degree $-4$ of $K^2$.
+
+Place the $FFF$ punctures at $0,1,\infty$. For the cubic differential, the finite denominator is $z^2(z-1)^2$, and \eqref{eq:XIA5-infinity-transform} allows only a constant numerator. The unique basis differential is
+\begin{equation}
+ \mathcal C_3=\frac{u_3(dz)^3}{z^2(z-1)^2},\qquad [u_3]=3.
+ \label{eq:XIA5-cubic}
+\end{equation}
+Check infinity directly, retaining the odd Jacobian sign.
+\begin{equation}
+ \frac{(dz)^3}{z^2(z-1)^2}
+ =-\frac{(dw)^3}{w^2(1-w)^2},\qquad w=1/z.
+ \label{eq:XIA5-cubic-infinity}
+\end{equation}
+The pole is double at each of the three full punctures. It is precisely the double pole at infinity that a closure will remove.
+
+Change only the puncture at infinity to simple. Its cubic bound becomes one. The same local expression would retain a double pole unless
+\begin{equation}
+ \lim_{w\to0}w^2\mathcal C_{3,w}=-u_3=0.
+ \label{eq:XIA5-cubic-removed}
+\end{equation}
+Thus the single cubic mode disappears. The quadratic mode was absent already. This realizes the $FFS$ count by an actual section calculation, rather than just subtracting entries of a table. It also makes clear that partial closure changes the boundary condition of the compactification, not the position of a marked point.
+
+For $FSS$ the cubic bundle has degree $-2$ and the quadratic bundle degree $-1$.
+\begin{equation}
+ L_3=\mathcal O(-2),\quad L_2=\mathcal O(-1),\qquad
+ (h^0(L_2),h^0(L_3))=(0,0),\quad
+ (d_2^{\mathrm{virt}},d_3^{\mathrm{virt}})=(0,-1).
+ \label{eq:XIA5-bad}
+\end{equation}
+There is no negative-dimensional physical vector space. Nevertheless the negative virtual entry means this puncture set fails the ordinary fixture test requiring nonnegative virtual counts at every degree. Replacing $-1$ by zero in a dimension formula cannot turn it into a free matter fixture.
+
+Even for $FFS$, where both virtual counts vanish, the calculation only says that these Coulomb differentials have no variable coefficients. The identification of this fixture as free matter uses additional physical information. We will use that identification in the next section, with its representation stated explicitly. The global differential calculation supplies an independent consequence of the proposed closure, not the dynamical reason for freeness.
+
+\begin{figure}[tb]
+ \centering\input{chapter-XVI.5/figures/trinions.tex}
+ \caption{Three massless $A_2$ puncture sets on a sphere. Full punctures are filled blue circles, and simple punctures are open circles. The displayed pair is the virtual degree-two and degree-three count. The double cubic pole at infinity of the $FFF$ differential is disallowed in $FFS$. The negative virtual entry for $FSS$ signals failure of the ordinary fixture test, even though its section spaces have dimension zero.}
+ \label{fig:XIA5-trinions}
+\end{figure}
+
+\section{A nilpotent moment-map expectation value}
+\label{sec:XIA5-closure}
+
+The pole calculation describes the Coulomb-sector data of a puncture. Partial closure is implemented physically on the Higgs branch. A full puncture has an $SU(3)$ flavor moment map, whose holomorphic component is a traceless matrix operator $\mu_+$. Give it the expectation value
+\begin{equation}
+ \langle\mu_+\rangle=vE_{12},\qquad v\ne0,\qquad [v]=2.
+ \label{eq:XIA5-vev}
+\end{equation}
+The dimension follows from the dimension-two moment-map operator. This matrix is labeled by $[2,1]_N$. It is not the Hitchin field of dimension one in \eqref{eq:XIA5-transpose}. The two matrices enter different branches of the four-dimensional construction, even when their Jordan types coincide in this example.
+
+A nonzero scalar multiple of $E_{12}$ lies on the same complex orbit. For example a diagonal element of $SL(3,\mathbb C)$ gives
+\begin{equation}
+ g=\operatorname{diag}(v,1,v^{-1}),\qquad
+ gE_{12}g^{-1}=vE_{12}.
+ \label{eq:XIA5-scale-orbit}
+\end{equation}
+Here the displayed group identity is an algebraic statement after choosing a nonzero numerical value for $v$ in fixed units. It does not remove the physical scale of symmetry breaking. That scale controls when the infrared description is appropriate.
+
+The complex orbit through $e=E_{12}$ is generated by conjugation. Expanding $\exp(\varepsilon B)e\exp(-\varepsilon B)$ gives its tangent map.
+\begin{equation}
+ e\longmapsto e+\varepsilon[B,e]+O(\varepsilon^2),\qquad
+ T_e\mathcal O_e=\operatorname{im}(\operatorname{ad}_e),\qquad
+ \ker(\operatorname{ad}_e)=Z_{\mathfrak{sl}_3}(e).
+ \label{eq:XIA5-tangent}
+\end{equation}
+The sign of the map is immaterial for its rank. To see every constraint, write $B$ as an arbitrary traceless matrix. Matrix multiplication gives
+\begin{equation}
+ {}[B,E_{12}]=
+ \begin{pmatrix}
+ -B_{21}&B_{11}-B_{22}&-B_{23}\\
+ 0&B_{21}&0\\
+ 0&B_{31}&0
+ \end{pmatrix}.
+ \label{eq:XIA5-ad-matrix}
+\end{equation}
+The four independent combinations are $B_{21}$, $B_{11}-B_{22}$, $B_{23}$ and $B_{31}$. They span four tangent directions. Setting them to zero recovers \eqref{eq:XIA5-centralizer}. Since $\dim\mathfrak{sl}_3=8$, rank-nullity yields
+\begin{equation}
+ \dim_{\mathbb C}\mathcal O_{[2,1]_N}=8-4=4.
+ \label{eq:XIA5-orbit-three}
+\end{equation}
+The full embedding centralizer has dimension one, but subtracting one from eight would count the wrong space. It is the centralizer of $e$ alone that appears as the kernel of this tangent map.
+
+For a good $\mathcal N=2$ nilpotent closure, the orbit directions give a Goldstone sector. A hypermultiplet has two complex scalar coordinates in one complex structure. The resulting local count is therefore
+\begin{equation}
+ n_h^{\mathrm{NG}}=\frac12\dim_{\mathbb C}\mathcal O_{[2,1]_N}=2.
+ \label{eq:XIA5-ng}
+\end{equation}
+This interpretation assumes that the chosen expectation value lies in the physical Higgs branch and realizes the good closure. The matrix rank establishes the number once those physical hypotheses hold; it does not establish the vacuum by itself.
+
+The infrared identification for closing one full puncture of $T_3$ is a residual $FFS$ fixture together with this separate Goldstone sector. The residual fixture is one full hypermultiplet in a bifundamental representation.
+\begin{equation}
+ R=(\mathbf3,\overline{\mathbf3}),\qquad
+ Q\in R,\quad\widetilde Q\in\overline R,\qquad
+ n_h^{\mathrm{res}}=\dim_{\mathbb C}R=3\cdot3=9.
+ \label{eq:XIA5-bifundamental}
+\end{equation}
+Changing the orientation of one flavor group can conjugate the displayed second factor. The counting is unaffected. This is a full hyper in a complex representation, not a half-hyper. It has eighteen complex scalars, or nine quaternionic components. There is one bifundamental representation, not nine separate bifundamentals.
+
+In a local infrared neighborhood of the specified closure vacuum, we consequently keep two contributions.
+\begin{equation}
+ \text{residual }FFS:\ n_h=9,
+ \qquad \text{Goldstone sector}:\ n_h=2.
+ \label{eq:XIA5-sectors}
+\end{equation}
+The free residual identification is physical input from the class-S fixture and closure construction. The calculation $d_2=d_3=0$ in the preceding section did not derive it. Nor does \eqref{eq:XIA5-sectors} assert a global product decomposition of the entire ultraviolet Higgs branch. It describes the local low-energy sectors relevant to this flow.
+
+The closed puncture leaves $\mathfrak u(1)$, and the other two punctures retain their $\mathfrak{su}(3)$ factors. They form the manifest puncture subalgebra
+\begin{equation}
+ \mathfrak f_{\mathrm{punctures}}
+ =\mathfrak{su}(3)\oplus\mathfrak{su}(3)\oplus\mathfrak u(1).
+ \label{eq:XIA5-manifest}
+\end{equation}
+The free fields can have additional symmetry; this expression keeps only the factors tracked by the punctures. Their survival is crucial when one of the unchanged full legs is later gauged.
+
+Changing $N$ tests the orbit calculation independently of the self-transpose example. For $[2,1,1]_N$ in $\mathfrak{sl}_4$, the nilpotent is still $E_{12}$. Its commutator with a general matrix has the constraints
+\begin{equation}
+ B_{21}=B_{23}=B_{24}=B_{31}=B_{41}=0,
+ \qquad B_{11}=B_{22}.
+ \label{eq:XIA5-four-kernel}
+\end{equation}
+These are six independent linear conditions on fifteen traceless entries. Thus its nilpotent centralizer has dimension nine and its orbit has dimension six.
+\begin{equation}
+ \dim_{\mathbb C}\mathcal O_{[2,1,1]_N}=15-9=6,
+ \qquad \frac12\dim_{\mathbb C}\mathcal O_{[2,1,1]_N}=3.
+ \label{eq:XIA5-four-orbit}
+\end{equation}
+The second number would count Goldstone hypers for a good closure realizing this orbit. We have not specified a residual $A_3$ fixture or established its vacuum here. The changed example teaches the reusable linear-algebra method while keeping the physical assumptions distinct.
+
+\section{Closure and gauging in a complete example}
+\label{sec:XIA5-gauging}
+
+We can now ask whether a closure leaves a familiar weak gauge description. Take two $T_3$ blocks, called $L$ and $R$, and gauge one full puncture of each with the same $SU(3)$ vector multiplet. There are four full external punctures. On each block close a different external full puncture to simple, leaving the gauged leg untouched. Use the good closure vacuum that preserves the spectator full-puncture factors.
+
+The spectator condition determines the gauge charges of the orbit sector. Let $\mathfrak g_c$ be the flavor algebra of the closed leg and $\mathfrak g_s$ that of an unchanged spectator leg. They are commuting factors. Let $x_0$ denote the chosen Higgs-branch vacuum point. The unbroken spectator fixes $x_0$. For $s\in\mathfrak g_s$ and $b\in\mathfrak g_c$, their infinitesimal actions on the Goldstone tangent obey
+\begin{equation}
+ {}[s,b]=0,\qquad s\cdot x_0=0
+ \quad\Longrightarrow\quad
+ s\cdot(b\cdot x_0)=[s,b]\cdot x_0+b\cdot(s\cdot x_0)=0.
+ \label{eq:XIA5-neutrality}
+\end{equation}
+Thus this spectator acts trivially on the local Goldstone tangents. Gauging that unchanged factor leaves the two Goldstone hypers from each block gauge neutral. Both the commuting-factor statement and preservation of the spectator at the vacuum enter the argument; assigning an arbitrary vev on a gauged leg would not meet these conditions.
+
+Each residual $FFS$ fixture is a full bifundamental under the gauged $SU(3)$ and the remaining external $SU(3)$. We obtain the matter representations
+\begin{equation}
+ R_L=(\mathbf3_g,\overline{\mathbf3}_L),\qquad
+ R_R=(\overline{\mathbf3}_g,\mathbf3_R),\qquad
+ n_h^{\mathrm{NG,total}}=2+2=4.
+ \label{eq:XIA5-two-bifundamentals}
+\end{equation}
+A full hyper contains both its displayed representation and its complex conjugate, so reversing the gauge orientation on $R_R$ does not change its contribution. Each external triplet index supplies three full fundamental flavors for the gauge group.
+
+The screening can be calculated as an actual trace. Normalize the generators by $\operatorname{tr}_{\mathbf3}T_aT_b=\delta_{ab}/2$. On the left bifundamental the gauge generator is $T_a\otimes I_3$. Consequently
+\begin{equation}
+ \operatorname{tr}_{R_L}\bigl[(T_a\otimes I_3)(T_b\otimes I_3)\bigr]
+ =\operatorname{tr}_{\mathbf3}(T_aT_b)\operatorname{tr}_{\mathbf3}I_3
+ =\frac32\delta_{ab}.
+ \label{eq:XIA5-index}
+\end{equation}
+The right bifundamental has the same index. In the $\mathcal N=2$ convention in which a full fundamental contributes one to screening, a full hyper in $R$ contributes $2T(R)$. Therefore
+\begin{equation}
+ \sum_{\text{full hypers}}2T(R)=2\left(\frac32+\frac32\right)=6,
+ \qquad b_0=2h^\vee_{SU(3)}-6=6-6=0.
+ \label{eq:XIA5-beta}
+\end{equation}
+This is $N_f=6$ in a weak $SU(3)$ frame. A mistaken half-hyper assignment would halve the screening and give $b_0=3$. The complex representation forbids that assignment independently of the beta calculation. Zero one-loop beta coefficient is the result being computed; exact marginality and the existence of the infrared frame require the physical construction.
+
+There is also a global parameter check. For a sphere with four full punctures, \eqref{eq:XIA5-dimensions} gives
+\begin{equation}
+ (d_2,d_3)_{FFFF}=(1-4+4,\ 1-6+8)=(1,3).
+ \label{eq:XIA5-initial-count}
+\end{equation}
+After the two external closures there are two full and two simple punctures. Thus
+\begin{equation}
+ (d_2,d_3)_{FFSS}=(1-4+4,\ 1-6+2+2+1+1)=(1,1).
+ \label{eq:XIA5-final-count}
+\end{equation}
+The two lost degree-three parameters are the cubic parameters of the two original $T_3$ fixtures. The gauge tube retains one degree-two and one degree-three parameter, the degrees of the $SU(3)$ Casimirs. In the weak frame these are represented by
+\begin{equation}
+ u_2^{g}\ \propto\ \operatorname{tr}\varphi_g^2,
+ \qquad u_3^{g}\ \propto\ \operatorname{tr}\varphi_g^3.
+ \label{eq:XIA5-gauge-casimirs}
+\end{equation}
+The proportionalities leave the coordinate normalization unspecified. The degrees and number of independent parameters already agree between the differential count and the matter construction. The ungauged puncture algebra is $\mathfrak{su}(3)_L\oplus\mathfrak{su}(3)_R\oplus\mathfrak u(1)^2$, and the four neutral Goldstone hypers remain separate from the gauge screening.
+
+\begin{figure}[tb]
+ \centering\input{chapter-XVI.5/figures/gauging.tex}
+ \caption{Two $T_3$ blocks joined at unchanged full legs. The horizontal edge is the $SU(3)$ gauge tube. Each downward external full leg is closed to simple, yielding an $FFS$ bifundamental on each side and two gauge-neutral Goldstone hypers per block. The diagram applies at the spectator-preserving good closure vacuum. It records these external closures, not a rule for closing the gauged leg.}
+ \label{fig:XIA5-gauging}
+\end{figure}
+
+To see why the untouched leg matters, examine the gauge moment-map equation. In a common orientation the adjoint chiral $\varphi_g$ in the $\mathcal N=2$ vector couples through
+\begin{equation}
+ W=\sqrt2\operatorname{tr}\varphi_g(\mu_L+\mu_R),
+ \qquad \frac{\partial W}{\partial\varphi_g}=0
+ \quad\Longrightarrow\quad\mu_L+\mu_R=0.
+ \label{eq:XIA5-moment-equation}
+\end{equation}
+These are moment maps for the gauged punctures. Inserting a vev on only one of them fails the equation.
+\begin{equation}
+ (\langle\mu_L\rangle,\langle\mu_R\rangle)=(vE_{12},0)
+ \quad\Longrightarrow\quad\langle\mu_L+\mu_R\rangle=vE_{12}\ne0.
+ \label{eq:XIA5-obstruction}
+\end{equation}
+The balanced pair $(vE_{12},-vE_{12})$ solves this particular complex equation. It does not by itself solve the real moment-map equations or prove that either block realizes the necessary Higgs vacuum. Existence of a compatible physical vacuum remains a separate question. Our complete example compares external closures at a sourced spectator-preserving vacuum; it establishes no universal interchange law for closure and gauging.
+
+\section*{Take-home message}
+
+The Nahm partition determines an embedding, its transpose determines the massless Hitchin residue, and the generic determinant determines the invariant poles. The embedding commutant gives the manifest puncture flavor algebra. A global section calculation then turns the local poles into allowed Coulomb parameters. A good nilpotent Higgs closure adds physical information. Its residual fixture must be identified and its Goldstone sector retained. For the external closures studied here, these steps give two bifundamentals coupled to $SU(3)$, with six fundamental flavors and four neutral Goldstone hypers. The next step in using the construction is to keep these puncture data alongside the spectral geometry and the gauge-tube data, rather than compress them into an unlabeled partition.
+
+\section*{Exercises}
+\label{sec:XIA5-exercises}
+
+\begin{enumerate}
+ \item Construct $(e_N,f_N,h_N)$ for $[2,1,1]_N$ in $\mathfrak{sl}_4$ and check all three commutators. Find $\lambda_H$, the nilpotency orders of $e_N,e_H$, and $(p_2,p_3,p_4)$. Submit the Hitchin partition, the two orders and the pole tuple. Explain why the $A_2$ simple puncture alone cannot test the transpose rule.
+ \item For $[2,2]_N$, calculate the degree-two through degree-four poles from a generic traceless regular matrix. Solve the traceless nilpotent centralizer and the triple centralizer. Submit the poles and both dimensions. Derive the connected compact flavor algebra and explain why its Lie algebra does not determine all global quotient data.
+ \item For the simple $SU(3)$ mass residue, expand the determinant and compute the leading quadratic and cubic coefficients at $m=2$. Submit both coefficients and $4a_2^3+27a_3^2$. Derive the relation for general $m$ and explain why the two massive leading terms are not two Coulomb parameters.
+ \item Derive the cubic differential on the $FFF$ sphere at $0,1,\infty$ and transform it to $w=1/z$. Submit its pole order at infinity and the ratio of its leading coefficient there to $u_3$. Submit the virtual and actual section-dimension pairs for $FSS$. Explain why making infinity simple removes the cubic, and why neither clipping a negative virtual count nor a vanishing Coulomb count proves a free fixture.
+ \item Compute the rank and kernel dimension of $\operatorname{ad}_{E_{12}}$ on $\mathfrak{sl}_3$. For a good $T_3$ closure, submit the Goldstone hyper count and the residual bifundamental quaternionic dimension separately. Derive a basis of tangent directions. Identify the physical input needed in addition to this orbit calculation.
+ \item Gauge two residual $FFS$ fixtures at unchanged full legs. Submit the total full-hyper screening, $b_0$, the total number of neutral Goldstone hypers, and the final sphere's $(d_2,d_3)$. For the gauged-leg pair $(E_{12},0)$ submit the $(1,2)$ entry of the complex F-term. Derive the spectator-neutrality argument and state the vacuum condition it uses. Explain why $(E_{12},-E_{12})$ solving the complex equation is not a proof of a physical vacuum.
+\end{enumerate}
+
+For benchmark submissions, see \texttt{benchmark/PROTOCOL.md}. Include the requested written derivations and explanations.
+
+\section*{Sources and scope}
+\label{sec:XIA5-sources}
+
+\noindent\textcolor{RoyalBlue}{\textbf{Section 5.1.}}
+The regular-defect assignment and Nahm/Hitchin transpose dictionary are \ec{GEO-E}. The primary transpose anchor is \textcite[arXiv v1, \S3.3.2, eqs.~(3.26)--(3.29)]{XieYonekura2014}; the representation setup is also discussed in its \S2.1. The finite triples, their similarity transformation, nilpotency orders and Nahm-sign substitution are \ec{MATH}, with the explicit block convention in \textcite[arXiv v2, \S5.2, eqs.~(5.9)--(5.13)]{NanopoulosXie2009}. The Hermitian orientation agrees with Volume~VII-A. No general existence theorem for boundary conditions is derived.
+
+\medskip\noindent\textcolor{RoyalBlue}{\textbf{Section 5.2.}}
+The exact $N=3,4$ determinant coefficients, pole orders, centralizer dimensions and leading mass relation are \ec{MATH}. Sources are \textcite[arXiv v2, eqs.~(5.14)--(5.16), Fig.~16, and \S5.4, eq.~(5.32)]{NanopoulosXie2009}. The identification of the compact embedding commutant with puncture flavor, and masses with its Cartan, is \ec{GEO-E}, from \textcite[arXiv v2, \S2.1, pp.~3--5]{ChacaltanaDistler2010}. That source draws its diagrams in a different convention; here every partition is a row partition and the two labels are explicit. Full massive normal forms, global flavor quotients and symmetry enhancement are outside the calculation.
+
+\medskip\noindent\textcolor{RoyalBlue}{\textbf{Section 5.3.}}
+The sphere bundle dimensions, explicit cubic section and its removal are \ec{MATH}. The ordinary fixture criterion and degree count are anchored to \textcite[arXiv v2, eqs.~(1), (3), \S2.3, p.~6]{ChacaltanaDistler2010}. The criterion is necessary, not a sufficient physical classification. In particular no freeness claim follows from $d_k=0$.
+
+\medskip\noindent\textcolor{RoyalBlue}{\textbf{Section 5.4.}}
+The tangent-map ranks and complex orbit dimensions are \ec{MATH}, with the orbit convention in \textcite[arXiv v2, eq.~(5.8)]{NanopoulosXie2009}. The good closure and residual/Goldstone interpretation are \ec{GEO-E}, from \textcite[arXiv v1, \S5.1, eq.~(5.2), p.~23 and following paragraph]{XieYonekura2014}. The residual $FFS$ full bifundamental is independently stated in the free fixture table of \textcite[arXiv v2, \S5.2, p.~15]{ChacaltanaDistler2010}. The half-orbit Goldstone count is conditional on this good physical closure. No global Higgs-branch product or vacuum-existence proof is inferred.
+
+\medskip\noindent\textcolor{RoyalBlue}{\textbf{Section 5.5.}}
+The endpoint weak $SU(3)$ frame uses \textcite[arXiv v1, \S4.2, pp.~42--44, especially p.~43 near Fig.~38]{Gaiotto:2009we}, together with the closure sources of Section~5.4, as \ec{GEO-E}. Gauge neutrality of the local orbit sector is an inference from commuting flavor factors at the sourced spectator-preserving vacuum, not a direct quotation or a general gauged-leg statement. The trace screening, parameter counts and displayed complex F-term test are \ec{MATH}. The vector trace and moment-map conventions are inherited from Chapter~3. The one-loop coefficient alone proves neither exact marginality nor a physical vacuum; the balanced complex equation supplies no D-flatness proof.
+
+\printbibliography[heading=subbibliography]

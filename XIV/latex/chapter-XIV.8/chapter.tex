@@ -1,0 +1,729 @@
+\chapter{Effective action, vacuum conditions and decoupling}
+\label{ch:XA8}
+
+\section{The circle lift and four-dimensional data}
+\label{sec:XA8-fields}
+
+A collapsing fiber can tell us which particles carry a gauge charge. How do we find the coefficient of their four-dimensional gauge kinetic term, or decide whether the vector remains massless after flux is turned on? We start in three dimensions, where the eleven-dimensional reduction gives a common description of vectors that will have quite different four-dimensional origins. We then compute the relevant Kähler, superpotential and gauge data and test them on separate examples. The last two sections ask what must be held fixed if the resulting action is to describe a local theory. We use the ordinary M/F dictionary of Chapter~1, the flux conditions of Chapter~3, and the section and charge dictionaries of Chapters~6 and~7. The calculation concerns the leading action, with large base volumes, a smooth resolved M-theory description before the lift, and only the indicated kinetic and matter blocks retained.
+
+Write the Kähler form and the relevant part of the three-form on the resolved fourfold $Y$ as
+\begin{align}
+ J_Y&=v^0\omega_0+v^\alpha\omega_\alpha+v^i\omega_i,\qquad
+ \mathcal V_4=\frac{1}{4!}\int_Y J_Y^4,\\
+ C_3&=A^0\wedge\omega_0+A^\alpha\wedge\omega_\alpha
+       +A^i\wedge\omega_i+\cdots .
+ \label{eq:XA8-expansion}
+\end{align}
+The vertical forms $\omega_\alpha$ are pulled back from the base. The $\omega_i$ are Cartan forms associated to exceptional divisors of a split stack. The section direction $\omega_0$ is understood in the circle matching basis; shifts by vertical classes are necessary when comparing different choices of section or KK divisor. Each coefficient of a two-form in $C_3$ is a three-dimensional vector. In three-dimensional Einstein variables their real scalar partners are
+\begin{equation}
+ R=v^0/\mathcal V_4,\qquad L^\alpha=v^\alpha/\mathcal V_4,\qquad
+ \xi^i=v^i/\mathcal V_4,\qquad R=r^{-2},\qquad \xi^i=R\zeta^i .
+ \label{eq:XA8-circle}
+\end{equation}
+Here $r$ is the circle radius in the reduction convention and $\zeta^i$ is the corresponding Wilson scalar. Thus the coefficient $R$ tends to zero when the circle decompactifies. One scaling in M-theory units has $v^0\sim\epsilon$, $v^i\sim\epsilon^2$, and $v^\alpha\sim\epsilon^{-1/2}$. The leading fiber times base term of the quartic then has size $\epsilon(\epsilon^{-1/2})^3=\epsilon^{-1/2}$. It follows that
+\begin{equation}
+ R\sim\epsilon^{3/2},\qquad \xi^i\sim\epsilon^{5/2},\qquad
+ \zeta^i\sim\epsilon,\qquad L^\alpha\sim\epsilon^0 .
+ \label{eq:XA8-circle-scaling}
+\end{equation}
+The scaling is a power count in the chosen M-theory variables. Finite four-dimensional base data are specified after the unit and Weyl rescalings; the growth of $v^\alpha$ in this example does not by itself give a four-dimensional limit of large physical base volume.
+
+The circle vector $A^0$ is part of the four-dimensional metric: on reduction it occurs in the circle one-form $dy+A^0$. The Cartan pairs $(\xi^i,A^i)$ reassemble into four-dimensional gauge fields; wrapped membranes on the root curves furnish the additional charged fields in the ordinary split nonabelian lift. An independent rational section gives a further gauge direction after the Shioda projection. In contrast, the vertical $A^\alpha$ are dual to periodic scalars $\rho_\alpha$ in three dimensions and give four-dimensional chiral coordinates. Figure~\ref{fig:XA8-lift} distinguishes these operations. There can also be R--R gauge fields from $C_4$ with one external and three base indices. Their reduction uses harmonic three-forms of the base and is not the Shioda construction. The $\mathbb P^3$ examples have no such base three-forms.
+
+\begin{figure}[htbp]
+ \centering\input{chapter-XIV.8/figures/lift.tex}
+ \caption{The three displayed types of vector in the $C_3$ reduction. Only the vertical block is Legendre transformed when extracting the four-dimensional chiral coordinates. The gauge row concerns the Cartans at a split stack.}
+ \label{fig:XA8-lift}
+\end{figure}
+
+The radius factors can be checked directly in the circle reduction of a four-dimensional Maxwell term. Take the angle $y$ to have fixed coordinate period and work locally at a constant radius in the three-dimensional Einstein frame:
+\begin{align}
+ ds_4^2&=r^{-2}ds_3^2+r^2(dy+A^0)^2,\qquad
+ \sqrt{-g_4}=r^{-2}\sqrt{-g_3},\\
+ A_{(4)}^i&=A^i+\zeta^i(dy+A^0),\qquad
+ F_{(4)}^i=F^i+\zeta^i F^0+d\zeta^i\wedge(dy+A^0).
+ \label{eq:XA8-weyl-circle}
+\end{align}
+The conformal factor on $ds_3^2$ cancels the circle radius in the three-dimensional Einstein term: $\mathcal R_4$ includes $r^2\mathcal R_3$, whereas the measure contributes $r^{-2}$. In the Maxwell term the two inverse horizontal metrics contribute $r^4$ to the horizontal field strength square. The mixed components use one horizontal and one vertical inverse metric and give $r^2 r^{-2}=1$ before including the measure. With the constant coordinate circumference absorbed into the reduction units, a gauge block $Z=\operatorname{Re} f$ therefore gives
+\begin{align}
+ \mathcal L_{3,\rm gauge}/\sqrt{-g_3}
+   ={}&-\frac14 r^2 Z_{ij}(F^i+\zeta^i F^0)_{\mu\nu}
+                         (F^j+\zeta^j F^0)^{\mu\nu}\\
+     &-\frac12 r^{-2} Z_{ij}
+                  \partial_\mu\zeta^i\partial^\mu\zeta^j .
+ \label{eq:XA8-weyl-gauge}
+\end{align}
+Indices on the first line are raised with $g_3$. At fixed $R=r^{-2}$ the substitution $\zeta^i=\xi^i/R$ turns the scalar coefficient $r^{-2}Z$ into $Z/R$, the same scale as the vector coefficient. This is the factor to be extracted from the three-dimensional vector Hessian. At the nonabelian matching locus $\zeta=0$ the horizontal field strengths reduce to $F^i$; a nonzero Wilson component would instead mix them with $F^0$. The powers of $R$ arise from the dimensional reduction of the external action, rather than from interpreting a normalized fiber coefficient as an unrescaled area.
+
+To see what dualization does to the kinetic terms, let $u$ stand for the retained real vector coordinates, including $R$ and $\xi^i$. Use $\widetilde K_M(L,u)$ for the real kinetic potential before dualization; complex coordinates such as the complex structure are suppressed in this notation. The dual real coordinates and new kinetic potential are defined by
+\begin{equation}
+ \tau_\alpha=\partial_{L^\alpha}\widetilde K_M,\qquad
+ T_\alpha=\tau_\alpha+i\rho_\alpha,\qquad
+ K_M(\tau,u)=\widetilde K_M(L,u)-\tau_\alpha L^\alpha .
+ \label{eq:XA8-legendre}
+\end{equation}
+The subtraction cancels the variation in $L$ when the real conjugate variable is held fixed. In particular, with other complex fields fixed,
+\begin{equation}
+ dK_M=-L^\alpha d\tau_\alpha+
+             (\partial_u\widetilde K_M)\,du,\qquad
+ (K_M)_{T_\alpha}=-\frac12 L^\alpha .
+ \label{eq:XA8-legendre-diff}
+\end{equation}
+The factor of $1/2$ follows from differentiating $\tau=(T+\bar T)/2$. It will enter the moment map as well as the chiral metric. If $A=\widetilde K_{M,LL}$, $B=\widetilde K_{M,Lu}$ and $C=\widetilde K_{M,uu}$, keeping $\tau$ fixed gives $0=A\,dL+B\,du$. In a regular block this yields
+\begin{equation}
+ \left.\partial_u L\right|_\tau=-A^{-1}B,\qquad
+ (K_M)_{uu}=C-B^{\mathsf T}A^{-1}B,\qquad
+ (K_M)_{T_\alpha\bar T_\beta}=-\frac14(A^{-1})^{\alpha\beta}.
+ \label{eq:XA8-schur}
+\end{equation}
+The Hessian of a retained vector is therefore evaluated with the dual scalars held fixed, not the original $L$. A mixed block can change it. In Section~\ref{sec:XA8-gauge} we will identify the locus where the mixed Cartan block vanishes.
+
+In physical base units let $J_b=v^\alpha\omega_\alpha$, $\kappa_{\alpha\beta\gamma}=\int_B\omega_\alpha\omega_\beta\omega_\gamma$, and $\mathcal V=\int_B J_b^3/6$. At leading order the terms in $\widetilde K_M$ that survive for the base and complex structure are
+\begin{equation}
+ \widetilde K_M=\log R+\log\mathcal V_L+K_{\rm cs}+\cdots,
+ \qquad \mathcal V_L=\frac16\kappa_{\alpha\beta\gamma}
+                   L^\alpha L^\beta L^\gamma .
+ \label{eq:XA8-tilde-base}
+\end{equation}
+In this base block $L^\alpha=v^\alpha/\mathcal V$. Differentiating the cubic gives the divisor volumes; its homogeneity fixes the Legendre subtraction:
+\begin{equation}
+ \tau_\alpha=\frac{\kappa_{\alpha\beta\gamma}L^\beta L^\gamma}
+                    {2\mathcal V_L}
+             =\frac12\int_B\omega_\alpha J_b^2,\qquad
+ \mathcal V_L=\mathcal V^{-2},\qquad \tau_\alpha L^\alpha=3 .
+ \label{eq:XA8-euler}
+\end{equation}
+After separating the circle term and an additive constant, the four-dimensional potential for these kinetic terms is $K_4=-2\log\mathcal V+K_{\rm cs}$. This use of homogeneity concerns the leading block; brane and Wilson fields and corrected coordinates require their own terms in $\widetilde K_M$.
+
+On $\mathbb P^3$ let $H^3=1$ denote the integrated triple intersection and set $J_b=tH$. The calculation is scalar:
+\begin{align}
+ \mathcal V&=\frac{t^3}{6},\qquad
+ L=\frac{6}{t^2},\qquad \tau=\frac{3}{L}=\frac{t^2}{2},\\
+ K_4-K_{\rm cs}&=-3\log\tau+\text{constant},\qquad
+ K_T=-\frac{3}{t^2},\qquad K_{T\bar T}=\frac{3}{t^4},\\
+ K^{T\bar T}K_TK_{\bar T}&=3 .
+ \label{eq:XA8-noscale}
+\end{align}
+For example $t=2$ gives $K_T=-3/4$ and $K_{T\bar T}=3/16$; at $t=8$ they become $-3/64$ and $3/4096$. The inverse metric compensates the changed slopes in the last line. This identity will remove one contribution to the potential, but a cancellation in a potential and a vanishing supersymmetry variation are different tests.
+
+\section{What the flux superpotential tests}
+\label{sec:XA8-period}
+
+Two fluxes can carry the same D3 charge and give different superpotentials. The charge depends quadratically on the flux class. The superpotential instead compares that class with a line that changes as the complex structure varies. Use the dimensionless oriented class $G=F_4/(2\pi\ell_p)^3$ of Chapter~3, and absorb the common normalization of $W$ into the chosen period frame. If $\Omega$ is the holomorphic four-form, write
+\begin{equation}
+ W=\int_Y\Omega\wedge G,\qquad
+ N=\int_Y\Omega\wedge\bar\Omega,\qquad
+ K_{\rm cs}=-\log N,\qquad D_iW=\partial_iW+K_i W .
+ \label{eq:XA8-period-definition}
+\end{equation}
+Here the index $i$ in the period discussion labels a complex-structure direction. The normalization of $\Omega$ can change by $\Omega\mapsto e^{h(z)}\Omega$ for holomorphic $h$. In this frame change $K_{\rm cs}\mapsto K_{\rm cs}-h-\bar h$. The derivative of the factor $e^h$ cancels the new connection term:
+\begin{equation}
+ D_i'W'=e^h(\partial_i W+K_iW),\qquad
+ e^{K'}|W'|^2=e^K|W|^2 .
+ \label{eq:XA8-covariant}
+\end{equation}
+A zero of $\partial_iW$ alone depends on the choice of section of the period line.
+
+The Hodge decomposition gives a physical reason for this subtraction. Write $\partial_i\Omega=c_i\Omega+\chi_i$, where $\chi_i$ has type $(3,1)$. Its pairing with $\bar\Omega$ is zero by type, hence $\partial_iN=c_iN$ and $K_i=-c_i$. Consequently
+\begin{equation}
+ D_iW=\int_Y\chi_i\wedge G,\qquad
+ W=\int_Y\Omega\wedge G^{0,4},\qquad
+ D_iW=\int_Y\chi_i\wedge G^{1,3}.
+ \label{eq:XA8-hodge}
+\end{equation}
+If the $\chi_i$ span the full $(3,1)$ tangent space, these vanishing conditions remove the indicated flux types and their conjugates for real $G$. They leave a $(2,2)$ class; they do not test $J_Y\wedge G=0$. In a slice of the period domain, some of the pairings are untested. If a local seven-brane description is used for some deformations, its holomorphic equations must be included in a compatible set of variables. A deformation already counted by periods cannot simply be added again as an independent chiral field.
+
+For comparison, on a smooth gauge surface the twisted connection has a $(0,1)$ part $\bar A$ and its adjoint Higgs field is a $(2,0)$ form $\Phi$. The local functional $\int_S\operatorname{tr}(\Phi\wedge F^{0,2})$ illustrates how an $F$ equation for a brane field is obtained. In a holomorphic gauge $\delta F^{0,2}=\bar\partial_A\delta\bar A$. Integrating by parts on the compact surface yields
+\begin{align}
+ \delta W_S
+ &=\int_S\operatorname{tr}\left(
+       \delta\Phi\wedge F^{0,2}
+         -\bar\partial_A\Phi\wedge\delta\bar A\right),\\
+ F^{0,2}&=0,\qquad \bar\partial_A\Phi=0 .
+ \label{eq:XA8-local-f}
+\end{align}
+For the local functional these are the holomorphic equations. The real equation also involves $J_b|_S\wedge F$ and a commutator of $\Phi$ with its adjoint. The $F$ equations make no reference to that surface volume. This is the twisted gauge system used in Chapters~4 and~5. In a simple adjoint truncation, expanding $F^{0,2}$ includes its background term and the square of the $(0,1)$ fluctuations. Pairing with a Higgs fluctuation produces respectively a linear flux term and a term with two Wilson fields and one Higgs field; the latter coefficient pairs two $(0,1)$ basis forms with a $(2,0)$ basis form over $S$. This construction of a local coupling supplies neither the full charged matter action nor additional copies of bulk moduli.
+
+For an explicit period calculation, use the two marked Kummer lattices of Chapter~3. On each factor let $p_j^2=q_j^2=4$, $p_j\cdot q_j=0$, and $\Omega_j=p_j+iq_j$. Vary the first factor along a real vector $n$ perpendicular to $p_1,q_1$, with $n^2=-d<0$. An isotropic ansatz requires a term in the conjugate period direction:
+\begin{align}
+ \Omega_1(z)&=\Omega_1+zn+c z^2\bar\Omega_1,\qquad
+ \Omega_1\cdot\bar\Omega_1=8,\\
+ \Omega_1(z)^2&=(16c-d)z^2,\qquad c=\frac d{16},\\
+ N_1(z)&=8-d|z|^2+\frac{d^2}{32}|z|^4
+       =8\left(1-\frac{d|z|^2}{16}\right)^2 .
+ \label{eq:XA8-kummer-isotropy}
+\end{align}
+We use the connected positive chart about the origin, $d|z|^2<16$. The second factor is fixed and contributes a constant to $K_{\rm cs}$. This abstract marked chart tests a variation of Hodge structure. It does not supply a complete elliptic family or a new integral flux construction along that chart.
+
+Now pair $\Omega_1(z)\Omega_2$ with $G_\pm=p_1p_2\pm q_1q_2$, where juxtaposition across factors denotes the exterior product. The cross term in $G_\pm^2$ vanishes, while the two squared terms are both $4\cdot 4$. For the linear period pairing the signs matter:
+\begin{align}
+ \Omega_1(z)\cdot p_1&=4(1+cz^2),&
+ \Omega_1(z)\cdot q_1&=4i(1-cz^2),\\
+ W_\pm&=16(1+cz^2)\mp16(1-cz^2),&
+ \int G_\pm^2&=32,\\
+ W_+&=2dz^2,& W_-&=32 .
+ \label{eq:XA8-kummer-pairing}
+\end{align}
+The flux contributions to the charge budget are equal; the constants in the two period pairings cancel only for $G_+$. At the origin $G_+$ is the real part of $\Omega_1\bar\Omega_2$ and has type $(2,2)$, whereas $G_-$ is the real part of $\Omega_1\Omega_2$. The difference is visible even before taking a derivative.
+
+\begin{figure}[htbp]
+ \centering\input{chapter-XIV.8/figures/period.tex}
+ \caption{The real slice at $d=8$. The left panel shows $W_\pm$, and the right panel shows $D_zW_\pm$ and the vanishing $\partial_zW_-$. The dotted line at $z=1/4$ locates the nonzero connection test. Both fluxes have squared pairing $32$.}
+ \label{fig:XA8-period}
+\end{figure}
+
+To test the connection itself, put $u=d z\bar z$. The potential in this chart is $-2\log(1-u/16)$ plus a constant. Differentiating with respect to $z$ and $\bar z$ independently gives
+\begin{align}
+ K_z&=\frac{2d\bar z}{16-u},&
+ K_{z\bar z}&=\frac{32d}{(16-u)^2},\\
+ D_zW_+&=4dz+\frac{4d^2z^2\bar z}{16-u}
+          =\frac{64dz}{16-u},&
+ D_zW_-&=\frac{64d\bar z}{16-u}.
+ \label{eq:XA8-offorigin}
+\end{align}
+At $z=0$ both covariant derivatives vanish, just as both ordinary derivatives do. Move to $d=8$, $z=\bar z=1/4$. Equation~\eqref{eq:XA8-offorigin} now gives $D_zW_-=256/31$, while $\partial_zW_-=0$. The constant superpotential has not made its covariant derivative vanish. The same issue can be seen in the frame $e^z\Omega$: at the origin $\partial_z(32e^z)=32$ and $K_z'=-1$, so the covariant derivative is zero. In the original frame at the origin the metric is $d/8$ and $W_+''=4d$. Raising $d$ from $8$ to $12$ raises these quantities from $1$ to $3/2$ and from $32$ to $48$, respectively. A holomorphic second derivative in a chosen coordinate is not itself a canonically normalized mass.
+
+To read these results as supersymmetry conditions, restore the base fields. In reduced Planck units the leading $F$ potential is
+\begin{equation}
+ V_F=e^K\bigl(K^{I\bar J}D_IW\,\overline{D_JW}-3|W|^2\bigr),
+ \qquad D_TW=K_TW\quad\text{if}\quad\partial_TW=0 .
+ \label{eq:XA8-fpotential}
+\end{equation}
+Here $I$ runs over all retained chirals. In the split Kähler and complex-structure truncation of Section~\ref{sec:XA8-fields}, the positive $T$ contribution equals $3e^K|W|^2$ by~\eqref{eq:XA8-noscale}. The same algebra follows for the isolated multi-modulus base block as long as it is regular: differentiate Euler's relation $\tau_\alpha L^\alpha=3$ to obtain $A L=-\tau$, where $A$ is the real $L$ Hessian of Section~\ref{sec:XA8-fields}. Using~\eqref{eq:XA8-schur},
+\begin{equation}
+ K^{T\bar T}K_TK_{\bar T}
+ =(-L/2)^{\mathsf T}(-4A)(-L/2)
+ =-L^{\mathsf T}AL=\tau_\alpha L^\alpha=3 .
+ \label{eq:XA8-general-noscale}
+\end{equation}
+The scalar potential then measures the remaining $F$ terms. On the $G_-$ example at the origin the tested period derivative vanishes, but $W_-=32$ gives a nonzero Kähler $F$ term for any finite positive $t$ in the one-modulus leading block. This use of the Kähler $F$ equation is a comparison with the leading action, not an identification of the Kummer product with the $\mathbb P^3$ model. At a point where all $D_IW=0$, $V_F=-3e^K|W|^2$; a supersymmetric Minkowski solution in the absence of a $D$ contribution also requires $W=0$. The cancellation uses the truncated kinetic metric and need not persist with corrected $K$ or $T$-dependent $W$.
+
+There is a separate way the charge test can miss supersymmetry. In the algebraic product of Chapter~3 at its flux choice $(m,n)=(1,0)$, the flux square stays $16$ when $J_2$ changes from $h_1+h_2+h_3$ to $h_1+2h_2+h_3$, but the coefficient of $J_2\beta$ tested there changes from zero to two. The pairing with $J_2$ changes because $J_2$ enters the test itself. That example tests primitivity rather than Hodge type and uses a different flux from either marked Kummer control. We now apply both distinctions to the gauge and $D$ blocks.
+
+\section{Gauge kinetic terms and the D condition}
+\label{sec:XA8-gauge}
+
+What can the volume of a gauge surface tell us about a proposed vacuum? Its first role is to set the coefficient of the gauge field strength. A different calculation, involving the flux and the Kähler form, sets the $D$ term. We can obtain both in the same normalization and compare them without changing the model.
+
+Let $D_i$ be the Cartan divisors in the split resolution over $S$. The projection of their pairwise intersection to the base is
+\begin{equation}
+ \pi_*(D_iD_j)=-C_{ij}S,\qquad
+ C_{ij}=\operatorname{tr}_{\rm f}(H_iH_j)
+       =2\delta_{ij}-\delta_{i,j+1}-\delta_{i+1,j},
+ \label{eq:XA8-cartan-push}
+\end{equation}
+with $H_i=\operatorname{diag}(e_i-e_{i+1})$ in the defining representation of $SU(5)$. The negative sign comes from the resolved curve intersections; the kinetic matrix must instead be positive. To see how the sign changes, expand the normalized volume quartic inside $\widetilde K_M$. There are six placements of the two Cartan and two vertical factors in the quartic, so its coefficient is $6/4!=1/4$. If $\kappa_{S\alpha\beta}=\int_B S\omega_\alpha\omega_\beta$, the relevant terms are
+\begin{equation}
+ \widetilde K_M=\log\left(
+       R\mathcal V_L-\frac14 C_{ij}\xi^i\xi^j
+              \kappa_{S\alpha\beta}L^\alpha L^\beta+\cdots\right)
+              +K_{\rm cs}.
+ \label{eq:XA8-cartan-quartic}
+\end{equation}
+There is no leading term linear in the Cartans at the matching locus, and therefore the leading $L$--$\xi$ block vanishes there. The Schur subtraction in~\eqref{eq:XA8-schur} leaves the Cartan Hessian unchanged at this order. Taking two derivatives of~\eqref{eq:XA8-cartan-quartic} gives
+\begin{equation}
+ -R(K_M)_{\xi^i\xi^j}\longrightarrow
+ \frac{C_{ij}\kappa_{S\alpha\beta}L^\alpha L^\beta}{2\mathcal V_L}
+       =C_{ij}\tau_S,\qquad \tau_S=\frac12\int_S J_b^2 .
+ \label{eq:XA8-gauge-hessian}
+\end{equation}
+The circle matching identifies the left side with the real gauge kinetic matrix in the action $-\tfrac12\int\operatorname{Re} f_{ij}F^i\wedge *F^j$. The leading holomorphic function in the corresponding trace frame is $f_{ij}=C_{ij}T_S$, using the $+C_4$ orientation for the axion in $T_S$. For the smooth quadric of Chapter~2, $S=2H$ and $J_b=tH$, giving $t^2 C_{ij}$. Replacing $2H$ by $H$ in this intersection exercise gives $t^2 C_{ij}/2$ in the same generator basis. It does not make the coroot trace the identity, nor does the classical function determine all holomorphic thresholds.
+
+The same expansion can use the Shioda self-intersection instead of the Cartan pairing. In the distinct rank-one example of Chapter~6, write $U,S$ for the section divisors in their fixed order and let $\beta$ denote the model's base divisor parameter. Put $c_1(B)=4H$, with
+\begin{equation}
+ \pi_*U^2=\pi_*S^2=-4H,\qquad
+ \pi_*(US)=8H-\beta,\qquad
+ \sigma=S-U-(12H-\beta).
+ \label{eq:XA8-shioda}
+\end{equation}
+Indeed $\pi_*((S-U)U)=12H-\beta$, which fixes the vertical subtraction. The mixed term from the subtraction has zero pushforward in $\sigma^2$, since $\pi_*S=\pi_*U$; the purely vertical term also pushes to zero. Thus
+\begin{equation}
+ b_\sigma=-\pi_*\sigma^2=2(12H-\beta),\qquad
+ Z_\sigma=\operatorname{Re} f_\sigma=\frac12\int_B b_\sigma J_b^2 .
+ \label{eq:XA8-height}
+\end{equation}
+For $\beta=5H$ this gives $14H$ and $7t^2$; for $\beta=6H$ it gives $12H$ and $6t^2$. The height is a divisor pairing; a particle's integer charge is instead the intersection of $\sigma$ with its fibral curve. In particular, retaining the charge unit of Chapter~6 does not make the two heights equal.
+
+Now include an ordinary non-$R$ gauging. Let $\Theta_{\alpha a}$ be the coefficient in $D T_\alpha=dT_\alpha+i\Theta_{\alpha a}A^a$, and use $D\phi=d\phi+iq_aA^a\phi$ for a charged field. With constant leading matter metric $Z_\phi$, the moment map and auxiliary-field energy in this convention are
+\begin{equation}
+ D_a=K_{T_\alpha}\Theta_{\alpha a}
+        +\sum_\phi q_a Z_\phi|\phi|^2,\qquad
+ V_D=\frac12 D^{\mathsf T}(\operatorname{Re} f)^{-1}D .
+ \label{eq:XA8-dterm}
+\end{equation}
+For the shift and phase transformations above the holomorphic generators are $-i\Theta_{\alpha a}$ and $-iq_a\phi$. Multiplying each by $i$ times the corresponding Kähler derivative produces the two terms in~\eqref{eq:XA8-dterm}: $i(-i\Theta_{\alpha a})K_{T_\alpha}$ and $i(-iq_a\phi)Z_\phi\bar\phi$. Thus an axionic contribution can have either sign even though $Z_\phi$ is positive. This choice of moment map uses an invariant Kähler potential and an ordinary gauge symmetry. The inverse gauge matrix appears because the real auxiliary variables have a quadratic term with coefficient $\operatorname{Re}f$ and a linear coupling to the moment map. Their equation of motion is $(\operatorname{Re}f)\,D_{\rm aux}=-D$. In particular a positive kinetic coefficient cannot enforce $D=0$.
+
+For a formal flux trial in the Shioda model take $G=mH\sigma$. In the local reduction basis the coefficient entering the moment map is half the raw pairing, as derived in Section~\ref{sec:XA8-mass}. For $\beta=5H$ with no charged expectation values,
+\begin{align}
+ P_{H\sigma}&=\int_Y G\,H\sigma=-14m,\qquad
+ \Theta_{H\sigma}=-7m,\\
+ D_\sigma&=\left(-\frac3{t^2}\right)(-7m)=\frac{21m}{t^2},&
+ V_D&=\frac{63m^2}{2t^6},\\
+ \frac12\int_Y G^2&=-7m^2,&
+ \frac{\chi(Y)}{24}-\frac12\int_Y G^2&=\frac{801}{4}+7m^2 .
+ \label{eq:XA8-mp}
+\end{align}
+The sign of the flux changes the moment map but not its energy. At $t=8$, the choices $m=0,1,-2$ have $D_\sigma=0,21/64,-42/64$ and $V_D$ in the ratio $0:1:4$. If $\beta$ changes to $6H$, then $\Theta=-6m$, $D=18m/t^2$, and $V_D=27m^2/t^6$. This changed-height comparison uses the altered intersection in both the gauging and the kinetic term.
+
+A useful way to organize the two height calculations is to write $b_\sigma=\mathfrak h H$. With the same flux ansatz and classical base metric, the three input coefficients are
+\begin{equation}
+ Z_\sigma=\frac{\mathfrak h t^2}{2},\qquad
+ \Theta=-\frac{\mathfrak h m}{2},\qquad K_T=-\frac3{t^2}.
+ \label{eq:XA8-height-rescale}
+\end{equation}
+At fixed $m,t$, the kinetic coefficient and $D$ term are linear in $\mathfrak h$. The energy is also linear, because one inverse power in the auxiliary-field elimination cancels a power in $D^2$. Figure~\ref{fig:XA8-mp} illustrates the difference between changing the sign of $m$ and changing the height. The sign flip changes the sign of $D$, while changing the height from $14H$ to $12H$ reduces the energy to $6/7$ of its original value (a reduction by $1/7$) at fixed nonzero $m,t$.
+
+\begin{figure}[htbp]
+ \centering\input{chapter-XIV.8/figures/moment.tex}
+ \caption{Scaled moment map and auxiliary energy for the two height choices. Only the plotted integer points represent the specified integer flux trials; the curves show their algebraic dependence on $m$. The plots do not impose shifted quantization.}
+ \label{fig:XA8-mp}
+\end{figure}
+
+The charge expression in~\eqref{eq:XA8-mp} counts a formal remainder before any claim of shifted quantization. In fact
+\begin{equation}
+ \int_Y (J_b\wedge G)\wedge\sigma=tP_{H\sigma}=-14tm
+ \label{eq:XA8-mp-jg}
+\end{equation}
+in the first model. Thus for $m\ne0$ even the pullback Kähler form fails the primitive test. A negative $\int G^2$ is consistent with this failure: a real primitive $(2,2)$ class on a Kähler fourfold would be self-dual and would give $\int G^2=\int G\wedge*G\geq 0$. The zero trial clears this particular $D$ test but leaves the fractional formal remainder unchanged. This calculation supplies neither an allowed flux lattice point nor a charged expectation value. The genus-one transition of Chapter~7 is separate from choosing a flux vacuum in the resolved section model.
+
+In the split $SU(5)$ example one can also fail a test after succeeding on the base pullback. Use the class $G_*$ of Chapter~3, for which $\int_Y G_* H D_i=0$ for the four strict Cartans. These periods make the corresponding base Kähler contribution to the $D$ tests vanish at zero matter expectation values. But ask instead for primitivity at a resolved point. In the specified Kähler span the Cartan components of $J_Y$ are $j_i$. Pairing $J_YG_*$ with $D_i$ gives the following necessary equations:
+\begin{equation}
+ \begin{pmatrix}\int_Y J_Y G_* D_1\\
+                 \int_Y J_Y G_* D_2\\
+                 \int_Y J_Y G_* D_3\\
+                 \int_Y J_Y G_* D_4\end{pmatrix}
+ =56\begin{pmatrix}0&0&0&0\\0&1&0&-1\\
+                    0&0&-1&1\\0&-1&1&0\end{pmatrix}
+       \begin{pmatrix}j_1\\j_2\\j_3\\j_4\end{pmatrix}=0 .
+ \label{eq:XA8-interior}
+\end{equation}
+The second and third rows force $j_2=j_4$ and $j_3=j_4$, so the last row adds no condition. An effective fibral curve in that resolution has strict Cartan intersections $(0,-1,0,1)$ and zero section and base contributions in this calculation. Its area is $-j_2+j_4$, forced to zero by~\eqref{eq:XA8-interior}. A smooth Kähler class in the interior has positive area on the curve. Therefore this flux cannot be primitive at a point in that resolved interior of the declared span, even though it has a formal remaining charge of $212$. A zero area can occur at a boundary, where the resolved interior argument no longer applies.
+
+For an actual vacuum we must impose the supersymmetry equations, the shifted lattice and transversality conditions, and the charge budget on the same object. We must also identify the fields available to solve the equations and a scale range in which their action applies. The examples above separate those operations: a successful base moment or a nonnegative charge remainder cannot substitute for the resolved Kähler test.
+
+\section{How a vector eats an axion}
+\label{sec:XA8-mass}
+
+A vector can exist geometrically before turning on flux and have a mass term afterward. The mechanism can be seen in the same three-dimensional dualization used to find $T_\alpha$. In the eleven-dimensional Chern--Simons reduction the mixed entries involve the geometric pairing $P_{\alpha a}=\int_Y G\,\omega_\alpha\omega_a$. With the orientation of Section~\ref{sec:XA8-fields}, the two symmetric mixed entries combine by integration by parts into
+\begin{equation}
+ -\int \Theta_{\alpha a} A^a\wedge F^\alpha,\qquad
+ \Theta_{\alpha a}=\frac12 P_{\alpha a}.
+ \label{eq:XA8-mixed-cs}
+\end{equation}
+Here $F^\alpha$ is the field strength of the vertical vector. The half in the reduction coefficient is essential; the sign is tied to the orientation of the dual axion.
+
+More explicitly, with the common Chern--Simons action written in the source basis as $-\tfrac12\int \Theta_{\Lambda\Sigma}A^\Lambda\wedge F^\Sigma$, each ordering occurs once in the sum. The mixed pieces are equal under the integral, up to a boundary term, because
+\begin{equation}
+ A^\alpha\wedge dA^a=A^a\wedge dA^\alpha-d(A^\alpha\wedge A^a).
+ \label{eq:XA8-cs-pair}
+\end{equation}
+Combining the pieces removes the explicit factor in front of the symmetric action, leaving the factor in $\Theta=P/2$ intact. In the following local derivation we discard the boundary term; global periodic data do not follow from this step.
+
+For dualization take $F^\alpha$ to be independent and use the term $-\int d\rho_\alpha\wedge F^\alpha$ to impose $dF^\alpha=0$. Write $M$ for the positive vertical kinetic matrix at a fixed point of the scalar fields. Then the first-order action for this sector is
+\begin{equation}
+ S_{\rm first}=-\frac12\int M_{\alpha\beta}F^\alpha\wedge *F^\beta
+     -\int(d\rho_\alpha+\Theta_{\alpha a}A^a)\wedge F^\alpha .
+ \label{eq:XA8-first-order}
+\end{equation}
+Varying $F^\alpha$ gives $M_{\alpha\beta}*F^\beta=-D\rho_\alpha$. In three-dimensional Lorentz signature $**=-1$ on one- and two-forms, so $F^\alpha=(M^{-1})^{\alpha\beta}*D\rho_\beta$. Substitution gives
+\begin{equation}
+ S_{\rho}=-\frac12\int (M^{-1})^{\alpha\beta}
+                       D\rho_\alpha\wedge *D\rho_\beta,\qquad
+ D\rho_\alpha=d\rho_\alpha+\Theta_{\alpha a}A^a .
+ \label{eq:XA8-axion}
+\end{equation}
+The shift $\rho_\alpha\mapsto\rho_\alpha-\Theta_{\alpha a}\lambda^a$ compensates $A^a\mapsto A^a+d\lambda^a$. If the sign of the $C_4$ axion is reversed to use the instanton phase convention of Chapter~10, both the shift and any axionic topological coefficient must be translated. Also, the coefficient $\Theta$ in this action does not by itself fix a primitive periodic charge. That requires a lattice of axion periods and compact gauge transformations.
+
+At a regular point of the leading four-dimensional action set $Z=\operatorname{Re}f$ and $G_{\rm ax}=2K_{T\bar T}$, both positive, in reduced Planck units. The real axion term is $-\tfrac12(D\rho)^{\mathsf T}G_{\rm ax}(D\rho)$, so the vector quadratic form in the geometric basis is $\Theta^{\mathsf T}G_{\rm ax}\Theta$. The canonically normalized vector is $A_{\rm can}=Z^{1/2}A$. Its mass matrix and norm test are
+\begin{align}
+ M_{\rm can}^2&=Z^{-1/2}\Theta^{\mathsf T}G_{\rm ax}\Theta Z^{-1/2},\\
+ v^{\mathsf T}M_{\rm can}^2v&=\|G_{\rm ax}^{1/2}\Theta Z^{-1/2}v\|^2,
+ \qquad \ker M_{\rm can}^2=Z^{1/2}\ker\Theta .
+ \label{eq:XA8-canonical-mass}
+\end{align}
+No positive finite change of kinetic matrices changes the rank. The coordinates of the massless direction do change. In the Shioda trial at $\beta=5H$, use $G_{\rm ax}=6/t^4$, $Z=7t^2$ and $\Theta=-7m$. The result is $42m^2/t^6$, and with $\beta=6H$ it is $36m^2/t^6$. These are quadratic coefficients of an off-vacuum action in the stated frame. Since $D\ne0$ at nonzero $m$ in that test, the coefficient is not a mass pole in a constructed supersymmetric vacuum.
+
+An independent two-vector example illustrates the difference between a kernel and its components. Take the charge map $k$, axion metric and gauge metric to be
+\begin{equation}
+ k=\begin{pmatrix}1&2\\2&4\end{pmatrix},\quad
+ G_{\rm ax}=\operatorname{diag}(2,3),\quad Z=\operatorname{diag}(1,4).
+ \label{eq:XA8-toy-input}
+\end{equation}
+The second row of $k$ is twice the first, giving $k^{\mathsf T}G_{\rm ax}k=14(1,2)^{\mathsf T}(1,2)$. With the two inverse gauge factors, the mass matrix becomes
+\begin{equation}
+ M^2_{\rm can}=14\begin{pmatrix}1&1\\1&1\end{pmatrix},
+ \qquad (m_0^2,m_1^2)=(0,28).
+ \label{eq:XA8-toy-mass}
+\end{equation}
+The null vector is $(-1,1)$ in the canonical coordinates but $(-2,1)$ before rescaling. Figure~\ref{fig:XA8-kernel} shows the two coordinate planes. The field strength action fixes which axes measure equal physical amplitudes.
+
+\begin{figure}[htbp]
+ \centering\input{chapter-XIV.8/figures/kernel.tex}
+ \caption{The same null direction in the original and canonical vector coordinates of~\eqref{eq:XA8-toy-input}. The canonical coordinate change doubles the second component; in that basis the massive direction is orthogonal to the null direction in the Euclidean metric.}
+ \label{fig:XA8-kernel}
+\end{figure}
+
+If a canonically normalized scalar of charge $q=(0,1)$ has squared expectation value $|v_\phi|^2=2$, its kinetic term gives an additional matrix $2|v_\phi|^2 Z^{-1/2}q^{\mathsf T}q Z^{-1/2}$. It adds one to the bottom diagonal of~\eqref{eq:XA8-toy-mass}. The new determinant is $14(15)-14^2=14$. In general the new kernel is the intersection of the old one and the kernel of the transformed matter charge. Here the Higgs charge acts nontrivially on the old null vector and the intersection is zero.
+
+To exhibit a solution of matter equations rather than prescribe a VEV, take a separate rigid model with charges $\pm2$, a neutral $N$, and $W=\lambda N(\phi_+\phi_--\mu^2)$ with $\lambda\ne0$ and $\mu^2=2$. Introduce a fixed effective FI parameter $\xi$ only in this rigid model. The three $F$ equations give $\phi_+\phi_-=2$ and $N=0$, since neither charged field can vanish. For $x=|\phi_+|^2$ and $y=|\phi_-|^2$ the remaining equations and positive solution are
+\begin{align}
+ xy&=4,\qquad 2(x-y)+\xi=0,\\
+ x&=\frac{\sqrt{\xi^2+64}-\xi}{4},\qquad
+ y=\frac{\sqrt{\xi^2+64}+\xi}{4}.
+ \label{eq:XA8-fdtoy}
+\end{align}
+The phases can be chosen with product $+2$. This fixes their sum, while the relative phase transforms by the gauge action. With the gauge transformation of Section~\ref{sec:XA8-gauge}, the individual shifts are $-2\lambda$ and $+2\lambda$. At $\lambda=\pi$ both complex fields are unchanged. That transformation need not fix an axion in the same theory; to decide we have to specify the integer axion shift in a primitive period basis. At $\xi=6$ the squared magnitudes are $(1,4)$; at $\xi=-6$ they are $(4,1)$; at $\xi=0$ they are $(2,2)$. The rigid FI parameter organizes this calculation without postulating a fundamental constant FI parameter for a compact non-$R$ gauging.
+
+A stabilizer question uses additional integral data. If the gauge transformation parameter and a periodic axion both have primitive period $2\pi$, a nonzero Higgs of charge two and an independent axion charge $k$ require
+\begin{equation}
+ 2\lambda=0\bmod 2\pi,\qquad k\lambda=0\bmod 2\pi
+ \quad\Longrightarrow\quad
+ \operatorname{Stab}=\mathbb Z_{\gcd(2,k)} .
+ \label{eq:XA8-stabilizer}
+\end{equation}
+For $k=0,2,3$ the orders are $2,2,1$. In the last case $\lambda=\pi$ leaves the Higgs invariant but shifts the axion by an odd multiple of $\pi$. This is a four-dimensional stabilizer with specified periods; the connected kernel of the three-dimensional circle-and-charge row $(1,-2)$ in Chapter~7 answers a different question. Neither a nonzero Stückelberg mass nor the existence of an integral stabilizer removes the gauge redundancy. Its local anomaly must still cancel.
+
+\section{Chirality, anomalies and the axion counterterm}
+\label{sec:XA8-anomaly}
+
+When a vector gets a Stückelberg mass, which anomaly test changes? Its field strength and the combination $D\rho$ are still gauge invariant. The shift of $\rho$, however, lets a topological coupling vary under the gauge symmetry. This variation can cancel a fermion anomaly. We first compute the relevant fermion traces, then compare the possible counterterm with explicit source data in a separate model.
+
+Let $F_{\rm n}$ be the curvature of a simple gauge factor and $F_A$ that of a $U(1)$. For a left Weyl fermion in $R$ of charge $q$, the degree-six index density in characteristic-class normalization is
+\begin{equation}
+ I_6(R,q)=\bigl[\operatorname{ch}_R(F_{\rm n})\,
+                e^{qF_A/(2\pi)}\,\widehat A(T)\bigr]_6,
+ \qquad \widehat A(T)=1-\frac{p_1(T)}{24}+\cdots .
+ \label{eq:XA8-index}
+\end{equation}
+Here gauge curvatures inside the characteristic classes are Hermitian with the indicated $2\pi$ normalization. In the cubic gauge term the two forms commute in the algebra because the abelian generator is scalar in $R$. Suppressing the common characteristic-class factors, the trace expansion is
+\begin{align}
+ \operatorname{tr}_R(F_{\rm n}+q F_A)^3
+   &=\operatorname{tr}_R F_{\rm n}^3
+      +3q F_A\operatorname{tr}_R F_{\rm n}^2\\
+   &\quad+3q^2F_A^2\operatorname{tr}_R F_{\rm n}
+      +\dim(R)q^3F_A^3 .
+ \label{eq:XA8-weyl-expansion}
+\end{align}
+The term linear in $\operatorname{tr}_R F_{\rm n}$ vanishes. The mixed gauge coefficient contains the factor $3/6=1/2$ from choosing one abelian field in the cubic. The dimension of $R$ occurs in the purely abelian trace and in $\operatorname{tr}_R(F_{\rm n}+qF_A)=\dim(R)qF_A$ for the gravitational term. It is already accounted for by the trace when calculating the nonabelian indices.
+
+Choose a scheme that preserves the simple gauge factor and local Lorentz symmetry for the mixed terms. For an axion with shift $-\Theta_\alpha\lambda$, the classical variation is
+\begin{equation}
+ S_{\rm top}=\int\rho_\alpha X_4^\alpha,\qquad
+ \delta_\lambda S_{\rm top}=-\int \lambda\,\Theta_\alpha X_4^\alpha .
+ \label{eq:XA8-gs}
+\end{equation}
+Here $X_4^\alpha$ is built from invariant curvature polynomials. Descent from $F_A\,\Theta_\alpha X_4^\alpha$ produces the abelian variation with opposite sign when the coefficients match. A pure simple-group cubic term has no $F_A$ factor and must cancel in the chiral trace. Local counterterms can shift the assignment of the consistent anomaly among currents but do not change its polynomial. This analysis does not address global anomalies or large transformations.
+
+To compute the $SU(5)$ indices, take a diagonal traceless generator with eigenvalues $x_i$ and $\sum_i x_i=0$. The weights of the $\mathbf{10}=\wedge^2\mathbf 5$ are $x_i+x_j$ for $i<j$. Let $S_\ell=\sum_i x_i^\ell$. The cross terms of the trace reduce to the same power sums:
+\begin{align}
+ 2\sum_{i<j}x_ix_j&=-S_2,&
+ \sum_{i\ne j}x_i^2x_j&=-S_3,\\
+ \sum_{i<j}(x_i+x_j)^2&=4S_2-S_2=3S_2,&
+ \sum_{i<j}(x_i+x_j)^3&=4S_3-3S_3=S_3 .
+ \label{eq:XA8-su5-traces}
+\end{align}
+The $\bar{\mathbf 5}$ has weights $-x_i$, hence quadratic index $1$ and cubic index $-1$ relative to $\mathbf 5$. In the separate $SU(5)$ source model over $\mathbb P^2\times\mathbb P^1$, the signed left Weyl multiplicities are $\chi(\bar{\mathbf 5})=\chi(\mathbf{10})=162\lambda$, with $\lambda$ the flux parameter in that example. Their pure coefficient in units of the defining cubic trace is $162\lambda(-1+1)=0$. Replacing $\bar{\mathbf 5}$ by $\mathbf 5$ without changing $\chi$ gives $324\lambda$ instead. For instance at $\lambda=1$ one can detect the difference on $(1,1,1,1,-4)$, for which $S_3=-60$. This test uses two representation copies with the stated multiplicities and their full traces, not a new chiral count for the quadric.
+
+For a mixed comparison use the singlet-flux slice $(\lambda,\alpha)=(0,0)$ of a separate $SU(5)\times U(1)$ source model, also over $\mathbb P^2\times\mathbb P^1$. In its divisor order $(H,S)$ the supplied numbers are
+\begin{equation}
+ \begin{gathered}
+ q=5,\qquad \chi(\mathbf 1_5)=-540\beta,\qquad \Theta=(-300\beta,0),\\
+ b_U=(150,70),\qquad b_{\!SU(5)}=(0,1),\qquad a=(-3,-2).
+ \end{gathered}
+ \label{eq:XA8-source-input}
+\end{equation}
+The last three vectors are the abelian, simple gauge and curvature coefficients of the axion couplings. Here $\beta$ is the singlet-flux parameter of this source, not the Shioda model's divisor. This calculation takes $\chi$ and $\Theta$ as separate inputs. For comparing their coefficients use the source's $F_A$, defining gauge trace $\operatorname{tr}_{\rm f}$, and Lorentz vector trace $\operatorname{tr}\mathcal R^2$. In particular, the source gravity coefficient is $\sum\chi\dim(R)q/48$ in this trace. It is not the coefficient of $F_A p_1$ in~\eqref{eq:XA8-index}.
+
+In the order $F_A^3,F_A\operatorname{tr}_{\rm f} F_{\rm n}^2,F_A\operatorname{tr}\mathcal R^2$, the singlet contributes only to the first and third:
+\begin{align}
+ c_{\rm loop}
+   &=\left(\frac{\chi q^3}{6},\,0,\,\frac{\chi q}{48}\right)
+    =\left(-11250\beta,\,0,\,-\frac{225}{4}\beta\right),\\
+ c_{\rm GS}
+   &=\left(\frac{b_U\cdot\Theta}{4},\,
+           \frac{b_{\!SU(5)}\cdot\Theta}{4},\,
+          -\frac{a\cdot\Theta}{16}\right)
+    =\left(-11250\beta,\,0,\,-\frac{225}{4}\beta\right).
+ \label{eq:XA8-source-anomaly}
+\end{align}
+The second line gives the coefficient to be matched by the loop, whose variation is canceled by the classical shift in~\eqref{eq:XA8-gs}. At $\beta=-2$ the signs reverse and the magnitudes double relative to $\beta=1$. A nonzero $\Theta$ in the first divisor direction does not produce a nonabelian counterterm here: $b_{\!SU(5)}$ is supported in the second direction. Figure~\ref{fig:XA8-anomaly} shows that projection and the two nonzero matches. No charged nonabelian spectrum was independently derived by this calculation.
+
+\begin{figure}[htbp]
+ \centering\input{chapter-XIV.8/figures/anomaly.tex}
+ \caption{Coefficients on the singlet slice, shown at $\beta=1$. The first and third columns match the fermion coefficients after contracting the axion couplings with $\Theta$. The simple gauge coefficient tests the orthogonal divisor component and vanishes.}
+ \label{fig:XA8-anomaly}
+\end{figure}
+
+There is a separate numerical comparison in three dimensions, and it does not give the same verdict. In the source's Coulomb chamber, the positively charged singlet has positive zero-mode mass. From the source loop formula its contribution is $\Theta_{55}^{\rm loop}=q^2\chi/2=-6750\beta$; the printed geometric entry is $\Theta_{55}^{\rm geom}=6750\beta$. The source comparison uses $-\Theta^{\rm loop}=\Theta^{\rm geom}/2$. Applying that conversion gives
+\begin{equation}
+ -\Theta_{55}^{\rm loop}=6750\beta,\qquad
+ \frac12\Theta_{55}^{\rm geom}=3375\beta .
+ \label{eq:XA8-cs-mismatch}
+\end{equation}
+Both vanish at $\beta=0$. For nonzero $\beta$ their signs agree and the magnitudes differ by two. Dropping the factor of one half would manufacture an equality in a different normalization; reversing a sign would still leave a factor of two. The coefficient checks in~\eqref{eq:XA8-source-anomaly} establish a limited equality between supplied four-dimensional rows, not a full spectrum and Chern--Simons match. The discrepancy does not determine a corrected chirality.
+
+The mixed gravitational coefficient gives a different circle check, for which keeping only the zero mode would give the wrong result. In a small Wilson-line chamber $0<|rq\zeta|<1$ a tower has signed masses $m_n=n/r+q\zeta$ and KK charge $n$. For $n\ne0$ the sign is the sign of $n$, and the zero mode contributes zero to the mixed level because its KK charge is zero. The source regulator assigns
+\begin{align}
+ \sum_{n\in\mathbb Z}n\,\operatorname{sign}(n+rq\zeta)
+     &=2\zeta_{\rm Riemann}(-1)=-\frac16,\\
+ \Theta_{0A}^{\rm loop}
+     &=\frac{\chi q}{2}\sum_n n\,\operatorname{sign}(n+rq\zeta)
+       =-\frac{\chi q}{12}=225\beta .
+ \label{eq:XA8-kk-level}
+\end{align}
+The origin of this sum is the charge product in the parity-odd three-dimensional term. A pair of nonzero modes with KK charges $n,-n$ and common charge $q$ has opposite mass signs in this chamber. For the abelian self-level the two charge products are both $q^2$ and their signed sum vanishes. For the mixed level the charge products are $nq$ and $-nq$, so the opposite mass signs make the contributions add:
+\begin{equation}
+ q^2\bigl[\operatorname{sign}m_n+\operatorname{sign}m_{-n}\bigr]=0,\qquad
+ nq\,\operatorname{sign}m_n-nq\,\operatorname{sign}m_{-n}=2nq
+ \quad(n>0).
+ \label{eq:XA8-kk-pairs}
+\end{equation}
+This is why a zero-mode comparison such as~\eqref{eq:XA8-cs-mismatch} and the mixed KK sum use different parts of the circle spectrum. The sign of a charged zero mode matters for an ordinary self-level; it cannot affect the mixed level because that mode has no KK charge. This relates the mixed loop level to the trace coefficient by $\Theta_{0A}^{\rm loop}=-4c_{\rm loop,grav}$. The sum is regulated, not an ordinary convergent series. A crossing of a KK mass through zero changes which signs occur, so the chamber matters. The geometric comparison also requires the shifted KK divisor. Here the computation uses the same stated $\chi$ as the four-dimensional trace and is a consistency check, not a second independent determination of the geometry. The KK modes in this calculation encode an anomaly on the circle. The next section considers a different tower, from enlarging a six-dimensional internal base at fixed four-dimensional spacetime.
+
+\section{Growing the bulk at fixed gauge scale}
+\label{sec:XA8-scales}
+
+Can gravity become weak without making the gauge interaction weak as well? Work in fixed microscopic units, use the leading unwarped Einstein reduction, and keep the base and the relevant wrapped cycles large in string units when using this approximation. Denote physical Einstein volumes by $V_E$ and dimensionless Kähler volumes by $\mathcal V$ and $\tau_D$. In a product reduction the four-dimensional Einstein term results from integrating the internal constant graviton profile:
+\begin{equation}
+ \frac{1}{2\kappa_{10}^2}\int_{B\times\mathcal M_4}
+          \sqrt{-g_{10}}\,\mathcal R_4
+       =\frac{M_4^2}{2}\int_{\mathcal M_4}\sqrt{-g_4}\,\mathcal R_4,
+ \qquad M_4^2=\frac{V_E(B)}{\kappa_{10}^2}.
+ \label{eq:XA8-planck}
+\end{equation}
+Warping would change the internal weight in the integral. For the weak D7 comparison with vanishing background gauge-invariant two-form, integrate the eight-dimensional quadratic gauge action on $S$. In the fundamental trace $\operatorname{tr}_{\rm f}(T_aT_b)=\delta_{ab}/2$ it gives
+\begin{equation}
+ \begin{aligned}
+ -\frac{1}{2k_8}\int_{S\times\mathcal M_4}\!\!\sqrt{-g_8}\,
+             \operatorname{tr}_{\rm f} F_{\mu\nu}F^{\mu\nu}
+ &\ \longrightarrow\
+ -\frac{1}{2g_4^2}\int_{\mathcal M_4}\sqrt{-g_4}\,
+             \operatorname{tr}_{\rm f}F_{\mu\nu}F^{\mu\nu},\\
+ g_4^{-2}&=\frac{V_E(S)}{k_8},
+ \end{aligned}
+ \label{eq:XA8-d7}
+\end{equation}
+where $k_8=2(2\pi)^5(\alpha')^2$. The gauge formula is dimensionless since $k_8$ and $V_E(S)$ have units of length to the fourth power. This weak-brane normalization is separate from the dimensionless geometric basis in Section~\ref{sec:XA8-gauge}; both give the same dependence on the wrapped volume in their stated regimes. We will measure dimensionless $J_b$ in units of $\ell_s^2$ with $\ell_s=2\pi\sqrt{\alpha'}$. In particular $V_E(B)=\ell_s^6\mathcal V$ and $V_E(S)=\ell_s^4\tau_S$ in these units.
+
+For the rank-one base of the split quadric the relation between the volumes has no free shape parameter:
+\begin{equation}
+ \mathcal V=\frac{t^3}{6},\qquad
+ \tau_S=t^2,\qquad
+ \frac{\tau_S^{3/4}}{\mathcal V^{1/2}}=\sqrt{6}.
+ \label{eq:XA8-rankone}
+\end{equation}
+At $t=2$ and $t=8$ the volume grows by $64$ and $\tau_S$ by $16$. A divisor of degree one instead gives $\tau=t^2/2$, which has the same growth power. Thus the fixed-unit classical ray to infinite bulk volume cannot keep a positive finite gauge coupling for this sector. A uniformly rescaled reference metric $g(t)=t\,g(1)$ would have $\Delta(t)=t^{-1}\Delta(1)$, so its KK masses scale as $t^{-1/2}$. The ratio of those masses to $M_4$ decreases along this illustrative metric family, but this is a path on which the gauge coefficient also diverges. It does not solve the fixed-coupling problem.
+
+A separate geometry gives two independent volumes. Blow up a point in $\mathbb P^3$, writing $H$ for the pulled-back hyperplane and $E\simeq\mathbb P^2$ for the exceptional divisor. On $E$, $H|_E=0$ and $E|_E=-h$ for its hyperplane $h$. Consequently $\int E^3=\int_E h^2=1$, all mixed cubic intersections vanish, and $\int H^3=1$. Write
+\begin{equation}
+ J_b=aH-bE=(a-b)H+b(H-E),\qquad a>b>0.
+ \label{eq:XA8-cone}
+\end{equation}
+The pulled-back $H$ and the class $H-E$ of projection hyperplanes generate the nef cone. The two elementary curve areas are $b$ on an exceptional line and $a-b$ on the strict transform of a line through the point. The signs in~\eqref{eq:XA8-cone} follow from those areas. Expanding the products gives
+\begin{align}
+ \mathcal V&=\frac{a^3-b^3}{6},&
+ \tau_H&=\frac{a^2}{2},&
+ \tau_E&=\frac{b^2}{2},&
+ \tau_{H-E}&=\frac{a^2-b^2}{2}.
+ \label{eq:XA8-blowup}
+\end{align}
+One can express the same path in terms of the curve areas directly. Put $c=a-b>0$. Then
+\begin{equation}
+ \mathcal V=\frac{c^3+3bc^2+3b^2c}{6},\qquad
+ \tau_{H-E}=\frac{c(c+2b)}2,\qquad
+ \tau_E=\frac{b^2}{2}.
+ \label{eq:XA8-cone-areas}
+\end{equation}
+Increasing $c$ grows both the bulk and the divisor $H-E$. It leaves the volume of the exceptional surface fixed because all its curve areas are controlled by $b$. In particular, choosing $H-E$ rather than $E$ for a would-be local sector would not preserve the gauge scale along this ray. Now $a\to\infty$ at fixed $b$ keeps the exceptional action finite. The ordinary smooth Weierstrass example of Chapter~10 supplies a geometry on this base. It does not place a gauge stack on $E$. If a separate construction supported such a sector, its leading volume scale would be controlled by $\tau_E$; no flux or matter sector from the earlier compact examples has been moved here.
+
+For an E3 on $E$ the real classical action is $2\pi\tau_E$ in these Einstein units. Indeed its Einstein tension is $(2\pi)^{-3}(\alpha')^{-2}=2\pi/\ell_s^4$; multiplying by $\ell_s^4\tau_E$ gives this result without a further dilaton factor. Whether this instanton contributes to a superpotential is a separate zero-mode and coupling question of Chapter~10. At $(a,b)=(7,3)$ and $(14,3)$ the bulk volumes are $158/3$ and $2717/6$, while the exceptional action is $9\pi$ at both points. On a uniform ray, compare $(7,3)$ with $(14,6)$: the action becomes $36\pi$. Figure~\ref{fig:XA8-cone} shows the two trajectories and their position relative to the cone wall.
+
+\begin{figure}[htbp]
+ \centering\input{chapter-XIV.8/figures/cone.tex}
+ \caption{Kähler coordinates of the point blowup. The shaded region is $0<b<a$. The horizontal ray keeps the exceptional line area $b$ fixed. The oblique ray holds $b/a=3/7$ fixed and grows the exceptional action along with the bulk volume.}
+ \label{fig:XA8-cone}
+\end{figure}
+
+The growth of $M_4$ tests the coupling of the four-dimensional graviton zero mode. It does not bound the masses or summed couplings of the other modes. If the bulk radii grow like $\sqrt a$ and the exceptional shape is controlled at fixed $b$, dimensional estimates give
+\begin{equation}
+ m_{{\rm KK,bulk}}\ \sim\ \ell_s^{-1}a^{-1/2},
+ \qquad m_{{\rm KK},E}\ \sim\ \ell_s^{-1}b^{-1/2}.
+ \label{eq:XA8-bulk-estimate}
+\end{equation}
+These estimates require a metric hypothesis. A volume alone is not a spectral estimate. At finite $a$ a global zero-mode action is restricted to energies below the lightest omitted tower. Such a bound cannot simply be continued to a fixed positive probe energy if the bound itself tends to zero.
+
+A flat torus comparison explains why even a small coupling to each mode does not settle the limit. For a six-torus with periods $2\pi R_{\rm b}$, normalized waves have $|\psi_{\bf n}(y)|^2=(2\pi R_{\rm b})^{-6}$ at a fixed point. A momentum cutoff $\Lambda$ keeps lattice points with $|{\bf n}|<\Lambda R_{\rm b}$. Thus at large $R_{\rm b}$,
+\begin{equation}
+ N(\Lambda)\sim\frac{\pi^3}{6}(\Lambda R_{\rm b})^6,
+ \qquad
+ \sum_{|{\bf n}|<\Lambda R_{\rm b}}|\psi_{\bf n}(y)|^2
+       \sim\frac{\pi^3}{6(2\pi)^6}\Lambda^6 .
+ \label{eq:XA8-torus}
+\end{equation}
+For example the weight in a fixed shell $\Lambda_1<|{\bf n}|/R_{\rm b}<\Lambda_2$ approaches $\pi^3(\Lambda_2^6-\Lambda_1^6)/(6(2\pi)^6)$. A field confined to a small region can see this weight if it couples locally to the bulk wave; the calculation would change if the coupling imposed a selection rule or a momentum suppression. The remaining weight may be small at low energy in microscopic units, but its limit is not suppressed by $R_{\rm b}$ alone. The torus is an explicit comparison metric and not the point blowup's spectrum. A four-dimensional isolation claim requires control of couplings to any light continuum or a different limit that gives a suitable energy window. Before that step one also needs to know which local fields actually have finite kinetic norms.
+
+\section{Which fields remain dynamical in a local limit?}
+\label{sec:XA8-norm}
+
+A period can remain nonzero when a region becomes noncompact. Does the corresponding field still have a finite kinetic term? A period fixes the normalization against cycles, while a kinetic term integrates a norm over the entire space. We first compute the compact norms in the point blowup. We then solve for period-normalized harmonic forms in an explicit auxiliary local metric. This second calculation is needed because the compact norm alone supplies no local representative.
+
+Let $\omega_H,\omega_E$ be harmonic $(1,1)$ forms representing $H,E$ on the compact Kähler threefold. Define
+\begin{equation}
+ A_{ij}=\int_B J_b\omega_i\omega_j,\qquad
+ p_i=\int_B J_b^2\omega_i,\qquad
+ N_{2,ij}=\int_B\omega_i\wedge *\omega_j ,
+ \label{eq:XA8-gram-data}
+\end{equation}
+where $i,j=H,E$. Lefschetz contraction commutes with the Kähler Laplacian, so the trace part of a harmonic $(1,1)$ form is a constant multiple of $J_b$. Subtract it to get a primitive harmonic form:
+\begin{equation}
+ \omega_i=\omega_i^{\rm prim}+\frac{p_i}{6\mathcal V}J_b,\qquad
+ *\omega_i^{\rm prim}=-J_b\wedge\omega_i^{\rm prim},
+ \qquad *J_b=\frac12 J_b^2 .
+ \label{eq:XA8-hodge-star}
+\end{equation}
+These star identities follow in a unitary coframe by taking the complement of each two-plane area form. The primitive trace condition is that the three coefficients sum to zero. For example, the star of a difference of two area forms equals minus the wedge of that difference with the sum of the three area forms. It follows that $*\omega_i=-J_b\omega_i+(p_i/4\mathcal V)J_b^2$ and
+\begin{equation}
+ N_2=-A+\frac{pp^{\mathsf T}}{4\mathcal V},\qquad
+ A=\operatorname{diag}(a,-b),\quad p=(a^2,b^2)^{\mathsf T}.
+ \label{eq:XA8-gram-two}
+\end{equation}
+The entries of $A$ and $p$ are fixed by the same cubic intersection as in~\eqref{eq:XA8-blowup}. As a check on the sign of the primitive term, the $EE$ entry is $b+b^4/(4\mathcal V)>0$. The determinant is $-ab+(a^3-b^3)ab/(4\mathcal V)=ab/2$, so the matrix is positive throughout the cone.
+
+A fixed-period $C_4$ axion is described by a four-form rather than the two-form for a divisor class. Let $\eta^j$ be the harmonic basis specified by $\int_B\omega_i\wedge\eta^j=\delta_i^{\,j}$. Poincaré duality identifies these pairings with the integrals over the corresponding divisors. To obtain the basis from~\eqref{eq:XA8-gram-two} we set $\eta^j=\sum_k*\omega_k(N_2^{-1})_{kj}$. The star is an isometry and its square on these forms is one, so the four-form Gram is $N_4=N_2^{-1}$. Explicitly the rank-one update has denominator $4\mathcal V+p^{\mathsf T}(-A)^{-1}p=-2\mathcal V$. Hence
+\begin{equation}
+ N_4=\begin{pmatrix}-1/a&0\\0&1/b\end{pmatrix}
+       +\frac{1}{2\mathcal V}
+         \begin{pmatrix}a\\-b\end{pmatrix}
+         \begin{pmatrix}a&-b\end{pmatrix}.
+ \label{eq:XA8-gram-four}
+\end{equation}
+The off-diagonal entry matters before taking the limit. A diagonal inverse taken entry by entry would miss that mixing.
+
+The same four-form metric can be read from the leading $K=-2\log\mathcal V$ in chiral variables. With $\tau_H=a^2/2$, $\tau_E=b^2/2$,
+\begin{equation}
+ \partial_\tau\mathcal V=\frac12(a,-b),\qquad
+ \partial_\tau^2\mathcal V=\frac12\operatorname{diag}(1/a,-1/b),
+ \qquad
+ 4\mathcal V K_{T\bar T}=\mathcal V\,\partial_\tau^2K=N_4 .
+ \label{eq:XA8-physical-norm}
+\end{equation}
+Restoring the factor of $\mathcal V$ is necessary because the dimensionless Kähler metric multiplies $M_4^2$ in the compact action. A four-form of unit period in fixed microscopic units should be tested with that physical coefficient. At fixed $b$ the compact limits are
+\begin{align}
+ N_{2,HH}&\sim a/2,& N_{2,EE}&\longrightarrow b,\\
+ N_{4,HH}&\sim 2/a,& N_{4,EE}&\longrightarrow 1/b,&
+ N_{4,HE}&\longrightarrow 0 .
+ \label{eq:XA8-gram-limit}
+\end{align}
+For example, at $(a,b)=(7,3)$ the compact exceptional two-form has squared norm $3+243/632$, whereas the four-form of unit exceptional period has squared norm $1/3+27/316$. The two-form answer would overestimate the axion coefficient even though both quantities are finite at that point. At $b=3$ the exceptional axion norm tends to $1/3$. The compact scalar variation of $b$ has $d\tau_E=b\,db$ at fixed $a$, so its norm coefficient in this comparison is $b^2 N_{4,EE}\to b$. These statements refer to fixed-period kinetic coefficients and the compact leading moduli metric. They do not prove a normalizable solution of the linearized equations on a physical noncompact background. The $H$-axion norm tends to zero in this normalization; that is a degenerating compact coefficient, not a construction of a local field or a proof that it is a frozen source.
+
+To find a local harmonic representative, restrict to the blowup of the affine patch about the point. This is the total space of $\mathcal O_{\mathbb P^2}(-1)$ with exceptional zero section $E$. The pullback $H$ is cohomologically trivial there. With $s=\sum_{i=1}^3|z_i|^2$ on the complement of $E$, use the explicit auxiliary Kähler form
+\begin{equation}
+ J_{\rm loc}=dd^c\phi(s),\qquad
+ dd^c=\frac{i}{2\pi}\partial\bar\partial,\qquad
+ \phi=s+b\log s .
+ \label{eq:XA8-local-metric}
+\end{equation}
+In a blowup chart write $z=(w,wu,wv)$, so $s=|w|^2(1+|u|^2+|v|^2)$. Removing $\log|w|^2$ off the zero section leaves the smooth potential
+\begin{equation}
+ |w|^2(1+|u|^2+|v|^2)+b\log(1+|u|^2+|v|^2).
+ \label{eq:XA8-blowup-chart}
+\end{equation}
+At $w=0$ the first term supplies a positive normal direction and the second restricts to $b$ times the Fubini--Study form with unit period on a line. On the complement the radial and two tangential coefficients are $\phi'+s\phi''$ and $\phi'$, both positive. They tend to one at infinity, so a path escaping to infinity has infinite length, and the extended metric is complete. It is a Kähler metric chosen for calculation. In particular, its determinant relative to the flat metric away from $E$ is $(1+b/s)^2$, so it is not a Ricci-flat solution there. We have not imposed a seven-brane profile, flux, or warping.
+
+Seek a two-form $\omega=dd^cu(s)$ with unit exceptional line period. For any radial potential, its tangential eigenvalue in the flat coordinates is $u'$ and its radial eigenvalue is $(su')'$. Let $f=s\phi'=s+b$, $y=su'$. Dividing the eigenvalues by those of $J_{\rm loc}$ gives $y/f$ twice and $y'/f'$ once. A primitive form has zero sum of these eigenvalues. Thus the equation and boundary condition are
+\begin{equation}
+ 2\frac y f+\frac{y'}{f'}=0
+ \quad\Longleftrightarrow\quad (f^2y)'=0,\qquad
+ y(0)=1 .
+ \label{eq:XA8-local-ode}
+\end{equation}
+The last condition fixes the coefficient of $\log s$ to one at $E$. The solution is
+\begin{equation}
+ y=\frac{b^2}{(s+b)^2},\qquad
+ u(s)=\log\frac{s}{s+b}+\frac{b}{s+b}
+       \quad\text{up to a constant}.
+ \label{eq:XA8-local-form}
+\end{equation}
+The $\log s$ term extends as in~\eqref{eq:XA8-blowup-chart}, and the other terms are smooth. Then $\int_{\mathbb P^1}\omega=1$. The form is closed; its star is $-J_{\rm loc}\wedge\omega$, also closed. It is therefore co-closed and harmonic. This construction imposes a differential equation in addition to the topological period.
+
+To check its norm, the flat volume shell after angular integration in these units is $s^2ds/2$, obtained from the ball volume $s^3/6$. The relative determinant multiplies it by $(f/s)^2 f'$, giving the shell $f^2f' ds/2$ in the auxiliary metric. Put $q(s)=b^2/(s+b)^3$. The three eigenvalues of $\omega$ relative to $J_{\rm loc}$ are $(q,q,-2q)$, and their squares sum to $6q^2$. Consequently
+\begin{equation}
+ \|\omega\|^2=\int_0^\infty 6q(s)^2\frac{f^2f'}{2}\,ds
+             =\int_0^\infty\frac{3b^4}{(s+b)^4}\,ds=b.
+ \label{eq:XA8-local-integral}
+\end{equation}
+The period-dual harmonic form is $\eta=-*\omega/b$, since $*\omega|_E=-b h^2$. It has $\int_E\eta=1$ and $\|\eta\|^2=1/b$. The positive line period of $\omega$ corresponds to the restriction of $-E$, since $E|_E=-h$. Its squared norm can be compared with that of the compact $\omega_E$, but to compare periods one must reverse the latter's sign.
+
+One can check the size of the region contributing to~\eqref{eq:XA8-local-integral} without estimating a tail from a pointwise value. The norm inside a radius given by $s=S_0$ is
+\begin{equation}
+ \|\omega\|^2_{s<S_0}
+ = b\left[1-\left(\frac{b}{S_0+b}\right)^3\right].
+ \label{eq:XA8-radial-accumulation}
+\end{equation}
+Already at $S_0=b$ this contains $7/8$ of the squared norm. Here the finite normalization results from the radial equation and the volume density together. This estimate on a specified metric is different from a claim that fluctuations on a compact sequence have uniformly small tails.
+
+The same line period also occurs for the smooth closed form obtained from $y=1$. Its relative eigenvalues are $(1/f,1/f,0)$. The squared norm after multiplying by the shell is then $f'=1$, so its integral diverges. Figure~\ref{fig:XA8-shell} contrasts the two integrands. The harmonic form solves the primitive equation and decays in orthonormal components as $r^{-6}$, where $r=\sqrt{s}$. The other form's pointwise norm decays as $r^{-2}$, which is insufficient. Matching the compact limits $b$ and $1/b$ is a comparison of norms in two specified calculations. It does not establish convergence of the compact metric, uniform isolation of a KK spectrum, or completeness of a space of normalizable modes.
+
+\begin{figure}[htbp]
+ \centering\input{chapter-XIV.8/figures/shell.tex}
+ \caption{Radial densities for squared two-form norms in the auxiliary metric at $b=3$, after angular integration. Both profiles have line period one. The constant density for $y=1$ gives infinite norm, while the integral of the primitive profile is $3$.}
+ \label{fig:XA8-shell}
+\end{figure}
+
+A useful preliminary tail test is available on a six-dimensional conical end with bounded positive kinetic weight. A scalar of comparable magnitude $r^{-\delta}$ has tail norm proportional to $\int^\infty r^{5-2\delta}dr$. For a tangential $p$-form with coefficient size $r^{-\delta}$ in a fixed angular basis, each leg brings an additional inverse radius in the orthonormal norm. Thus
+\begin{equation}
+ \int^\infty r^{5-2(p+\delta)}dr<\infty
+         \quad\Longleftrightarrow\quad p+\delta>3 .
+ \label{eq:XA8-tail-test}
+\end{equation}
+Equality gives a logarithm, and a constant scalar fails. Radial legs, a nontrivial weight, or a different asymptotic metric require the actual orthonormal norm. A convergent tail still has to be extended regularly through the core and satisfy the relevant fluctuation equation. In an actual F-theory limit the weights and the fluctuation operators can be different for different fields. A compact charge matrix determines a mass kernel only while its kinetic system is positive and regular. In a singular limit one must identify the surviving normalizable fields and their couplings before applying the kernel argument or claiming an isolated four-dimensional theory.
+
+\clearpage
+\section{Exercises}
+\label{sec:XA8-exercises}
+
+\begin{enumerate}
+\item \textbf{Test the period connection.}\label{ex:XA8-period}
+In~\eqref{eq:XA8-kummer-isotropy} take $d=12$, use $G_-$, and set $z=\bar z=1/3$. Find the compensator $c$, the coefficient of $z^2$ in $\Omega_1(z)^2$, $W(0)$, $D_zW(0)$, $K_{z\bar z}(0)$, $W''(0)$, and the ordinary and covariant derivatives at $z=1/3$. Explain which supersymmetry test the common flux square misses.
+\item \textbf{Change the Shioda height.}\label{ex:XA8-height}
+Use $\beta=6H$, $t=6$, $m=-3$ and zero charged expectation values in the factorized flux trial. Find the coefficient of $H$ in $b_\sigma$, the raw pairing, $D_\sigma$ and $V_D$. Explain why the trial is not a constructed quantized primitive vacuum.
+\item \textbf{Change the kinetic and Higgs directions.}\label{ex:XA8-kernel}
+Keep $k$ and $G_{\rm ax}$ of~\eqref{eq:XA8-toy-input}; take $Z=\operatorname{diag}(4,9)$ and a Higgs field of charge $(1,-1)$ and $|v_\phi|^2=3$. Give the canonical matrix before and after the Higgs contribution and both nullities. In the separate charge-two stabilizer exercise take the integer axion charge to be $k=5$ and give the order. Explain why the latter cannot be read off the canonical mass matrix.
+\item \textbf{Change the anomaly data.}\label{ex:XA8-anomaly}
+At $\beta=3$ in the singlet slice, compute the three fermion and the three Green--Schwarz coefficients of~\eqref{eq:XA8-source-anomaly}, in the stated order and trace frame. In the \emph{separate} pure $SU(5)$ example take $\lambda=2$ and replace $\bar{\mathbf 5}$ by $\mathbf 5$. Give the cubic coefficient relative to the defining trace and say whether it vanishes. Explain why matching the mixed rows alone cannot address this failure.
+\item \textbf{Choose a ray and a period.}\label{ex:XA8-volumes}
+For $(a,b)=(11,4)$ give the cone verdict, $\mathcal V,\tau_H,\tau_E,\tau_{H-E}$ and the classical E3 action on $E$ divided by $\pi$. Compute the compact $EE$ two- and four-form squared norms separately. As $a\to\infty$ at this $b$, give both limiting norms and identify which divisor retains a positive finite fixed-period axion norm, $H$ or $E$.
+\item \textbf{Change the angular degree and decay.}\label{ex:XA8-tail}
+On the six-dimensional cone take a tangential $p=2$ form with angular coefficients comparable to $r^{-1}$ at infinity. Give the exponent of $r$ in the radial squared norm and classify convergence. Repeat with decay $r^{-3/2}$. Explain what else must be checked for a dynamical mode.
+\item \textbf{Write a cutoff argument.}\label{ex:XA8-written}
+Suppose the fixed-$b$ ray admits a sequence of bulk modes with masses tending to zero. Explain which conclusions the leading volume and period calculations still permit. Specify what would have to be shown about normalizable fields, their couplings to the tower, and a physical boundary condition to obtain an isolated four-dimensional theory.
+\end{enumerate}
+
+Submit the bounded parts using \path{benchmark/PROTOCOL.md}.
+The written explanations are assessed by a reader.
+
+\section*{Status and sources}
+\label{sec:XA8-status}
+
+\noindent\textcolor{RoyalBlue}{\textbf{\S1. Fields and partial Legendre transform.}}
+The ordinary M/F field correspondence is \ec{GEO-E}; the leading reduction is \ec{SUGRA}; the rank-one Hessian and no-scale identity are \ec{MATH}. See \textcite{Grimm:2010ks}, arXiv:1008.4133v2, eqs.~(2.17)--(2.35), (3.24)--(3.38), (4.16)--(4.17) and Appendix~B. The circle interpretation is the Chapter~1 dictionary, with the ordinary adiabatic hypothesis. The field map is restricted to the displayed multiplets. The Legendre calculation does not give exact corrected chiral coordinates.
+
+\medskip\noindent\textcolor{RoyalBlue}{\textbf{\S2. Flux and Hodge type.}}
+The period reduction, leading $F$ conditions and the restricted twisted-brane description are \ec{SUGRA}. See \textcite{Grimm:2010ks}, eqs.~(2.10)--(2.13), (2.39)--(2.47), (5.3)--(5.7) and (5.19)--(5.20), and the flux pairing of \textcite{Gukov:1999ya}, hep-th/9906070v2, \S2 and Appendix~I. The Kummer chart and equal-charge comparison are \ec{MATH}; the fixed-frame off-origin and transformed-frame tests discriminate the connection. The separate algebraic product example transfers the Chapter~3 result; its primitivity pairing is not computed in the Kummer chart. No elliptic-family completion or stabilization follows.
+
+\medskip\noindent\textcolor{RoyalBlue}{\textbf{\S3. Kinetic and moment-map blocks.}}
+The leading Cartan, Shioda and $D$ coefficients are \ec{SUGRA}: \textcite{Grimm:2010ks}, eqs.~(3.18)--(3.20), (3.31)--(3.37), (5.12)--(5.16), and \textcite{Cvetic:2012xn}, arXiv:1210.6034v2, \S\S3.1 and 3.3. The split quadric intersections use Chapter~2; the abelian section intersections use Chapter~6. The formal charge arithmetic and the resolved interior obstruction are \ec{MATH}. The latter uses the same strict Cartan basis and $G_*$ as Chapter~3; the former uses the separate Chapter~7 formal charge input. Warping and threshold corrections to leading gauge couplings are outside this calculation; see \textcite{Grimm:2012rg}.
+
+\medskip\noindent\textcolor{RoyalBlue}{\textbf{\S4. Gauging and rank.}}
+The mixed term and its dualization are \ec{SUGRA}; see \textcite{Grimm:2010ks}, eqs.~(5.12)--(5.15), and \textcite{Cvetic:2012xn}, eqs.~(44)--(51). The canonical kernel, rigid solutions and integral stabilizer are \ec{MATH}. The stabilizer assumes independently given primitive periods. Chapter~7 uses a different connected kernel; the comparison with Chapter~10 translates the axion orientation. The off-vacuum mass coefficient does not specify a pole mass.
+
+\medskip\noindent\textcolor{RoyalBlue}{\textbf{\S5. Anomaly and KK comparisons.}}
+The pure $SU(5)$ trace test and the singlet comparison are \ec{ANOM}, with one separate pure test and two matched nonzero local coefficients plus one mixed zero. See \textcite{Cvetic:2012xn}, eqs.~(13)--(16), (116)--(119), (127), (133)--(138), and Appendix~A. The barred-five signs in the generic printed cubic row (136) are not used to set the cubic trace; the relevant multiplicities vanish on the singlet slice. The singlet Chern--Simons arithmetic uses eq.~(64) and finds a factor of two, not an inferred spectrum. The regulated KK result is \ec{SUGRA}, using eqs.~(64), (74)--(84), within the small-holonomy chamber. No independent derivation of all the chiralities, full Chern--Simons matching, or global anomaly test is claimed.
+
+\medskip\noindent\textcolor{RoyalBlue}{\textbf{\S6. Fixed units and the bulk.}}
+The Einstein and quadratic weak-brane reduction is \ec{SUGRA}; see \textcite{Cordova:2009jy}, arXiv:0910.2955v2, eqs.~(1)--(3), and the weak trace and tension normalization of Volume~XV, Chapter~2. The two cone calculations are \ec{MATH}; the smooth blowup geometry and E3 units use Chapter~10, separate from the split quadric or Shioda examples. Isolation at fixed probe energy is \ec{DEC}; holding the exceptional action finite supplies a volume condition only.
+
+\medskip\noindent\textcolor{RoyalBlue}{\textbf{\S7. Norms and the auxiliary metric.}}
+The compact Gram computation, local radial solution and conical tail criterion are \ec{MATH}. The Gram computation uses the stated Kähler star identities and the intersection ring of the point blowup. The radial computation proves existence of the two specified harmonic forms on the stated complete auxiliary metric. The compact comparison assumes the leading unwarped kinetic weight. A physical local mode spectrum or convergence of the compact background is outside these claims.
+
+\printbibliography[heading=subbibliography]

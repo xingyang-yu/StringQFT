@@ -1,0 +1,50 @@
+\begin{tikzpicture}[>=Latex,font=\footnotesize]
+ \begin{scope}[xshift=0cm]
+  \node at (0,1.9) {finite coupling: one compact face};
+  \draw[->,gray] (-2.0,-1.65)--(-1.2,-1.65) node[right] {$x^6$};
+  \draw[->,gray] (-2.0,-1.65)--(-2.0,-.9) node[above] {$x^5$};
+  \draw[thick] (-.8,.75)--(.4,.75)--(.8,.35)--(.8,-.7)--(-.4,-.7)--(-.8,-.3)--cycle;
+  \draw[thick] (-1.45,1.4)--(-.8,.75) (.4,.75)--(.4,1.4)
+    (.8,.35)--(1.45,.35) (.8,-.7)--(1.45,-1.35)
+    (-.4,-.7)--(-.4,-1.4) (-1.45,-.3)--(-.8,-.3);
+  \foreach \x/\y in {-1.45/1.4,.4/1.4,1.45/.35,1.45/-1.35,-.4/-1.4,-1.45/-.3}
+    \draw[fill=white] (\x,\y) circle (2pt);
+  \node at (0,-2.05) {$g_5^{-2},m_i,a\ne0$};
+ \end{scope}
+ \draw[->,gray] (2.25,0)--(3.6,0) node[midway,above,align=center] {collapse};
+ \begin{scope}[xshift=5.75cm]
+  \node at (0,1.9) {infinite-coupling origin};
+  \draw[thick] (-1.45,0)--(1.45,0) (0,-1.4)--(0,1.4)
+    (-1.4,1.4)--(1.4,-1.4);
+  \foreach \x/\y in {-1.45/0,1.45/0,0/-1.4,0/1.4,-1.4/1.4,1.4/-1.4}
+    \draw[fill=white] (\x,\y) circle (2pt);
+  \node at (0,-2.05) {$g_5^{-2},m_i,a\to0$};
+ \end{scope}
+ \node[align=center] at (2.88,-2.48) {The six external ends keep their charges: D5 $(1,0)$, NS5 $(0,1)$, diagonal $(1,-1)$.};
+ \begin{scope}[yshift=-5.1cm]
+  \node at (.7,1.85) {three movable subwebs};
+  \draw[black,very thick] (-1.45,0)--(1.45,0);
+  \draw[blue,very thick] (0,-1.4)--(0,1.4);
+  \draw[red,very thick] (-1.4,1.4)--(1.4,-1.4);
+  \foreach \x/\y in {-1.45/0,1.45/0,0/-1.4,0/1.4,-1.4/1.4,1.4/-1.4}
+    \draw[fill=white] (\x,\y) circle (2pt);
+  \draw[->,gray] (1.75,0)--(2.3,0);
+  \draw[thick] (2.75,-.55)--(3.75,-.55)--(3.25,.55)--cycle;
+  \foreach \x/\y in {2.75/-.55,3.75/-.55,3.25/.55}
+    \node[draw,circle,fill=white,inner sep=1.2pt] at (\x,\y) {$1$};
+  \node at (1.1,-1.87) {triangle: $\dim_{\mathbb H}=2$};
+ \end{scope}
+ \begin{scope}[xshift=6.75cm,yshift=-5.1cm]
+  \node at (.55,1.85) {two movable subwebs};
+  \draw[blue,very thick] (-1.45,0)--(0,0)--(0,1.4) (0,0)--(1.4,-1.4);
+  \draw[red,very thick] (1.45,0)--(0,0)--(0,-1.4) (0,0)--(-1.4,1.4);
+  \foreach \x/\y in {-1.45/0,1.45/0,0/-1.4,0/1.4,-1.4/1.4,1.4/-1.4}
+    \draw[fill=white] (\x,\y) circle (2pt);
+  \draw[->,gray] (1.75,0)--(2.3,0);
+  \draw[thick] (2.7,0) to[bend left=22] (3.8,0)
+    (2.7,0) to[bend right=22] (3.8,0);
+  \foreach \x in {2.7,3.8}
+    \node[draw,circle,fill=white,inner sep=1.2pt] at (\x,0) {$1$};
+  \node at (1.05,-1.87) {double edge: $\dim_{\mathbb H}=1$};
+ \end{scope}
+\end{tikzpicture}

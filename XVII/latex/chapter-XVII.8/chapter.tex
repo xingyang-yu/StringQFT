@@ -1,0 +1,550 @@
+\chapter{Colored gluing, anomalies and mass deformations}
+\label{ch:XIB8}
+
+A tube joining two class-S trinions gauges a common flavor symmetry. With eight supercharges, its vector multiplet includes an adjoint chiral field. With four supercharges, that adjoint is present only for one of the two possible color assignments. The colors record how the same $\mathcal N=2$ block sits inside the preserved $\mathcal N=1$ algebra. They therefore change both the coupling and the flavor current that can mix with the R-current.
+
+We will construct a closed genus-two example from two $T_3$ sectors, gauge all three pairs of full punctures, and compute its anomalies in two ways. The first sums the block and gauge contributions. The second integrates the six-dimensional anomaly polynomial over the curve. Keeping both methods explicit makes finite-rank terms and mixed flavor anomalies visible. An adjoint mass deformation then supplies a concrete holomorphic relation to the familiar eight-supercharge graph. Its self-interaction terms will determine a tuning condition on the masses.
+
+The reader needs the $T_N$ building block and full-puncture level from XVI.6, anomaly traces and $a$-maximization from XVI.7 and Volume I, and the normal-bundle twist of XVII.7. We recall the conventions at each use. The parent is the interacting $A_{N-1}$ six-dimensional $(2,0)$ theory, with integer $N\geq2$. The curve $C$ is smooth, closed and of genus $g>1$. Its normal lines $L_1,L_2$ obey $L_1\otimes L_2\simeq K_C$, with degrees $p,q\geq0$ and $p+q=2g-2$. The colored-trinion construction and its infrared interpretation are physical inputs. Our calculations determine its anomaly data and the stated holomorphic mass elimination. Identifying a trial maximum with a superconformal current also requires an actual unitary fixed point and the complete set of currents that can mix.
+
+\section{Colored blocks and their couplings}
+\label{sec:XIB8-colors}
+
+Why should a color change remove an adjoint? Start with a single $T_N$ sector. Use its abelian R-current $r$ and Cartan $I_3$, normalized to $\pm\tfrac12$ on a doublet. A color is a sign $\sigma=\pm1$. The two currents used in gluing are
+\begin{equation}
+ R_0=\frac r2+I_3,\qquad F=\sigma\left(\frac r2-I_3\right),\qquad R(\epsilon)=R_0+\epsilon F.
+ \label{eq:XIB8-current}
+\end{equation}
+Thus a color does not change the isolated block. It changes the sign with which that block contributes to the common flavor symmetry of the glued theory. In terms of the original currents,
+\begin{equation}
+ R(\epsilon)\big|_{T_N^\sigma}
+ =\frac{1+\sigma\epsilon}{2}r+(1-\sigma\epsilon)I_3.
+ \label{eq:XIB8-mixing}
+\end{equation}
+This formula fixes a potential normalization ambiguity. If $J=r-2I_3$ denotes the block current used by Gadde--Maruyoshi--Tachikawa--Yan, their colored flavor generator is $\sum_i\sigma_iJ_i=2F$ in our convention. Their mixing parameter must therefore be divided by two when attached to that generator to describe the same $R(\epsilon)$.
+
+The operators needed below are the moment maps $\mu_e$, one for each full leg $e$, the Higgs-branch tensors $Q^{(1)},Q^{(N-1)}$, and Coulomb operators $u_k$. Their scalar charges follow from their $\mathcal N=2$ multiplets:
+\begin{equation}
+\begin{array}{c|cc|cc}
+ \text{operator}&r&I_3&R_0&F\\\hline
+ \mu_e&0&1&1&-\sigma\\
+ Q^{(1)},Q^{(N-1)}&0&(N-1)/2&(N-1)/2&-\sigma(N-1)/2\\
+ u_k&2k&0&k&\sigma k
+\end{array}
+\label{eq:XIB8-operators}
+\end{equation}
+Here the indicated $Q$ and moment maps are the highest-weight chiral operators for the chosen $\mathcal N=1$ subalgebra. For $T_3$, the two $Q$ tensors have $R_0=1$, while $u_3$ has $R_0=3$. These assignments describe operators of a non-Lagrangian block; they do not turn $T_3$ into elementary chiral matter.
+
+Now gauge a common full-leg $SU(N)$ of blocks $i,j$. An $\mathcal N=1$ vector has a gaugino of charges $(R_0,F)=(1,0)$. If the colors agree, $\sigma_i=\sigma_j=\sigma$, add an adjoint chiral scalar $\phi$ with charges $(1,\sigma)$. The coupling is
+\begin{equation}
+ W_{\mathrm{same}}=\operatorname{Tr}\phi(\mu_i-\mu_j),\qquad
+ (R_0,F)(\phi)=(1,\sigma).
+ \label{eq:XIB8-same}
+\end{equation}
+The relative minus sign fixes a leg convention that we retain in the mass calculation. Each term has
+\begin{equation}
+ R(\phi\mu_i)=(1+\sigma\epsilon)+(1-\sigma\epsilon)=2,
+ \qquad F(\phi\mu_i)=\sigma-\sigma=0.
+ \label{eq:XIB8-samecharge}
+\end{equation}
+The vector and adjoint together have the field content of an $\mathcal N=2$ vector, although a larger graph need only preserve four supercharges.
+
+For opposite colors, take $\sigma_i=+1$, $\sigma_j=-1$. The gauge edge contains only the $\mathcal N=1$ vector, and the allowed cross interaction is
+\begin{equation}
+ W_{\mathrm{opp}}=\lambda\operatorname{Tr}(\mu_i\mu_j),\qquad
+ R(W_{\mathrm{opp}})=(1-\epsilon)+(1+\epsilon)=2,
+ \qquad F(W_{\mathrm{opp}})=0.
+ \label{eq:XIB8-opp}
+\end{equation}
+The moment maps are adjoints of the gauged group, so their product can be traced without introducing an extra adjoint field. Figure~\ref{fig:XIB8-glue} summarizes the two constructions after their charges have been fixed.
+
+\begin{figure}[htbp]
+\centering\input{chapter-XVII.8/figures/gluing.tex}
+\caption{Two ways to gauge a pair of full $SU(N)$ legs. A circle denotes a $T_N$ block with the indicated color. The same-color edge includes a vector and adjoint $\phi$; opposite colors require only a vector. The displayed scalar charges explain why the linear adjoint coupling and the moment-map cross coupling both preserve $R_0$ and $F$.}
+\label{fig:XIB8-glue}
+\end{figure}
+
+There is a dimensional issue hidden by the common R-charge. At a decoupled $\mathcal N=2$ block, $\mu$ has scaling dimension two. The two candidate interactions consequently have ultraviolet dimensions
+\begin{equation}
+ \Delta_{\rm UV}(\phi\mu)=1+2=3,\qquad
+ \Delta_{\rm UV}(\mu_i\mu_j)=2+2=4,\qquad [\lambda]_{\rm UV}=-1.
+ \label{eq:XIB8-uvdim}
+\end{equation}
+The opposite-color interaction is irrelevant at that decoupled point. Its proposed marginal role belongs to an interacting infrared theory. If the product survives as a chiral primary at a superconformal point, $\Delta=3R/2$ makes $R=2$ the appropriate dimension-three condition. This is a conditional statement about that operator and fixed point. A charge assignment alone establishes neither their existence nor exact marginality: beta functions and possible recombination still matter.
+
+The color assignment must be consistent across the whole graph. At a vertex all three moment maps inherit the same sign in $F$. One cannot flip the sign of a single moment map to repair one edge without also changing the block's current. The local edge rules then assemble a single conserved candidate flavor current. For a general closed graph, its two defining restrictions are
+\begin{equation}
+ F(W_e)=0\quad\hbox{for every interaction},\qquad
+ \operatorname{Tr}FG_e^2=0\quad\hbox{for every gauge factor}.
+\end{equation}
+The first is a classical charge test; the second checks the quantum gauge anomaly that could destroy that current. We derive the second test in the next section. Distinguishing them is useful: an interaction with the correct charge cannot cancel an anomalous fermion measure, and a nonanomalous current can still be explicitly broken by an added coupling.
+
+There is also a simple test of the normalization by changing the sign of both colors. The house flavor current changes sign while $R_0$ does not. Thus
+\begin{equation}
+ (\sigma_i,\epsilon)\longmapsto(-\sigma_i,-\epsilon)
+ \quad\Longrightarrow\quad R(\epsilon)\big|_{T_N^{\sigma_i}}
+ \text{ is unchanged}.
+\end{equation}
+A formula that changes a physical R-charge under this simultaneous relabeling has used an inconsistent flavor normalization. A sign change of only one vertex is physically different: the edge type and its adjoint content change. This is precisely the operation distinguishing the two panels of Figure~\ref{fig:XIB8-glue}.
+
+Changing the rank leaves the charge argument intact but changes its operator content. At $N=2$, $T_2$ is a half-hypermultiplet in $(\mathbf2,\mathbf2,\mathbf2)$; the chosen $\mathcal N=1$ description has one chiral trifundamental per block. Its scalar has
+\begin{equation}
+ R(Q_\sigma)=\frac{1-\sigma\epsilon}{2},\qquad
+ F(Q_\sigma)=-\frac\sigma2,\qquad
+ R(\mu_\sigma)=1-\sigma\epsilon.
+\end{equation}
+The moment map is quadratic in that field, which recovers its row in \eqref{eq:XIB8-operators}. At $N=3$ the same row is protected block data rather than an elementary quadratic expression. This distinction will let us use an elementary anomaly check without silently assuming a Lagrangian for every $T_N$.
+
+\section{A closed genus-two theory}
+\label{sec:XIB8-theta}
+
+Take two vertices $T_3^+$ and $T_3^-$. Join their corresponding full legs by three distinct edges $e=1,2,3$. Denote their gauge groups by $G_e=SU(3)_e$, and their moment maps by $\mu_{\pm,e}$. There are no unglued punctures. The complete coupling data for this graph are three $\mathcal N=1$ vectors and
+\begin{equation}
+ W_\theta=\sum_{e=1}^3\lambda_e V_e,\qquad
+ V_e=\operatorname{Tr}(\mu_{+,e}\mu_{-,e}).
+ \label{eq:XIB8-thetaW}
+\end{equation}
+We reserve $V_e$ for the cross operator in this equation. A connected trivalent closed graph has $3v=2E$, with $v$ vertices and $E$ edges. Its first Betti number is $E-v+1$; for this graph it is $3-2+1=2$, the genus of the glued curve. The sourced elementary colored-trinion dictionary identifies $p$ as the number of plus blocks and $q$ as the number of minus blocks, corresponding to the two normal-line degrees. The two colors give $(p,q)=(1,1)$.
+
+\begin{figure}[htbp]
+\centering\input{chapter-XVII.8/figures/theta.tex}
+\caption{The genus-two theta graph. Each of the three separately labeled edges gauges one pair of full $SU(3)$ punctures. All edges join opposite colors, so there are three $\mathcal N=1$ vectors and no independent adjoint chirals. The three cross couplings in \eqref{eq:XIB8-thetaW} can have different coefficients even though their anomaly calculations coincide.}
+\label{fig:XIB8-theta}
+\end{figure}
+
+Before computing abelian anomalies, test each gauge factor. Normalize $\operatorname{Tr}_{\mathbf N}T^aT^b=\tfrac12\delta^{ab}$, so the adjoint Dynkin index is $T(\mathrm{adj})=N$. A full $T_N$ leg has flavor level $k=2N$. The anomaly convention is
+\begin{equation}
+ \operatorname{Tr}rT^aT^b=-\frac{k}{2}\delta^{ab},\qquad
+ \operatorname{Tr}I_3T^aT^b=0.
+ \label{eq:XIB8-level}
+\end{equation}
+Every anomaly trace in this chapter runs over left-handed Weyl fermions. Using \eqref{eq:XIB8-current}, a block of color $\sigma$ contributes
+\begin{equation}
+ \operatorname{Tr}_{T_N^\sigma}R_0G^2=-\frac N2,\qquad
+ \operatorname{Tr}_{T_N^\sigma}FG^2=-\frac{\sigma N}{2}.
+ \label{eq:XIB8-blockgauge}
+\end{equation}
+A gaugino contributes $N$ to the first trace and zero to the second. Thus an opposite-color edge gives, independently for every $e$,
+\begin{equation}
+ \operatorname{Tr}R_0G_e^2=N-\frac N2-\frac N2=0,\qquad
+ \operatorname{Tr}FG_e^2=-\frac N2+\frac N2=0.
+ \label{eq:XIB8-oppgauge}
+\end{equation}
+For the theta theory $N=3$, each cancellation is $3-3/2-3/2=0$. Hence every member of the trial family also has $\operatorname{Tr}R(\epsilon)G_e^2=0$.
+
+This test explains the adjoint on a same-color edge. Its scalar has $R_0=1$, so its Weyl fermion has $R_0=0$; its flavor charge remains $\sigma$. Consequently
+\begin{equation}
+ \operatorname{Tr}R_0G^2=N-N=0,\qquad
+ \operatorname{Tr}FG^2=-\sigma N+\sigma T(\mathrm{adj})=0.
+ \label{eq:XIB8-samegauge}
+\end{equation}
+Omitting that fermion would leave a flavor--gauge anomaly. Using its scalar R-charge in the trace would instead spoil the first cancellation. The shift by one between scalar and fermion is essential. The perturbative pure cubic $SU(N)$ flavor anomaly of the $\mathcal N=2$ block vanishes as part of the block input; the added adjoint representation is real. These local checks do not determine an absolute global form of the resulting theory.
+
+The weak-gauging beta coefficient tests a different question. A full leg contributes $k/2$ to the matter term. We use the convention $\beta(g)=-b_0g^3/(16\pi^2)+\cdots$. With $n_\phi$ adjoint chirals on an edge,
+\begin{equation}
+ b_0=3N-\frac{k_i}{2}-\frac{k_j}{2}-n_\phi N
+ =\begin{cases}N,&\sigma_i=-\sigma_j,\\0,&\sigma_i=\sigma_j.\end{cases}
+ \label{eq:XIB8-b0}
+\end{equation}
+Opposite-color gauging is asymptotically free in this ultraviolet weak-gauging test, while both mixed gauge-current anomalies vanish. There is no contradiction: $b_0$ uses the ultraviolet matter response, whereas \eqref{eq:XIB8-oppgauge} tests the specified candidate R-current. Neither equation alone establishes an infrared zero of the exact beta function.
+
+As a changed-color check, recolor just the minus vertex of the $T_3$ theta to plus. Each of the three edges now needs an adjoint. On each edge the two blocks contribute $-3$ to $\operatorname{Tr}FG_e^2$ and the added fermion contributes $+3$. Its ultraviolet beta coefficient changes from three to zero. In contrast, the $R_0$ cancellation is unchanged, since the new fermion has zero $R_0$. Introduce bookkeeping variables $x,y$ for $R_0,F$. Summing over all three new adjoints changes the linear and cubic abelian traces by
+\begin{equation}
+ \Delta\operatorname{Tr}(xR_0+yF)=24y,\qquad
+ \Delta\operatorname{Tr}(xR_0+yF)^3=24y^3,
+\end{equation}
+where the multiplicity is $3(3^2-1)=24$. The block whose color changed must also be recomputed. The adjoint shift alone is not the complete change in the theory. We will perform the full recoloring after deriving the anomaly formula.
+
+For a direct changed-rank calculation, replace both blocks by $T_2$. There are two chiral trifundamentals, each with eight components, and three $SU(2)$ gaugini, each with three components. The matter fermion charges are the scalar charges minus one:
+\begin{equation}
+ R(\psi_+)=-\frac{1+\epsilon}{2},\qquad
+ R(\psi_-)=-\frac{1-\epsilon}{2},\qquad R(\lambda_e)=1.
+\end{equation}
+The linear and cubic traces therefore follow without effective block coordinates:
+\begin{equation}
+ \operatorname{Tr}R=9+8\left[-\frac{1+\epsilon}{2}-\frac{1-\epsilon}{2}\right]=1,
+ \label{eq:XIB8-T2linear}
+\end{equation}
+\begin{equation}
+ \operatorname{Tr}R^3=9-\left[(1+\epsilon)^3+(1-\epsilon)^3\right]
+ =7-6\epsilon^2.
+ \label{eq:XIB8-T2cubic}
+\end{equation}
+Each $SU(2)$ node sees four doublets from each trifundamental, hence eight Weyl doublets. Their number is even, as required by the ordinary $SU(2)$ Witten parity test. The parity calculation tests the ordinary Witten anomaly for this matter content. We will recover its central charges from the six-dimensional formula and return to the charged scalar's $R=1/2$ when discussing unitarity.
+
+\section{The same anomalies from six dimensions}
+\label{sec:XIB8-anomalies}
+
+The colored graph should remember the normal-bundle flux. To extract that memory, let $\eta$ be the degree-two class on the fixed curve with $\int_C\eta=1$. Since $C$ has real dimension two, $\eta^2=0$ in this computation. Let $x,y$ be four-dimensional background first Chern classes for $R_0,F$, and write $P=p_1(T_4)$. The two nonzero normal roots and the tangent class are
+\begin{equation}
+ n_1=x+y+p\eta,\qquad n_2=x-y+q\eta,\qquad
+ c_1(TC)=(2-2g)\eta.
+ \label{eq:XIB8-roots}
+\end{equation}
+The normal rank-five real bundle has roots $\pm n_1,\pm n_2,0$, so $p_1(\mathcal N)=n_1^2+n_2^2$ and $p_2(\mathcal N)=n_1^2n_2^2$. Define $r_G=N-1$ and $H=N^3-N$. The interacting parent has
+\begin{equation}
+ I_8=r_G I_8[1]+\frac{H}{24}p_2(\mathcal N),\quad
+ I_8[1]=\frac1{48}\left[p_2(\mathcal N)-p_2(T_6)
+ +\frac{(p_1(T_6)-p_1(\mathcal N))^2}{4}\right].
+ \label{eq:XIB8-I8}
+\end{equation}
+This includes the tangent terms of the free-tensor polynomial. For a fixed product tangent bundle, $p_1(T_6)=P+c_1(TC)^2=P$ to linear order in $\eta$. Also $p_2(T_6)=p_2(T_4)+P c_1(TC)^2$ has no term linear in $\eta$. These observations remove only terms whose curve integral vanishes; the $Pp_1(\mathcal N)$ term remains essential for the linear anomaly.
+
+Set $A=x+y$, $B=x-y$, and $U=pA+qB$. Direct expansion gives
+\begin{equation}
+ p_1(\mathcal N)=A^2+B^2+2U\eta,\qquad
+ [p_2(\mathcal N)]_\eta=2pAB^2+2qBA^2.
+ \label{eq:XIB8-expand}
+\end{equation}
+The square in \eqref{eq:XIB8-I8} contributes
+\begin{equation}
+ \left[\frac{(P-p_1(\mathcal N))^2}{4}\right]_\eta
+ =-(P-A^2-B^2)U.
+\end{equation}
+Consequently the full pushforward, before converting to anomaly traces, is
+\begin{equation}
+ I_6=\frac{r_G}{48}\left[2pAB^2+2qBA^2+(A^2+B^2-P)U\right]
+ +\frac{H}{12}(pAB^2+qBA^2).
+ \label{eq:XIB8-pushraw}
+\end{equation}
+Here $[\ ]_\eta$ means the coefficient of $\eta$. For $X=xR_0+yF$, let $\mathcal L(x,y)=\operatorname{Tr}X$ and $\mathcal C(x,y)=\operatorname{Tr}X^3$. Figure~\ref{fig:XIB8-push} displays the two separate computations whose outputs we will compare.
+
+\begin{figure}[htbp]
+\centering\input{chapter-XVII.8/figures/pushforward.tex}
+\caption{Two routes to the abelian anomaly polynomial. The upper route expands the normal roots in the interacting six-dimensional $I_8$ and retains the coefficient of $\eta$. The lower route sums $T_N$ block traces and actual edge fermions. Both retain the two linear and four cubic coefficients. They share physical compactification and block inputs; their different bookkeeping gives a consistency check of those inputs.}
+\label{fig:XIB8-push}
+\end{figure}
+
+Define $S=p+q$ and $D=p-q$. The standard Weyl-fermion convention is
+\begin{equation}
+ I_6=\frac{\mathcal C}{6}-\frac{P\mathcal L}{24}.
+ \label{eq:XIB8-I6trace}
+\end{equation}
+Substituting $A,B,U$ in \eqref{eq:XIB8-pushraw} gives the complete answer
+\begin{equation}
+ \mathcal L=\frac{r_G}{2}(Sx+Dy),\qquad
+ \mathcal C=\frac12\left[S\big((r_G+H)x^3-Hxy^2\big)
+ +D\big((r_G+H)y^3-Hx^2y\big)\right].
+ \label{eq:XIB8-polynomial}
+\end{equation}
+In particular, the six traces are
+\begin{equation}
+\begin{aligned}
+ \operatorname{Tr}R_0&=r_GS/2,&\operatorname{Tr}F&=r_GD/2,\\
+ \operatorname{Tr}R_0^3&=(r_G+H)S/2,&\operatorname{Tr}F^3&=(r_G+H)D/2,\\
+ \operatorname{Tr}R_0^2F&=-HD/6,&\operatorname{Tr}R_0F^2&=-HS/6.
+\end{aligned}
+\label{eq:XIB8-six}
+\end{equation}
+The factor three relating mixed monomial coefficients to mixed traces follows from expanding $X^3$. Missing it would leave the pure cubic terms unchanged but give the wrong trial central charge.
+
+We can reproduce this result from actual graph data. The anomaly coordinates of a $T_N$ block are
+\begin{equation}
+ n_v=\frac{4N^3-9N^2-N+6}{6},\qquad n_h=\frac{2(N^3-N)}3.
+\end{equation}
+\begin{equation}
+ \operatorname{Tr}r=\operatorname{Tr}r^3=2(n_v-n_h),\qquad
+ \operatorname{Tr}rI_3^2=\frac{n_v}{2}.
+\end{equation}
+These $n_v,n_h$ parametrize anomalies; they count elementary fields only in a Lagrangian example. Put $\alpha_\sigma=(x+\sigma y)/2$, $\beta_\sigma=x-\sigma y$. Each block contributes
+\begin{equation}
+ \mathcal L_\sigma=2\alpha_\sigma(n_v-n_h),\qquad
+ \mathcal C_\sigma=2\alpha_\sigma^3(n_v-n_h)
+ +\frac32\alpha_\sigma\beta_\sigma^2 n_v.
+ \label{eq:XIB8-blockpoly}
+\end{equation}
+Every edge adds $(N^2-1)x$ and $(N^2-1)x^3$ from its gaugino. Each same-color edge adds $(N^2-1)\sigma y$ and $(N^2-1)\sigma y^3$ from the adjoint fermion.
+
+For completeness, the graph identities explain why the result depends on $p,q$. Let $E_{++},E_{--},E_{+-}$ count the three edge types, with $p$ plus vertices and $q$ minus vertices. Trivalence implies
+\begin{equation}
+ 3p=2E_{++}+E_{+-},\qquad 3q=2E_{--}+E_{+-},\qquad
+ E=\frac32 S,\quad E_{++}-E_{--}=\frac32D.
+\end{equation}
+To see the cancellation at general rank, define $A_r=2(n_v-n_h)$ and $B_r=n_v/2$. Expanding a single block's cubic makes the two independent coefficients explicit:
+\begin{equation}
+\begin{aligned}
+ \mathcal C_\sigma={}&\left(\frac{A_r}{8}+\frac{3B_r}{2}\right)(x^3+\sigma y^3)\\
+ &+\left(\frac{3A_r}{8}-\frac{3B_r}{2}\right)(\sigma x^2y+xy^2).
+\end{aligned}
+\end{equation}
+The mixed coefficient is especially simple:
+\begin{equation}
+ \frac{3A_r}{8}-\frac{3B_r}{2}=-\frac34n_h=-\frac H2.
+\end{equation}
+No edge fermion has both $R_0$ and $F$ nonzero, so none contributes a mixed cubic term. Summing $\sigma$ over the vertices gives $D$ for $x^2y$ and summing one gives $S$ for $xy^2$, exactly as in the pushforward. For the pure terms the edge contributions do matter. Both the pure-cubic and linear combinations simplify as
+\begin{equation}
+ n_v-\frac{n_h}{4}+\frac32(N^2-1)=\frac{r_G+H}{2},\qquad
+ n_v-n_h+\frac32(N^2-1)=\frac{r_G}{2}.
+\end{equation}
+The $x$ and $x^3$ edge counts multiply these expressions by $S$, while the same-color differences multiply the $y$ and $y^3$ expressions by $D$. This recovers every coefficient of \eqref{eq:XIB8-polynomial}, rather than only its specialization to $y=0$. This derivation uses no fictitious Lagrangian for $T_N$. Its agreement with the root expansion checks all six coefficients, including coefficients that vanish in a balanced graph. The two paths still share physical class-S premises and cannot establish that dictionary by themselves.
+
+For the $T_3$ theta, $n_v=5$, $n_h=16$, $r_G=2$, $H=24$, and $S=2,D=0$. Thus
+\begin{equation}
+ \mathcal L=2x,\qquad \mathcal C=26x^3-24xy^2,\qquad
+ (\operatorname{Tr}R_0^3,\operatorname{Tr}R_0^2F,\operatorname{Tr}R_0F^2,\operatorname{Tr}F^3)
+ =(26,0,-8,0).
+\end{equation}
+We can see the individual cancellations directly in the four-dimensional route. For $T_3$, $2(n_v-n_h)=-22$ and $n_v/2=5/2$. Expanding \eqref{eq:XIB8-blockpoly} gives
+\begin{equation}
+ \mathcal L_\sigma=-11(x+\sigma y),\qquad
+ \mathcal C_\sigma=x^3-12\sigma x^2y-12xy^2+\sigma y^3.
+ \label{eq:XIB8-T3block}
+\end{equation}
+The opposite blocks add to $-22x$ and $2x^3-24xy^2$. The three actual edge gaugini add $3\cdot8x$ and $3\cdot8x^3$, so
+\begin{equation}
+ \mathcal L=(-22+24)x=2x,\qquad
+ \mathcal C=(2+24)x^3-24xy^2.
+\end{equation}
+The odd terms cancel between blocks, not within one block. The mixed even term survives entirely from the block sectors. This decomposition is a useful way to locate an error: a missing vector changes the pure $x$ terms; a wrong color sign changes the mixed terms. At rank four, the analogous hypermultiplet coordinate is $n_h=40$. The vector coordinate must be recomputed at that rank:
+\begin{equation}
+ n_v(T_4)=\frac{256-144-4+6}{6}=19,\qquad
+ 2(n_v-n_h)=-42,\quad -42x+45x=3x.
+\end{equation}
+This explicit finite-rank evaluation is preferable to extrapolating a block count from a lower rank. In particular the effective coordinates are polynomial anomaly data and need not count a proposed set of weakly coupled fields.
+
+Set $x=1,y=\epsilon$. The trial central functions and their extremum are
+\begin{equation}
+ a(\epsilon)=\frac3{32}(3\mathcal C-\mathcal L)=\frac{57}{8}-\frac{27}{4}\epsilon^2,
+ \quad c(\epsilon)=\frac{9\mathcal C-5\mathcal L}{32}=7-\frac{27}{4}\epsilon^2,
+ \quad \epsilon_*=0,\quad a''=-\frac{27}{2}.
+ \label{eq:XIB8-amax}
+\end{equation}
+The negative Hessian selects the local maximum in this one-current family. Under the fixed-point and complete-mixing assumptions it gives $a_*=57/8,c_*=7$. At changed rank $N=4$, the same calculation has $\mathcal L=3x$, $\mathcal C=63x^3-60xy^2$, hence $a_*=279/16,c_*=69/4$ and $a''=-135/4$. At $N=2$ it gives \eqref{eq:XIB8-T2linear}--\eqref{eq:XIB8-T2cubic}, with $a_*=15/8,c_*=29/16$.
+
+One finite-rank distinction survives even at balance. Restoring the free center tensor changes $r_G$ to $r_G+1$ without changing $H$. At $p=q=1$ this adds
+\begin{equation}
+ \Delta\mathcal L=x,\qquad \Delta\mathcal C=x^3,\qquad
+ \Delta a\big|_{\epsilon=0}=\frac3{16},\quad
+ \Delta c\big|_{\epsilon=0}=\frac18.
+\end{equation}
+These are integrated anomaly differences. They do not determine the complete four-dimensional mode content of the compactified free tensor. The interacting comparison consistently excludes that tensor on the six-dimensional side.
+
+\section{An adjoint mass deformation}
+\label{sec:XIB8-mass}
+
+Can an eight-supercharge graph produce the opposite-color interaction? Begin with the ordinary $T_3$ theta and three $\mathcal N=2$ vectors. The adjoint chirals are $\phi_e$. Give them nonzero masses $m_e$, allowing complex values. With the same leg convention as \eqref{eq:XIB8-same}, take
+\begin{equation}
+ W_{\rm UV}=\sum_{e=1}^3\operatorname{Tr}\left[\phi_e(\mu_{+,e}-\mu_{-,e})
+ +\frac{m_e}{2}\phi_e^2\right].
+ \label{eq:XIB8-massUV}
+\end{equation}
+The signs on the two block labels now name the proposed low-energy color assignment; they do not make its $F$ an exact symmetry of this ultraviolet superpotential. The preserved current $R_0=r/2+I_3$ assigns one to every $\phi_e$ and $\mu_{\pm,e}$. It gives two to every term in \eqref{eq:XIB8-massUV} with uncharged masses.
+
+Put $D_e=\mu_{+,e}-\mu_{-,e}$. Varying a traced matrix polynomial uses cyclicity, not commutativity. Since $\phi_e,D_e$ are traceless adjoint matrices, their variation stays in the adjoint and yields
+\begin{equation}
+ \delta W_e=\operatorname{Tr}[\delta\phi_e(D_e+m_e\phi_e)],\qquad
+ \phi_e=-\frac{D_e}{m_e}.
+ \label{eq:XIB8-phielim}
+\end{equation}
+Substituting back gives the holomorphic Wilsonian superpotential below the adjoint masses:
+\begin{equation}
+ W_{\rm eff}=-\sum_e\frac1{2m_e}\operatorname{Tr}D_e^2
+ =-\sum_e\frac{\operatorname{Tr}\mu_{+,e}^2+\operatorname{Tr}\mu_{-,e}^2}{2m_e}
+ +\sum_e\frac{V_e}{m_e}.
+ \label{eq:XIB8-Weff}
+\end{equation}
+For noncommuting matrices the cross terms are $\operatorname{Tr}(\mu_+\mu_-+\mu_-\mu_+)=2\operatorname{Tr}(\mu_+\mu_-)$ by cyclicity. Thus both self-square terms really occur. They cannot be removed by treating the two moment maps as independent variables in an ordinary matrix identity.
+
+The additional input comes from the protected $T_N$ operator algebra. Within each isolated block, the three full legs obey the equal-leg relation
+\begin{equation}
+ U_\pm:=\operatorname{Tr}\mu_{\pm,1}^2
+ =\operatorname{Tr}\mu_{\pm,2}^2
+ =\operatorname{Tr}\mu_{\pm,3}^2.
+ \label{eq:XIB8-equalleg}
+\end{equation}
+This sourced chiral-ring identity is not a property of arbitrary triples of traceless matrices. Applying it to the holomorphic deformation reorganizes the effective answer as
+\begin{equation}
+ W_{\rm eff}=-\frac12\left(\sum_e\frac1{m_e}\right)(U_++U_-)
+ +\sum_e\frac{V_e}{m_e}.
+ \label{eq:XIB8-selfsum}
+\end{equation}
+The closed-graph simplification therefore requires a condition on all three masses:
+\begin{equation}
+ \sum_e\frac1{m_e}=0.
+ \label{eq:XIB8-tuning}
+\end{equation}
+The relation in \eqref{eq:XIB8-equalleg} is the operator input; \eqref{eq:XIB8-tuning} is the choice of deformation. They perform different jobs.
+
+Take a nonzero common scale $M$ and choose $m=(M,M,-M/2)$. The reciprocal sum is $(1+1-2)/M=0$, so
+\begin{equation}
+ W_{\rm eff}=\frac1M(V_1+V_2-2V_3).
+ \label{eq:XIB8-tuned}
+\end{equation}
+Changing the masses to $m=(2M,3M,-6M/5)$ gives a second nontrivial point on the same tuning locus:
+\begin{equation}
+ \frac1{2M}+\frac1{3M}-\frac5{6M}=0,\qquad
+ W_{\rm eff}=\frac1M\left(\frac12V_1+\frac13V_2-\frac56V_3\right).
+ \label{eq:XIB8-changedmass}
+\end{equation}
+The cross coefficients change while both self coefficients vanish. With three equal masses, in contrast, the answer is
+\begin{equation}
+ W_{\rm eff}^{\rm equal}=-\frac{3}{2M}(U_++U_-)
+ +\frac1M(V_1+V_2+V_3).
+ \label{eq:XIB8-genericmass}
+\end{equation}
+In the proposed colored assignment, $F(U_+)=-2$, $F(U_-)=+2$ and $F(V_e)=0$. Generic self couplings thus break $F$. The tuned effective superpotential preserves it. This is how an emergent flavor current becomes available for infrared mixing, rather than a reason to match that current to the ultraviolet theory.
+
+Writing $s=\sum_e1/m_e$, we can summarize the two effective superpotentials in Figure~\ref{fig:XIB8-mass}.
+
+\begin{figure}[htbp]
+\centering\input{chapter-XVII.8/figures/mass.tex}
+\caption{The mass elimination keeps the full square of the moment-map difference. The equal-leg relation combines its self terms into the coefficient $s=\sum_e1/m_e$. At $s=0$ the effective interaction preserves the colored $F$; at generic $s$ the two self terms break it. The preserved $R_0$ runs through both branches. The proposed infrared fixed point requires dynamical input beyond this holomorphic elimination.}
+\label{fig:XIB8-mass}
+\end{figure}
+
+The anomaly comparison can be done for the current that is actually preserved. Two $T_3$ blocks and three $\mathcal N=2$ vectors have effective coordinates
+\begin{equation}
+ n_v^{\rm UV}=2\cdot5+3\cdot8=34,\qquad n_h^{\rm UV}=2\cdot16=32.
+\end{equation}
+The exact ultraviolet $\mathcal N=2$ superconformal current, viewed as an $\mathcal N=1$ current, is $R_{\rm UV}=r/3+4I_3/3$. Its central charges are
+\begin{equation}
+ a_{\rm UV}=\frac{5n_v+n_h}{24}=\frac{101}{12},\qquad
+ c_{\rm UV}=\frac{2n_v+n_h}{12}=\frac{25}{3}.
+ \label{eq:XIB8-UVac}
+\end{equation}
+These formulas use the ultraviolet exact current, whereas anomaly matching along the mass deformation uses $R_0$. Each removed adjoint fermion has $R_0=0$ and therefore contributes neither its linear nor cubic trace. The matching statement is
+\begin{equation}
+ (\operatorname{Tr}R_0,\operatorname{Tr}R_0^3)_{\rm UV}
+ =(2,26)=(\operatorname{Tr}R_0,\operatorname{Tr}R_0^3)_{\rm target}.
+ \label{eq:XIB8-flowmatch}
+\end{equation}
+Conditional on reaching the proposed fixed point with no additional mixing, the candidate decrease is
+\begin{equation}
+ a_{\rm UV}-a_{\rm IR}=\frac{101}{12}-\frac{57}{8}=\frac{31}{24}>0.
+\end{equation}
+The inequality is consistent with such a flow. It is not its construction or proof.
+
+Below the mass scale $\phi_e$ ceases to be an independent field. For example $\operatorname{Tr}\phi_e^k$ is replaced holomorphically by $(-1/m_e)^k\operatorname{Tr}D_e^k$, subject to inherited relations. This explains what happens to these adjoint operators without asserting a complete isomorphism of deformed chiral rings. The source mass-deformation and marginal-retuning picture motivates the proposed endpoint. Our closed tuning follows algebraically from that picture and \eqref{eq:XIB8-equalleg}. Determining the endpoint, possible generated interactions and dangerously irrelevant effects requires its dynamics. In particular, there is no conserved ultraviolet colored $F$ to which one could apply flavor anomaly matching.
+
+\section{Changed colors, unitarity and bundle data}
+\label{sec:XIB8-tests}
+
+The balanced theta cancels every term odd in $F$. A more asymmetric graph is needed to test whether the calculation retained them. Take four $T_3$ vertices labeled $1,2,3,4$ and connect every pair, making the complete graph $K_4$. Color vertices $1,2,3$ plus and vertex $4$ minus. There are three same-color edges in the plus triangle and three opposite-color edges to vertex $4$. The curve has $g=6-4+1=3$, with $(p,q)=(3,1)$, so $S=4,D=2$.
+
+\begin{figure}[htbp]
+\centering\input{chapter-XVII.8/figures/k4.tex}
+\caption{The $K_4$ change of color balance. The plus triangle contains three adjoint chirals; its three connections to the minus vertex contain none. The six vectors and four $T_3$ blocks define a genus-three graph with $(p,q)=(3,1)$. This example retains odd-flavor anomalies that cancel in the balanced theta.}
+\label{fig:XIB8-k4}
+\end{figure}
+
+Insert $r_G=2,H=24,S=4,D=2$ in \eqref{eq:XIB8-polynomial}. The separate linear and cubic polynomials are
+\begin{equation}
+ \mathcal L=4x+2y,\qquad
+ \mathcal C=52x^3-24x^2y-48xy^2+26y^3.
+ \label{eq:XIB8-K4poly}
+\end{equation}
+For example $\operatorname{Tr}R_0^2F=-8$ and $\operatorname{Tr}F^3=26$. These coefficients distinguish a color reversal or a dropped adjoint contribution even when the balanced theta still agrees. The trial function is
+\begin{equation}
+ a(\epsilon)=\frac{117}{16}\epsilon^3-\frac{27}{2}\epsilon^2
+ -\frac{111}{16}\epsilon+\frac{57}{4}.
+ \label{eq:XIB8-K4a}
+\end{equation}
+Its derivative is a quadratic, so both stationary branches must be examined:
+\begin{equation}
+ 16a'=351\epsilon^2-432\epsilon-111=0,
+ \qquad \epsilon_\pm=\frac{24\pm\sqrt{1057}}{39}.
+\end{equation}
+The Hessian determines which is a local maximum:
+\begin{equation}
+ a''=\frac{351}{8}\epsilon-27,\qquad
+ a''(\epsilon_\pm)=\pm\frac98\sqrt{1057}.
+ \label{eq:XIB8-K4hessian}
+\end{equation}
+Thus $\epsilon_-\simeq-0.2183$ is the maximum branch. A cubic is not globally bounded above on the real line, so ``maximum'' here is explicitly local, as required in the physical extremization prescription. The plus branch is a local minimum and does not supply the candidate current.
+
+A unitary four-dimensional chiral primary that is gauge invariant must satisfy $R\geq2/3$. This bound follows from $\Delta=3R/2$ and the scalar unitarity bound $\Delta\geq1$. At equality a free chiral sector can bring an accidental current, changing the extremization problem. To apply this test, identify actual gauge-invariant candidates first. In the balanced $T_3$ theta the familiar list gives
+\begin{equation}
+\begin{array}{c|c}
+ \text{candidate}&R(\epsilon=0)\\\hline
+ \operatorname{Tr}\mu_\pm^2&2\\
+ Q_+^{(1)}Q_-^{(N-1)}\ \text{with all gauge indices contracted}&N-1=2\\
+ u_3&3\\
+ \operatorname{Tr}W_\alpha W^\alpha&2
+\end{array}
+ \label{eq:XIB8-invariants}
+\end{equation}
+Here $W_\alpha$ is the gauge field-strength chiral superfield. The contraction of $Q$ tensors uses conjugate representations on every gauged leg. Some listed candidates may vanish or become related after F-term constraints; their charge is not proof of a nonzero chiral-ring class. All the displayed charges exceed $2/3$.
+
+The changed-color extremum also permits a useful finite test. On a plus block the moment-map square and Coulomb operator have charges $2(1-\epsilon_-)$ and $3(1+\epsilon_-)$. On the minus block they have $2(1+\epsilon_-)$ and $3(1-\epsilon_-)$. Consequently
+\begin{equation}
+ R(\operatorname{Tr}\mu_+^2)\simeq2.437,\quad
+ R(\operatorname{Tr}\mu_-^2)\simeq1.563,\quad
+ R(u_{3,+})\simeq2.345,\quad R(u_{3,-})\simeq3.655.
+\end{equation}
+These surviving candidates would pass the bound. A complete operator analysis must establish which candidates survive, include other gauge-invariant primaries and identify all conserved currents. Our finite list does not exclude accidental symmetries or establish fixed-point existence. The $K_4$ maximum therefore remains a formal candidate subject to those extra conditions.
+
+The elementary $T_2$ example clarifies why one cannot apply the bound to every symbol in a block. Its charged trifundamental has $R=1/2$ at balance. It is not a gauge-invariant local operator of the glued theory. The contraction of the two trifundamentals is gauge invariant and has
+\begin{equation}
+ R(Q_+Q_-)=\frac12+\frac12=1>\frac23.
+\end{equation}
+The bound concerns the gauge-invariant chiral primary, not the gauge-dependent field used to construct it.
+
+One can also recolor the theta with two plus vertices. Its three same-color edges restore three adjoints, and $(p,q)=(2,0)$. The resulting polynomial and trial function at $N=3$ are
+\begin{equation}
+ \mathcal L=2x+2y,\qquad
+ \mathcal C=26x^3-24x^2y-24xy^2+26y^3,
+\end{equation}
+\begin{equation}
+ a(\epsilon)=\frac{117}{16}\epsilon^3-\frac{27}{4}\epsilon^2
+ -\frac{111}{16}\epsilon+\frac{57}{8},\qquad
+ \epsilon_*=-\frac13,\quad a''(\epsilon_*)=-\frac{225}{8}.
+\end{equation}
+Equation~\eqref{eq:XIB8-mixing} then gives $R=r/3+4I_3/3$, and $a_*=101/12,c_*=25/3$, recovering the eight-supercharge values. Geometrically that endpoint requires the degree-zero line to be actually trivial, with a compatible trivial connection: $L_1\simeq K_C,L_2\simeq\mathcal O_C$. Its degree alone cannot supply an extra covariantly constant supercharge.
+
+The balanced case has a similar geometric distinction. Let $\theta$ be a theta characteristic, meaning $\theta^{\otimes2}\simeq K_C$, and let $M$ be a nontrivial degree-zero flat line. Both pairs
+\begin{equation}
+ (L_1,L_2)=(\theta,\theta),\qquad
+ (L_1,L_2)=(\theta\otimes M,\theta\otimes M^{-1})
+ \label{eq:XIB8-bundles}
+\end{equation}
+have degrees $(g-1,g-1)$ and determinant $K_C$. The first, with identical connections, is $\theta\otimes\mathbb C^2$ and admits fiber $SU(2)$ rotations. In the second,
+\begin{equation}
+ L_1\otimes L_2^{-1}\simeq M^2.
+\end{equation}
+For generic $M$ with $M^2$ nontrivial, the two lines are not isomorphic; their holonomies obstruct those rotations. Even the first background requires four-dimensional couplings compatible with that symmetry before inferring flavor enhancement. There is a useful local way to see the obstruction. A rotation mixing the two normal directions contains an off-diagonal bundle map. For the second pair in \eqref{eq:XIB8-bundles}, its two entries are sections of
+\begin{equation}
+ \operatorname{Hom}(L_2,L_1)=M^2,\qquad
+ \operatorname{Hom}(L_1,L_2)=M^{-2}.
+\end{equation}
+A fiberwise matrix written in one patch need not define the same transformation on an overlapping patch. For identical lines with identical connections, the off-diagonal constant matrices patch and are parallel. Generic flat holonomy in $M^{\pm2}$ obstructs that parallel off-diagonal transformation. Figure~\ref{fig:XIB8-bundle} separates the degree and connection data. This argument addresses symmetry of the background; invariance of the chosen interacting theory's couplings is still a separate requirement.
+
+\begin{figure}[htbp]
+\centering\input{chapter-XVII.8/figures/bundles.tex}
+\caption{Equal degrees with different connection data. In the left panel both copies of $\theta$ carry the same connection, allowing a parallel off-diagonal rotation. In the right panel the two flat twists have opposite holonomies; the off-diagonal maps take values in $M^{\pm2}$. The degree and determinant seen by the integrated anomaly are identical in both panels.}
+\label{fig:XIB8-bundle}
+\end{figure}
+
+The integrated anomaly polynomial sees the degrees and misses these choices. It likewise cannot establish a discrete exchange symmetry of generic equal-degree lines. Negative degrees, punctures and genus one require constructions beyond the elementary nonnegative trinion counts used here.
+
+\section*{Exercises}
+\addcontentsline{toc}{section}{Exercises}
+
+For benchmark submissions, see \texttt{benchmark/PROTOCOL.md}. Each problem has a bounded numerical or polynomial part and a written argument. Polynomial input uses $e,N,p,q,x,y$; \texttt{sqrt(1057)} is the only required radical. Include the requested written arguments.
+
+\begin{enumerate}
+\item Derive the same-color and opposite-color superpotential charges from \eqref{eq:XIB8-operators}. Submit \texttt{E1} with fields \texttt{same} and \texttt{opposite}, each the pair $[R(W),F(W)]$, and \texttt{GMTY\_factor}, the factor multiplying house $F$ to obtain the GMTY current. Explain why $R(W)=2$ does not prove ultraviolet marginality of the cross interaction, distinguishing its ultraviolet dimension from a quantum chiral-primary dimension.
+
+\item Build the rank-$N=2$ theta from two chiral trifundamentals and three vectors. Submit \texttt{E2} with \texttt{linear}, \texttt{cubic}, \texttt{a}, \texttt{c}, and \texttt{doublets}: respectively $\operatorname{Tr}R(e)$, $\operatorname{Tr}R(e)^3$, the central charges at the local maximum, and the number of Weyl doublets seen by each node. Explain why the gauge-charged scalar with $R=1/2$ does not violate the gauge-invariant chiral unitarity bound, and state the limited scope of the doublet parity test.
+
+\item Repeat the coefficient-of-$\eta$ extraction in \eqref{eq:XIB8-I8} for symbolic $N,p,q$. Submit \texttt{E3} with \texttt{linear} and \texttt{cubic}, the full $x,y$ polynomials, and \texttt{center\_linear}, \texttt{center\_cubic}, their balanced $p=q=1$ differences on restoring one center tensor. In writing identify all six traces, explain the factor three for mixed terms and why shared physical premises limit what agreement with the block sum establishes. Explain why the center difference is not a full mode count.
+
+\item Integrate out all three adjoints for $m=M(2,3,-6/5)$, keeping both self terms before using the equal-leg relation. Submit \texttt{E4} with \texttt{cross}, the three coefficients in units of $M^{-1}$; \texttt{tuned\_self}, the two combined self coefficients in those units; and \texttt{equal\_self}, the corresponding two coefficients for $m=(M,M,M)$. Explain the sourced operator relation, which symmetry is preserved along the ultraviolet mass deformation, and why matching a conserved ultraviolet colored $F$ would be invalid.
+
+\item Construct the $K_4$ graph with colors $(+,+,+,-)$. Submit \texttt{E5} with \texttt{same\_edges}, \texttt{opposite\_edges}, \texttt{trial}, \texttt{maximum}, and \texttt{hessian}: the two edge counts, full trial $a(e)$, local-maximum branch and its Hessian. Show how the other branch is rejected. Explain what a complete analysis of operators and currents must establish before identifying the result with the exact superconformal R-current.
+
+\item On a genus-two curve compare the two pairs in \eqref{eq:XIB8-bundles}, with generic flat $M$ such that $M^2$ is nontrivial. Submit \texttt{E6} with \texttt{degrees}, the common pair of degrees, and \texttt{determinant\_degree}, the common determinant degree. Give a written line-isomorphism and connection argument for why identical anomaly polynomials cannot decide nonabelian flavor enhancement or a discrete exchange. State the additional condition on four-dimensional couplings even for the identical-line case.
+\end{enumerate}
+
+\section*{Take-home result and exit check}
+\addcontentsline{toc}{section}{Take-home result and exit check}
+
+The opposite-color $T_3$ theta has three $SU(3)$ gaugings, no adjoint chirals, and a complete abelian anomaly polynomial $\mathcal L=2x$, $\mathcal C=26x^3-24xy^2$. It has a unique local maximum in the displayed trial-current family at $\epsilon=0$, giving candidate central charges $a=57/8,c=7$. The root pushforward and the separate block-plus-edge sum agree at finite rank. Integrating out the three adjoints of the eight-supercharge graph produces the opposite-color cross interaction only after the reciprocal-mass tuning removes both sourced self-square operators. The preserved $R_0$ anomalies match; the colored $F$ is emergent in the tuned effective description.
+
+A reader ready to continue should be able to reconstruct the charge of each edge coupling, include the adjoint fermion only where required, recover all six abelian coefficients, and derive the mass-tuning condition without deleting a self term. The $K_4$ example tests the terms that balance hides. The bundle comparison explains why identical degree data can describe different symmetry backgrounds. In the next chapter, replacing the compactification curve by a three-manifold changes both the twist and the low-dimensional observables.
+
+\section*{Sources and scope}
+\addcontentsline{toc}{section}{Sources and scope}
+
+The colored construction and its proposed infrared interpretation follow Bah--Beem--Bobev--Wecht, especially \S5 and Appendix E \cite{BBBW2012}. The normal-root anomaly input is their \S2 together with the interacting/free-tensor polynomial in Bah--Nardoni, equations (2.6)--(2.7) \cite{BN2018}. The flavor normalization, mass deformation and equal-leg protected relation are from Gadde--Maruyoshi--Tachikawa--Yan, equations (2.2)--(2.4), (2.12) and the discussion following it, with block anomaly data in \S3 \cite{GMTY2013}. Their flavor generator is twice ours. We retain $I_3=\pm1/2$ on a doublet throughout.
+
+The anomaly expansions and matrix elimination displayed here are finite algebraic consequences of those inputs. The equality of the two anomaly routes is a consistency test within the shared compactification framework. The actual infrared endpoint, completeness of the mixing currents and absence of accidental free sectors are additional physical requirements. The finite candidate list neither classifies the chiral ring nor proves that its named candidates survive all relations. No all-order index identity, exact duality proof or absolute global gauge-group choice is established by these calculations.

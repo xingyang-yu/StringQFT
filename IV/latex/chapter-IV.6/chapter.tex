@@ -1,0 +1,342 @@
+\chapter{Calibrated cycles and wrapped-brane BPS states}
+\label{FI-III-6-chapter}
+
+\section{A wrapped cycle asks for a volume bound}
+\label{FI-III-6-opening}
+
+A D-brane wrapped on a small internal cycle appears pointlike in the noncompact spatial directions. Its leading rest energy depends on the volume of that cycle. A drawing of a small cycle, however, does not tell us whether a deformation can lower its volume. A closed differential form can answer the geometric part of this question without solving the full minimal-surface equation.
+
+This chapter follows one chain of implications. A form with a pointwise bound supplies a lower bound on the volume of every representative of a homology class. A cycle that saturates the bound minimizes volume in that class. The K\"ahler form provides the simplest complex example; the real part of a suitably normalized holomorphic three-form provides a phase-sensitive example. A restricted D2 action turns an actual two-cycle volume into a leading particle energy. Spacetime supersymmetry and state existence require further physical input. Figure~\ref{FI-III-6-fig-route} marks the steps and their distinct assumptions.
+
+\begin{figure}[H]
+\centering
+\input{chapter-IV.6/figures/route.tex}
+\caption{The geometric and physical route. Closedness and the plane inequality compare homologous cycles. A realized saturating cycle supplies a volume, which enters a specified wrapped action. A spacetime BPS statement needs a superalgebra and a supersymmetric state. The arrows indicate required input, not automatic existence of the next object.}
+\label{FI-III-6-fig-route}
+\end{figure}
+
+Sections~\ref{FI-III-6-bound}--\ref{FI-III-6-slag} develop the local geometry and compact-cycle argument. Section~\ref{FI-III-6-wrapped} applies them to a zero-field D2 example. Section~\ref{FI-III-6-marginality} asks what phase alignment says about a possible marginal threshold. The same distinctions will matter when later chapters use ADE two-cycles, three-cycle periods, and brane probes.
+
+\section{Volume bounded by a closed form}
+\label{FI-III-6-bound}
+
+\paragraph{The physical question.} Suppose a wrapped cycle can move within its homology class. How can we know that its area or volume cannot decrease? The answer begins at an oriented tangent plane. Let $(M,h)$ be a Riemannian manifold and let $P$ be an oriented $k$-plane with an oriented orthonormal basis $(v_1,\ldots,v_k)$. For a real $k$-form $\varphi$, define its value on this plane by $\varphi(P)=\varphi(v_1,\ldots,v_k)$. Its comass is the supremum of the absolute values of these evaluations over unit simple $k$-vectors. The condition we use is the oriented, one-sided inequality
+\begin{equation}\label{FI-III-6-eq-plane-bound}
+ \varphi|_P\leq\operatorname{vol}_P\qquad\text{for every oriented tangent }k\text{-plane }P.
+\end{equation}
+A \emph{calibration} is a closed real form satisfying this inequality. A submanifold $N$ is calibrated when equality holds on every oriented tangent plane. The inequality is not an assertion that every plane saturates. In particular the zero form meets the inequality and is closed, yet it saturates no positive-dimensional plane.
+
+The pointwise test can be made visible in flat $\mathbb C^2$. Use the standard Euclidean metric and $J=dx^1\wedge dy^1+dx^2\wedge dy^2$. Let $e_{x^1},e_{y^1},e_{x^2},e_{y^2}$ be the corresponding unit coordinate vectors. Orient a plane with
+\begin{equation}\label{FI-III-6-eq-tilt-basis}
+ v_1=e_{x^1},\qquad v_2=c e_{y^1}+s e_{x^2},\qquad c^2+s^2=1.
+\end{equation}
+The parameter $c$ measures how much of the second tangent lies in the complex line of $v_1$. Direct evaluation gives the real Gram and form matrices
+\begin{equation}\label{FI-III-6-eq-tilt-matrices}
+ G_{ab}=h(v_a,v_b)=\begin{pmatrix}1&0\\0&c^2+s^2\end{pmatrix},\qquad
+ J(v_a,v_b)=\begin{pmatrix}0&c\\-c&0\end{pmatrix}.
+\end{equation}
+Consequently the oriented area density is $\sqrt{\det G}=1$ while $J(v_1,v_2)=c$. For $c=3/5$ and $s=4/5$, the gap is $1-3/5=2/5$. This plane is a concrete nonsaturating competitor. At $c=1,s=0$, the plane is a complex line with its complex orientation and the bound is saturated. If we reverse the order of its basis, the area stays one while the form evaluation becomes $-1$. Figure~\ref{FI-III-6-fig-tilt} keeps the two vectors and the orientation arrow visible.
+
+\begin{figure}[H]
+\centering
+\input{chapter-IV.6/figures/tilt.tex}
+\caption{An oriented tangent plane in standard flat $\mathbb C^2$. The first tangent is $e_{x^1}$; the second has components $c e_{y^1}+s e_{x^2}$, with $c^2+s^2=1$. The orange orientation arc indicates the ordered pair $(v_1,v_2)$. Tilting toward $e_{x^2}$ preserves unit Gram area but lowers the $J$ evaluation from $1$ to $c$. The schematic projection separates the $y^1$ and $x^2$ directions for legibility.}
+\label{FI-III-6-fig-tilt}
+\end{figure}
+
+The local inequality has a global consequence, provided that the cycle actually exists. Let $N$ be a smooth compact oriented boundaryless calibrated $k$-cycle. Let $N'$ be another smooth compact oriented boundaryless cycle in the same real homology class. There is a real $(k+1)$-chain $B$ with $\partial B=N'-N$. Closedness gives
+\begin{equation}\label{FI-III-6-eq-stokes}
+ \int_{N'}\varphi-\int_N\varphi
+ =\int_{\partial B}\varphi=\int_B d\varphi=0.
+\end{equation}
+On $N$ the tangent-plane equality converts the integral into its volume. On $N'$ the plane bound gives an inequality. Combining both steps yields
+\begin{equation}\label{FI-III-6-eq-minimization}
+ \operatorname{Vol}(N)=\int_N\varphi
+ =\int_{N'}\varphi\leq\operatorname{Vol}(N').
+\end{equation}
+Thus an already realized compact calibrated cycle minimizes volume among compact representatives of its real homology class. Neither Stokes' theorem nor the pointwise inequality constructs $N$ for a prescribed class. The boundaryless, compact, homologous and closedness assumptions are precisely what allow the middle equality.
+
+For a K\"ahler two-form there is a useful direct check of the plane bound. The metric and complex structure obey $J(u,v)=h(Iu,v)$, with $I$ an isometry. If $u$ and $v$ are an oriented orthonormal pair, Cauchy--Schwarz gives
+\begin{equation}\label{FI-III-6-eq-cauchy-j}
+ J(u,v)=h(Iu,v)\leq\lVert Iu\rVert\lVert v\rVert=1.
+\end{equation}
+Equality requires $v=Iu$ in this orientation. In the tilted example $u=e_{x^1}$, so $Iu=e_{y^1}$ and $v_2$ agrees with it only when $c=1$. This proves the local two-plane bound for a Hermitian metric; it does not replace the separate closedness hypothesis or prove the higher-degree $J^k/k!$ theorem.
+
+There is a second useful distinction. A nonclosed form can still have a unit pointwise bound, but then $\int_{N'}\varphi-\int_N\varphi=\int_Bd\varphi$ need not vanish. A closed form whose plane inequality is strict on the actual cycle gives a lower bound without proving that cycle minimizes anything. The worked tilt illustrates the latter possibility at one point. Chapter 1 supplies the K\"ahler form that can saturate the bound globally on a holomorphic curve; the next section computes the factor in its area formula.
+
+\section{Kähler calibrations}
+\label{FI-III-6-kahler}
+
+\paragraph{The physical question.} A holomorphic curve is a natural wrapped two-cycle in a complex target. Which period measures its geometric area in the book's metric convention? Write one complex coordinate $z=x+iy$ and a positive constant Hermitian coefficient $g$. The real metric and K\"ahler form are
+\begin{equation}\label{FI-III-6-eq-metric-j}
+ ds^2=2g\,dz\,d\bar z=2g(dx^2+dy^2),\qquad
+ J=i g\,dz\wedge d\bar z.
+\end{equation}
+The factor two in the real metric matters. Since $dz=dx+i\,dy$ and $d\bar z=dx-i\,dy$, exterior multiplication gives
+\begin{equation}\label{FI-III-6-eq-wedge-factor}
+ dz\wedge d\bar z=-2i\,dx\wedge dy,\qquad J=2g\,dx\wedge dy.
+\end{equation}
+A rectangle oriented by $(\partial_x,\partial_y)$ has induced Gram matrix $\operatorname{diag}(2g,2g)$. Its area density is $\sqrt{(2g)^2}=2g$, exactly $J(\partial_x,\partial_y)$. The opposite orientation makes $\int J$ negative while its area stays positive. The complex orientation is therefore part of the equality.
+
+For comparison with the standard flat complex geometry often used in the calibration theorem, $ds^2=|dz|^2$ corresponds here to $g=1/2$. It then gives $J=dx\wedge dy$, not half of that form. This conversion prevents a spurious factor of two when a theorem stated in the standard flat frame is applied to the book's notation.
+
+Consider the flat product threefold
+\begin{equation}\label{FI-III-6-eq-torus}
+ X=\bigl(\mathbb C/(L_x\mathbb Z+iL_y\mathbb Z)\bigr)
+ \times\bigl(\mathbb C/(\mathbb Z+i\mathbb Z)\bigr)^2,\qquad L_x,L_y>0,
+\end{equation}
+with the first factor carrying the metric in \eqref{FI-III-6-eq-metric-j}. Let $C$ be that first complex torus at fixed points in the other factors. Coordinates $x\in[0,L_x]$, $y\in[0,L_y]$ cover a fundamental cell, with opposite edges identified. Because $C$ is compact and has no boundary, it is an actual cycle to which the preceding Stokes argument can apply. Its period and area are
+\begin{equation}\label{FI-III-6-eq-torus-area}
+ \int_CJ=\int_0^{L_x}dx\int_0^{L_y}dy\,2g
+ =2gL_xL_y=\operatorname{Area}(C).
+\end{equation}
+For $g=3/2$, $L_x=2$, and $L_y=5$, the metric matrix is $\operatorname{diag}(3,3)$, its determinant is $9$, and the coordinate cell has area $10$. Thus the geometric area and $J$ period are both $3\cdot10=30$. The number $30$ is not a dimensionless K\"ahler coordinate; it is an area in these length units.
+
+The homology comparison can also be seen with an explicit nonsaturating torus. Keep the same first-factor coordinates, but displace the embedding in the real $x^2$ direction of the second factor by $x^2=\epsilon\sin(2\pi x/L_x)$, where $\epsilon$ is small enough for a simple graph in its coordinate chart. Leave $y^2$ and the third factor fixed. This periodic graph is compact and smoothly homotopic to $C$ by scaling $\epsilon$ to zero. Let $g_2=1/2$ on the second factor, so its real coordinate metric is Euclidean. The induced real metric and the restricted K\"ahler form become
+\begin{equation}\label{FI-III-6-eq-graph-metric}
+ G_{C_\epsilon}=\begin{pmatrix}
+ 2g+(2\pi\epsilon/L_x)^2\cos^2(2\pi x/L_x)&0\\0&2g
+ \end{pmatrix},\qquad J|_{C_\epsilon}=2g\,dx\wedge dy.
+\end{equation}
+The graph has no $y^2$ tangent, so the second factor contributes no two-form evaluation. Nevertheless its extra $x^2$ slope increases the area density wherever the cosine is nonzero. In particular,
+\begin{equation}\label{FI-III-6-eq-graph-area}
+ \begin{aligned}
+ \operatorname{Area}(C_\epsilon)
+ &=L_y\int_0^{L_x}\!dx\,
+ \sqrt{2g\left[2g+(2\pi\epsilon/L_x)^2\cos^2(2\pi x/L_x)\right]}\\
+ &>2gL_xL_y=\int_{C_\epsilon}J\qquad(\epsilon\ne0).
+ \end{aligned}
+\end{equation}
+Its $J$ period remains fixed by homology while its area grows. This is the compact counterpart of the tilted tangent plane, with no assumption that a new calibrated representative appears.
+
+The complexified coordinate used for worldsheet instantons is a different object. With the book's unit-periodic $B$ convention,
+\begin{equation}\label{FI-III-6-eq-t-coordinate}
+ t_C=\frac{1}{4\pi^2\alpha'}\int_C(B+iJ),\qquad
+ \operatorname{Im}t_C\big|_{B=0}=\frac{2gL_xL_y}{4\pi^2\alpha'}.
+\end{equation}
+At $\alpha'=4$ in the worked cell this is $30/(16\pi^2)$, whereas the area remains $30$. The distinction will matter when the same curve is inserted into a D2 action. The string tension $T_{\rm F1}=1/(2\pi\alpha')$ and the normalization of $t_C$ are inherited conventions; no equality between $t_C$ and a D2 mass is being asserted.
+
+For a K\"ahler manifold of complex dimension $m$, the geometric theorem extends this example. On an oriented complex $k$-plane the form $J^k/k!$ equals its real $2k$-volume form, and its value on any other oriented $2k$-plane is no larger than the volume form. The theorem applies for $1\leq k\leq m$ with the K\"ahler metric and complex orientation. Closedness of $J$ implies closedness of $J^k/k!$ because
+\begin{equation}\label{FI-III-6-eq-jpower-closed}
+ d\!\left(\frac{J^k}{k!}\right)
+ =\frac{k}{k!}\,dJ\wedge J^{k-1}=0.
+\end{equation}
+The general plane inequality is the K\"ahler calibration theorem, cited rather than proved here. Our explicit two-dimensional Gram calculation shows its $k=1$ equality in one coordinate chart, not a proof for every higher-dimensional plane. A holomorphic representative, if it exists and is compact, therefore minimizes volume in its real homology class. Merely specifying a $(1,1)$ class or a period does not supply such a representative. This is the first link from complex geometry to wrapped-brane masses; Chapter 3 will use shrinking ADE two-cycles, while the next section replaces $J$ by a phase-sensitive three-form.
+
+\section{Special Lagrangians}
+\label{FI-III-6-slag}
+
+\paragraph{The physical question.} A real three-cycle in a complex threefold is not a complex curve. How can an oriented real tangent three-plane saturate a geometric volume bound? Begin in standard flat $\mathbb C^3$, with $z^j=x^j+iy^j$, metric $ds^2=\sum_j|dz^j|^2$, and
+\begin{equation}\label{FI-III-6-eq-flat-jomega}
+ J=\sum_{j=1}^3dx^j\wedge dy^j,\qquad
+ \Omega_{\rm unit}=dz^1\wedge dz^2\wedge dz^3.
+\end{equation}
+Here $\Omega_{\rm unit}$ has unit comass relative to this flat metric. The real form $\varphi_\theta=\operatorname{Re}(e^{-i\theta}\Omega_{\rm unit})$ has unit comass and is closed because $\Omega_{\rm unit}$ is constant. The phase $\theta$ selects which oriented real planes can saturate its bound. The statement requires both the metric normalization and closedness; holomorphic notation alone does not fix either property for an arbitrarily rescaled form.
+
+Take real coordinates $u_1,u_2,u_3$ on a diagonal plane and embed it by
+\begin{equation}\label{FI-III-6-eq-diagonal-map}
+ z^j=e^{i\theta_j}u_j=(c_j+is_j)u_j,\qquad
+ c_j^2+s_j^2=1,\qquad j=1,2,3.
+\end{equation}
+Its positively oriented tangent basis is $v_j=c_j e_{x^j}+s_j e_{y^j}$. In the real ambient ordered basis $(e_{x^1},e_{y^1},e_{x^2},e_{y^2},e_{x^3},e_{y^3})$, the tangent matrix is
+\begin{equation}\label{FI-III-6-eq-tangent-matrix}
+ V=\begin{pmatrix}
+ c_1&0&0\\s_1&0&0\\0&c_2&0\\0&s_2&0\\0&0&c_3\\0&0&s_3
+ \end{pmatrix},\qquad G=V^TV=\operatorname{diag}(c_1^2+s_1^2,c_2^2+s_2^2,c_3^2+s_3^2)=I_3.
+\end{equation}
+The oriented volume density is therefore $\sqrt{\det G}=1$. Each tangent lies in a different complex coordinate line. Every pair is annihilated by $J$, including the three off-diagonal pairs. In matrix form,
+\begin{equation}\label{FI-III-6-eq-jmatrix}
+ \bigl(J(v_a,v_b)\bigr)_{a,b=1}^3
+ =\begin{pmatrix}0&0&0\\0&0&0\\0&0&0\end{pmatrix},\qquad J|_P=0.
+\end{equation}
+The complex Jacobian of the map $u\mapsto z$ is diagonal. Its determinant gives the three-form evaluation without suppressing the phase,
+\begin{equation}\label{FI-III-6-eq-determinant}
+ \Omega_{\rm unit}(v_1,v_2,v_3)
+ =\det\operatorname{diag}(c_1+is_1,c_2+is_2,c_3+is_3)
+ =\prod_{j=1}^3(c_j+is_j)=e^{i(\theta_1+\theta_2+\theta_3)}.
+\end{equation}
+Thus $\varphi_\theta$ evaluates to $\cos(\theta_1+\theta_2+\theta_3-\theta)$. The chosen orientation saturates precisely when the phase difference is $0$ modulo $2\pi$. The $J$ condition and the phase condition perform different jobs. The first says the plane is Lagrangian; the second selects its oriented special-Lagrangian phase.
+
+A numerical example makes the determinant nontrivial. Choose the three unit factors
+\begin{equation}\label{FI-III-6-eq-asym-factors}
+ a_1=\frac{3+4i}{5},\qquad a_2=\frac{5+12i}{13},\qquad
+ a_3=\frac{8-15i}{17}.
+\end{equation}
+Each has modulus one. Multiplying the first two gives $(-33+56i)/65$; multiplying by the third gives
+\begin{equation}\label{FI-III-6-eq-asym-product}
+ a_1a_2a_3
+ =\frac{(-33+56i)(8-15i)}{1105}
+ =\frac{576+943i}{1105},\qquad 576^2+943^2=1105^2.
+\end{equation}
+Both real and imaginary parts are nonzero. The Gram volume is still one and the entire $J$ matrix is still zero. If $\theta=\arg(576+943i)$, then $\varphi_\theta$ evaluates to one. If we kept the same plane but chose $\theta=0$, its value would be $576/1105<1$. This is an explicit check that the phase cannot be dropped from the volume statement.
+
+The exercise later uses a simpler exact phase. Factors $(3+4i)/5$, $(3-4i)/5$, and $i$ multiply to $i$. Their $J$ pairings vanish, and $\operatorname{Re}(-i\Omega_{\rm unit})$ saturates the oriented unit volume. Figure~\ref{FI-III-6-fig-phase} records the phase and orientation convention without trying to draw the full six-dimensional ambient space.
+
+\begin{figure}[H]
+\centering
+\input{chapter-IV.6/figures/phase.tex}
+\caption{Phase of the unit-normalized three-form on a diagonal oriented plane. Each real tangent $v_j$ lies in its own $(x^j,y^j)$ complex line, so the pairwise $J$ values vanish. Their complex factors multiply to the phase shown at right. Reversing the orientation changes the signed form evaluation by a minus sign and shifts its phase by $\pi$; the positive Gram volume stays one.}
+\label{FI-III-6-fig-phase}
+\end{figure}
+
+Orientation reversal replaces $(v_1,v_2,v_3)$ by, for example, $(v_2,v_1,v_3)$. Its real Gram determinant remains one, but the determinant in \eqref{FI-III-6-eq-determinant} changes sign. The phase therefore shifts by $\pi$. The same reversal changes an oriented brane charge and signed period, not the positive energy of the object. In the standard phase-zero statement, $J|_P=0$ and $\operatorname{Im}\Omega_{\rm unit}|_P=0$ must be accompanied by the orientation for which $\operatorname{Re}\Omega_{\rm unit}|_P$ is positive. Otherwise the opposite orientation satisfies the vanishing equations but does not saturate the same phase-zero calibration.
+
+A nonzero holomorphic rescaling illustrates why normalization is physical information. Replace $\Omega_{\rm unit}$ by $c\Omega_{\rm unit}$ for constant $c\in\mathbb C^*$. The period scales by $c$, and $\operatorname{Re}(e^{-i\theta}c\Omega_{\rm unit})$ has comass $|c|$ rather than one. One must divide by the metric norm and adjust the phase before using a unit volume inequality. A varying holomorphic top-form multiplier remains closed in complex dimension three, but dividing by its generally varying metric norm need not preserve closedness. Both properties must be checked for the resulting real form. The flat calculation proves none of the global existence assertions for a special-Lagrangian representative. The general phase-zero characterization and the calibrated volume theorem are cited mathematical results. In the following section the safely realized complex torus, rather than an assumed special-Lagrangian three-cycle, supplies the explicit D2 energy.
+
+\section{Wrapped brane central charges}
+\label{FI-III-6-wrapped}
+
+\paragraph{The physical question.} Once a geometric cycle realizes a volume bound, what mass follows for a wrapped brane? Start with a deliberately narrow background. Let a static D2 occupy noncompact time and the smooth spatial torus $C$ of Section~\ref{FI-III-6-kahler}. Use an unwarped product metric, constant dilaton $g_s>0$, vanishing background $B$ and worldvolume $F$, and no induced lower charges or curvature terms. The leading string-frame DBI action has the metric-only form
+\begin{equation}\label{FI-III-6-eq-dbi}
+ S_{\rm DBI}=-\tau_2\int dt\,d^2\sigma\,
+ \sqrt{-\det P[G]_{\alpha\beta}},\qquad
+ \tau_2=\frac{1}{(2\pi)^2\alpha'^{3/2}g_s}.
+\end{equation}
+Here $P[G]$ denotes the induced worldvolume metric and $\tau_2$ includes the constant inverse string coupling. This is the same rest-tension convention used throughout the book. A more general DBI action would include $B+2\pi\alpha'F$, but those fields have been set to zero in this calculation.
+
+Use worldvolume coordinates $(t,x,y)$ and the static embedding of $C$. The induced matrix and its determinant are explicit,
+\begin{equation}\label{FI-III-6-eq-worldvolume-metric}
+ P[G]_{\alpha\beta}=\operatorname{diag}(-1,2g,2g),\qquad
+ -\det P[G]=(2g)^2.
+\end{equation}
+The action becomes $-\int dt\,M_{\rm lead}$ with
+\begin{equation}\label{FI-III-6-eq-leading-mass}
+ M_{\rm lead}=\tau_2\int_0^{L_x}\!dx\int_0^{L_y}\!dy\,2g
+ =\tau_2\operatorname{Area}(C)=\tau_2\int_CJ.
+\end{equation}
+The last equality uses the complex orientation and the fact that this particular $C$ is holomorphic. In another orientation, the signed $J$ period changes sign but the square root in the DBI energy does not. A brane and its orientation-reversed charge carrier need not preserve the same supersymmetries even though both have nonnegative rest energy.
+
+For the earlier cell, $g=3/2$, $L_x=2$, $L_y=5$, $\alpha'=4$, and $g_s=1/2$. The metric gives $\operatorname{Area}(C)=30$. Since $\alpha'^{3/2}=8$, the tension factor is $\tau_2=1/[4(2\pi)^2]$. Therefore
+\begin{equation}\label{FI-III-6-eq-mass-numeric}
+ M_{\rm lead}=\frac{30}{4(2\pi)^2},\qquad
+ (2\pi)^2M_{\rm lead}=\frac{15}{2}.
+\end{equation}
+This computation uses the physical area $30$, not $\operatorname{Im}t_C=30/(16\pi^2)$. The two quantities serve different roles. The latter is a dimensionless worldsheet coordinate, while the former is the metric factor in this zero-field D2 action. It is also clear which step would fail in a warped background: the induced time and spatial metric factors could no longer be replaced by the constant matrix above.
+
+The calibration argument constrains the leading geometric energy for a fixed homology class of realized compact competitors. In the restricted background, each candidate has $M_{\rm lead}=\tau_2\operatorname{Area}$ and positive $\tau_2$, so \eqref{FI-III-6-eq-minimization} implies
+\begin{equation}\label{FI-III-6-eq-energy-bound}
+ M_{\rm lead}(C')\geq\tau_2\int_{C'}J
+ =\tau_2\int_CJ=M_{\rm lead}(C)
+\end{equation}
+when $C'$ is compact, homologous and compared in the same restricted action. This is a geometric energy comparison. It does not by itself identify the right-hand side with an exact spacetime central charge or prove that the full quantum theory contains a one-particle BPS state.
+
+The graph torus from Section~\ref{FI-III-6-kahler} lets us see an energy difference rather than only an inequality. Put $k=2\pi/L_x$. At fixed positive $g,L_x,L_y$, expand for small slope $|\epsilon k|/\sqrt{2g}$:
+\[
+ \sqrt{2g\left[2g+\epsilon^2k^2\cos^2(kx)\right]}
+ =2g+\frac{\epsilon^2k^2}{2}\cos^2(kx)+O(\epsilon^4).
+\]
+Integrating over $x$ and $y$, with the average of $\cos^2(kx)$ equal to $1/2$, and multiplying the area difference by $\tau_2$ gives
+\begin{equation}\label{FI-III-6-eq-graph-energy}
+ \operatorname{Area}(C_\epsilon)-\operatorname{Area}(C)
+ =\frac{\epsilon^2k^2L_xL_y}{4}+O(\epsilon^4),\qquad
+ M_{\rm lead}(C_\epsilon)-M_{\rm lead}(C)
+ =\tau_2\frac{\pi^2\epsilon^2L_y}{L_x}+O(\epsilon^4).
+\end{equation}
+The first nonzero correction is positive. This local expansion agrees with the exact strict inequality in \eqref{FI-III-6-eq-graph-area}. It is a restricted classical fluctuation energy; it is not a calculation of the quantum spectrum or a stability chamber.
+
+The dimensions also check the normalization. Since $[\alpha']=\text{length}^2$ and $g_s$ is dimensionless, $[\tau_2]=\text{length}^{-3}$. Multiplying by $[\operatorname{Area}(C)]=\text{length}^2$ gives $[M_{\rm lead}]=\text{length}^{-1}$. The dimensionless period $t_C$ cannot replace the area in this action without an additional length scale. This dimensional check is particularly useful when translating a source that absorbs $\alpha'$ into its K\"ahler coordinates.
+
+A BPS equality in spacetime needs a supersymmetric embedding in a specified compactification, a charge map into its superalgebra, a common normalization of that algebra, and control of background fields and induced charges. State existence and stability add dynamical questions. It is useful to name the source frames precisely. The three-cycle conditions in Becker, Becker and Strominger describe a supersymmetric \emph{Euclidean M2-brane} map. Their normalized $e^{-K}\Omega$ and associated period bound are in that source's units and do not identify our flat $\Omega_{\rm unit}$ or the Lorentzian D2 tension above. Their comparison with an IIB D3 wrapped on a three-cycle to form a four-dimensional black hole is conditional on the physical identification discussed there. A Euclidean instanton action, a D3 black-hole mass and a Lorentzian wrapped D2 particle mass are different observables.
+
+The large-volume D2 discussion in the mirror-symmetry source likewise uses its own $\lambda$ and K\"ahler units. It supports the area dependence for its setup, but it does not supply the coefficient in \eqref{FI-III-6-eq-dbi} without translation. Chapter III.9 supplies brane boundary and supersymmetry language; it should not be replaced by a volume formula alone. The later ADE applications need the relevant compactification, charges and light-state dynamics. The next section tests what can be learned from complex periods before those ingredients are available.
+
+\section{Marginality and limitations}
+\label{FI-III-6-marginality}
+
+\paragraph{The physical question.} When can the charges of two objects lie at a marginal BPS threshold? First do the calculation for two complex numbers $Z_1=a+ib$ and $Z_2=c+id$. The ordinary triangle inequality reads
+\begin{equation}\label{FI-III-6-eq-triangle}
+ |Z_1+Z_2|\leq |Z_1|+|Z_2|.
+\end{equation}
+
+\begin{figure}[H]
+\centering
+\resizebox{.83\linewidth}{!}{\input{chapter-IV.6/figures/periods.tex}}
+\caption{Complex-period arithmetic. Left, $(0,0)\to(3,4)\to(9,12)$ gives $|Z_1+Z_2|=15$. Right, the red head-to-tail $-Z_2$ runs from $(3,4)$ to $(-3,-4)$ with length $10$; the green resultant from $(0,0)$ to $(-3,-4)$ has length $5$. Both shafts are offset to expose the blue $Z_1$, with dotted connectors to their true endpoints. Neither panel implies stability.}
+\label{FI-III-6-fig-periods}
+\end{figure}
+
+For nonzero $Z_1,Z_2$, square both sides. Equality is equivalent to $\operatorname{Re}(Z_1\overline{Z}_2)=|Z_1||Z_2|$. Written in real components, the dot and oriented area are
+\begin{equation}\label{FI-III-6-eq-dot-cross}
+ D=ac+bd,\qquad A=ad-bc,\qquad
+ D^2+A^2=(a^2+b^2)(c^2+d^2).
+\end{equation}
+The identity shows that equality requires $A=0$ and $D>0$. The first condition makes the two arrows collinear. The positive dot product rules out opposite directions. If either $Z_i=0$, equality is automatic but the zero complex number has no phase, so it should not be called positively phase-aligned.
+
+Take $Z_1=3+4i$ and $Z_2=6+8i$. The first has length $\sqrt{3^2+4^2}=5$; the second has length $\sqrt{6^2+8^2}=10$. Their area is $3\cdot8-4\cdot6=0$, and their dot product is $3\cdot6+4\cdot8=50>0$. Their sum is $9+12i$ and has length $15$, so the inequality saturates:
+\begin{equation}\label{FI-III-6-eq-aligned-example}
+ |Z_1+Z_2|=|9+12i|=15=5+10=|Z_1|+|Z_2|.
+\end{equation}
+Figure~\ref{FI-III-6-fig-periods} draws these numbers as arrows in the same complex plane. Its second panel reverses the second charge. The second arrow then has length ten and points the other way. The resulting sum is $Z_1-Z_2=-3-4i$, with positive modulus five, not a negative mass and not the threshold sum fifteen.
+
+
+
+The same conclusion can be seen directly from the squared gap,
+\begin{equation}\label{FI-III-6-eq-gap}
+ (|Z_1|+|Z_2|)^2-|Z_1+Z_2|^2
+ =2\bigl(|Z_1||Z_2|-\operatorname{Re}(Z_1\overline{Z}_2)\bigr)\geq0.
+\end{equation}
+To interpret the equality as a threshold, suppose a specified spacetime theory has an additive charge map $Z(\gamma_1+\gamma_2)=Z(\gamma_1)+Z(\gamma_2)$, with $Z_i=Z(\gamma_i)$, and two constituent BPS states whose masses saturate $M_i=|Z_i|$ in the same normalization. Then the actual two-particle threshold obeys
+\begin{equation}\label{FI-III-6-eq-bps-threshold}
+ M_1+M_2=|Z_1|+|Z_2|\geq|Z(\gamma_1+\gamma_2)|.
+\end{equation}
+For nonzero constituents, equality with the total-charge BPS bound holds precisely when their phases align positively. A putative one-particle BPS state of charge $\gamma_1+\gamma_2$ would have mass $|Z(\gamma_1+\gamma_2)|$ if it exists; equality of the bounds neither constructs that state nor establishes its normalizability or stability. If a constituent does not saturate its BPS bound, the displayed first equality does not hold. A formal pair of geometric periods does not supply the charge map, constituent states or their masses.
+
+Two nearby algebraic cases sharpen the equality condition. If the second charge is reversed, its new complex number is $-Z_2=-6-8i$. The oriented area with $Z_1$ is still zero, but the dot product is now $-50<0$. The arrows are collinear and opposed, so
+\begin{equation}\label{FI-III-6-eq-opposite}
+ |Z_1+(-Z_2)|=|{-3-4i}|=5=\bigl||Z_2|-|Z_1|\bigr|,
+ \qquad |Z_1|+|-Z_2|=15.
+\end{equation}
+The modulus five is a charge-sum modulus. It is not a negative energy, and the equality in \eqref{FI-III-6-eq-triangle} is now strict. If instead one input is zero, the triangle equality holds trivially,
+\begin{equation}\label{FI-III-6-eq-zero-period}
+ |Z_1+0|=|Z_1|+0,\qquad \arg 0\text{ is undefined}.
+\end{equation}
+There is no second phase to align. A zero central charge in a physical model could have other consequences, but the complex-number identity alone does not decide them.
+
+For a genuinely noncollinear comparison, keep $Z_1=3+4i$ and take $Z_3=4+3i$. Both moduli equal five. The oriented area is $3\cdot3-4\cdot4=-7$, while the dot product is $3\cdot4+4\cdot3=24$. Direct addition gives
+\begin{equation}\label{FI-III-6-eq-nonaligned}
+ |Z_1+Z_3|=|7+7i|=\sqrt{98}<10=|Z_1|+|Z_3|.
+\end{equation}
+The strict gap is geometric. Two vectors at different phases cannot add to the sum of their lengths. This comparison checks the sign in the dot-product test without invoking a stability model.
+
+The aligned numbers above give a definite missing-premise case. Suppose a geometric calculation supplies periods $3+4i$ and $6+8i$ for two proposed charges, with no compactification or spectrum specified. It establishes $|Z_1+Z_2|=15=|Z_1|+|Z_2|$ as complex arithmetic. It supplies neither two physical constituent states with masses $5$ and $10$ in one BPS normalization nor an additive spacetime charge map. Thus $15$ is not yet an established two-particle mass threshold. Even after those premises are supplied, the equation would only put the two-particle threshold at the total-charge bound; a normalizable one-particle BPS state and its stability in a chosen chamber remain undetermined. A local phase-zero patch or a pair of periods also does not establish smooth compact representatives of the proposed classes. The Euclidean M2 example discussed above computes an instanton action with all three worldvolume directions internal; it does not supply the timelike worldline of the Lorentzian D2 particle. Exercise E5 asks the reader to identify these distinct missing steps in writing.
+
+The common misconception is to turn a local calibration or two aligned arrows into an existence theorem for a BPS state. The proved geometric implication goes in the narrower direction. A realized compact calibrated cycle minimizes volume among compact homologous competitors. A specified leading brane action then assigns a restricted energy. A sourced supersymmetry construction can connect that object to a spacetime BPS bound. Later chapters add the relevant charge and dynamical dictionaries for ADE vanishing cycles and wrapped-brane states; this chapter supplies the geometric test and the boundary of what it can establish.
+
+\section{Exercises}
+\label{FI-III-6-exercises}
+
+The first four exercises have exact-answer fields in the reader companion. State the intermediate argument on paper even when submitting only the requested fields. The fifth exercise is written reasoning.
+\begin{enumerate}
+\item[\textbf{E1.}] In standard flat $\mathbb C^2$, orient the plane by $e_{x^1}$ and $(3/5)e_{y^1}+(4/5)e_{x^2}$. Compute the real Gram and $J$ matrices. Submit the $J$ pullback, area and whether $J$ saturates the bound as \texttt{pullback}, \texttt{volume} and \texttt{saturates}.
+\item[\textbf{E2.}] For the flat holomorphic torus with $g=3/2$, $L_x=2$, $L_y=5$, $\alpha'=4$, $g_s=1/2$, $B=F=0$ and constant dilaton, submit $\int_CJ$, area and $(2\pi)^2$ times the leading wrapped D2 rest mass as \texttt{J\_period}, \texttt{area} and \texttt{mass\_times\_4pi2}. Explain why $\operatorname{Im}t_C$ is a different quantity.
+\item[\textbf{E3.}] For the oriented diagonal plane in flat $\mathbb C^3$ with unit factors $(3+4i)/5$, $(3-4i)/5$, $i$, compute the Gram matrix, the three $J$ cross-pairings and the complex determinant of $\Omega_{\rm unit}$. Submit its real and imaginary parts as \texttt{omega\_re}, \texttt{omega\_im}, and the pairings as \texttt{J\_12}, \texttt{J\_13}, \texttt{J\_23}. State the phase of the saturating real form.
+\item[\textbf{E4.}] For $Z_1=3+4i$ and $Z_2=6+8i$, compute the dot and oriented-area conditions. Submit positive alignment, $|Z_1|$, $|Z_2|$, $|Z_1+Z_2|$ and $|Z_1-Z_2|$ as \texttt{aligned\_positive}, \texttt{abs\_z1}, \texttt{abs\_z2}, \texttt{abs\_sum} and \texttt{anti\_abs\_sum}. Explain the zero-period and opposite-charge cases without asserting stability.
+\item[\textbf{E5.}] Explain which additional geometric and physical premises are needed before a locally calibrated cycle and aligned periods imply an actual stable BPS object. Distinguish a Euclidean membrane instanton from a Lorentzian D2 particle. Identify a cited theorem, a local calculation and a physical premise in your answer.
+\end{enumerate}
+
+\section{Take-home message}
+\label{FI-III-6-takehome}
+
+\begin{keybox}{Take-home message}
+A closed form bounded by oriented volume turns a realized compact saturating cycle into a volume minimizer in its real homology class. In the book's metric convention, a holomorphic flat torus has $\int_CJ=\operatorname{Area}(C)=2gL_xL_y$. A unit-normalized holomorphic three-form detects the phase of an oriented Lagrangian three-plane. In the stated zero-field, constant-dilaton D2 model, the leading rest energy is $\tau_2\operatorname{Area}(C)$. Spacetime BPS equality and an actual stable state require a supersymmetric charge map and dynamical input. Positive period alignment is a necessary threshold condition, not that input.
+\end{keybox}
+
+After this chapter the reader should be able to test an oriented plane inequality, reproduce the compact Stokes argument, translate the book's K\"ahler metric into area, evaluate a diagonal special-Lagrangian phase, and separate a leading action calculation from a state-existence claim. The geometric theorem used for higher complex dimension and the flat special-Lagrangian characterization are cited at their stated hypotheses; they are not consequences of the finite examples alone. Chapter 7 will use intersection and period data in K3 geometry, while later wrapped-brane constructions must supply their own superalgebra, charge and stability information.
+
+\section*{Status and sources}
+\addcontentsline{toc}{section}{Status and sources}
+\markboth{Status and sources}{Status and sources}
+
+Section~\ref{FI-III-6-bound} uses the calibration definition and compact real-homology minimization theorem \ec{MATH}, cited rather than proved here, in \textcite[physical PDF pp.~24--25, Section~6.2 and Proposition~6.1]{FI_III_06_Joyce2002SLag}. The tilted-plane Gram and form computation is explicit algebra \ec{MATH}. Closedness, compactness, orientation and an already realized representative are required. The zero calibration is allowed by the definition but does not calibrate a positive-dimensional submanifold.
+
+Section~\ref{FI-III-6-kahler} uses the convention $ds^2=2g_{a\bar b}dz^a d\bar z^b$ and $J=ig_{a\bar b}dz^a\wedge d\bar z^b$. The metric-factor translation, torus area and dimensionless-period distinction are local calculations \ec{MATH}. The periodic graph perturbation, its induced Gram matrix, unchanged $J$ period and strict area excess are further local calculations in this flat torus. These flat-torus calculations do not prove a general calibration theorem. The general $J^k/k!$ plane inequality is a cited K\"ahler theorem \ec{MATH}, cited rather than proved here, from \textcite[physical PDF p.~26, Section~6.4]{FI_III_06_Joyce2002SLag}. The $t_C$ normalization is the dimensionless period defined above; the torus does not establish existence in an arbitrary class.
+
+Section~\ref{FI-III-6-slag} calculates the unit flat diagonal-plane Gram, $J$ and complex determinant \ec{MATH}. The phase-zero characterization with its orientation is cited at its flat hypotheses from \textcite[physical PDF pp.~27--28, Section~7 and Proposition~7.3]{FI_III_06_Joyce2002SLag}. Unit comass belongs to the declared flat metric; a rescaled holomorphic form needs its own metric norm and closedness check. This section supplies no global representative theorem.
+
+Section~\ref{FI-III-6-wrapped} uses the metric-only induced action of \textcite[physical PDF pp.~70--71, Section~3.10, eqs.~(179)--(183)]{FI_III_06_Johnson2000Dbranes}, translated to the physical tension $\tau_2$. The restricted area energy and numerical value are action and arithmetic calculations \ec{MATH} under the stated zero-field, constant-dilaton, unwarped assumptions. The small-slope density expansion and integrated graph-energy excess are additional local algebra applied to that same restricted action, distinct from the cited calibration theorem. The large-volume D2 area discussion in \textcite[physical PDF p.~626, Section~32.3]{FI_III_06_HoriEtAl2003Mirror} uses different units. The Euclidean M2 conditions and normalized period in \textcite[physical PDF pp.~9, 12, eqs.~(2.17)--(2.18), (2.32)]{FI_III_06_BeckerBeckerStrominger1995} and conditional IIB D3 black-hole discussion on physical pp.~16--17 are source-frame statements, taken as physical premises. They provide no universal Lorentzian D2 central-charge coefficient or state-existence theorem here.
+
+Section~\ref{FI-III-6-marginality} derives the positive-alignment and opposite-charge arithmetic \ec{MATH}. The conditional central-charge interpretation uses the A-brane period context in \textcite[physical PDF p.~873, Section~39.5]{FI_III_06_HoriEtAl2003Mirror} and the source-specific three-cycle discussion in \textcite[physical PDF pp.~16--17, Section~2.6]{FI_III_06_BeckerBeckerStrominger1995}, taken as physical premises. A common spacetime superalgebra and charge normalization, realized cycles and stable states remain separate physical premises, not a decoupling-limit claim. No wall-crossing rule, quantum-exact mass, projector formula or full spectrum is derived. The chapter's four bounded exercise tasks check only the displayed algebra and restricted action; E5 tests the missing-premise explanation in writing.
+
+\enlargethispage{4\baselineskip}
+\clearpage
+\printbibliography[heading=subbibliography]

@@ -1,0 +1,380 @@
+\chapter{Orientifolds and unoriented strings}
+\label{FI-I-7-chapter}
+
+\section{An open string loses its arrow}
+\label{FI-I-7-opening}
+
+An open string ending on a stack of D-branes has an ordered pair of endpoint labels. If one follows the string from $\sigma=0$ to $\sigma=\pi$, the first label is $i$ and the second is $j$. Worldsheet orientation reversal follows the same string in the opposite direction. It exchanges the labels. Gauging this operation changes the open-string states that survive, and it also allows nonorientable worldsheet surfaces. These two consequences lead, respectively, to orthogonal or symplectic gauge algebras and to crosscap contributions to Ramond--Ramond (RR) charge.
+
+\begin{figure}[H]\centering
+\input{chapter-II.7/figures/parity.tex}
+\caption{Left: $\Omega$ reverses the orientation of an open segment and exchanges its ordered Chan--Paton endpoints. The arrow marks increasing $\sigma$, not a spacetime velocity. Right: when parity is combined with a target reflection $R$, a brane at $y$ has an image at $-y$ and the fixed locus $y=0$ supports an orientifold plane. Pure Type I $\Omega$ has no transverse reflection or separated image pair.}
+\label{FI-I-7-fig-parity}
+\end{figure}
+
+The Type I orientifold of Type IIB by worldsheet parity is our running example. We will first work out what happens to an individual endpoint matrix and a massless vector. We then view the one-loop surfaces as exchanges between boundaries and crosscaps. Finally, T-dual O7 and O3 examples show why a charge equation needs an explicit cover or quotient unit. The local projection and the global charge condition answer different questions. Figure~\ref{FI-I-7-fig-parity} fixes the two geometric operations before any matrix calculation.
+
+
+
+\section{Parity as a gauged operation}
+\label{FI-I-7-parity}
+
+What becomes of the ordered string when its orientation is gauged? Let $\Omega$ act on the open-string coordinate by $\sigma\mapsto\pi-\sigma$. A basis state $|\psi,ij\rangle$ has a worldsheet oscillator state $|\psi\rangle$ and endpoints in an $N$-dimensional Chan--Paton space $V$. The endpoint coefficient can be collected into $\lambda\in\operatorname{End}(V)$. In a basis in which $\Omega$ acts on endpoints through an invertible matrix $\gamma_\Omega$, the operation on a component with oscillator parity $\eta_\psi$ is
+\begin{equation}\label{FI-I-7-eq-parity-state}
+ \Omega:|\psi,ij\rangle\longmapsto
+ \eta_\psi(\gamma_\Omega)_{ii'}|\psi,j'i'\rangle
+ (\gamma_\Omega^{-1})_{j'j}.
+\end{equation}
+Thus the operation on the coefficient matrix is a transpose followed by a change of endpoint basis:
+\begin{equation}\label{FI-I-7-eq-parity-matrix}
+ \lambda\longmapsto\eta_\psi\gamma_\Omega
+ \lambda^{\mathsf T}\gamma_\Omega^{-1}.
+\end{equation}
+The transpose is the algebraic record of exchanging the two endpoints. It is not a Hermitian conjugation. In particular, $\lambda_{ij}$ and $\lambda_{ji}$ label the two opposite orientations before the quotient.
+
+The operation can also be seen on the matrix units $E_{ij}$, which have a single nonzero entry in row $i$ and column $j$. With $\gamma_\Omega=I_N$, a parity-even oscillator maps $E_{ij}$ to $E_{ji}$. The two-dimensional span of $E_{ij}$ and $E_{ji}$ therefore has one even and one odd eigenvector when $i\ne j$:
+\begin{equation}\label{FI-I-7-eq-matrix-pairs}
+ E_{ij}^{(+)}=E_{ij}+E_{ji},\qquad
+ E_{ij}^{(-)}=E_{ij}-E_{ji},\qquad
+ (E_{ij}^{(\pm)})^{\mathsf T}=\pm E_{ij}^{(\pm)}.
+\end{equation}
+For $i=j$, the matrix unit is fixed by transposition; its survival still depends on the oscillator parity. This finite eigenspace calculation is the simplest way to see why an endpoint exchange does not just divide the number of states by two in every sector. The diagonal and off-diagonal pieces behave differently.
+
+The orientifold group may contain $\Omega h$, where $h$ is a symmetry of the complete target and worldsheet theory. If $h=1$, the Type I operation is pure parity: there is no target-space reflection whose fixed set could be drawn as a lower-dimensional plane. If $h=R$ reflects transverse coordinates, the fixed set of $R$ is the orientifold locus. A D-brane away from it is accompanied by an image. This geometric distinction matters when we count branes later. The right panel of Figure~\ref{FI-I-7-fig-parity} illustrates a reflection in one coordinate $y$; the label $y=0$ is a fixed locus only in that panel.
+
+For the simple order-two diagonal sector, apply \eqref{FI-I-7-eq-parity-matrix} twice. Suppressing an oscillator phase whose square is one, direct matrix multiplication gives
+\begin{equation}\label{FI-I-7-eq-parity-square}
+ \lambda\stackrel{\Omega^2}{\longmapsto}
+ (\gamma_\Omega\gamma_\Omega^{-\mathsf T})\lambda
+ (\gamma_\Omega^{\mathsf T}\gamma_\Omega^{-1}).
+\end{equation}
+The complete algebra $\operatorname{End}(V)$ includes all pairs of endpoints. If \eqref{FI-I-7-eq-parity-square} acts as the identity on every such matrix, its left factor is central. After an irrelevant overall phase choice and the order-two condition, the familiar possibilities are
+\begin{equation}\label{FI-I-7-eq-gamma-sign}
+ \gamma_\Omega^{\mathsf T}=\epsilon_\Omega\gamma_\Omega,
+ \qquad\epsilon_\Omega=+1\ \hbox{or}\ -1.
+\end{equation}
+The antisymmetric choice requires even $N$. The closure argument uses the complete endpoint algebra and the specified sector. It must not be copied unchanged into a mixed Neumann--Dirichlet sector, where worldsheet phases can differ.
+
+One can see why the complete algebra matters. If $\Omega^2$ acts through $K\lambda K^{-1}$ for every $\lambda\in\operatorname{End}(V)$, then $K$ commutes with each $E_{ij}$. Commuting with all diagonal $E_{ii}$ makes $K$ diagonal; commuting with every off-diagonal $E_{ij}$ makes all its diagonal entries equal. Hence $K$ is proportional to the identity. If only a block-diagonal subalgebra were present, independent scalar factors could remain on its blocks. The full endpoint spectrum removes that ambiguity in this simple sector.
+
+A two-label example makes the state projection tangible. Set $\gamma_\Omega=I_2$ and take an oscillator with $\eta_\psi=+1$. The invariant state built from two different endpoints is
+\begin{equation}\label{FI-I-7-eq-even-pair}
+ |\psi,12\rangle_+=\frac{|\psi,12\rangle+|\psi,21\rangle}{\sqrt2},
+ \qquad \Omega|\psi,12\rangle_+=|\psi,12\rangle_+.
+\end{equation}
+For a parity-odd oscillator, the invariant combination instead has a minus sign between the ordered states. The spacetime field associated with the oscillator therefore determines which endpoint matrix survives. An orientifold is a quotient of the string state space, not merely a quotient of points in spacetime. Chapter~2 supplies the state/operator language; Chapter~6 introduces open endpoints at orbifold images. The same endpoint operation will later project quiver nodes in Volume~V.
+
+For the massless vector, the parity sign has a worldsheet origin. Orient the strip by $d\tau\wedge d\sigma$ and use the outward-normal rule at its edges. At $\sigma=0$ the outward normal is $-\partial_\sigma$ and the induced boundary tangent is $+\partial_\tau$; at $\sigma=\pi$ they are $+\partial_\sigma$ and $-\partial_\tau$. The map $\sigma\mapsto\pi-\sigma$ exchanges the edges while keeping $\tau$ fixed, so it sends the first induced tangent to the negative of the second. The oriented vector boundary insertion, schematically $A_\mu(X)\,\partial_{\rm tangent}X^\mu$, uses this tangent and acquires the odd parity of the standard massless vector vertex, including its superstring completion. By contrast, differentiating $X(\tau,\pi-\sigma)$ with respect to the fixed coordinate $\tau$ produces no chain-rule minus sign. A bosonic Neumann--Neumann cosine expansion checks its mode-coordinate transformation but alone does not determine a superstring NS-state phase. With the sourced vector parity, the invariant state uses the antisymmetric endpoint combination. A transverse scalar or a string between branes with different boundary conditions can carry a different sign; the vector result cannot be used as a universal projection rule for every open field.
+
+\section{Chan-Paton projection}
+\label{FI-I-7-cp}
+
+Why does the parity sign distinguish orthogonal and symplectic vector algebras? The massless open vector oscillator has $\Omega$ parity $-1$. Its Chan--Paton matrix $A$ therefore obeys the invariant-state equation
+\begin{equation}\label{FI-I-7-eq-vector-projection}
+ A=-\gamma_\Omega A^{\mathsf T}\gamma_\Omega^{-1}.
+\end{equation}
+We work in an orthonormal Chan--Paton basis, so the compact gauge generators are also anti-Hermitian, $A^\dagger=-A$. The matrix $\gamma_\Omega$ is unitary in this basis. Both statements are needed before a complex transpose equation can be called a compact real Lie algebra.
+
+First choose the symmetric unitary form and bring it to $\gamma_\Omega=I_N$. Equation~\eqref{FI-I-7-eq-vector-projection} becomes $A=-A^{\mathsf T}$. For each unordered pair $i<j$, one independent real antisymmetric generator has entries $A_{ij}=1$ and $A_{ji}=-1$. The diagonal vanishes. Hence
+\begin{equation}\label{FI-I-7-eq-so-count}
+ \dim_{\mathbb R}\mathfrak{so}(N)
+ =\binom N2=\frac{N(N-1)}2.
+\end{equation}
+For $N=6$ there are five entries above the first diagonal position, four above the second, and then three, two, one:
+\begin{equation}\label{FI-I-7-eq-so-six}
+ 5+4+3+2+1=15,\qquad
+ T_{12}=E_{12}-E_{21},\quad T_{12}^{\mathsf T}=-T_{12}.
+\end{equation}
+Since $T_{12}$ is real antisymmetric, it also satisfies $T_{12}^\dagger=-T_{12}$. This is a count of independent vector generators, not the rank of a group.
+
+The closure under commutators is visible without invoking a group classification theorem. If $A^{\mathsf T}=-A$ and $B^{\mathsf T}=-B$, then
+\begin{equation}\label{FI-I-7-eq-so-closure}
+ [A,B]^{\mathsf T}
+ =(AB-BA)^{\mathsf T}
+ =B^{\mathsf T}A^{\mathsf T}-A^{\mathsf T}B^{\mathsf T}
+ =-[A,B].
+\end{equation}
+Anti-Hermiticity is likewise preserved by commutators. For a small control, $N=2$ leaves only $E_{12}-E_{21}$, a one-dimensional algebra. Increasing $N$ adds one generator for every new unordered pair of labels. This is why the $N=6$ calculation is a combinatorial count rather than a memorized dimension formula.
+
+For the antisymmetric unitary form, let $N=2k$ and choose a real symplectic representative
+\begin{equation}\label{FI-I-7-eq-J}
+ J=\begin{pmatrix}0&I_k\\-I_k&0\end{pmatrix},
+ \qquad J^{\mathsf T}=-J,\quad J^{-1}=-J.
+\end{equation}
+Multiplying the projection equation by $J^{-1}$ shows that it is equivalent to $A^{\mathsf T}J+JA=0$. This is the complex symplectic Lie-algebra equation. To see its independent entries, write $A$ in $k\times k$ blocks and multiply explicitly:
+\begin{equation}\label{FI-I-7-eq-sp-blocks}
+ A=\begin{pmatrix}P&Q\\R&S\end{pmatrix},\qquad
+ A^{\mathsf T}J+JA=0
+ \quad\Longleftrightarrow\quad
+ S=-P^{\mathsf T},\quad Q=Q^{\mathsf T},\quad R=R^{\mathsf T}.
+\end{equation}
+There are $k^2$ complex entries in $P$ and $k(k+1)/2$ in each symmetric block. Intersecting this complex solution space with $A^\dagger=-A$ gives the compact real form with the same numerical dimension:
+\begin{equation}\label{FI-I-7-eq-sp-count}
+ \dim_{\mathbb R}\mathfrak{usp}(2k)
+ =k^2+2\frac{k(k+1)}2=k(2k+1).
+\end{equation}
+Here the equality of the real dimension with that complex count depends on the unitary, orthonormal setup. It is not a property of an arbitrary invertible $\gamma$.
+
+To make the real count explicit, insert $S=-P^{\mathsf T}$ into $A^\dagger=-A$. The top-left block gives $P^\dagger=-P$, so $P$ has $k^2$ real parameters. The off-diagonal blocks give $R=-Q^\dagger$. Because $Q=Q^{\mathsf T}$, it has $k(k+1)/2$ complex entries, or $k(k+1)$ real parameters. Thus
+\begin{equation}\label{FI-I-7-eq-sp-real-count}
+ \#(P,Q,R)_{\rm real}=k^2+k(k+1)=k(2k+1).
+\end{equation}
+The reality condition has paired $Q$ and $R$; it has not simply halved the complex entries in each block. The same compact constraints close under commutators because both $A^{\mathsf T}J+JA=0$ and $A^\dagger=-A$ are preserved by taking commutators.
+
+For $N=4$, set $k=2$. The blocks contribute four entries from $P$ and three from each of $Q,R$, so the answer is ten. A concrete anti-Hermitian generator is
+\begin{equation}\label{FI-I-7-eq-sp-four}
+ A_0=\begin{pmatrix}iI_2&0\\0&-iI_2\end{pmatrix},
+ \qquad A_0^\dagger=-A_0,
+ \qquad A_0^{\mathsf T}J+JA_0=0.
+\end{equation}
+The compact vector algebra is $\mathfrak{usp}(4)$, also denoted $\mathfrak{sp}(2)$ in a convention where the argument is quaternionic rank. The book's $\mathrm{USp}(N)$ uses the even Chan--Paton dimension $N$. The choice of algebra does not by itself fix the global gauge group, its quotient by a center, or the matter content.
+
+The two $N=4$ choices make the distinction particularly sharp. A symmetric $\gamma$ gives $4(4-1)/2=6$ vector generators. An antisymmetric $J_4$ gives $2(2\cdot2+1)=10$. The same number of endpoint labels therefore yields different vector spectra after gauging parity. Conversely, observing a ten-dimensional vector algebra does not determine which scalar or mixed-string states survive. Those sectors must be projected with their own worldsheet parity and endpoint action.
+
+There is a useful failure test for the unitary premise. Take $\gamma=\operatorname{diag}(1,2)$ and solve only $A=-\gamma A^{\mathsf T}\gamma^{-1}$. The diagonal entries vanish, while the off-diagonal entries obey
+\begin{equation}\label{FI-I-7-eq-nonunitary}
+ A_{12}=-\tfrac12 A_{21},\qquad A_{21}=-2A_{12}.
+\end{equation}
+Thus the complex solution space has dimension one. If we also require anti-Hermiticity relative to the unchanged identity metric, $A_{21}=-\overline{A}_{12}$. Combining this with \eqref{FI-I-7-eq-nonunitary} forces $A_{12}=0$. A nonunitary basis transformation would also transform the Hermitian metric; keeping that metric fixed changes the real-form problem. This example explains why a computational rank count cannot classify compact orientifold vector algebras without its physical premises. Volume~VI will use the unitary projection at local nodes, while distinct scalar and mixed-string sectors must carry their own parity signs.
+
+\section{Crosscaps and one-loop channels}
+\label{FI-I-7-channels}
+
+How does a surface without an orientation boundary contribute RR charge? In the open-string loop description, the annulus, M\"obius strip and Klein bottle are distinct vacuum surfaces. After exchanging the role of worldsheet time and space, each is a cylinder carrying a closed string between two ends. An ordinary boundary defines a boundary state $|B\rangle$; a crosscap is the end obtained by identifying opposite points with an orientation reversal and defines $|C\rangle$. Figure~\ref{FI-I-7-fig-channels} follows the two ends of each channel.
+
+\begin{figure}[H]\centering
+\input{chapter-II.7/figures/channels.tex}
+\caption{Closed-channel views of the annulus, M\"obius strip and Klein bottle. The cylinder runs in the indicated $l$ direction; $B$ denotes a D-brane boundary and $C$ a crosscap. Its endpoints are $BB$, $BC$ and $CC$, respectively. The drawing determines which sources can exchange a closed mode, but it does not determine the amplitude normalization or the crosscap sign.}
+\label{FI-I-7-fig-channels}
+\end{figure}
+
+The endpoint dictionary can be read directly from the surfaces. The annulus has two boundaries. The M\"obius strip has one boundary and one crosscap. The Klein bottle has two crosscaps. If $\mathcal D(l)$ denotes propagation of closed modes over length $l$, their schematic terms are
+\begin{equation}\label{FI-I-7-eq-channel-ends}
+ \mathcal A_{\rm A}\sim\langle B|\mathcal D(l)|B\rangle,
+ \qquad\mathcal A_{\rm M}\sim\langle B|\mathcal D(l)|C\rangle,
+ \qquad\mathcal A_{\rm K}\sim\langle C|\mathcal D(l)|C\rangle.
+\end{equation}
+These are channel labels. Their oscillator, ghost and projection factors remain part of the actual worldsheet amplitude. A crosscap is not an extra open-string Hilbert space; it is a closed-channel source associated with an unoriented surface.
+
+The modulus relation illustrates why even the simplest diagram requires conventions. In the selected normalization, let $t$ be the dimensionless loop modulus and $l$ the length coordinate used for the closed cylinder. The same paper's transformation gives three different relations:
+\begin{equation}\label{FI-I-7-eq-moduli}
+ t_{\rm A}=\frac1{2l},\qquad
+ t_{\rm M}=\frac1{8l},\qquad
+ t_{\rm K}=\frac1{4l}.
+\end{equation}
+For example, at $l=3/2$ the three loop moduli are $1/3$, $1/12$ and $1/6$. Thus one cannot use a single bare replacement $t=1/l$ for every surface. The factors in \eqref{FI-I-7-eq-moduli} belong to this coordinate and amplitude normalization; they are not topological invariants of the pictures.
+
+The large-$l$ limit probes the $t\to0$ limit in each loop, but at different rates. If one inserted the annulus relation into the Klein bottle integral, one would assign the wrong measure and could spoil the relative source normalization. The three relations in \eqref{FI-I-7-eq-moduli} are therefore part of the amplitude calculation. The example $l=3/2$ makes the distinction numerical: the M\"obius loop modulus is one quarter of the annulus value, while the Klein value is one half of it.
+
+At large $l$, the exchange can be dominated by massless closed RR modes. Write their boundary and crosscap source coefficients as $q_B$ and $q_C$. With their relative amplitude weights included, the three channels have the familiar square structure
+\begin{equation}\label{FI-I-7-eq-square-structure}
+ q_B^2+2q_Bq_C+q_C^2=(q_B+q_C)^2.
+\end{equation}
+Topology explains the three types of pairings but does not fix $q_C/q_B$ or the coefficient of the mixed term in the fully normalized amplitude. Those numbers must be read from a worldsheet calculation. In particular, the number 32 in the Type I example does not follow by counting crosscaps in Figure~\ref{FI-I-7-fig-channels}.
+
+The square is useful because each term has a channel interpretation. A brane boundary can exchange with another boundary, a boundary can exchange with a crosscap, and two crosscaps can exchange with each other. If the closed RR massless coefficient is normalized to a common propagator, the three contributions can be compared. This is a factorization statement about the sourced amplitude. It is stronger than the bare topology, since the crosscap can carry a sign and the worldsheet calculation chooses the normalization.
+
+There are two complementary ways to see the Type I D9 condition. The ten-form coupling to $n$ D9-branes and the orientifold source has the linear form
+\begin{equation}\label{FI-I-7-eq-tenform-source}
+ S_{\rm source}=i\mu_9(n-32)\int_{M_{10}}A_{10}.
+\end{equation}
+Here $\mu_9$ is the chosen D9 charge unit and $A_{10}$ is a ten-form potential. It has no propagating local degrees of freedom in ten dimensions. Variation with respect to it imposes the source condition $n-32=0$. The absence of a propagating ten-form particle is why the closed-channel language of a ten-form tadpole should be read as a consistency condition, not a literal on-shell particle emitted into a transverse direction.
+
+The independent channel calculation supplies a quadratic control. In the untwisted nine-brane term of a larger Type I K3 orientifold amplitude, the relevant bracket is
+\begin{equation}\label{FI-I-7-eq-GP-bracket}
+ \mathcal B_9=32^2-64\operatorname{Tr}
+ (\gamma_{\Omega,9}^{-1}\gamma_{\Omega,9}^{\mathsf T})
+ +\bigl(\operatorname{Tr}\gamma_{1,9}\bigr)^2.
+\end{equation}
+This term carries its source's overall volume and modular factors. It is one term of that amplitude, which also has five-brane and twisted-sector terms. In the Type I nine-brane control choose the symmetric $\gamma_{\Omega,9}$ and $\gamma_{1,9}=I_n$. The two traces in \eqref{FI-I-7-eq-GP-bracket} are then $n$ and $n$, giving
+\begin{equation}\label{FI-I-7-eq-GP-square}
+ \mathcal B_9=32^2-64n+n^2=(n-32)^2.
+\end{equation}
+At $n=32$ the bracket vanishes. At $n=16$ it is $256$, so the O9 source has not been canceled by merely counting sixteen cover D9 labels. The source amplitude carries a formal $(1-1)$ from NSNS and RR exchange; the two divergent coefficients must vanish separately. Their algebraic subtraction is not a physical cancellation. The linear source in \eqref{FI-I-7-eq-tenform-source} and the square in \eqref{FI-I-7-eq-GP-square} test the same stated D9 normalization in different calculations. Neither equation alone establishes the full Type I worldsheet construction.
+
+One can formulate the separate-cancellation requirement without assigning a spurious value to $1-1$. If $C_{\rm NSNS}$ and $C_{\rm RR}$ denote the two large-cylinder coefficients in a fixed channel, consistency requires
+\begin{equation}\label{FI-I-7-eq-separate-divergences}
+ C_{\rm NSNS}=0,\qquad C_{\rm RR}=0,
+ \qquad\hbox{rather than only }C_{\rm NSNS}-C_{\rm RR}=0.
+\end{equation}
+The displayed source bracket supplies the RR source test at the stated scope. Supersymmetric equality of two opposite divergences cannot substitute for the two conditions.
+
+The source bracket also exposes the three coefficients. Under the stated trace substitutions, it reads
+\begin{equation}\label{FI-I-7-eq-three-coefficients}
+ \underbrace{n^2}_{BB}
+ +\underbrace{(-64n)}_{BC}
+ +\underbrace{32^2}_{CC}.
+\end{equation}
+The mixed coefficient equals $2(n)(-32)$, as required for a square of total source. For $n=24$, the three numbers are $576$, $-1536$ and $1024$. Their sum is $64=(24-32)^2$. At $n=32$, they are $1024$, $-2048$ and $1024$ and sum to zero. The signs here are those of the cited RR bracket in its model and normalization. They are not obtained by drawing the three surfaces.
+
+The linear and quadratic formulas answer related but different questions. Equation~\eqref{FI-I-7-eq-tenform-source} is linear because it is a coupling in the spacetime action. Equation~\eqref{FI-I-7-eq-GP-square} is quadratic because a two-ended cylinder factorizes into a source at each end. The square makes neutrality manifest, while varying the linear coupling states the field equation directly. The ten-form's lack of propagating degrees of freedom limits the particle interpretation of the long-cylinder picture; it does not remove the source condition.
+
+The annulus channel in Chapter~VI.7 will probe a twisted RR source rather than only this untwisted D9 one. The procedure is the same: identify the channel, specify its projection and normalization, and only then read the long-cylinder coefficient. The presence of a crosscap or of a vanishing total vacuum energy does not replace those steps.
+
+\section{O-plane charge units}
+\label{FI-I-7-charges}
+
+What changes when a T-dual charge equation is written on the covering space or on the quotient? An ordinary $\mathrm O p^-$ plane has negative charge in this book's convention and gives the orthogonal projection when a D$p$ stack lies on it. In units where a covering D$p$-brane contributes $+1$, its charge is
+\begin{equation}\label{FI-I-7-eq-op-charge}
+ Q_{\rm cover}(\mathrm O p^-)=-2^{p-4}.
+\end{equation}
+The charge-based superscript is important: a historical source used the opposite $O^+$ name for the negative-charge, orthogonal O7 plane. The reliable translation is its charge and endpoint projection, not the printed sign alone.
+
+Start with the O9/D9 equation. There is one space-filling ordinary $\mathrm O9^-$ source and $32$ covering D9 units. Equation~\eqref{FI-I-7-eq-op-charge} gives $-2^{9-4}=-32$, so
+\begin{equation}\label{FI-I-7-eq-o9-cover}
+ Q_{\rm cover}(\mathrm O9^-)+Q_{\rm cover}(32\mathrm D9)
+ =-32+32=0.
+\end{equation}
+This is also the $n=32$ condition in the previous section. The Chan--Paton vector space has dimension $32$, and its unitary symmetric projection gives $\mathfrak{so}(32)$. A translation of the complete charge equation halves the complete cover equation to $-16+16=0$, but the O9 involution has no separated transverse image positions. The quotient number $16$ in that line is not the Chan--Paton dimension and does not mean sixteen separated D9 pairs.
+
+Now T-dualize two compact directions along the original D9 worldvolume. Their Neumann boundary conditions become Dirichlet conditions, so these directions are transverse to the resulting D7/O7 system. Reflection on the dual two-torus has four fixed points because each circle has two points invariant under $x\mapsto-x$ modulo its period. In coordinates with periods $2\pi R_a$, the fixed-point equation is
+\begin{equation}\label{FI-I-7-eq-torus-fixed-points}
+ x_a\equiv-x_a\pmod{2\pi R_a}
+ \quad\Longleftrightarrow\quad
+ x_a\in\{0,\pi R_a\},\qquad a=1,2.
+\end{equation}
+The ordered pairs $(0,0)$, $(0,\pi R_2)$, $(\pi R_1,0)$ and $(\pi R_1,\pi R_2)$ give the four loci. Their existence is geometric; the charge $-8$ is additional orientifold input. Each ordinary $\mathrm O7^-$ has cover charge $-2^{7-4}=-8$. The total charge is therefore
+\begin{equation}\label{FI-I-7-eq-o7-cover}
+ 4Q_{\rm cover}(\mathrm O7^-)+N_{7,\rm cover}
+ =4(-8)+32=0.
+\end{equation}
+Away from a fixed point, one physical D7 object on the quotient is represented by a brane and its image on the cover. Hence $32$ cover labels correspond to $16$ mobile quotient objects. If they are distributed uniformly, each fixed point is assigned eight cover labels, or four quotient objects. This distribution is an example, not a requirement of the total charge equation. Moving branes changes local gauge enhancement while preserving the global total.
+
+In that uniform arrangement, the quotient charge count at each locus is especially transparent. The local O7 entry is $-4$ and the assigned four quotient D7 objects contribute $+4$. The same integrated total can be obtained with a nonuniform assignment, for example $(q_1,q_2,q_3,q_4)=(16,0,0,0)$ quotient objects, because
+\begin{equation}\label{FI-I-7-eq-o7-distributions}
+ \sum_{a=1}^{4}(q_a-4)=0
+ \quad\Longleftrightarrow\quad
+ \sum_{a=1}^{4}q_a=16.
+\end{equation}
+The first distribution has four zero local entries; the second has one $+12$ and three $-4$ entries. The equation records integrated charge only. It does not certify that every such placement satisfies all local or dynamical consistency conditions.
+
+For six compact reflected directions, there are $2^6=64$ fixed loci. Applying the ordinary $\mathrm O3^-$ row gives $-2^{3-4}=-1/2$ per locus in cover D3 units. Its total is again $-32$:
+\begin{equation}\label{FI-I-7-eq-o3-cover}
+ 64Q_{\rm cover}(\mathrm O3^-)+N_{3,\rm cover}
+ =64\left(-\frac12\right)+32=0.
+\end{equation}
+This is T-dual charge arithmetic for the ordinary row. It is not a direct computation of an O3 crosscap amplitude and does not specify every O3 variant.
+
+The six-dimensional fixed-point count uses the same one-circle equation as \eqref{FI-I-7-eq-torus-fixed-points}. Each of six coordinates has two choices, so the ordered coordinate tuple has $2^6=64$ choices. A single O3 charge is a half-unit in the cover, and $64$ such half-units make $-32$. This is why an individual fractional-looking O3 entry is compatible with an integral total. It does not turn a single mobile D3 object into a fractional brane.
+
+The quotient convention halves both terms of a given covering equation. Thus a fixed O-plane entry is written as half its covering charge and the $32$ covering D$p$ units as $16$ quotient objects. The three examples can be displayed without silently changing the unit midway:
+\begin{equation}\label{FI-I-7-eq-quotient-charges}
+ \begin{aligned}
+ \mathrm O9:&\quad -16+16=0,\\
+ 4\,\mathrm O7:&\quad 4(-4)+16=0,\\
+ 64\,\mathrm O3:&\quad 64\left(-\frac14\right)+16=0.
+ \end{aligned}
+\end{equation}
+Figure~\ref{FI-I-7-fig-charge-units} places these entries beside the covering equations. The factor of two is a translation of the whole source equation. Halving only the O-plane term or only the brane term would give a spurious tadpole. For O7 and O3 a mobile brane-image pair makes the quotient object count geometric. Stuck and fractional objects have different local charge counting and must be specified separately.
+
+The distinction between a Chan--Paton dimension and a quotient object count is clearest at O9. The $32$-dimensional endpoint space enters the vector projection and the trace in \eqref{FI-I-7-eq-GP-bracket}. The number $16$ is what the full source equation reads after division by two. Replacing $n=32$ by $n=16$ in the source bracket would change the amplitude, as the explicit $256$ residual showed. For O7, the same $32$ cover labels can be grouped into sixteen mobile image pairs. These are two uses of a factor of two, connected by T-duality but geometrically different.
+
+\begin{figure}[H]\centering
+\input{chapter-II.7/figures/charge_units.tex}
+\caption{The same ordinary minus-plane charge equations in covering D$p$ units and quotient units. Every source term is halved in the right column. The $16$ on the O9 quotient line is only a translated count; it is not a set of separated image pairs. O3 entries apply to the ordinary untwisted row.}
+\label{FI-I-7-fig-charge-units}
+\end{figure}
+
+A historical naming trap occurs precisely in the O7 example. The source that discusses the standard $T^2/\mathbb Z_2$ orientifold calls each negative-charge O7 plane $O^+$ and states its charge as $-8$; it counts sixteen seven-brane pairs. In this book that same physical row is called $\mathrm O7^-$. Its four planes contribute $4(-8)=-32$, while sixteen cover pairs contribute $+32$. The source's $O^-$ instead denotes a positive-charge plane. We do not transfer its superscript into \eqref{FI-I-7-eq-op-charge}; we transfer the charge and the SO/Sp projection. This translation is enough for the ordinary charge equation and does not import the source's separate compactification without vector structure.
+
+The O3 sign has an additional limit. The O3-associated construction has two independent mod-two discrete choices, one for the NS two-form and one for the RR two-form. Denote them $(\theta_{\rm NS},\theta_{\rm RR})\in\mathbb Z_2^2$. There are four choices of this pair:
+\begin{equation}\label{FI-I-7-eq-o3-bits}
+ (0,0),\quad(1,0),\quad(0,1),\quad(1,1).
+\end{equation}
+An SO/USp projection sign alone is therefore not a complete variant label. Equations~\eqref{FI-I-7-eq-o3-cover} and \eqref{FI-I-7-eq-quotient-charges} use only the ordinary $\mathrm O3^-$ charge row. We do not infer the charges or global gauge groups of the other three choices from this finite table. Later O7 constructions, including the Sen limit, use the cover/quotient distinction; their dynamics require additional input beyond this charge equation.
+
+\section{Local and compact cancellation}
+\label{FI-I-7-cancellation}
+
+When does a projected gauge theory satisfy the string charge condition? A local parity projection answers which open vectors can exist at a chosen stack. It supplies an algebra such as $\mathfrak{so}(N)$ or $\mathfrak{usp}(2k)$. An RR field equation answers a different question: can the total source be supported on the specified transverse space? To see the latter, write a schematic sourced equation for an RR field strength $F$ as
+\begin{equation}\label{FI-I-7-eq-field-source}
+ d{*F}=j_{\rm brane}+j_{\rm O}+j_{\rm extra}.
+\end{equation}
+The last term stands for specified flux, curvature, gauge Chern--Simons or other sources when they occur. On a closed transverse cycle $\Sigma$ of the appropriate dimension, Stokes' theorem gives
+\begin{equation}\label{FI-I-7-eq-integrated-source}
+ 0=\int_\Sigma d{*F}
+ =\int_\Sigma j_{\rm brane}+\int_\Sigma j_{\rm O}
+ +\int_\Sigma j_{\rm extra}.
+\end{equation}
+The simple O7 and O3 charge equations set the last integral to zero and assume ordinary minus planes in the indicated T-dual compact setup. Without those assumptions, their $32$-unit answer is not a universal local rule. A noncompact transverse space may also permit boundary flux; then the same integral argument requires its boundary term.
+
+To isolate the role of compactness, remove a small ball around each source and integrate over the remaining region $U$. Stokes' theorem now reads
+\begin{equation}\label{FI-I-7-eq-boundary-flux}
+ \int_U d{*F}=\int_{\partial U}{*F}.
+\end{equation}
+On a compact space the source fluxes across the small spheres must sum to zero after all other terms are included, since there is no outer boundary. On a noncompact space an outer boundary can carry flux. This is a statement about the chosen RR field and transverse geometry, not a license to discard a source equation. The Type I ten-form illustrates precisely why: its field equation has no transverse flux channel in which to use this escape.
+
+For a noncompact region $U_R$ enclosing the sources and cut off at radius $R$, let $\partial_{\rm out}U_R$ be its outer boundary. The balance is
+\begin{equation}\label{FI-I-7-eq-outer-flux}
+ Q_{\rm source}(U_R)
+ =\int_{\partial_{\rm out}U_R}{*F}.
+\end{equation}
+The right side is absent for a closed compact transverse cycle. It may be nonzero in a noncompact geometry, subject to the actual boundary conditions. Equation~\eqref{FI-I-7-eq-outer-flux} is schematic because the form degree and orientation depend on the RR field under study.
+
+The D9 ten-form is a special boundary of this reasoning. It has no transverse spatial direction through which field lines can escape, even in flat noncompact ten-dimensional spacetime. Varying its coupling gives the zero-cycle constraint directly:
+\begin{equation}\label{FI-I-7-eq-d9-zero-cycle}
+ \delta_{A_{10}}S\propto(n_9-32)=0.
+\end{equation}
+It would be wrong to dismiss this condition just because the Type I spacetime is noncompact. It would also be wrong to model the ten-form as an ordinary propagating closed particle whose flux disperses to infinity. The field equation and the long-cylinder coefficient encode the same source requirement in their stated contexts.
+
+Consider the local projected vector examples from Section~\ref{FI-I-7-cp}. The $N=6$ symmetric case has fifteen vector generators, and the $N=4$ antisymmetric case has ten. Neither number enters \eqref{FI-I-7-eq-d9-zero-cycle} as $n_9$. A local dimension count supplies no information about distant branes or O-planes. Conversely, satisfying the Type I $n_9=32$ source equation does not by itself specify a four-dimensional chiral spectrum after compactification. The gauge anomaly of such a local theory depends on chiral representations and possible inflow or Green--Schwarz terms, schematically
+\begin{equation}\label{FI-I-7-eq-anomaly-data}
+ \mathcal A_{\rm local}
+ =\mathcal A_{\rm chiral\ matter}+\mathcal A_{\rm inflow/GS}.
+\end{equation}
+The two equations may be linked by the dynamics of a particular model. They are still distinct calculations with distinct input data. A numerical crosscap charge is not a cubic anomaly coefficient.
+
+For a concrete logical test, keep the local $N=6$ symmetric endpoint sector fixed. Its vector count remains $15$ whether a distant compact completion contains enough D-branes to satisfy an O7 charge equation or is missing one quotient object. In the latter toy charge equation the integrated charge would be $-16+15=-1$ in quotient units; the local $\mathfrak{so}(6)$ count has not changed. Conversely, add the missing distant object and the global sum becomes zero without determining whether any four-dimensional chiral matter at the local node has an anomaly. The comparison concerns inputs, not two complete string vacua. It shows what a vector-algebra calculation lacks.
+
+A compact O7 example shows the distinction without a general theorem. Put all sixteen quotient D7 objects near one of the four ordinary O7 loci. The global source sum remains
+\begin{equation}\label{FI-I-7-eq-local-distribution}
+ Q_{7,\rm total}=4(-4)+16=0
+ \qquad\hbox{in quotient units}.
+\end{equation}
+The local source at the populated point differs from the source at each unpopulated point. Gauge enhancement at that stack is a local open-string question, whereas \eqref{FI-I-7-eq-local-distribution} sums all four fixed loci. The full closed and open sectors determine allowed compact configurations. The equation alone is only a necessary charge condition under its assumptions.
+
+The same warning applies to the quadratic channel bracket. Its untwisted nine-brane line can vanish while a different twisted RR source remains. In the K3 example from which \eqref{FI-I-7-eq-GP-bracket} was extracted, the amplitude has additional five-brane and fixed-point terms. Solving one square therefore does not solve the entire model. Likewise, a four-dimensional local anomaly may receive inflow or Green--Schwarz contributions that are absent from a vector count. The appropriate comparison in a specific compactification is between its full set of RR field equations and its full spectrum and anomaly-cancellation mechanism.
+
+This is the practical route into the later construction chapters. Volume~VI.7 will track twisted RR contributions that the untwisted source sum omits. Volume~VI.8 will use the transpose rule at a local node. Neither chapter can replace its model-specific source and anomaly calculations with a bare SO/USp label. The practical rule is to declare the parity sector, the RR field and cycle, and the charge unit before comparing local and global statements.
+
+\section{Exercises}
+\label{FI-I-7-exercises}
+
+The first four tasks accept exact structured answers through the companion grader. Show the intermediate calculation on paper before submitting the named fields. The last two require written physical reasoning.
+\begin{enumerate}
+\item\label{FI-I-7-ex-E1} For a massless vector satisfying $A=-\gamma A^{\mathsf T}\gamma^{-1}$ and $A^\dagger=-A$ in an orthonormal Chan--Paton basis, find the compact real Lie-algebra dimensions for $\gamma=I_6$ and $\gamma=J_4$, where $J_4$ is the $k=2$ matrix in \eqref{FI-I-7-eq-J}. Submit the integer fields \texttt{so6\_dimension} and \texttt{usp4\_dimension}. Explain how the block count avoids confusing group rank with algebra dimension.
+\item\label{FI-I-7-ex-E2} On the ordinary $T^2/\mathbb Z_2$ orientifold with four $\mathrm O7^-$ planes, each of charge $-8$ in covering D7 units, assume no extra sources. Give the total O7 covering charge, the required D7 covering count, the quotient physical count, and the quotient count per plane for a uniform placement. Submit \texttt{o7\_cover\_total}, \texttt{d7\_cover\_required}, \texttt{d7\_physical\_required}, and \texttt{d7\_physical\_per\_plane}. Explain why uniform placement is stronger than total neutrality.
+\item\label{FI-I-7-ex-E3} Use $Q_{\rm cover}(\mathrm O p^-)=-2^{p-4}$ to find one O3 and one O9 charge in cover and quotient units. Submit \texttt{o3\_cover} and \texttt{o3\_quotient} as exact rational strings, and \texttt{o9\_cover} and \texttt{o9\_quotient} as integers. State why the O9 quotient line is a translated count rather than a count of separated image pairs.
+\item\label{FI-I-7-ex-E4} Give the two closed-channel endpoint types for the annulus, M\"obius strip and Klein bottle. Submit \texttt{annulus}, \texttt{mobius}, and \texttt{klein}, each as a two-element array of the strings \texttt{boundary} or \texttt{crosscap}. Explain in words why these six endpoint labels do not fix the number $32$ in the Type I RR source.
+\item\label{FI-I-7-ex-E5} A local projected quiver node has a well-defined SO or USp vector algebra. Explain why its four-dimensional anomaly calculation and the compact RR tadpole equation require different information. Name one additional source or term that may enter the integrated RR equation, and state what data a comparison in a specified compactification would require.
+\item\label{FI-I-7-ex-E6} A colleague specifies an O3 model only as ``O3-plus.'' Explain which NS and RR discrete choices must be given to identify a full variant. Explain why the SO/USp projection sign is insufficient, without constructing a charge table for the variants.
+\end{enumerate}
+
+\section{Take-home message}
+\label{FI-I-7-takehome}
+
+\begin{keybox}{Take-home message}
+Worldsheet parity reverses the ordered endpoints of an open string. Its action on the massless vector matrix gives compact orthogonal or symplectic algebras when the Chan--Paton form is unitary in an orthonormal basis. The annulus, M\"obius strip and Klein bottle become boundary--boundary, boundary--crosscap and crosscap--crosscap exchanges. Their actual RR coefficients come from the worldsheet amplitude; in Type I the D9 ten-form source fixes $n_9=32$. O9, O7 and ordinary O3 charge equations agree under T-duality when cover and quotient terms are translated together. Local vector content, RR neutrality and anomaly cancellation are related only through the full data of a specified model.
+\end{keybox}
+
+\section*{Status and sources}
+\addcontentsline{toc}{section}{Status and sources}
+\markboth{Status and sources}{Status and sources}
+
+\noindent\textbf{Section 1.} The physical parity route is \ec{WS} from \textcite[physical PDF pp.~3--4, sec.~2]{FI_I_07_GimonPolchinski1996}. Pure $\Omega$ has no transverse fixed locus; $\Omega R$ includes a target reflection.
+
+\noindent\textbf{Section 2.} Endpoint exchange and order-two closure are \ec{WS} from \textcite[physical PDF pp.~4--6, eqs.~(2.2), (2.6)--(2.8)]{FI_I_07_GimonPolchinski1996}. The two-label eigenspace and complete-matrix argument are \ec{MATH} under the stated sector assumptions.
+
+\noindent\textbf{Section 3.} Vector parity and SO/USp projections are \ec{WS} from \textcite[physical PDF pp.~5--6, eqs.~(2.7)--(2.8)]{FI_I_07_GimonPolchinski1996}. The compact block counts are \ec{MATH} under a unitary Chan--Paton form and anti-Hermitian reality. The deliberately nonunitary $\gamma=\operatorname{diag}(1,2)$ example is a separate \ec{MATH} counterexample: it compares the complex transpose solution with its anti-Hermitian intersection at a fixed identity metric. The real $J$ is the symplectic form used in the Chan--Paton projection. \textcite[physical PDF p.~8]{FI_I_07_Witten1998Baryons} writes $\mathrm{Sp}(k)$ for this book's $\mathrm{USp}(2k)$. Global group form is not fixed.
+
+\noindent\textbf{Section 4.} Channel ends and local moduli are \ec{WS} from \textcite[physical PDF pp.~9--12, eq.~(3.8)]{FI_I_07_GimonPolchinski1996}. The linear nonpropagating ten-form source is \ec{WS} from \textcite[physical PDF pp.~8--9, eq.~(20)]{FI_I_07_Polchinski1995}. The nine-brane bracket and separate NSNS/RR conditions are \ec{WS} from \textcite[physical PDF pp.~19--20, eqs.~(3.30), (4.1)]{FI_I_07_GimonPolchinski1996}. The square and sample values are \ec{MATH}; the bracket is one K3 amplitude term.
+
+\noindent\textbf{Section 5.} The ordinary charge sign and cover units use the orientifold charge and covering-space conventions stated above at \ec{WS} scope. O9/O7 normalization and historical sign translation are \ec{WS} from \textcite[physical PDF p.~9, eq.~(20)]{FI_I_07_Polchinski1995} and \textcite[physical PDF pp.~4, 12--13]{FI_I_07_Witten1998Vector}. O3 fixed-point and unit arithmetic are \ec{MATH} under T-duality, not a direct O3 amplitude. The twisted-cohomology result $H^3(\mathbb{RP}^5,\widetilde{\mathbb Z})=\mathbb Z_2$ is a cited \ec{MATH} input from \textcite[physical PDF pp.~12--14, eqs.~(3.4)--(3.7)]{FI_I_07_Witten1998Baryons}; the integral local system reverses sign around the nontrivial loop. Identifying one such class for each quantized NS and RR two-form is a separate sourced physical premise, with primary evidence classification pending. The source couples these fields to fundamental-string and D-string surfaces, respectively; the joint two-bit statement is not a perturbative fundamental-worldsheet derivation. No variant charge table or global gauge group follows.
+
+\noindent\textbf{Section 6.} Integrated RR equations and extra curvature/gauge terms are \ec{WS} from \textcite[physical PDF p.~8, eqs.~(3.1)--(3.2)]{FI_I_07_GimonPolchinski1996}; the D9 zero-cycle condition is \ec{WS} from \textcite[physical PDF pp.~8--9]{FI_I_07_Polchinski1995}. Cycle integration and the distinction from local anomaly data are \ec{MATH} under stated assumptions. No universal anomaly equivalence or complete CFT is established.
+
+\noindent\textbf{Section 7.} Exercises 1--4 ask \ec{MATH} consequences; Exercises 5--6 require written physical interpretation.
+
+\noindent\textbf{Section 8.} The take-home message summarizes the scoped claims above and makes no additional claim.
+
+\printbibliography[heading=subbibliography]

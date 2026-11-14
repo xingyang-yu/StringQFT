@@ -1,0 +1,17 @@
+\begin{tikzpicture}[x=.9cm,y=.9cm,>=Stealth,font=\small]
+ \foreach \s/\i/\ang/\lab in {0/1/30/{\pi/6},4.4/2/60/{\pi/3},8.8/3/-90/{-\pi/2}}{
+  \begin{scope}[shift={(\s,0)}]
+   \draw[->,gray] (-1.05,0)--(1.45,0) node[right] {$x_{\i}$};
+   \draw[->,gray] (0,-1.65)--(0,1.35) node[above] {$y_{\i}$};
+   \draw[very thick,gray] (0,0)--(1.12,0);
+   \draw[very thick,RoyalBlue,->] (0,0)--({1.22*cos(\ang)},{1.22*sin(\ang)});
+   \draw[->,RoyalBlue] (.48,0) arc[start angle=0,end angle=\ang,radius=.48];
+   \fill (0,0) circle[radius=1.2pt];
+   \node at (0,-2.18) {$\theta_{\i}=\lab$};
+  \end{scope}
+ }
+ \begin{scope}[shift={(8.8,0)}]
+  \draw[BrickRed,thick,dashed,->] (0,0)--(.61,-1.05655);
+  \node[BrickRed,right] at (.75,-1.38) {$-\pi/3$};
+ \end{scope}
+\end{tikzpicture}

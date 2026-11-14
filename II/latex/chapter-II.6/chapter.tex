@@ -1,0 +1,932 @@
+\chapter{Orbifolds: twisted sectors, modular invariance, fixed-point spectra}
+\label{FI-I-6-chapter}
+
+\section{A string can close only on the quotient}
+\label{FI-I-6-opening}
+
+A point on a quotient target has several images in its covering space. A
+closed string can therefore return to an image of its starting point after
+one circuit of its spatial coordinate. Such a string is closed on the
+quotient even though its lifted path is not closed on the cover. The new
+boundary conditions are the first physical difference between an orbifold
+string and a theory obtained by retaining only invariant parent states.
+When a D-brane is placed at the fixed locus, an open string has endpoint
+labels on image branes. Projecting those labels is a second construction,
+acting on a different Hilbert space. Figure~\ref{FI-I-6-fig-strings}
+keeps the two strings separate.
+
+We will answer five questions. Which closed sectors does a finite quotient
+require? How does a twist change spatial oscillators? What does changing
+the cycles of a worldsheet torus demand? Which open fields survive the
+endpoint projection? Finally, how can a discrete phase alter the torus
+sum and the open endpoint algebra? The answers are finite calculations
+inside a consistent parent string theory. They do not by themselves
+construct every possible orbifold CFT or determine every massless state.
+
+\begin{figure}[H]\centering
+\input{chapter-II.6/figures/closed_open.tex}
+\caption{Left: a lifted closed string runs from $x$ to $gx$ during one
+spatial circuit $\sigma\sim\sigma+2\pi$. Its transverse displacement
+vanishes on the fixed line $z_1=z_2=0$, along which $z_3$ is free.
+Right: an open string joins image-brane endpoint spaces $V_j$ and $V_i$;
+its matrix is in $\operatorname{Hom}(V_j,V_i)$. The pictures represent
+different Hilbert spaces, even when both are supported near the same
+fixed locus.}\label{FI-I-6-fig-strings}
+\end{figure}
+
+\section{Gauging a finite target symmetry}
+\label{FI-I-6-gauging}
+
+Why does a finite quotient need new closed states? Let $\Gamma$ be a
+finite symmetry of the complete parent worldsheet theory. Its action must
+include fermions and any internal or gauge degrees of freedom, not just
+the visible target coordinates. For each $g\in\Gamma$ there is a space
+$\mathcal H_g$ of states quantized with spatial boundary condition
+\begin{equation}\label{FI-I-6-eq-twisted-boundary}
+ X(\tau,\sigma+2\pi)=g\cdot X(\tau,\sigma).
+\end{equation}
+The identity sector $\mathcal H_e$ contains ordinary closed strings.
+Retaining $\mathcal H_e^\Gamma$ alone would miss strings obeying
+\eqref{FI-I-6-eq-twisted-boundary} for $g\ne e$. For the ordinary
+orbifold without discrete torsion, the quotient closed state space
+has one sector per conjugacy class,
+\begin{equation}\label{FI-I-6-eq-class-hilbert}
+ \mathcal H_{\rm orb}=\bigoplus_{[g]}\mathcal H_g^{C_\Gamma(g)},
+ \qquad C_\Gamma(g)=\{h\in\Gamma: hg=gh\}.
+\end{equation}
+Conjugation changes the chosen lift of the same quotient string:
+$u\mathcal H_g=\mathcal H_{ugu^{-1}}$. Only elements of the centralizer
+act within a fixed $g$ sector. The projection in that sector is
+\begin{equation}\label{FI-I-6-eq-centralizer-projector}
+ P_g={1\over |C_\Gamma(g)|}\sum_{h\in C_\Gamma(g)}h,
+ \qquad P_g^2=P_g.
+\end{equation}
+The last equality follows because each element $k$ occurs exactly
+$|C_\Gamma(g)|$ times in the double sum $\sum_{h,h'}hh'$. The class sum
+already accounts for conjugate lifts; adding a separate unweighted
+projected copy for every element would overcount them.
+
+For this ordinary projection, an equivalent trace sum makes the
+normalization transparent. Denote by
+$Z[g,h]$ the trace in spatial sector $g$ with temporal insertion $h$,
+defined explicitly in Section~\ref{FI-I-6-torus}. Instead of choosing
+one class representative, sum over each spatial element
+and allowed temporal insertion with one group average:
+\begin{equation}\label{FI-I-6-eq-pair-average}
+ {1\over|\Gamma|}\sum_{\substack{g,h\in\Gamma\\gh=hg}}Z[g,h]
+ =\sum_{[g]}{1\over|C_\Gamma(g)|}
+       \sum_{h\in C_\Gamma(g)}Z[g,h].
+\end{equation}
+For a class of size $|\Gamma|/|C_\Gamma(g)|$, every conjugate
+representative contributes the same trace after relabeling states.
+Multiplying that class size by $1/|\Gamma|$ gives
+$1/|C_\Gamma(g)|$. The finite sum has one projected sector per
+class. Its algebra alone does not specify how the individual traces
+transform when the torus cycles change.
+
+The simplest fixed-set calculation makes the geometry visible. Let
+$\omega=e^{2\pi i/3}$ and let $g$ act on $\mathbb C^3$ with weights
+$(1,-1,0)$,
+\begin{equation}\label{FI-I-6-eq-su2-action}
+ g(z_1,z_2,z_3)=(\omega z_1,\omega^{-1}z_2,z_3),
+ \qquad 1-1=0\pmod 3.
+\end{equation}
+The nontrivial action on $(z_1,z_2)$ lies in $SU(2)$; $z_3$ is a
+spectator. A fixed point of $g$ must solve
+\begin{equation}\label{FI-I-6-eq-fixed-line}
+ (\omega-1)z_1=0,\quad(\omega^{-1}-1)z_2=0,
+ \quad z_3=z_3,
+ \qquad M^g=\{(0,0,z_3):z_3\in\mathbb C\}.
+\end{equation}
+Since $\omega^2$ and $\omega^{-2}$ are also nontrivial, $g^2$ has the
+same fixed complex line. This line can support localized twisted
+motion transverse to it, while a string may propagate along it. In this
+noncompact example a fixed-line equation is not a count of normalizable
+massless particles. The compact $T^6/\mathbb Z_3$ example used below
+has a different action and 27 isolated fixed points. Neither number
+can be transferred to the other geometry.
+
+The coordinate test works for any power of a diagonal cyclic action.
+If a generator has weights $(a_1,\ldots,a_m)$ modulo $n$, then its
+$p$th power fixes coordinate $z_\alpha$ without forcing it to vanish
+exactly when
+\begin{equation}\label{FI-I-6-eq-general-fixed}
+ (\omega^{pa_\alpha}-1)z_\alpha=0,
+ \qquad z_\alpha\text{ free iff }pa_\alpha=0\pmod n.
+\end{equation}
+For $p=1$ or $2$ and weights $(1,-1,0)$, only the third coordinate
+is free. For $p=0$, all three are free and the identity fixes the
+parent. This is geometric input to a fixed-set index, not a
+Hilbert-space projection. The centralizer must still act on the
+states associated with that geometry.
+
+For a nonabelian control, consider $S_3$. Its three conjugacy classes
+are the identity, the three transpositions, and the two three-cycles.
+Their centralizers have sizes $6$, $2$, and $3$, respectively. The
+class-size relation can be checked without character theory:
+\begin{equation}\label{FI-I-6-eq-class-centralizer}
+ |[g]|\,|C_{S_3}(g)|=6,
+ \qquad (|[g]|,|C(g)|)=(1,6),(3,2),(2,3).
+\end{equation}
+Thus the identity sector receives an $S_3$ projection, a representative
+transposition sector receives a two-element projection, and a
+representative three-cycle sector receives a three-element projection.
+Writing $t=(12)$ and $c=(123)$ makes these operations explicit:
+\begin{equation}\label{FI-I-6-eq-s3-projectors}
+ P_e={1\over6}\sum_{u\in S_3}u,\qquad
+ P_t={1\over2}(e+t),\qquad
+ P_c={1\over3}(e+c+c^2).
+\end{equation}
+The identity in $P_t$ and $P_c$ acts on their respective twisted
+spaces. Replacing these two averages by $P_e$ would be invalid:
+an element outside the centralizer sends the selected twisted space
+to a conjugate one. In the abelian $\mathbb Z_3$ example every
+element centralizes every other, so each twisted sector instead uses
+a three-element average.
+The same numbers count commuting ordered pairs:
+\begin{equation}\label{FI-I-6-eq-s3-commuting}
+ \#\{(g,h)\in S_3^2:gh=hg\}
+ =1\cdot6+3\cdot2+2\cdot3=18.
+\end{equation}
+A transposition commutes only with itself and the identity; a
+three-cycle commutes with both three-cycles and the identity. Thus
+one reconstructs 18 without listing all 36 ordered pairs. Calling
+these ``18 sectors'' would be wrong. Eighteen counts torus labels
+before averaging, whereas \eqref{FI-I-6-eq-class-hilbert} has one
+projected Hilbert space per class, hence three in this example.
+The temporal insertion $h$ in a torus trace must commute with its spatial
+twist $g$, so this finite count will recur in the torus calculation.
+It also shows why an unrestricted $h$ sum inside each twisted sector is
+incorrect. Chapter~2 supplies the state and operator language behind
+the sectors; Part III develops the group action and geometry further.
+
+\section{Twisted oscillators}
+\label{FI-I-6-oscillators}
+
+What does the boundary condition do to a coordinate before any GSO or
+mass-shell analysis? Take a complex coordinate $Z$ with a twist
+$e^{2\pi i\theta}$, where $0\leq\theta<1$. If $g^p$ acts on a cyclic
+weight $a$ in $\mathbb Z_n$, the fractional part of $pa/n$ is $\theta$.
+At fixed worldsheet time expand $Z$ into spatial Fourier waves
+$e^{ik\sigma}$. The boundary condition demands
+\begin{equation}\label{FI-I-6-eq-fourier-condition}
+ e^{ik(\sigma+2\pi)}=e^{2\pi i\theta}e^{ik\sigma}
+ \quad\Longrightarrow\quad e^{2\pi i(k-\theta)}=1
+ \quad\Longrightarrow\quad k\in\mathbb Z+\theta.
+\end{equation}
+Conjugating the boundary equation gives a different set for $\bar Z$,
+\begin{equation}\label{FI-I-6-eq-conjugate-modes}
+ \bar Z(\sigma+2\pi)=e^{-2\pi i\theta}\bar Z(\sigma),
+ \qquad k_{\bar Z}\in\mathbb Z-\theta.
+\end{equation}
+These $k$ are exponents of spatial waves. Assigning left- and
+right-moving creation operators needs the full time-dependent field
+expansion and the chosen worldsheet fermion formulation. The two sets
+above are not, by themselves, a physical-state spectrum.
+
+A real target plane contains two real coordinate functions, packaged
+as $Z=X^1+iX^2$ and $\bar Z=X^1-iX^2$. The group rotates the plane
+through $2\pi\theta$, so conjugation reverses the rotation. A single
+integer label $m$ therefore appears as $m+\theta$ in one complex
+combination and $m-\theta$ in the other. Assigning both combinations
+$m+\theta$ would give the wrong boundary behavior when reconstructing
+$X^1$ and $X^2$. At $\theta=0$ the two shifted sets coincide, as
+ordinary periodic coordinates require.
+
+The fate of the coordinate zero mode follows immediately. A spatially
+constant term has $k=0$. For $0<\theta<1$, neither shifted integer set
+contains zero. In the untwisted case $\theta=0$, both do:
+\begin{equation}\label{FI-I-6-eq-zero-mode}
+ k=0\in\mathbb Z+\theta\ \Longleftrightarrow\ \theta=0,
+ \qquad Z_{\rm constant}\text{ is absent when }0<\theta<1.
+\end{equation}
+This is why a twisted string cannot translate freely in the rotated
+plane. Translation along a spectator fixed direction, such as $z_3$
+in \eqref{FI-I-6-eq-fixed-line}, remains available. The distinction
+between transverse and tangent motion is a useful way to read
+Figure~\ref{FI-I-6-fig-strings}.
+
+The zero-mode test also has a geometric form. A constant $Z_0$ would
+obey $Z_0=e^{2\pi i\theta}Z_0$. For a nontrivial phase only $Z_0=0$
+works. This is the fixed-coordinate equation applied to the string's
+center in that plane. Oscillator modes still fluctuate around that
+center, so an absent coordinate zero mode does not mean an empty
+twisted Hilbert space. It means the transverse center cannot be moved
+away from the fixed set while retaining that boundary condition.
+
+For an explicit numerical calculation, take $n=5$, weight $a=2$, and
+$p=1$. Then $\theta=2/5$. The positive shifted labels are obtained by
+listing integers, rather than by guessing a fractional frequency:
+\begin{equation}\label{FI-I-6-eq-two-fifths}
+ \begin{aligned}
+ k_Z&=m+\tfrac25 &&(m=0,1,\ldots)
+       &&=\tfrac25,\tfrac75,\tfrac{12}5,\ldots,\\
+ k_{\bar Z}&=m-\tfrac25 &&(m=1,2,\ldots)
+       &&=\tfrac35,\tfrac85,\tfrac{13}5,\ldots.
+ \end{aligned}
+\end{equation}
+Figure~\ref{FI-I-6-fig-fourier} places the two positive sets on the
+same $k$ axis. The distinct first dots are the observable arithmetic
+consequence of complex conjugation; neither row has a dot at zero.
+\begin{figure}[H]\centering
+\input{chapter-II.6/figures/fourier.tex}
+\caption{First positive spatial Fourier exponents for a $2/5$ twist.
+Blue marks $\mathbb Z+2/5$ for $Z$ and red marks the positive part of
+$\mathbb Z-2/5$ for $\bar Z$. Crosses mark the absent constant terms.
+The dots label spatial waves, not physical oscillator states after
+GSO and mass-shell conditions.}\label{FI-I-6-fig-fourier}
+\end{figure}
+For $p=0$, both sets become integers and their first two strictly
+positive labels are $1,2$, in addition to the constant mode. If the
+chosen group element is $g^2$ instead, the fractional part is $4/5$;
+its positive $Z$ labels begin $4/5,9/5$ and its conjugate labels begin
+$1/5,6/5$. Thus the shift tracks the actual element, not merely the
+abstract cyclic group.
+\begin{equation}\label{FI-I-6-eq-power-two-labels}
+ \theta(g^2)=\tfrac45,\qquad
+ k_Z^{+}(g^2)=\{\tfrac45,\tfrac95,\ldots\},\qquad
+ k_{\bar Z}^{+}(g^2)=\{\tfrac15,\tfrac65,\ldots\}.
+\end{equation}
+The superscript $+$ selects positive exponents; it is not a new
+chirality or a creation-operator convention.
+
+The sign of a spatial exponent matters even when only positive labels
+are requested. For the $2/5$ twist, $-2/5$ belongs to
+$\mathbb Z-2/5$ and is a valid conjugate exponent, while the first
+\emph{positive} one is $3/5$. The first positive label follows by
+choosing the least integer $m$ with $m-\theta>0$. Interchanging
+$Z$ and $\bar Z$ changes this answer from $2/5$ to $3/5$.
+Exercise~\ref{FI-I-6-ex-E1} uses that distinction.
+
+The original $T^6/\mathbb Z_3$ heterotic construction gives a useful
+example of how much more is needed for masslessness. Its specified
+light-cone Green--Schwarz twist has oscillator shifts $\pm1/3$. Its
+particular spin action, $E_8$ gauge embedding, and physical-state
+projection yield nine untwisted and 27 fixed-point twisted
+positive-chirality $\mathbf{27}$ multiplets of $E_6$, hence
+\begin{equation}\label{FI-I-6-eq-heterotic-36}
+ N_{\mathbf{27}}^{\rm untwisted}=9,\qquad
+ N_{\mathbf{27}}^{\rm twisted}=27,\qquad
+ N_{\mathbf{27}}^{\rm total}=36.
+\end{equation}
+The lift in this example is concrete. The geometric order-three
+rotation lies in $SU(3)$ and the source selects an
+$E_6\times SU(3)$ subgroup of the first $E_8$. The group generator
+acts through the center of this gauge $SU(3)$, together with the
+specified action on spacetime fermions that has order three. This
+choice leaves $E_6\times SU(3)\times E_8$ unbroken in the stated
+model. In the untwisted quantization, its projection retains three
+copies of $(\mathbf{27},\mathbf3)$ under $E_6\times SU(3)$.
+Ignoring the latter flavor label only after this step gives
+$3\cdot3=9$ positive-chirality $E_6$ multiplets.
+\begin{equation}\label{FI-I-6-eq-flavor-to-nine}
+ 3(\mathbf{27},\mathbf3,\mathbf1)
+ \quad\longrightarrow\quad
+ 3\cdot\dim(\mathbf3)=9\text{ copies of }\mathbf{27}_{E_6}.
+\end{equation}
+This is a representation count within the specified lift, not a
+character decomposition of every heterotic orbifold.
+
+In a nontrivial twisted sector, the compact coordinate oscillators
+carry shifts $+1/3$ or $-1/3$, while the two uncompactified transverse
+coordinates remain integrally moded. The source uses a light-cone
+Green--Schwarz description. Only its two unshifted spacetime fermions
+have zero modes, giving the needed right-moving helicity doublet.
+On the gauge side, the paper realizes an $O(16)\times O(16)$ subgroup
+with 32 fermions. Its chosen twist reduces the first factor through
+$O(10)\times SU(3)$; the ten unshifted fermions provide a spinor
+that the complete gauge-sector construction fills into an $E_6$
+$\mathbf{27}$. This source-specific state construction supplies one
+positive-chirality $\mathbf{27}$ at each of the 27 isolated fixed
+points. The inverse-twist sector contains the corresponding
+antiparticles. These facts explain the terms in
+\eqref{FI-I-6-eq-heterotic-36}; they are not conclusions of the
+simple spatial Fourier calculation or a generic rule for $SU(3)$
+orbifolds.
+Here the 27 is a model-specific physical spectrum result, not the
+general rule ``one massless multiplet per fixed point.'' The Fourier
+calculation in \eqref{FI-I-6-eq-fourier-condition} knows neither a
+fermion zero-mode projection nor a gauge embedding. Chapter~4 supplies
+GSO language, while Chapter~5 shows why internal gauge data matter in a
+heterotic model. The next question is how these spatial twists are
+organized when the worldsheet itself is a torus.
+\section{Torus sectors and modular closure}
+\label{FI-I-6-torus}
+
+A torus has two independent cycles, so a twisted partition function needs
+two ordered holonomies. Write its covering plane as $\mathbb C/(\mathbb
+Z+\tau\mathbb Z)$, with the spatial $A$ cycle of period $1$ and the
+temporal $B$ cycle of period $\tau$, $\operatorname{Im}\tau>0$. Let
+$g$ act on $A$ and $h$ on $B$. Traversing the boundary of a fundamental
+parallelogram in two orders gives $gh$ and $hg$; consistency requires
+\begin{equation}\label{FI-I-6-eq-commuting-pair}
+ (g,h)\in\Gamma^2,\qquad gh=hg.
+\end{equation}
+In operator language, $h$ is an insertion in the $g$-twisted trace.
+For a consistent lift and a chosen insertion phase, we denote it by
+\begin{equation}\label{FI-I-6-eq-torus-trace}
+ Z[g,h](\tau)=\operatorname{Tr}_{\mathcal H_g}
+ \!\left(h\,q^{L_0-c/24}\bar q^{\bar L_0-\bar c/24}\right),
+ \qquad q=e^{2\pi i\tau}.
+\end{equation}
+Summing over $h\in C_\Gamma(g)$ in this trace gives the
+centralizer projector of \eqref{FI-I-6-eq-centralizer-projector}.
+Summing over spatial twists supplies the other sectors. This gives a
+second view of the class decomposition and explains why the pair
+count in \eqref{FI-I-6-eq-s3-commuting} is relevant to the torus.
+
+For $S_3$, the 18 commuting pairs contribute to the three class
+projectors in distinct proportions. The identity spatial twist has
+six temporal insertions. Each of the three transposition twists has
+two, and each of the two three-cycle twists has three. Dividing the
+all-element sum by six gives exactly the class-weighted sum in
+\eqref{FI-I-6-eq-pair-average}. A temporal element that fails to
+commute with a selected spatial transposition would take its Hilbert
+space to a different conjugate sector, so it cannot be inserted in
+the trace over that single sector. This gives an operator explanation
+of the commuting-pair restriction, independent of the torus picture.
+
+To see which pairs must accompany one another, change the oriented
+cycle basis by an integer row matrix of determinant one,
+\begin{equation}\label{FI-I-6-eq-cycle-change}
+ \binom{A'}{B'}=
+ \begin{pmatrix}k&l\\m&n\end{pmatrix}\binom{A}{B},
+ \qquad kn-lm=1.
+\end{equation}
+Because $g$ and $h$ commute, transport along $kA+lB$ has holonomy
+$g^kh^l$, and similarly for $B'$. The two new geometric periods are
+$k+l\tau$ and $m+n\tau$. Normalizing the first to one gives
+\begin{equation}\label{FI-I-6-eq-cycle-holonomy}
+ (g',h')=(g^kh^l,g^mh^n),
+ \qquad \tau'={m+n\tau\over k+l\tau}.
+\end{equation}
+The period ratio is part of the transformation; a formula for pairs
+alone is not enough to identify a modular operation. Figure~\ref{FI-I-6-fig-cycles}
+shows the row conventions and the ordinary trace $T$.
+
+The determinant condition in \eqref{FI-I-6-eq-cycle-change} keeps the
+new cycles as an oriented integral basis. It is the reason the new
+parallelogram is another fundamental torus domain rather than a
+multiple cover. If one supplied only a pair map such as
+$(g,h)\mapsto(gh,h)$, the map could be associated with the upper
+shear $U$ but would not determine which normalized complex period is
+being called $\tau'$. Computing periods before writing a trace
+identity prevents this ambiguity.
+
+\begin{figure}[H]\centering
+\input{chapter-II.6/figures/cycles.tex}
+\caption{The $A$ cycle is spatial with period $1$ and twist $g$; $B$ is
+temporal with period $\tau$ and insertion $h$. The ordinary trace
+$T$ keeps $A$ and replaces $B$ by $A+B$, so $\tau\mapsto\tau+1$ and
+$(g,h)\mapsto(g,gh)$. The distinct upper shear $U$ replaces $A$ by
+$A+B$, giving $(gh,h)$ and $\tau/(1+\tau)$. Arrowheads define the
+positive cycle orientations.}\label{FI-I-6-fig-cycles}
+\end{figure}
+
+The generators and a commonly confused shear are obtained by direct
+substitution:
+\begin{equation}\label{FI-I-6-eq-stu}
+ \begin{array}{c|c|c|c}
+ & (A',B')&(g',h')&\tau'\\\hline
+ S&(-B,A)&(h^{-1},g)&-1/\tau\\
+ \hline
+ T&(A,A+B)&(g,gh)&\tau+1\\
+ \hline
+ U&(A+B,B)&(gh,h)&\tau/(1+\tau)
+ \end{array}
+\end{equation}
+The $T$ in a trace is the lower shear shown here. Calling the upper
+shear $T$ transposes which cycle carries the twist. The inverse of
+$S$ or a passive pullback changes the written formula again, so every
+cycle statement needs its declared convention.
+
+There is also an operator condition behind the $T$ entry. Directly
+replacing $\tau$ by $\tau+1$ in \eqref{FI-I-6-eq-torus-trace}
+inserts the full phase
+\begin{equation*}
+ \exp\!\left[2\pi i\left(L_0-\bar L_0-
+ {c-\bar c\over24}\right)\right]
+\end{equation*}
+in the $g$-twisted trace. Thus a state of spin
+$s=L_0-\bar L_0$ carries $e^{2\pi i[s-(c-\bar c)/24]}$,
+not automatically $e^{2\pi i s}$. The spin-only form applies if
+the relevant total trace has a trivial vacuum phase, for example
+when its total $c-\bar c$ vanishes modulo 24. If the trace is a
+matter contribution with a nontrivial vacuum phase, the remaining
+sectors and their lift must supply its compensating phase; no such
+compensation follows from the matter trace alone. With a complete,
+anomaly-free lift and level matching for which the full insertion
+acts as the declared spatial action $g$ on $\mathcal H_g$, and with
+compatible temporal insertion phases, one obtains the conditional
+trace relation
+\begin{equation}\label{FI-I-6-eq-trace-t}
+ Z[g,h](\tau+1)=Z[g,hg](\tau).
+\end{equation}
+Finite closure of the pairs does not establish this operator condition,
+the required spin-structure sum, or absence of an orbifold anomaly.
+
+The cyclic $\mathbb Z_3$ case gives a complete finite example. Write
+$g=\omega^a$ and $h=\omega^b$, with $a,b\in\mathbb F_3$. Then the
+pair actions are
+\begin{equation}\label{FI-I-6-eq-z3-st}
+ S(a,b)=(-b,a),\qquad T(a,b)=(a,a+b)\pmod3.
+\end{equation}
+Starting at $(0,1)$, the successive $S$ and $T$ images reach
+$ (2,0),(0,2),(1,0)$ and then all pairs with both entries nonzero.
+An explicit enumeration avoids hiding the orbit size:
+\begin{equation}\label{FI-I-6-eq-z3-orbit}
+ \mathcal O_{(0,1)}=
+ \{(0,1),(0,2),(1,0),(2,0),(1,1),(1,2),(2,1),(2,2)\},
+ \qquad |\mathcal O_{(0,1)}|=8.
+\end{equation}
+The zero pair $(0,0)$ is fixed and forms its own orbit. A sum that
+included $(0,1)$ but omitted $(2,0)$ would fail even the finite
+$S$ closure test. A sum over these nine pairs passes that test; its
+actual partition functions still need the CFT consistency conditions
+just described. Figure~\ref{FI-I-6-fig-orbit} makes both statements
+visible without assigning a partition-function value to a vertex.
+
+It is possible to verify the orbit without trusting a drawing. $S$
+takes $(0,1)$ to $(2,0)$, then to $(0,2)$ and $(1,0)$; applying $T$
+to $(1,0)$ gives $(1,1)$ and $(1,2)$. The $S$ image of $(1,2)$ is
+$(1,1)$ modulo three, while the $S$ image of $(1,1)$ is $(2,1)$.
+Applying $T$ to $(2,1)$ gives $(2,0)$ and then $(2,2)$ in successive
+steps, completing the eight nonzero pairs. Each image is nonzero
+because an invertible integer cycle change remains invertible modulo
+three. The zero pair consequently cannot join this orbit.
+
+\begin{figure}[H]\centering
+\input{chapter-II.6/figures/orbit.tex}
+\caption{The eight nonzero ordered $\mathbb Z_3$ pairs form one orbit
+under the indicated $S$ and ordinary trace $T$ actions; $(0,0)$ is a
+singleton. The vertices are sector labels, not values of $Z[g,h]$.
+The leftmost $S$ arrow takes $(0,1)$ to $(2,0)$.}
+\label{FI-I-6-fig-orbit}\end{figure}
+
+Let $M$ be the smooth compact parent of a suitable supersymmetric
+sigma model. With a well-defined Euler index, a consistent group lift,
+and fixed-set Euler characteristics for every commuting pair, the orbifold
+index is given by the fixed-set sum
+\begin{equation}\label{FI-I-6-eq-orbifold-euler}
+ \chi_{\rm orb}={1\over|\Gamma|}
+ \sum_{\substack{g,h\in\Gamma\\gh=hg}}\chi(M^{g,h}),
+ \qquad M^{g,h}=M^g\cap M^h.
+\end{equation}
+This is an index statement supplied by the supersymmetric orbifold
+construction, not a formula derived from the finite orbit table. In the
+specified compact $T^6/\mathbb Z_3$ example, the identity-pair term
+has Euler characteristic zero, while each of the eight nonzero pairs
+has the 27 common fixed points of that action. Substitution gives
+\begin{equation}\label{FI-I-6-eq-euler-72}
+ \chi_{\rm orb}={0+8(27)\over3}=72.
+\end{equation}
+The factor 27 can itself be understood in that compact model's
+hexagonal two-torus geometry. For one complex torus
+$\mathbb C/\Lambda$ with $\Lambda=\mathbb Z+\omega\mathbb Z$, a point
+fixed by multiplication by $\omega$ obeys
+$\omega z=z+\lambda$ for some $\lambda\in\Lambda$. Shifting the
+representative $z$ by a lattice vector changes $\lambda$ by an
+element of $(1-\omega)\Lambda$. Fixed points are counted by
+\begin{equation}\label{FI-I-6-eq-torus-fixed-three}
+ \Lambda/(1-\omega)\Lambda,
+ \qquad [1-\omega]_{(1,\omega)}=
+ \begin{pmatrix}1&1\\-1&2\end{pmatrix},
+ \qquad \left|\det[1-\omega]\right|=3.
+\end{equation}
+There are three fixed classes per complex torus and hence
+$3^3=27$ on the product of three such factors. This belongs to the
+specified compact geometry, rather than every order-three action.
+For a nonidentity pair $(g^a,g^b)$ here, at least one power is
+nontrivial and their common fixed set is those same 27 points.
+That accounts for the eight equal terms in
+\eqref{FI-I-6-eq-euler-72}.
+Connecting this index to the 36 heterotic families of
+\eqref{FI-I-6-eq-heterotic-36} requires that particular spin and gauge
+lift; the geometric sum by itself does not provide it. Likewise, an
+Euler count for a suitable compact model does not assert that every
+noncompact fixed set has a normalizable massless mode or that every
+quotient has a crepant resolution. The next section adds D-branes and
+therefore a different projection.
+
+\section{Open invariant states}
+\label{FI-I-6-open}
+
+An open string ending on image branes carries Chan--Paton labels at its
+two ends. Write their total endpoint space as
+$V=\mathbb C^K=\bigoplus_i V_i$, where
+$V_i\simeq\mathbb C^{N_i}$ and $K=\sum_i N_i$.
+The labels transform in a unitary representation
+$\gamma\colon\Gamma\to U(K)$. The open gauge field $A_\mu$ transforms
+only through its labels, while a transverse scalar $\Phi_\alpha$ also
+transforms under the geometric action $R$ on its coordinate. In a basis
+that diagonalizes the cyclic target action on these scalar species,
+$R_\alpha(g)$ is the scalar eigenvalue for $\Phi_\alpha$. Their
+invariant-field equations are
+\begin{equation}\label{FI-I-6-eq-cp-invariance}
+ A_\mu=\gamma(g)A_\mu\gamma(g)^{-1},\qquad
+ \Phi_\alpha=R_\alpha(g)\gamma(g)\Phi_\alpha\gamma(g)^{-1}.
+\end{equation}
+These are projections on the open-string vector space. They do not
+identify $\Phi_\alpha$ with a closed $g$-twisted state in
+$\mathcal H_g$. The latter has a twisted spatial boundary condition;
+the former has two endpoints and a matrix of endpoint labels.
+
+For example, the closed sector of the local $SU(2)$ quotient in
+Section~\ref{FI-I-6-gauging} has a string whose lifted coordinate
+closes only after the action of $g$. A brane placed on the fixed line
+instead permits an open string starting on one image-brane space and
+ending on another. Its endpoints need not be identified around a
+closed spatial worldsheet circle. The orbifold acts on both systems,
+but on the open string it acts by simultaneous rotation of an
+oscillator and conjugation of endpoint labels. This is why the two
+projections have different formulas.
+
+Use $\omega=e^{2\pi i/3}$ and take the $\mathbb C^3/\mathbb Z_3$
+action with weights $(1,1,1)$,
+\begin{equation}\label{FI-I-6-eq-c3-action}
+ (z_1,z_2,z_3)\longmapsto
+ (\omega z_1,\omega z_2,\omega z_3),
+ \qquad 1+1+1=0\pmod3.
+\end{equation}
+The action is in $SU(3)$. Decompose the Chan--Paton space into
+$\gamma$ eigenspaces $V_i\simeq\mathbb C^{N_i}$, $i=0,1,2$, with
+\begin{equation}\label{FI-I-6-eq-cp-gamma}
+ V=V_0\oplus V_1\oplus V_2,
+ \qquad \gamma(g)=\operatorname{diag}
+ (\mathbf1_{N_0},\omega\mathbf1_{N_1},\omega^2\mathbf1_{N_2}).
+\end{equation}
+Let row $i$ label the target space $V_i$ and column $j$ the source
+space $V_j$ of a matrix block. Thus
+$A_{ij},\Phi_{ij}\in\operatorname{Hom}(V_j,V_i)$, with dimensions
+$N_i\times N_j$. Conjugation by $\gamma$ multiplies this block by
+$\omega^{i-j}$:
+\begin{equation}\label{FI-I-6-eq-block-phase}
+ \bigl(\gamma(g)M\gamma(g)^{-1}\bigr)_{ij}
+ =\omega^{i-j}M_{ij}.
+\end{equation}
+The gauge field has geometric weight zero, so its block survives iff
+$i=j$ modulo three. Each of the three transverse scalars has weight
+one, so its block survives iff
+\begin{equation}\label{FI-I-6-eq-block-selection}
+ A_{ij}\ne0\ \Longrightarrow\ j=i,
+ \qquad \Phi^\alpha_{ij}\ne0\ \Longrightarrow\ 1+i-j=0\pmod3,
+ \quad\text{or }j=i+1.
+\end{equation}
+Here a nonzero symbol denotes an allowed block, not a claim that its
+vacuum expectation value is nonzero. The directed book edges are
+$0\to1$, $1\to2$, and $2\to0$, with three scalar species on each edge.
+One can check a block directly. For $\Phi_{01}$,
+$R(g)\gamma_0(g)\gamma_1(g)^{-1}=
+\omega\cdot1\cdot\omega^{-1}=1$, so every one of its
+$N_0N_1$ matrix entries survives. For $\Phi_{02}$ the same factor is
+$\omega\cdot1\cdot\omega^{-2}=\omega^{-1}\ne1$, so that block is
+removed. This pair of calculations fixes the arrow orientation
+without appealing to a memorized quiver picture. Repeating it at
+$i=1,2$ gives the other two directed edges.
+The projection can be read as a sparse block matrix. In row and
+column order $(0,1,2)$, each scalar species has
+\begin{equation}\label{FI-I-6-eq-sparse-blocks}
+ A_\mu=\begin{pmatrix}A_{00}&0&0\\0&A_{11}&0\\0&0&A_{22}\end{pmatrix},
+ \qquad \Phi_\alpha=\begin{pmatrix}
+ 0&\Phi^\alpha_{01}&0\\
+ 0&0&\Phi^\alpha_{12}\\
+ \Phi^\alpha_{20}&0&0
+ \end{pmatrix}.
+\end{equation}
+A nonzero entry in row 2 and column 0 is a map $V_0\to V_2$;
+the book calls its field $X_{20}$ and draws the arrow $2\to0$.
+The drawn direction follows the representation carried by the matrix,
+not the direction of the linear map.
+In the book convention $i\to j$ denotes
+$X_{ij}\in\operatorname{Hom}(V_j,V_i)$, transforming as
+$(\mathbf N_i,\overline{\mathbf N}_j)$. The mathematical quiver map
+convention instead draws an arrow for $V_i\to V_j$; translating from
+that convention reverses the drawn arrow for the same matrix.
+Figure~\ref{FI-I-6-fig-quiver} labels the book arrows and dimensions.
+
+\begin{figure}[H]\centering
+\input{chapter-II.6/figures/quiver.tex}
+\caption{Invariant open scalar blocks for weights $(1,1,1)$. Three
+species sit on each book arrow $i\to i+1$; the associated matrix maps
+$V_{i+1}$ into $V_i$. Circles show chosen ranks $(2,1,3)$, rather than
+ranks forced by a regular-brane representation.}
+\label{FI-I-6-fig-quiver}\end{figure}
+
+Choose $(N_0,N_1,N_2)=(2,1,3)$. The invariant gauge blocks have
+complexified matrix-entry counts
+\begin{equation}\label{FI-I-6-eq-gauge-count}
+ \dim_{\mathbb C}\bigoplus_i\operatorname{End}(V_i)
+ =N_0^2+N_1^2+N_2^2=4+1+9=14.
+\end{equation}
+The three scalar species have rectangular block sizes $N_0N_1=2$,
+$N_1N_2=3$, and $N_2N_0=6$ per species. Therefore
+\begin{equation}\label{FI-I-6-eq-scalar-count}
+ \dim_{\mathbb C}\bigoplus_{\alpha=1}^{3}
+ \bigoplus_{i=0}^{2}\operatorname{Hom}(V_{i+1},V_i)
+ =3(2+3+6)=33.
+\end{equation}
+The gauge-field count uses the complexification of its matrix blocks;
+Hermiticity gives the real gauge-field condition afterward. The
+projected worldvolume gauge product at this stage is
+$U(2)\times U(1)\times U(3)$. A regular representation with $N$
+copies would instead have $(N,N,N)$; the chosen ranks are an arbitrary
+local mixture for illustrating the vector-space projection. Neither
+14 nor 33 proves cancellation of 4D gauge anomalies or compact-model
+tadpoles. Those questions need interactions and the full brane setup.
+
+For arbitrary nonnegative ranks the vector-space result has a closed
+form. If three complex coordinates have cyclic weights
+$a_1,a_2,a_3$, scalar species $\alpha$ has an allowed block exactly
+when $j=i+a_\alpha$ modulo three. Thus the complex dimensions
+before constraints are
+\begin{equation}\label{FI-I-6-eq-general-cp-count}
+ d_A=\sum_{i=0}^{2}N_i^2,\qquad
+ d_\Phi=\sum_{\alpha=1}^{3}\sum_{i=0}^{2}
+ N_iN_{i+a_\alpha}.
+\end{equation}
+For weights $(1,1,1)$ this becomes $3\sum_iN_iN_{i+1}$, which
+reproduces 33 at $(2,1,3)$. If a rank vanishes, its rectangular
+blocks vanish because of the rank product; the expression still gives the projected
+vector space without dividing by a zero rank. It does not decide
+which interactions survive or which ranks admit a consistent compact
+realization.
+
+The rank distinction matters physically. A single regular
+$\mathbb Z_3$ representation contains one copy of each one-dimensional
+irrep, so the multiplicities are $(1,1,1)$. Taking $N$ such copies
+produces $N$ at every node. The vector $(2,1,3)$ cannot be written
+that way; it records extra fractional-brane multiplicities at selected
+nodes. Equation~\eqref{FI-I-6-eq-cp-invariance} remains a valid local
+matrix projection for this representation, but statements about a
+complete 4D daughter require additional model data. The same finite
+block algebra is useful in Volume~VI precisely because it can be
+combined there with interactions and consistency conditions.
+
+Replacing all three weights by $-1$ makes the scalar condition
+$j=i-1$ and reverses every book arrow, although for this rank vector
+the aggregate matrix-entry count remains 33. Aggregate counting thus
+misses the representation orientation. Chapter~III.1 develops open
+endpoints, Chapter~III.2 develops boundary-state normalization, and
+Volume~VI uses these blocks in full probe constructions.
+
+\section{Discrete torsion}
+\label{FI-I-6-torsion}
+
+Torus sectors can carry phases invisible in the geometric fixed set.
+Take $\Gamma=\mathbb Z_2\times\mathbb Z_2$ with $g=(a,b)$ and
+$h=(c,d)$, all entries modulo two. Endpoint matrices may multiply
+projectively,
+\begin{equation}\label{FI-I-6-eq-projective-law}
+ \gamma(g)\gamma(h)=\alpha(g,h)\gamma(g+h),
+ \qquad \alpha(g,h)\in U(1).
+\end{equation}
+Associativity forces the cocycle equation
+\begin{equation}\label{FI-I-6-eq-cocycle}
+ \alpha(g,h)\alpha(g+h,k)
+ =\alpha(h,k)\alpha(g,h+k).
+\end{equation}
+For $\alpha(g,h)=(-1)^{ad}$ and $k=(e,f)$, both sides have exponent
+$ad+af+cf$ modulo two:
+\begin{equation}\label{FI-I-6-eq-cocycle-check}
+ ad+(a+c)f=ad+af+cf=cf+a(d+f)\pmod2.
+\end{equation}
+This verifies this finite representative, not a classification of all
+discrete-torsion classes.
+
+The equation is easiest to understand by multiplying three endpoint
+matrices in two orders. $(\gamma(g)\gamma(h))\gamma(k)$ first produces
+$\alpha(g,h)$ and then $\alpha(g+h,k)$. The other bracketing first
+produces $\alpha(h,k)$ and then $\alpha(g,h+k)$. Since actual matrices
+multiply associatively, the two products must agree. For the displayed
+sign, the common exponent $ad+af+cf$ is an elementary finite check of
+that requirement. The normalization $\alpha(0,g)=\alpha(g,0)=1$
+also follows directly because a zero coordinate makes each exponent
+vanish.
+
+Changing matrix phases changes the raw cocycle. If
+$\gamma'(g)=\lambda(g)\gamma(g)$, then
+\begin{equation}\label{FI-I-6-eq-coboundary}
+ \alpha'(g,h)=\alpha(g,h)\,\delta\lambda(g,h),
+ \qquad \delta\lambda(g,h)
+ ={\lambda(g)\lambda(h)\over\lambda(g+h)}.
+\end{equation}
+For $\lambda(a,b)=(-1)^{ab}$, addition modulo two gives
+$\delta\lambda(g,h)=(-1)^{ad+bc}$, hence
+\begin{equation}\label{FI-I-6-eq-alpha-prime}
+ \alpha'(g,h)=(-1)^{bc}.
+\end{equation}
+The multiplication tables differ, yet their commuting-pair phase is
+the same. For this abelian group define
+\begin{equation}\label{FI-I-6-eq-beta}
+ \beta(g,h)={\alpha(g,h)\over\alpha(h,g)}
+ =(-1)^{ad-bc},\qquad \beta'(g,h)=\beta(g,h).
+\end{equation}
+The coboundary cancels in the ratio since $g+h=h+g$.
+$\beta$ weights the corresponding closed torus pair and appears in
+the twisted-sector projection. It is not a continuously adjustable
+size of a fixed locus.
+
+In this abelian example set $x=(1,0)$ and $y=(0,1)$.
+Every element commutes with a selected spatial twist. For $g=x$
+the phase against $h=(c,d)$ is
+$\beta(x,h)=(-1)^d$. The phase-weighted sum over temporal insertions
+therefore has the explicit form
+\begin{equation}\label{FI-I-6-eq-twisted-projector}
+ P_x^{\beta}={1\over4}
+ \bigl(\mathbf1+x-y-(x+y)\bigr),
+\end{equation}
+where the group symbols denote their actions on $\mathcal H_x$.
+The signs are $+,+,-,-$ for $h=0,x,y,x+y$. This shows in a single
+sector how a discrete torus phase changes which states survive a
+temporal sum. The formula assumes the consistent twisted-sector
+action supplied by the orbifold CFT; the four-sign arithmetic alone
+does not construct that action.
+
+The exponent $ad-bc$ is the determinant of the two vectors in
+$\mathbb F_2^2$; modulo two, subtraction and addition agree. It
+vanishes if the pair is linearly dependent, and it is one for an
+ordered basis such as $(x,y)$. Thus the phase is $+1$ on parallel
+twists and $-1$ on a pair that spans the group. Reversing the cycles
+exchanges $g$ and $h$ and sends $\beta$ to its inverse; here the
+inverse of $-1$ is again $-1$. This check links the phase to the
+ordered torus cycles of Section~\ref{FI-I-6-torus} without assigning
+it a geometric displacement.
+
+The ordered pair $x=(1,0)$, $y=(0,1)$ exposes the distinction between
+raw representatives and the invariant phase. Direct substitution gives
+\begin{equation}\label{FI-I-6-eq-xy-values}
+ \begin{array}{c|cc|c}
+ &\alpha(x,y)&\alpha(y,x)&\beta(x,y)\\\hline
+ \alpha=(-1)^{ad}&-1&+1&-1\\
+ \hline
+ \alpha'=(-1)^{bc}&+1&-1&-1
+ \end{array}
+\end{equation}
+Comparing only $\alpha(x,y)$ between two papers can mistake a matrix
+rephasing for a different physical class.
+
+The rephasing can be followed at the four group elements. The
+function $\lambda(a,b)=(-1)^{ab}$ equals $-1$ only at $(1,1)$ and
+$+1$ at $(0,0)$, $x$, and $y$. Consequently
+$\delta\lambda(x,y)=\lambda(x)\lambda(y)/\lambda(x+y)=-1$.
+It flips $\alpha(x,y)$ from $-1$ to $+1$. The same coboundary flips
+the reversed raw multiplier, so the quotient of the two does not
+move. This small table is a concrete reason to report $\beta$ when
+comparing discrete-torsion choices.
+
+Pauli matrices furnish a representative. Choose
+$\sigma_1\sigma_2=i\sigma_3$ and
+\begin{equation}\label{FI-I-6-eq-pauli-section}
+ \gamma(a,b)=\sigma_2^b\sigma_1^a,
+ \quad \gamma(x)=\sigma_1,\quad
+ \gamma(y)=\sigma_2,\quad
+ \gamma(x+y)=\sigma_2\sigma_1=-i\sigma_3.
+\end{equation}
+Then $\gamma(x)\gamma(y)=i\sigma_3=-\gamma(x+y)$ and
+$\gamma(y)\gamma(x)=-i\sigma_3=\gamma(x+y)$, reproducing the first
+row of \eqref{FI-I-6-eq-xy-values}. Another Pauli section sets
+$\gamma_D(x)=\sigma_1$, $\gamma_D(y)=\sigma_2$ and
+$\gamma_D(x+y)=\sigma_3$. Rephasing only the last matrix by
+$\lambda_D(x+y)=i$ gives its ordered multipliers
+\begin{equation}\label{FI-I-6-eq-douglas-phase}
+ \alpha_D(x,y)=i,\qquad \alpha_D(y,x)=-i,
+ \qquad {\alpha_D(x,y)\over\alpha_D(y,x)}=-1.
+\end{equation}
+The raw values depend on the section; the ratio agrees. This finite
+comparison does not require a general group-cohomology classification.
+
+The Pauli calculation also shows why the raw values in this
+section are not constrained to be real. The matrices square to the
+identity at $x$ and $y$, but the chosen product at $x+y$ can be
+$-i\sigma_3$ or $\sigma_3$. Both are legitimate projective sections;
+their multiplication phases compensate for the different choices.
+The physical ratio $-1$ records the anticommutation of the two
+generators. No continuous change of the phase choice is needed to
+move between these two representatives of the same discrete class.
+
+Discrete torsion and a blow-up parameter answer different questions.
+$\beta(x,y)=-1$ is a finite torus-sector choice. A
+Fayet--Iliopoulos level, when available in a brane gauge theory,
+varies continuously and can affect a vacuum quotient. Rephasing
+projective matrices does not vary such a level. Volume~VI returns to
+their interaction in specific probes. The closed torus phase and
+projective open endpoint algebra remain constructions on distinct
+string sectors.
+
+\section{Exercises}
+\label{FI-I-6-exercises}
+
+The first four exercises ask for exact finite answers. The fifth asks
+for a written physical comparison and is ungraded.
+\begin{enumerate}
+\item\label{FI-I-6-ex-E1} Let
+$Z(\sigma+2\pi)=e^{2\pi i(2/5)}Z(\sigma)$. Derive the two shifted
+integer sets and give $\theta$, the first two positive spatial Fourier
+labels of $Z$ and $\bar Z$, and whether a constant coordinate mode
+exists. Submit the fields $\texttt{theta}$, $\texttt{Z\_modes}$,
+$\texttt{Zbar\_modes}$, and $\texttt{constant\_mode}$ using the public
+question schema. As an ungraded part, explain in words why these
+labels do not settle the GSO projection.
+
+\item\label{FI-I-6-ex-E2} With $A$ spatial and $B$ temporal, use the
+$S$ and ordinary trace $T$ of \eqref{FI-I-6-eq-z3-st}. Enumerate every
+pair in the orbit of $(0,1)$ modulo three and give its size. Submit
+$\texttt{orbit}$ and $\texttt{orbit\_size}$. As an ungraded part,
+state why closure of this set is weaker than modular invariance of
+the partition function.
+
+\item\label{FI-I-6-ex-E3} For $\mathbb C^3/\mathbb Z_3$ with weights
+$(1,1,1)$, $\gamma_i=\omega^i\mathbf1_{N_i}$, and ranks $(2,1,3)$,
+derive the invariant gauge blocks and book arrows with scalar-species
+multiplicities. Count complex matrix entries in the gauge and scalar
+block spaces before imposing reality or interactions. Submit
+$\texttt{gauge\_blocks}$, $\texttt{arrows}$,
+$\texttt{gauge\_complex\_components}$ and
+$\texttt{scalar\_complex\_components}$. As an ungraded part,
+explain why these counts do not establish an anomaly-free daughter.
+
+\item\label{FI-I-6-ex-E4} For $x=(1,0)$ and $y=(0,1)$ in
+$\mathbb Z_2^2$, compare $\alpha((a,b),(c,d))=(-1)^{ad}$ and
+$\alpha'=(-1)^{bc}$. Submit both ordered raw values, $\beta(x,y)$,
+and whether the representatives are cohomologous. Use the fields
+$\texttt{alpha\_gh}$, $\texttt{alpha\_hg}$,
+$\texttt{alpha\_prime\_gh}$, $\texttt{alpha\_prime\_hg}$,
+$\texttt{beta\_gh}$ and $\texttt{same\_class}$. As an ungraded part,
+show the rephasing that supports your last answer.
+
+\item\label{FI-I-6-ex-E5} Explain why a closed twisted state
+localized near a fixed locus is not an open quiver bifundamental.
+Explain why $\beta(x,y)=-1$ cannot be varied as an FI blow-up level.
+Name one physical premise needed before using a fixed-point count to
+infer massless states. Submit a written response in the
+$\texttt{written\_response}$ field; the interpretation is assessed by
+a reader rather than the finite-answer grader.
+\end{enumerate}
+
+\section{Take-home message}
+\label{FI-I-6-takehome}
+
+\begin{keybox}{Take-home message}
+A finite quotient adds closed sectors with spatially twisted boundary
+conditions and centralizer projections. The twist produces shifted
+spatial Fourier labels and can remove a transverse coordinate zero
+mode. A torus traces over commuting spatial and temporal holonomies;
+changing its cycles constrains their set, while full consistency also
+needs the physical worldsheet lift and level matching. D-branes add a
+separate projection on open endpoint matrices, giving oriented quiver
+blocks. Discrete torsion is visible in a commuting-pair phase that
+survives rephasing of projective matrices. A fixed set, an index, and a
+physical massless spectrum answer different questions.
+\end{keybox}
+
+\section*{Status and sources}
+\addcontentsline{toc}{section}{Status and sources}
+\markboth{Status and sources}{Status and sources}
+
+\noindent\textbf{Sections 1--2.} Closed twisted sectors, projection
+and centralizers are \ec{WS} in
+\textcite[physical PDF pp.~3, 8, printed pp.~680, 685]{FI_I_06_DixonHarveyVafaWitten1985I}.
+The fixed-line and $S_3$ calculations are \ec{MATH} under the stated
+actions. The noncompact line gives no massless-spectrum count.
+
+\noindent\textbf{Section 3.} Fractional spatial Fourier sets and the
+zero-mode statement are \ec{MATH} from the boundary condition. The
+model's $\pm1/3$ shifts and its nine untwisted plus 27 twisted
+$E_6$ $\mathbf{27}$ multiplets are \ec{WS} in
+\textcite[physical PDF pp.~4--6, printed pp.~681--683]{FI_I_06_DixonHarveyVafaWitten1985I}.
+Those counts require that model's gauge and spin lift.
+
+\noindent\textbf{Section 4.} Commuting torus twists, cycle changes and
+the compact supersymmetric sigma-model Euler formula are \ec{WS} at
+\textcite[physical PDF pp.~6--8, printed pp.~683--685,
+eq.~(4)]{FI_I_06_DixonHarveyVafaWitten1985I}. The row-basis, $S/T/U$, $S_3$
+pair and $\mathbb Z_3$ orbit calculations are \ec{MATH} under the
+declared cycles. The trace $T$ equality additionally assumes the
+stated lift, level matching and insertion phases. Finite orbit and
+Euler arithmetic do not prove full modular invariance or a resolution.
+
+\noindent\textbf{Section 5.} Gauge and transverse-scalar
+Chan--Paton transformations are \ec{WS} from
+\textcite[physical PDF pp.~8--9, 13--14, printed pp.~7--8, 12--13,
+eqs.~(3.2)--(3.3), (4.3)--(4.6)]{FI_I_06_DouglasMoore1996}.
+The $\mathbb C^3/\mathbb Z_3$ arrows and 14/33 counts are \ec{MATH}
+applications of those transformations and the book's matrix
+convention. The source's mathematical map arrows run opposite the
+book's displayed matrix arrows. No full interacting or anomaly-free
+daughter follows from the projection.
+
+\noindent\textbf{Section 6.} Torus phase and twisted projector are
+\ec{WS} from \textcite[physical PDF pp.~5--6, printed pp.~4--5,
+eqs.~(2.1)--(2.4)]{FI_I_06_VafaWitten1994Torsion}. Projective endpoint
+matrices are \ec{WS} from \textcite[physical PDF p.~3, printed p.~2,
+eqs.~(2.1)--(2.3)]{FI_I_06_Douglas1998Torsion}. The Pauli section is on
+\textcite[physical PDF p.~5, printed p.~4,
+eq.~(3.3)]{FI_I_06_Douglas1998Torsion}. Cocycle, coboundary and ratio
+arithmetic are \ec{MATH} for the displayed representatives. They do
+not classify all classes or identify a discrete phase with an FI level.
+
+\noindent\textbf{Section 7.} Exercises 1--4 ask for \ec{MATH}
+consequences of the stated inputs. Exercise 5 is written physical
+reasoning and needs human assessment.
+
+\printbibliography[heading=subbibliography]

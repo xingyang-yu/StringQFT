@@ -1,0 +1,83 @@
+% Shared volume preamble.
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{dsfont}   % \mathds{1}: identity element/matrix (distinct from \mathbf{n} irreps)
+\usepackage{mathtools}
+\usepackage{array}    % >{\raggedright\arraybackslash}p{} columns for wrapped table cells
+\usepackage{booktabs}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[hidelinks]{hyperref}
+\usepackage{microtype}
+
+% --- bibliography: a real INSPIRE-canonical .bib, author-year. -------
+% Reader-facing prose stays citation-free; the chapter-end Status and
+% sources apparatus cites with \textcite/\parencite, and each chapter prints its
+% References from the shared volumes/references.bib. Path is relative to the
+% per-chapter standalone proof wrapper (volumes/V/chXX/standalone.tex); the
+% assembled-book build sets its own \addbibresource. biblatex loads after hyperref.
+% Biber remains the canonical/default backend.  A thin build wrapper may set
+% \sqftbibbackend to bibtex before loading this preamble when the engine (for
+% example Tectonic) bundles BibTeX but not Biber.
+\providecommand{\sqftbibbackend}{biber}
+\usepackage[backend=\sqftbibbackend,style=authoryear,maxcitenames=2,giveninits=true,
+  doi=true,eprint=true,isbn=false,url=false,dashed=false]{biblatex}
+\addbibresource{references.bib}
+
+% --- evidence-code tag -------------------------------------------------
+% Visible, lightweight: a small coloured bracketed marker after a claim.
+\newcommand{\ec}[1]{%
+  \,\textcolor{RoyalBlue}{\textsf{\footnotesize[#1]}}}
+
+
+% --- principle environment (physical principle with stated domain) -----
+\theoremstyle{definition}
+\newtheorem{principle}{Principle}[chapter]
+
+% Chapter-end source notes.
+\newenvironment{provenance}{%
+  \par\smallskip\noindent\textcolor{gray}{\rule{\linewidth}{0.4pt}}\par
+  \nopagebreak\footnotesize\textsf{\textcolor{RoyalBlue}{Status \& sources.}}\ }%
+  {\par\smallskip}
+
+% --- quiver diagrams (TikZ) --------------------------------------------
+% Gauge nodes (circles), flavor nodes (squares), bifundamental
+% arrows (from `i' to `j'), and adjoint self-loops. Used from Vol V on.
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,decorations.markings,calc}
+\tikzset{
+  gaugenode/.style={circle,draw,thick,minimum size=8mm,inner sep=1pt},
+  flavnode/.style={rectangle,draw,thick,minimum size=8mm,inner sep=1pt},
+  bifund/.style={-{Stealth[length=2mm]},thick},
+}
+
+% --- pedagogy box (student-facing recipe / "do not confuse" summaries) --
+% A light framed box with a bold sans title. Used for the recipe and the
+% "do not confuse" summaries. The box is kept WHOLE
+% on one page (wrapped in a minipage so the frame cannot be split across a page
+% break); a short keybox that does not fit moves to the next page intact.
+\usepackage{framed}
+\newenvironment{keybox}[1]{%
+  \par\smallskip\noindent\begin{minipage}{\linewidth}%
+  \begin{framed}\small\noindent\textsf{\textbf{#1}}\par\nopagebreak\smallskip}%
+  {\end{framed}\end{minipage}\par\smallskip}
+
+% --- optional-section marker ----------------------------------
+% A section that may be skipped on a first reading is flagged by a superscript
+% asterisk placed BEFORE its section number in the heading (e.g. *5.8). Used
+% book-wide (V.2/V.3 worldsheet capstones, V.5 derived-category section). The
+% body of such a section opens with an \emph{(Optional.)} note (matching the
+% inline optional-aside marker used in V.4). \optionalsection[short]{title}
+% behaves like \section[short]{title} but stars the number.
+\makeatletter
+\newif\if@sqftoptsec
+\newcommand{\optionalsection}[2][\@empty]{%
+  \@sqftoptsectrue
+  \ifx\@empty#1\section{#2}\else\section[#1]{#2}\fi
+  \@sqftoptsecfalse}
+\renewcommand{\@seccntformat}[1]{%
+  \if@sqftoptsec\textsuperscript{$\ast$}\fi\csname the#1\endcsname\quad}
+\makeatother
+
+% Light running-head note that tags are evidence-code markers.
+\usepackage{fancyhdr}

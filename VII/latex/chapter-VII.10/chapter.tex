@@ -1,0 +1,1152 @@
+
+\chapter{D1-branes at toric Calabi--Yau fourfolds: brane brick models and 2d $(0,2)$ theories}
+\label{ch:VI10-bricks}
+
+\section{From D3-branes to D1-branes}
+\label{sec:VI10-intro}
+
+The dimer has turned a D3-brane at a toric Calabi--Yau threefold into a 4d
+$\mathcal{N}{=}1$ quiver. Its faces give gauge groups, its edges give chiral fields, and its
+vertices give superpotential terms. What replaces this picture when the probe is a D1-brane and
+the transverse cone is a Calabi--Yau fourfold? For generic $SU(4)$ holonomy the brane now
+supports a 2d $(0,2)$ theory.
+Its matter includes both chiral and Fermi multiplets, so a graph that records only one kind of
+edge can no longer carry the full gauge-theory data.
+
+The corresponding geometric object is a \textbf{brane brick model}, a tessellation of $T^3$.
+Bricks give gauge nodes, faces give the two matter species, and edges give their holomorphic
+interactions. Face orientation distinguishes a chiral from a Fermi multiplet. This extra
+choice is the essential change from the dimer on $T^2$. For each Fermi multiplet the
+interactions come as a pair $(E_a,J_a)$, constrained by
+$\sum_a\operatorname{Tr}(E_aJ_a)=0$. We will see that the condition becomes the Jacobi identity
+for the flat fourfold $\mathbb{C}^4$, while an orbifold projection builds a four-node example
+on $\mathbb{C}^4/\mathbb{Z}_4$.
+
+\begin{keybox}{Take-home message of this chapter}
+A D3-brane at a toric threefold gives a 4d $\mathcal{N}{=}1$ theory encoded by a dimer on $T^2$.
+A D1-brane at a toric fourfold with generic $SU(4)$ holonomy gives a 2d $(0,2)$ theory
+encoded by a brane brick model on $T^3$.
+The oriented and unoriented faces carry chiral and Fermi multiplets. Their $E$- and $J$-terms obey
+$\sum_a\operatorname{Tr}(E_aJ_a)=0$; in the $\mathbb{C}^4$ model, the Jacobi identity gives this
+cancellation. A local order-three triality has a class and rank cycle constrained by the
+nonabelian gauge-anomaly condition.
+\end{keybox}
+
+We first count the preserved supercharges and read a quiver from the cells of the brick model.
+The chiral and Fermi fields then determine the gauge anomaly and the $(E,J)$ condition. The flat
+model makes both calculations explicit; its $\mathbb{Z}_4$ orbifold shows how the same data
+project to several nodes. We then examine the local rank and field-class cycle of triality and
+place the dimer and brick constructions in the graded-quiver sequence. The elliptic genus,
+c-extremization, and infrared dynamics require a separate treatment in Part~III.
+
+\section[The D1-brane at a toric fourfold]{The D1-brane at a toric fourfold and its brane brick model}
+\label{sec:VI10-setup}
+
+Place a stack of $N$ D1-branes at the tip of a toric Calabi--Yau fourfold cone and ask for the
+two-dimensional theory on their worldvolume. The logic is the probe logic of Volume~VI and of this
+volume's Chapter~1: the brane's transverse space is the cone, the brane's gauge theory must
+reconstruct that cone as a branch of its moduli space, and the unbroken supersymmetry is fixed by
+the holonomy of the transverse geometry.
+
+Count the supercharges first, because the count names the theory. A D1-brane in flat
+ten-dimensional type~IIB preserves sixteen real supercharges on its two-dimensional worldvolume, the
+2d $\mathcal{N}{=}(8,8)$ content of the flat-space D-string. Putting the brane transverse to a Calabi--Yau
+fourfold breaks the transverse rotation group to the holonomy $SU(4)\subset SO(8)$, and the
+assumed Ricci-flat Calabi--Yau metric has covariantly constant spinors associated with its
+$SU(4)$ holonomy. In this holonomy setting the trivial canonical class supplies the corresponding
+holomorphic volume form; by itself it does not fix the spinors of an arbitrary metric or at the
+singular tip. The holonomy-singlet spinors determine the surviving supercharges. A Calabi--Yau
+fourfold with generic $SU(4)$ holonomy keeps two of the sixteen, both real and of the same
+two-dimensional chirality, and the
+surviving algebra is the two-dimensional $(0,2)$ supersymmetry algebra:
+\begin{equation}
+\label{eq:VI10-susy}
+\mathrm{D1}@\mathrm{CY}_4\ (SU(4)\text{ holonomy})
+\quad\longrightarrow\quad
+2d\ (0,2)\quad (Q_+=2).
+\end{equation}
+The notation $(0,2)$ records the split by worldsheet chirality: zero left-moving and two
+right-moving supercharges. Special geometries can preserve more. The flat $\mathbb{C}^4$
+example retains the D1-brane's full $(8,8)$ supersymmetry, although we write its fields in
+$(0,2)$ multiplets below. This is the fourfold analogue of the statement that a flat D3-brane
+starts with sixteen worldvolume supercharges, and an $SU(3)$-holonomy threefold leaves four, the 4d
+$\mathcal{N}{=}1$ algebra. One complex dimension up in the transverse geometry is two real
+worldvolume dimensions down in the brane, and half the supercharges that survive the holonomy.
+
+Why exactly two survive is worth one sentence of representation theory, not a full spinor
+derivation. The holonomy $SU(4)$ acts on the eight transverse real directions, and the preserved
+supersymmetries are the spinors invariant under that $SU(4)$. A generic $SU(4)$ holonomy leaves one
+complex invariant spinor in the transverse spin representation; after the D1 projection this becomes
+two real worldsheet supercharges of one chirality, hence $(0,2)$. The same counting at $SU(3)$
+holonomy on the six transverse directions of the threefold leaves the larger invariant subspace that
+gives the four supercharges of 4d $\mathcal{N}{=}1$; the fourfold's larger holonomy keeps fewer.
+
+It is worth putting the two cases, and the next, on one line, because the pattern is the spine of
+the chapter's closing synthesis. Write $m$ for the rung. A $\mathrm{D}(5-2m)$-brane probing a toric
+Calabi--Yau of complex dimension $n=m+2$ has worldvolume real dimension $d=6-2m$, and its theory is
+organized by a periodic tessellation of $T^{m+1}$:
+\begin{equation}
+\label{eq:VI10-ladder}
+\begin{array}{c|cccc}
+m & \mathrm{D}p\ (p{=}5{-}2m) & \mathrm{CY}_n\ (n{=}m{+}2) & d{=}6{-}2m & \text{tessellation}\\
+\hline
+1 & \mathrm{D}3 & \mathrm{CY}_3 & 4 & T^2\ (\text{dimer})\\
+2 & \mathrm{D}1 & \mathrm{CY}_4 & 2 & T^3\ (\text{brick})\\
+3 & \mathrm{D}(-1) & \mathrm{CY}_5 & 0 & T^4
+\end{array}
+\end{equation}
+The $m{=}1$ row is the D3-brane at a threefold, the 4d $\mathcal{N}{=}1$ dimer story of
+Chapters~1--9. The $m{=}2$ row is this chapter. The $m{=}3$ row, a D$(-1)$-instanton at a fivefold
+giving a zero-dimensional theory, is named here and constructed nowhere in this volume; it returns
+in the closing synthesis only as an outlook pointer. The sequence stops at $m{=}3$ because $d=6-2m$
+reaches zero there: a worldvolume of negative dimension is not a field theory. These integer
+relations, $p=5-2m$, $d=6-2m$, $n=m+2$, are the dimension relations developed in the closing section; for
+now they place the D1-brane at the $m{=}2$ rung, with worldvolume dimension two and transverse
+complex dimension four.
+
+The transverse fourfold and the surviving $(0,2)$ supersymmetry are the input. The output is a
+two-dimensional $(0,2)$ gauge theory, read off the combinatorial object we now introduce.
+
+\label{sec:VI10-brick}%
+The brane brick model is the fourfold analogue of the dimer. A dimer is a bipartite graph drawn on
+$T^2$; a brane brick model is a tessellation of $T^3$, a cell decomposition of the three-torus into
+solid bricks meeting along faces, the faces meeting along edges. The dimensional structure of the
+dictionary is the whole content of the comparison, so state it as a table.
+
+\begin{equation}
+\label{eq:VI10-dict}
+\begin{array}{c|c|c}
+\text{cell of the tessellation} & \text{dimer on }T^2\ (m{=}1) & \text{brick model on }T^3\ (m{=}2)\\
+\hline
+\text{top cell} & \text{face (2d)}\ \leftrightarrow\ \text{gauge node} & \text{brick (3d)}\ \leftrightarrow\ \text{gauge node}\\
+\text{codim 1} & \text{edge (1d)}\ \leftrightarrow\ \text{matter} & \text{face (2d)}\ \leftrightarrow\ \text{matter}\\
+\text{codim 2} & \text{node (0d)}\ \leftrightarrow\ W\text{-term} & \text{edge (1d)}\ \leftrightarrow\ J/E\text{-term}
+\end{array}
+\end{equation}
+
+Read the table by codimension and the parallel is mechanical. The top-dimensional cell is the gauge
+node: a face of the dimer, a brick of the brick model. The codimension-one cell is matter: a dimer
+edge separates two faces, so a bifundamental sits between two gauge nodes; a brick-model face
+separates two bricks, so again a bifundamental sits between two gauge nodes. The codimension-two
+cell is a piece of the superpotential: a dimer node is a $W$-term, a brick edge is a $J$- or
+$E$-term. So the gauge group is
+\begin{equation}
+\label{eq:VI10-gauge}
+\prod_i U(N_i) ,\qquad \text{one factor per brick},
+\end{equation}
+the honest unitary output of the Chan--Paton data, never written as a bare $SU$, with the regular
+ranks $N_i=N$ for a stack of $N$ D1-branes.
+
+\medskip\noindent\textbf{The chiral/Fermi split.}\enspace
+Here the brick model says something the dimer cannot. A dimer edge carries exactly one species of
+matter, a chiral bifundamental. A brick-model face carries one of \emph{two} species, and which one
+is fixed by the \emph{orientation} of the face. The two-dimensional degeneration rule is the
+standard brane-tiling orientation rule:
+\begin{equation}
+\label{eq:VI10-faces}
+\text{oriented face}\ \leftrightarrow\ \text{chiral } X_{ij}\in(\mathbf{N}_i,\overline{\mathbf{N}}_j),
+\qquad
+\text{unoriented face}\ \leftrightarrow\ \text{Fermi } \Lambda_a.
+\end{equation}
+An oriented face carries an arrow from brick $i$ to brick $j$ and is a chiral multiplet $X_{ij}$, in
+the fundamental of $U(N_i)$ and the antifundamental of $U(N_j)$, exactly as the dimer's oriented
+edge convention assigns a bifundamental to a directed arrow. An unoriented face, by contrast, is a
+Fermi multiplet $\Lambda_a$; in the standard brick dictionary the chiral faces are oriented and the
+Fermi faces are the unoriented \emph{square} (four-sided) faces, the shape distinguishing the two
+species in the actual tessellation. Following the standard brane-brick colour convention we draw
+chiral faces gray and Fermi faces red, so that colour reads off the species at a
+glance (Figure~\ref{fig:VI10-brick}). The orientation of a two-dimensional face is a genuine new distinction
+that a one-dimensional dimer edge does not have, and it is precisely the room the brick model needs
+to encode two matter species at once. This is the central structural fact of the chapter: where the
+dimer had one kind of arrow, the brick model has two kinds of face, and the difference is the
+$(0,2)$ chiral/Fermi distinction.
+
+A brane brick model is therefore not a three-dimensional dimer or a graph drawn in three dimensions.
+Its top cells are solid three-dimensional bricks, not faces; its matter lives on two-dimensional
+faces, not one-dimensional edges; and the orientation of those faces carries information with no
+two-dimensional analogue. Figure~\ref{fig:VI10-brick} draws the single brick of the $\mathbb{C}^4$
+model, a truncated octahedron, with its faces coloured by species.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=1.28]
+  \filldraw[gray!32,draw=black,thick] (1.042,-0.911)--(0.706,-0.942)--(-0.151,-1.088)--(-0.672,-1.203)--(-0.336,-1.172)--(0.521,-1.026)--cycle;
+  \filldraw[gray!32,draw=black,thick] (1.193,0.557)--(0.672,1.203)--(0.336,1.172)--(0.521,0.495)--(1.042,-0.151)--(1.378,-0.119)--cycle;
+  \filldraw[red!42,draw=black,thick] (0.706,-0.942)--(1.042,-0.911)--(1.378,-0.119)--(1.042,-0.151)--cycle;
+  \filldraw[gray!32,draw=black,thick] (-0.336,0.349)--(-0.521,1.026)--(-1.042,0.911)--(-1.378,0.119)--(-1.193,-0.557)--(-0.672,-0.443)--cycle;
+  \filldraw[red!42,draw=black,thick] (-0.672,-1.203)--(-0.151,-1.088)--(-0.672,-0.443)--(-1.193,-0.557)--cycle;
+  \filldraw[red!42,draw=black,thick] (0.521,0.495)--(0.336,1.172)--(-0.521,1.026)--(-0.336,0.349)--cycle;
+  \filldraw[gray!32,draw=black,thick] (-0.336,0.349)--(-0.672,-0.443)--(-0.151,-1.088)--(0.706,-0.942)--(1.042,-0.151)--(0.521,0.495)--cycle;
+  \node[font=\scriptsize] at (0.185,-0.32) {chiral $X$};
+  \node[font=\scriptsize] at (0.0,0.78) {Fermi $\Lambda$};
+  \node[font=\scriptsize,gray!50!black] at (0,-1.62) {one brick $\leftrightarrow$ one gauge node $U(N)$};
+  \begin{scope}[shift={(1.95,-0.15)}]
+    \filldraw[gray!32,draw=black] (0,0.80) rectangle (0.40,1.16);
+    \node[font=\scriptsize,anchor=west] at (0.54,0.98) {hexagonal face: chiral};
+    \filldraw[red!42,draw=black] (0,0.18) rectangle (0.40,0.54);
+    \node[font=\scriptsize,anchor=west] at (0.54,0.36) {square face: Fermi};
+  \end{scope}
+\end{tikzpicture}
+\caption{The single brick of the $\mathbb{C}^4$ brane brick model: a \emph{truncated octahedron},
+the Voronoi cell that tessellates $T^3$, following Figure~6 of \autocite{Franco:2015tya}. Its faces
+carry the matter, coloured by species in the standard brane-brick convention
+\autocite{Franco:2015tya,Franco:2021elb}: the eight \emph{hexagonal} faces are gray \emph{chiral}
+faces and the six \emph{square} faces are red \emph{Fermi} faces. Opposite faces are identified
+across the three-torus, so the eight hexagons give four chiral fields $X_1,\dots,X_4$ and the six
+squares give three Fermi fields $\Lambda_1,\Lambda_2,\Lambda_3$ (Figure~\ref{fig:VI10-quiver}); the
+brick itself is the gauge node $U(N)$. The even-sided chiral faces and the four-sided Fermi faces
+are the two $(0,2)$ matter species, the distinction a one-dimensional dimer edge cannot carry.}
+\label{fig:VI10-brick}
+\end{figure}
+
+The toric data is read off the brick model as in the dimer case, lifted one dimension. The dimer's
+Kasteleyn determinant produced a Newton polygon, a lattice polygon in two dimensions, the toric
+diagram of the threefold. The brick model produces, by the fourfold analogue of that route, a
+lattice \emph{polytope} in three dimensions: a height-one lattice polytope whose three-dimensional
+shape is the toric diagram of the Calabi--Yau fourfold. For $\mathbb{C}^4$ this polytope is the unit
+tetrahedron,
+\begin{equation}
+\label{eq:VI10-tetra}
+\Delta_{\mathbb{C}^4}=\operatorname{conv}\{(0,0,0),(1,0,0),(0,1,0),(0,0,1)\},
+\end{equation}
+the fourfold analogue of the $\mathbb{C}^3$ triangle, with four vertices and no interior point. The
+toric diagram of a fourfold is genuinely three-dimensional, as the diagram of a threefold was
+genuinely two-dimensional; this is the lift of the Newton-polygon route, and it is the
+construction-level invariant the duality of \S\ref{sec:VI10-triality} preserves.
+
+The object that carries out this map is the fourfold analogue of a perfect matching, the
+\textbf{brick matching}. A perfect matching of a dimer was a subset of edges covering each node
+exactly once, and the perfect matchings mapped to the lattice points of the Newton polygon (with
+multiplicities) in Chapter~5. A brick matching is the same kind of object one rung up: it is the GLSM
+homogeneous coordinate of a brane brick model, a choice of chiral and Fermi data that covers the
+$J$- and $E$-term structure in the prescribed way. The brick matchings map to the lattice points of
+the three-dimensional toric CY$_4$ polytope, generally with multiplicities, exactly as the perfect
+matchings mapped to the points of the two-dimensional Newton polygon. They are the combinatorial
+bridge from the $T^3$ tessellation to the fourfold geometry, and the formal definition and the
+matching-to-polytope algorithm belong to the toric and GLSM foundations, cited and not built here.
+
+\section{The $(0,2)$ quiver: chiral and Fermi multiplets}
+\label{sec:VI10-quiver}
+
+The brick dictionary returns a quiver with two arrow species, and it is worth fixing the
+two-dimensional $(0,2)$ multiplet vocabulary before drawing it, because it is the vocabulary the
+rest of the chapter computes in. A two-dimensional $(0,2)$ theory is built from three multiplets.
+
+\begin{itemize}
+\item The \emph{chiral multiplet} $X$ holds a complex scalar $\phi$ and a right-moving Weyl fermion
+$\psi_+$. It is the dimensional counterpart of the 4d $\mathcal{N}{=}1$ chiral multiplet: a propagating
+boson with its right-moving superpartner. A chiral field on the arrow $i\to j$ is a bifundamental,
+$X_{ij}\in(\mathbf{N}_i,\overline{\mathbf{N}}_j)$.
+\item The \emph{Fermi multiplet} $\Lambda$ holds a single left-moving Weyl fermion $\lambda_-$ and
+\emph{no} propagating scalar. It has no four-dimensional $\mathcal{N}{=}1$ analogue; it exists
+because two dimensions allow a multiplet whose only on-shell degree of freedom is a left-mover. Its
+superspace constraint contains the $E$-term below.
+\item The \emph{vector multiplet}, the gauge sector, holds the gauge field and a \emph{left}-moving
+adjoint gaugino. Its field-strength multiplet is itself a Fermi-type object, but it is the gauge
+degree of freedom, not matter, and it carries the kinetic term and the field strength. The
+left-moving chirality of the gaugino is load-bearing: it enters the gauge anomaly with the same sign
+as the Fermi multiplets, and without it the chiral content alone would not be anomaly-free.
+\end{itemize}
+
+The two matter species are the point. Where the dimer's quiver had one kind of arrow, one chiral
+bifundamental per edge, the brick model's quiver has two. A chiral arrow $i\to j$ is an oriented
+face. A Fermi multiplet $\Lambda_a$ is an unoriented face; conventionally it is drawn as an
+undirected segment between the two bricks it separates. Its gauge representation and the
+orientation of its $E$- and $J$-paths still matter. Figure~\ref{fig:VI10-quiver} draws the
+single-node $\mathbb{C}^4$ quiver: one gauge node
+$U(N)$, four chiral self-loops (the four transverse complex directions of $\mathbb{C}^4$, all
+adjoints of the single node), and three Fermi self-loops, the dashed segments.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=1.1]
+  \node[gaugenode,minimum size=11mm,font=\scriptsize] (n) at (0,0) {$U(N)$};
+  \foreach \ang/\lab in {35/X_1,72/X_2,108/X_3,145/X_4}{
+    \draw[bifund,RoyalBlue] (n) to[out=\ang+12,in=\ang-12,looseness=8.5] (n);
+    \node[font=\scriptsize,RoyalBlue] at (\ang:1.18) {$\lab$};
+  }
+  \foreach \ang/\lab in {215/\Lambda_1,270/\Lambda_2,325/\Lambda_3}{
+    \draw[thick,dashed] (n) to[out=\ang+12,in=\ang-12,looseness=8.5] (n);
+    \node[font=\scriptsize] at (\ang:1.18) {$\lab$};
+  }
+\end{tikzpicture}
+\caption{The $\mathbb{C}^4$ $(0,2)$ quiver. One gauge node $U(N)$ (a single brick); four chiral
+multiplets $X_1,\dots,X_4$ (blue, directed self-loops, the four $\mathbb{C}^4$ directions, all
+adjoints of the single node); three Fermi multiplets $\Lambda_1,\Lambda_2,\Lambda_3$ (dashed,
+undirected self-loops, no propagating boson). The two arrow species, directed-chiral and
+undirected-Fermi, are the brick model's two face orientations. The number of chirals exceeds the
+number of Fermis here by exactly one. The $E$- and $J$-terms of the Fermis become
+commutator equations for the nonabelian matrix fields; the abelian $\mathbb{C}^4$ coordinates
+themselves have no algebraic relations.}
+\label{fig:VI10-quiver}
+\end{figure}
+
+The counts already say something. The $\mathbb{C}^4$ model has four chiral fields and three Fermi
+fields: four oriented faces and three unoriented faces. Four is the number of transverse complex
+directions of $\mathbb{C}^4$, the $(0,2)$ fields associated with its four coordinates. The three
+Fermi multiplets belong to the $(0,2)$ decomposition of the D1 worldvolume theory.
+Their $E$- and $J$-terms impose commutator equations on matrix-valued fields, as the next section
+makes explicit. The four coordinates of the abelian $\mathbb{C}^4$ geometry have no algebraic
+relation among themselves. For a stack of $N$ D1-branes the four chirals and three Fermis are all
+adjoints of the single $U(N)$. This is the $(0,2)$ description of the maximally supersymmetric
+D1-brane theory. For $N>1$ its matrix fields and gauge interactions make it an interacting
+nonabelian theory; ``flat'' refers to the transverse geometry.
+
+The gauge anomaly of a two-dimensional $(0,2)$ theory is the two-dimensional analogue of the 4d
+cubic gauge anomaly, and the relevant count is right-movers minus left-movers. A chiral multiplet
+carries a right-moving fermion and enters with a plus sign; a Fermi multiplet carries a left-moving
+fermion and enters with a minus sign; and the vector multiplet carries the \emph{left}-moving
+adjoint gaugino and so also enters with a minus sign. The coefficient for the nonabelian factor
+at a gauge node is
+therefore
+\begin{equation}
+\label{eq:VI10-anomaly}
+\sum_{\text{chiral }X}T(R_X)\ -\ \sum_{\text{Fermi }\Lambda}T(R_\Lambda)\ -\ T(\mathrm{adj})\ =\ 0,
+\end{equation}
+the chiral contribution against the Fermi and the adjoint-gaugino contributions, with $T(R)$ the
+Dynkin index of the representation. For the $\mathbb{C}^4$ node the four chirals, the three Fermis,
+and the vector are all adjoints of the single $U(N)$, so every index is $T(\mathrm{adj})$ and the
+condition reads
+\begin{equation}
+\label{eq:VI10-c4anom}
+4\,T(\mathrm{adj})\ -\ 3\,T(\mathrm{adj})\ -\ T(\mathrm{adj})\ =\ (4-3-1)\,T(\mathrm{adj})\ =\ 0.
+\end{equation}
+The vector contribution is what makes this work: the four chirals against the three Fermis alone
+would leave $4-3=1$ in units of $T(\mathrm{adj})$; the left-moving gaugino closes the count.
+This is a nontrivial test of the $SU(N)$ factor for $N\geq2$. At the single $U(1)$ node the
+adjoint fields are neutral, so the same numerical coefficient does not test an abelian anomaly.
+We check the nonabelian content balance in the examples and leave abelian anomaly cancellation
+and inflow to the general treatment.
+
+One normalization point will reappear when \S\ref{sec:VI10-triality} writes the same anomaly in the
+flavour-counting form $N_1+N_2-N_3-2N_c=0$. In the Gadde--Gukov--Putrov node convention the flavour
+numbers $N_1,N_2,N_3$ count fundamental flavour multiplicities with both orientations included, so
+the adjoint gaugino contributes $2N_c$ in the same normalization; this is the local-node version of
+the $-T(\mathrm{adj})$ term in \eqref{eq:VI10-anomaly}. The vector enters as $T(\mathrm{adj})$ when
+the matter is written by Dynkin index and as $2N_c$ when it is written by flavour count at a $U(N_c)$
+node, the two forms of one accounting.
+
+\section{The $J$-terms, the $E$-terms, and a Jacobi identity}
+\label{sec:VI10-EJ}
+
+A four-dimensional $\mathcal{N}{=}1$ quiver is defined by its arrows \emph{and} its superpotential,
+one holomorphic gauge invariant. A two-dimensional $(0,2)$ quiver needs two holomorphic data, and
+they are attached to the Fermi multiplets, which is why the chiral/Fermi split of the previous
+section forces the structure of this one. Each Fermi multiplet $\Lambda_a$ comes with a pair of
+holomorphic functions of the chiral fields:
+\begin{equation}
+\label{eq:VI10-EJ}
+\begin{aligned}
+E_a(X)\ &\text{enters the Fermi constraint}\quad &\bar D_+\Lambda_a&=E_a ,\\
+J_a(X)\ &\text{is the superpotential partner}\quad &\mathcal{L}&\supset\int d\theta^+\,\Lambda_a J_a.
+\end{aligned}
+\end{equation}
+The $E$-term is the right-hand side of the Fermi multiplet's defining constraint: its fermion's
+superpartner is set equal to a holomorphic function $E_a$ of the chiral
+fields. The $J$-term is the genuine $(0,2)$ superpotential coupling, the holomorphic interaction
+$\int d\theta^+\,\Lambda_a J_a$. The two are exchanged under the multiplet conjugation
+$\Lambda_a\leftrightarrow\bar\Lambda_a$, so $E$ and $J$ are not independent kinds of object but the
+two faces of one structure, the $(0,2)$ generalization of the single 4d $W$. In the brick model each
+is read off the edges bounding the Fermi face: $J_a$ and $E_a$ are each a difference of two oriented
+plaquettes, two terms each,
+\begin{equation}
+\label{eq:VI10-EJtwoterm}
+J_a=J_a^+-J_a^- ,\qquad E_a=E_a^+-E_a^-,
+\end{equation}
+the two-dimensional analogue of the dimer fact that each edge sits in exactly two superpotential
+terms of opposite sign. This is the entry that says there are two holomorphic data, not one: the
+single four-dimensional superpotential is the special case where the Fermi multiplets and their
+$E$-terms are absent, the $m{=}1$ rung where matter is purely chiral.
+Figure~\ref{fig:VI10-EJpatch} draws the local picture: a single square Fermi face whose four
+bounding edges are the chiral monomials, the two opposite edges of one pair combining to
+$J=J^+-J^-$ and the two of the other pair to $E=E^+-E^-$.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=1.0]
+  \def\s{1.25}
+  \filldraw[red!16,draw=black,thick] (-\s,-\s) rectangle (\s,\s);
+  \node[font=\scriptsize] at (0,0) {Fermi $\Lambda_a$};
+  \draw[bifund,RoyalBlue] (\s-0.16,-\s)--(-\s+0.16,-\s);  % bottom: J^-
+  \node[font=\scriptsize,RoyalBlue,below] at (0,-\s-0.06) {$J^-_a$};
+  \draw[bifund,RoyalBlue] (\s,-\s+0.16)--(\s,\s-0.16);    % right: E^-
+  \node[font=\scriptsize,RoyalBlue,right] at (\s+0.06,0) {$E^-_a$};
+  \draw[bifund,RoyalBlue] (-\s+0.16,\s)--(\s-0.16,\s);    % top: J^+
+  \node[font=\scriptsize,RoyalBlue,above] at (0,\s+0.06) {$J^+_a$};
+  \draw[bifund,RoyalBlue] (-\s,\s-0.16)--(-\s,-\s+0.16);  % left: E^+
+  \node[font=\scriptsize,RoyalBlue,left] at (-\s-0.06,0) {$E^+_a$};
+  \foreach \x in {-\s,\s} \foreach \y in {-\s,\s} \filldraw[black] (\x,\y) circle (1.7pt);
+  \node[font=\scriptsize,anchor=west] at (\s+0.92,\s-0.02) {vertex $=$ trace condition};
+  \draw[gray,thin] (\s+0.88,\s-0.02)--(\s+0.04,\s);
+\end{tikzpicture}
+\caption{The Fermi face of a brane brick model and its $E$/$J$ data. Every Fermi face is a
+\emph{square} (the Fermi multiplet $\Lambda_a$, an unoriented red face). Its four \emph{edges} are
+the codimension-two objects of the brick model, each associated with an oriented chiral monomial; opposite edges
+carry the same term with opposite signs, so the top and bottom edges are the $J$ pair
+$J_a=J^+_a-J^-_a$ and the left and right edges are the $E$ pair $E_a=E^+_a-E^-_a$, the two-term
+structure of \eqref{eq:VI10-EJtwoterm} (the $(0,2)$ analogue of the dimer fact that an edge sits in
+two superpotential terms of opposite sign). The four \emph{vertices} (codimension three) are the
+trace-condition relations: this codimension dictionary, bricks $\to$ gauge groups, faces $\to$
+matter, edges $\to$ $J$/$E$ monomials, vertices $\to$ trace conditions, is that of the brane-brick
+and $\mathrm{BFT}_2$ construction \autocite{Franco:2015tya,Franco:2021elb}. The geometry of the
+tessellation, not a choice, supplies the structure.}
+\label{fig:VI10-EJpatch}
+\end{figure}
+
+\medskip\noindent\textbf{The consistency condition.}\enspace
+The $J$- and $E$-terms cannot be chosen without a compatibility condition. Supersymmetry of the $(0,2)$ action requires
+that, summed over all Fermi multiplets and traced over the gauge indices, the product of each
+Fermi's $E$- and $J$-terms vanish:
+\begin{equation}
+\label{eq:VI10-trEJ}
+\boxed{\ \sum_a\operatorname{Tr}\bigl(E_a\,J_a\bigr)=0\ }
+\end{equation}
+This is the central consistency equation of the brick model. In the brane-brick construction,
+the local edge and vertex structure supplies the cancellations
+needed for this trace condition. The explicit $\mathbb{C}^4$ calculation below shows one such
+cancellation. The corresponding statement for a general tessellation uses the geometric
+construction and is not derived from the single-brick example.
+
+\medskip\noindent\textbf{The $\mathbb{C}^4$ model: a Jacobi identity.}\enspace
+For the flat $\mathbb{C}^4$ example the condition \eqref{eq:VI10-trEJ} reduces to a
+Jacobi identity. The four chiral fields are the matrices
+$X_1,X_2,X_3,X_4$, all adjoints of the single $U(N)$, and the three Fermi multiplets carry the
+$E$- and $J$-terms
+\begin{equation}
+\label{eq:VI10-c4EJ}
+E_a=[X_4,\,X_a],\qquad J_a=[X_{a+1},\,X_{a+2}],\qquad a=1,2,3 \ \ (\text{indices cyclic in }\{1,2,3\}),
+\end{equation}
+each a commutator of two of the four chiral matrices: the $E$-term pairs $X_4$ with $X_a$, and the
+$J$-term pairs the cyclically next two of $X_1,X_2,X_3$. Each is manifestly a two-term object as in
+\eqref{eq:VI10-EJtwoterm}, $E_a=X_4X_a-X_aX_4$ and $J_a=X_{a+1}X_{a+2}-X_{a+2}X_{a+1}$. Form the sum
+in \eqref{eq:VI10-trEJ}. Using cyclicity of the trace to move $X_4$ to the front of each term,
+\begin{equation}
+\label{eq:VI10-jacobistep}
+\sum_{a=1}^{3}\operatorname{Tr}\bigl([X_4,X_a]\,[X_{a+1},X_{a+2}]\bigr)
+=\operatorname{Tr}\!\Bigl(X_4\!\sum_{a=1}^{3}\bigl[X_a,\,[X_{a+1},X_{a+2}]\bigr]\Bigr),
+\end{equation}
+where the inner sum is the cyclic sum of nested commutators of $X_1,X_2,X_3$. That cyclic sum is the
+left-hand side of the Jacobi identity, which vanishes identically for any three matrices:
+\begin{equation}
+\label{eq:VI10-jacobi}
+\bigl[X_1,[X_2,X_3]\bigr]+\bigl[X_2,[X_3,X_1]\bigr]+\bigl[X_3,[X_1,X_2]\bigr]=0.
+\end{equation}
+Hence $\sum_a\operatorname{Tr}(E_aJ_a)=\operatorname{Tr}(X_4\cdot 0)=0$, and the $\mathbb{C}^4$ brick
+model satisfies its $(0,2)$ consistency condition by the Jacobi identity, for any gauge group $U(N)$
+and any value of the matrices. The cancellation follows from cyclicity of the trace and the
+matrix Jacobi identity for any size. Another pairing need not satisfy it. Pairing $J_a$ with
+$[X_a,X_{a+1}]$ instead of the
+cyclic complement, for instance, does not produce the Jacobi structure and the trace does not vanish.
+The condition is therefore not vacuous: it selects the correct $E/J$ assignment from the many
+wrong ones.
+
+\begin{keybox}{Why two holomorphic data, not one}
+A 4d $\mathcal{N}{=}1$ theory has one superpotential $W$ because it has one matter species, the
+chiral multiplet. A 2d $(0,2)$ theory has \emph{two}, the $J$-terms and the $E$-terms, because the
+Fermi multiplet is constrained: its defining equation $\bar D_+\Lambda_a=E_a$ fixes the $E$-term,
+and the superpotential coupling $\int\Lambda_a J_a$ fixes the $J$-term. The two are tied by
+$\sum_a\operatorname{Tr}(E_aJ_a)=0$, the $(0,2)$ trace condition. For $\mathbb{C}^4$ this condition
+is the Jacobi identity. \emph{Do not look for a single superpotential in a $(0,2)$ theory; look for
+the $(E_a,J_a)$ pairs and check their trace closes.}
+\end{keybox}
+
+The Jacobi identity is the marquee derivation of the chapter, and it is worth registering what it
+buys. It shows that the brick model's central consistency condition is not an external constraint
+imposed by hand but a property the construction enforces automatically, in the simplest case as the
+most basic identity of matrix algebra. A general brick model satisfies \eqref{eq:VI10-trEJ} by the
+closure of its $T^3$ tessellation, the higher-dimensional version of this cancellation; the
+$\mathbb{C}^4$ case is the one where the closure reduces to a single named identity.
+
+\section{$(0,2)$ triality as a cube move}
+\label{sec:VI10-triality}
+
+One toric threefold can admit several brane tilings, the toric phases related by the urban-renewal
+dimer move of Chapter~7 (the \textbf{square move}, acting on a quadrilateral $N_f=2N_c$ face), which
+is Seiberg duality acting on the gauge theory. One toric fourfold, likewise, can admit several brane
+brick models, and the move that relates them is the two-dimensional analogue of Seiberg duality:
+$(0,2)$ \textbf{triality}, due to Gadde, Gukov, and Putrov, realized on the brick model as a
+\textbf{cube move}. In the bipartite-field-theory description, the cube move acts locally on a suitable brick,
+in analogy with the dimer square move. The field-content cycle and
+its rank constraint can be written explicitly. Establishing the complete move on a given
+periodic brick model requires its mesons, $E/J$ data, and toric diagram.
+
+The decisive difference from the four-dimensional case is the \emph{order} of the move. Seiberg
+duality is an involution: dualize a node twice and the theory returns. Triality is order three:
+\begin{equation}
+\label{eq:VI10-order3}
+\mathcal{T}^3=\mathrm{id}\quad(\text{up to relabeling}),\qquad \mathcal{T}^2\neq\mathrm{id},
+\end{equation}
+applying the triality move at a node three times returns the original theory, up to relabeling, and
+twice does not. Three brick models are cyclically related at each dualized node, where four
+dimensions had two. The move acts on the matter at the node by the Gadde--Gukov--Putrov
+transformation: the rank of the dualized node changes by the local flavour rule (the
+anomaly-balanced node rule, $N_c'$ fixed by the flavours entering the node, not by a vague total
+count), and the three classes of field at the node, the incoming chirals, the outgoing chirals, and
+the Fermis, are cyclically reshuffled into one another. Schematically, with the node's field classes
+written as a triple,
+\begin{equation}
+\label{eq:VI10-cycle}
+\mathcal{T}:\ (\text{incoming chiral})\ \to\ (\text{outgoing chiral})\ \to\ (\text{Fermi})\ \to\ (\text{incoming chiral}),
+\end{equation}
+a three-cycle on the three classes, which is exactly why the move has order three: the three-cycle
+returns to the identity after three applications and not before. Figure~\ref{fig:VI10-triality} draws
+the cycle, the three classes carried into one another by $\mathcal{T}$, making $\mathcal{T}^3=
+\mathrm{id}$ visually plain. New composite ``meson''-type fields are generated at the dualized node,
+and the $(E,J)$ data is rewritten, with fields that become massive integrated out through their
+$J/E$ equations, the $(0,2)$ analogue of the dimer move's integration of the two-valent fields it
+generates.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=1.0]
+  \node[draw,thick,rounded corners,font=\scriptsize,align=center,inner sep=3pt] (a) at (90:2.0)
+       {incoming\\chiral};
+  \node[draw,thick,rounded corners,font=\scriptsize,align=center,inner sep=3pt] (b) at (330:2.0)
+       {outgoing\\chiral};
+  \node[draw,thick,rounded corners,font=\scriptsize,align=center,inner sep=3pt] (c) at (210:2.0)
+       {Fermi};
+  \draw[bifund,RoyalBlue] (a) to[bend left=18] node[midway,right=2pt,font=\scriptsize,RoyalBlue]{$\mathcal{T}$} (b);
+  \draw[bifund,RoyalBlue] (b) to[bend left=18] node[midway,below=2pt,font=\scriptsize,RoyalBlue]{$\mathcal{T}$} (c);
+  \draw[bifund,RoyalBlue] (c) to[bend left=18] node[midway,left=2pt,font=\scriptsize,RoyalBlue]{$\mathcal{T}$} (a);
+  \node[font=\scriptsize,gray] at (0,0) {$\mathcal{T}^3=\mathrm{id}$};
+  \node[font=\scriptsize,gray,above=1pt] at (a.north) {$\mathcal{T}^0$};
+  \node[font=\scriptsize,gray,right=1pt] at (b.east) {$\mathcal{T}^1$};
+  \node[font=\scriptsize,gray,left=1pt] at (c.west) {$\mathcal{T}^2$};
+\end{tikzpicture}
+\caption{$(0,2)$ triality as an order-three cycle on the three field classes at a dualized node. The
+triality move $\mathcal{T}$ carries the incoming chirals to the outgoing chirals to the Fermis and
+back, a three-cycle. Reading one class around the triangle from $\mathcal{T}^0$ to $\mathcal{T}^1$
+to $\mathcal{T}^2$ and back to $\mathcal{T}^0$ makes the order-three class cycle $\mathcal{T}^3=
+\mathrm{id}$ visually plain: three schematic permutations return the original classes, where Seiberg duality
+at the dimer rung is an involution, $\mathcal{T}^2=\mathrm{id}$. The rank changes by the rule
+\eqref{eq:VI10-rankrule} at each step.}
+\label{fig:VI10-triality}
+\end{figure}
+
+\medskip\noindent\textbf{The local node and the rank rule.}\enspace
+The rank rule is made precise on the Gadde--Gukov--Putrov local model, the $(0,2)$ analogue of the
+$N_f=2N_c$ window that fixed the Seiberg dual in Chapter~7. Isolate a $U(N_c)$ node with $N_1$
+fundamental chiral multiplets, $N_2$ antifundamental chiral multiplets, $N_3$ fundamental Fermi
+multiplets, and the adjoint vector. For $N_c\geq2$, the nonabelian $SU(N_c)$ gauge-anomaly
+coefficient of \eqref{eq:VI10-anomaly}, chiral against Fermi against adjoint, vanishes when
+\begin{equation}
+\label{eq:VI10-ggpanom}
+N_1+N_2-N_3-2N_c=0,
+\end{equation}
+the $(N_1+N_2)$ chiral fundamentals against the $N_3$ Fermi fundamentals and the $2N_c$ from the
+adjoint gaugino, the same chiral-minus-Fermi-minus-adjoint count that gave $4-3-1=0$ for
+$\mathbb{C}^4$. This condition alone does not cancel the central $U(1)$ anomaly of a $U(N_c)$
+theory. The Gadde--Gukov--Putrov $U(N_c)$ construction includes two additional Fermi multiplets
+$\Omega_{1,2}$ in determinant representations for that abelian cancellation; neither their contribution nor a complete $U(N_c)$ anomaly is calculated
+here. Triality cyclically permutes the three flavour classes and changes the rank. In this
+node convention it sends the $U(N_c)$ node with flavours $(N_1,N_2,N_3)=(\text{fund chiral},\
+\text{antifund chiral},\ \text{fund Fermi})$ to a $U(N_c')$ node with the cyclically permuted
+flavours $(N_2,N_3,N_1)$ and the new rank
+\begin{equation}
+\label{eq:VI10-rankrule}
+N_c'=N_2-N_c.
+\end{equation}
+This value is not arbitrary; it is \emph{fixed} by requiring the dual $SU(N_c')$ coefficient to
+vanish in the same convention when both ranks are at least two. The dual node, with flavours
+$(N_2,N_3,N_1)$, has vanishing nonabelian coefficient when
+$N_2+N_3-N_1-2N_c'=0$, and using the original node's anomaly condition $N_1+N_2-N_3-2N_c=0$, that is
+$N_3=N_1+N_2-2N_c$, to eliminate $N_3$ gives
+\begin{equation}
+\label{eq:VI10-ranksub}
+\begin{aligned}
+N_2+N_3-N_1-2N_c'&=N_2+(N_1+N_2-2N_c)-N_1-2N_c'\\
+&=2N_2-2N_c-2N_c'=0
+\quad\Longrightarrow\quad N_c'=N_2-N_c,
+\end{aligned}
+\end{equation}
+the rank rule \eqref{eq:VI10-rankrule}. The vanishing nonabelian coefficient is preserved by the
+cyclic reshuffle when its gauge factors are nontrivial. For the integer recurrence, retain the
+formal tuple $(N_1,N_2,N_3,N_c)=(3,3,4,1)$, which satisfies $3+3-4-2=0$. Here $SU(1)$ is trivial:
+the polynomial identity at rank one is only formal. The six charged chirals and four charged
+Fermis in the displayed field list leave a $U(1)$ coefficient $6-4=2$ before the omitted
+$\Omega$ sector. One formal step permutes the flavours
+to $(N_2,N_3,N_1)=(3,4,3)$ and sets the rank to $N_2-N_c=3-1=2$:
+\begin{equation}
+\label{eq:VI10-triorbit}
+(3,3,4,1)\ \xrightarrow{\ \mathcal{T}\ }\ (3,4,3,2)\ \xrightarrow{\ \mathcal{T}\ }\ (4,3,3,2)\
+\xrightarrow{\ \mathcal{T}\ }\ (3,3,4,1),
+\end{equation}
+the polynomial vanishing at each state ($3+4-3-4=0$, $4+3-3-4=0$, $3+3-4-2=0$) and the third
+returning the original integers. This is an order-three recurrence, not a physical triality
+of an anomaly-free $U(1)$ theory. The unbalanced tuple $(2,2,4,1)$ does not close under this
+recurrence; the dual rank above is fixed by the stated nonabelian balance equations.
+
+\medskip\noindent\textbf{What triality preserves.}\enspace
+A triality move on a full brane brick model is expected to preserve the toric fourfold
+diagram, the height-one lattice polytope of \S\ref{sec:VI10-brick}, as in the cited
+construction. Comparing those polytopes requires both periodic brick models. The local
+flavour cycle and rank orbit above do not supply them. The geometric comparison parallels
+Chapter~7's statement that the two toric phases of
+$F_0$ share their Newton polygon: the field content changes, the toric moduli space does not.
+Table~\ref{tab:VI10-nality} places triality beside Seiberg duality in the graded-quiver sequence.
+
+\begin{table}[ht]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{6pt}
+\begin{tabular}{>{\raggedright\arraybackslash}p{1.0cm}>{\raggedright\arraybackslash}p{2.0cm}>{\raggedright\arraybackslash}p{3.2cm}>{\raggedright\arraybackslash}p{2.2cm}>{\raggedright\arraybackslash}p{2.6cm}}
+\toprule
+rung $m$ & theory & $n$-ality move & order $m{+}1$ & invariant preserved\\
+\midrule
+$1$ & 4d $\mathcal{N}{=}1$ & Seiberg / toric duality & $2$ (involution) & toric CY$_3$ diagram\\
+\midrule
+$2$ & 2d $(0,2)$ & $(0,2)$ triality & $3$ & toric CY$_4$ diagram\\
+\midrule
+$3$ & 0d & quadrality & $4$ & toric CY$_5$ diagram\\
+\bottomrule
+\end{tabular}
+\caption{The $n$-ality move of each rung of the sequence \eqref{eq:VI10-ladder}, of order $m{+}1$.
+Seiberg duality (order two) at the dimer rung, $(0,2)$ triality (order three) at the brick rung, and
+quadrality (order four) at the matrix-model rung are one uniform family, not unrelated phenomena. The
+volume constructs the $m{=}1$ move (Seiberg / toric duality) in Chapter~7 and calculates the local
+$m{=}2$ class/rank cycle here; the full cube move and toric comparison are cited, while the $m{=}3$
+row is an outlook pointer (\S\ref{sec:VI10-ladder}). Toric-diagram preservation for full moves is
+the cited construction-level result.}
+\label{tab:VI10-nality}
+\end{table}
+
+The local calculation establishes the formal rank orbit satisfying the stated polynomial and its order-three closure.
+The cube move on a complete periodic brick model and the equality of the associated toric
+diagrams are results of the cited construction. Infrared triality would require a further
+comparison, for example of elliptic genera. That quantum question belongs to Part~III.
+
+\section{The fixtures: $\mathbb{C}^4$ and the $\mathbb{C}^4/\mathbb{Z}_4$ orbifold}
+\label{sec:VI10-fixtures}
+
+Two worked examples anchor the construction, the $(0,2)$ analogues of Chapter~3's $\mathbb{C}^3$
+honeycomb and conifold square: the flat $\mathbb{C}^4$ model and the orbifold
+$\mathbb{C}^4/\mathbb{Z}_4$, the first multi-node fourfold example here.
+
+\medskip\noindent\textbf{$\mathbb{C}^4$, end to end.}\enspace
+The flat fourfold has a single brick in a fundamental domain of the $T^3$ tessellation. Collecting the pieces of the previous
+sections: one gauge node $U(N)$ (one brick); four chiral multiplets $X_1,\dots,X_4$ (four oriented
+faces, the four $\mathbb{C}^4$ directions) and three Fermi multiplets $\Lambda_1,\Lambda_2,\Lambda_3$
+(three unoriented faces); the $(E_a,J_a)$ data of \eqref{eq:VI10-c4EJ}, with $E_a=[X_4,X_a]$ and
+$J_a=[X_{a+1},X_{a+2}]$; the consistency condition $\sum_a\operatorname{Tr}(E_aJ_a)=0$ satisfied by
+the Jacobi identity \eqref{eq:VI10-jacobi}; and the toric fourfold diagram the unit tetrahedron
+\eqref{eq:VI10-tetra}. This is the flat-space example, and every piece of the brick dictionary is
+exercised on it: the bricks give the gauge group, the two face species give the two matter species,
+the edges give the $(E,J)$ data, and the closure of the tessellation gives the consistency condition,
+here as the most elementary identity of matrix algebra. The $\mathbb{C}^4$ model plays for the
+fourfold story the role $\mathcal{N}{=}4$ super Yang--Mills and the $\mathbb{C}^3$ honeycomb played
+for the threefold: the parent from which the orbifold example is projected.
+
+\medskip\noindent\textbf{$\mathbb{C}^4/\mathbb{Z}_4$, worked.}\enspace
+The first multi-node example here is the orbifold $\mathbb{C}^4/\mathbb{Z}_4$, an abelian
+toric fourfold, the brick-model analogue of $dP_0=\mathbb{C}^3/\mathbb{Z}_3$ as the bridge from
+orbifold to general toric. Its brick model is built the same way the Douglas--Moore orbifold quiver
+of Volume~VI was built from $\mathcal{N}{=}4$ super Yang--Mills: the brane brick model of an abelian
+orbifold \emph{is} the orbifold projection of the parent. Take the $\mathbb{C}^4$ model and project
+by the $\mathbb{Z}_4$ action that assigns the weight $1$ to each of the four chiral coordinates,
+\begin{equation}
+\label{eq:VI10-z4action}
+\mathbb{Z}_4:\ (X_1,X_2,X_3,X_4)\ \mapsto\ (\zeta X_1,\zeta X_2,\zeta X_3,\zeta X_4),
+\qquad \zeta=e^{2\pi i/4},
+\end{equation}
+each chiral coordinate carrying the weight one, with $1+1+1+1=4\equiv 0\ (\mathrm{mod}\ 4)$,
+the condition $\sum_k w_k\equiv 0\ (\mathrm{mod}\ 4)$ being the Calabi--Yau requirement, exactly
+what keeps the action inside $SU(4)$ and makes the Fermi charges consistent below. The projection
+acts on the regular Chan--Paton representation of $N$ D1-branes on the quotient. It begins
+with $4N$ covering-space Chan--Paton indices and retains a product over the four
+$\mathbb{Z}_4$ representations:
+\begin{equation}
+\label{eq:VI10-z4gauge}
+U(4N)\ \longrightarrow\ \prod_{j=0}^{3}U(N_j),\qquad N_j=N,
+\end{equation}
+four bricks, $j=0,1,2,3$, one per irreducible representation. A chiral coordinate of weight one maps
+the brick $j$ to $j+1$, and a Fermi multiplet carries the charge of its $E$-term $E_a=[X_4,X_a]$,
+namely $w_4+w_a=1+1=2$, mapping $j$ to $j+2$. The projected field content is read straight off these
+charges:
+\begin{equation}
+\label{eq:VI10-z4content}
+\begin{aligned}
+&\text{chirals:}\quad X_k:\ j\to j+1,\quad k=1,\dots,4,\ j\in\mathbb{Z}_4\quad
+\Rightarrow\quad 4\times 4=16\ \text{chiral fields};\\
+&\text{Fermis:}\quad \Lambda_a:\ j\to j+2,\quad a=1,2,3,\ j\in\mathbb{Z}_4\quad
+\Rightarrow\quad 3\times 4=12\ \text{Fermi fields},
+\end{aligned}
+\end{equation}
+four chirals per node going $j\to j+1$ and three Fermis per node going $j\to j+2$, a four-node
+$(0,2)$ quiver with both species. Table~\ref{tab:VI10-z4} collects the node-by-node data and one
+representative $E$- and $J$-term.
+
+\begin{table}[ht]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{8pt}
+\begin{tabular}{lll}
+\toprule
+node $j$ & chiral arrows $X_k$ ($j\to j{+}1$) & Fermi arrows $\Lambda_a$ ($j\to j{+}2$)\\
+\midrule
+$0$ & $0\to 1$ ($X_1,X_2,X_3,X_4$) & $0\to 2$ ($\Lambda_1,\Lambda_2,\Lambda_3$)\\
+$1$ & $1\to 2$ ($X_1,X_2,X_3,X_4$) & $1\to 3$ ($\Lambda_1,\Lambda_2,\Lambda_3$)\\
+$2$ & $2\to 3$ ($X_1,X_2,X_3,X_4$) & $2\to 0$ ($\Lambda_1,\Lambda_2,\Lambda_3$)\\
+$3$ & $3\to 0$ ($X_1,X_2,X_3,X_4$) & $3\to 1$ ($\Lambda_1,\Lambda_2,\Lambda_3$)\\
+\bottomrule
+\end{tabular}
+\caption{The $\mathbb{C}^4/\mathbb{Z}_4$ brane brick model, the $(0,2)$ orbifold projection of the
+$\mathbb{C}^4$ parent by the diagonal action $(1,1,1,1)$. Four bricks $j=0,1,2,3$ ($\prod_jU(N_j)$),
+sixteen chiral fields (four per node, $j\to j{+}1$), and twelve Fermi fields (three per node,
+$j\to j{+}2$, the $E$-/$J$-charge $1{+}1=2$). The node-by-node arrow data; a representative $(E,J)$
+pair for the node-$0$ Fermi is displayed in the body, \eqref{eq:VI10-z4EJrep}.}
+\label{tab:VI10-z4}
+\end{table}
+
+The orbifold quiver is drawn in Figure~\ref{fig:VI10-z4quiver}: the four bricks as a cyclic square,
+the chiral arrows stepping $j\to j+1$ and the Fermi arrows crossing $j\to j+2$.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=1.0]
+  \node[gaugenode] (n0) at (0,2.4) {$0$};
+  \node[gaugenode] (n1) at (2.4,2.4) {$1$};
+  \node[gaugenode] (n2) at (2.4,0) {$2$};
+  \node[gaugenode] (n3) at (0,0) {$3$};
+  \draw[bifund,RoyalBlue] (n0) to[bend left=10] node[midway,above,font=\scriptsize,RoyalBlue]{$X_k\,(\times4)$} (n1);
+  \draw[bifund,RoyalBlue] (n1) to[bend left=10] node[midway,right,font=\scriptsize,RoyalBlue]{$X_k\,(\times4)$} (n2);
+  \draw[bifund,RoyalBlue] (n2) to[bend left=10] node[midway,below,font=\scriptsize,RoyalBlue]{$X_k\,(\times4)$} (n3);
+  \draw[bifund,RoyalBlue] (n3) to[bend left=10] node[midway,left,font=\scriptsize,RoyalBlue]{$X_k\,(\times4)$} (n0);
+  \draw[thick,dashed] (n0) -- (n2);
+  \node[font=\scriptsize,inner sep=1pt] at (0,-1.05)
+    {$0\leftrightarrow2:\ 3+3\ \Lambda_a$};
+  \draw[thick,dashed] (n1) -- (n3);
+  \node[font=\scriptsize,inner sep=1pt] at (2.4,-1.05)
+    {$1\leftrightarrow3:\ 3+3\ \Lambda_a$};
+\end{tikzpicture}
+\caption{The $\mathbb{C}^4/\mathbb{Z}_4$ $(0,2)$ quiver, the orbifold projection of the single-node
+$\mathbb{C}^4$ quiver (Figure~\ref{fig:VI10-quiver}) by the diagonal action $(1,1,1,1)$. Four gauge
+nodes $0,1,2,3$ ($\prod_jU(N_j)$) on a cyclic square. On each edge a bundle of four directed chiral
+arrows $X_k:j\to j+1$ (blue, $4\times4=16$ chirals in all); each dashed diagonal carries two
+opposite triples of Fermi arrows $\Lambda_a:j\to j+2$ (one triple for each source node, hence
+$2\times6=12$ Fermis in all), the $E$-/$J$-charge $1+1=2$
+stepping two nodes. In words: the orbifold projection turns the one node and
+seven self-loops of $\mathbb{C}^4$ into four nodes carrying sixteen chirals and twelve Fermis,
+exactly the counts of \eqref{eq:VI10-z4content}.}
+\label{fig:VI10-z4quiver}
+\end{figure}
+
+The $(E,J)$ data descends from the parent's. Writing $X_k^{(j)}$ for the orbifold block of $X_k$ on
+the arrow $j\to j+1$, the parent assignment $E_a=[X_4,X_a]$, $J_a=[X_{a+1},X_{a+2}]$ projects onto
+the $j\to j+2$ Fermi sector as products of two consecutive chiral blocks. For the node-$0$ Fermi
+$\Lambda_1$ the representative pair is
+\begin{equation}
+\label{eq:VI10-z4EJrep}
+E^{(0)}_1=X_4^{(0)}X_1^{(1)}-X_1^{(0)}X_4^{(1)},\qquad
+J^{(0)}_1=X_2^{(2)}X_3^{(3)}-X_3^{(2)}X_2^{(3)},
+\end{equation}
+Here matrices transform as $X^{(j)}\mapsto g_jX^{(j)}g_{j+1}^{-1}$, so the
+products follow their paths from left to right. Each expression is a difference of two
+oriented chiral paths as in \eqref{eq:VI10-EJtwoterm}. The endpoints check
+the charges: $E^{(0)}_1$ is a difference of two $0\to1\to2$ paths (each chiral block steps one node,
+so the product steps two, $0\to2$, matching the $\Lambda_1$ charge), and $J^{(0)}_1$ is a difference
+of the complementary paths returning $2\to3\to0$, the $2\to0$ leg that closes the $E$-/$J$-pair into
+a gauge invariant. The consistency condition holds on these blocks,
+\begin{equation}
+\label{eq:VI10-z4EJ}
+\sum_a\operatorname{Tr}\bigl(E_a\,J_a\bigr)=0\qquad\text{on the }\mathbb{C}^4/\mathbb{Z}_4\text{ blocks},
+\end{equation}
+inherited directly from the $\mathbb{C}^4$ Jacobi identity \eqref{eq:VI10-jacobi}: the projected
+$X_k^{(j)}$ are specific block matrices, and the Jacobi cancellation, holding for any matrices,
+holds in particular for them. It is not vacuous, because the projected commutators are themselves
+non-vanishing on the orbifold blocks.
+
+\medskip\noindent\textbf{The per-node gauge anomaly.}\enspace
+The orbifold projection preserves the $\mathbb{C}^4$ nonabelian anomaly balance $4-3-1=0$
+node by node at equal ranks $N\geq2$, and the
+check is a clean one-line count. Take any node $j$ with equal ranks $N$. The chiral matter charged at
+the node is four outgoing arrows ($j\to j+1$) and four incoming ($j-1\to j$), so eight chiral legs;
+the Fermi matter is three outgoing ($j\to j+2$) and three incoming ($j-2\to j$), so six Fermi legs;
+and the vector multiplet's adjoint gaugino contributes $2$ in the same per-node convention, the
+$2N_c$ normalization of \eqref{eq:VI10-anomaly}. The anomaly coefficient at the node is therefore
+\begin{equation}
+\label{eq:VI10-z4nodeanom}
+8-6-2=0,
+\end{equation}
+chiral legs against Fermi legs against the adjoint vector, so each nonabelian $SU(N)$ factor
+has zero coefficient at equal ranks $N\geq2$. The abelian factors require separate treatment.
+The eight-against-six-against-two of the orbifold is the
+four-against-three-against-one of the parent doubled by counting both arrow orientations at the node,
+the same $(4-3-1)$ balance carried through the projection to every $\mathbb{Z}_4$ image.
+
+The toric diagram of $\mathbb{C}^4/\mathbb{Z}_4$ is the three-dimensional lattice polytope
+of the quotient geometry. The cited brane-brick construction also describes triality-related
+models. This chapter does not derive a dual periodic brick or compare its polytope.
+Figure~\ref{fig:VI10-polytope} draws the two fourfold toric diagrams side by side:
+the flat $\mathbb{C}^4$ tetrahedron with no interior point, and the $\mathbb{C}^4/\mathbb{Z}_4$
+tetrahedron with one interior lattice point, the fourfold analogue of the $dP_0$
+triangle's single interior point.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=1.0]
+  \begin{scope}[shift={(0,0)}]
+    \coordinate (O) at (0,0);
+    \coordinate (A) at (0.92,-0.30);   % (1,0,0)
+    \coordinate (B) at (0.55,0.32);    % (0,1,0)
+    \coordinate (C) at (0,1.0);        % (0,0,1)
+    \draw[thick] (O)--(A)--(B)--cycle;
+    \draw[thick] (O)--(C)--(A);
+    \draw[thick] (C)--(B);
+    \foreach \p in {(O),(A),(B),(C)} \fill \p circle (1.6pt);
+    \node[font=\scriptsize,anchor=north] at (O) {$(0,0,0)$};
+    \node[font=\scriptsize,anchor=west] at (A) {$(1,0,0)$};
+    \node[font=\scriptsize,anchor=west] at (B) {$(0,1,0)$};
+    \node[font=\scriptsize,anchor=south] at (C) {$(0,0,1)$};
+    \node[font=\scriptsize] at (0.5,-1.75) {$\mathbb{C}^4$: unit tetrahedron, no interior};
+  \end{scope}
+  \begin{scope}[shift={(5.2,0)}]
+    \coordinate (P1) at (0.92,-0.30);   % (1,0,0)
+    \coordinate (P2) at (0.55,0.32);    % (0,1,0)
+    \coordinate (P3) at (0,1.0);        % (0,0,1)
+    \coordinate (P4) at (-1.47,-1.02);  % (-1,-1,-1) = -(x+y+z) images
+    \coordinate (IN) at (0,0);          % (0,0,0) interior
+    \draw[thick] (P1)--(P2)--(P3)--cycle;
+    \draw[thick] (P4)--(P1); \draw[thick] (P4)--(P2); \draw[thick] (P4)--(P3);
+    \foreach \p in {(P1),(P2),(P3),(P4)} \fill \p circle (1.6pt);
+    \fill[RoyalBlue] (IN) circle (2.2pt);
+    \node[font=\scriptsize,anchor=west] at (P1) {$(1,0,0)$};
+    \node[font=\scriptsize,anchor=west] at (P2) {$(0,1,0)$};
+    \node[font=\scriptsize,anchor=south] at (P3) {$(0,0,1)$};
+    \node[font=\scriptsize,anchor=east] at (P4) {$(-1,-1,-1)$};
+    \draw[gray,thin] (IN)--(0.55,-0.62);
+    \node[font=\scriptsize,anchor=west,RoyalBlue] at (0.55,-0.66) {interior $(0,0,0)$};
+    \node[font=\scriptsize] at (-0.1,-1.75) {$\mathbb{C}^4/\mathbb{Z}_4$: one interior};
+  \end{scope}
+\end{tikzpicture}
+\caption{The toric diagrams of the two worked fourfolds, height-one lattice polytopes in three
+dimensions (drawn with the same oblique linear projection). Left: $\mathbb{C}^4$, the unit tetrahedron
+$\operatorname{conv}\{(0,0,0),(1,0,0),(0,1,0),(0,0,1)\}$ of \eqref{eq:VI10-tetra}, four vertices and
+no interior point, the fourfold analogue of the $\mathbb{C}^3$ triangle. Right:
+$\mathbb{C}^4/\mathbb{Z}_4$, whose crepant resolution is local $\mathbb{P}^3$, has the tetrahedron
+$\operatorname{conv}\{(1,0,0),(0,1,0),(0,0,1),(-1,-1,-1)\}$ with the single interior lattice point
+$(0,0,0)$ (blue), the fourfold analogue of the $dP_0$ triangle's interior point. The normalized
+volume of the right tetrahedron is $4$, matching the four gauge nodes of the orbifold projection
+\eqref{eq:VI10-z4gauge}, just as $dP_0$'s normalized area $3$ matched its three nodes.}
+\label{fig:VI10-polytope}
+\end{figure}
+
+Together the two examples show the scope of the construction: the flat example shows the
+dictionary reproduces the known content and the trivial diagram, and the orbifold example shows it
+produces a multi-node $(0,2)$ quiver with a consistent $(E,J)$ superpotential and a nontrivial toric
+diagram; the full brick data of the worked fourfolds and the explicit triality duals are in the
+cited brane-brick literature.
+
+\section{The sequence, and the outlook}
+\label{sec:VI10-ladder}
+
+The dimer and brick models share a dimensional pattern. For $m=1$ and $m=2$, respectively,
+a $\mathrm{D}(5-2m)$-brane probes a toric Calabi--Yau of complex dimension $n=m+2$,
+producing a theory in $d=6-2m$ worldvolume dimensions organized on $T^{m+1}$. In the
+graded-quiver language, grade $m$ assigns an arrow a degree $c\in\{0,1,\dots,m\}$.
+Conjugation pairs degrees by
+\begin{equation}
+\label{eq:VI10-graded}
+\text{arrow degrees}\ \{0,1,\dots,m\},\qquad \text{conjugation}\ \ c\ \longleftrightarrow\ m-c.
+\end{equation}
+At $m{=}1$ the degrees are $\{0,1\}$ and the conjugation swaps them: the ordinary quiver has chiral
+arrows (degree $0$) and their conjugates (degree $1$), the 4d $\mathcal{N}{=}1$ dimer of
+Chapters~1--9. At $m{=}2$ the degrees are $\{0,1,2\}$ and the conjugation fixes the middle degree
+$1$: the brick model has chiral arrows (degree $0$, with conjugate degree $2$) and Fermi arrows
+(degree $1$, self-conjugate), the 2d $(0,2)$ theory of this chapter. The self-conjugate middle degree
+at $m{=}2$ accounts for the unoriented Fermi face in the graded description. It does not
+remove the Fermi field's gauge representation or the oriented $E/J$ paths. The conjugation
+$c\leftrightarrow m-c$ is an involution on the degree set for every
+$m$, with a self-conjugate middle precisely when $m$ is even.
+
+The associated dimensions are the relations of \eqref{eq:VI10-ladder}:
+\begin{equation}
+\label{eq:VI10-bookkeeping}
+p=5-2m\ (3,1,-1),\qquad d=6-2m\ (4,2,0),\qquad n=m+2\ (3,4,5),\qquad m=1,2,3,
+\end{equation}
+Here $p$ is the spatial brane dimension, $d=p+1$ its worldvolume dimension, and $n$ the
+complex dimension of the transverse Calabi--Yau. Eliminating $m=n-2$ gives $d=10-2n$.
+The $m=3$ entry reaches $d=0$ and is an outlook to a matrix model. A formal $m=4$ entry
+would give $d=-2$, outside this family of worldvolume theories.
+
+\begin{keybox}{One sequence, one family of dualities}
+The dimer and the brick model are the $m{=}1$ and $m{=}2$ rungs of a single sequence: a
+$\mathrm{D}(5-2m)$-brane at a toric CY$_{m+2}$, a grade-$m$ graded quiver, a tessellation of
+$T^{m+1}$, in $d=6-2m$ dimensions. Each rung has its own $n$-ality move, of order $m{+}1$: Seiberg
+duality (order $2$), $(0,2)$ triality (order $3$), quadrality (order $4$). These are not three
+unrelated dualities but one uniform family, the order-$(m{+}1)$ move of the grade-$m$ graded quiver.
+\emph{The sequence does not stop at two dimensions, and quadrality is the same kind of operation as
+Seiberg duality, one rung up.}
+\end{keybox}
+
+The graded-quiver framework groups Seiberg duality, $(0,2)$ triality, and quadrality into an
+order-$(m+1)$ family. Here we calculated the local triality rank cycle at $m=2$; the
+quadrality transformation at $m=3$ and the derived or $A_\infty$ interpretation are supplied
+by the cited graded-quiver literature and developed in Volume~V and Part~III.
+
+\medskip\noindent\textbf{The outlook: pointers beyond the sequence.}\enspace
+The synthesis closes by naming, as pointers with references and not as constructions, the topics one
+rung further that a quantum-field-theory construction volume does not build.
+\begin{itemize}
+\item The $m{=}3$ rung, the D$(-1)$-instanton at a toric Calabi--Yau fivefold, gives a
+zero-dimensional theory, a supersymmetric matrix model with the minimal zero-dimensional
+supersymmetry, and its $n$-ality move is \textbf{quadrality}, the order-four duality of the
+grade-three graded quiver. A zero-dimensional matrix model is not a field theory, and this volume
+constructs neither it nor the quadrality action on its field content; the rung is named because it
+completes the order-$(m{+}1)$ pattern, and its construction and dynamics are routed.
+\item The brane brick models admit \textbf{orientifolds} with $\mathrm{Spin}(7)$ holonomy, which
+project the 2d $(0,2)$ theory to a 2d $(0,1)$ theory, the special-holonomy branch off the brick rung.
+This is an exotic corner for a construction volume, and the chapter names it without building the
+$\mathrm{Spin}(7)$ projection or the $(0,1)$ spectrum.
+\end{itemize}
+These pointers, and the adjacent topics of BPS counting, D0-brane quiver quantum mechanics, and
+crystal melting, have their homes in Volume~V and Part~III; the chapter names them and routes their
+dynamics. The pedagogical value of the sequence, the uniform $n$-ality family and the one-spine reading
+of the volume's whole machinery, is kept; the frontier constructions are pointed to, not built.
+
+\section{What has been computed, and what is routed}
+\label{sec:VI10-gap}
+
+The chapter has done the following. A D1-brane at a toric Calabi--Yau fourfold preserves 2d $(0,2)$
+supersymmetry \eqref{eq:VI10-susy} and is the $m{=}2$ rung of the sequence \eqref{eq:VI10-ladder}. Its
+theory is read off a brane brick model, a tessellation of $T^3$ whose bricks are gauge nodes, whose
+faces are matter fields with the orientation fixing the species (oriented chiral, unoriented Fermi),
+and whose edges are the $J$- and $E$-terms \eqref{eq:VI10-dict}--\eqref{eq:VI10-faces}. The matter has
+two species, chiral and Fermi, the single new structural fact; the superpotential is the pair
+$(E_a,J_a)$ per Fermi multiplet, constrained by $\sum_a\operatorname{Tr}(E_aJ_a)=0$
+\eqref{eq:VI10-trEJ}, which for $\mathbb{C}^4$ is the Jacobi identity \eqref{eq:VI10-jacobi}. The toric
+fourfold diagram is the three-dimensional lattice polytope read off the brick model, the unit
+tetrahedron for $\mathbb{C}^4$ \eqref{eq:VI10-tetra}. For triality, the local order-three cycle is computed here, while equality of the
+toric diagrams of full phases follows the cited construction \eqref{eq:VI10-order3}. The flat $\mathbb{C}^4$ and the $\mathbb{C}^4/\mathbb{Z}_4$ orbifold are worked, and the whole
+construction is placed on the $m$-graded-quiver sequence, with the $n$-ality moves a uniform
+order-$(m{+}1)$ family and the rung beyond named as an outlook
+\eqref{eq:VI10-graded}--\eqref{eq:VI10-bookkeeping}.
+
+A reader leaving the chapter should be able to do the following without looking ahead: count the
+supercharges of a D1-brane at a fourfold and name the theory 2d $(0,2)$; read a brane brick model's
+dictionary, assigning bricks to gauge nodes, oriented and unoriented faces to chiral and Fermi
+multiplets, and edges to $J/E$-terms; check the 2d $(0,2)$ gauge anomaly $\sum_{\text{chiral}}T(R)
+-\sum_{\text{Fermi}}T(R)-T(\mathrm{adj})=0$ at a node, with the vector's left-moving gaugino
+load-bearing ($4-3-1=0$ for $\mathbb{C}^4$); write the $(E_a,J_a)$ pair of a Fermi multiplet and check
+the trace condition $\sum_a\operatorname{Tr}(E_aJ_a)=0$, proving it for $\mathbb{C}^4$ by the Jacobi
+identity; build the $\mathbb{C}^4/\mathbb{Z}_4$ orbifold brick model by the $(0,2)$ orbifold
+projection and read off its four nodes, sixteen chirals, and twelve Fermis; describe $(0,2)$ triality
+as an order-three cube move, write the GGP node anomaly $N_1+N_2-N_3-2N_c=0$, and name the toric
+fourfold diagram as its invariant; and place the dimer and the brick model on the sequence, reading off
+the relations $p=5-2m$, $d=6-2m$, $n=m+2$ and the $n$-ality order $m{+}1$.
+
+What has been routed, and to where, is the chapter's honest gap, the boundary of the local calculation
+and the exact analogue of Chapter~8's deferral of the Klebanov--Strassler dynamics.
+\begin{itemize}
+\item The two-dimensional $(0,2)$ \emph{quantum dynamics}, the elliptic genus (the flavoured $(0,2)$
+Witten index), c-extremization (the determination of the infrared R-symmetry and central charge by
+extremizing a trial c-function, the two-dimensional analogue of a-maximization), and the
+$(0,2)$ renormalization-group flow to its infrared conformal field theory with its $AdS_3$ dual, are
+Part~III, with the two-dimensional $(0,2)$ foundations in Volume~0. This is the chapter's primary
+deferral. Note the contrast with Chapter~6: there the toric a-maximization was a construction-intrinsic
+calculation the dimer performed; here c-extremization stays fully out, because it determines the
+infrared R-symmetry and is dynamics, not a brick-model read-off. The chapter names c-extremization as
+the two-dimensional analogue of a-maximization and computes nothing.
+\item The deeper geometry, the $T^3$ tessellation and periodic-quiver mathematics, the fourfold's
+toric and GLSM data, and the Sasaki--Einstein seven-geometry of the link, are Volume~IV; the chapter
+uses the brick combinatorics and the toric polytope and cites these foundations.
+\item The local triality rank cycle is calculated. The full cube move and its toric-diagram
+invariant are taken from the cited construction, and triality is not verified
+at the level of the infrared conformal field theory (the elliptic-genus matching across triality
+phases), which is the routed dynamics.
+\item The full $m$-graded-quiver homological-algebra theory, the graded quiver as a derived or
+$A_\infty$ structure and quadrality as a derived equivalence, is Volume~V and Part~III; the chapter
+states the sequence and uses it as language.
+\item The outlook constructions, the $m{=}3$ zero-dimensional matrix model with quadrality and the
+$\mathrm{Spin}(7)$ orientifolds giving 2d $(0,1)$ theories, are named as pointers with references and
+constructed nowhere here; their construction and dynamics are routed.
+\item The probe interpretation carries the $\alpha'$ and $g_s$ regime conditions discussed in
+Volume~V. We do not compute quantum or string corrections here. The matrix Jacobi identity,
+as an algebraic statement, holds for any $N$ independently of that physical regime.
+\end{itemize}
+The single lesson to carry forward is the one in the closing keybox: the dimer and the brick model are
+two rungs of one sequence, the matter species and the dualities of each rung fixed by its grade, and the
+whole machinery of this volume, the periodic tessellation, the toric data, and the $n$-ality move, is
+read off that sequence. The next dimension up is named and pointed to; the construction this volume
+makes precise is the D-brane probe of a toric singularity, told here at its second rung.
+
+\section*{Status and sources}
+\addcontentsline{toc}{section}{Status and sources}
+\markboth{Status and sources}{Status and sources}
+{\footnotesize
+\noindent The evidence-code tags (\ec{WS}
+controlled perturbative derivation in the untwisted physical string worldsheet, \ec{MATH}
+mathematical theorem with hypotheses and proof status, \ec{ANOM} anomaly-coefficient
+evidence with stated power), the
+convention pointers, and the source anchors are collected here, keyed by section.
+Worldvolume and superspace algebra do not by themselves establish \ec{WS}.
+The cited physical dictionaries below are premises; no local untwisted-worldsheet
+derivation is supplied. Their classifications remain unresolved, without implying
+that the physical statements are false. Mathematical classifications cover only
+the stated algebraic consequences, not their imported physical interpretations.
+The chapter develops the D1-brane at a toric Calabi--Yau fourfold and its brane brick model, after
+\textcite{Franco:2015tya} (the founding brane-brick paper: the $T^3$ tessellation, bricks $=$
+gauge, faces $=$ chiral/Fermi, edges $=$ $J/E$, the toric fourfold diagram) and
+\textcite{Franco:2015tna} (the 2d $(0,2)$ quiver gauge theories from D-branes, the
+$\mathbb{C}^4/\mathbb{Z}_4$ worked model), \textcite{Gadde:2013lxa}
+(the original $(0,2)$ triality and the $J/E$ structure of 2d $(0,2)$ gauge theory), and
+\textcite{Franco:2016nwv} (triality as a cube move); the graded-quiver sequence follows
+\textcite{Franco:2019bmx} and \textcite{Closset:2018axq}, and the outlook points to
+\textcite{Franco:2016tcm} (quadrality) and \textcite{Franco:2021ixh} ($\mathrm{Spin}(7)$
+orientifolds). It recalls the dimer corpus of \textcite{Hanany:2005ve} and \textcite{Franco:2005rj}
+as the $m{=}1$ rung. It reuses the brane-tiling orientation rule (bipartite tiling conventions, the BFT$_2$
+chiral/Fermi face split lifted to $T^3$), the superpotential store extended to the $(0,2)$
+$(E,J)$ data (superpotential normalization, the $J/E$ 2d extension and $\sum_a\operatorname{Tr}(E_aJ_a)=0$), the
+gauge/rank data (quiver gauge groups and ranks, $\prod_i U(N_i)$), the arrow convention, the
+supercharge count (spinor and supersymmetry counting, the 2d $(0,2)$ row), and the toric-diagram lift (toric lattice orientation, the
+height-one fourfold polytope). The new brane-brick / 2d $(0,2)$ machinery is reserved as an
+extension of bipartite tiling conventions and superpotential normalization for this brick construction. The finite calculations use the displayed brick models and graded-quiver data.
+
+\medskip\noindent\textsf{\textcolor{RoyalBlue}{\textbf{\S\ref{sec:VI10-intro}\enspace From D3-branes to D1-branes.}}}\enspace
+Framing: the dimer-to-brick lift, the chiral/Fermi split as the single new structural fact, the
+build-the-theory-then-route-the-dynamics promise, and the reader contract. Files
+(a brane brick model is not a 3d dimer or a graph in 3d: it is a $T^3$
+tessellation with two matter species, refines the stated distinction).
+
+\medskip\noindent\textsf{\textcolor{RoyalBlue}{\textbf{\S\ref{sec:VI10-setup}\enspace The D1-brane at a toric fourfold and its brane brick model.}}}\enspace
+The supercharge count, the CY$_4$ holonomy $SU(4)$ keeping two of sixteen supercharges (with the
+one-sentence representation-theory bridge: a generic $SU(4)$ holonomy leaves one complex invariant
+spinor, two real $(0,2)$ supercharges after the D1 projection), the 2d $(0,2)$
+theory \eqref{eq:VI10-susy}, and the sequence placement \eqref{eq:VI10-ladder} at the $m{=}2$ rung,
+$\mathrm{D}(5-4)=\mathrm{D}1$, CY$_{2+2}=$ CY$_4$, $d=6-4=2$. Then the $T^3$ tessellation, the
+by-codimension dictionary \eqref{eq:VI10-dict} (bricks $=$ gauge nodes, faces $=$ matter, edges $=$
+$J/E$-terms), the gauge group $\prod_i U(N_i)$ \eqref{eq:VI10-gauge}, the chiral/Fermi
+face-orientation split \eqref{eq:VI10-faces} (the Fermi faces the unoriented square faces), the
+brick matching as the fourfold analogue of the perfect matching (the GLSM homogeneous coordinate
+mapping to the toric polytope points), and the toric fourfold diagram as a height-one 3d lattice
+polytope, the unit tetrahedron for $\mathbb{C}^4$ \eqref{eq:VI10-tetra}. use cited physical premises; the toric-diagram identifications
+remain sourced mathematical assertions without a local proof or precise theorem anchor; their WS classification is unresolved
+(spinor and supersymmetry counting; bipartite tiling conventions, the BFT$_2$ orientation rule; quiver gauge groups and ranks; toric lattice orientation; \textcite{Franco:2015tya},
+\textcite{Franco:2019bmx}). Files the stated distinction. The 2d $(0,2)$ SUSY foundations and the
+dimensional-sequence supercharge table route to Volume~I (the 2d row of the sequence); the $T^3$
+tessellation and CY$_4$ toric/GLSM foundations are toric fourfold and brane brick geometry (home Vol.~IV); both cited, not
+re-derived. The integer relations use the displayed data, and the supersymmetry statement uses the brane construction: the $m{=}2$ rung is D1 @ CY$_4$ $\to$ 2d $(0,2)$ on $T^3$ with
+$p=5-2m$, $d=6-2m$, $n=m+2$; and chirals and Fermis are
+distinct species (every chiral an $(i,j)$ face, every Fermi an $(E,J)$ pair), four chiral and three
+Fermi on the $\mathbb{C}^4$ fixture, the toric diagram the unit tetrahedron with vertex $(0,0,0)$.
+
+\medskip\noindent\textsf{\textcolor{RoyalBlue}{\textbf{\S\ref{sec:VI10-quiver}\enspace The $(0,2)$ quiver: chiral and Fermi multiplets.}}}\enspace
+The 2d $(0,2)$ multiplet content (chiral $=$ scalar $+$ right-mover; Fermi $=$ left-mover, no scalar;
+vector $=$ gauge sector with a \emph{left}-moving adjoint gaugino), the two arrow species (oriented
+chiral, undirected Fermi), the $\mathbb{C}^4$ quiver (one node, four chiral, three Fermi, all
+adjoint), and the 2d $(0,2)$ gauge-anomaly condition $\sum_{\text{chiral}}T(R)-\sum_{\text{Fermi}}T(R)
+-T(\mathrm{adj})=0$ \eqref{eq:VI10-anomaly} with the $\mathbb{C}^4$ check $4-3-1=0$
+\eqref{eq:VI10-c4anom}, the vector contribution load-bearing, and the normalization bridge to the GGP
+flavour-count form (the adjoint gaugino as $2N_c$ when matter is counted by flavour multiplicity).
+uses sourced multiplet and chirality premises; WS is unresolved.
+The anomaly formula and its single nonabelian coefficient carry \ec{ANOM} (fundamental-at-tail arrows,
+quiver gauge groups and ranks; \textcite{Gadde:2013lxa}, \textcite{Franco:2015tya}). The 2d $(0,2)$ multiplet vocabulary
+is defined at first use and the systematic 2d $(0,2)$ SUSY theory routed to Volume~I / two-dimensional supersymmetric dynamics; the
+detailed 2d anomaly inflow is foundations. the $\mathbb{C}^4$ model has both species,
+four chiral and three Fermi, and has vanishing nonabelian $SU(N\geq2)$ gauge-anomaly coefficient
+by $4-3-1=0$ (the vector's left-moving gaugino
+load-bearing: $4-3\neq0$ without it).
+
+\medskip\noindent\textsf{\textcolor{RoyalBlue}{\textbf{\S\ref{sec:VI10-EJ}\enspace The $J$-terms, the $E$-terms, and a Jacobi identity.}}}\enspace
+The $(E_a,J_a)$ pair per Fermi multiplet \eqref{eq:VI10-EJ}, the two-term structure
+\eqref{eq:VI10-EJtwoterm} with the local $E$-/$J$-patch (Figure~\ref{fig:VI10-EJpatch}, the Fermi
+face with its four chiral paths, $J=J^+-J^-$ and $E=E^+-E^-$), the consistency condition
+$\sum_a\operatorname{Tr}(E_aJ_a)=0$
+\eqref{eq:VI10-trEJ}, the $\mathbb{C}^4$ assignment $E_a=[X_4,X_a]$, $J_a=[X_{a+1},X_{a+2}]$
+\eqref{eq:VI10-c4EJ}, and its vanishing by the Jacobi identity
+\eqref{eq:VI10-jacobistep}--\eqref{eq:VI10-jacobi}. has unresolved WS status for the superspace and brick dictionary.
+The trace expansion and Jacobi identity carry \ec{MATH} for associative square matrices
+with a cyclic trace and the displayed pairing; the chapter gives the algebraic proof (superpotential normalization, the $J/E$ 2d
+extension; \textcite{Franco:2015tya}, \textcite{Gadde:2013lxa}). Files (a $(0,2)$
+theory has two holomorphic data, not one $W$; triality permutes the $J/E$ data). The cyclic-word calculation gives the trace identity. The
+$\mathbb{C}^4$ sum $\sum_a\operatorname{Tr}([X_4,X_a][X_{a+1},X_{a+2}])=0$ identically on symbolic
+matrices (every entry a free symbol, the Jacobi identity), and it is anti-vacuous (the commutators
+are not identically zero, and the wrong, non-cyclic pairing $J_a=[X_a,X_{a+1}]$ does not vanish).
+
+\medskip\noindent\textsf{\textcolor{RoyalBlue}{\textbf{\S\ref{sec:VI10-triality}\enspace $(0,2)$ triality as a cube move.}}}\enspace
+Triality as the cube move \eqref{eq:VI10-order3}, order three (vs Seiberg's order two), the
+Gadde--Gukov--Putrov field-content three-cycle \eqref{eq:VI10-cycle} (Figure~\ref{fig:VI10-triality}),
+the GGP local model with the nonabelian $SU(N_c\geq2)$ coefficient condition
+$N_1+N_2-N_3-2N_c=0$ \eqref{eq:VI10-ggpanom} (the chiral-minus-Fermi-minus-adjoint accounting,
+the same count as $\mathbb{C}^4$'s $4-3-1=0$; the GGP $U(N_c)$ theory also requires its cited
+determinant-Fermi abelian sector), the
+explicit rank rule $N_c'=N_2-N_c$ \eqref{eq:VI10-rankrule} derived from the dual-node anomaly
+\eqref{eq:VI10-ranksub} and the worked order-three orbit $(3,3,4,1)\to(3,4,3,2)\to(4,3,3,2)\to
+(3,3,4,1)$ \eqref{eq:VI10-triorbit} as a formal integer recurrence, the polynomial relation preserved by the cyclic reshuffle, the source-supported rewriting of $(E,J)$ and toric-diagram equality (Table~\ref{tab:VI10-nality}, the
+$n$-ality sequence). imports the full physical triality move, whose WS classification is unresolved.
+Its rank elimination and finite integer orbit carry \ec{MATH} conditional on the stated
+permutation and balance polynomial; the nonabelian coefficient carries \ec{ANOM}
+with one independent coefficient, while the rank-one substitutions remain formal (\textcite{Gadde:2013lxa}, \textcite{Franco:2016nwv}; the
+$m{=}1$ analogue is Chapter~7). Files the stated distinction. The IR-CFT verification of triality (the
+elliptic-genus matching) is the 2d quantum dynamics, routed to Part~III / two-dimensional supersymmetric dynamics. the encoded local field-class permutation has order three. The toric CY$_4$ diagram is named
+as a source-supported invariant. The GGP nonabelian condition $N_1+N_2-N_3-2N_c=0$ holds for
+balanced ranks and fails for unbalanced ones; and the rank rule $N_c'=N_2-N_c$ preserves the node
+polynomial and closes the formal orbit at order three for $(3,3,4,1)$, failing to close on
+an unbalanced tuple (the finite calculation; check, the move is not order two $=$
+Seiberg).
+
+\medskip\noindent\textsf{\textcolor{RoyalBlue}{\textbf{\S\ref{sec:VI10-fixtures}\enspace The fixtures: $\mathbb{C}^4$ and the $\mathbb{C}^4/\mathbb{Z}_4$ orbifold.}}}\enspace
+The $\mathbb{C}^4$ model end to end (one node, four chiral and three Fermi, the $(E,J)$ data with
+$\sum_a\operatorname{Tr}(E_aJ_a)=0$, the unit-tetrahedron toric diagram) and the worked
+$\mathbb{C}^4/\mathbb{Z}_4$ orbifold, built as the $(0,2)$ orbifold projection of the $\mathbb{C}^4$
+parent by the diagonal action $(1,1,1,1)$ \eqref{eq:VI10-z4action}: four bricks $\prod_jU(N_j)$
+\eqref{eq:VI10-z4gauge}, sixteen chirals ($j\to j{+}1$) and twelve Fermis ($j\to j{+}2$)
+\eqref{eq:VI10-z4content}, Table~\ref{tab:VI10-z4} with the quiver Figure~\ref{fig:VI10-z4quiver}, the
+displayed representative $(E^{(0)}_1,J^{(0)}_1)$ \eqref{eq:VI10-z4EJrep}, the inherited
+$\sum_a\operatorname{Tr}(E_aJ_a)=0$ \eqref{eq:VI10-z4EJ}, the per-node gauge anomaly $8-6-2=0$
+\eqref{eq:VI10-z4nodeanom}, the 3d toric polytope (Figure~\ref{fig:VI10-polytope}, local
+$\mathbb{P}^3$ with one interior point, normalized volume $4$). A specific triality dual is
+not worked in this chapter. uses the cited orbifold dictionary as a premise with unresolved WS status.
+The determinant congruence, displayed paths, and inherited Jacobi consequence carry
+\ec{MATH} under the stated block convention. The equal-rank node coefficient carries
+\ec{ANOM}: four gauge-factor coefficients are evaluated, but cyclic symmetry reduces
+them to one independent coefficient expression. No abelian coefficient is matched (\textcite{Franco:2015tya}, \textcite{Franco:2015tna},
+\textcite{Franco:2016nwv}). Carries (the probe variety carries the $\alpha'/g_s$
+caveats of Volume~VI). The full brick data of the worked fourfolds and their explicit triality duals
+are in the founding literature, cited; the orbifold-projection construction is worked here. The matter lists and matrix identities give
+the $\mathbb{C}^4$ fixture end to end (one node, four chiral, three Fermi,
+$\sum_a\operatorname{Tr}(E_aJ_a)=0$, the toric diagram the unit tetrahedron) and the
+$\mathbb{C}^4/\mathbb{Z}_4$ projection (four nodes, sixteen chiral, twelve Fermi, the CY$_4$ weight
+condition $\sum w_k\equiv0\bmod4$, $\sum_a\operatorname{Tr}(E_aJ_a)=0$ on the orbifold blocks,
+checked anti-vacuously, and the per-node anomaly $8-6-2=0$ at every node, the parent $4-3-1=0$ balance
+preserved through the projection) (the finite calculation; check, a non-CY$_4$ weight
+is rejected).
+
+\medskip\noindent\textsf{\textcolor{RoyalBlue}{\textbf{\S\ref{sec:VI10-ladder}\enspace The sequence, and the outlook.}}}\enspace
+The $m$-graded-quiver sequence \eqref{eq:VI10-ladder}, the graded-quiver degree structure $\{0,\dots,m\}$
+with the conjugation $c\leftrightarrow m-c$ \eqref{eq:VI10-graded} (the self-conjugate middle at $m{=}2$
+$=$ the Fermi self-conjugacy), the dimension relations \eqref{eq:VI10-bookkeeping}, the
+order-$(m{+}1)$ $n$-ality family, and the outlook (the $m{=}3$ quadrality rung and the
+$\mathrm{Spin}(7)\to$ 2d $(0,1)$ orientifolds as pointers). imports the physical sequence and outlook with unresolved WS status.
+The displayed affine integer relations and finite conjugation map carry \ec{MATH}
+under the stated degree range; they do not prove the physical duality family (\textcite{Franco:2019bmx},
+\textcite{Closset:2018axq}; the outlook to \textcite{Franco:2016tcm} and \textcite{Franco:2021ixh}).
+Files (the sequence does not stop at 2d; the $n$-ality moves are one
+order-$(m{+}1)$ family, not unrelated dualities). The full graded-quiver homological-algebra theory is
+graded-quiver homological algebra (Vol.~V / Part~III); the 0d matrix-model and $\mathrm{Spin}(7)/(0,1)$ dynamics are
+quadrality and Spin$(7)$ constructions (Part~III). the relations $p=5-2m$ (3,1,-1), $d=6-2m$
+(4,2,0), $n=m+2$ (3,4,5) and the $n$-ality order $m{+}1$ (2,3,4) hold across $m=1,2,3$; the conjugation
+$c\leftrightarrow m-c$ is an involution with a self-conjugate middle iff $m$ even; the sequence stops at
+$m{=}3$ ($d=-2<0$ at $m{=}4$).
+
+\medskip\noindent\textsf{\textcolor{RoyalBlue}{\textbf{\S\ref{sec:VI10-gap}\enspace What is and is not given.}}}\enspace
+This boundary is a scope declaration, not a WS derivation.
+Scope and limitations. the
+chapter builds the D1 @ CY$_4$ setup, the brane brick model on $T^3$, the 2d $(0,2)$ quiver with two
+matter species, the $(E,J)$ superpotential with $\sum_a\operatorname{Tr}(E_aJ_a)=0$ (the
+$\mathbb{C}^4$ Jacobi identity), the local triality rank cycle, the two fixtures, and the sequence synthesis with its outlook.
+The full cube move and toric-diagram comparison are imported from the cited construction.
+The chapter routes the 2d $(0,2)$
+quantum dynamics (the elliptic genus, c-extremization, the IR CFT) to Part~III and Volume~I (two-dimensional supersymmetric dynamics),
+the $T^3$/CY$_4$ deeper geometry to Vol.~IV (toric fourfold and brane brick geometry), the graded-quiver homological algebra to
+Vol.~V / Part~III (graded-quiver homological algebra), and the 0d/quadrality and $\mathrm{Spin}(7)/(0,1)$ constructions to the
+outlook pointers and Part~III (quadrality and Spin$(7)$ constructions). This is the boundary of the local calculation, the Chapter~8
+analogue: VII.10 names the $(0,2)$ theory and its triality, and the 2d quantum dynamics is dynamics.
+
+\medskip\noindent\textbf{Related constructions.}\enspace
+The brane brick model encodes the D1 probe of a toric Calabi--Yau fourfold as a $T^3$ tessellation. The two-dimensional $(0,2)$ quiver has chiral and Fermi multiplets and obeys $\sum_a\operatorname{Tr}(E_aJ_a)=0$. The Gadde--Gukov--Putrov triality is the order-three move at $m=2$, with a matching toric diagram across triality phases. The $\mathrm D(5-2m)$ probe sequence on $\mathrm{CY}_{m+2}$ connects the $m=1$ dimer of Chapter~3 and its order-two Seiberg move in Chapter~7 to the $m=2$ brick. The selected examples are $\mathbb C^4$ and $\mathbb C^4/\mathbb Z_4$. An explicit dual brick for the orbifold, zero-dimensional quadrality on Calabi--Yau fivefolds and the Spin$(7)$ orientifold construction lie beyond these examples.
+}
+
+\section*{References}
+\addcontentsline{toc}{section}{References}
+\markboth{References}{References}
+\printbibliography[heading=none]

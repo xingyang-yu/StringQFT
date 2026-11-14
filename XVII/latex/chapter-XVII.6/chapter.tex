@@ -1,0 +1,530 @@
+\chapter{Schur operators and vertex operator algebras}
+\label{ch:XIB6}
+
+The Schur index records protected states, but a trace forgets how their local operators multiply. We now recover an operator product on a plane in four-dimensional spacetime. The mechanism is a twist by $SU(2)_R$: antiholomorphic motion becomes exact under a nilpotent supercharge, leaving meromorphic products of cohomology classes. Free hypermultiplets give symplectic bosons. Conformal gauging then leads to a concrete algebraic problem involving currents and ghosts.
+
+We assume the four-dimensional $\mathcal N=2$ superconformal algebra, radial operator--state correspondence and unitarity. From Volume XVI we need the $T_2$ half-hyper, conformal gauging, and the anomaly data of $T_3$. From the preceding chapter we need only the meaning of the signed Schur trace. Our main example is $SU(2)$ with four full fundamental hypermultiplets. We derive its flavor-current OPE and its grade-two affine vacuum quotient. The scalar stress state survives this quotient, although the corresponding classical Higgs-branch scalar vanishes. This difference will make the role of normal ordering concrete.
+
+The final example compares the $T_3$ protected generators with $E_6$ currents. Throughout, finite graded computations and physical identifications have separate roles. In particular, agreement through a fixed power of the Schur variable is useful evidence for an identification, but it does not determine an entire vertex operator algebra. We normalize vacuum traces to have constant coefficient one and write the Schur variable as $q_S$.
+
+\section{Cohomology and a holomorphic plane}
+\label{sec:XIB6-plane}
+
+A protected operator should remain closed under the selected nilpotent supercharge when moved along the plane. Only antiholomorphic motion will be exact; holomorphic derivatives can give distinct cohomology classes. Ordinary translations do not provide this property in both directions. The useful choice combines a spacetime translation with an R-symmetry rotation. Let $E$ be the scaling dimension, $R$ the highest $SU(2)_R$ weight, $r$ the abelian R-charge, and $j_L,j_R$ the highest Lorentz weights. The supercharge and plane generators are
+\begin{equation}
+ \mathbb Q=Q^1_-+\widetilde S^{2\dot-},\qquad \mathbb Q^2=0,\qquad
+ L_{-1}=P_{++},\qquad \widehat L_{-1}=P_{--}+R_-.
+\label{eq:XIB6-Q}
+\end{equation}
+A unit length is implicit when adding Poincare and conformal supercharges. The superconformal algebra gives the following exact charges and positive anticommutator:
+\begin{equation}
+ \{\mathbb Q,\mathbb Q^\dagger\}=2\widehat L_0,
+ \qquad 2\widehat L_0=E-j_L-j_R-2R,
+ \qquad Z=r+j_L-j_R=\{\mathbb Q,V_Z\}.
+\label{eq:XIB6-exact}
+\end{equation}
+The twisted translation $\widehat L_{-1}$ is also $\mathbb Q$-exact. To see what exactness implies, let $A=\{\mathbb Q,V\}$ and let $\mathcal O$ be closed with eigenvalue $a$ under $A$. If $a\ne0$, then
+\begin{equation}
+ A\mathcal O=a\mathcal O,\quad \mathbb Q\mathcal O=0
+ \quad\Longrightarrow\quad
+ \mathcal O=\mathbb Q\left(a^{-1}V\mathcal O\right).
+\label{eq:XIB6-eigen}
+\end{equation}
+Thus a nonzero class has zero eigenvalues under both exact charges. Positivity of the radial Hilbert space selects harmonic representatives, giving the Schur conditions
+\begin{equation}
+ E-2R-j_L-j_R=0,\qquad r+j_L-j_R=0.
+\label{eq:XIB6-Schur}
+\end{equation}
+This use of positivity is a physical premise. A pair of algebraic charge constraints, without a unitary radial space and the stated adjoint, would not establish the cohomology construction.
+
+The Lorentz frame in the previous chapter used Cartan eigenvalues $j_1,j_2$. The change of frame is $j_1=-j_L$, $j_2=j_R$. Its two index anticommutators become
+\begin{equation}
+ \delta_L=E-2j_L-2R-r,\qquad
+ \delta_R=E-2j_R-2R+r,
+ \qquad \delta_L=\delta_R=0\ \Longleftrightarrow\ \eqref{eq:XIB6-Schur}.
+\label{eq:XIB6-frame}
+\end{equation}
+The sign change belongs to a Lorentz Cartan; it is not a redefinition of $r$. Once the charges are fixed, translate a representative by
+\begin{equation}
+ \mathcal O(z,\bar z)=e^{zL_{-1}+\bar z\widehat L_{-1}}\mathcal O(0),
+ \qquad \partial_{\bar z}\mathcal O(z,\bar z)
+       =\{\mathbb Q,\ldots\}.
+\label{eq:XIB6-translate}
+\end{equation}
+The class is holomorphic even though the chosen representative depends on both coordinates. For an $SU(2)_R$ tensor the twist has an elementary realization:
+\begin{equation}
+ \mathcal O(z,\bar z)=u_{I_1}(\bar z)\cdots u_{I_{2R}}(\bar z)
+ \mathcal O^{I_1\cdots I_{2R}}(z,\bar z),\qquad u=(1,\bar z).
+\label{eq:XIB6-polarization}
+\end{equation}
+The R-symmetry polarization moves as the insertion moves. Figure~\ref{fig:XIB6-plane} depicts the two motions that enter this formula.
+\begin{figure}[htbp]\centering\input{chapter-XVII.6/figures/plane.tex}
+\caption{The two formal lanes show complexified translation actions, rather than displacements along real coordinate axes. Holomorphic motion uses $P_{++}$ and can create new closed descendants. Antiholomorphic motion combines $P_{--}$ with $R_-$ and is exact on closed operators. The separate rotation records the R-symmetry polarization $u$.}\label{fig:XIB6-plane}\end{figure}
+The holomorphic weight follows from the untwisted $L_0$ and the Schur constraint:
+\begin{equation}
+ h=\frac{E+j_L+j_R}{2}=E-R=R+j_L+j_R,\qquad
+ \bar h=\frac{E-j_L-j_R}{2}=R.
+\label{eq:XIB6-weight}
+\end{equation}
+In an OPE channel, R-polarization supplies an antiholomorphic power $R_1+R_2-R_k$, while the original spacetime denominator supplies $\bar h_1+\bar h_2-\bar h_k$. Their difference vanishes. Channels with nonzero exact-charge eigenvalue disappear in cohomology. This explains why the meromorphic OPE requires the twist, rather than simply evaluating an untwisted correlator at $\bar z=0$.
+
+For a free hyper let $Q,\widetilde Q$ have the two equal scalar propagators $1/[(z-w)(\bar z-\bar w)]$. The polarized combinations and their contraction are
+\begin{equation}
+ X=Q+\bar z\widetilde Q^*,\quad Y=\widetilde Q-\bar z Q^*,
+ \qquad X(z)Y(w)\sim
+ \frac{\bar z-\bar w}{(z-w)(\bar z-\bar w)}=\frac1{z-w}.
+\label{eq:XIB6-scalar}
+\end{equation}
+Reversing the fields reverses the numerator, so $Y(z)X(w)\sim-1/(z-w)$. The fields are bosonic, despite their half-integral holomorphic weight. For comparison, a moment map has $(E,R)=(2,1)$ and $h=1$. The R-current component $J_R^{11}{}_{++}$ has $(E,R,j_L,j_R)=(3,1,\frac12,\frac12)$ and $h=2$. A Coulomb primary with $E=2$ and all other displayed charges zero fails the first Schur condition.
+
+The same twist explains the behavior of a product of highest-weight operators. Suppose the OPE has a Schur channel $\mathcal O_k$ of R-spin $R_k$. Contracting the R-indices with the two polarizations produces a factor determined by the invariant antisymmetric tensor:
+\begin{equation}
+ \epsilon^{IJ}u_I(\bar z)u_J(\bar w)=\bar w-\bar z,
+ \qquad n_{12k}=R_1+R_2-R_k.
+\label{eq:XIB6-Rpower}
+\end{equation}
+There are $n_{12k}$ contractions between the two insertions. The remaining indices form the polarization of the outgoing operator. The spacetime coefficient has the corresponding power
+\begin{equation}
+ \frac{(\bar z-\bar w)^{n_{12k}}}
+ {(\bar z-\bar w)^{\bar h_1+\bar h_2-\bar h_k}}=1,
+ \qquad \bar h_i=R_i.
+\label{eq:XIB6-cancel}
+\end{equation}
+Overall signs depend on the chosen epsilon convention, as the scalar example shows, but the cancellation of powers does not. This computation also clarifies the locality statement. We restrict insertion points to a plane, take cohomology classes of the twisted operators there, and use their ordinary four-dimensional OPE at separated points before passing to classes. We have not constructed a separate unitary two-dimensional Hilbert space by dimensional reduction. The antiholomorphic generator acts trivially in cohomology, while the holomorphic one still translates the surviving operators and creates their derivatives.
+
+The trace therefore retains the physical fermion parity $(-1)^F$ inherited from four dimensions, with $F$ denoting fermion number modulo two:
+\begin{equation}
+ \chi_{\rm vac}(q_S)=\operatorname{Tr}_{H_{\mathbb Q}}(-1)^Fq_S^{L_0},
+ \qquad \chi_{\rm vac}(0)=1,\qquad (-1)^F\ne(-1)^{2h}\ \text{in general}.
+\label{eq:XIB6-parity}
+\end{equation}
+For a bosonic hyper scalar the two signs already differ. No factor $q_S^{-c/24}$ is included. Exercise~1 practices both the charge-frame translation and the propagator cancellation.
+
+\section{Stress tensors, currents and anomalies}
+\label{sec:XIB6-anomalies}
+
+Which four-dimensional operators become the two-dimensional stress tensor and flavor currents? The stress tensor comes from the R-current multiplet, rather than from restricting the four-dimensional stress tensor itself. Denote the twisted R-current component by $\mathcal R$, and a twisted flavor moment map by $M^a$. In the source normalization the central and quadratic poles of the first OPE are
+\begin{equation}
+ \mathcal R(z)\mathcal R(0)\sim
+ -\frac{3c_4}{2\pi^4z^4}-\frac{\mathcal R(0)}{\pi^2z^2}+\cdots.
+\label{eq:XIB6-Rope}
+\end{equation}
+Set $T=A\mathcal R$. Requiring the quadratic pole to be $2T$ determines $A$, and its fourth-order pole then determines the central charge:
+\begin{equation}
+ -\frac A{\pi^2}=2\quad\Longrightarrow\quad A=-2\pi^2,
+ \qquad A^2\left(-\frac{3c_4}{2\pi^4}\right)=-6c_4=\frac{c_2}{2}.
+\label{eq:XIB6-cmap}
+\end{equation}
+Consequently the stress OPE and anomaly map are
+\begin{equation}
+ T(z)T(0)\sim\frac{c_2}{2z^4}+\frac{2T(0)}{z^2}
+                  +\frac{\partial T(0)}z,
+ \qquad T=-2\pi^2[\mathcal R],\qquad c_2=-12c_4.
+\label{eq:XIB6-TT}
+\end{equation}
+The derivative coefficient uses the source's conformal and Bose-symmetry argument. Rescaling the two displayed poles alone does not establish the action on every Schur class. The adopted source discusses the boundary of a universal proof; below we calculate the action explicitly for free fields.
+
+For flavor currents use long roots of squared length two and structure constants in a Hermitian basis. The adjoint indices are $a,b,c$, and $B^{ab}$ is the normalized invariant Lie-algebra bilinear form in that basis. The supplied moment-map OPE is
+\begin{equation}
+ M^a(z)M^b(0)\sim-\frac{k_4 B^{ab}}{16\pi^4z^2}
+       +\frac{\sqrt2\,i f^{ab}{}_c M^c(0)}{4\pi^2z}.
+\label{eq:XIB6-MM}
+\end{equation}
+Writing $\mathcal J^a=C M^a$, the simple pole fixes $C$. Substitution into the double pole gives
+\begin{equation}
+ \frac{C\sqrt2}{4\pi^2}=1\ \Longrightarrow\ C=2\sqrt2\pi^2,
+ \qquad C^2\frac{-k_4}{16\pi^4}=-\frac{k_4}{2}=k_2.
+\label{eq:XIB6-kmap}
+\end{equation}
+Thus the local algebra has negative level when its unitary parent has positive flavor anomaly. This is consistent: the twisted two-dimensional adjoint is not the physical four-dimensional unitary adjoint. Figure~\ref{fig:XIB6-dictionary} records the two operator maps.
+\begin{figure}[htbp]\centering\input{chapter-XVII.6/figures/dictionary.tex}
+\caption{Two different protected multiplets supply the stress tensor and flavor currents. The numerical rescalings fix their OPE conventions. The lower labels are anomaly maps, not equalities between four-dimensional anomaly coefficients and two-dimensional Hilbert-space norms.}\label{fig:XIB6-dictionary}\end{figure}
+
+The anomaly formula from Volume XVI provides a convenient first calculation. A free hyper has effective $(n_v,n_h)=(0,1)$; the interacting $T_3$ has sourced effective data, rather than a literal collection of free multiplets. In either case the arithmetic is
+\begin{equation}
+ c_4=\frac{2n_v+n_h}{12},\qquad
+ c_2=-(2n_v+n_h),\qquad k_2=-\frac{k_4}{2}.
+\label{eq:XIB6-effective}
+\end{equation}
+The relevant examples are
+\begin{equation}
+\begin{array}{c|rr|rr|r}
+ &n_v&n_h&c_4&c_2&k_4\longmapsto k_2\\\hline
+ H&0&1&1/12&-1&\text{none}\\
+ T_2&0&4&1/3&-4&4\longmapsto-2\ (SU(2))\\
+ SU(2),\ N_f=4&3&8&7/6&-14&4\longmapsto-2\ (\mathfrak{so}_8)\\
+ T_3&5&16&13/6&-26&6\longmapsto-3\ (\mathfrak e_6)
+\end{array}
+\label{eq:XIB6-data}
+\end{equation}
+Adding one neutral full hyper increases $c_4$ by $1/12$ and lowers $c_2$ by one. It does not change a flavor level for a group under which the added hyper is neutral. This changed input tests why a central charge and a particular current level are independent data.
+
+It is useful to test the rescaling directly on a correlator. With the normalizations just fixed, a flavor-current two-point function and the stress two-point function are
+\begin{equation}
+ \langle\mathcal J^a(z)\mathcal J^b(0)\rangle
+ =-\frac{k_4B^{ab}}{2z^2},\qquad
+ \langle T(z)T(0)\rangle=-\frac{6c_4}{z^4}.
+\label{eq:XIB6-twopoints}
+\end{equation}
+For $SU(2)$ with four flavors these have coefficients $-2$ in an orthonormal flavor basis and $-7$ for the stress tensor. The second coefficient will be an independent diagnostic of the retained scalar in the finite affine calculation. In particular, a scalar of negative norm can be nonzero: nonunitarity in the twisted algebra invalidates an argument that would identify vanishing norm with vanishing state without further hypotheses. Conversely, the stress state here has manifestly nonzero pairing, so no such subtlety is needed to prove its survival. Keeping the two-point normalization visible prevents a representation-dimension subtraction from being mistaken for an operator calculation.
+
+A current algebra itself has a candidate stress tensor away from critical level. Write $k$ for its affine level and $h^\vee$ for the dual Coxeter number of its Lie algebra $\mathfrak g$. With $B_{ab}$ inverse to $B^{ab}$, commuting the modes through its normal-ordered quadratic expression gives
+\begin{equation}
+ T_{\rm Sug}=\frac{B_{ab}:\mathcal J^a\mathcal J^b:}{2(k+h^\vee)},
+ \qquad c_{\rm Sug}=\frac{k\dim\mathfrak g}{k+h^\vee},\qquad k\ne-h^\vee.
+\label{eq:XIB6-Sug}
+\end{equation}
+The shift $h^\vee$ is the adjoint-contraction contribution to the single-current OPE; omitting it would give the wrong conformal weight for the currents. For our two comparators,
+\begin{equation}
+ \frac{(-2)28}{-2+6}=-14,\qquad
+ \frac{(-3)78}{-3+12}=-26.
+\label{eq:XIB6-sugc}
+\end{equation}
+These agree with the anomaly images. Equality of central charges alone does not identify stress classes in a nonunitary algebra. For the gauge example the adopted source makes the difference between the total and Sugawara stress tensors BRST-exact. For $T_3$ its protected unitarity-bound argument supplies the stress identification. These physical inputs supplement, rather than follow from, the arithmetic in \eqref{eq:XIB6-sugc}. Exercise~2 asks the reader to separate the rescaling calculation from this operator statement.
+
+\section{Free fields and conformal gauging}
+\label{sec:XIB6-gauging}
+
+We now construct the OPE rather than infer it from anomaly coefficients. A half-hyper in a pseudoreal complex representation $\mathcal V$ supplies $\dim_{\mathbb C}\mathcal V$ commuting fields with an antisymmetric pairing. For $T_2$, the representation is $(\mathbf2,\mathbf2,\mathbf2)$, so
+\begin{equation}
+ q^{abc}(z)q^{a'b'c'}(w)\sim
+ \frac{\epsilon^{aa'}\epsilon^{bb'}\epsilon^{cc'}}{z-w},
+ \qquad \Omega=\epsilon\otimes\epsilon\otimes\epsilon,
+ \quad \Omega^2=-1.
+\label{eq:XIB6-T2}
+\end{equation}
+There are eight fields and four symplectic pairs. Each pair has $XY\sim1/(z-w)$ and $YX\sim-1/(z-w)$. Choose its stress tensor to be
+\begin{equation}
+ T_{\rm pair}=\frac12\bigl(:X\partial Y:-:\partial X Y:\bigr),\qquad
+ \partial_z^a\partial_w^b\frac1{z-w}
+ =\frac{(-1)^a(a+b)!}{(z-w)^{a+b+1}}.
+\label{eq:XIB6-stresspair}
+\end{equation}
+The sign in the reversed OPE is needed even though the fields commute. Wick contraction in the first term of $T(z)X(w)$ gives $X(z)/[2(z-w)^2]$. The second term gives $\partial X(z)/[2(z-w)]$. Expanding the field at $z$ about $w$ yields
+\begin{equation}
+ T(z)X(w)\sim\frac{X(w)}{2(z-w)^2}
+ +\frac{\partial X(w)}{2(z-w)}+\frac{\partial X(w)}{2(z-w)}
+ =\frac{X/2}{(z-w)^2}+\frac{\partial X}{z-w}.
+\label{eq:XIB6-TX}
+\end{equation}
+The Taylor term supplies half the translation pole. For $Y$ the reversed symplectic sign gives the same weight. To calculate the central charge, put $A=:X\partial Y:$ and $D=:\partial X Y:$. The four double contractions give respectively $1,2,2,1$ in units of $(z-w)^{-4}$, hence
+\begin{equation}
+ [T(z)T(w)]_{\rm double}
+ =\frac{1-2-2+1}{4(z-w)^4}=-\frac1{2(z-w)^4},
+ \qquad c_{\rm pair}=-1.
+\label{eq:XIB6-double}
+\end{equation}
+The single contractions, with their Taylor expansions, recombine into $2T/(z-w)^2+\partial T/(z-w)$. Thus four pairs reproduce $c(T_2)=-4$. For quadratic currents associated to matrices $t,u$ on the symplectic representation, the two contractions similarly give
+\begin{equation}
+ k B(t,u)=-\frac12\operatorname{tr}_{\mathcal V}(tu).
+\label{eq:XIB6-traceform}
+\end{equation}
+At one $T_2$ puncture the other two doublets supply multiplicity four. In the Chevalley normalization $B(e,f)=1$, $\operatorname{tr}_{\mathcal V}(ef)=4$, so the puncture level is $-2$.
+
+Gluing two $T_2$ blocks gauges a diagonal $SU(2)$. Equivalently, write eight half-doublets as $X_i,Y_i$, $i=1,\ldots,8$. The gauge currents are
+\begin{equation}
+ e=\frac12\sum_i:Y_i^2:,
+ \qquad f=-\frac12\sum_i:X_i^2:,
+ \qquad h=\sum_i:X_iY_i:.
+\label{eq:XIB6-efh}
+\end{equation}
+For example, the two cross-contractions of $Y_i^2$ with $X_i^2$ give $-1/2$ per half-doublet after including the prefactors. The four single contractions give $:X_iY_i:/(z-w)$. Summing produces
+\begin{equation}
+\begin{aligned}
+ e(z)f(w)\sim-\frac4{(z-w)^2}+\frac h{z-w},\quad
+ \\h(z)h(w)\sim-\frac8{(z-w)^2},\quad
+ h(z)e(w)\sim\frac{2e}{z-w},\quad h(z)f(w)\sim-\frac{2f}{z-w}.
+\end{aligned}
+\label{eq:XIB6-gaugeope}
+\end{equation}
+Thus $k_{\rm matter}=-4$ with $B(h,h)=2$. This is a gauge-current level; the surviving $\mathfrak{so}_8$ flavor level below is $-2$.
+\begin{figure}[htbp]\centering\input{chapter-XVII.6/figures/gauging.tex}
+\caption{Two $T_2$ systems contribute level $-2$ each at their shared $SU(2)$ puncture. Gauging introduces three fermionic $bc$ pairs. Their adjoint contribution cancels the matter gauge anomaly. The four external punctures remain flavor data.}\label{fig:XIB6-gauging}\end{figure}
+
+Introduce fermionic ghosts of weights $(1,0)$, one pair per gauge generator. Their stress tensor and central charge are
+\begin{equation}
+ b_A(z)c^B(w)\sim\frac{\delta_A{}^B}{z-w},\qquad
+ T_{\rm gh}=-:b_A\partial c^A:,
+ \qquad c_{\rm gh}=-2\dim\mathfrak{su}_2=-6.
+\label{eq:XIB6-ghosts}
+\end{equation}
+The small algebra is generated by $b$ and $\partial c$. Unrestricted $c_0$ states are excluded; the relative complex further imposes $b_0^A=0$ and total gauge invariance. These conditions matter both for the trace and for the cohomology problem.
+
+The adjoint matrices obey the three Chevalley brackets. Explicitly, $[\operatorname{ad}h,\operatorname{ad}e]=2\operatorname{ad}e$ and $[\operatorname{ad}h,\operatorname{ad}f]=-2\operatorname{ad}f$. The remaining bracket is $[\operatorname{ad}e,\operatorname{ad}f]=\operatorname{ad}h$. Their traces give
+\begin{equation}
+ \operatorname{tr}_{\rm adj}(\operatorname{ad}e\operatorname{ad}f)=4,
+ \qquad \operatorname{tr}_{\rm adj}(\operatorname{ad}h)^2=8,
+ \qquad k_{\rm gh}=2h^\vee=4.
+\label{eq:XIB6-adjoint}
+\end{equation}
+The ghost trace can be checked with three small matrices rather than a general formula. In the ordered adjoint basis $(e,h,f)$, the nonzero actions are
+\begin{equation}
+ \operatorname{ad}e:h\mapsto-2e,\ f\mapsto h;
+ \qquad \operatorname{ad}f:e\mapsto-h,\ h\mapsto2f;
+ \qquad \operatorname{ad}h=\operatorname{diag}(2,0,-2).
+\label{eq:XIB6-adjactions}
+\end{equation}
+The product $\operatorname{ad}e\operatorname{ad}f$ maps $e$ to $2e$, $h$ to $2h$ and $f$ to zero. Its trace is four, while the square of the displayed diagonal matrix has trace eight. Their ratio reproduces $B(h,h)/B(e,f)=2$. Checking the bracket on these matrices is necessary: a generic collection of matrices obeys an associative-matrix Jacobi identity even when it fails to represent the declared Lie algebra. Here the explicit actions verify the required representation before the ghost central term is used.
+
+The BRST current includes half the ghost current. In its square the cubic-ghost terms cancel by Jacobi, while the double contractions leave
+\begin{equation}
+ j_{\rm B}=c^A(J_A+\tfrac12J_{{\rm gh},A}),\qquad
+ Q_{\rm B}^2=\frac{k_{\rm matter}+2h^\vee}{2}
+       \oint B(\partial c,c)=0.
+\label{eq:XIB6-BRST}
+\end{equation}
+The contour denotes a residue. For $m$ half-doublets the coefficient before the overall half is $4-m/2$. Removing one full flavor gives $m=6$, level $-3$ and obstruction $+1$. The four-dimensional comparison is
+\begin{equation}
+ b_0=2h^\vee-\frac{k_{4,\rm gauge}}2=4-\frac82=0,
+ \qquad c_{\rm total}=-8-6=-14.
+\label{eq:XIB6-conformal}
+\end{equation}
+Algebraic nilpotence is established by this anomaly cancellation. The physical identification with all-order Schur cohomology additionally uses the adopted source's assumption that there is no further higher-order lifting. We use that physical prescription without turning the finite calculation into a computation of the complete relative cohomology. Exercise~3 tests the Wick and anomaly steps separately.
+
+\section{The so8 algebra of four-flavor SU2}
+\label{sec:XIB6-so8}
+
+The gauge-invariant bilinears already reveal the flavor algebra. Define $J_{ji}=-J_{ij}$ and use real antisymmetric matrices $M_{ij}=E_{ij}-E_{ji}$, where $E_{ij}$ has its only nonzero entry, one, at row $i$ and column $j$. Direct contraction gives
+\begin{equation}
+ J_{ij}=-:X_iY_j-Y_iX_j:,
+ \qquad B(M_{ij},M_{kl})=\tfrac12\operatorname{tr}(M_{ij}M_{kl})
+ =-(\delta_{ik}\delta_{jl}-\delta_{il}\delta_{jk}),
+\label{eq:XIB6-real}
+\end{equation}
+\begin{equation}
+ J_{ij}(z)J_{kl}(w)\sim
+ \frac{2(\delta_{ik}\delta_{jl}-\delta_{il}\delta_{jk})}{(z-w)^2}
+ +\frac{\delta_{jk}J_{il}-\delta_{ik}J_{jl}-\delta_{jl}J_{ik}+\delta_{il}J_{jk}}{z-w}.
+\label{eq:XIB6-soope}
+\end{equation}
+For instance $J_{12}J_{12}$ has double pole $+2$, $J_{12}J_{23}$ has single pole $J_{13}$, and $J_{12}J_{34}$ is regular. Since the real metric is negative, the level is $-2$. Multiplying by $i$ gives Hermitian currents $\mathcal J_{ij}=iJ_{ij}$ with double pole $-2$. This basis change does not determine a global flavor-group quotient.
+
+The classical Higgs quotient and the affine quotient have different scalar relations. Let $x_i,y_i$ be the commuting classical scalar coordinates corresponding to $X_i,Y_i$. Set $m_{ij}=-(x_i y_j-y_i x_j)$. Decomposability gives seventy Pluecker components, and multiplication gives the symmetric contraction:
+\begin{equation}
+\begin{aligned}
+ m_{ij}m_{kl}-m_{ik}m_{jl}+m_{il}m_{jk}=0,\qquad
+ \\\sum_lm_{il}m_{jl}=x_ix_j\sum_ly_l^2+y_iy_j\sum_lx_l^2
+ -(x_iy_j+y_ix_j)\sum_lx_ly_l.
+\end{aligned}
+\label{eq:XIB6-classical}
+\end{equation}
+The three sums on the right are gauge moment maps. Setting them to zero removes the symmetric traceless $35$ and its scalar trace. Thus the classical degree-four count is $406-70-35-1=300$. These identities explain the finite-degree count; they alone do not prove an arbitrary-degree ideal presentation.
+
+Now perform the affine calculation. Its input is the mode commutator and vacuum condition
+\begin{equation}
+ [J_m^a,J_n^b]=f^{ab}{}_cJ_{m+n}^c+mkB^{ab}\delta_{m+n,0},
+ \qquad J_n^a|0\rangle=0\quad(n\geq0).
+\label{eq:XIB6-modes}
+\end{equation}
+At grade two choose the Poincare--Birkhoff--Witt basis
+\begin{equation}
+ \mathcal B_2=\{J_{-2}^a|0\rangle\}_{a=1}^{28}
+ \ \cup\ \{J_{-1}^aJ_{-1}^b|0\rangle\}_{a\leq b},
+ \qquad \dim\mathcal B_2=28+\frac{28\cdot29}{2}=434.
+\label{eq:XIB6-PBW}
+\end{equation}
+Every matrix entry is obtainable by commuting positive modes to the right. To make the construction reproducible, put $C^{ab}=kB^{ab}$. The derivative block is $2C^{ab}$, the mixed block is $f^{ab}{}_eC^{ec}$, and the product block is
+\begin{equation}
+ \langle0|J_1^bJ_1^aJ_{-1}^cJ_{-1}^d|0\rangle
+ =C^{ac}C^{bd}+C^{ad}C^{bc}+f^{ac}{}_ef^{ed}{}_gC^{bg}.
+\label{eq:XIB6-pairing}
+\end{equation}
+For example $J_1^a$ crossing $J_{-1}^c$ supplies $C^{ac}$ and $f^{ac}{}_eJ_0^e$; the latter acts on the next current and produces the last term. This explains each summand. Row signs converting the real-basis pairing to the usual contravariant form do not alter its rank or right kernel.
+
+Construct explicit relation columns using $A\odot B=A_{-1}B_{-1}|0\rangle+B_{-1}A_{-1}|0\rangle$:
+\begin{equation}
+ W_{ijkl}=J_{ij}\odot J_{kl}-J_{ik}\odot J_{jl}+J_{il}\odot J_{jk},
+ \qquad S_{ij}=\sum_lJ_{il}\odot J_{lj}.
+\label{eq:XIB6-relations}
+\end{equation}
+Take all $W$ for $i<j<k<l$, all $S_{ij}$ for $i<j$, and $S_{ii}-S_{88}$ for $i=1,\ldots,7$. There are $70+28+7=105$ columns. Reordering a symmetrized product uses the commutator: for $a<b$, it is $2J_{-1}^aJ_{-1}^b-f^{ab}{}_cJ_{-2}^c$. Dropping the derivative correction changes the matrix problem.
+
+One relation can be followed without handling all 434 rows. Disjoint current pairs commute, so
+\begin{equation}
+\begin{aligned}
+ W_{1234}=2(J_{12,-1}J_{34,-1}-J_{13,-1}J_{24,-1}
+                       +J_{14,-1}J_{23,-1})|0\rangle,
+ \\\qquad \langle0|J_{34,1}J_{12,1}W_{1234}\rangle=2k(k+2).
+\end{aligned}
+\label{eq:XIB6-sample}
+\end{equation}
+Indeed, the first product contributes $2k^2$ and the two crossed products contribute $2k$ each, using \eqref{eq:XIB6-pairing}. At $k=-2$ the result vanishes; at $k=-1$ it equals $-2$. Thus the relation depends on the level, rather than only on the classical representation decomposition.
+
+Let $G$ be the integer pairing matrix at $k=-2$ and $R$ its 105-column relation matrix. Exact multiplication and finite-field row reduction give
+\begin{equation}
+ GR=0\ \text{over }\mathbb Z,\qquad
+ \operatorname{rank}_{\mathbb F_{1000003}}R=105,\qquad
+ \operatorname{rank}_{\mathbb F_{1000003}}G=329.
+\label{eq:XIB6-certificate}
+\end{equation}
+To reproduce the reduction, scan columns for a nonzero pivot, multiply its row by the inverse of the pivot modulo the prime, and subtract multiples from all remaining rows. A nonzero minor modulo the prime is a nonzero integer minor. Hence the modular rank supplies a rational lower bound. The independent exact columns supply the upper bound:
+\begin{equation}
+ 329\leq\operatorname{rank}_{\mathbb Q}G
+ \leq434-\operatorname{rank}_{\mathbb Q}R\leq434-105=329.
+\label{eq:XIB6-rank}
+\end{equation}
+This closes an exact rank proof; modular rank alone would not. Grade one has nondegenerate central form, so there are no lower-grade nulls. The resulting grade-two null directions are the seventy four-forms and thirty-five symmetric traceless states. The four-forms split into two $35$ representations upon choosing a Hodge orientation.
+\begin{figure}[htbp]\centering\input{chapter-XVII.6/figures/grade.tex}
+\caption{The grade-two affine basis has 28 derivatives and 406 quadratic states. The exact kernel removes 105 quadratic directions and retains 300 nonsinglets plus the stress singlet. The classical Higgs quotient additionally removes that singlet and has no derivative contribution at this degree.}\label{fig:XIB6-grade}\end{figure}
+The scalar is tested by a nonzero norm. In the Hermitian basis,
+\begin{equation}
+ T_{\rm Sug}=\frac18\sum_{i<j}:\mathcal J_{ij}\mathcal J_{ij}:,
+ \qquad \langle T_{\rm Sug}|T_{\rm Sug}\rangle=\frac{c_2}{2}=-7,
+ \qquad 434-105=28+300+1=329.
+\label{eq:XIB6-stressnorm}
+\end{equation}
+Deleting the classical scalar in the VOA would instead give 328. The source's BRST-exact stress relation identifies the retained class with the total stress tensor; the pairing itself proves its survival in this finite affine quotient.
+
+There is a separate trace computation. Put $t^2=q_S$ and project the small-field Fock trace to $SU(2)$ singlets:
+\begin{equation}
+\begin{aligned}
+ \operatorname{CT}_z(1-z^2)
+ \prod_{n\geq0,\ s=\pm1}(1-t^{2n+1}z^s)^{-8}
+ \prod_{n\geq1,\ w=0,\pm2}(1-t^{2n}z^w)^2
+ \\=1+28q_S+329q_S^2+2632q_S^3+O(q_S^4).
+\end{aligned}
+\label{eq:XIB6-Euler}
+\end{equation}
+Here $\operatorname{CT}$ extracts the constant term. The Weyl factor is essential; the integrand's inversion symmetry allows this form of the $SU(2)$ Haar projection. It is not an unrestricted abelian projection. The final coefficient is an Euler trace, not an independently calculated affine grade-three dimension.
+
+One can reproduce the first trace coefficient without multiplying the full infinite product. At order $t^2$, the bosonic letters supply $\operatorname{Sym}^2(\mathbf2\otimes\mathbf8)$, whereas the two ghost towers start with two gauge adjoints and are removed by singlet projection. The elementary tensor identity is
+\begin{equation}
+ \operatorname{Sym}^2(U\otimes V)
+ =(\operatorname{Sym}^2U\otimes\operatorname{Sym}^2V)
+ \oplus(\wedge^2U\otimes\wedge^2V).
+\label{eq:XIB6-tensoridentity}
+\end{equation}
+For $U=\mathbf2$ of $SU(2)$ only $\wedge^2U=\mathbf1$ is a singlet, leaving $\wedge^2\mathbf8=\mathbf{28}$. This recovers the currents at grade one directly from the gauge letters. At grade two the derivatives of those currents must be included as well as quadratic products. The affine pairing then supplies the relations among the latter. This separation explains the first $A$ term in the flavored formula below: a calculation that keeps only symmetric current products misses all 28 derivative states even before it considers the scalar.
+
+Retaining all four flavor Cartans strengthens the grade-two comparison. For vector character $V(\boldsymbol x)=\sum_{i=1}^4(x_i+x_i^{-1})$, let $A=\wedge^2V$ be the adjoint character. For a weight tuple $w=(w_1,\ldots,w_4)$, write $\boldsymbol x^w=\prod_i x_i^{w_i}$ and denote its multiplicity by $m_w$. Let $u$ be a formal variable recording the selected symmetric or exterior degree. Symmetric and exterior powers can be calculated by the generating functions $\prod_{w}(1-u\boldsymbol x^w)^{-m_w}$ and $\prod_w(1+u\boldsymbol x^w)^{m_w}$. The full result is
+\begin{equation}
+ [q_S^2]\chi=A+\operatorname{Sym}^2A-\wedge^4V-\operatorname{Sym}^2V+1,
+ \qquad [q_S^2]\chi(1)=28+406-70-36+1=329.
+\label{eq:XIB6-flavored}
+\end{equation}
+The gauge product and this polynomial agree at every one of their 169 supported Laurent monomials, including the zero-weight monomial with multiplicity seventeen. This compares representations, rather than only dimensions. The independent affine result stops at grade two. The inspected source's all-grade $\widehat{\mathfrak{so}}_8{}_{-2}$ identification is its Conjecture 1; neither the finite comparison nor the Euler trace resolves that stronger physical statement. Exercises~4 and 5 isolate the signs, scalar state and rank argument.
+
+\section{T3 and the E6 comparison}
+\label{sec:XIB6-E6}
+
+The $T_3$ theory supplies a useful non-Lagrangian comparison. Its effective anomaly data $(n_v,n_h)=(5,16)$ and enhanced $E_6$ flavor symmetry are physical inputs from Volume XVI. They yield
+\begin{equation}
+ c_4=\frac{2\cdot5+16}{12}=\frac{13}{6},\qquad
+ c_2=-26,\qquad k_{4,E_6}=6,\qquad k_{2,E_6}=-3.
+\label{eq:XIB6-T3data}
+\end{equation}
+To test the Sugawara comparison we need the actual root data. Label the simple roots $\alpha_0,\ldots,\alpha_5$, with edges $0$--$1$--$2$--$3$--$4$ and $2$--$5$, and squared lengths two. In this basis a root is an integer six-vector $v$, with Cartan matrix $C$. Write $e_i$ for the $i$th coordinate unit vector and $\operatorname{ht}(v)=\sum_i v_i$ for its height in the simple-root basis. Reflection in the $i$th simple root acts by
+\begin{equation}
+ C_{ii}=2,\quad C_{ij}=-1\ \text{on edges},\quad C_{ij}=0\ \text{otherwise},
+ \qquad s_i(v)=v-(Cv)_i e_i.
+\label{eq:XIB6-reflect}
+\end{equation}
+Starting with the six positive and six negative simple roots, repeatedly apply these six maps until the set closes. For example $s_1(e_0)=e_0+e_1$, and $s_2(e_0+e_1)=e_0+e_1+e_2$. The generated set contains 72 roots, 36 with nonnegative coefficients. Its highest positive root and consequences are
+\begin{equation}
+\begin{aligned}
+ \theta=(1,2,3,2,1,2),\quad \operatorname{ht}\theta=11,
+ \quad h^\vee=1+\operatorname{ht}\theta=12,
+ \\\quad \dim E_6=72+6=78,
+ \quad c_{\rm Sug}=\frac{-3\cdot78}{-3+12}=-26.
+\end{aligned}
+\label{eq:XIB6-E6root}
+\end{equation}
+The equality of dual Coxeter number and Coxeter number uses the simply laced root system. This method also detects an incorrect graph: changing an edge changes the reflection orbit and hence invalidates the root enumeration used in the comparator.
+\begin{figure}[htbp]\centering\input{chapter-XVII.6/figures/e6.tex}
+\caption{The extended $E_6$ diagram makes three commuting $A_2$ pairs visible: $(\alpha_0,\alpha_1)$, $(\alpha_3,\alpha_4)$ and $(\alpha_5,-\theta)$. Each pair is an arm of the affine diagram; the central node $\alpha_2$ joins them. The algebraic embedding uses the roots, rather than a count of nodes alone.}\label{fig:XIB6-e6}\end{figure}
+
+We can now test how the adjoint branches under the three puncture algebras. Choose the three pairs of simple roots indicated in the figure. The Dynkin labels of a root $v$ in an $A_2$ factor are its inner products with that pair. Before an orientation change on the last two factors, the projection is
+\begin{equation}
+ \lambda(v)=\bigl((Cv)_0,(Cv)_1;\ (Cv)_3,(Cv)_4;
+                       (Cv)_5,-v^TC\theta\bigr).
+\label{eq:XIB6-project}
+\end{equation}
+Project all 72 roots and include six zero weights for the Cartan. In $A_2$ Dynkin coordinates the fundamental weights form the multiset
+\begin{equation}
+\begin{aligned}
+ F=\{(1,0),(-1,1),(0,-1)\},\qquad
+ \overline F=-F,\qquad
+ \\\mathrm{wt}(\mathbf8)=\{(2,-1),(-1,2),(1,1),\text{ negatives},0,0\}.
+\end{aligned}
+\label{eq:XIB6-A2weights}
+\end{equation}
+These lists allow the branching to be reproduced by additions and Cartesian products of small sets. Reverse the fundamental orientation on the last two factors. The projection is compared as a full multiset, with multiplicities retained at zero as well as at nonzero weights. The complete multiset identity is
+\begin{equation}
+ \mathbf{78}=(\mathbf8,\mathbf1,\mathbf1)+(\mathbf1,\mathbf8,\mathbf1)
+ +(\mathbf1,\mathbf1,\mathbf8)+(\mathbf3,\mathbf3,\mathbf3)
+ +(\overline{\mathbf3},\overline{\mathbf3},\overline{\mathbf3}).
+\label{eq:XIB6-branch}
+\end{equation}
+There are 73 distinct projected weights: 72 nonzero weights of multiplicity one, and the zero weight of multiplicity six. The three adjoints contribute their eighteen roots and six Cartan states; the two trifundamentals contribute 54 weights. Comparing these multisets tests the embedding more strongly than the dimension identity $24+27+27=78$.
+
+For a concrete projection check, apply the formula to $v=\alpha_0$. Its labels are $(2,-1;0,0;0,0)$, one of the six nonzero weights of the first puncture adjoint. For $v=\alpha_2$, the unmodified labels are $(0,-1;-1,0;-1,0)$. Complex conjugating the final two factors changes the second and third pairs by $(a,b)\mapsto(-a,-b)$, giving
+\begin{equation}
+ \lambda'(\alpha_2)=(0,-1;1,0;1,0)\in F\times F\times F.
+\label{eq:XIB6-projectexample}
+\end{equation}
+Its negative belongs to the conjugate trifundamental. These two checks locate both an adjoint sector and a sector joining all three punctures. To perform the complete comparison, store each projected six-tuple together with its multiplicity, then form the three adjoint multisets and the two Cartesian products of $F$ and $\overline F$. Equality means matching the multiplicity at each tuple, including the six copies at zero. A count of 78 without this comparison would not rule out a different embedding or an incorrect choice of fundamental orientation.
+
+The physical assignment of these representations comes from the protected $T_N$ generators. The three puncture moment maps give the adjoints. The additional generators $Q_{(r)}$, with label $r=1,\ldots,N-1$ distinct from the earlier abelian R-charge, have the supplied quantum numbers
+\begin{equation}
+ E[Q_{(r)}]=r(N-r),\qquad R[Q_{(r)}]=\frac{r(N-r)}2,
+ \qquad h[Q_{(r)}]=\frac{r(N-r)}2.
+\label{eq:XIB6-Qr}
+\end{equation}
+At $N=3$, both $r=1,2$ give $h=1$, so the two trifundamentals can join the 24 puncture currents into the 78 enhanced currents. Changing the input to $N=4$ instead gives
+\begin{equation}
+ (h[Q_{(1)}],h[Q_{(2)}],h[Q_{(3)}])
+ =\left(\frac32,2,\frac32\right).
+\label{eq:XIB6-T4}
+\end{equation}
+They cannot be extra dimension-one currents. This comparison explains why the enhancement mechanism at $T_3$ does not follow merely from having three maximal punctures for general $N$.
+
+Each puncture $SU(3)$ is at level $-3$, precisely its critical level. Its individual Sugawara tensor is therefore undefined:
+\begin{equation}
+ k_{SU(3)}+h^\vee_{SU(3)}=-3+3=0,
+ \qquad k_{E_6}+h^\vee_{E_6}=-3+12=9.
+\label{eq:XIB6-critical}
+\end{equation}
+The full enhanced algebra is noncritical. Summing three puncture Sugawara expressions would miss this distinction and has no finite meaning. The valid comparator uses the full $E_6$ current algebra.
+
+One further finite root calculation is possible. The Weyl dimension product for highest weight $2\theta$ gives
+\begin{equation}
+\begin{aligned}
+ \dim V(2\theta)=\prod_{\alpha>0}
+ \frac{(2\theta,\alpha)+\operatorname{ht}\alpha}{\operatorname{ht}\alpha}
+ =2430,\\\qquad \operatorname{Sym}^2\mathbf{78}
+ \ \text{has dimension }3081=1+650+2430.
+\end{aligned}
+\label{eq:XIB6-Weyl}
+\end{equation}
+This does not construct 650 null vectors or an exceptional vacuum character. The adopted source presents the $T_3$ affine identification as Conjecture 4. That label describes the inspected source's claim; it is not a verdict on the status of every subsequent mathematical result.
+
+Finally place this construction alongside the preceding two-dimensional descriptions. The Schur VOA lives on a plane in spacetime and organizes local OPEs. AGT Liouville or Toda theory is organized on the ultraviolet curve and computes Omega-background conformal blocks. The index gluing TQFT organizes the protected trace by representations on that curve. A VOA character can equal the Schur trace computed by gluing, while its local algebra remains a different object. Exercise~6 asks the reader to track both the root calculation and these different physical roles.
+
+\section*{Exercises}
+
+For benchmark submissions, see \texttt{benchmark/PROTOCOL.md}. Use rational numbers or arithmetic strings for the finite answers. Include the written arguments below.
+
+\begin{enumerate}
+\item Translate the previous chapter's Lorentz Cartans into the highest-weight frame. For a hyper scalar, moment map, retained R-current, and $E=2$ Coulomb primary, compute $E-2R-j_L-j_R$ and $h=E-R$. Identify the rejected operator. Starting with the two scalar propagators, derive both ordered cross-contractions of $X,Y$. Explain why setting $\bar z=0$ before twisting loses the cancellation, and identify where positivity entered the cohomological argument. Compare the hyper scalar\textquotesingle s physical fermion parity with $(-1)^{2h}$. Submit the four defects and four weights, and the two OPE signs.
+\item Starting from the unrescaled OPE coefficients in this chapter, solve for the stress and current rescalings and recover the central maps. Evaluate $c_2$ for $(n_v,n_h)=(3,8)$ and $(3,9)$, and evaluate $k_2$ for $k_4=4,6$. Calculate the $\mathfrak{so}_8$ Sugawara central charge at levels $-2$ and $-1$. Explain why its agreement with the total central charge at the first level does not itself identify stress classes. Submit the two central charges, two levels, and two Sugawara values.
+\item Reproduce $T(z)X(w)$ including the Taylor term, and the four double contractions of $T(z)T(w)$. For eight and six half-doublets compute the gauge level, the $ef$ double pole, and $k_{\rm matter}+4$. Derive the adjoint trace giving the ghost contribution, and explain why unrestricted $c_0$ states are excluded. State the physical no-additional-lifting assumption separately from nilpotence. Submit the weight, translation-pole coefficient, pair central charge, and the two levels and obstructions.
+\item Compute the OPEs $J_{12}J_{12}$, $J_{12}J_{23}$ and $J_{12}J_{34}$ in the real basis, then convert the repeated-pair double pole to the Hermitian basis. Derive the classical symmetric-contraction identity and explain what happens to its scalar after normal ordering. Submit the two repeated-pair double poles, the overlapping-current coefficient, the disjoint coefficient, the Sugawara norm and the erroneous state count obtained by deleting its scalar.
+\item Build the grade-two basis and all relation columns in \eqref{eq:XIB6-relations}. Use the pairing formula to derive \eqref{eq:XIB6-sample} at $k=-2,-1$. Explain how exact annihilation and modular independence yield the upper bound, and how modular rank yields the lower bound. Expand the character operations in \eqref{eq:XIB6-flavored}, retaining four Cartans; specialize only at the end. Submit the basis size, relation count, lower and upper ranks, grade-two count, and the two sample pairings. Explain why neither the 169-weight equality nor the Euler coefficient at grade three proves an all-grade physical identification.
+\item Generate the $E_6$ root orbit from the stated graph, project its weights onto the three $A_2$ pairs, and compare the complete multisets in \eqref{eq:XIB6-branch}. Determine $h^\vee$, the full Sugawara central charge, zero-weight multiplicity and number of distinct weights. Compute the $T_4$ generator weights and both critical-level denominators. Explain why a sum of three puncture Sugawara tensors fails, and distinguish the spacetime plane, AGT curve theory and gluing TQFT. State the historical status of Conjectures~1 and~4 in the adopted source and explain why these finite checks do not establish the all-grade identifications. Submit the root count, dual Coxeter number, central charge, zero multiplicity, distinct-weight count, three $T_4$ weights and two denominators.
+\end{enumerate}
+
+\section*{Take-home result}
+
+Twisted translations turn Schur cohomology into a meromorphic local-operator problem. Symplectic bosons make the construction calculable, and conformal gauging cancels its BRST anomaly. In the four-flavor example the finite affine quotient has $1+28q_S+329q_S^2$; its grade-two stress singlet has nonzero norm $-7$ and survives the classical Higgs scalar relation. The $T_3$ root and generator data provide a corresponding $E_6$ comparison. Before proceeding, the reader should be able to derive the anomaly rescalings, track gauge and flavor levels separately, reproduce the two rank bounds, and explain the distinction between a finite character comparison and a physical VOA identification.
+
+\section*{Sources and scope}
+
+\noindent\textcolor{blue}{\S1.} The unitary radial cohomology construction, exact superalgebra charges and protection map are adopted from Beem et al., \emph{Infinite Chiral Symmetry in Four Dimensions}, arXiv:1312.5344v3, pp.~10--14, eqs.~(2.19)--(2.31). The charge-frame conversion, exact-eigenvalue argument, weight and scalar contraction are derived here. The signed character convention uses their pp.~39--40, eqs.~(4.22)--(4.23).
+
+\noindent\textcolor{blue}{\S2.} The normalized R-current and moment-map OPEs, their conformal derivative argument and the universal stress-action boundary are from the same source, pp.~19--22, eqs.~(3.10)--(3.23), especially the discussion after (3.17). The rescalings and anomaly arithmetic are explicit consequences. Physical $T_3$ anomaly data and enhancement are imported from XVI.6--7. The source's protected stress bound is on pp.~38--39, Table~4 and eqs.~(4.20)--(4.21).
+
+\noindent\textcolor{blue}{\S3.} The free-field protection map and relative BRST prescription are from pp.~23--29, eqs.~(3.28)--(3.53). The absence of additional higher-order lifting is an assumption stated after (3.53). The symplectic signs, Taylor-expanded Wick products, adjoint traces and nilpotency obstruction are calculated here. They establish algebraic nilpotence, not a complete physical cohomology computation.
+
+\noindent\textcolor{blue}{\S4.} The classical polynomial identities, 434-state pairing, exact 105-column kernel and modular lower bound establish the rational grade-two rank 329. The 169-weight comparison is finite; the grade-three coefficient 2632 is only a small-algebra Euler trace. The physical BRST-exact stress identification and nonsinglet relations are adopted from pp.~41--45, eqs.~(5.1)--(5.19). The all-grade affine identification is Conjecture~1 of that inspected version, p.~45; Table~5 on pp.~46--47 is contextual comparison, not a coefficient input here. The finite classical identities do not establish the full Joseph ideal.
+
+\noindent\textcolor{blue}{\S5.} The physical $T_N$ generator assignments and $T_3$ enhancement use Volume XVI and Beem et al., pp.~59--61, eqs.~(6.1)--(6.4). Root enumeration, the complete 73-weight branching, Sugawara data and changed-$N$ weights are finite calculations. The $T_3$ affine identification is Conjecture~4 in the inspected source. No exceptional null ideal or all-grade vacuum character is derived here. These historical source labels do not survey the later literature. The AGT and gluing descriptions have the separate domains established in XVII.3--5.

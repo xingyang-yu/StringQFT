@@ -1,0 +1,898 @@
+\chapter{Toric fourfolds from Chern--Simons tilings}
+\label{VIIIr13-7-chapter}
+\emergencystretch=3em
+
+A brane tiling on a two-torus ordinarily organizes a quiver whose regular-brane
+mesonic moduli space is a Calabi--Yau threefold. An M2-brane instead moves in a
+four-complex-dimensional transverse cone. In three dimensions a Chern--Simons
+(CS) level supplies an extra integral direction, but drawing an extra axis next
+to a tiling does not determine its lattice. The axis must come from actual
+edge weights and from the compact gauge quotient of the membrane theory.
+
+We develop that dictionary on the connected, populated, single-brane
+geometric branch. The main example is the three-node cyclic quiver with nine
+fields and levels $(1,1,-2)$. Its six perfect matchings yield the five
+external vertices of the toric diagram of the cone over $M^{1,1,1}$, together
+with one nonexternal matching. The same quotient gives a Hilbert series whose
+first nonconstant coefficient is $30$. Doubling all levels preserves the
+connected charge matrix but changes that coefficient to $10$. This comparison
+shows why a toric picture must retain the compact lattice, not only the real
+polytope.
+
+The construction uses a specified classical coherent F-term component with a
+dense stratum of populated closed orbits represented by zero-moment vacua.
+The scalar expectation values have common $\sigma$ on that stratum, as in
+Chapter~6. A toric diagram here describes its affine quotient. The
+stronger identification with a full quantum branch or an infrared SCFT
+requires additional input. This boundary will also help distinguish a
+CS-weighted two-torus tiling from an M-theory crystal or a D1 brane brick.
+
+\section{From a threefold tiling to a fourfold question}
+\label{VIIIr13-7-sec-question}
+
+The familiar square tiling of the one-brane ABJM quiver is a compact warmup.
+Take $U(1)_k\times U(1)_{-k}$, two arrows $A_1,A_2:1\to2$, two arrows
+$B_1,B_2:2\to1$, and the quartic superpotential. For commuting fields its
+two terms cancel, so every F derivative vanishes. Each of the four tiling
+edges is a perfect matching. The connected residual quotient has rank zero,
+while the compact CS action retains a finite group. With the book's physical
+tail-positive arrow charges its action is
+\begin{equation}
+ (A_1,A_2,B_1,B_2)\longmapsto
+ (\omega A_1,\omega A_2,\omega^{-1}B_1,\omega^{-1}B_2),
+ \qquad \omega^k=1.
+ \label{VIIIr13-7-eq-abjm-action}
+\end{equation}
+Thus the specified single-brane branch is $\mathbb C^4/\mathbb Z_{|k|}$.
+At $|k|=1$ the four matching rays form a primitive tetrahedron. At larger
+$|k|$, renormalizing every height difference to one would erase the
+orbifold action in \eqref{VIIIr13-7-eq-abjm-action}. We need a route from the
+tiling to the \emph{integral} ray lattice.
+
+There is already an elementary flow check in this smallest model. With the
+head-positive convention that we define below, an $A$ arrow contributes
+$(-1,1)$ to the incidence and a $B$ arrow contributes $(1,-1)$.
+For levels $(k,-k)$, assigning $n_{A_1}=-k$ and the other three edge
+weights zero gives
+\begin{equation}
+ d_{\rm ABJM}n=(-k)(-1,1)=(k,-k).
+ \label{VIIIr13-7-eq-abjm-flow}
+\end{equation}
+The four square-tiling matchings acquire four heights, one displaced
+by $k$ relative to the others in this choice of cell. An integral
+change of the torus cycles moves which vertex appears displaced;
+the lattice height separation, together with the finite action,
+does not disappear. This warmup tells us what the third exponent of
+a weighted matching polynomial is supposed to measure.
+
+Let a connected consistent bipartite tiling on an oriented $T^2$ have
+$E$ edges and $G$ quiver nodes. A perfect matching contains precisely one
+edge incident on each black and each white tiling vertex. If the matchings
+are $p_\alpha$, define their edge-incidence matrix and monomial map by
+\begin{equation}
+ P_{I\alpha}=\begin{cases}1&I\in p_\alpha,\\0&I\notin p_\alpha,
+ \end{cases}\qquad
+ X_I=\prod_{\alpha=1}^{c}p_\alpha^{P_{I\alpha}}.
+ \label{VIIIr13-7-eq-P-def}
+\end{equation}
+The $p_\alpha$ are homogeneous coordinates for the coherent F-term
+component; they need not represent different lattice points after quotient.
+The integer relations among these coordinates form
+\begin{equation}
+ Q_F\text{ a primitive row basis of }\ker_{\mathbb Z}P,
+ \qquad \mathcal F_{\rm coh}=\mathbb C^c//(\mathbb C^*)^{\operatorname{rk}Q_F}.
+ \label{VIIIr13-7-eq-F-quotient}
+\end{equation}
+Only when the monomial chart and component in question have the expected
+properties does this quotient describe the relevant F-flat variety. We will
+verify them directly in the nine-field example.
+
+The matching map is useful because it first solves the superpotential
+relations and only then performs gauge identifications. In a threefold
+tiling one often presents the resulting mesonic toric diagram after all
+four-dimensional D terms. A three-dimensional CS theory changes this
+last step. Its vector multiplet scalar and diagonal compact photon
+rearrange the quotient so that only $G-2$ continuous matter directions
+are removed on the common-$\sigma$ branch. That one-direction
+difference is where the extra complex dimension becomes possible.
+It is a dimension count to be checked on stable orbits, not a rule
+that every CS quiver has a fourfold component.
+
+The extra toric coordinate is supplied by integer CS levels
+$k\in\mathbb Z^G$ with $\sum_a k_a=0$ and $k\ne0$. Denote the physical
+tail-positive charge of edge $I:a\to b$ by $q^{\rm phys}_{aI}$, equal to
+$+1$ at $a$ and $-1$ at $b$. For the tiling calculation alone, use the
+head-positive incidence
+\begin{equation}
+ d_{aI}=\delta_{a,h(I)}-\delta_{a,t(I)}=-q^{\rm phys}_{aI}.
+ \label{VIIIr13-7-eq-incidence}
+\end{equation}
+This sign distinction is essential. The edge flow $n$ below solves $dn=k$;
+in physical tail-positive variables its negative is the corresponding
+flow. Neither choice changes the physical arrows or levels.
+
+\section{Perfect matchings solve the F equations}
+\label{VIIIr13-7-sec-matchings}
+
+Which F-flat component does the matching construction see? Consider
+$U_i:1\to2$, $V_i:2\to3$, and $W_i:3\to1$ for $i=1,2,3$, with
+\begin{equation}
+ W=\epsilon_{ijk}U_iV_jW_k,
+ \qquad k=(1,1,-2).
+ \label{VIIIr13-7-eq-model}
+\end{equation}
+The three triples are vectors in $\mathbb C^3$. Differentiation gives all
+nine equations, not merely a representative subset,
+\begin{equation}
+ \frac{\partial W}{\partial U_i}=\epsilon_{ijk}V_jW_k,
+ \quad \frac{\partial W}{\partial V_j}=\epsilon_{ijk}U_iW_k,
+ \quad \frac{\partial W}{\partial W_k}=\epsilon_{ijk}U_iV_j.
+ \label{VIIIr13-7-eq-F-derivatives}
+\end{equation}
+They are the three components of each pairwise cross product. Consequently
+every $2\times2$ minor of the $3\times3$ matrix with rows $U,V,W$ vanishes.
+For example, the $W_3$ equation is $U_1V_2-U_2V_1=0$, while the $U_1$
+equation is $V_2W_3-V_3W_2=0$. Conversely, the vanishing minors give every
+derivative in \eqref{VIIIr13-7-eq-F-derivatives}. The coherent locus is the
+rank-at-most-one determinantal variety,
+\begin{equation}
+ \mathcal F_{\rm coh}=\{(U,V,W):\operatorname{rank}
+ \begin{pmatrix}U_1&U_2&U_3\\V_1&V_2&V_3\\W_1&W_2&W_3\end{pmatrix}\leq1\}.
+ \label{VIIIr13-7-eq-rank-one}
+\end{equation}
+For completeness the three triples of minors can be displayed as
+\begin{equation}
+ \begin{array}{lll}
+ U_2V_3-U_3V_2,&U_3V_1-U_1V_3,&U_1V_2-U_2V_1,\\
+ V_2W_3-V_3W_2,&V_3W_1-V_1W_3,&V_1W_2-V_2W_1,\\
+ W_2U_3-W_3U_2,&W_3U_1-W_1U_3,&W_1U_2-W_2U_1.
+ \end{array}
+ \label{VIIIr13-7-eq-nine-minors}
+\end{equation}
+The rows of \eqref{VIIIr13-7-eq-nine-minors} arise by
+differentiating with respect to $W$, $U$, and $V$, respectively,
+up to the cyclic order of the indices. A missing family would leave
+a larger reducible locus. Their joint vanishing says that any two
+nonzero rows are proportional; if only one row is nonzero the matrix
+still has rank one. Thus the rank condition captures the boundary
+points of this determinantal component as well as its open chart.
+On $U_1\ne0$, five coordinates $U_1,U_2,U_3,V_1,W_1$ are free and the
+other four satisfy $V_i=V_1U_i/U_1$ and $W_i=W_1U_i/U_1$ for $i=2,3$.
+This gives complex dimension five. It also shows explicitly why the
+coherent component contains populated points rather than only a formal
+monomial image.
+
+A concrete populated point is $U=V=W=(1,1,1)$. It makes every
+minor zero. Its three row norms coincide, so the connected moment
+condition with weights $(2,-1,-1)$ is also zero. All arrows are
+nonzero and connect the three nodes. This point is therefore a
+transparent representative of the geometric branch used in the
+dimension count. It is not meant to parametrize every boundary stratum.
+
+The six matchings have a simple description. For $i=1,2,3$, $p_i$ consists
+of the same-index triple $\{U_i,V_i,W_i\}$; $q_1,q_2,q_3$ consist of all
+three $U$, all three $V$, and all three $W$ edges respectively. Their map is
+\begin{equation}
+ U_i=p_iq_1,\qquad V_i=p_iq_2,\qquad W_i=p_iq_3.
+ \label{VIIIr13-7-eq-param}
+\end{equation}
+The $9\times6$ matching matrix in the row order
+$(U_1,U_2,U_3,V_1,V_2,V_3,W_1,W_2,W_3)$ and column order
+$(p_1,p_2,p_3,q_1,q_2,q_3)$ is
+\begin{equation}
+ P=\begin{pmatrix}
+1&0&0&1&0&0\\0&1&0&1&0&0\\0&0&1&1&0&0\\
+1&0&0&0&1&0\\0&1&0&0&1&0\\0&0&1&0&1&0\\
+1&0&0&0&0&1\\0&1&0&0&0&1\\0&0&1&0&0&1
+\end{pmatrix}.
+\label{VIIIr13-7-eq-P}
+\end{equation}
+The $U_i,V_i,W_i$ equations \eqref{VIIIr13-7-eq-param} are therefore
+the direct incidence reading of the six matchings. A vector
+$(a_1,a_2,a_3,b_1,b_2,b_3)$ is in $\ker P$ precisely when
+$a_i+b_A=0$ for every $i,A$. Hence all $a_i$ coincide, all $b_A$ are
+their negatives, and the primitive F charge is
+\begin{equation}
+ \operatorname{rank}P=5,\qquad
+ Q_F=(-1,-1,-1,1,1,1).
+ \label{VIIIr13-7-eq-QF}
+\end{equation}
+This first quotient has dimension $6-1=5$; the CS gauge quotient is still
+to come. It is useful to keep this sequence distinct from directly counting
+mesonic operators. The latter already includes the second quotient.
+
+The matching sets can be checked directly from the three-by-three
+bipartite matrix that appears later. Each of its six permanent terms
+chooses one entry in each row and column. The choices that take three
+fields of one species give $q_1,q_2,q_3$; the choices that take one
+field of each species with the same index give $p_1,p_2,p_3$.
+No seventh permutation remains. This explains the exact number six
+without reading it off from a picture. It also makes the duplicated
+planar position of the three $q$ matchings less mysterious: they
+are distinct monomials even when the projection to the parent
+threefold draws them at the same point.
+
+\begin{figure}[tb]
+\centering\input{chapter-VIII.7/figures/model.tex}
+\caption{The same nine-field model in three views. The physical arrows are
+tail-positive and carry levels $(1,1,-2)$. Each listed matching contains
+three actual edges. The lower schematic projection retains the fixed labels
+$(p_1,p_2,p_3,q_1,q_2,q_3)$ and the vertical ordering, with $q_1$
+between the tips. Exact reflected coordinates are in
+\eqref{VIIIr13-7-eq-G}.}
+\label{VIIIr13-7-fig-model}
+\end{figure}
+
+\section{The compact gauge lattice determines the quotient}
+\label{VIIIr13-7-sec-lattice}
+
+The three physical $U(1)$ phases do not all act as independent quotient
+directions on the common-$\sigma$ branch. The uncharged diagonal phase
+is removed after its compact dual scalar is treated, leaving the character
+kernel of the CS level. Its full group is
+\begin{equation}
+ H=\ker\!\left[\chi_k:U(1)^G\to U(1),\quad
+ (e^{i\theta_a})\mapsto e^{i\sum_a k_a\theta_a}\right]
+ /U(1)_{\rm diag}.
+ \label{VIIIr13-7-eq-H}
+\end{equation}
+On the branch just specified, the continuous part has dimension $G-2$;
+the component group is $\mathbb Z_{\gcd(k_a)}$. Equation
+\eqref{VIIIr13-7-eq-H} is an assertion about the compact group, so the
+integer cocharacter lattice must be taken before a rational nullspace.
+With $\theta_G=0$ as a primitive relative basis, its connected lattice is
+\begin{equation}
+ L_H=\ker_{\mathbb Z}(k_1,\ldots,k_{G-1})
+ \quad\text{in }\mathbb Z^{G-1}.
+ \label{VIIIr13-7-eq-LH}
+\end{equation}
+For the present $k=(1,1,-2)$, this gives the generator
+$\ell=(1,-1,0)$. Merely solving the two orthogonality equations
+$\sum_a\ell_a=0$ and $k\cdot\ell=0$ is unsafe in another level vector.
+At $k=(1,0,-1)$, it yields $(1,-2,1)$, while the primitive relative
+generator is $(0,1,0)$; the former produces weights divisible by three.
+The issue can be seen directly from the phase coordinates. Write
+$(\theta_1,\theta_2,\theta_3)=(\beta_1,\beta_2,0)+
+\theta_3(1,1,1)$. For $k=(1,1,-2)$, the connected condition becomes
+\begin{equation}
+ \beta_1+\beta_2=0\pmod{2\pi},\qquad
+ (\beta_1,\beta_2)=(\alpha,-\alpha)
+ \quad\text{on the identity component}.
+ \label{VIIIr13-7-eq-primitive-beta}
+\end{equation}
+The period of $\alpha$ is $2\pi$, and the vector $(1,-1)$ is
+primitive in the relative cocharacter lattice. With levels
+$(1,0,-1)$ instead, the condition is $\beta_1=0$ and $\beta_2$
+is the primitive circle. The orthogonal vector $(1,-2,1)$ maps to
+three times its matter action after the diagonal quotient. This is
+why an integer kernel taken before specifying the quotient basis
+can be nonprimitive even though every entry of that vector has gcd one.
+
+For our cyclic arrows, $\ell^Tq^{\rm phys}$ assigns $(2,-1,-1)$ to
+each $(U_i,V_i,W_i)$. The matching charge lifting this action satisfies
+$Q_DP^T=\ell^Tq^{\rm phys}$. One convenient row is
+\begin{equation}
+ Q_D=(0,0,0,2,-1,-1),\qquad
+ Q_D P^T=(2,2,2,-1,-1,-1,-1,-1,-1).
+ \label{VIIIr13-7-eq-QD}
+\end{equation}
+Adding a multiple of $Q_F$ changes this lift without changing field
+charges. Combining the F and connected gauge quotients gives
+\begin{equation}
+ Q_t=\begin{pmatrix}-1&-1&-1&1&1&1\\
+ 0&0&0&2&-1&-1\end{pmatrix},
+ \qquad \mathcal M_{\rm conn}=\mathbb C^6//(\mathbb C^*)^2_{Q_t}.
+ \label{VIIIr13-7-eq-Qt}
+\end{equation}
+The mixed signs in the D row matter for existence. A generic rank-one
+matrix has three nonzero rows, its gauge orbit has dimension one and a
+closed representative on the zero-$H$-moment locus. Thus the affine
+quotient has dimension $5-1=4$. A formal subtraction without such a
+populated closed-orbit stratum would not establish a fourfold, as the
+all-positive-weight counterexample in Chapter~6 shows.
+For example, at the all-ones matrix, $|U|^2=|V|^2=|W|^2=3$ and the
+connected real moment map is
+\begin{equation}
+ \mu_H=2|U|^2-|V|^2-|W|^2=6-3-3=0.
+ \label{VIIIr13-7-eq-moment-example}
+\end{equation}
+A generic complexified orbit can be rescaled until this mixed-sign
+moment vanishes, and its stabilizer is trivial because all three
+rows remain nonzero. This explicit solution is what permits the
+dimension subtraction here. At a point with only the $U$ row
+populated, the same moment has one sign and the origin may be the
+only closed orbit in its closure. The latter point cannot by itself
+justify the fourfold count.
+
+The matching lift also has a useful ambiguity. For any integer
+$m$, $Q_D+mQ_F$ produces the same nine physical field weights, since
+$Q_FP^T=0$. It acts differently on the auxiliary matching
+coordinates but yields an equivalent presentation of the affine
+quotient. It does not change the compact finite component, which
+must still be computed from $k$ and its primitive field action.
+For the displayed rows, a $2\times2$ minor using a $p$ column and
+$q_2$ column has absolute value one. This is a quick certificate
+that the row lattice of $Q_t$ is primitive here; it cannot replace
+the separate finite-group test after doubling the levels.
+
+There is also a quantum consistency condition before calling the
+diagonal-only nine-field action a complete theory. Let $Q$ be the full
+tail-positive $3\times9$ charge matrix. In a fixed fermion-regulator spin
+prescription, the parity contact matrix from the chiral fermions is
+\begin{equation}
+ \Pi=\frac12 QQ^T
+ =\begin{pmatrix}3&-\frac32&-\frac32\\
+ -\frac32&3&-\frac32\\-\frac32&-\frac32&3\end{pmatrix}.
+ \label{VIIIr13-7-eq-parity}
+\end{equation}
+The diagonal bare matrix $\operatorname{diag}(1,1,-2)$ has
+half-integral mixed entries in $K+\Pi$ and fails the mixed gauge
+parity condition on the full primitive flux lattice. One allowed
+completion within that spin prescription is
+\begin{equation}
+ K=\operatorname{diag}(k)+\Lambda,
+ \qquad \Lambda=\Pi,
+ \qquad K+\Pi=\operatorname{diag}(k)+2\Pi\in M_3(\mathbb Z),
+ \qquad \Lambda\mathbf1=0.
+ \label{VIIIr13-7-eq-completion}
+\end{equation}
+The row sums of $\Pi$ vanish because each bifundamental has zero
+charge under the common diagonal $U(1)$. In the primitive gauge
+basis $b_1=A_1-A_3$, $b_2=A_2-A_3$, $c=A_3$, the completed matrix
+for $k=(1,1,-2)$ becomes
+\begin{equation}
+ K'=
+ \begin{pmatrix}4&-\frac32&1\\
+ -\frac32&4&1\\1&1&0\end{pmatrix}.
+ \label{VIIIr13-7-eq-parity-basis}
+\end{equation}
+In particular, the $c$ cross row is still $(1,1)$, which is the
+primitive BF character whose kernel appears in
+\eqref{VIIIr13-7-eq-H}. The parity repair can therefore be stated
+adjacent to this classical calculation without changing its toric
+answer. The mixed half-integers in $K'$ are meaningful only together
+with the declared fermion regulator, and there is no inference here
+about a bare bosonic theory with that matrix alone.
+Here $K$ is symmetric in
+$S_{\rm CS}=\sum_{a,b}K_{ab}A_a\,dA_b/(4\pi)$; off-diagonal entries
+already represent both ordered terms. The half-integral bare matrix is
+part of the combined regulated fermion/CS system, not an independent
+bosonic CS theory. Since $\Lambda\mathbf1=0$, the common-$\sigma$
+moment line and primitive diagonal BF row remain those of
+\eqref{VIIIr13-7-eq-H}. This choice preserves the classical branch
+calculated here. It is one allowed completion of the parity obstruction,
+not a string-theoretic selection of a unique quantum model. Other flux
+sectors, line operators and dynamics need separate analysis. At equal
+rank $N$ the analogous correction couples $\operatorname{Tr}A_a$ to
+$d\operatorname{Tr}A_b$ and is not a shift of the nonabelian single-trace
+CS levels.
+
+\section{Edge flows lift the Kasteleyn polynomial}
+\label{VIIIr13-7-sec-flow}
+
+How can the integer level vector become the vertical coordinate of each
+matching? Use the head-positive $d$ of \eqref{VIIIr13-7-eq-incidence}
+and solve $dn=k$ with one integer $n_I$ for each of the nine edges.
+For a connected quiver, the integer incidence image is the sum-zero
+lattice, so the solution exists when $\sum k_a=0$. Here the three
+distinct incidence columns, one per arrow family, are
+\begin{equation}
+ d_U=(-1,1,0)^T,\quad d_V=(0,-1,1)^T,\quad
+ d_W=(1,0,-1)^T.
+ \label{VIIIr13-7-eq-dcols}
+\end{equation}
+Choose $n_{U_1}=-1$, $n_{V_1}=-2$, and all seven other edge weights
+zero. The full nine-edge incidence calculation is then
+\begin{equation}
+ d_{\rm full}n=(-1)d_U+(-2)d_V=(1,1,-2)^T=k.
+ \label{VIIIr13-7-eq-edge-flow}
+\end{equation}
+The vector $(-1,-2,0)$ records the \emph{total} flow in the $U,V,W$
+families. Assigning these numbers to every edge of a family would give
+$3k$, an actual change of the level vector.
+There are many solutions of $dn=k$. A change of edge flow by an
+integer circulation $m$ with $dm=0$ modifies matching heights. To
+compare two pictures as the same integral toric presentation one
+must show the induced change is an integral affine transformation
+of the declared character lattice. The equality $d(n+m)=k$ alone
+does not prove that every coordinate renormalization is allowed.
+In particular, division by a common visual height spacing can
+remove torsion. The fixed nine-edge choice makes the test concrete.
+
+Let $(u_I,v_I)$ be the oriented crossings of edge $I$ with the chosen
+fundamental cycles of $T^2$. In a bipartite matrix, weight that edge by
+$X_I x^{u_I}y^{v_I}z^{n_I}$. Expanding the permanent enumerates the
+matchings and assigns
+\begin{equation}
+ h(p_\alpha)=\left(\sum_{I\in p_\alpha}u_I,
+ \sum_{I\in p_\alpha}v_I,\sum_{I\in p_\alpha}n_I\right).
+ \label{VIIIr13-7-eq-matching-height}
+\end{equation}
+The permanent is appropriate because it does not cancel matching terms.
+A signed determinant would need a separately verified Kasteleyn sign
+system. The $z$ coordinate is an integer sum over \emph{actual edges},
+and its allowed affine changes are integral in the compact quotient
+lattice.
+The six terms can be enumerated directly from the matrix below.
+Number its rows and columns from one to three. Each permutation
+selects one edge from each row and column,
+\begin{equation}
+ \begin{array}{c|c|c}
+ \text{columns selected}&\text{edge product}&\text{matching}\\\hline
+ (1,2,3)&U_1W_1V_1&p_1\\
+ (1,3,2)&U_1U_2U_3&q_1\\
+ (2,1,3)&V_2V_3V_1&q_2\\
+ (2,3,1)&V_2U_2W_2&p_2\\
+ (3,1,2)&W_3V_3U_3&p_3\\
+ (3,2,1)&W_3W_1W_2&q_3
+ \end{array}.
+ \label{VIIIr13-7-eq-perm-table}
+\end{equation}
+This is a direct matching count rather than an inference from the
+shape of the toric diagram. The $x,y$ factors of the six products
+come from torus crossings; the $z$ factor is the sum of edge flows.
+
+The source's three-by-three weighted matrix uses a different raw height
+prescription. With $a=-k_1+k_2$, $b=-k_1-2k_2$ and $c=2k_1+k_2$, it is
+\begin{equation}
+ K_{\rm src}=\begin{pmatrix}
+ U_1z^a&V_2xz^b&W_3y^{-1}z^c\\
+ V_3z^b&W_1z^c&U_2z^a\\
+ W_2yz^c&U_3z^a&V_1x^{-1}z^b
+ \end{pmatrix}.
+ \label{VIIIr13-7-eq-K}
+\end{equation}
+At $(k_1,k_2)=(1,1)$, its permanent has exactly six terms,
+\begin{equation}
+ \begin{split}
+ \operatorname{perm}K_{\rm src}={}&z^{-9}V_1V_2V_3
+ +U_1U_2U_3+z^9W_1W_2W_3\\
+ &+x^{-1}U_1V_1W_1+xyU_2V_2W_2
+ +y^{-1}U_3V_3W_3.
+ \end{split}
+ \label{VIIIr13-7-eq-permanent}
+\end{equation}
+The $V$, $U$, $W$ cubic terms are $q_2,q_1,q_3$. The other three are
+$p_1,p_2,p_3$ in that order. The source exponents are useful for
+finding support, but their raw difference-of-level weights do not
+themselves solve \eqref{VIIIr13-7-eq-edge-flow}. We use the physical
+compact lattice to fix the primitive scale.
+At $(1,1,-2)$ the source shorthand is $(a,b,c)=(0,-3,3)$, so the
+three pure-species products have raw heights $(0,-9,9)$. A plot
+that simply divides by nine happens to draw the desired shape
+for this example, but gives no reason that the division is legal
+in the compact character lattice. The next integral shear supplies
+the normalization, and the quotient matrix independently checks it.
+
+Retain the same $(x,y)$ crossings as \eqref{VIIIr13-7-eq-K}, but use
+the nine-edge flow of \eqref{VIIIr13-7-eq-edge-flow}. The six matching
+coordinates, still in the fixed $(p_1,p_2,p_3,q_1,q_2,q_3)$ order, are
+\begin{equation}
+ \begin{array}{c|rrrrrr}
+ &p_1&p_2&p_3&q_1&q_2&q_3\\\hline
+ x&-1&1&0&0&0&0\\
+ y&0&1&-1&0&0&0\\
+ z&-3&0&0&-1&-2&0
+ \end{array}.
+ \label{VIIIr13-7-eq-raw-heights}
+\end{equation}
+The affine shear $z_s=z-2x+y+1$ sets all three $p$ heights to zero
+and sends $(q_1,q_2,q_3)$ to $(0,-1,1)$. Its linear part has determinant
+one. Finally apply the fixed-label planar reflection
+\begin{equation}
+ (x',y',z')=(x-y,-y,z_s),
+ \qquad \det\frac{\partial(x',y',z')}{\partial(x,y,z)}=-1.
+ \label{VIIIr13-7-eq-reflection}
+\end{equation}
+This gives the integral ray matrix
+\begin{equation}
+ G_t=\begin{pmatrix}
+ 1&1&1&1&1&1\\
+ -1&0&1&0&0&0\\
+ 0&-1&1&0&0&0\\
+ 0&0&0&0&-1&1
+ \end{pmatrix},\qquad G_tQ_t^T=0.
+ \label{VIIIr13-7-eq-G}
+\end{equation}
+No $p_2/p_3$ exchange has occurred. The source's sheared raw heights
+are nine times the primitive $q$ heights for this example; multiplication
+by nine is a comparison between prescriptions, not a permitted
+unimodular rescaling. The gcd of the two-by-two minors of $Q_t$ is one,
+and the gcd of the maximal minors of $G_t$ is one. These integral checks
+fix both the quotient row lattice and the ray-span lattice. For a general
+tiling, compatibility of heights with the charge equations alone does not
+prove saturation; it must be checked for the example at hand.
+As a diagnostic, changing just $n_{V_1}$ from $-2$ to $-1$
+changes the incidence to
+\begin{equation}
+ (-1)d_U+(-1)d_V=(1,0,-1)^T.
+ \label{VIIIr13-7-eq-wrong-flow}
+\end{equation}
+This is another level vector, not a harmless height gauge choice.
+The flow equation and the primitive quotient test are separate
+checks; both are visible in \eqref{VIIIr13-7-eq-edge-flow} and
+\eqref{VIIIr13-7-eq-G}.
+
+\section{Reading and counting the toric fourfold}
+\label{VIIIr13-7-sec-count}
+
+The height-one slice of \eqref{VIIIr13-7-eq-G} has a base triangle
+formed by $p_1,p_2,p_3$. The two vertical tips are $q_2$ and $q_3$;
+$q_1$ is their midpoint. Thus there are five external vertices and
+six homogeneous matchings. Projection to the $z'=0$ plane recovers the
+parent $\mathbb C^3/\mathbb Z_3$ triangle, including a point whose
+multiplicity came from three different $q$ matchings before the lift.
+The fourfold cone is the one conventionally associated with
+$M^{1,1,1}$. The geometrical reading uses the full lattice in
+\eqref{VIIIr13-7-eq-G}, not a sketch of its convex hull alone.
+
+An explicit inverse makes this statement stronger than a rational
+kernel calculation. A connected invariant character has exponent
+vector
+\begin{equation}
+ v(j,a,b,c)=(j-a,j-b,j+a+b,j,j-c,j+c)
+ \in\mathbb Z^6,
+ \label{VIIIr13-7-eq-character}
+\end{equation}
+where $(j,a,b,c)$ are integers and all six entries are nonnegative.
+Indeed the two $Q_t$ charges of this vector vanish. Conversely an
+integer nonnegative vector $v=(p_1,p_2,p_3,q_1,q_2,q_3)$ with
+$Q_tv=0$ has the integral inverse
+\begin{equation}
+ j=q_1,\qquad a=j-p_1,\qquad b=j-p_2,\qquad c=q_3-j.
+ \label{VIIIr13-7-eq-inverse}
+\end{equation}
+The third $p$ and the remaining $q$ coordinates then follow from the
+charge equations. This proves integral saturation of the invariant
+character lattice for this model, and nonnegative exponents select its
+semigroup. It also explains why a matching coordinate by itself need
+not be a generator of the gauge-invariant ring.
+The inverse can be tested on the two monomials that distinguish the
+finite projection. The product $U_1V_1^2$ has matching exponents
+$(3,0,0,1,2,0)$, so $(j,a,b,c)=(1,-2,1,-1)$.
+The product $U_1V_1W_1$ has exponents $(3,0,0,1,1,1)$ and gives
+$(j,a,b,c)=(1,-2,1,0)$. Both lie in the connected invariant
+semigroup. Their distinct $c$ values are precisely what the
+finite component detects; a convex polytope without its ambient
+lattice cannot distinguish them.
+
+To count that ring, assign degree one to each $p_i$ and zero to each
+$q_A$. This is a formal fugacity convention. It does not assert that an
+elementary chiral field has scaling dimension one. A two-variable
+Molien projection of the charges in \eqref{VIIIr13-7-eq-Qt} is
+\begin{equation}
+ H(t)=\oint\frac{dz}{2\pi iz}\oint\frac{dw}{2\pi iw}
+ \frac{1}{(1-t/z)^3(1-zw^2)(1-z/w)^2}.
+ \label{VIIIr13-7-eq-Molien}
+\end{equation}
+One can evaluate it without contour technology. A nonnegative
+invariant has $q_1$ exponent $j$. The D charge forces the total
+$q_2,q_3$ exponent to be $2j$, and the F charge forces total $p$
+exponent $3j$,
+\begin{equation}
+ |p|=3j,\qquad |q_2,q_3|=2j,\qquad q_1=j,
+ \qquad j\in\mathbb Z_{\geq0}.
+ \label{VIIIr13-7-eq-degrees}
+\end{equation}
+There are $\binom{3j+2}{2}$ degree-$3j$ monomials in three $p$'s and
+$2j+1$ degree-$2j$ monomials in $(q_2,q_3)$. Thus
+\begin{equation}
+ H(t)=\sum_{j\geq0}\binom{3j+2}{2}(2j+1)t^{3j}
+ =\frac{1+26t^3+26t^6+t^9}{(1-t^3)^4}
+ =1+30t^3+140t^6+385t^9+\cdots.
+ \label{VIIIr13-7-eq-Hseries}
+\end{equation}
+Keeping $SU(3)$ and $SU(2)$ fugacities refines the same count to
+\begin{equation}
+ H(t;x,y,\xi)=\sum_{j\geq0}
+ \chi^{SU(3)}_{[3j,0]}(x,y)
+ \chi^{SU(2)}_{[2j]}(\xi)t^{3j}.
+ \label{VIIIr13-7-eq-refined}
+\end{equation}
+The first nonconstant sector is
+$\operatorname{Sym}^3\mathbf3\otimes\operatorname{Sym}^2\mathbf2$,
+with $10\cdot3=30$ components. Its monomials have the form
+$p_ip_jp_kq_1q_Aq_B$ for $A,B\in\{2,3\}$. In elementary fields,
+one example is $U_1V_1W_1$, while $U_1V_1^2$ is another connected
+invariant. The pole order four checks the complex dimension. A Reeb
+or superconformal dimension assignment requires further physical input;
+the formal exponent $3j$ alone does not provide it.
+For $j=2$, there are $\binom82=28$ degree-six monomials in the
+three $p$ variables and five monomials of degree four in the two
+tip variables. The first sectors can be displayed as
+\begin{equation}
+ \begin{array}{c|c|c|c}
+ j&|p|&|q_2,q_3|&\#\text{ invariants}\\\hline
+ 0&0&0&1\\1&3&2&10\cdot3=30\\2&6&4&28\cdot5=140
+ \end{array}.
+ \label{VIIIr13-7-eq-first-sectors}
+\end{equation}
+This count explains the first coefficients independently of a
+contour choice. It also clarifies the word \emph{generator}:
+the thirty degree-three invariants span the first nonconstant
+graded piece, whereas a printed finite cyclic representative
+need not generate the component group of the compact quotient.
+
+Now double the levels to $2(1,1,-2)$. The connected row $Q_D$ remains
+the same, but the full group \eqref{VIIIr13-7-eq-H} has two components.
+Choose $\theta_3=0$. The identity component is
+$(\theta_1,\theta_2)=(\alpha,-\alpha)$, whereas
+$\beta=(\pi,0,0)$ represents its nontrivial component. In general,
+for levels $r(1,1,-2)$ the primitive representative acts by
+\begin{equation}
+ (U,V,W)\mapsto(\omega U,V,\omega^{-1}W),
+ \qquad (q_1,q_2,q_3)\mapsto(\omega q_1,q_2,\omega^{-1}q_3),
+ \qquad \omega=e^{2\pi i/r}.
+ \label{VIIIr13-7-eq-finite}
+\end{equation}
+For the character \eqref{VIIIr13-7-eq-character}, this phase is
+$\omega^{-c}$. The full invariant sublattice therefore requires
+\begin{equation}
+ c\in r\mathbb Z.
+ \label{VIIIr13-7-eq-finite-lattice}
+\end{equation}
+At $r=2$, $c=-1,0,1$ for $j=1$, and only $c=0$ survives. Each
+allowed $q$ sector has ten $p$ monomials, so the degree-three
+coefficient becomes $10$ rather than $30$. Concretely,
+$U_1V_1^2$ is odd under \eqref{VIIIr13-7-eq-finite}, whereas
+$U_1V_1W_1$ is even. Counting allowed $c$ at every degree gives
+\begin{equation}
+ H_r(t)=\sum_{j\geq0}\binom{3j+2}{2}
+ \left(\sum_{c=-j}^{j}\frac1r\sum_{s=0}^{r-1}
+ e^{-2\pi isc/r}\right)t^{3j}.
+ \label{VIIIr13-7-eq-root-filter}
+\end{equation}
+The inner root-of-unity average is one exactly when $r$ divides
+$c$ and zero otherwise. This finite Molien projector is derived
+from the actual field action. For $r=2$ it yields
+\begin{equation}
+ H_{r=2}(t)=\sum_{j\geq0}\binom{3j+2}{2}
+ \begin{cases}j+1,&j\text{ even},\\j,&j\text{ odd}
+ \end{cases}t^{3j}
+ =1+10t^3+84t^6+165t^9+455t^{12}+\cdots.
+ \label{VIIIr13-7-eq-H2}
+\end{equation}
+Writing $s=t^3$, the same exact series is
+\begin{equation}
+ H_{r=2}(s)=
+ \frac{1+9s+71s^2+54s^3+71s^4+9s^5+s^6}
+ {(1-s)^4(1+s)^3}.
+ \label{VIIIr13-7-eq-H2-rational}
+\end{equation}
+Its leading pole has half the primitive leading coefficient, as
+a degree-two quotient requires. At $j=2$, the allowed values
+$c=-2,0,2$ leave three $q$ monomials and therefore $28\cdot3=84$
+states. This second sector checks the phase rule separately from
+the degree-three calculation.
+In the fixed ambient ray lattice the final row of \eqref{VIIIr13-7-eq-G}
+becomes $(0,0,0,0,-r,r)$. The index-$r$ ray span encodes precisely the
+finite invariant sublattice \eqref{VIIIr13-7-eq-finite-lattice}; dividing
+this height by $r$ would lose the finite action.
+\begin{figure}[tb]
+\centering\input{chapter-VIII.7/figures/lattice.tex}
+\caption{The two vertical matching tips in one fixed compact ambient
+lattice. Their primitive heights $\pm1$ become $\pm2$ when the levels
+double, while the planar triangle and the connected charge row stay
+the same. The doubled ray span has index two, corresponding to the
+finite $\mathbb Z_2$ projection that removes twenty of the thirty
+degree-three connected invariants. This side view projects the planar
+base triangle onto a line; $p_2$ is not separately displayed. Horizontal positions are schematic;
+the vertical lattice spacing is the content of the comparison.}
+\label{VIIIr13-7-fig-lattice}
+\end{figure}
+
+The printed finite-action representative in the source's equation
+(6.11) does not always generate this component group. At these doubled
+levels it acts with phase $\omega^{2c}$ on a connected invariant,
+which is trivial at $r=2$, and would incorrectly leave the coefficient
+at $30$. The primitive representative in \eqref{VIIIr13-7-eq-finite}
+is the one obtained from the compact relative basis. This is a
+specific source-formula limitation, not a change of the source's
+superpotential or its connected quotient.
+
+\section{Crystals and the boundary of the dictionary}
+\label{VIIIr13-7-sec-crystals}
+
+The preceding extra coordinate arose from a level-weighted edge flow
+on $T^2$. A three-torus crystal builds a fourfold by a different
+geometric route. In the M-theory crystal proposal, a T-dual M5
+configuration yields a periodic graph of atoms and bonds on $T^3$.
+A perfect matching chooses bonds in that graph. For two matchings,
+their oriented difference is a collection of closed cycles, hence a
+class in $H_1(T^3,\mathbb Z)$,
+\begin{equation}
+ \partial(m_\alpha-m_0)=0.
+ \label{VIIIr13-7-eq-crystal-boundary}
+\end{equation}
+At each atom a matching uses one incident bond. Subtracting two
+matchings therefore leaves balanced incoming and outgoing
+contributions there. The cancellation of this boundary is the
+local reason the difference carries a homology class,
+\begin{equation}
+ [m_\alpha-m_0]\in H_1(T^3,\mathbb Z)\simeq\mathbb Z^3.
+ \label{VIIIr13-7-eq-crystal-cycle}
+\end{equation}
+The three integers are intrinsic winding numbers on the crystal's
+physical three-torus. In the CS tiling, by contrast, only the first
+two come from torus crossings; the third was an edge flow constrained
+by $dn=k$. Sharing a toric diagram does not identify these local
+constructions.
+
+The $\mathbb C^4$ crystal provides a substantive test of
+\eqref{VIIIr13-7-eq-crystal-cycle}. Choose one matching $m_0$ as
+origin. The four perfect matchings of the elementary crystal can be
+placed, after an integral basis choice, at
+\begin{equation}
+ m_0\mapsto(0,0,0),\quad m_1\mapsto(1,0,0),\quad
+ m_2\mapsto(0,1,0),\quad m_3\mapsto(0,0,1).
+ \label{VIIIr13-7-eq-C4-tetra}
+\end{equation}
+Their differences generate $H_1(T^3,\mathbb Z)$, and the convex hull
+is a unit tetrahedron. Its cone is the toric $\mathbb C^4$ example.
+The integral test is the determinant of the three difference
+vectors from $m_0$,
+\begin{equation}
+ \det\begin{pmatrix}1&0&0\\0&1&0\\0&0&1\end{pmatrix}=1.
+ \label{VIIIr13-7-eq-crystal-det}
+\end{equation}
+Using $m_1$ as reference instead gives the ordered differences
+to $m_0,m_2,m_3$,
+\begin{equation}
+ \left((-1,0,0),(-1,1,0),(-1,0,1)\right),
+ \qquad \det=-1.
+ \label{VIIIr13-7-eq-crystal-shift}
+\end{equation}
+The sign records the order and orientation; the absolute determinant
+still equals one. A sketch of a tetrahedron without this integral
+test would not distinguish $\mathbb C^4$ from a finite quotient.
+Adjoining the height-one row gives the four ray columns
+\begin{equation}
+ G_{\mathbb C^4}=\begin{pmatrix}
+ 1&1&1&1\\0&1&0&0\\0&0&1&0\\0&0&0&1
+ \end{pmatrix},\qquad |\det G_{\mathbb C^4}|=1.
+ \label{VIIIr13-7-eq-C4-G}
+\end{equation}
+There is no nontrivial integral relation among these four rays.
+In the elementary affine coordinate ring, degree one for each
+of the four coordinates gives the standard count
+\begin{equation}
+ H_{\mathbb C^4}(t)=\frac{1}{(1-t)^4}
+ =\sum_{n\geq0}\binom{n+3}{3}t^n.
+ \label{VIIIr13-7-eq-C4-H}
+\end{equation}
+The calculation relates the crystal tetrahedron to the familiar
+four-coordinate cone, while the matching-difference cycles explain
+where its three planar lattice coordinates came from. It does not
+give an inverse map from an arbitrary toric diagram to an M5 graph.
+Changing the reference matching translates all positions and does
+not change the simplex. The physical picture of intersecting M5
+cycles motivates this construction; the matching-difference calculation
+is the precise toric statement used here. It does not derive the
+three-node CS quiver from that crystal.
+
+There is a third three-torus object in this book. A D1 probe of a
+Calabi--Yau fourfold can lead to a two-dimensional $(0,2)$ brane-brick
+model. Its $T^3$ tessellation has chiral and Fermi faces and encodes
+the corresponding interaction data. The following table and
+Figure~\ref{VIIIr13-7-fig-crystals} compare the physical input rather
+than only the common toric output.
+The two three-tori in this comparison have different jobs. The
+crystal's cycles measure matching-difference homology, while the
+brick's periodic directions organize two-dimensional chiral and
+Fermi interactions. For the CS dimer the input remains $T^2$ even
+though its output rays live in $\mathbb Z^3$. A third output coordinate
+should not be mistaken for a third cycle of the input graph.
+The D1 brane-brick construction is developed in Volume VII,
+Chapter~10, where its Fermi interactions have their own geometric
+dictionary.
+\begin{center}
+\small\begin{tabular}{lll}
+construction & probe/worldvolume & third toric coordinate\\\hline
+CS-weighted dimer on $T^2$ & M2, $3d\ \mathcal N=2$ candidate & integer edge flow $dn=k$\\
+M-theory crystal on $T^3$ & M5 geometric picture & matching difference in $H_1(T^3)$\\
+brane brick on $T^3$ & D1, $2d\ (0,2)$ & periodic brick geometry
+\end{tabular}
+\end{center}
+\begin{figure}[tb]
+\centering\input{chapter-VIII.7/figures/crystals.tex}
+\caption{Three constructions that can produce toric CY$_4$ information.
+Left, a CS-weighted $T^2$ dimer uses an assigned integer weight on each
+edge. Middle, an M-theory crystal on a physical $T^3$ has atoms and bonds;
+the difference between matchings winds around three cycles. Right, a D1
+brane brick is a $T^3$ tessellation with distinct chiral and Fermi faces
+(schematically blue and orange). The panels encode different probes and
+worldvolume dimensions, even when their toric outputs agree.}
+\label{VIIIr13-7-fig-crystals}
+\end{figure}
+
+The chapter's take-home message is that the CS level lifts perfect
+matchings only after an integer edge flow and a compact gauge lattice
+are fixed. In the nine-field example this produces a primitive
+$M^{1,1,1}$ diagram, an explicit invariant semigroup and a finite
+quotient whose first coefficient changes from $30$ to $10$ when the
+levels double. The crystal comparison shows an alternative route to
+fourfold toric geometry with different local data. There is no
+universal inverse algorithm here from a fourfold diagram to a unique
+tiling, crystal or infrared theory.
+
+\subsection*{Exercises}
+\begin{enumerate}
+\item \textbf{Nine-edge flow.} For the cyclic arrows and levels in
+\eqref{VIIIr13-7-eq-model}, set $n_{U_1}=-1$ and $n_{V_1}=-2$,
+with every other edge flow zero. Compute the three components of
+$d_{\rm full}n$ and the six matching heights in the fixed
+$(p_1,p_2,p_3,q_1,q_2,q_3)$ order. Then assign the same two
+numbers to all three $U$ and all three $V$ edges and state the
+resulting level vector.
+
+\item \textbf{Charges and rays.} Starting with \eqref{VIIIr13-7-eq-P},
+compute a primitive F charge, the displayed D charge and the
+$4\times6$ ray matrix. Submit the two integer matrix products
+$Q_FP^T$ and $G_tQ_t^T$, and the determinant of the planar reflection.
+Explain why an unrecorded exchange of $p_2$ and $p_3$ would spoil the
+fixed-label comparison.
+
+\item \textbf{The first two invariant sectors.} With the formal degree
+in \eqref{VIIIr13-7-eq-degrees}, compute the coefficients of $t^3$
+and $t^6$ for the primitive levels and for doubled levels. Submit
+the allowed values of $c$ at $j=1,2$ in the doubled theory and the
+finite phases of $U_1V_1^2$ and $U_1V_1W_1$.
+
+\item \textbf{Crystal differences.} Take the four $\mathbb C^4$
+crystal matching positions in \eqref{VIIIr13-7-eq-C4-tetra}.
+Compute the determinant of the three difference vectors from $m_0$,
+and repeat with $m_1$ as reference. Explain why the two descriptions
+give the same integral tetrahedron and why this does not fix a CS
+edge flow on $T^2$.
+\end{enumerate}
+
+\section*{Status and sources}
+\addcontentsline{toc}{section}{Status and sources}
+\markboth{Status and sources}{Status and sources}
+
+\noindent\textbf{Sources by section.} Source coordinates and scope qualifications follow.
+
+\medskip\noindent\textbf{\textcolor{RoyalBlue}{\S\ref{VIIIr13-7-sec-question}.}} A connected populated one-brane coherent branch is the source-supported starting point. No full quantum identification follows (\cite{Hanany:2008fj}, \S\S2--3).
+
+\medskip\noindent\textbf{\textcolor{RoyalBlue}{\S\ref{VIIIr13-7-sec-matchings}.}} C1 and The matching matrix and coherent F-term component are conditional [MATH] under the sourced tiling (\cite{Hanany:2008fj}, \S\S2--3 and 5.5).
+
+\medskip\noindent\textbf{\textcolor{RoyalBlue}{\S\ref{VIIIr13-7-sec-lattice}.}} C1 and The saturated compact lattice and finite action are conditional [MATH] under the stated full gauge group; parity completion is only an allowed [ANOM] choice (\cite{Hanany:2008cd}, \S2 and \S6; \cite{Benini:2011cma}, \S6).
+
+\medskip\noindent\textbf{\textcolor{RoyalBlue}{\S\ref{VIIIr13-7-sec-flow}.}} The primitive edge-flow heights are conditional [MATH] for the given nine-edge incidence matrix (\cite{Hanany:2008fj}, equation (5.48)).
+
+\medskip\noindent\textbf{\textcolor{RoyalBlue}{\S\ref{VIIIr13-7-sec-count}.}} Rays, Hilbert counts and the changed finite quotient are conditional [MATH] for the stated grading and levels (\cite{Hanany:2008fj}, equations (5.48)--(5.53)).
+
+\medskip\noindent\textbf{\textcolor{RoyalBlue}{\S\ref{VIIIr13-7-sec-crystals}.}} The distinct crystal and brick dictionaries are sourced comparisons at their separate scopes. (\cite{Lee:2007kv}, \S\S2.2, 3.3, 4.1; Volume VII, Chapter~10).
+
+
+The fourfold and series concern a connected, populated classical
+one-brane coherent branch and its compact quotient. The tiling and
+vacuum premises are sourced; the edge flow, matrices, finite action
+and counts are calculations under those premises. The spin parity
+completion is one allowed choice, with no string selection. This
+result does not establish a full quantum branch or exact IR duality.
+
+\medskip\noindent\textbf{Tilings, matchings and heights.}
+\textcite{Hanany:2008fj}, \S\S2--3 and 5.5, equations (5.45)--(5.53),
+PDF pages 5--10 and 30--32, supplies the nine-field quiver and weighted
+matching matrix. Its raw edge-level-difference exponent differs from
+the primitive flow \eqref{VIIIr13-7-eq-edge-flow}. General M2 duality
+is proposed there. The inconsistent individual-field R-charge sentence
+after (5.56) is not used in the formal series.
+
+\medskip\noindent\textbf{Compact quotient and finite action.}
+\textcite{Hanany:2008cd}, \S2 and \S6, PDF pages 4--6 and 14--15,
+supports the quotient and cyclic master space. Equation (6.11) fails
+to generate the $r=2$ finite component. Chapter~VIII.6 supplies the
+populated-orbit condition. The mixed parity contact-term framework
+is in \textcite{Benini:2011cma}, \S6, equations (6.1), (6.3)--(6.6),
+PDF pages 47--48; it does not select
+\eqref{VIIIr13-7-eq-completion} from M2 physics.
+
+\medskip\noindent\textbf{Crystal and brick comparison.}
+\textcite{Lee:2007kv}, \S\S2.2, 3.3 and 4.1 and Fig.~16, gives the
+M-theory crystal, matching-difference homology and the $\mathbb C^4$
+tetrahedron. Volume VII, Chapter~10 develops the D1 $(0,2)$ brick
+dictionary. The constructions do not identify the probe theories.
+
+\printbibliography[heading=subbibliography]

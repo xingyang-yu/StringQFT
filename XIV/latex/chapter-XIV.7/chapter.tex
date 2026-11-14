@@ -1,0 +1,696 @@
+\chapter{Genus-one fibrations and discrete gauge symmetry}
+\label{ch:XA7}
+
+\section{Higgsing the continuous gauge group}
+\label{sec:XA7-higgs}
+
+What survives when a field of charge two acquires an expectation value? A continuous gauge field can become massive while its gauge transformations still act nontrivially on some particles. In the preceding chapter, the two sections of a compact fourfold over $\mathbb P^3$ supplied an abelian gauge direction, and wrapped membranes supplied its charge lattice. We will follow the deformation that replaces those two sections by a divisor of degree two over the base. This will give us a geometry on which to ask separately whether there is still a rational section, what happens to the charged fibral curves, and under what assumptions there is a four-dimensional Higgs vacuum.
+
+Recall that a fibral curve lies over a point of the base. Its abelian charge in the ordinary wrapped-M2 description is the intersection with the Shioda divisor. The unit-charge component in our parent fixes a primitive character of the $U(1)$; we may not divide all charges by two just because the proposed Higgs field has charge two. Write $\theta$ for the gauge angle, $q_i$ for a charge, and $v_i$ for the vacuum value of a scalar $\phi_i$. The condition for a gauge transformation to fix the vacuum is
+\begin{equation}
+ \theta\in\mathbb R/2\pi\mathbb Z,\qquad
+ \phi_i\longmapsto e^{iq_i\theta}\phi_i,\qquad
+ q_i\theta\in 2\pi\mathbb Z\quad\text{for every }v_i\ne 0 .
+ \label{eq:XA7-action}
+\end{equation}
+A neutral expectation value imposes no condition. If at least one charged expectation value is nonzero, let $d$ be the greatest common divisor of the absolute values of the participating charges. Since there are integers $r_i$ with $\sum_i r_iq_i=d$, every angle fixing the vacuum obeys $d\theta\in2\pi\mathbb Z$. Conversely, each $q_i$ is a multiple of $d$. Thus the full stabilizer inside this gauge factor is
+\begin{equation}
+ \operatorname{Stab}(v)=
+ \left\{\theta=\frac{2\pi j}{d}\pmod{2\pi}:0\le j<d\right\}
+ \simeq\mathbb Z_d .
+ \label{eq:XA7-stab}
+\end{equation}
+For charge two, the allowed angles are $0$ and $\pi$. A field of odd charge changes sign at $\pi$. Even though the Lie algebra of the stabilizer is zero, this sign distinguishes states and constrains amplitudes. Figure~\ref{fig:XA7-angle} shows why knowing the angle period is part of the calculation.
+
+\begin{figure}[htbp]
+ \centering\input{chapter-XIV.7/figures/angles.tex}
+ \caption{The charge-two character sends both $\theta=0$ and $\theta=\pi$ to the unit phase. With an additional charge-three expectation value, the same $\pi$ rotation gives phase $-1$ and fails to fix the vacuum.}
+ \label{fig:XA7-angle}
+\end{figure}
+
+For example, with both a charge-two and a charge-three expectation value, subtracting $2\theta$ from $3\theta$ shows that $\theta$ itself must be a multiple of $2\pi$. For charges four and six, the difference is instead $2\theta$ and the sign group survives. A lone charge-one value leaves only the identity. A lone charge-three value would give $\mathbb Z_3$ in ordinary field theory; this does not change the number of sheets in the quartic we are about to construct.
+
+The stabilizer calculation presupposes a vacuum. To see what it takes even in a toy theory, use two chiral multiplets with charges $+2,-2$, canonical kinetic terms, zero Fayet--Iliopoulos parameter and zero superpotential. Denote their scalar components by $\phi_+,\phi_-$. The moment map $\mu$ and its contribution to the potential are
+\begin{equation}
+ \mu=2|\phi_+|^2-2|\phi_-|^2,\qquad
+ V_D=\frac{g_{\rm YM}^2}{2}\mu^2,\qquad
+ V_F=\sum_i|\partial_i W|^2=0 .
+ \label{eq:XA7-flat}
+\end{equation}
+Here $g_{\rm YM}$ is the gauge coupling. Choosing $\phi_+=\phi_-=v$ with $|v|>0$ solves both sets of flatness equations. A single positively charged field could not do this at zero FI parameter. With $D_\nu\phi_i=(\partial_\nu-i g_{\rm YM}q_i A_\nu)\phi_i$ and the canonical vector mass term normalized with a factor of $1/2$, the kinetic terms give
+\begin{equation}
+ m_A^2=2g_{\rm YM}^2\sum_i q_i^2|v_i|^2
+      =16g_{\rm YM}^2|v|^2 .
+ \label{eq:XA7-photon}
+\end{equation}
+The opposite charges cancel in $\mu$ and add in the vector mass. This realizes the sign stabilizer without a massless photon from the original factor. In polar coordinates $\phi_\pm=r_\pm e^{i\gamma_\pm}$ the equal radii solve the moment map, while the angle shifts are $(\gamma_+,\gamma_-)\mapsto(\gamma_++2\theta,\gamma_--2\theta)$. The sum of the phases is gauge invariant, as is the product
+\begin{equation}
+ \phi_+\phi_-=|v|^2 e^{i(\gamma_++\gamma_-)} .
+ \label{eq:XA7-invariant-vev}
+\end{equation}
+The phase difference moves along the gauge orbit. Its continuous motion is absorbed by the vector; the rotation by $\pi$ leaves both phases fixed modulo $2\pi$. A spectator of charge one still feels that rotation. This is why identifying the gauge invariant coordinate along the flat branch does not account for the full action on excitations.
+
+For a monomial built from fields and conjugates, its charge is the sum of the charges of the factors, with a sign reversal for every conjugate. In the sign subgroup a monomial of total charge $Q$ transforms by $(-1)^Q$. In a variant of the toy theory with a charge-one chiral field $X_1$, an allowed coupling and its effect at $X_1=0$, $\phi_-=v$, are
+\begin{equation}
+ W=\lambda\phi_- X_1^2,\qquad
+ (-2)+1+1=0,\qquad W_{\rm quad}=\lambda v X_1^2 .
+ \label{eq:XA7-bilinear}
+\end{equation}
+At the stated vacuum the derivatives with respect to $X_1$ and $\phi_-$ still vanish. The bilinear is permitted because it is even and follows here from an explicit invariant cubic. An allowed bilinear in a compactification need not have a nonzero coefficient. Odd total charge, in contrast, cannot be canceled by inserting fields whose charges all belong to $2\mathbb Z$.
+
+This is the field theory pattern we will compare with the geometry. The two available signs in a fiber equation do not by themselves establish a vacuum or even exclude a rational point. To see what the compact construction does establish, we first need the equation in which the two old sections can join.
+
+\section{The deformed genus-one equation}
+\label{sec:XA7-cover}
+
+How do the old section images become two sheets of one divisor? Let $B=\mathbb P^3_{\mathbb C}$ with hyperplane class $H$ and homogeneous coordinates $X_0,\ldots,X_3$. Use $(u,v,w,s)$ for the parent fiber coordinates and $U,S$ for the divisor classes of $u,s$. The two toric actions and the base twists are encoded by the classes
+\begin{equation}
+ ([u],[v],[w],[s])=(U,U+S+H,2U+S+5H,S).
+ \label{eq:XA7-parent-classes}
+\end{equation}
+For example the coefficients of $U,S$ in these four entries are the two weight rows $(1,1,2,0)$ and $(0,1,1,1)$. The forbidden simultaneous vanishings are $u=w=0$ and $v=s=0$. Write $\mathcal O_B(k)$ for the bundle of class $kH$. The coefficients $(b_0,b_1,b_2)$ have degrees $(5,4,3)$ and $(c_0,c_1,c_2,c_3)$ have degrees $(10,9,8,7)$. With these twists the parent polynomial is
+\begin{align}
+ P_1={}&sw^2+(b_0s^2u^2+b_1suv+b_2v^2)w\notag\\
+       &+c_0s^3u^4+c_1s^2u^3v+c_2su^2v^2+c_3uv^3 .
+ \label{eq:XA7-parent}
+\end{align}
+For instance $b_1suvw$ has class $4U+3S+10H$, the same as $sw^2$ and $c_3uv^3$. Homogeneity fixes the bundle information needed for the deformation.
+
+Consider the map $(u',v',w')=(su,v,sw)$. Its target has fiber weights $(1,1,2)$ for the single remaining fiber scaling; the coordinate classes are $U',U'+H,2U'+5H$, where on the parent the pullback ambient class is $U'=U+S$. This equality does not identify the divisor $u'=0$ on the deformed space with either individual parent section. On $s\ne0$ substitute $u=u'/s$, $v=v'$, $w=w'/s$ into $sP_1$. The inverse powers of $s$ cancel, yielding
+\begin{align}
+ P_{\rm b}={}&w'^2+(b_0u'^2+b_1u'v'+b_2v'^2)w'\notag\\
+    &+c_0u'^4+c_1u'^3v'+c_2u'^2v'^2+c_3u'v'^3,\qquad
+ P_{\rm b}(su,v,sw)=sP_1(u,v,w,s).
+ \label{eq:XA7-blow}
+\end{align}
+The last identity is polynomial and holds also at $s=0$. Over a base point at which $b_2\ne0$, the section $U$ has $u=0$ and $w\ne0$. Its equation then requires $sw=-b_2v^2$, and $v=0$ would force $s=0$, which is forbidden there. The section $S$ has $s=0$, so $v\ne0$ and $su=sw=0$. Normalizing by $v$ gives the ordered images
+\begin{equation}
+ U\longmapsto[0:1:-b_2],\qquad
+ S\longmapsto[0:1:0].
+ \label{eq:XA7-images}
+\end{equation}
+These are the two roots of $w'(w'+b_2v'^2)=0$ along $u'=0$. Their order will matter when we read signed charges on the two components of another fiber.
+
+The class of $P_{\rm b}$ is $4U'+10H$. The absent monomial $v'^4$ has class $4U'+4H$, so its coefficient $c_4$ has degree six. Define the quadratic $B_2$ and quartic $C_4$ by
+\begin{align}
+ B_2&=b_0u'^2+b_1u'v'+b_2v'^2,\\
+ C_4&=c_0u'^4+c_1u'^3v'+c_2u'^2v'^2+c_3u'v'^3+c_4v'^4 .
+ \label{eq:XA7-bc}
+\end{align}
+Adding $c_4v'^4$ gives $P_2=w'^2+B_2w'+C_4=0$. The change of coordinate $z=2w'+B_2$ gives
+\begin{equation}
+ 4P_2=z^2-F,\qquad F=B_2^2-4C_4,\qquad
+ F=\sum_{i=0}^{4}a_i u'^{4-i}v'^i .
+ \label{eq:XA7-complete}
+\end{equation}
+Both $z$ and $w'$ have class $2U'+5H$. Counting powers of $H$ in each monomial gives $\deg a_i=10-i$. In that order the coefficients are
+\begin{equation}
+ (a_i)_{i=0}^{4}
+ =(b_0^2,\,2b_0b_1,\,b_1^2+2b_0b_2,\,2b_1b_2,\,b_2^2)
+    -4(c_0,c_1,c_2,c_3,c_4).
+ \label{eq:XA7-degrees}
+\end{equation}
+At fixed $b_i$, prescribing the five $a_i$ independently prescribes five allowed $c_i$. This is the full family of quartics with these twists. Varying only $c_4$ at a fixed parent instead moves just $a_4$.
+
+\begin{figure}[htbp]
+ \centering\input{chapter-XIV.7/figures/cover.tex}
+ \caption{The weighted blowdown followed by the quartic deformation. The upper row gives the coordinate map and the equation change; the arrow from $X$ to $Y$ forgets $z$. The degree-two map is to the ruled space $Y$, not to the threefold base $B$.}
+ \label{fig:XA7-cover}
+\end{figure}
+
+To make the geometry of Figure~\ref{fig:XA7-cover} global, let $p:Y=\mathbb P_B(\mathcal O_B\oplus\mathcal O_B(H))\to B$ parametrize one-dimensional quotients, and write $\zeta=c_1(\mathcal O_Y(1))$. Evaluating the two summands in the quotient gives $v'$ of class $\zeta$ and $u'$ of class $\zeta-H$. Thus $U'=\zeta-H$. The two coordinate divisors do not intersect, and the tautological quotient has degree one on each projective line. In particular,
+\begin{equation}
+ U'(U'+H)=0,\qquad L=2U'+5H=2\zeta+3H,\qquad F\in H^0(Y,\mathcal O_Y(2L)).
+ \label{eq:XA7-L}
+\end{equation}
+Here and below classes from $B$ are pulled back where used. The rank-two bundle defining $Y$ is generated by its sections: one for the trivial summand and four for $\mathcal O_B(H)$. Evaluating them embeds $Y$ into $B\times\mathbb P^4$ over $B$, with $\mathcal O_Y(\zeta)$ the second hyperplane class. Hence $L$ is ample, as the restriction of $\mathcal O(3,2)$. The class $U'$ itself is not ample: on the section of $Y$ associated to the trivial quotient, $\zeta=0$ and $U'=-H$.
+
+The weighted vertex $u'=v'=0$ does not lie on $P_2=0$ because there $w'^2$ is nonzero. Off that vertex the weighted ambient is the total space of $\mathcal O_Y(L)$: on each of the charts $u'\ne0$ or $v'\ne0$, divide the weight-two coordinate by the square of the chart coordinate and use its base twist. For example in a common base trivialization,
+\begin{equation}
+ z_v=z/v'^2,\qquad z_u=z/u'^2,\qquad
+ z_u=(v'/u')^2z_v .
+ \label{eq:XA7-gluing}
+\end{equation}
+The additional base twists of $z_v$ and $z_u$ are $3H$ and $5H$ respectively, consistent with the twist of the ratio on the overlap. The completion of the square in \eqref{eq:XA7-complete} respects this same transition since $B_2$ has the class of $z$. Thus the compact hypersurface $X$ can be described by the double-cover algebra over $Y$:
+\begin{equation}
+ \pi:X=\operatorname{Spec}_Y(\mathcal O_Y\oplus\mathcal O_Y(-L))
+ \longrightarrow Y,\qquad z^2=F .
+ \label{eq:XA7-algebra}
+\end{equation}
+Locally this is a free rank-two algebra with basis $1,z$; multiplication of two elements from the second summand uses $F$. The map is finite flat, hence projective, and $p\pi$ is flat. Write $D=(F=0)\subset Y$ for the branch divisor. At $F\ne0$, the derivative in the $z$ direction is $2z\ne0$. At $z=0$, the derivative of $z^2-F$ is $-dF$. Therefore smooth $D$ gives smooth $X$. A smooth divisor in the nontrivial ample class $2L$ is nonempty and reduced. Along one of its components the section $F$ has odd order, in any rational trivialization up to a square. It follows that the generic double cover is a field extension and $X$ is integral.
+
+The quotient bundle formula gives $K_Y=-2\zeta+p^*(K_B+H)=-L$. The canonical bundle of the total space of $\mathcal O_Y(L)$ is the pullback of $K_Y-L$. The hypersurface has class $2L$ in this total space, so adjunction gives
+\begin{equation}
+ K_X=\pi^*(K_Y-L+2L)=0,\qquad
+ \pi_*\mathcal O_X=\mathcal O_Y\oplus K_Y.
+ \label{eq:XA7-canonical}
+\end{equation}
+The projective line fibers of $p$ give $p_*\mathcal O_Y=\mathcal O_B$ and no higher direct images. Thus $H^i(Y,\mathcal O_Y)=0$ for $i>0$, and Serre duality in dimension four gives $H^i(X,\mathcal O_X)=0$ for $0<i<4$. In characteristic zero the dominant map from smooth $X$ to $B$ has smooth generic fiber. On that fiber a smooth degree-two cover of $\mathbb P^1$ has four simple branch points, so $2g-2=2(-2)+4=0$. Smoothness of the total space concerns all its directions; a special fiber can still be singular.
+
+It remains to produce a smooth branch member of this actual compact linear system. Consider the diagonal quartic
+\begin{align}
+ F&=A u'^4+E v'^4,\qquad (p_0,p_1,p_2,p_3)=(1,4,16,64),\notag\\
+ A&=\sum_{i=0}^{3}X_i^{10},\qquad E=\sum_{i=0}^{3}p_i X_i^6 .
+ \label{eq:XA7-diagonal}
+\end{align}
+For example set $b_i=0$, $c_0=-A/4$, $c_4=-E/4$ and the other $c_i=0$. The gradients of $A$ and $E$ are nonzero at their respective projective zeros. Suppose they were proportional at a common zero. Computing the gradients in the affine cone, at each active coordinate $X_i\ne0$ proportionality requires $X_i^4=\kappa p_i$ with one common $\kappa\ne0$. Fixing a square root of $\kappa$ gives
+\begin{equation}
+ X_i^2=\pm\sqrt{\kappa}\sqrt{p_i},\qquad
+ E=\kappa^{3/2}\sum_{i\ {\rm active}}\pm p_i^{5/2}.
+ \label{eq:XA7-signsum}
+\end{equation}
+The magnitudes are $1,32,1024,32768$. The largest active one exceeds the sum of all the smaller ones, so $E=0$ is impossible. This proves transversality at every common zero, including points where some coordinates vanish.
+
+At $v'=0$, the branch equation is $A=0$ and a base derivative of $A$ makes the divisor smooth; the same argument uses $E$ at $u'=0$. In the interior, take the fiber chart $v'=1$ and write $\tau=u'/v'$ in a local base frame. Vanishing of the fiber derivative requires $4A\tau^3=0$, so on $D$ with $\tau\ne0$ it forces $A=E=0$. There the base derivative is $\tau^4 dA+dE$, which cannot vanish by transversality. This establishes smoothness everywhere, rather than testing a finite list of fibers.
+
+The choice of weights matters. If all $p_i=1$, then at $[1:i:0:0]$ both polynomials vanish. In the chart $X_0=1$, the only nonzero derivatives are in the $X_1$ direction, where $dA=10i\,dX_1$ and $dE=6i\,dX_1$. A ratio $\tau$ with $\tau^4=-3/5$ makes the branch derivative vanish. Thus an allowed change of coefficients gives an actual singular branch divisor. The singular incidence is closed in the product of the projective variety $Y$ with the parameter space of sections, and its projection to parameters is closed by properness. The first diagonal member proves the complementary open is nonempty. Its fiber at $[1:0:0:0]$ is already smooth, since $u'^4+v'^4$ has distinct roots. The diagonal example tests the child geometry; it is not the resolved charged parent. In the irreducible full coefficient space this child open meets the nonempty open of smooth resolved parents, which imposes conditions on the coefficients other than $c_4$. This does not give a genericity assertion about the $c_4$-only line through an arbitrary special parent.
+
+The double cover gives a specific degree-two divisor by pulling back $u'=0$. We next ask whether the two points of this divisor, or any other points of the generic fiber, can be chosen over the base field.
+
+\section{The bisection and its Jacobian}
+\label{sec:XA7-bisection}
+
+Which calculation can rule out every rational section? The point of the base relevant to this question is its generic point, with field $K=\mathbb C(B)$. A rational section of $p\pi$ gives a $K$-rational point of the generic curve $X_K$, and a $K$-point gives a section over some open set of $B$. First examine the displayed divisor $\mathcal B=\pi^{-1}(u'=0)$. On this chart $v'\ne0$, write $W=w'/v'^2$ in a base trivialization. The restriction of $P_2$ is
+\begin{equation}
+ W^2+b_2W+c_4=0,\qquad
+ \delta_2=b_2^2-4c_4=a_4\in H^0(B,\mathcal O_B(6)).
+ \label{eq:XA7-delta2}
+\end{equation}
+For $\delta_2\ne0$ over $K$, its two roots are $(-b_2\pm\sqrt{\delta_2})/2$. The change of base frame multiplies the representative of $\delta_2$ by a square, so its square class in $K^\times$ is well defined. A nonsquare exchanges the two roots under the nonidentity automorphism of $K(\sqrt{\delta_2})/K$. This detects the two points of $\mathcal B$ only.
+
+Even as a local test on a fiber, $\delta_2=0$ tests one branch position rather than all branch collisions. For example,
+\begin{equation}
+ F_1=u'v'(u'-v')(u'+v'),\qquad
+ F_2=(u'^2+v'^2)^2 .
+ \label{eq:XA7-independent-discs}
+\end{equation}
+For $F_1$ the point $u'=0$ is a simple branch point, so the two intersections with $\mathcal B$ coalesce but the fiber is smooth. Its other branch points are $v'=0$ and $u'/v'=\pm1$. For $F_2$ the two intersections with $\mathcal B$ are distinct, yet the cover factors into two graphs meeting at the zeros of $u'^2+v'^2$. Both are tests on specialized fiber coefficients, not assertions of total-space smoothness. The distinction can be seen directly from the gradient on the curve. For a fiber coordinate $\tau$ and local equation $z_v^2-F(\tau,1)=0$, the fiber gradient vanishes exactly when
+\begin{equation}
+ z_v=0,\qquad F(\tau,1)=0,\qquad \partial_\tau F(\tau,1)=0,
+ \label{eq:XA7-fiber-gradient}
+\end{equation}
+with the other chart giving the same test at infinity. At a simple root, $\tau$ varies quadratically with $z_v$ after moving the root to zero. In contrast, at a double root with nonvanishing quadratic coefficient the two local slopes in $(\tau,z_v)$ are distinct. Figure~\ref{fig:XA7-branches} shows the difference on a real slice of the two local normal forms. To detect a collision anywhere on the projective line we need the binary quartic discriminant. To construct the Jacobian we need two invariants of the quartic.
+
+\begin{figure}[htbp]
+ \centering\input{chapter-XIV.7/figures/branches.tex}
+ \caption{Local fiber equations at zeros of the branch quartic, after absorbing a local unit. A simple root gives one smooth curve tangent to the line $\tau=0$. A double root gives two crossing branches. The drawn real slices illustrate the complex tangent directions.}
+ \label{fig:XA7-branches}
+\end{figure}
+
+Write $(u',v')=(u_b,v_b)$ temporarily in a base frame, and write
+\begin{equation}
+ F=a u_b^4+b u_b^3v_b+c u_b^2v_b^2+d u_bv_b^3+e v_b^4.
+ \label{eq:XA7-binary}
+\end{equation}
+The letters $(a,b,c,d,e)$ denote $(a_0,\ldots,a_4)$ in order. The alternating form on the two fiber coordinates identifies the coordinate vector with $(\partial_{v_b},-\partial_{u_b})$ in a determinant-one frame. For a quartic $G$ with coefficients $(g_0,\ldots,g_4)$ in the same order, applying the resulting differential operator gives the constant
+\begin{equation}
+ \mathcal T_F(G)=F(\partial_{v_b},-\partial_{u_b})G
+        =24(ag_4+eg_0)-6(bg_3+dg_1)+4cg_2 .
+ \label{eq:XA7-contraction}
+\end{equation}
+Each term differentiates just one monomial to a nonzero constant. In particular $I=\mathcal T_F(F)/4=12ae-3bd+c^2$. For a cubic invariant, take $G$ to be a quadratic expression in the coefficients of $F$ which is again a binary quartic in the variables. The determinant of the $2\times2$ Hessian does this. With $G=\det\operatorname{Hess}(F)/3$ its five entries are
+\begin{equation}
+ \begin{aligned}
+ g_0&=8ac-3b^2,& g_1&=24ad-4bc,\\
+ g_2&=48ae+6bd-4c^2,&g_3&=24be-4cd,\qquad
+ g_4=8ce-3d^2 .
+ \end{aligned}
+ \label{eq:XA7-hessian}
+\end{equation}
+For example, the $u_b^4$ term in the Hessian determinant is $(12a)(2c)-(3b)^2$. Substitution into \eqref{eq:XA7-contraction} gives
+\begin{equation}
+ J=\frac{\mathcal T_F(G)}{8}=72ace+9bcd-27ad^2-27b^2e-2c^3.
+ \label{eq:XA7-J}
+\end{equation}
+Under $v_b\mapsto v_b+\lambda u_b$ the coordinate vector and its alternating dual transform together, and the Hessian changes by conjugation with the shear and its transpose. The determinant of the shear is one, so $I,J$ are unchanged. Under chart swap the contraction acquires four alternating signs and the Hessian determinant a square of a sign, so both are again unchanged. Equivalently, reversing the order of the five coefficients leaves the displayed formulas unchanged. These are coordinate checks in a base frame; the global line bundles will be read off from the coefficient degrees, without treating all five coefficients as sections of the same bundle.
+
+The invariant theorem for a smooth genus-one double cover over a field of characteristic zero identifies its Jacobian over that field, using the differential of the cover. With the normalization of \eqref{eq:XA7-binary}, its invariants are $c_4^{\rm inv}=16I$ and $c_6^{\rm inv}=32J$, where $c_4^{\rm inv}$ is unrelated to the coefficient $c_4$ of the deformation. In the theorem's cubic $y_F^2=x_F^3-27c_4^{\rm inv}x_F-54c_6^{\rm inv}$ set $x_F=6^2x$, $y_F=6^3y$ to get
+\begin{equation}
+ J_K:\quad y^2=x^3+fx+g,\qquad f=-I/3,\qquad g=-J/27.
+ \label{eq:XA7-jac}
+\end{equation}
+Here $J_K=\operatorname{Pic}^0(X_K)$ is the elliptic curve; $J$ without a subscript in the formula for $g$ is the cubic polynomial invariant. A check on the scale and sign is the split quartic $F=u_bv_b(u_b-v_b)(u_b-\lambda v_b)$, for $\lambda\ne0,1$. In $v_b=1$ it is already the Legendre cubic $\tau^3-(1+\lambda)\tau^2+\lambda\tau$ in $\tau=u_b/v_b$. With its point at infinity as origin, setting $\tau=x+(1+\lambda)/3$ gives the short coefficients
+\begin{equation}
+ f=\lambda-\frac{(1+\lambda)^2}{3},\qquad
+ g=\frac{\lambda(1+\lambda)}{3}-\frac{2(1+\lambda)^3}{27}.
+ \label{eq:XA7-legendre}
+\end{equation}
+The quartic coefficients $(0,1,-(1+\lambda),\lambda,0)$ give these same values in \eqref{eq:XA7-jac}. A check of $j$ alone would leave a possible twist over $K$. The invariant theorem fixes the actual $K$-Jacobian.
+
+The binary discriminant can be calculated by elimination in a chart with $a\ne0$. Divide $F(\tau,1)$ by $a$, and translate $\tau=t-b/(4a)$. Write the depressed monic quartic as $Q(t)=t^4+\alpha t^2+\beta t+\gamma$. A repeated root is a common root of $Q$ and $Q'$. The resultant is the determinant of multiplication by $Q'$ in $K[t]/(Q)$: over a splitting field with simple roots its eigenvalues are $Q'$ evaluated at those roots, and the equality extends as a polynomial identity. Reducing $Q',tQ',t^2Q',t^3Q'$ with $t^4=-\alpha t^2-\beta t-\gamma$ gives
+\begin{equation}
+ \det
+ \begin{pmatrix}
+ \beta&-4\gamma&0&2\alpha\gamma\\
+ 2\alpha&-3\beta&-4\gamma&2\alpha\beta\\
+ 0&-2\alpha&-3\beta&2\alpha^2-4\gamma\\
+ 4&0&-2\alpha&-3\beta
+ \end{pmatrix}
+ =\frac{4(12\gamma+\alpha^2)^3-
+       (72\alpha\gamma-27\beta^2-2\alpha^3)^2}{27}.
+ \label{eq:XA7-res}
+\end{equation}
+The right hand side follows by determinant expansion; for example its two terms independent of $\beta$ combine to $16\gamma(\alpha^2-4\gamma)^2$. The two parenthesized factors are $I/a^2$ and $J/a^3$ for the monic translated quartic, by shear invariance and homogeneity. A degree-four discriminant is multiplied by $a^6$ when the polynomial is multiplied by $a$. The identity extends to $a=0$ as an identity of binary forms and continues to test root collisions at infinity. With the Weierstrass convention used in this volume,
+\begin{align}
+ \operatorname{disc}_{\rm bin}(F)&=\frac{4I^3-J^2}{27},\notag\\
+ \Delta_{\rm book}&=4f^3+27g^2=-\operatorname{disc}_{\rm bin}(F),
+ \qquad \Delta_{\rm ell}=-16\Delta_{\rm book}.
+ \label{eq:XA7-disc}
+\end{align}
+The last quantity is the usual discriminant of the Weierstrass equation. The distinction includes a sign and a factor even though the three quantities detect the same binary root collisions.
+
+The degrees of $(a,b,c,d,e)$ are $(10,9,8,7,6)$. In $I$ each monomial has degree $16$; in $J$ the terms $ace,bcd,ad^2,b^2e,c^3$ each have degree $24$. Thus $(f,g,\Delta_{\rm book})$ have degrees $(16,24,48)$, the fourth, sixth and twelfth powers of the anticanonical degree of the base. This recovers the expected Weierstrass bundles from the nontrivially twisted quartic. Compare the two smooth fiber quartics $u_b^4+v_b^4$ and $u_b^4+u_b^2v_b^2+v_b^4$. Both have $\delta_2=1$, but the invariants are $(I,J)=(12,0)$ and $(13,70)$. Consequently $\operatorname{disc}_{\rm bin}$ is $256$ and $144$, respectively, and the corresponding $j=1728\cdot4f^3/\Delta_{\rm book}$ values are different. The displayed pair of points is not enough information even to determine the complex elliptic modulus.
+
+We can now ask if $X_K$ itself has an origin. The Jacobian always has its own point at infinity; identifying $X_K$ with $J_K$ over $K$ needs a point on $X_K$. To rule out every such point, we will show that every divisor on $X_K$ has even degree. This requires a statement about line bundles on the compact fourfold, not just about the roots of one restriction.
+
+Let $R=(z=0)\subset X$ denote the ramification divisor and let $D=(F=0)\subset Y$ be smooth as in Section~\ref{sec:XA7-cover}. The restriction $\pi_R:R\to D$ is an isomorphism: quotienting the local algebra by $z$ also imposes $F=0$. The divisor classes of $D$ and $R$ are $2L$ and $\pi^*L$. Both are ample, the latter by finite pullback. We apply the integral Grothendieck--Lefschetz restriction result separately to $(Y,D)$ and $(X,R)$. In the form we use, let $T$ be a projective ambient variety and $A$ an ample effective Cartier divisor. The required depth and parafactoriality conditions are on the local rings of $T$, and the required cohomology vanishing is
+\begin{equation}
+ H^1(A,\mathcal O_A(-nA))=H^2(A,\mathcal O_A(-nA))=0
+ \qquad (n>0).
+ \label{eq:XA7-lef-van}
+\end{equation}
+Together these give the isomorphism $\operatorname{Pic}(T)\to\operatorname{Pic}(A)$. Here for both pairs the ambient closed-point local rings are regular of depth four. Off the divisor these regular local rings of dimension four are parafactorial, as required by the restriction result. Each divisor is a smooth projective threefold; for $i=1,2$,
+\begin{equation}
+ H^i(A,\mathcal O_A(-nA))^\vee
+    =H^{3-i}(A,K_A\otimes\mathcal O_A(nA))=0 .
+ \label{eq:XA7-kodaira}
+\end{equation}
+The twist on the right is ample, and the cohomological degree $3-i$ is positive, so Kodaira vanishing applies. This checks both ambient and divisor hypotheses for both uses. At singular branch members this argument is not available.
+
+\begin{figure}[htbp]
+ \centering\input{chapter-XIV.7/figures/picard.tex}
+ \caption{The restriction square on integral Picard groups. The vertical isomorphisms require smooth ample divisors in the two smooth fourfolds; the lower isomorphism comes from the equation $z=0$. Commutativity then gives the upper isomorphism.}
+ \label{fig:XA7-picard}
+\end{figure}
+
+Indeed pulling back a line bundle and restricting to $R$ is the same as restricting it to $D$ and pulling back by $\pi_R$. Following the arrows in Figure~\ref{fig:XA7-picard} proves that $\pi^*:\operatorname{Pic}(Y)\to\operatorname{Pic}(X)$ is an integral isomorphism. Knowing only the ranks would leave open a subgroup of finite index. In particular it could not exclude a line bundle of degree one whose square was a pullback.
+
+Let $P$ be any closed point of $X_K$. Its closure in $X$ dominates $B$ and is generically finite over it. It therefore has dimension three and is a prime divisor in the smooth fourfold. Regularity makes it Cartier. Restricting its line bundle back to $X_K$ gives $\mathcal O_{X_K}(P)$. Since this bundle comes from a pullback on $X$, for some $\mathcal M\in\operatorname{Pic}(Y)$ one has
+\begin{equation}
+ [K(P):K]=\deg\mathcal O_{X_K}(P)
+     =\deg\pi_K^*(\mathcal M|_{Y_K})
+     =2\deg(\mathcal M|_{Y_K}),\qquad Y_K=\mathbb P^1_K.
+ \label{eq:XA7-even}
+\end{equation}
+So every closed-point degree is even. The displayed divisor $\mathcal B_K$ has degree two, since it is the pullback of a point by the finite flat degree-two map. The index, the gcd of all closed-point degrees, is exactly two, and there is no rational section.
+
+A smooth genus-one curve is a torsor for its Jacobian: the elliptic curve acts simply transitively after choosing an origin over a splitting field. To see the degree dependence of this statement, choose $O\in X_K(\overline K)$. In $\operatorname{Pic}^1$ we may use $\mathcal O(O)$ as origin; the failure of this origin to descend is the cocycle with values $\mathcal O(gO-O)$ for a Galois element $g$. With $\mathcal O(dO)$ as the origin of $\operatorname{Pic}^d$ the cocycle is multiplied by $d$. The degree-two divisor defined over $K$ gives a $K$-point in $\operatorname{Pic}^2$, so
+\begin{equation}
+ [X_K]\ne0,\qquad 2[X_K]=0\quad\text{in }H^1(K,J_K).
+ \label{eq:XA7-period}
+\end{equation}
+The first inequality follows from the absence of a $K$-point on the curve. The period, defined as the order of this Weil--Châtelet class, is therefore two. A geometric Tate--Shafarevich group would additionally require specifying a notion of local triviality and checking it on the base. The degree argument makes no such check.
+
+Two allowed singular branch members show why global hypotheses matter. First, let $A=\sum_i X_i^{10}$ and $r=X_0^3+X_1^3$. Then $F=A u'^4+r^2v'^4$ gives two $K$-points on $u'=0$. Its generic fiber is smooth, but along $u'=r=0$ the branch equation and all its first derivatives vanish. A smooth generic fiber alone could not have justified the use of the restriction theorem.
+
+Next set $b_i=0$ and take the quartic
+\begin{equation}
+ F=X_0^9 u'^3v'+X_0^5(X_0+X_1)v'^4 .
+ \label{eq:XA7-nonsplit-point}
+\end{equation}
+On $X_1=1$ the order of $\delta_2$ at $X_0=0$ is five. A square in $K$ has even order there, so the displayed divisor does not split over $K$. In the generic fiber, $F=v'(A_1u'^3+E_1v'^3)$ with $A_1=X_0^9$ and $E_1=X_0^5(X_0+X_1)$ both nonzero. This has the simple root $v'=0$ and three distinct roots in the chart $v'=1$. Nevertheless $[u':v':w']=[1:0:0]$ is a $K$-point. The index and period are one. At the base point $[0:1:0:0]$, in the fiber chart $u'=1$ at $v'=0$ the derivative in $v'$ is $X_0^9=0$ and every base derivative vanishes. The total branch is singular. Thus even a nonsplit displayed divisor with smooth generic fiber is compatible with a trivial torsor on this boundary. To see how charges survive a transition, we need the degenerations of the actual parent and child, in addition to their generic fibers.
+
+\section{Following charged states through the transition}
+\label{sec:XA7-states}
+
+Which fibral curves disappear, and which keep track of the sign charge? The parent Shioda class for the two sections is $\sigma=S-U-7H$, with height $14H$. The height is the negative pushforward of $\sigma^2$ to $B$. On any curve lying over a base point, $H$ has degree zero, so its charge is simply the difference of its $S$ and $U$ intersections. These are intersection charges for wrapped membranes in the ordinary M-theory description; they do not yet count four-dimensional zero modes.
+
+In the chart $v'=1$ of the blowdown, use $\eta=u'$ and define
+\begin{equation}
+ x_c=w',\qquad y_c=w'+b_0u'^2+b_1u'+b_2,\qquad
+ T=c_0u'^3+c_1u'^2+c_2u'+c_3 .
+ \label{eq:XA7-conifold-coords}
+\end{equation}
+The polynomial is exactly
+\begin{equation}
+ P_2=x_cy_c+\eta T+c_4 .
+ \label{eq:XA7-conifold}
+\end{equation}
+The base locus $C_1=\{b_2=c_3=0\}$ is a transverse complete intersection of degrees three and seven for general parent coefficients. At an ordinary point of $C_1$ we can use $b_2,c_3$ as normal coordinates in the base, with a third coordinate along the curve. At $x_c=\eta=0$ the determinant of the change from $(w',b_2,u',c_3)$ to $(x_c,y_c,\eta,T)$ is one: the linear terms of $y_c$ are $w'+b_1u'+b_2$ and those of $T$ are $c_2u'+c_3$. Thus for $c_4=0$ the transverse equation is a conifold, with the curve coordinate as a spectator. Its node is at the common image of the two branches of \eqref{eq:XA7-images}.
+
+The parent resolves this node by retaining a rational curve. The charges can be obtained before taking the blowdown. At $b_2=c_3=0$, the parent equation has a factor $s$. On $s=0$ the fiber has $v\ne0$ and $(u,w)\ne(0,0)$. After setting $v=1$, the remaining weight row is the first row minus the second, with weights $(1,0,1,-1)$ on $(u,v,w,s)$. The exceptional component $E_c$ is the projective line of $(u,w)$; along it $U$ has degree $1$ and $S$ has degree $-1$. The latter is the degree of the normal coordinate $s$, since the whole component lies in $S$. The map sends this entire curve to $[0:1:0]$.
+
+The residual component $M_c$ does not meet $u=0$ at an ordinary point. Indeed $u=0$ in the residual equation would force $w=0$. In $u=1$, after removing the factor $s$, the equation is the conic
+\begin{equation}
+ w^2+b_0sw+b_1vw+c_0s^2+c_1sv+c_2v^2=0 .
+ \label{eq:XA7-conic}
+\end{equation}
+At $s=0$, $v$ is nonzero and the equation in $w/v$ is quadratic. For an ordinary transverse split fiber the two intersections are distinct. Therefore the degrees and charges are
+\begin{equation}
+ \begin{array}{c|rr|r}
+    & U\cdot & S\cdot & \sigma\cdot\\ \hline
+ E_c&1&-1&-2\\
+ M_c&0&2& 2
+ \end{array}
+ \label{eq:XA7-even-charges}
+\end{equation}
+Their sums are the degrees on the full fiber. The disappearing exceptional component is sign neutral because $-2$ is even. The signs refer to effective complex curve orientations; reversing the membrane reverses its charge.
+
+Adjunction on the smooth complete intersection gives two different degrees that will enter the deformation:
+\begin{align}
+ [C_1]&=21H^2,\qquad \deg_H C_1=21,\notag\\
+ K_{C_1}&=\mathcal O_{C_1}(-4+3+7)=\mathcal O_{C_1}(6),\notag\\
+ \deg K_{C_1}&=6\cdot21=126,\qquad g(C_1)=1+126/2=64 .
+ \label{eq:XA7-C1-curve}
+\end{align}
+In particular a general degree-six section restricted to $C_1$ has $126$ simple zeros. Write $c_4=t h$ for a small complex parameter $t$ and a degree-six section $h$. At a point where $h|_{C_1}\ne0$, the old node no longer belongs to the deformed hypersurface. At a simple zero of $h|_{C_1}$ the old point is still on the equation, but differentiating in the tangent direction $r$ along $C_1$ gives $t\,\partial_r h\ne0$ for $t\ne0$. The old point is then smooth in the total space. This tangent derivative is absent when the base coordinates are fixed. At a zero on $C_1$ the fiber equation at that fixed base point is unchanged, so the fiber through the point can still be singular. Figure~\ref{fig:XA7-loci} contrasts the contracted curve and the pair of graphs that will survive at a different locus.
+
+An exact local test uses the same sparse parent coefficients at two base points. The coefficients in this test are homogeneous:
+\begin{align}
+ b_0&=5X_1^5,& b_1&=3X_1^4,& b_2&=X_0^2X_2+X_1^3,\notag\\
+ c_0&=-X_0^{10}+4X_1^{10}+X_1^9X_2,&
+ c_1&=9X_1^9+X_1^8X_3,\notag\\
+ c_2&=-X_0^8+3X_1^8,&
+ c_3&=X_0^6X_3+2X_1^7 .
+ \label{eq:XA7-sparse}
+\end{align}
+We use these coefficients for transverse local calculations. Smoothness of a general compact member was established by the separate branch argument. At $P_\star=[1:0:0:0]$, the derivatives of $(b_2,c_3)$ in $(X_2,X_3)$ on $X_0=1$ form the identity matrix. There $b_i=c_1=c_3=0$ and $c_0=c_2=-1$. For $h=X_0^6+X_1^6$ we have $h(P_\star)=1$, and the completed quartic and its invariants there are
+\begin{align}
+ F_t&=4(u'^4+u'^2v'^2-t v'^4),\\
+ I_t&=16(1-12t),\qquad J_t=-128(1+36t),\notag\\
+ \Delta_{\rm book}(F_t)&=65536\,t(4t+1)^2 .
+ \label{eq:XA7-local-smooth}
+\end{align}
+The discriminant is nonzero for sufficiently small nonzero $t$, so this particular old fiber is smoothed. The other exceptional value in this one-parameter test, $t=-1/4$, has two repeated branch roots. Changing the deformation to $h=X_1^6$ gives $h(P_\star)=0$ and the old singular fiber remains at $P_\star$ for every $t$. Checking the value of the deformation on a fixed fiber and checking its tangent derivative in the fourfold answer different questions.
+
+Now look for fibers with two components that do not disappear. A square quartic $F=(k u'^2+\ell u'v'+m v'^2)^2$ gives the two graphs $z=\pm(k u'^2+\ell u'v'+m v'^2)$. A simple root of the quadratic is a transverse crossing of the two graphs. Indeed the derivative of their difference is twice the derivative of the quadratic, which is nonzero there. With two distinct roots, the components are projective lines meeting at two nodes. Write $C_2$ locally for the base locus of such squares, with $a_4\ne0$ so that we can solve for $m,\ell,k$ in that order. Equating the last three coefficients gives
+\begin{equation}
+ m^2=a_4,\qquad \ell=\frac{a_3}{2m},\qquad
+ k=\frac{a_2-\ell^2}{2m}=\frac{N}{8a_4m},\qquad
+ N=4a_4a_2-a_3^2.
+ \label{eq:XA7-square}
+\end{equation}
+The remaining coefficient equations are
+\begin{equation}
+ E_0=a_0-\frac{N^2}{64a_4^3}=0,\qquad
+ E_1=a_1-\frac{Na_3}{8a_4^2}=0 .
+ \label{eq:XA7-square-def}
+\end{equation}
+The sign of $m$ changes the signs of all three quadratic coefficients and exchanges the graphs, leaving these equations invariant. In particular, a zero of the quartic discriminant does not by itself impose the two square equations.
+
+At $Q_\star=[0:1:0:0]$, take the chart $X_1=1$ and hold $X_0=0$. The coefficients of \eqref{eq:XA7-sparse} on this slice are $(b_0,b_1,b_2)=(5,3,1)$ and $(c_0,c_1,c_2,c_3)=(4+X_2,9+X_3,3,2)$; the deformation is $c_4=t$. Thus
+\begin{equation}
+ (a_0,a_1,a_2,a_3,a_4)=(9-4X_2,-6-4X_3,7,-2,1-4t).
+ \label{eq:XA7-C2-coeffs}
+\end{equation}
+At $t=X_2=X_3=0$ the quartic is $(3u'^2-u'v'+v'^2)^2$. The quadratic discriminant is $-11$, so the two crossing points are distinct. To compute the motion, let $e=a_4$. Then $N=28e-4$, and the $e$ derivatives at $e=1$ of the two subtracted terms in \eqref{eq:XA7-square-def} are
+\begin{equation}
+ \left.\frac{d}{de}\frac{(28e-4)^2}{64e^3}\right|_{1}=-6,
+ \qquad
+ \left.\frac{d}{de}\frac{-2(28e-4)}{8e^2}\right|_{1}=5 .
+ \label{eq:XA7-C2-de}
+\end{equation}
+Multiplying by $de/dt=-4$ and including the minus signs in $E_0,E_1$ gives
+\begin{equation}
+ \frac{\partial(E_0,E_1)}{\partial(X_2,X_3,t)}
+ =\begin{pmatrix}-4&0&-24\\0&-4&20\end{pmatrix},\qquad
+ \left(\frac{dX_2}{dt},\frac{dX_3}{dt}\right)=(-6,5).
+ \label{eq:XA7-C2-jet}
+\end{equation}
+The invertible normal block permits the implicit function theorem. Along $X_0=0$ there is a local moving solution for $(X_2(t),X_3(t))$, and the same invertible block gives a local germ with $X_0$ free. The quadratic roots remain distinct near the point, since their discriminant starts nonzero. The old base point at fixed $(X_2,X_3)=(0,0)$ is not this moving square locus. Writing $e=1-4t$, the square condition on this slice gives the local solution itself:
+\begin{equation}
+ X_2(t)=\frac14\left(9-\frac{(28e-4)^2}{64e^3}\right),\qquad
+ X_3(t)=\frac14\left(-6+\frac{2(28e-4)}{8e^2}\right).
+ \label{eq:XA7-C2-motion}
+\end{equation}
+This solution vanishes at $t=0$ and its linear terms are \eqref{eq:XA7-C2-jet}. A node of the fiber on this slice need not be a singular point of the total space: the two roots have $u'\ne0$ near $Q_\star$, and in $z^2-F$ the derivative in the $X_2$ direction is $4u'^4\ne0$ by \eqref{eq:XA7-C2-coeffs}. The fiber gradient alone cannot see this derivative. No claim about the global shape of $C_2$ is needed for this calculation.
+
+\begin{figure}[htbp]
+ \centering\input{chapter-XIV.7/figures/loci.tex}
+ \caption{Two different degenerations. Left: $E_c$ at $C_1$ contracts; its Shioda charge is $-2$. Right: at the ordinary moving square, the two graphs $z=\pm Q$ meet at the two roots of the quadratic $Q$. The distinct marked points of the bisection lie off those nodes. At the parent point the upper graph meets $S$ and the lower graph meets $U$.}
+ \label{fig:XA7-loci}
+\end{figure}
+
+Each graph meets $u'=0$ in one reduced point, since in $v'=1$ the graph is solved for $z$ and $u'$ is a coordinate on it. At $Q_\star$ we choose $m=1$. The section images \eqref{eq:XA7-images} have $w'=-1,0$ in the order $U,S$. Since there $B_2(0,1)=1$, their $z$ values are $-1,+1$ in that order. Therefore the plus and minus graphs have the following incidences on the parent and with the bisection on the nearby child:
+\begin{equation}
+ \begin{array}{c|rr|r|r}
+     &U\cdot&S\cdot&\sigma\cdot&\mathcal B\cdot\\ \hline
+ z=+Q &0&1& 1&1\\
+ z=-Q &1&0&-1&1
+ \end{array}
+ \qquad Q=k u'^2+\ell u'v'+m v'^2 .
+ \label{eq:XA7-odd-charges}
+\end{equation}
+The charges $+1,-1$ also exhibit a primitive parent lattice. The modulo-two reduction agrees with the bisection intersection on each component. Over the moving germ with $a_4\ne0$, the two intersection points are still distinct and the two degrees are still one. With the ordinary wrapped-membrane interpretation this transports the odd assignment to the local surviving states. It does not give their zero-mode multiplicities.
+
+At $a_4=0$ we cannot divide by $m$. For example $F=(u'^2+u'v')^2$ has distinct nodes at $u'=0$ and $u'=-v'$. Both graphs meet $u'=0$ at the same node, so the two distinct marked points of Figure~\ref{fig:XA7-loci} do not persist there. The calculation on the open chart distinguishes what is stable in the moving germ from what requires a separate boundary analysis. We now use the two different charge rows to compare the circle description to four dimensions.
+
+\section{Selection rules and a changed charge}
+\label{sec:XA7-circle}
+
+Why can the three-dimensional description have a continuous gauge field if the four-dimensional Higgs mechanism leaves only a sign? In the ordinary circle reduction the three-dimensional charge lattice includes the Kaluza--Klein direction. Let $R_{\rm circ}$ be the circle radius, $n\in\mathbb Z$ the momentum label, $q$ the original gauge charge, and $\xi$ the Wilson-line variable in units of mass. In a frame with periodic fields the covariant momentum contributes the mass
+\begin{equation}
+ m_n(q)=\left|\frac{n}{R_{\rm circ}}+q\,\xi\right| .
+ \label{eq:XA7-mass}
+\end{equation}
+This is the mass from the circle and Wilson line for a tower with no other mass term. The integer labels are charges under $U(1)_{\rm KK}\times U(1)$. In the ordinary M/F identification used here the effective curve $E_c$ has $(n,q)=(U\cdot E_c,\sigma\cdot E_c)=(1,-2)$. The residual conic has $(0,2)$ in the same frame. Keeping $n$ is essential because a shift of the Wilson line can cancel nonzero circle momentum.
+
+At $\xi R_{\rm circ}=1/2$ the $(1,-2)$ mode has zero mass in \eqref{eq:XA7-mass}, whereas the residual conic row has nonzero circle mass. A unit-charge tower has half-integral covariant momenta there:
+\begin{equation}
+ R_{\rm circ}m_1(-2)=0,\qquad R_{\rm circ}m_0(2)=1,\qquad
+ \min_{n\in\mathbb Z}R_{\rm circ}m_n(\pm1)
+ =\min_{n\in\mathbb Z}|n\pm\tfrac12|=\tfrac12 .
+ \label{eq:XA7-kk-half}
+\end{equation}
+Figure~\ref{fig:XA7-kk} shows the crossing and the neighboring unit-charge levels. A charge-three tower would also have half-integral covariant momenta at this Wilson line. These are statements about kinematics, independent of whether the necessary scalar actually has a vacuum value.
+
+\begin{figure}[htbp]
+ \centering\input{chapter-XIV.7/figures/kk.tex}
+ \caption{Selected dimensionless masses $R_{\rm circ}m_n$ on the window $0.23\le\xi R_{\rm circ}\le0.79$. The $(1,-2)$ line reaches zero at $1/2$. The two shown unit-charge modes $(0,1)$ and $(-1,1)$ are the closest to zero there.}
+ \label{fig:XA7-kk}
+\end{figure}
+
+If the $(1,-2)$ mode acquires an expectation value in three dimensions, the two gauge angles, denoted $(\alpha,\beta)$ with periods $2\pi$, must satisfy
+\begin{equation}
+ \alpha-2\beta=0\pmod{2\pi},\qquad
+ (\alpha,\beta)=(2\vartheta,\vartheta)\pmod{2\pi}.
+ \label{eq:XA7-kk-kernel}
+\end{equation}
+Since the coefficient of $\alpha$ is one, each $\beta$ determines exactly one $\alpha$ on the torus. The kernel is one connected circle with primitive generator $(2,1)$, and a state $(n,q)$ has charge
+\begin{equation}
+ Q_{\rm circ}=2n+q,\qquad Q_{\rm circ}\equiv q\pmod2 .
+ \label{eq:XA7-kk-parity}
+\end{equation}
+For comparison, the hypothetical row $(2,-4)$ imposes
+\begin{equation}
+ 2(\alpha-2\beta)=0\pmod{2\pi}
+ \quad\Longleftrightarrow\quad
+ \alpha=2\beta+\pi j\pmod{2\pi},\qquad j=0,1 .
+ \label{eq:XA7-kk-multiple}
+\end{equation}
+The two values of $j$ label distinct components. Its Lie algebra kernel is the same, but the actual $(1,-2)$ row is primitive. Discarding the Kaluza--Klein charge before finding the three-dimensional kernel would miss this difference. In Figure~\ref{fig:XA7-torus}, the connected kernel appears as two segments in a fundamental square, but their ends join when the square is identified. The second line in the comparison is a separate translate.
+
+\begin{figure}[htbp]
+ \centering\input{chapter-XIV.7/figures/torus.tex}
+ \caption{Kernels in the square of gauge angles with opposite edges identified. Solid blue segments join to give the single circle of the $(1,-2)$ row. The nonprimitive row $(2,-4)$ retains that circle and the separate dashed translate.}
+ \label{fig:XA7-torus}
+\end{figure}
+
+The surviving continuous charge also has a direct geometric expression on a parent fibral curve $C_f$. Using $n=U\cdot C_f$ and $q=(S-U)\cdot C_f$ in this frame gives
+\begin{equation}
+ 2n+q=(U+S)\cdot C_f .
+ \label{eq:XA7-descendant-charge}
+\end{equation}
+The class on the right is precisely the pullback ambient class of $u'=0$. It has degree zero on the curve that contracts and degree one on each of the ordinary square components. This accounts for the bisection intersection in the same lattice that gives the three-dimensional circle.
+
+Under the four-dimensional interpretation, a permitted D- and F-flat expectation value of charge magnitude two, with the remaining assumptions of Section~\ref{sec:XA7-higgs}, leaves the subgroup $\mathbb Z_2$ of the original $U(1)$. On the three-dimensional circle of \eqref{eq:XA7-kk-kernel}, take $\vartheta=\pi$. This gives $(\alpha,\beta)=(0,\pi)$ on the torus, so the character on a state is
+\begin{equation}
+ e^{i\pi Q_{\rm circ}}=e^{i\pi(2n+q)}=(-1)^q .
+ \label{eq:XA7-kk-sign}
+\end{equation}
+This is how the same sign acts on states even though the three-dimensional stabilizer is connected. In particular the two local $C_2$ components have the same odd parity, while the $C_1$ row is neutral. This discrete stabilizer is also a different operation from taking a connected gauge group modulo a subgroup of its center, as in the preceding chapter. The local geometric transition and the stabilizer calculation identify a possible four-dimensional mechanism. We next examine which compact data still enter before it can be realized.
+
+\section{What the global geometry establishes}
+\label{sec:XA7-compact}
+
+What additional information would be needed for an actual compact Higgs vacuum? Two conditions provide concrete tests. The compact D3 charge must balance, and the light fields must support the required expectation values. The two smooth compact geometries have different Euler characteristics, so changing the complex geometry can change the D3 charge budget even before considering the charged spectrum. We compute both Euler characteristics in their own ambient spaces.
+
+For the child use the double cover of $Y$ with smooth branch $D$. Write $P=U'$ temporarily in the intersection calculation. The projective bundle relation, base relation and integration normalization are
+\begin{equation}
+ P^2=-HP,\qquad H^4=0,\qquad \int_Y P H^3=1 .
+ \label{eq:XA7-child-ring}
+\end{equation}
+The last equality follows from degree one on the $\mathbb P^1$ fiber and $\int_B H^3=1$. The relative Euler sequence of the bundle and the Euler sequence of $\mathbb P^3$ give
+\begin{equation}
+ c(TY)=(1+H)^4(1+P)(1+P+H).
+ \label{eq:XA7-child-chern}
+\end{equation}
+By \eqref{eq:XA7-child-ring}, the last two factors reduce to $1+2P+H$. In degrees one through four the expansion yields
+\begin{align}
+ c_1(Y)&=2P+5H,& c_2(Y)&=8PH+10H^2,\notag\\
+ c_3(Y)&=12PH^2+10H^3,& c_4(Y)&=8PH^3 .
+ \label{eq:XA7-child-c}
+\end{align}
+The class $A_D$ of $D$ is $2L=4P+10H$. Adjunction for the tangent bundle of $D$ divides the total Chern class by $1+A_D$. Since $c_1(Y)=A_D/2$,
+\begin{align}
+ c_3(TD)&=\bigl(c_3(Y)-A_D c_2(Y)-\tfrac12 A_D^3\bigr)|_D
+        =(-468PH^2-590H^3)|_D ,\\
+ \chi(D)&=\int_Y(4P+10H)(-468PH^2-590H^3)=-5168 .
+ \label{eq:XA7-branch-chi}
+\end{align}
+For example $A_Dc_2(Y)=88PH^2+100H^3$ and $A_D^3/2=392PH^2+500H^3$; these two corrections come from the normal line to $D$. The Euler number of $Y$ is $8$ by \eqref{eq:XA7-child-c}. The cover has two sheets over $Y\setminus D$ and one over $D$, so additivity gives
+\begin{equation}
+ \chi(X)=2\chi(Y\setminus D)+\chi(D)=2\chi(Y)-\chi(D)=5184 .
+ \label{eq:XA7-child-chi}
+\end{equation}
+The branch correction is essential: counting two sheets everywhere would instead give $16$.
+
+For the resolved parent let $\mathcal V$ be the toric ambient bundle with the four fiber coordinates of \eqref{eq:XA7-parent-classes}, and write $A_P=4U+3S+10H$ for the hypersurface class. The toric Chow calculation may be done over $\mathbb Q$. In addition to $H^4=0$, the forbidden pairs $u=w=0$ and $v=s=0$ give
+\begin{equation}
+ U(2U+S+5H)=0,\qquad S(U+S+H)=0,\qquad
+ \int_{\mathcal V} USH^3=1 .
+ \label{eq:XA7-parent-ring}
+\end{equation}
+Indeed $u=s=0$ leaves nonzero $v,w$ whose two weight columns have determinant $-1$. The quotient at this intersection has no finite stabilizer, so the fiber intersection multiplicity is one. The other possible nonunit determinant chart has $w,s$ nonzero and $u=v=0$; it misses the parent because $sw^2\ne0$ there. Thus tangent bundle adjunction on the smooth parent uses the ordinary smooth ambient chart along it. The calculation does not require an integral Chow presentation for the entire ambient quotient.
+
+The toric Euler sequence, including the four base coordinates, yields
+\begin{equation}
+ c(T\mathcal V)
+ =(1+H)^4(1+U)(1+U+S+H)(1+2U+S+5H)(1+S).
+ \label{eq:XA7-parent-chern}
+\end{equation}
+In particular $c_1(\mathcal V)=A_P$, so in $c(T\mathcal V)/(1+A_P)$ the last two degree-four terms $-A_P^3c_1$ and $A_P^4$ cancel. For reproducibility, using $U^2=-(US+5UH)/2$ and $US=-S^2-SH$ in the remaining terms gives
+\begin{equation}
+ \begin{array}{c|rrr}
+       &H^3S&H^3U&H^2S^2\\ \hline
+ c_4(\mathcal V)&45&19&-21\\
+ A_Pc_3(\mathcal V)&436&240&-122\\
+ A_P^2c_2(\mathcal V)&2278&1400&-536\\ \hline
+ [c(T\mathcal V)/(1+A_P)]_4&1887&1179&-435
+ \end{array}
+ \label{eq:XA7-parent-expand}
+\end{equation}
+Each row comes from the homogeneous component of \eqref{eq:XA7-parent-chern}, then multiplication and reduction with \eqref{eq:XA7-parent-ring}. For example the relations give $S^2H^3=-USH^3$ and $U^2H^3=-USH^3/2$. They reduce $A_PH^3S$ and $A_PH^3U$ to $USH^3$, and $A_PH^2S^2$ to $-4USH^3$. To see the last reduction, multiply the first relation by $S$ and the second by $U$ to eliminate $U^2S$ and obtain $US^2=3USH$; the second relation then gives $S^3=-3USH-S^2H$. These identities reduce the three terms of $A_PH^2S^2$ to $(12-6-10)USH^3$. The resulting Euler number of the smooth resolved parent is
+\begin{equation}
+ \chi(X_{\rm par})=1887+1179+(-435)(-4)=4806 .
+ \label{eq:XA7-parent-chi}
+\end{equation}
+The difference $5184-4806=378=3\cdot126$ agrees with the Euler relation for this conifold transition, where $126$ is the canonical degree of $C_1$ in \eqref{eq:XA7-C1-curve}. It is not obtained by just subtracting the Euler number of one rational component at each zero. We have used the smooth compact fourfolds, not assumed that the sparse local example is one of them.
+
+With the dimensionless four-form convention of Chapter~3 let $Q=\frac12\int G_4\wedge G_4$. The D3 balance in the absence of further charge sources reads $N_{\rm D3}=\chi/24-Q$. The curvature terms alone here are
+\begin{equation}
+ \left(\frac{\chi(X_{\rm par})}{24},\frac{\chi(X)}{24}\right)
+  =\left(\frac{801}{4},216\right).
+ \label{eq:XA7-curv}
+\end{equation}
+Their difference is $63/4$. An equality of complete D3 balances would require a compensating change of flux charge. We can compare two proposed flux expressions algebraically without assuming they give quantized supersymmetric backgrounds.
+
+On the parent, take the formal product $G_{\rm par}=\sigma\wedge F_{\rm par}$ with base class $F_{\rm par}=mH$. The height $-\pi_{{\rm par}*}(\sigma^2)=14H$ gives $Q_{\rm par}=-7m^2$. Here $\pi_{\rm par}$ is the fibration of the parent to $B$. On the child consider the specific factorized ansatz $c_4=\rho\tau$ with $[\rho]=p_\rho H$ and $[\tau]=(6-p_\rho)H$. Above $\rho=0$, the restriction to the bisection splits. The sheet with $w'=-b_2v'^2$ in $u'=0$ defines a surface $\Sigma_\rho$ over $\rho=0$. The ansatz takes the combination $[\Sigma_\rho]-\tfrac12\mathcal B\,p_\rho H$. Use its intersection formula on the base with $P_\rho=p_\rho H$:
+\begin{equation}
+ Q_{\rm new}
+ =\int_B P_\rho\left(-\frac14 P_\rho[c_3]+\frac12[c_3][b_2]\right)
+ =\frac{7}{4}p_\rho(6-p_\rho),\qquad
+ Q_{\rm par}=-7m^2 .
+ \label{eq:XA7-flux}
+\end{equation}
+The coefficient $7$ comes from $[c_3]=7H$, while $[b_2]=3H$. This is the self-pairing formula for the stated surface ansatz. It makes no claim about an integral flux class on a smooth member at every choice of factorization.
+
+Substituting \eqref{eq:XA7-flux} into the two balances and requiring equality gives
+\begin{equation}
+ 216-\frac74 p_\rho(6-p_\rho)=\frac{801}{4}+7m^2
+ \quad\Longleftrightarrow\quad
+ (p_\rho-3)^2=4m^2 .
+ \label{eq:XA7-match}
+\end{equation}
+The branches $p_\rho=3\pm2m$ are interchanged by swapping $\rho,\tau$. For the orientation $p_\rho=3+2m$, effectiveness requires $0\le p_\rho\le6$, so the integral trial values of $m$ are $-1,0,1$. At $m=0$ the formal balance is $801/4$; at $m=\pm1$ it is $829/4$. Neither is an integer. The equality compares two expressions in the bare trial lattice. It is not a D3-brane count and does not exclude other fluxes. A physical conclusion requires the shifted integral lattice, actual compatible classes, Hodge and primitivity conditions, the F-theory limit and any additional contributions to charge.
+
+The fields needed for a vacuum give a separate calculation. Under the ordinary charged matter sheaf description, take the smooth curve $C=C_1$, the specified spin line $\Theta=\mathcal O_C(3)$ with $\Theta^2=K_C$, and a trial line bundle $\mathcal L_C=\mathcal O_C(m)$. The charge $+2$ contributes two powers of $\mathcal L_C$. The charges $(+2,-2)$ are counted by $(h^0(C,M),h^1(C,M))$, respectively, with
+\begin{align}
+ M&=\mathcal L_C^2\otimes\Theta=\mathcal O_C(3+2m),\notag\\
+ h^1(C,M)&=h^0(C,K_C\otimes M^{-1})
+          =h^0(C,\mathcal O_C(3-2m)).
+ \label{eq:XA7-spin}
+\end{align}
+The equality is Serre duality. These are chosen line bundles on the curve, independently of whether the trial ambient flux induces them.
+
+To compute $h^0(C,\mathcal O_C(d))$, twist the Koszul resolution for the $(3,7)$ complete intersection by $d$. Its maps are multiplication by the equations of $C$ and their relation:
+\begin{equation}
+ 0\longrightarrow\mathcal O_B(d-10)
+ \longrightarrow\mathcal O_B(d-3)\oplus\mathcal O_B(d-7)
+ \longrightarrow\mathcal O_B(d)
+ \longrightarrow\mathcal O_C(d)\longrightarrow0 .
+ \label{eq:XA7-koszul}
+\end{equation}
+In $\mathbb P^3$ the intermediate cohomologies of all line bundles vanish. Breaking the sequence at the twisted ideal sheaf therefore gives the exact count
+\begin{equation}
+ h^0(C,\mathcal O_C(d))=B(d)-B(d-3)-B(d-7)+B(d-10),
+ \quad B(d)=
+ \begin{cases}\binom{d+3}{3}&d\ge0,\\0&d<0.\end{cases}
+ \label{eq:XA7-binomial}
+\end{equation}
+For example at $d=5$ there are $56$ polynomials, with $10$ degree-two multiples of the cubic equation to subtract. No multiple of the degree-seven equation occurs. At $d=7$ there is also the degree-seven equation itself to subtract. Applying the formula to the two powers in \eqref{eq:XA7-spin} gives Table~\ref{tab:XA7-spin}.
+
+\begin{table}[htbp]
+ \centering
+ \begin{tabular}{c c c c c}
+ \toprule
+ $m$ & $(3+2m,3-2m)$ & $h^0(C,M)$ & $h^1(C,M)$ & $h^0-h^1$\\
+ \midrule
+ $0$ & $(3,3)$  & $20-1=19$    & $20-1=19$ & $0$\\
+ $1$ & $(5,1)$  & $56-10=46$   & $4$       & $42$\\
+ $2$ & $(7,-1)$ & $120-35-1=84$ & $0$       & $84$\\
+ \bottomrule
+ \end{tabular}
+ \caption{Cohomologies for the fixed spin line $\Theta=\mathcal O_C(3)$. The two cohomology columns count charges $+2$ and $-2$, respectively. A positive index is compatible with the absence of the opposite charge.}
+ \label{tab:XA7-spin}
+\end{table}
+
+Riemann--Roch gives the check
+\begin{equation}
+ \chi(C,M)=\deg M+1-g=(3+2m)\,21+1-64=42m .
+ \label{eq:XA7-index}
+\end{equation}
+At $m=1$ both signs are present in the sheaf calculation even though the index is positive. At $m=2$ the opposite sign is absent, so these fields alone could not supply the zero-FI D-flat pair of Section~\ref{sec:XA7-higgs}. In particular $m=2$ here is a cohomology test, not an allowed value in the preceding integral balance comparison. Even the cases with both signs require the actual compact moment map and superpotential. Computing the index alone cannot answer whether an expectation value exists.
+
+The smooth branch geometry gives an index-two and period-two genus-one curve, and the local geometry gives intersection parities that agree with the charge-two Higgs mechanism. Those results specify the geometric ingredients and the gauge action of the proposed transition. A compact background must also pass the flux and field conditions; the effective-action description in the next chapter separates these inputs from the charges of the geometric states.
+
+\section{Exercises}
+\label{sec:XA7-exercises}
+
+Use \path{benchmark/tasks.json} for the JSON fields and \path{benchmark/PROTOCOL.md} for submission. The written explanations are for discussion.
+
+\begin{enumerate}
+\item \textbf{Participating characters.}\label{ex:XA7-characters}
+ Take nonzero expectation values of charges $6$ and $10$. Find the stabilizer order and the two residues of the monomials $\phi_3^2\overline{\phi_5}$ and $\phi_5\overline{\phi_3}$, with subscripts giving charges. Repeat the stabilizer calculation after adding a charge-three expectation value. Explain why an allowed monomial need not have a nonzero coupling.
+
+\item \textbf{Move the branch coefficients.}\label{ex:XA7-weights}
+ In \eqref{eq:XA7-diagonal} replace the four $p_i$ by $(1,9,81,729)$. Compute the four signed-sum magnitudes and the excess of each over the sum of its predecessors, in the given order. Use the excesses to prove transversality. For equal weights, give $\tau^4$ at the singular point on $X_0=1$, $[X]=[1:i:0:0]$.
+
+\item \textbf{A normalized cubic.}\label{ex:XA7-jacobian}
+ For $F=2u_b^4+u_b^3v_b+3u_b^2v_b^2-u_bv_b^3+2v_b^4$, find the displayed discriminant $\delta_2$, the coefficients $(f,g)$ and both $\Delta_{\rm book}$ and $\Delta_{\rm ell}$. Explain which of these tests involves only the chart $u_b=0$.
+
+\item \textbf{A different normal motion.}\label{ex:XA7-jet}
+ Keep the sparse parent \eqref{eq:XA7-sparse} and take $c_4=3t X_1^6$. On the slice through $Q_\star$, compute the two normal velocities in $(X_2,X_3)$ and the discriminant of the reconstructed quadratic at $t=0$, choosing $m=+1$ there. Give the parent charge and bisection degree of each labeled graph. Explain why the ordinary two-node condition is stronger than being a square.
+
+\item \textbf{Circle lattice.}\label{ex:XA7-kk}
+ Suppose a three-dimensional mode of charge row $(3,-4)$ condenses. Give the number of connected components of the stabilizer, its primitive generator with positive second coordinate, and the Wilson-line value $\xi R_{\rm circ}$ where its covariant momentum vanishes. Compute the minimum dimensionless mass in the unit-charge tower. Repeat the kernel calculation for $(6,-8)$.
+
+\item \textbf{Line bundles and a formal balance.}\label{ex:XA7-lines}
+ On the same $(3,7)$ curve and spin line use $m=-1$. Compute the two ordered cohomology dimensions and the index. In the separate trial flux formulas use $p_\rho=3+2m$ at that $m$; give $p_\rho$, the formal parent and child flux charges, and the common formal balance. Explain why neither set of results gives a compact vacuum.
+
+\item \textbf{What a nonsplit divisor does and does not tell us.}\label{ex:XA7-written}
+ In \eqref{eq:XA7-nonsplit-point} locate both the rational point and the place where the smooth-branch proof fails. Explain the difference between degree two of a particular divisor, index and period of a curve, local triviality over the base, and the unbroken gauge subgroup of an actual four-dimensional vacuum.
+\end{enumerate}
+
+\section*{Status and sources}
+\label{sec:XA7-status}
+
+\noindent\textcolor{RoyalBlue}{\textbf{\S1. Higgsing.}}
+The stabilizer and toy flatness calculations are \ec{MATH}. The conditional compactification interpretation is \ec{GEO-E}: see \textcite{Mayrhofer:2014laa}, arXiv:1408.6831v4, \S\S2.2, 2.4 and App.~A. The ordinary wrapped-M2 dictionary, the primitive parent charge lattice of Chapter~6, and a D- and F-flat expectation value are premises.
+
+\medskip\noindent\textcolor{RoyalBlue}{\textbf{\S2. Deformed equation.}}
+The blowdown, bundle calculation, double-cover description and smooth branch open are \ec{MATH}. The parent is the compact specialization of \textcite{Mayrhofer:2014laa}, \S\S2.1--2.2, eqs.~(2.1)--(2.6), (2.12)--(2.13), Tables~2.1--2.2. Direct substitution gives the image of $U$ as their displayed Sec1, and of $S$ as their displayed Sec2; the prose following their eq.~(2.3) associates the branch replaced by $S$ with Sec1. The chapter uses the images from the equations. The compact transversality witness and its changed member are established here.
+
+\medskip\noindent\textcolor{RoyalBlue}{\textbf{\S3. Bisection and Jacobian.}}
+The three discriminants, Jacobian, integral Picard isomorphism, index, period and boundary calculations are \ec{MATH}. See \textcite{Fisher2008}, preprint pp.~4--5, Prop.~2.3 and Lemma~2.5, and p.~26, \S7.1. Our $f,g$ follow by the stated rescaling of Fisher's short equation. The discriminant follows the Weierstrass convention $\Delta_{\rm book}=4f^3+27g^2$. The two restriction isomorphisms use \textcite{GrothendieckSGA2}, Expos\'e XII, Cor.~3.5--3.6, recomposed printed pp.~120--121; the degree and period interpretation uses \textcite{ClarkSharif2010}, \S\S1.1, 1.3. Compare \textcite{MorrisonTaylor2016}, \S\S2.1, 2.3 for the genus-one and Jacobian distinction. The argument here does not determine geometric Tate--Shafarevich membership or a global resolution of the Jacobian.
+
+\medskip\noindent\textcolor{RoyalBlue}{\textbf{\S4. Fibral curves.}}
+The conifold chart, transverse locus, parent intersection rows and moving square jet are \ec{MATH}. See \textcite{Mayrhofer:2014laa}, \S\S2.1--2.2, eqs.~(2.5)--(2.11), (2.19)--(2.25), and \S2.4, Table~2.3. For incidence the root coordinate is the actual $z=2w'+B_2$; no prefactor in their root formula (2.25) is needed. The interpretation of the geometric parity on the moving germ is \ec{GEO-E}, using their ordinary wrapped-M2 dictionary. The chosen germ has $a_4\ne0$ and two simple roots, and the calculation does not classify the remaining strata.
+
+\medskip\noindent\textcolor{RoyalBlue}{\textbf{\S5. Circle.}}
+The charge and operator arithmetic is \ec{MATH}. The compactification interpretation is \ec{GEO-E}, with $(n,q)$ ordered as in \textcite{Mayrhofer:2014laa}, \S2.4, eqs.~(2.50)--(2.53), Table~2.3; see also \textcite{MorrisonTaylor2016}, \S6. The connected kernel is the kernel of the stated primitive charge row. It is not an independent determination of the vacuum dynamics.
+
+\medskip\noindent\textcolor{RoyalBlue}{\textbf{\S6. Compact geometry and backgrounds.}}
+The two Euler numbers  and Koszul counts for the stated spin line are \ec{MATH}. The topology difference agrees with \textcite{Mayrhofer:2014laa}, eqs.~(2.26)--(2.27). The background comparison is \ec{GEO-E} conditional on the proposed flux expressions, eqs.~(2.31)--(2.35), (2.45)--(2.48), with the D3 balance convention of Chapter~3. The charge assignment to the two cohomologies uses the matter line premise of their \S2.3. No shifted quantization or compact flat vacuum has been inferred.
+
+\printbibliography[heading=subbibliography]

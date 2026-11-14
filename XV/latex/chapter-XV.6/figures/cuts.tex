@@ -1,0 +1,22 @@
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+ \foreach \y/\name in {0/{\(E_6\), ends},-1/{\(E_6\), middle},-2/{\(E_7\), ends},-3/{\(E_7\), middle}} {
+    \node[anchor=east] at (-3.85,\y) {\name};
+    \draw[black!65] (-3.55,\y)--(3.65,\y);
+ }
+ \foreach \y in {0,-1} {
+   \foreach \x/\lbl in {-3.55/{\((1,0)\)},-1.75/{\(l\)},0/{\(m\)},1.75/{\(r\)},3.65/{\((0,1)\)}} {
+     \fill[RoyalBlue] (\x,\y) circle (2pt);
+     \node[above] at (\x,\y) {\lbl};
+   }
+ }
+ \foreach \y in {-2,-3} {
+   \foreach \x/\lbl in {-3.55/{\((1,0)\)},-2.42/{\(L\)},-1.23/{\(l\)},0/{\(m\)},1.23/{\(r\)},2.42/{\(R\)},3.65/{\((0,1)\)}} {
+     \fill[RoyalBlue] (\x,\y) circle (2pt);
+     \node[above] at (\x,\y) {\lbl};
+   }
+ }
+ \foreach \x/\y in {-1.75/0,1.75/0,0/-1,-2.42/-2,2.42/-2,0/-3} {
+   \draw[BrickRed,fill=white,thick] (\x,\y) circle (3.6pt);
+   \draw[BrickRed,thick] (\x-.10,\y-.10)--(\x+.10,\y+.10);
+ }
+\end{tikzpicture}

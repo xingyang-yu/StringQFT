@@ -1,0 +1,18 @@
+\begin{tikzpicture}[x=1cm,y=1cm,>=stealth,thick]
+ \draw[->,gray] (-.3,0)--(11.3,0) node[right] {$x$};
+ \foreach \a/\b/\i in {0.5/1.7/1,4.3/5.5/2,8.1/9.3/3}{
+  \draw[very thick,blue] (\a,0)--(\b,0);
+  \fill[blue] (\a,0) circle(2pt);\fill[blue] (\b,0) circle(2pt);
+  \draw[->,teal] ({(\a+\b)/2},0) ellipse (.85 and .48);
+  \node[teal] at ({(\a+\b)/2},1.18) {$A_{\i}$};
+ }
+ \foreach \x/\i in {.5/1,1.7/2,4.3/3,5.5/4,8.1/5,9.3/6}
+  \node[below] at (\x,-.08) {$b_{\i}$};
+ \draw[->,purple] (4.25,.18)--(1.75,.18);
+ \draw[->,purple,dashed] (1.75,-.68)--(4.25,-.68);
+ \draw[->,purple] (8.05,.18)--(5.55,.18);
+ \draw[->,purple,dashed] (5.55,-.68)--(8.05,-.68);
+ \node[purple] at (3,-1.08) {$\beta_1$};
+ \node[purple] at (6.8,-1.08) {$\beta_2$};
+ \node at (5,-1.75) {$\alpha_1=A_1-A_2,\quad\alpha_2=A_2-A_3$};
+\end{tikzpicture}

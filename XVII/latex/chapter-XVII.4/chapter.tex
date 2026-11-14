@@ -1,0 +1,585 @@
+\chapter{Higher rank, defects and quantum Hitchin equations}
+\label{ch:XIB4}
+
+A differential equation for a defect observable is only part of a spectral problem. The equation specifies local propagation. A spectrum also requires a domain, an endpoint or monodromy condition, and a parameter that the condition can select. This distinction matters when conformal blocks are used to describe quantum Hitchin systems. A null state can produce a differential equation without selecting any of its solutions as physical states.
+
+We develop this distinction through two calculations. A restricted $A_2$ Toda block shows how an extra conserved current changes the Ward identities, and why a special external insertion is needed to close them. A rank-one block then supplies an exactly soluble differential equation. We retain its coordinate powers, compute its connection matrix, and finally impose a precise analytic endpoint condition. The discrete values selected by that last condition belong to the stated mathematical boundary problem.
+
+The prerequisites are the Virasoro states and sewing of Chapter~3, the equivariant parameters of Chapter~2, and the geometric quadratic differential of XVI.4. The higher-rank AGT proposal and the identification of a degenerate insertion with a surface defect enter as physical source premises. In the Nekrasov--Shatashvili limit we will also require a differentiable factorization of a selected block. The algebra derived from that assumption determines the quantum operator, while its accessory function and a gauge-theory Hilbert-space domain remain additional inputs.
+
+\section{From Virasoro to the spin-three current}
+\label{sec:XIB4-toda}
+
+What changes when the marked sphere describes a higher-rank theory? The Virasoro stress tensor measures a quadratic invariant of momentum. For $W_3$ symmetry, the independent cubic invariant requires a spin-three current. A pair of bosons makes both invariants visible before we attempt to sew any states.
+
+Use the traceless plane in $\mathbb R^3$, with Euclidean pairing and roots of squared length two. Write
+\begin{equation}
+ \begin{gathered}\alpha^{\rm root}_1=e_1-e_2,\quad \alpha^{\rm root}_2=e_2-e_3,\quad
+ h_j=e_j-\tfrac13(e_1+e_2+e_3),\quad
+ \\ \omega_1=h_1,\quad \omega_2=-h_3,\quad \rho=(1,0,-1).\end{gathered}
+\end{equation}
+The three $h_j$ are weights of the defining representation, rather than three independent coordinates. In particular
+\begin{equation}
+ \sum_jh_j=0,\qquad (h_i,h_j)=\delta_{ij}-\tfrac13,\qquad
+ (\rho,\rho)=2,\qquad (\omega_i,\alpha^{\rm root}_j)=\delta_{ij}.
+\end{equation}
+Figure~\ref{fig:XIB4-weights} depicts the plane on which the momentum lives. Weyl transformations permute its three components.
+
+\begin{figure}[htbp]
+\centering\input{chapter-XVII.4/figures/weights.tex}
+\caption{The traceless weight plane. The three defining weights sum to zero. The background direction is $\rho=\omega_1+\omega_2$, the semi-degenerate family lies on $\kappa\omega_2$, and a generic momentum is displaced from the background by $p$. The axes are schematic coordinates in this plane.}
+\label{fig:XIB4-weights}
+\end{figure}
+
+For bosons with $\phi_a(z)\phi_b(w)\sim-\delta_{ab}\log(z-w)$, take the improved stress tensor and the background vector to be
+\begin{equation}
+ T=-\tfrac12\mathopen{:}(\partial\phi,\partial\phi)\mathclose{:}
+       +(\boldsymbol Q,\partial^2\phi),\qquad
+ \boldsymbol Q=Q\rho,\qquad Q=b+b^{-1}.
+\end{equation}
+There are two free-boson contributions to the fourth-order pole of $TT$. The improvement contributes $6(\boldsymbol Q,\boldsymbol Q)$ to that pole, since $\partial_z^2\partial_w^2[-\log(z-w)]=6/(z-w)^4$. Comparing its coefficient with $c/2$ gives
+\begin{equation}
+ \frac c2=1+6(\boldsymbol Q,\boldsymbol Q),\qquad
+ c=2+24Q^2.
+\end{equation}
+Contracting $T$ with $V_\alpha=\exp(\alpha,\phi)$ similarly gives
+\begin{equation}
+ \Delta(\alpha)=\frac{(\alpha,2\boldsymbol Q-\alpha)}2,\qquad
+ \alpha=\boldsymbol Q+p\quad\Longrightarrow\quad
+ \Delta=\frac{\boldsymbol Q^2-p^2}2.
+\end{equation}
+Thus permutations of the components of $p$ preserve the dimension. They also preserve the cubic invariant
+\begin{equation}
+ I_3(p)=\prod_{j=1}^3(p,h_j)=p_1p_2p_3,\qquad \sum_jp_j=0.
+\end{equation}
+For $b=1/2$ and $p=(1/3,-1/5,-2/15)$, the numerical size of the background and the two invariants are
+\begin{equation}
+ Q=\tfrac52,\quad c=152,\quad p^2=\tfrac{38}{225},\quad
+ \Delta=\tfrac{5549}{900},\quad I_3=\tfrac2{225}.
+\end{equation}
+These rational momenta provide meromorphic algebraic examples. They are not a choice of unitary Toda integration contour.
+
+Normalize the additional current by
+\begin{equation}
+ \begin{gathered}W(z)=\sum_nW_nz^{-n-3},\quad [L_m,W_n]=(2m-n)W_{m+n},\quad
+ \\w=i\sqrt{\frac{48}{22+5c}}I_3(p),\quad W_0|\alpha\rangle=w|\alpha\rangle.\end{gathered}
+\end{equation}
+The square root is positive real for real $b>0$. The factor $i$ is part of this analytic convention. In the ordered level-one basis $(L_{-1}|\alpha\rangle,W_{-1}|\alpha\rangle)$ the contravariant form is
+\begin{equation}
+ G_1=\begin{pmatrix}
+ 2\Delta&3w\\
+ 3w&\displaystyle\Delta\left[\frac{32(\Delta+1/5)}{22+5c}-\frac15\right]
+ \end{pmatrix}.
+\end{equation}
+The first entry follows from $[L_1,L_{-1}]=2L_0$, and the mixed entry from $[L_1,W_{-1}]=3W_0$. The last entry uses the spin-three commutator in the chosen normalization. This is a bilinear algebraic form. An imaginary mixed entry does not diagnose failure of a positive physical inner product, since positivity was never imposed here.
+
+A sign change of the current changes only the mixed entries,
+\begin{equation}
+ W\longmapsto-W,\quad w\longmapsto-w,\qquad
+ G_1\longmapsto D G_1D,\quad D=\operatorname{diag}(1,-1).
+\end{equation}
+In particular its determinant and both diagonal entries are invariant. This accounts for the sign translation from the defining weights used in the source normalization.
+
+Now choose $\alpha=\kappa\omega_2$. Direct substitution into the determinant gives
+\begin{equation}
+ \det G_1=0,\qquad
+ G_1\binom{-3w/(2\Delta)}1=0,\qquad
+ \left(W_{-1}-\frac{3w}{2\Delta}L_{-1}\right)|\kappa\omega_2\rangle=0,
+ \quad\Delta\ne0.
+\end{equation}
+This is the semi-degenerate null relation. It removes one of the two independent level-one descendants. For $b=1/2$, $\kappa=7/5$ the actual entries are
+\begin{equation}
+ \begin{gathered}\Delta_\kappa=\frac{427}{150},\quad
+ w_\kappa=-\frac{20069\sqrt{2346}\,i}{2639250},\quad
+ \\G_1=\begin{pmatrix}
+ 427/75&-20069\sqrt{2346}\,i/879750\\
+ -20069\sqrt{2346}\,i/879750&-943243/4398750
+ \end{pmatrix}.\end{gathered}
+\end{equation}
+The same operation at the generic momentum used above gives instead
+\begin{equation}
+ \det G_1(\boldsymbol Q+p)=\frac{163842599921}{35629875000}\ne0.
+\end{equation}
+It would therefore be incorrect to impose the semi-null relation on a generic vertex.
+
+The relation has a concrete use in a three-point amplitude. Normalize the primary amplitude at $z=1$ and use scale covariance,
+\begin{equation}
+ \langle\alpha_L|V_\kappa(z)|\alpha_R\rangle
+ =z^{\Delta_L-\Delta_\kappa-\Delta_R},\qquad
+ \langle\alpha_L|(L_{-1}V_\kappa)(z)|\alpha_R\rangle
+ =\partial_z z^{\Delta_L-\Delta_\kappa-\Delta_R}.
+\end{equation}
+The null state then determines the one spin-three descendant amplitude,
+\begin{equation}
+ \langle\alpha_L|(W_{-1}V_\kappa)(1)|\alpha_R\rangle
+ =\frac{3w_\kappa}{2\Delta_\kappa}
+ (\Delta_L-\Delta_\kappa-\Delta_R).
+\end{equation}
+For the generic momenta $\alpha_L=\boldsymbol Q+p_1$ and $\alpha_R=\boldsymbol Q+p_2$ with
+\begin{equation}
+p_1=(1/3,-1/5,-2/15),\qquad p_2=(-1/7,2/9,-5/63),
+\end{equation}
+the descendant amplitude is $26984063\sqrt{2346}\,i/2327818500$. The calculation identifies precisely the extra information supplied by a semi-degenerate insertion. Virasoro derivatives alone do not determine a generic spin-three vertex. The higher-rank AGT proposal associates suitable semi-degenerate fields with simple punctures, but this finite calculation has not yet compared an $SU(3)$ instanton coefficient.
+
+\section{A controlled higher-rank block}
+\label{sec:XIB4-higher}
+
+Can the spin-three Ward identities produce a scalar equation for a four-point block? A fully degenerate insertion provides three possible fusion channels. A generic choice of the other three fields still leaves extra descendant amplitudes. The semi-degenerate field of the preceding section removes the needed freedom in one particular configuration,
+\begin{equation}
+ \Psi(z)=\langle V_{-b\omega_1}(z)V_{\alpha_1}(0)
+ V_{\kappa\omega_2}(1)V_{\alpha_2}(\infty)\rangle_{\rm chiral}.
+\end{equation}
+The resulting third-order equation is a sourced null/Ward result for this configuration. We will derive its series and exponents, rather than infer a generic Toda equation from the number of channels.
+
+\begin{figure}[htbp]
+\centering\input{chapter-XVII.4/figures/toda.tex}
+\caption{The special Toda four-point block. The field at $z$ is fully degenerate, the field at $1$ is semi-degenerate, and the other two momenta are generic. The three labels on the fusion lines are the momenta permitted next to the fully degenerate insertion. Removing the semi-degenerate restriction changes the Ward problem.}
+\label{fig:XIB4-toda}
+\end{figure}
+
+Let $p_i=\alpha_i-\boldsymbol Q$ and separate the coordinate factors,
+\begin{equation}
+ \Psi=z^r(1-z)^sG,\qquad r=b(\alpha_1,h_1),\quad s=b\kappa/3,\qquad
+ \theta=z\partial_z.
+\end{equation}
+The parameters and scalar equation in this normalization are
+\begin{align}
+ A_j&=\frac{b\kappa}{3}-\frac{2b^2}{3}+b(p_1,h_1)+b(p_2,h_j),\quad j=1,2,3,\\
+ B_j&=1+b(p_1,h_1-h_{j+1}),\quad j=1,2.
+\end{align}
+\begin{equation}
+ \left[z\prod_{j=1}^3(\theta+A_j)
+ -\theta(\theta+B_1-1)(\theta+B_2-1)\right]G=0.
+\end{equation}
+The background term $-2b^2/3$ is essential to the fusion exponents. The chiral powers $r,s$ are half the corresponding powers in the full correlator written as absolute-value factors. We are selecting a chiral solution with $G(0)=1$, without assembling a full single-valued correlator.
+
+To solve near zero, set $G=\sum_{n\ge0}c_nz^n$. Since $\theta z^n=nz^n$, the two terms contribute to the same coefficient with adjacent indices,
+\begin{equation}
+ \prod_{j=1}^3(n-1+A_j)c_{n-1}
+ -n(n-1+B_1)(n-1+B_2)c_n=0,\qquad n\ge1.
+\end{equation}
+Using the rising factorials $(a)_0=1$ and $(a)_n=\prod_{k=0}^{n-1}(a+k)$ gives
+\begin{equation}
+ \frac{c_n}{c_{n-1}}=
+ \frac{\prod_j(n-1+A_j)}{n(n-1+B_1)(n-1+B_2)},\qquad
+ c_n=\frac{(A_1)_n(A_2)_n(A_3)_n}{n!(B_1)_n(B_2)_n}.
+\end{equation}
+This is ${}_3F_2(A_1,A_2,A_3;B_1,B_2;z)$. The formula specifies a local branch for $|z|<1$. If a $B_j$ is a nonpositive integer, the recurrence denominator vanishes and a resonant prescription is necessary. Cancellation in a specially terminating case must be analyzed before substitution.
+
+With $b=1/2$, $\kappa=7/5$, and the two $p_i$ of the previous section, the parameters are
+\begin{equation}
+ (A_1,A_2,A_3)=\left(\frac{17}{105},\frac{31}{90},\frac{61}{315}\right),\qquad
+ (B_1,B_2)=\left(\frac{19}{15},\frac{37}{30}\right),\quad
+ (r,s)=\left(\frac{17}{12},\frac7{30}\right).
+\end{equation}
+The first two steps of the recurrence retain a useful factorized form,
+\begin{align}
+ c_1&=\frac{(17/105)(31/90)(61/315)}{(19/15)(37/30)}
+ =\frac{32147}{4650345},\\
+ c_2&=c_1\frac{(122/105)(121/90)(376/315)}{2(34/15)(67/30)}
+ =\frac{2624004548}{2061056155725}.
+\end{align}
+For example, substituting $1+c_1z+c_2z^2$ into the operator cancels the coefficients through $z^2$. The remaining $z^3$ term determines $c_3$ rather than invalidating the truncated calculation.
+
+The indicial equation at zero comes from the second product in the operator. Restoring the power $z^r$ gives three exponents,
+\begin{equation}
+ \nu_j=r+\{0,1-B_1,1-B_2\}_j
+ =\Delta(\alpha_1-bh_j)-\Delta(\alpha_1)-\Delta(-b\omega_1).
+\end{equation}
+In this example they are $17/12$, $23/20$, and $71/60$. At infinity the leading first product gives $G\sim z^{-A_j}$, so the growth powers and the local exponents in $w=1/z$ are
+\begin{equation}
+ \gamma_j=r+s-A_j
+ =\Delta(\alpha_2)-\Delta(\alpha_2-bh_j)-\Delta(-b\omega_1),
+ \qquad \nu_j^{(\infty)}=-\gamma_j.
+\end{equation}
+Here $r+s=33/20$ and hence $\gamma_j=33/20-A_j$. These expressions test all three channels, including the coordinate powers that a reduced series alone would conceal.
+
+The need for the extra insertion restriction can be seen already in the Ward balance of the sourced third-order construction. The three generic contributions would have sum $9b^2$, whereas closure requires $8b^2$. The special field changes that sum,
+\begin{equation}
+ 3(3b^2)=9b^2\ne8b^2,\qquad
+ 2(3b^2)+2b^2=8b^2.
+\end{equation}
+This is a diagnosis of the generic closure obstruction, not a derivation of all higher null relations from a single numerical equality. The semi-null relation identifies which independent descendant has been removed.
+
+As a transfer calculation, keep $p_1$ fixed and change $b=2/3$, $\kappa=5/4$, $p_2=(1/4,-1/6,-1/12)$. Repeating the same recurrence gives
+\begin{equation}
+ G=1+\frac{2500}{874557}z+\frac{17921875}{39708326736}z^2
+ +\frac{5872998437500}{40705430119815591}z^3+O(z^4).
+\end{equation}
+Changing the momenta changes the coefficients without changing the reason the equation closes. A generic replacement of the semi-degenerate field would change the problem itself. This bounded example motivates the defect insertion below, where the rank-one equation can be derived completely and its connection problem solved exactly.
+
+\section{A surface defect and the BPZ equation}
+\label{sec:XIB4-bpz}
+
+A surface defect preserves a two-dimensional subalgebra on a real two-dimensional submanifold of four-dimensional spacetime. In the source correspondence, a simple surface defect is represented by a degenerate Liouville insertion. Its position on the marked curve becomes a variable of the block. That identification is a physical premise. The null relation and its differential consequences can then be calculated within conformal theory.
+
+The equivariant convention of Chapter~3 is $b^2=\epsilon_1/\epsilon_2$. Choose the dual parameter for the insertion,
+\begin{equation}
+ \beta=b^{-1},\qquad Q=\beta+\beta^{-1},\qquad
+ h_d=\Delta(-\beta/2)=-\frac12-\frac{3\beta^2}{4},\quad
+ \Delta(\alpha)=\alpha(Q-\alpha).
+\end{equation}
+In the earlier Kac convention $h_{rs}=Q^2/4-(rb+s/b)^2/4$, this is $h_{12}$. The source calls the same insertion $(2,1)$ while calling its parameter $\beta$ by the name $b$. The state and null vector, rather than the index names, fix the equation.
+
+Use the ordered level-two basis $(L_{-2},L_{-1}^2)|h_d\rangle$. The matrix recalled from Chapter~3 obeys
+\begin{equation}
+ G_2=\begin{pmatrix}4h_d+c/2&6h_d\\6h_d&4h_d(2h_d+1)\end{pmatrix},\quad
+ c=1+6Q^2,\qquad G_2\binom{\beta^2}{1}=0.
+\end{equation}
+For example, its first component is $\beta^2(4h_d+c/2)+6h_d=0$ after inserting $h_d$. Its second component vanishes by the same substitution. Thus the quotient relation is
+\begin{equation}
+ (L_{-1}^2+\beta^2L_{-2})|h_d\rangle=0.
+\end{equation}
+It annihilates the chosen chiral amplitude only when its three-point couplings descend to the quotient. For an external degenerate insertion the restriction is at the vertex incident to that insertion in each channel,
+\begin{equation}
+ \alpha_s=\alpha_0\pm\beta/2,\qquad
+ \alpha_t=\alpha_1\pm\beta/2.
+\end{equation}
+The other generic vertex has no further degenerate fusion constraint. An internal null representation would require quotient-compatible couplings at both incident vertices. Substituting a degenerate weight in a generic inverse Gram matrix does not implement either quotient.
+
+\begin{figure}[htbp]
+\centering\input{chapter-XVII.4/figures/bpz.tex}
+\caption{The rank-one four-point block with one external degenerate field. The two channels adjacent to this field fuse with $\alpha_0$ or $\alpha_1$. The displayed pairs of momenta are alternative local fusion choices. A restriction is imposed at the incident vertex in the channel being used.}
+\label{fig:XIB4-bpz}
+\end{figure}
+
+Let
+\begin{equation}
+ F(z)=\langle V_{\alpha_\infty}(\infty)V_{\alpha_1}(1)
+ V_{-\beta/2}(z)V_{\alpha_0}(0)\rangle.
+\end{equation}
+The stress-tensor Ward identity replaces $L_{-2}$ by $\sum_i[h_i/(z-z_i)^2+\partial_{z_i}/(z-z_i)]$. To fix the positions, first eliminate derivatives of the heavy insertions using translations and dilations. Writing $K=h_0+h_1+h_d-h_\infty$, one obtains
+\begin{equation}
+ \partial_1F=-z\partial_zF-KF,\qquad
+ \partial_0F=(z-1)\partial_zF+KF.
+\end{equation}
+It follows, retaining the constant contribution, that
+\begin{equation}
+ \frac{\partial_0F}{z}+\frac{\partial_1F}{z-1}
+ =\frac{1-2z}{z(z-1)}\partial_zF-\frac{K}{z(z-1)}F.
+\end{equation}
+The reduced null equation is therefore
+\begin{equation}
+ \left[\beta^{-2}\partial_z^2+\frac{1-2z}{z(z-1)}\partial_z
+ +\frac{h_0}{z^2}+\frac{h_1}{(z-1)^2}
+ -\frac{h_0+h_1+h_d-h_\infty}{z(z-1)}\right]F=0.
+\end{equation}
+The derivative term is a consequence of fixing coordinates. It is present at finite $\beta$ and cannot be dropped.
+
+Factor the branch that fuses to $\alpha_0-\beta/2$,
+\begin{equation}
+ F=z^r(1-z)^sf,\quad r=\beta\alpha_0,\quad s=\beta\alpha_1,\qquad
+ g=\partial_z\log[z^r(1-z)^s]=\frac rz+\frac{s}{z-1}.
+\end{equation}
+If $P=(1-2z)/[z(z-1)]$ and $V$ denotes the potential above, conjugation gives
+\begin{equation}
+ z^{-r}(1-z)^{-s}\mathcal D z^r(1-z)^s
+ =\beta^{-2}\partial_z^2+(P+2\beta^{-2}g)\partial_z
+ +V+Pg+\beta^{-2}(g'+g^2).
+\end{equation}
+The double poles cancel. Multiplication by $\beta^2z(1-z)$ leaves
+\begin{equation}
+ z(1-z)f''+[C-(A+B+1)z]f'-ABf=0,
+\end{equation}
+where the full parameter map is
+\begin{align}
+ A&=\beta(\alpha_0+\alpha_1+\alpha_\infty-Q-\beta/2),\\
+ B&=\beta(\alpha_0+\alpha_1-\alpha_\infty-\beta/2),\qquad
+ C=2\beta\alpha_0-\beta^2.
+\end{align}
+The two solutions and their actual coordinate powers are
+\begin{align}
+ F_1&=z^r(1-z)^s{}_2F_1(A,B;C;z),\\
+ F_2&=z^{r+1-C}(1-z)^s
+ {}_2F_1(A-C+1,B-C+1;2-C;z).
+\end{align}
+At zero their exponents are $\beta\alpha_0$ and $\beta(Q-\alpha_0)$. Direct expansion of $\Delta$ verifies
+\begin{equation}
+ \Delta(\alpha_0\mp\beta/2)-\Delta(\alpha_0)-h_d
+ =\begin{cases}\beta\alpha_0,&-\\\beta(Q-\alpha_0),&+.\end{cases}
+\end{equation}
+The growth powers at infinity are $r+s-A$ and $r+s-B$. These powers will reappear in the monodromy calculation.
+
+For the recurring example choose
+\begin{equation}
+ \beta=\tfrac12,\quad
+ (\alpha_0,\alpha_1,\alpha_\infty)=
+ (\tfrac{19}{12},\tfrac{169}{420},\tfrac{163}{140}),\quad
+ (A,B,C)=(\tfrac15,\tfrac27,\tfrac43),\quad
+ (r,s)=(\tfrac{19}{24},\tfrac{169}{840}).
+\end{equation}
+All powers use real logarithms on $0<z<1$, followed by continuation on a slit plane. This is an analytic continuation of CFT momenta, rather than a principal-spectrum Liouville state.
+
+The defect interpretation also distinguishes several physical objects. In the infrared source construction, a point on the spectral curve projects to $z$ on the marked curve, while derivatives of an open-path twisted superpotential $\mathcal W_{\rm def}$ give Abel--Jacobi couplings,
+\begin{equation}
+ t_i=\frac{\partial\mathcal W_{\rm def}}{\partial a_i}.
+\end{equation}
+This does not impose a global equality $z=\exp(2\pi i t)$. A line operator is supported on a one-dimensional locus. Creation, transport and fusion of degenerate fields can define a line action on blocks in the source construction. The ordinary monodromy of the scalar equation alone is not a computed line expectation value. Next we add a bulk modulus distinct from $z$ and ask which part of the equation survives a fixed-$\epsilon_1$ limit.
+
+\section{Keeping one equivariant parameter}
+\label{sec:XIB4-ns}
+
+The four-point example has three heavy insertions and no independent bulk accessory modulus. For a four-punctured bulk sphere we must instead retain heavy fields at $0,q,1,\infty$, together with the degenerate insertion at $z$. The variable $q$ is the bulk cross ratio. The variable $z$ specifies the insertion. Their derivatives have different physical jobs.
+
+\begin{figure}[htbp]
+\centering\input{chapter-XVII.4/figures/ns.tex}
+\caption{The five-point block has a movable defect insertion at $z$ and a distinct bulk modulus $q$. The first limit keeps $\hbar=\epsilon_1$ and produces a quantum differential equation, conditional on block factorization. The subsequent limit $\hbar\to0$ gives an algebraic curve. Endpoint and monodromy choices are additional operations.}
+\label{fig:XIB4-ns}
+\end{figure}
+
+Let $K=h_0+h_q+h_1+h_d-h_\infty$. Translations and dilations now give
+\begin{equation}
+ \partial_1F=-zF_z-qF_q-KF,\qquad
+ \partial_0F=(z-1)F_z+(q-1)F_q+KF.
+\end{equation}
+Combining the three heavy-field derivative terms yields the exact identity
+\begin{equation}
+ \frac{\partial_0F}{z}+\frac{\partial_qF}{z-q}+\frac{\partial_1F}{z-1}
+ =P F_z+A_q F_q-\frac{K}{z(z-1)}F,
+\end{equation}
+with
+\begin{equation}
+ P=\frac{1-2z}{z(z-1)},\qquad
+ A_q=\frac{q(q-1)}{z(z-1)(z-q)}.
+\end{equation}
+The finite-parameter equation is a partial differential equation,
+\begin{equation}
+ [\beta^{-2}\partial_z^2+P\partial_z+A_q\partial_q+V]F=0,\qquad
+ V=\frac{h_0}{z^2}+\frac{h_q}{(z-q)^2}+\frac{h_1}{(z-1)^2}
+ -\frac K{z(z-1)}.
+\end{equation}
+In particular no accessory number can replace $\partial_q$ before specifying the block and the limiting operation.
+
+Take $\epsilon_1=\hbar\ne0$, $\epsilon_2=e\to0$, and choose one branch of $s_0^2=\hbar e$. A mass-fixed scaling is
+\begin{equation}
+ \beta^2=\frac e\hbar,\qquad
+ \alpha_i=\frac Q2+\frac{m_i}{s_0},\qquad
+ h_i=\frac{(\hbar+e)^2/4-m_i^2}{\hbar e}.
+\end{equation}
+The centered momenta $m_i$ have mass dimension one. They are not yet identified with geometric residues with a fixed physical normalization or Lagrangian hypermultiplet masses. The variables $z,q,\alpha_i$ are dimensionless.
+
+Assume the selected fusion-compatible block has differentiated local asymptotics
+\begin{equation}
+ F(z,q)=e^{\mathcal W_{\rm CFT}(q)/e}
+ [\psi(z,q)+O(e)].
+\end{equation}
+Here $\mathcal W_{\rm CFT}$ has mass dimension one. Differentiation must preserve the indicated orders locally away from punctures and turning points. Existence of such a factorization is an analytic and physical premise. The simultaneous small-parameter semiclassics of the defect source is not a proof of this fixed-$\hbar$ assumption.
+
+The derivatives that carry the limiting equation are
+\begin{equation}
+ e^{-\mathcal W_{\rm CFT}/e}F_{zz}=\psi_{zz}+O(e),\qquad
+ e^{-\mathcal W_{\rm CFT}/e}F_q
+ =\frac{\partial_q\mathcal W_{\rm CFT}}e\psi+\psi_q+O(1).
+\end{equation}
+After multiplying the PDE by $\hbar e$, the kinetic term and weights have finite limits,
+\begin{equation}
+ \hbar e\beta^{-2}=\hbar^2,\qquad
+ \lim_{e\to0}\hbar e h_i=k_i=\frac{\hbar^2}{4}-m_i^2,
+ \qquad\lim_{e\to0}\hbar e h_d=0.
+\end{equation}
+The terms $\hbar e P\psi_z$ and $\hbar e A_q\psi_q$ vanish at this order. The differentiated exponential survives in the second term and gives
+\begin{equation}
+ [\hbar^2\partial_z^2+t_{\rm NS}(z)]\psi=0,\qquad
+ U=\hbar\partial_q\mathcal W_{\rm CFT},
+\end{equation}
+where
+\begin{equation}
+ \begin{split}
+ t_{\rm NS}(z)={}&\frac{k_0}{z^2}+\frac{k_q}{(z-q)^2}+\frac{k_1}{(z-1)^2}
+ -\frac{k_0+k_q+k_1-k_\infty}{z(z-1)}\\
+ &+\frac{q(q-1)U}{z(z-1)(z-q)}.
+ \end{split}
+\end{equation}
+Both terms have mass dimension two. The kinetic term fixes the orientation of the degenerate insertion for this limit. Choosing $V_{-b/2}$ would give $\hbar e b^{-2}=e^2$, losing this finite kinetic coefficient. The disappearance of the first derivative here follows from scaling the exact equation; deleting it at finite $e$ would change the equation.
+
+The pole and infinity conditions can be read off directly,
+\begin{equation}
+ \lim_{z\to z_i}(z-z_i)^2t_{\rm NS}=k_i,\quad z_i=0,q,1,\qquad
+ \operatorname*{Res}_{z=q}t_{\rm NS}=U,\qquad
+ \lim_{z\to\infty}z^2t_{\rm NS}=k_\infty.
+\end{equation}
+For completeness put $D=k_0+k_q+k_1-k_\infty$. The simple-pole residues at zero and one are
+\begin{equation}
+ c_0=D+(q-1)U,\qquad c_1=-D-qU,\qquad
+ c_q=U,\qquad c_0+c_1+c_q=0.
+\end{equation}
+Expanding the simple poles at infinity gives $k_0+k_q+k_1+qc_q+c_1=k_\infty$, which explains the coefficient of the compensating rational term. These are constraints on a potential with an unspecified $U$. No four-heavy accessory function has been evaluated here.
+
+A three-heavy specialization retains the Gauss parameters along a fixed mass ray,
+\begin{equation}
+ A=\frac12+\frac{m_0+m_1+m_\infty}{\hbar},\qquad
+ B=\frac12+\frac{m_0+m_1-m_\infty}{\hbar},\qquad
+ C=1+\frac{2m_0}{\hbar}.
+\end{equation}
+These parameters are in fact independent of $e$ in the specified centered-mass scaling. The coordinate powers are not,
+\begin{equation}
+ r=\frac12+\frac{e}{2\hbar}+\frac{m_0}{\hbar},\qquad
+ s=\frac12+\frac{e}{2\hbar}+\frac{m_1}{\hbar}.
+\end{equation}
+For $(m_0,m_1,m_\infty)/\hbar=(1/6,-89/210,-3/70)$, the same $(A,B,C)=(1/5,2/7,4/3)$ occurs at $\beta=1/2,1/3,1/5$ and in the NS limit. At $\beta=1/2$, $e/\hbar=1/4$ reproduces $r=19/24$ and $s=169/840$. Thus keeping the masses fixed is different from keeping the CFT momenta fixed.
+
+To compare with XVI.4 define the quantum quadratic differential by
+\begin{equation}
+ \phi_{2,\rm quant}=-t_{\rm NS},\qquad
+ [(\hbar\partial_z)^2-\phi_{2,\rm quant}]\psi=0,\qquad
+ [\hbar\partial_z,z]=\hbar.
+\end{equation}
+There is no $-i$ in this complex differential-operator convention. Substituting $\psi=\exp(S/\hbar)$ gives the exact Riccati relation
+\begin{equation}
+ p=S',\qquad p^2+\hbar p'=-t_{\rm NS}.
+\end{equation}
+A further $\hbar\to0$ limit, with finite prescribed mass and accessory family, yields
+\begin{equation}
+ x^2=-t_0(z),\qquad\lambda_{\rm geom}=x\,dz,\qquad
+ S_0=\int^z\!\pm\sqrt{-t_0(\zeta)}\,d\zeta.
+\end{equation}
+The branch and integration path must avoid turning points. This is a subsequent semiclassical construction, not the NS limit itself. Near a double pole the exact local indices solve
+\begin{equation}
+ \hbar^2\nu(\nu-1)+\frac{\hbar^2}{4}-m_i^2=0,
+ \qquad \nu=\frac12\pm\frac{m_i}{\hbar}.
+\end{equation}
+The half shift is absent from the bare leading WKB exponent. Local WKB does not select a global boundary domain or supply a resummed solution.
+
+Finally, the three twisted superpotentials encountered here have different definitions. The source gauge construction defines $\mathcal W_{\rm gauge}=\lim_{e\to0}e\log Z_{\rm gauge}$ in a specified normalization. The bulk block exponent is $\mathcal W_{\rm CFT}$, whereas $\mathcal W_{\rm def}$ was an open-path quantity. Classical, external and abelian prefactors can depend on $q$. For example,
+\begin{equation}
+ F\longmapsto e^{g(q)/e}F\quad\Longrightarrow\quad
+ \mathcal W_{\rm CFT}\longmapsto\mathcal W_{\rm CFT}+g,
+ \qquad U\longmapsto U+\hbar g'(q).
+\end{equation}
+A normalization independent of $q$ leaves $U$ unchanged. Equality with a chosen gauge twisted superpotential requires those factors and existence of the limit. Neither this local derivation nor the geometric equation fixes an absolute Seiberg--Witten period normalization. The gauge/Bethe interpretation also requires a theory, branches and boundary conditions. We next impose one explicit analytic condition in the exactly soluble example to see how selection actually occurs.
+
+\section{Monodromy and an analytic endpoint problem}
+\label{sec:XIB4-boundary}
+
+A local solution can be continued around a puncture without satisfying any particular endpoint condition. To separate these operations, first compute the connection between the zero and one bases for the recurring Gauss equation. Define the column $f^{(0)}=(f_1^{(0)},f_2^{(0)})^{\mathsf T}$ by the two reduced solutions of Section~3 and set
+\begin{align}
+ f_1^{(1)}&={}_2F_1(A,B;A+B-C+1;1-z),\\
+ f_2^{(1)}&=(1-z)^{C-A-B}
+ {}_2F_1(C-A,C-B;C-A-B+1;1-z).
+\end{align}
+Away from resonant differences and gamma poles, the Gauss connection theorem gives $f^{(0)}=Kf^{(1)}$. Its four entries are
+\begin{align}
+ K_{11}&=\frac{\Gamma(C)\Gamma(C-A-B)}{\Gamma(C-A)\Gamma(C-B)},&
+ K_{12}&=\frac{\Gamma(C)\Gamma(A+B-C)}{\Gamma(A)\Gamma(B)},\\
+ K_{21}&=\frac{\Gamma(2-C)\Gamma(C-A-B)}{\Gamma(1-A)\Gamma(1-B)},&
+ K_{22}&=\frac{\Gamma(2-C)\Gamma(A+B-C)}{\Gamma(A-C+1)\Gamma(B-C+1)}.
+\end{align}
+At resonance a limiting basis, often involving a logarithm, must replace these separate power solutions. A divergent gamma expression by itself is not a statement that the differential equation has no solution.
+
+\begin{figure}[htbp]
+\centering\input{chapter-XVII.4/figures/connection.tex}
+\caption{The two local bases are related through a common regular point by $K$. Continuation around zero or one acts on the full solution column, including its coordinate powers. In the separate endpoint problem, holomorphy of the factored function selects the analytic branch at each end of the interval.}
+\label{fig:XIB4-connection}
+\end{figure}
+
+For $(A,B,C)=(1/5,2/7,4/3)$ the actual connection is
+\begin{equation}
+ K\simeq\begin{pmatrix}1.0879788984&-0.4458256211\\
+ 1.0161323189&-0.0549269800\end{pmatrix}.
+\end{equation}
+It relates values and derivatives at $z_*=37/100$,
+\begin{equation}
+ f^{(0)}(z_*)=Kf^{(1)}(z_*),\qquad
+ \partial_zf^{(0)}(z_*)=K\partial_zf^{(1)}(z_*).
+\end{equation}
+Direct 60-digit evaluations give residuals below $10^{-49}$ for these relations. These numerical comparisons support the transcription of the exact connection theorem. They do not supply certified numerical error bounds.
+
+Take counterclockwise loops about the finite punctures with connecting paths in the usual slit plane. On the column of full solutions $F^{(0)}=z^r(1-z)^sf^{(0)}$, the two actions are
+\begin{align}
+ M_0&=\operatorname{diag}(e^{2\pi ir},e^{2\pi i(r+1-C)}),\\
+ M_1&=K\operatorname{diag}(e^{2\pi is},e^{2\pi i(s+C-A-B)})K^{-1}.
+\end{align}
+The coordinate powers therefore affect both matrices. With $r=19/24$ and $s=169/840$, the values are
+\begin{equation}
+ M_0\simeq\begin{pmatrix}.258819-.965926i&0\\0&-.965926+.258819i\end{pmatrix},
+\end{equation}
+\begin{equation}
+ M_1\simeq\begin{pmatrix}
+ 1.052335+.202901i&-.803501+.803501i\\
+ .092456-.092456i&.202901+1.052335i
+ \end{pmatrix}.
+\end{equation}
+These are solution-basis column actions. Acting on coefficient columns would require the corresponding transposed convention. Fix the loop-product convention by $M_\infty=(M_0M_1)^{-1}$. Then the infinity exponents imply
+\begin{equation}
+ \operatorname{tr}M_\infty=e^{2\pi i(A-r-s)}+e^{2\pi i(B-r-s)},\qquad
+ \det M_1=e^{2\pi i(2s+C-A-B)}.
+\end{equation}
+The nonzero off-diagonal entries of $M_1$ show how a zero-channel solution becomes a combination after continuation about one. This is ordinary scalar-equation monodromy. Its existence neither selects a boundary solution nor computes a four-dimensional Wilson-loop expectation value.
+
+Now change the question. Fix $C=4/3$ and $A+B=26/15$, let $\lambda=-AB$ vary, and demand that $f$ be holomorphic at both endpoints, with $f(0)=1$. The equation is
+\begin{equation}
+ z(1-z)f''+\left[\frac43-\frac{41}{15}z\right]f'+\lambda f=0,
+ \qquad 0<z<1.
+\end{equation}
+The local exponent pairs of $f$ are $(0,-1/3)$ at zero and $(0,-2/5)$ at one. Each endpoint consequently has exactly one normalized analytic branch. The zero-analytic solution is ${}_2F_1(A,B;4/3;z)$; its coefficient of the nonanalytic branch at one is
+\begin{equation}
+ K_{12}=\frac{\Gamma(4/3)\Gamma(2/5)}{\Gamma(A)\Gamma(B)}.
+\end{equation}
+The numerator is finite and nonzero. Since gamma has no zeros and has poles at the nonpositive integers, this coefficient vanishes precisely when
+\begin{equation}
+ A=-n\ \text{or}\ B=-n,\qquad n\in\mathbb Z_{\ge0},\qquad
+ \lambda_n=n\left(n+\frac{26}{15}\right).
+\end{equation}
+At either choice the series terminates,
+\begin{equation}
+ f_n(z)={}_2F_1\left(-n,n+\frac{26}{15};\frac43;z\right),
+\end{equation}
+so the analytic continuation has no nonanalytic term and is a polynomial. The gamma argument proves the selection for all $n$, rather than extrapolating from a finite list. The first three selected pairs are
+\begin{align}
+ (\lambda_0,f_0)&=(0,1),\\
+ (\lambda_1,f_1)&=\left(\frac{41}{15},1-\frac{41}{20}z\right),\\
+ (\lambda_2,f_2)&=\left(\frac{112}{15},1-\frac{28}{5}z+\frac{142}{25}z^2\right).
+\end{align}
+For $n=2$, the constant term in the equation is $\frac43(-28/5)+112/15=0$. The linear and quadratic terms cancel as well after inserting $f_2'=-28/5+284z/25$ and $f_2''=284/25$. This checks the spectral value against the actual polynomial.
+
+The boundary example still comes from the same BPZ mechanism. At $\beta=1/2$ it uses $\alpha_0=19/12$, $\alpha_1=33/20$, and at $n=2$ takes $\alpha_\infty=-269/60$. Thus
+\begin{equation}
+ (A,B,C)=(-2,56/15,4/3),\qquad (r,s)=(19/24,33/40).
+\end{equation}
+For the full $F$, the condition selects exponents $r$ and $s$. It does not demand that $F$ itself be single-valued. Changing instead to $A=1/7$, $B=26/15-1/7$ gives
+\begin{equation}
+ K_{12}\simeq0.3389407686\ne0,
+\end{equation}
+so the solution analytic at zero fails the endpoint condition at one. This failure has a specific coefficient and a specified forbidden branch.
+
+The equation also has a weighted differential form. With
+\begin{equation}
+ w=z^{1/3}(1-z)^{2/5},\qquad p=z^{4/3}(1-z)^{7/5},\qquad
+ \mathcal Lf=-\frac1w(pf')',
+\end{equation}
+one has $p/w=z(1-z)$ and $p'/w=4/3-41z/15$, so $\mathcal Lf=\lambda f$. Polynomial solutions have $pf'\to0$ at both endpoints. We have proved the analytic endpoint selection just imposed. Identifying a self-adjoint realization, proving its completeness, or choosing a gauge-theory Hilbert domain requires further analysis and physical input.
+
+The source gauge/Bethe construction relates suitable vacuum equations for $\mathcal W_{\rm gauge}$ to a quantum integrable-system problem after its theory and domain are specified. Our explicit endpoint example demonstrates the extra selection step. It supplies neither the uncomputed four-heavy accessory function nor a general higher-rank AGT proof. The NS limit, its subsequent WKB expansion, the further classical curve, and an exact boundary problem remain distinct constructions.
+
+\section*{Exercises}
+
+Each exercise has a finite submission and a written argument. For benchmark submissions, see \texttt{benchmark/PROTOCOL.md}. Preserve ordered momentum components, coefficient lists and matrix rows. Exact algebraic expressions may be submitted using rational arithmetic and square roots. Include the requested written arguments.
+
+\begin{enumerate}
+\item At $b=1/2$, compute $c$, $\Delta$ and $I_3$ for the generic $p$ of Section~1, and compute the two components of $G_1(-3w/(2\Delta),1)^{\mathsf T}$ at $\alpha=(7/5)\omega_2$. Explain why the latter vanishing does not imply a generic null, and why this pairing has no positivity assertion.
+\item Repeat the Toda recurrence at $b=2/3$, $\kappa=5/4$, $p_1=(1/3,-1/5,-2/15)$ and $p_2=(1/4,-1/6,-1/12)$. Submit $c_1,c_2$, the three zero exponents, and the three local infinity exponents in defining-weight order. Derive the recurrence and explain exactly which insertion restriction closes this equation.
+\item For the recurring rank-one example submit $h_d$, the ordered null coefficients in $(L_{-2},L_{-1}^2)$, $(A,B,C)$, and the ordered zero exponents. Derive the coordinate Ward elimination and explain the incident-vertex fusion condition in the $s$ and $t$ channels.
+\item Put $\hbar=2$, $(m_0,m_q,m_1,m_\infty)=(1/3,1/4,-2/5,1/7)$, $q=2/5$, and $\partial_q\mathcal W_{\rm CFT}=3/7$. Submit the retained kinetic coefficient, four $k_i$ in that order, $U$, and the three-heavy $(A,B,C)$ obtained by omitting $m_q$. Derive the limiting equation and distinguish all three $\mathcal W$'s and both successive limits.
+\item Use $(A,B,C)=(1/4,1/3,7/6)$ and $(r,s)=(2/5,1/7)$. Submit the four gamma connection entries as a two-row matrix, the two full exponents at zero, the two full exponents at one, and $\det M_1$ and $\operatorname{tr}M_\infty$. Numerical complex quantities use relative tolerance $10^{-10}$. Specify branches and the action convention, and explain the change needed at resonance.
+\item For the analytic endpoint family compute $\lambda_3$ and the ordered coefficients of $f_3$ beginning with the constant. Submit also the singular coefficient for $A=1/7$ in the same family. Prove the all-$n$ selection using the gamma theorem, and identify the additional choices needed for a gauge Hilbert-space interpretation.
+\end{enumerate}
+
+\section*{Take-home message}
+
+A semi-degenerate field removes an independent spin-three descendant and makes one special higher-rank equation calculable. A rank-one external null field gives a fusion-compatible BPZ equation with nontrivial coordinate powers. Conditional NS factorization turns the five-point PDE into a quantum differential equation with a shifted mass term and an accessory function. A separate analytic endpoint condition selects discrete values in the exactly solved Gauss family.
+
+Before proceeding, the reader should be able to recover the Toda recurrence from its Euler operator, retain the full BPZ powers in monodromy, derive the accessory residue without assigning it a Coulomb period, and explain why a local quantum curve alone does not define a spectrum.
+
+\section*{Sources and scope}
+
+\noindent\textbf{\S1.} The free-boson central charge, dimensions, cubic invariant, explicit Gram matrix, its semi-null and the low descendant Ward substitution are \textbf{[MATH]} calculations in the displayed conventions. The spin-three algebra and semi-degenerate relation follow \cite{Wyllard2009Toda}, arXiv:0907.2189v2, equations 3.2--3.19, and \cite{FateevLitvinov2005ODE}, arXiv:hep-th/0505120v1, equations 2--4. The defining weights of Wyllard's equation 3.22 have the opposite sign, so $W_{\rm here}=-W_{\rm source}$ and only mixed Gram entries reverse sign. The higher-rank AGT and simple-puncture interpretation is a sourced \textbf{[CONJ+]} premise from Wyllard, equations 3.21--3.24 and section 3.3. No $SU(3)$ instanton match is calculated.
+
+\medskip\noindent\textbf{\S2.} The special third-order null/Ward equation is imported from Fateev--Litvinov, equations 8--14 and 17. The recurrence, finite coefficients and both sets of fusion exponents are \textbf{[MATH]} consequences of that equation. Its external semi-degenerate restriction is essential. The chiral solution is not the full Toda correlator.
+
+\medskip\noindent\textbf{\S3.} The rank-one null, coordinate Ward elimination, prefactor reduction and fusion exponents are \textbf{[MATH]} identities. The physical defect dictionary is a \textbf{[CONJ+]} source premise of \cite{AGGTV2009Defects}, arXiv:0909.0945v2, equation 2.12, section 3.1, and appendix B.1, printed pages 52--54. Its parameter $b$ is our $\beta$, and its $(2,1)$ field is our $h_{12}$. Surface and line interpretations require the additional source constructions described there.
+
+\medskip\noindent\textbf{\S4.} The five-point PDE is an exact Ward calculation. Its NS operator, pole coefficients, mass shift and Riccati equation are \textbf{[MATH]} conditional on the stated differentiable factorization. Existence of that factorization and equality to a normalized gauge twisted superpotential remain \textbf{[CONJ+]} premises. \cite{NekrasovShatashvili2009Quantization}, arXiv:0908.4052v1, equations 3.5--3.8, supplies the fixed-parameter physical limit. AGGTV equation 2.14 uses simultaneous semiclassics and does not prove that assumption. The four-heavy accessory function, absolute physical periods, and global WKB completion remain uncomputed.
+
+\medskip\noindent\textbf{\S5.} The exact Gauss connection theorem is sourced from AGGTV appendix B.1, equations B.10--B.13. Full monodromy and the analytic endpoint selection are \textbf{[MATH]} consequences in the specified nonresonant bases. The high-precision comparisons have no certified numerical error bound. The endpoint condition belongs to the factored function $f$; no gauge Hilbert spectrum or self-adjoint completeness is established. The wider gauge/Bethe interpretation is a \textbf{[CONJ+]} premise of Nekrasov--Shatashvili, equations 2.17--2.19, 3.7--3.8 and section 5.3.1.
+
+\printbibliography[heading=subbibliography,title={References}]

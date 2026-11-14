@@ -1,0 +1,14 @@
+\begin{tikzpicture}[x=1.7cm,y=.65cm,>=Latex,font=\small]
+\draw[->] (0,0)--(5.2,0) node[right] {$s$};
+\draw[->] (0,0)--(0,5.3) node[above] {$R_X(s)$};
+\draw[dotted] (.35,0)--(.35,4.5);
+\node[below] at (.35,0) {$\epsilon$};
+\draw[very thick,RoyalBlue,domain=.2:5,samples=100] plot (\x,{sqrt(3)/(2*\x)});
+\draw[very thick,BrickRed,domain=.32:5,samples=100] plot (\x,{sqrt(2)/\x});
+\draw[thick,dashed,RoyalBlue,domain=0:5,samples=90] plot (\x,{sqrt(3)/(2*(\x+1))});
+\node[anchor=west,BrickRed] at (1.8,4.5) {$[3]:\ \sqrt2/s$};
+\node[anchor=west,RoyalBlue] at (1.8,3.6) {$[2]:\ \sqrt3/(2s)$};
+\node[anchor=west,RoyalBlue] at (1.8,2.7) {$[2],\ c=1:\ \sqrt3/[2(s+1)]$};
+\foreach \x in {1,2,3,4,5}{\draw (\x,.07)--(\x,-.07) node[below] {\x};}
+\foreach \y in {1,2,3,4,5}{\draw (.04,\y)--(-.04,\y) node[left] {\y};}
+\end{tikzpicture}

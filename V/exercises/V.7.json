@@ -1,0 +1,461 @@
+[
+  {
+    "id": "IV07-E1",
+    "exercise_id": "V.7.E1",
+    "native_task": "IV07-E1",
+    "question": "Use the unrefined IKP frame q_v=r^2, rho_i=-i+1/2, x_i=r^(1-2i), and Q=q_C. Choose any exact rational 1<r<=4. All scientific answer entries are exact rational strings. Submit schur=[s_(1)(x),s_(2)(x),s_(1,1)(x)], skew=s_((2,1)/(1))(x), and vertex=C_((1),(1),(1)). Define skew Schur by det(h_(lambda_i-eta_j-i+j)), h_0=1, h_k=0 for k<0, with sum h_k z^k=prod_i(1-x_i z)^(-1). Use C_(lambda,mu,nu)=r^kappa(lambda) s_nu(x) sum_eta s_(lambda^t/eta)(r^(2nu_i-2i+1)) s_(mu/eta)(r^(2nu_i^t-2i+1)), kappa=sum lambda_i(lambda_i-2i+1). The three occupied legs are an algebraic example of the supplied rule, not a general GW-equivalence proof.",
+    "mode": "graded",
+    "submission_schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "r": {
+          "type": "string",
+          "pattern": "^-?(?:0|[1-9][0-9]*)(?:/[1-9][0-9]*)?(?![\\s\\S])",
+          "maxLength": 128,
+          "description": "Exact rational string; numerator has optional minus; denominator is positive. Integer-valued strings are allowed; JSON numeric answers are not."
+        },
+        "schur": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^-?(?:0|[1-9][0-9]*)(?:/[1-9][0-9]*)?(?![\\s\\S])",
+            "maxLength": 128,
+            "description": "Exact rational string; numerator has optional minus; denominator is positive. Integer-valued strings are allowed; JSON numeric answers are not."
+          },
+          "minItems": 3,
+          "maxItems": 3
+        },
+        "skew": {
+          "type": "string",
+          "pattern": "^-?(?:0|[1-9][0-9]*)(?:/[1-9][0-9]*)?(?![\\s\\S])",
+          "maxLength": 128,
+          "description": "Exact rational string; numerator has optional minus; denominator is positive. Integer-valued strings are allowed; JSON numeric answers are not."
+        },
+        "vertex": {
+          "type": "string",
+          "pattern": "^-?(?:0|[1-9][0-9]*)(?:/[1-9][0-9]*)?(?![\\s\\S])",
+          "maxLength": 128,
+          "description": "Exact rational string; numerator has optional minus; denominator is positive. Integer-valued strings are allowed; JSON numeric answers are not."
+        }
+      },
+      "required": [
+        "r",
+        "schur",
+        "skew",
+        "vertex"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "id": "IV07-E2",
+    "exercise_id": "V.7.E2",
+    "native_task": "IV07-E2",
+    "question": "Use the unrefined IKP frame q_v=r^2, rho_i=-i+1/2, x_i=r^(1-2i), and Q=q_C. Choose any exact rational 1<r<=4. All scientific answer entries are exact rational strings. For chosen integer order between 1 and 4, compute the matched resolved-conifold sum Z_red=sum_lambda (-Q)^|lambda| s_lambda(x)s_(lambda^t)(x) through that order, and submit coefficients=[c_0,...,c_order]. Empty partition is included, all external partitions are empty, no extra framing and no degree-zero factor. Compare with prod_(m>=1)(1-Q r^(-2m))^m, first defined as a formal series in u=r^(-2) and Q. Submit every coefficient, not a claimed identity token. Here s_lambda(x)=r^(-|lambda|-2n(lambda))/prod_((i,j) in lambda)(1-r^(-2h_ij)), n(lambda)=sum_i(i-1)lambda_i and h_ij=lambda_i-j+lambda_j^t-i+1; lambda^t is the transposed Young diagram.",
+    "mode": "graded",
+    "submission_schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "r": {
+          "type": "string",
+          "pattern": "^-?(?:0|[1-9][0-9]*)(?:/[1-9][0-9]*)?(?![\\s\\S])",
+          "maxLength": 128,
+          "description": "Exact rational string; numerator has optional minus; denominator is positive. Integer-valued strings are allowed; JSON numeric answers are not."
+        },
+        "order": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 4
+        },
+        "coefficients": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^-?(?:0|[1-9][0-9]*)(?:/[1-9][0-9]*)?(?![\\s\\S])",
+            "maxLength": 128,
+            "description": "Exact rational string; numerator has optional minus; denominator is positive. Integer-valued strings are allowed; JSON numeric answers are not."
+          },
+          "minItems": 2,
+          "maxItems": 5
+        }
+      },
+      "required": [
+        "r",
+        "order",
+        "coefficients"
+      ],
+      "additionalProperties": false,
+      "oneOf": [
+        {
+          "properties": {
+            "order": {
+              "const": 1
+            },
+            "coefficients": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^-?(?:0|[1-9][0-9]*)(?:/[1-9][0-9]*)?(?![\\s\\S])",
+                "maxLength": 128,
+                "description": "Exact rational string; numerator has optional minus; denominator is positive. Integer-valued strings are allowed; JSON numeric answers are not."
+              },
+              "minItems": 2,
+              "maxItems": 2
+            }
+          }
+        },
+        {
+          "properties": {
+            "order": {
+              "const": 2
+            },
+            "coefficients": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^-?(?:0|[1-9][0-9]*)(?:/[1-9][0-9]*)?(?![\\s\\S])",
+                "maxLength": 128,
+                "description": "Exact rational string; numerator has optional minus; denominator is positive. Integer-valued strings are allowed; JSON numeric answers are not."
+              },
+              "minItems": 3,
+              "maxItems": 3
+            }
+          }
+        },
+        {
+          "properties": {
+            "order": {
+              "const": 3
+            },
+            "coefficients": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^-?(?:0|[1-9][0-9]*)(?:/[1-9][0-9]*)?(?![\\s\\S])",
+                "maxLength": 128,
+                "description": "Exact rational string; numerator has optional minus; denominator is positive. Integer-valued strings are allowed; JSON numeric answers are not."
+              },
+              "minItems": 4,
+              "maxItems": 4
+            }
+          }
+        },
+        {
+          "properties": {
+            "order": {
+              "const": 4
+            },
+            "coefficients": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^-?(?:0|[1-9][0-9]*)(?:/[1-9][0-9]*)?(?![\\s\\S])",
+                "maxLength": 128,
+                "description": "Exact rational string; numerator has optional minus; denominator is positive. Integer-valued strings are allowed; JSON numeric answers are not."
+              },
+              "minItems": 5,
+              "maxItems": 5
+            }
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "IV07-E3",
+    "exercise_id": "V.7.E3",
+    "native_task": "IV07-E3",
+    "question": "Use the unrefined IKP frame q_v=r^2, rho_i=-i+1/2, x_i=r^(1-2i), and Q=q_C. Choose any exact rational 1<r<=4. All scientific answer entries are exact rational strings. Choose integer framing f between -2 and 2. Change only the LEFT slot carrying lambda by (-1)^(f|lambda|)r^(f kappa(lambda)); use the changed sum sum_lambda (-Q)^|lambda| (-1)^(f|lambda|) r^(f kappa(lambda)) s_lambda(x) s_(lambda^t)(x). Here kappa(lambda)=sum_i lambda_i(lambda_i-2i+1); lambda^t is the transpose. The two-box Schur functions can be obtained from s_(1)=p_1, s_(2)=(p_1^2+p_2)/2 and s_(1,1)=(p_1^2-p_2)/2, with p_k=r^k/(r^(2k)-1). Submit factors for lambda=(1),(2),(1,1) in that order, and coefficients Q^0,Q^1,Q^2 of this changed sum. This is a deliberate changed prescription, not a passive frame change of a fixed closed geometry. A matched passive change must also adjust the transpose-labeled right slot.",
+    "mode": "graded",
+    "submission_schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "r": {
+          "type": "string",
+          "pattern": "^-?(?:0|[1-9][0-9]*)(?:/[1-9][0-9]*)?(?![\\s\\S])",
+          "maxLength": 128,
+          "description": "Exact rational string; numerator has optional minus; denominator is positive. Integer-valued strings are allowed; JSON numeric answers are not."
+        },
+        "framing": {
+          "type": "integer",
+          "minimum": -2,
+          "maximum": 2
+        },
+        "factors": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^-?(?:0|[1-9][0-9]*)(?:/[1-9][0-9]*)?(?![\\s\\S])",
+            "maxLength": 128,
+            "description": "Exact rational string; numerator has optional minus; denominator is positive. Integer-valued strings are allowed; JSON numeric answers are not."
+          },
+          "minItems": 3,
+          "maxItems": 3
+        },
+        "coefficients": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^-?(?:0|[1-9][0-9]*)(?:/[1-9][0-9]*)?(?![\\s\\S])",
+            "maxLength": 128,
+            "description": "Exact rational string; numerator has optional minus; denominator is positive. Integer-valued strings are allowed; JSON numeric answers are not."
+          },
+          "minItems": 3,
+          "maxItems": 3
+        }
+      },
+      "required": [
+        "r",
+        "framing",
+        "factors",
+        "coefficients"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "id": "IV07-E4",
+    "exercise_id": "V.7.E4",
+    "native_task": "IV07-E4",
+    "question": "Use the unrefined IKP frame q_v=r^2, rho_i=-i+1/2, x_i=r^(1-2i), and Q=q_C. Choose any exact rational 1<r<=4. All scientific answer entries are exact rational strings. Choose order 1..4 and a nonzero exact rational degree_zero=A with |A|<=100. Let Z_raw=A times Z_red=prod_(m>=1)(1-Q r^(-2m))^m, defined formally in u=r^-2 and Q; A is independent of Q. Submit all Q^0,...,Q^order coefficients of raw=Z_raw, normalized=Z_raw/Z_raw(0), and connected=log(normalized). Use the formal branch log(1)=0, hence connected starts at zero. This tests only removal of a declared invertible degree-zero factor. It does not evaluate a MacMahon product at rational u or fix noncompact constant-map regularization. Explain the normalization in your working; subtraction of a curve-dependent term is not allowed.",
+    "mode": "graded",
+    "submission_schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "r": {
+          "type": "string",
+          "pattern": "^-?(?:0|[1-9][0-9]*)(?:/[1-9][0-9]*)?(?![\\s\\S])",
+          "maxLength": 128,
+          "description": "Exact rational string; numerator has optional minus; denominator is positive. Integer-valued strings are allowed; JSON numeric answers are not."
+        },
+        "order": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 4
+        },
+        "degree_zero": {
+          "type": "string",
+          "pattern": "^-?(?:0|[1-9][0-9]*)(?:/[1-9][0-9]*)?(?![\\s\\S])",
+          "maxLength": 128,
+          "description": "Exact rational string; numerator has optional minus; denominator is positive. Integer-valued strings are allowed; JSON numeric answers are not."
+        },
+        "raw": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^-?(?:0|[1-9][0-9]*)(?:/[1-9][0-9]*)?(?![\\s\\S])",
+            "maxLength": 128,
+            "description": "Exact rational string; numerator has optional minus; denominator is positive. Integer-valued strings are allowed; JSON numeric answers are not."
+          },
+          "minItems": 2,
+          "maxItems": 5
+        },
+        "normalized": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^-?(?:0|[1-9][0-9]*)(?:/[1-9][0-9]*)?(?![\\s\\S])",
+            "maxLength": 128,
+            "description": "Exact rational string; numerator has optional minus; denominator is positive. Integer-valued strings are allowed; JSON numeric answers are not."
+          },
+          "minItems": 2,
+          "maxItems": 5
+        },
+        "connected": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^-?(?:0|[1-9][0-9]*)(?:/[1-9][0-9]*)?(?![\\s\\S])",
+            "maxLength": 128,
+            "description": "Exact rational string; numerator has optional minus; denominator is positive. Integer-valued strings are allowed; JSON numeric answers are not."
+          },
+          "minItems": 2,
+          "maxItems": 5
+        }
+      },
+      "required": [
+        "r",
+        "order",
+        "degree_zero",
+        "raw",
+        "normalized",
+        "connected"
+      ],
+      "additionalProperties": false,
+      "oneOf": [
+        {
+          "properties": {
+            "order": {
+              "const": 1
+            },
+            "raw": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^-?(?:0|[1-9][0-9]*)(?:/[1-9][0-9]*)?(?![\\s\\S])",
+                "maxLength": 128,
+                "description": "Exact rational string; numerator has optional minus; denominator is positive. Integer-valued strings are allowed; JSON numeric answers are not."
+              },
+              "minItems": 2,
+              "maxItems": 2
+            },
+            "normalized": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^-?(?:0|[1-9][0-9]*)(?:/[1-9][0-9]*)?(?![\\s\\S])",
+                "maxLength": 128,
+                "description": "Exact rational string; numerator has optional minus; denominator is positive. Integer-valued strings are allowed; JSON numeric answers are not."
+              },
+              "minItems": 2,
+              "maxItems": 2
+            },
+            "connected": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^-?(?:0|[1-9][0-9]*)(?:/[1-9][0-9]*)?(?![\\s\\S])",
+                "maxLength": 128,
+                "description": "Exact rational string; numerator has optional minus; denominator is positive. Integer-valued strings are allowed; JSON numeric answers are not."
+              },
+              "minItems": 2,
+              "maxItems": 2
+            }
+          }
+        },
+        {
+          "properties": {
+            "order": {
+              "const": 2
+            },
+            "raw": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^-?(?:0|[1-9][0-9]*)(?:/[1-9][0-9]*)?(?![\\s\\S])",
+                "maxLength": 128,
+                "description": "Exact rational string; numerator has optional minus; denominator is positive. Integer-valued strings are allowed; JSON numeric answers are not."
+              },
+              "minItems": 3,
+              "maxItems": 3
+            },
+            "normalized": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^-?(?:0|[1-9][0-9]*)(?:/[1-9][0-9]*)?(?![\\s\\S])",
+                "maxLength": 128,
+                "description": "Exact rational string; numerator has optional minus; denominator is positive. Integer-valued strings are allowed; JSON numeric answers are not."
+              },
+              "minItems": 3,
+              "maxItems": 3
+            },
+            "connected": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^-?(?:0|[1-9][0-9]*)(?:/[1-9][0-9]*)?(?![\\s\\S])",
+                "maxLength": 128,
+                "description": "Exact rational string; numerator has optional minus; denominator is positive. Integer-valued strings are allowed; JSON numeric answers are not."
+              },
+              "minItems": 3,
+              "maxItems": 3
+            }
+          }
+        },
+        {
+          "properties": {
+            "order": {
+              "const": 3
+            },
+            "raw": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^-?(?:0|[1-9][0-9]*)(?:/[1-9][0-9]*)?(?![\\s\\S])",
+                "maxLength": 128,
+                "description": "Exact rational string; numerator has optional minus; denominator is positive. Integer-valued strings are allowed; JSON numeric answers are not."
+              },
+              "minItems": 4,
+              "maxItems": 4
+            },
+            "normalized": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^-?(?:0|[1-9][0-9]*)(?:/[1-9][0-9]*)?(?![\\s\\S])",
+                "maxLength": 128,
+                "description": "Exact rational string; numerator has optional minus; denominator is positive. Integer-valued strings are allowed; JSON numeric answers are not."
+              },
+              "minItems": 4,
+              "maxItems": 4
+            },
+            "connected": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^-?(?:0|[1-9][0-9]*)(?:/[1-9][0-9]*)?(?![\\s\\S])",
+                "maxLength": 128,
+                "description": "Exact rational string; numerator has optional minus; denominator is positive. Integer-valued strings are allowed; JSON numeric answers are not."
+              },
+              "minItems": 4,
+              "maxItems": 4
+            }
+          }
+        },
+        {
+          "properties": {
+            "order": {
+              "const": 4
+            },
+            "raw": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^-?(?:0|[1-9][0-9]*)(?:/[1-9][0-9]*)?(?![\\s\\S])",
+                "maxLength": 128,
+                "description": "Exact rational string; numerator has optional minus; denominator is positive. Integer-valued strings are allowed; JSON numeric answers are not."
+              },
+              "minItems": 5,
+              "maxItems": 5
+            },
+            "normalized": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^-?(?:0|[1-9][0-9]*)(?:/[1-9][0-9]*)?(?![\\s\\S])",
+                "maxLength": 128,
+                "description": "Exact rational string; numerator has optional minus; denominator is positive. Integer-valued strings are allowed; JSON numeric answers are not."
+              },
+              "minItems": 5,
+              "maxItems": 5
+            },
+            "connected": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^-?(?:0|[1-9][0-9]*)(?:/[1-9][0-9]*)?(?![\\s\\S])",
+                "maxLength": 128,
+                "description": "Exact rational string; numerator has optional minus; denominator is positive. Integer-valued strings are allowed; JSON numeric answers are not."
+              },
+              "minItems": 5,
+              "maxItems": 5
+            }
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "IV07-E5",
+    "exercise_id": "V.7.E5",
+    "native_task": "IV07-E5",
+    "question": "Using the stated source frame, explain why C_(0,0,0)=1 differs from the raw crystal vacuum M(u). For a DECLARED conifold completion Z_declared=M(u) Z_red, explain why dividing by its Q=0 term preserves every positive-Q connected coefficient but dividing by exp(Q) does not. Distinguish a single-side framing insertion from a matched passive change, and explain why a second equivariant fugacity requires refined input. Name the hypotheses and local scope of LLLZ v3 Theorem 7.5 and Corollary 8.8, including its marked-component condition. Explain why the closed unmarked conifold instead uses BP v3 sections2.1--2.2 and Corollary7.3 at g=0,k1=k2=-1, with no connected degree-zero components, and distinguish both cited theorems from the finite Q^4 computation. Do not infer a full BPS spectrum or a general physical duality from the checks.",
+    "mode": "written_reasoning",
+    "submission_schema": null
+  }
+]

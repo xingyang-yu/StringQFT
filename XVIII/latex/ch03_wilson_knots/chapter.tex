@@ -1,0 +1,366 @@
+\chapter{Wilson loops, knots and open strings}
+\label{ch:XII3}
+
+A gauge field can detect a closed curve through its holonomy. Taking a trace of that holonomy in a representation gives a Wilson loop; changing the embedding of the curve can change its expectation value. How can an open string remember that embedding? The answer is to add a second brane whose position in the cotangent bundle is determined by the knot. Strings stretching between this brane and the zero section then insert a generating function of Wilson loops into the gauge theory.
+
+The simplest example, the unknot, already shows how representations and winding numbers enter the same answer. A Hopf link and a trefoil show what additional information is lost if one only studies the unknot. Finally, the large-$N$ expansion reorganizes the result by powers characteristic of surfaces with a boundary. This chapter develops these statements within the quantum Chern--Simons and mixed-string inputs stated below; the identification of a new target geometry is a further question for Chapter~4.
+
+\section{A brane that remembers a knot}
+Let $K$ be a smooth embedded oriented circle in an oriented three-manifold $M$. The conormal of $K$ consists of covectors that annihilate its tangent:
+\begin{equation}
+ L_K=N^*K=\{(q,p)\in T^*M:q\in K,\quad p(v)=0\text{ for every }v\in T_qK\}.
+\end{equation}
+At each point of $K$ this gives a two-dimensional fiber, so $L_K$ has dimension three. Its intersection with the zero section is exactly $K$. The fiber directions matter: they record how the circle sits in $M$, while the common locus is where strings with one end on each brane can live.
+
+Let $\theta=p_i\,dq^i$ be the tautological one-form. A tangent vector to $L_K$ projects to a tangent vector to $K$; its pairing with $p$ therefore vanishes. Thus $\theta|_{L_K}=0$, and the pullback of $d\theta$ vanishes as well. Since $L_K$ has half the dimension of $T^*M$, it is an exact Lagrangian. This argument does not assert that it is special Lagrangian for an arbitrary metric and phase.
+
+More explicitly, let $\pi:T^*M\to M$ be the projection and $\iota:L_K\hookrightarrow T^*M$ the inclusion. For $X\in T_{(q,p)}L_K$, the base component lies in $T_qK$, so the definition of the tautological form gives
+\begin{equation}
+ (\iota^*\theta)(X)=p(d\pi\,X)=0,\qquad
+ \iota^*(d\theta)=d(\iota^*\theta)=0.
+\end{equation}
+The dimension count uses one base direction and two independent annihilating covectors:
+\begin{equation}
+ \dim L_K=1+(3-1)=3=\tfrac12\dim T^*M.
+\end{equation}
+The vanishing one-form supplies a global primitive, namely zero. At a point of the circle the fiber is a plane of covectors normal to the tangent, not a single preferred normal vector. Moving around the circle carries this plane along the embedding. This is the geometric data used when the mixed open strings are introduced in the next section.
+
+For a concrete local picture, take a circle of radius $R$ in $\mathbb R^3$, with angular coordinate $s$ and coordinates $(r,s,z)$ nearby. The conormal is $r=R$, $z=0$, $p_s=0$, with $p_r,p_z$ free. The zero covector in every fiber traces the circle itself. If instead one shifts the fiber by $p_s=c$, the restricted one-form is $c\,ds$: it is closed, but for nonzero $c$ has nonzero integral around the circle and is not exact. A variable shift $p_s=a(p_r,p_z,s)$ gives $d\theta|=da\wedge ds$, which generally does not vanish. A displacement of the fibers is therefore not automatically another exact Lagrangian.
+
+For $s$ of period $2\pi$, the distinction between closed and exact appears in the period
+\begin{equation}
+ \oint_K c\,ds=2\pi c.
+\end{equation}
+The constant shift remains Lagrangian but is not exact when $c\ne0$. In contrast, the choice $a=p_r$ gives
+\begin{equation}
+ \theta|=p_r\,ds,\qquad d\theta|=dp_r\wedge ds\ne0,
+\end{equation}
+so this shifted three-manifold is not even Lagrangian. These examples separate the local condition on the symplectic form from the global period condition on a primitive.
+
+\begin{figure}[ht]\centering
+\begin{tikzpicture}[scale=.9,>=Stealth]
+\draw[thick] (0,0) ellipse (2 and .55); \draw[blue,thick] (0,0) ellipse (1.25 and .34);
+\foreach \x in {-1,0,1} {\draw[red,->] (\x,.2) -- ++(0,1); \draw[red,->] (\x,.2) -- ++(.55,.65);}
+\node at (2.45,0) {$M$}; \node[blue] at (0,-.7) {$K$}; \node[red] at (1.5,1.25) {conormal fibers};
+\end{tikzpicture}
+\caption{The zero section and the conormal meet along $K$. The arrows indicate fiber directions schematically, not a projection of the full six-dimensional geometry.}
+\end{figure}
+
+\section{Intersection strings and the winding operator}
+Put $N$ zero-section branes on $M$ and auxiliary branes on $L_K$. The construction of Ooguri and Vafa supplies a bifundamental scalar in the mixed open-string sector localized on $K$. Integrating this Gaussian field with the prescribed normalization gives a determinant. The mixed spectrum, measure, zero modes and determinant phase are physical inputs; the finite algebra below describes the consequence of that input.
+
+Write $U$ for the holonomy on $K$ and $B=V_{\rm OV}^{-1}$ for the inverse auxiliary holonomy. Introduce a formal marker $v$ for degree. For finite eigenvalue alphabets $u_i$ and $b_\alpha$, define
+\begin{equation}
+ Z(U,B;v)=\prod_{i,\alpha}(1-vu_i b_\alpha)^{-1}
+ =\exp\!\left[\sum_{n\ge1}{v^n\over n}\operatorname{Tr}U^n\operatorname{Tr}B^n\right].
+ \label{eq:XII3-det}
+\end{equation}
+The second equality is a formal power-series identity. The factor $1/n$ is the coefficient in $-\log(1-y)$: a single winding-$n$ trace appears in the logarithm, while the exponential combines disconnected contributions. In the physical determinant, square-root lifts and the normalization must also be chosen. For example, the inverse of the symmetric sine determinant carries the prefactor $(\det U)^{M/2}(\det V)^{-N/2}$ for the chosen lifts. Merely writing both determinants as one does not choose every square-root branch.
+
+The first two degrees expose the distinction between winding and representation. With $p_n(U)=\operatorname{Tr}U^n$ and similarly for $B$,
+\begin{align}
+ Z={}&1+v p_1(U)p_1(B)\\
+ &+{v^2\over2}\bigl[p_1(U)^2p_1(B)^2+p_2(U)p_2(B)\bigr]+O(v^3).
+\end{align}
+The two terms at degree two are required together. Using $s_{(2)}=(p_1^2+p_2)/2$ and $s_{(1,1)}=(p_1^2-p_2)/2$, they equal $v^2[s_{(2)}(U)s_{(2)}(B)+s_{(1,1)}(U)s_{(1,1)}(B)]$. At all formal degrees the Cauchy identity gives
+\begin{equation}
+ Z(U,B;v)=\sum_R v^{|R|}s_R(U)s_R(B).
+ \label{eq:XII3-cauchy}
+\end{equation}
+Thus the same operator can be read as winding traces or as Wilson loops in Young-diagram representations. Equation~\eqref{eq:XII3-cauchy} is an identity of finite alphabets, before any quantum expectation value is taken.
+
+
+The determinant in the source arises before the formal marker is introduced. To see its normalization, let the auxiliary matrix have size $M$ and write its eigenvalues as $v_\alpha$. With chosen square-root lifts, each eigenvalue of the mixed operator is
+\begin{equation}
+ u_i^{-1/2}v_\alpha^{1/2}-u_i^{1/2}v_\alpha^{-1/2}
+ =u_i^{-1/2}v_\alpha^{1/2}(1-u_i v_\alpha^{-1}).
+\end{equation}
+Multiplication over all $i,\alpha$ yields
+\begin{equation}
+ (\det C)^{-1}=(\det U)^{M/2}(\det V)^{-N/2}
+ \prod_{i,\alpha}(1-u_i v_\alpha^{-1})^{-1}.
+\end{equation}
+The inverse auxiliary holonomy is therefore a consequence of this displayed factorization, not a change of notation one can make without also changing the determinant. The formal series in $v$ counts the number of boxes after the physical normalization has been fixed. In particular it should not be mistaken for a physical mass regulator.
+
+One can see the Cauchy identity directly from finite matrices. For two alphabets of equal length $r$, put $\Delta(u)=\prod_{i<j}(u_j-u_i)$ and similarly for $b$. The finite Cauchy determinant is
+\begin{equation}
+ \det_{i,j}\frac{1}{1-vu_i b_j}
+ =\frac{v^{r(r-1)/2}\Delta(u)\Delta(b)}{\prod_{i,j}(1-vu_i b_j)}.
+\end{equation}
+For $r=2$, the determinant has numerator $v(u_2-u_1)(b_2-b_1)$: it vanishes at $v=0$, as the left side must. Expanding each entry as a geometric series and applying Cauchy--Binet selects strictly increasing powers. Subtracting the staircase $(0,1,\ldots,r-1)$ turns those powers into a partition and removes the same factor $v^{r(r-1)/2}$. The two resulting alternants divided by their Vandermondes are the two Schur characters. Padding the shorter alphabet with zeros extends the result to unequal finite sizes. At any fixed degree only finitely many partitions contribute.
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[>=Stealth,scale=.95]
+\fill[blue!8,even odd rule] (0,0) ellipse (2.5 and 1.25) (0,0) ellipse (1.15 and .55);
+\draw[thick] (0,0) ellipse (2.5 and 1.25); \draw[thick] (0,0) ellipse (1.15 and .55);
+\draw[->,blue,thick] (1.8,.85) arc (48:138:2.5 and 1.25);
+\draw[->,red,thick] (-.85,.37) arc (138:48:1.15 and .55);
+\node[blue] at (-2.9,.7) {$U$}; \node[red] at (.1,0) {$B=V_{\rm OV}^{-1}$};
+\node at (0,-1.65) {winding $n$: $\operatorname{Tr}U^n\operatorname{Tr}B^n/n$};
+\end{tikzpicture}
+\caption{The two oriented annulus boundaries couple to the two holonomies. The inverse auxiliary holonomy and the orientation must be kept together. The weight $1/n$ occurs in the connected logarithm.}
+\end{figure}
+
+
+\section{The exact unknot and its representations}
+Now specialize to $S^3$ and a zero-framed unknot. We use compact $SU(N)_k$ quantum Chern--Simons theory, with $N\ge2$ and positive integer $k$, as an additional input. Set
+\begin{equation}
+ x={2\pi i\over k+N},\quad q=e^x,\quad z=e^{x/2},\quad t_H=Nx,\quad a=e^{t_H/2}.
+\end{equation}
+The logarithm lifts are part of the convention. In formal continuations these symbols are used independently where stated. The symbol $t_H$ is a coupling parameter here; no geometric Kähler parameter has yet been identified with it.
+
+A solid torus with a Wilson line along its core prepares a state labelled by $R$. Gluing two solid tori by the modular $S$ transformation produces $S^3$; normalizing by the empty $S^3$ amplitude gives
+\begin{equation}
+ d_R=W_R(\bigcirc)={S_{0R}\over S_{00}}.
+ \label{eq:XII3-glue}
+\end{equation}
+This is a quantum dimension. Its ordinary dimension appears only in the appropriate classical limit. For polynomial representations one may evaluate the Schur character on the centered alphabet
+\begin{equation}
+ U_0=\operatorname{diag}(z^{N-1},z^{N-3},\ldots,z^{1-N}),\qquad d_R=s_R(U_0).
+\end{equation}
+For example, define $[m]=(z^m-z^{-m})/(z-z^{-1})$. Then
+\begin{equation}
+ d_{(1)}=[N],\qquad d_{(2)}={ [N][N+1]\over[2]},\qquad
+ d_{(1,1)}={ [N][N-1]\over[2]}.
+ \label{eq:XII3-dims}
+\end{equation}
+As $z\to1$ at fixed $N$ these become $N$, $N(N+1)/2$ and $N(N-1)/2$. In the finite compact theory the representations must be integrable. The formulas in degree at most $d$ have sufficient level $k\ge d$ for the polynomial labels used here, with their Young-diagram lifts retained.
+
+The finite geometric sum is especially useful:
+\begin{equation}
+ \operatorname{Tr}U_0^n=\sum_{j=1}^{N}z^{n(N+1-2j)}
+ ={\sinh(nt_H/2)\over\sinh(nx/2)}.
+ \label{eq:XII3-wind}
+\end{equation}
+At a removable zero of the ratio the finite sum defines its value. Combining this with the Cauchy identity gives the formal connected generator
+\begin{equation}
+ F_{\rm conn}=\log\langle Z\rangle_{\bigcirc}
+ =\sum_{n\ge1}{v^n\operatorname{Tr}B^n\over n}
+ {\sinh(nt_H/2)\over\sinh(nx/2)}.
+ \label{eq:XII3-connected}
+\end{equation}
+Our sign is $F_{\rm conn}=-F_{\rm OV}$. The full series is a formal, degreewise continuation, not an infinite set of independent integrable states at one fixed level. At any chosen degree one can use the stated level bound to compare the character calculation with the compact theory.
+
+
+The character specialization follows from an explicit ratio of alternants. If $R_i=0$ after the last row of $R$, then
+\begin{equation}
+ s_R(U_0)=\prod_{1\le i<j\le N}
+ {z^{R_i-R_j+j-i}-z^{-(R_i-R_j+j-i)}\over z^{j-i}-z^{-(j-i)}}.
+ \label{eq:XII3-weyl}
+\end{equation}
+The centering of $U_0$ cancels the overall powers in the ratio. For the two-box cases an efficient derivation uses the identities
+\begin{equation}
+ s_{(2)}={p_1^2+p_2\over2},\qquad
+ s_{(1,1)}={p_1^2-p_2\over2},\qquad p_n(U_0)=[N]_{z^n},
+\end{equation}
+where $[N]_{z^n}=(z^{nN}-z^{-nN})/(z^n-z^{-n})$. Substitution and factoring the numerator give the two answers in \eqref{eq:XII3-dims}. This also shows the difference between symmetrizing two fundamental indices and simply squaring the fundamental quantum dimension.
+
+The finite geometric sum can be derived without dividing by a quantity that might vanish at a root of unity. Starting with its $N$ terms,
+\begin{equation}
+ \sum_{j=1}^{N}z^{n(N+1-2j)}
+ =z^{n(N-1)}\frac{1-z^{-2nN}}{1-z^{-2n}}.
+\end{equation}
+This ratio simplifies to \eqref{eq:XII3-wind} when its denominator is nonzero; the original finite sum gives the continuation at removable zeros. For $N=3$, for example, the three weights are $z^{2n},1,z^{-2n}$. This check also makes clear that $U_0$ has exactly $N$ eigenvalues, including the central $1$ only when $N$ is odd.
+
+Why does the same specialization evaluate the full generating function? For each fixed representation the compact gluing input supplies $\langle\operatorname{Tr}_R U\rangle=s_R(U_0)$. Inserting it into the Schur expansion gives
+\begin{equation}
+ \langle Z\rangle_{\bigcirc}=\sum_R v^{|R|}s_R(U_0)s_R(B)
+ =\prod_{i,\alpha}(1-v(U_0)_i b_\alpha)^{-1},
+\end{equation}
+with the equality read degree by degree in the specified level range. It is a property of this one-unknot functional. It is not a rule that allows one to replace holonomies of linked components by independent copies of $U_0$.
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[>=Stealth]
+\draw[thick] (0,0) ellipse (1.25 and .7); \draw[thick] (4.8,0) ellipse (1.25 and .7);
+\draw (0,0) ellipse (.6 and .25); \draw (4.8,0) ellipse (.6 and .25);
+\draw[blue,very thick] (0,0) ellipse (.9 and .46);
+\draw[->,thick] (1.5,0) -- node[above] {$S$} (3.3,0);
+\node at (0,-1.05) {core state $R$}; \node at (4.8,-1.05) {vacuum state $0$};
+\node at (2.4,-1.65) {$W_R(\bigcirc)=S_{0R}/S_{00}$};
+\end{tikzpicture}
+\caption{The two solid-torus states are glued by $S$. The empty gluing amplitude $S_{00}$ supplies the vacuum normalization.}
+\end{figure}
+
+
+\section{Framing and the center factor}
+A knot has an additional geometric datum: a nonzero normal vector field determines a nearby push-off. The linking of the knot with that push-off is its integer self-linking $f$. A unit change of $f$ changes the Wilson value by a representation-dependent phase. This knot framing is distinct from the manifold two-framing discussed in Chapter~2.
+
+For a Young diagram $R$, let $\ell=|R|$ and $\varkappa_R=\sum_iR_i(R_i-2i+1)$. The supplied quantum twist gives
+\begin{equation}
+ W^{(f)}_{SU,R}=\exp\!\left[{xf\over2}\left(N\ell+\varkappa_R-{\ell^2\over N}\right)\right]W^{(0)}_{SU,R}.
+ \label{eq:XII3-su-frame}
+\end{equation}
+The expression in parentheses is twice the quadratic Casimir in the convention with fundamental trace normalization $1/2$. For the $SU(2)$ fundamental, $\ell=1$ and $\varkappa=0$, so the factor is $q^{3f/4}$.
+
+A useful source convention adds a relative Abelian phase on $S^3$. For a link with chosen Young lifts, define
+\begin{equation}
+ W_{\rm MV}(L)=\exp\!\left[{x\over2N}\left(\sum_i\ell_i^2f_i+
+ 2\sum_{i<j}\ell_i\ell_j\operatorname{lk}_{ij}\right)\right]W_{SU}(L).
+ \label{eq:XII3-mv}
+\end{equation}
+For the same $SU(2)$ fundamental knot this changes the framing factor to $q^f$. The ratio $q^{f/4}$ is observable in the chosen normalization. Equation~\eqref{eq:XII3-mv} defines a relative $S^3$ prescription with fixed Young lifts; it does not by itself construct a global $U(N)$ theory or derive the Abelian denominator from the bare center coupling of Chapter~2. The pairwise linking term will be essential in the next example.
+
+
+To see how the extra phase changes a knot, use \eqref{eq:XII3-mv} for one component. Multiplying the $SU(N)$ twist by $\exp(xf\ell^2/2N)$ cancels the last term in \eqref{eq:XII3-su-frame}:
+\begin{equation}
+ {W_{\rm MV,R}^{(f)}\over W_{\rm MV,R}^{(0)}}
+ =\exp\!\left[{xf\over2}(N\ell+\varkappa_R)\right].
+\end{equation}
+For two boxes $\varkappa_{(2)}=2$ while $\varkappa_{(1,1)}=-2$. Their twists differ even though both diagrams have $\ell=2$. The phase therefore remembers the representation, not merely the number of strands. The later flat-coordinate redefinition in the source is a separate operation and can introduce an additional sign; it should not be inserted into this raw framing rule.
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[>=Stealth]
+\draw[blue,thick] (0,0) ellipse (1.8 and .55);
+\draw[red,thick,dashed] (0,.27) ellipse (1.8 and .55);
+\draw[->] (.1,.55) -- (.1,.83); \node[blue] at (2.1,-.12) {$K$};
+\node[red] at (2.2,.55) {$K_f$}; \node at (0,-1) {$f=\operatorname{lk}(K,K_f)$};
+\end{tikzpicture}
+\caption{A normal field defines the push-off. Adding one twist to that field changes its self-linking by one. This knot framing is distinct from the two-framing of the ambient three-manifold.}
+\end{figure}
+
+
+\section{Linked and knotted observables}
+The unknot specialization cannot be applied separately to each component of every link. For a Hopf link, modular gluing couples the two labels. At $SU(2)$ level $k=3$, both fundamental labels are self-conjugate and
+\begin{equation}
+ W_{SU}(\text{Hopf})={S_{11}\over S_{00}}
+ ={\sin(4\pi/5)\over\sin(\pi/5)}=1,
+ \qquad W_{SU}(\bigcirc)^2={3+\sqrt5\over2}.
+\end{equation}
+The second number is the value for two unlinked unknots. Linking has changed the answer, despite each component being an unknot.
+
+For a knot calculation, fix the crossing convention rather than a handedness name: take the inverse of Witten's braid operator $B_W$, namely $R_{SU}=B_W^{-1}$, with symmetric and antisymmetric eigenvalues $q^{-1/(2N)}z$ and $-q^{-1/(2N)}z^{-1}$. Set
+\begin{equation}
+ D={a-a^{-1}\over z-z^{-1}},\quad
+ D_S=D{az-a^{-1}z^{-1}\over(z-z^{-1})(z+z^{-1})},\quad
+ D_A=D{az^{-1}-a^{-1}z\over(z-z^{-1})(z+z^{-1})}.
+\end{equation}
+These are the fundamental and two-channel quantum dimensions. For the closure of the two-strand braid $\sigma^m$, define $T_m=z^mD_S+(-z^{-1})^mD_A$. If $m$ is odd the closure is a knot; removing its blackboard framing gives
+\begin{equation}
+ W_{SU}^{(0)}(\widehat{\sigma^m})=a^{-m}T_m.
+\end{equation}
+At $m=1$ this is $D$, the unknot. At $m=3$ it gives the declared trefoil $K_\sigma$ and the reduced value
+\begin{equation}
+ P_\sigma={W_{SU}^{(0)}(K_\sigma)\over D}
+ =a^{-2}(z^2+z^{-2})-a^{-4}.
+ \label{eq:XII3-trefoil}
+\end{equation}
+The mirror is obtained by $(z,a)\mapsto(z^{-1},a^{-1})$; this mirror is the trefoil convention used in the example of Labastida and Mari\~no. For $N=2$, $a=z^2$ and $P_\sigma=q^{-1}+q^{-3}-q^{-4}$. The two-channel compact derivation requires integrable channels; in particular $SU(2)$ requires $k\ge2$.
+
+There is a useful recurrence behind the same result. If $H_m=a^{-m}T_m$, its two eigenvalues are $z/a$ and $-z^{-1}/a$, so
+\begin{equation}
+ H_m={z-z^{-1}\over a}H_{m-1}+{1\over a^2}H_{m-2},
+ \qquad H_0=D^2,\quad H_1=D.
+\end{equation}
+Applying it twice recovers \eqref{eq:XII3-trefoil}. For even $m$, however, the closure has two components and linking number $m/2$. With zero self-framing on each component, $W_{SU}=q^{-m/(2N)}T_m$, $W_{\rm MV}=T_m$, and $H_m=a^{-m}T_m$. Hence $W_{\rm MV}=a^{2\operatorname{lk}}H_m$. These are different normalizations of the link observable, and the phase must be included when comparing a skein calculation to compact gluing.
+
+
+The two-channel derivation also makes the framing correction explicit. The fundamental twist is $\theta_F=q^{(N-1/N)/2}$. In the braid trace, each crossing contributes the common factor $q^{-1/(2N)}$, and removing the blackboard framing of an odd $m$ closure contributes $\theta_F^{-m}$. Together they simplify as
+\begin{equation}
+ \theta_F^{-m}q^{-m/(2N)}=q^{-mN/2}=a^{-m}.
+\end{equation}
+For $m=3$, substitute the two dimensions and combine terms over the common denominator:
+\begin{equation}
+ {T_3\over D}
+ ={z^3(az-a^{-1}z^{-1})-z^{-3}(az^{-1}-a^{-1}z)
+ \over(z-z^{-1})(z+z^{-1})}
+ =a(z^2+z^{-2})-a^{-1}.
+\end{equation}
+Multiplication by $a^{-3}$ gives the polynomial in \eqref{eq:XII3-trefoil}. A direct smoothing calculation gives a different check of the same declared diagram. In the $SU(2)$ specialization set $z=A^2$, and let a vertical smoothing carry weight $A$, a horizontal one weight $A^{-1}$, and a closed loop $d=-A^2-A^{-2}$. The eight states have loop counts
+\begin{equation}
+ \begin{array}{c|cccccccc}
+ \text{state}& VVV&VVH&VHV&HVV&VHH&HVH&HHV&HHH\\\hline
+ \text{loops}&2&1&1&1&2&2&2&3
+ \end{array}
+\end{equation}
+A state with $h$ horizontal smoothings contributes $A^{3-2h}d^{\#\mathrm{loops}-1}$. Summing these eight contributions and removing writhe $+3$ gives
+\begin{equation}
+ (-A^3)^{-3}(-A^5-A^{-3}+A^{-7})
+ =A^{-4}+A^{-12}-A^{-16}.
+\end{equation}
+This agrees with the $SU(2)$ specialization of the channel calculation. Reversing all crossings replaces $A$ by $A^{-1}$ and reverses the writhe.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=\linewidth,trim=0 95 0 0,clip]{figures/diagram.png}
+\caption{The declared two-strand trefoil closure and its two smoothings. The downward left-to-right strand crosses over; reversing each crossing gives the mirror, with $A\mapsto A^{-1}$ and writhe $-3$. The crossing in the channel calculation is $R_{SU}=B_W^{-1}$.}
+\end{figure}
+
+For comparison, the closures $\widehat{\sigma^0}$ and $\widehat{\sigma^2}$ are respectively the two-component unlink and Hopf link. The latter's two crossings carry linking number one. Equation~\eqref{eq:XII3-mv} then supplies the factor $q^{1/N}$ between its relative MV and $SU$ values for two fundamental components, while the conversion to $H_2$ also includes the non-Abelian framing normalization. Writing these three observables separately prevents an apparent discrepancy between gluing and the recurrence.
+
+
+\section{The observable at fixed $t_H$}
+The winding expression \eqref{eq:XII3-connected} has two instructive limits. At fixed $t_H$ and formal $x\to0$, the coefficient of $v^n\operatorname{Tr}B^n$ is
+\begin{equation}
+ (e^{nt_H/2}-e^{-nt_H/2})
+ \left({1\over n^2x}-{x\over24}+{7n^2x^3\over5760}+O(x^5)\right).
+ \label{eq:XII3-largeN}
+\end{equation}
+The powers $x^{-1},x,x^3,\ldots$ have the pattern associated with one boundary and increasing genus. This is an organization of the conditional quantum answer; the expansion alone does not compute separate worldsheet integrals or a particle spectrum.
+
+By contrast, keeping $N$ fixed forces $t_H=Nx$ to zero with $x$. The fundamental unknot becomes
+\begin{equation}
+ [N]=N+{N(N^2-1)\over24}x^2+O(x^4).
+\end{equation}
+For $x=iu$ the quadratic correction changes sign, as in the expansion of the sine ratio. Confusing the two paths would turn a finite classical dimension into a spurious $1/x$ divergence.
+
+The trefoil also illustrates what finite algebra can and cannot establish. With $\delta=z-z^{-1}$, \eqref{eq:XII3-trefoil} implies
+\begin{equation}
+ \delta W_{SU}^{(0)}(K_\sigma)
+ =(2a^{-1}-3a^{-3}+a^{-5})+\delta^2(a^{-1}-a^{-3}).
+\end{equation}
+The displayed numerator has integer Laurent coefficients. This finite observation is not, on its own, a construction of a BPS spectrum or a proof of a geometric transition. The concrete question carried forward is which additional geometry and physical dictionary reproduce the Wilson generating function, including its framing and normalization.
+
+
+The distinction between the two limits can be read directly from the denominator:
+\begin{equation}
+ \frac1{2\sinh(y/2)}=\frac1y-\frac{y}{24}+\frac{7y^3}{5760}+O(y^5),
+ \qquad y=nx.
+\end{equation}
+At fixed $t_H$ the numerator in \eqref{eq:XII3-wind} stays finite as $x\to0$, producing the leading $1/x$. At fixed $N$ it instead vanishes linearly with $x$, canceling that pole. The cancellation takes place before the power series is organized. The formal path $N=t_H/x$ is an asymptotic continuation; it is not a claim that every point of the path corresponds to an integer-rank compact theory.
+
+The integer numerator follows just as directly. Since $D=(a-a^{-1})/\delta$ and $z^2+z^{-2}=\delta^2+2$,
+\begin{align}
+ \delta W_{SU}^{(0)}(K_\sigma)
+ &=(a-a^{-1})\left[a^{-2}(\delta^2+2)-a^{-4}\right]\\
+ &=(a^{-1}-a^{-3})\delta^2+2a^{-1}-3a^{-3}+a^{-5}.
+\end{align}
+This calculation tells us exactly which finite coefficients have been found. A count of states would require a separate physical identification of the coefficients, its grading, and the appropriate sign and normalization conventions.
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[>=Stealth,scale=.95]
+\node[draw,rounded corners,align=center,minimum width=3.3cm] (a) at (0,0) {fixed $N$\\$t_H=Nx\to0$};
+\node[draw,rounded corners,align=center,minimum width=3.3cm] (b) at (5,0) {fixed $t_H$\\$N=t_H/x$};
+\node[align=center] (c) at (0,-1.6) {$[N]=N+O(x^2)$};
+\node[align=center] (d) at (5,-1.6) {$x^{-1},x,x^3,\ldots$};
+\draw[->] (a) -- node[left] {$x\to0$} (c); \draw[->] (b) -- node[right] {$x\to0$} (d);
+\node[align=center] (e) at (5,-3) {geometric interpretation\\requires further input};
+\draw[->,dashed] (d) -- (e);
+\end{tikzpicture}
+\caption{Two parameter paths organize the same formal expression differently. The dashed arrow records a question for the next chapter, not an identification established by the series.}
+\end{figure}
+
+
+\clearpage
+\input{reading_guide.tex}
+
+\section*{Exercises}
+\begin{enumerate}
+\item Prove that the conormal of an embedded circle is exact Lagrangian. For the circle example, compare the shifts $p_s=c$ and $p_s=a(p_r,p_z,s)$.
+\item Expand the determinant in \eqref{eq:XII3-det} to order $v^2$. Rewrite the result using the symmetric and antisymmetric Schur characters, and explain the origin of $1/n$ in its logarithm.
+\item Derive the determinant prefactor in the chosen square-root lifts. Explain why determinant-one holonomies do not by themselves fix every lift or the zero-mode prescription.
+\item Derive the three values in \eqref{eq:XII3-dims} and their fixed-$N$ classical limits. State the level restriction used for the two-box examples.
+\item Compute the $SU(2)$ fundamental knot-framing factor and its ratio to the relative MV factor. Explain why neither is a manifold two-framing change.
+\item Compute the level-three Hopf and unlink values. Derive \eqref{eq:XII3-trefoil} from the two channels, then find its mirror and explain the linking correction for an even braid closure.
+\item Derive \eqref{eq:XII3-largeN} through $x^3$ and the fixed-$N$ expansion through $x^2$. Derive the trefoil integer numerator and explain what further input a geometric or BPS interpretation needs.
+\end{enumerate}
+
+\clearpage
+\section*{Sources and scope}
+The following section-keyed statements distinguish mathematical consequences from physical inputs. Page and equation locators use \cite{OV}, arXiv:hep-th/9912123v3; \cite{MV}, arXiv:hep-th/0108064v1; \cite{LM}, arXiv:hep-th/0004196v3; and \cite{LMV}, arXiv:hep-th/0010102v1. The Witten locators refer to the cited journal edition.
+\begin{itemize}
+\item \S1: Conormal exactness and the intersection with the zero section are \textbf{MATH}; see \cite{OV}, pp.~6--7, eq.~(3.1).
+\item \S2: The mixed Gaussian scalar is a sourced \textbf{WS-T} input; its measure, zero modes and phase are not derived by finite algebra \cite{OV}, pp.~6--8, eqs.~(3.1)--(3.7). The determinant and Cauchy expansion are \textbf{MATH} conditional on the stated normalization and lifts.
+\item \S3: Unknot gluing and Weyl specialization are \textbf{MATH} within the supplied compact Chern--Simons/WZW construction \cite{Witten1989}, p.~391, eqs.~(4.42)--(4.46); \cite{OV}, pp.~8--9, eqs.~(3.7)--(3.14); \cite{MV}, pp.~17--18, eqs.~(5.1)--(5.4). The degreewise generator has the finite-level qualifications stated in the text.
+\item \S4: Knot twists and the fixed-lift relative $S^3$ phase are \textbf{MATH} consequences of the sourced quantum prescriptions \cite{MV}, pp.~8--10, eqs.~(3.9)--(3.19); \cite{LMV}, pp.~23--25, eqs.~(4.27)--(4.40). The relative phase does not supply a global $U(N)$ theory.
+\item \S5: The Hopf comparison, declared trefoil and mirror, and link-normalization translations are \textbf{MATH} conditional on the quantum gluing and skein inputs \cite{Witten1989}, pp.~381--382 and 392, eqs.~(4.18)--(4.23) and (4.47); \cite{LM}, pp.~19--20, eqs.~(4.3)--(4.7); \cite{LMV}, pp.~23--25, eqs.~(4.27)--(4.40).
+\item \S6: The two asymptotic paths and finite integer numerator are \textbf{MATH} consequences of the displayed formulas; compare \cite{OV}, p.~9, eqs.~(3.8)--(3.14), and \cite{LM}, pp.~19--20. This does not establish a BPS spectrum, an all-knot theorem, or a geometric transfer.
+\end{itemize}

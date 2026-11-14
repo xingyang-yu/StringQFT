@@ -1,0 +1,1152 @@
+\chapter{Atlas of local IIA gauge engineering}
+\label{GE-IX-A-8-chapter}
+
+\section{What belongs in a construction record?}
+
+Suppose we are given a pure four-dimensional gauge algebra and asked to
+recover the curves whose wrapped branes produce its particles. There can
+be several answers. Even when two compact surfaces give the same light
+gauge sector, the curves we call the section and the fiber need not have
+the same intersections. Conversely, two fibrations with the same
+transverse ADE type can give different matter. We need to know what was
+held fixed when we kept the light particles and discarded other modes.
+
+We will assemble a construction record from the calculations of the
+preceding chapters. The input is a marked geometry, including the
+compact cycles, the fibration, and the background periods. The limit
+specifies the physical masses and couplings we keep and which other
+sectors can be omitted. The output gives the local gauge algebra,
+matter, and a quantitative test in a stated frame. The gauge algebra
+and any absolute gauge or line data occupy separate fields. If only
+the former is determined, the latter stays open.
+
+The comparison to keep in mind is local \(F_0\) versus local \(F_2\).
+We will build both records from their section and fiber, then calculate
+which term of the first instanton contribution survives. This example
+shows how to ask two distinct questions: whether two realizations have
+a common local gauge description, and whether a specified observable
+agrees in matched coordinates. We will use the same separation of
+input, limit and output when comparing matter and thresholds.
+
+The reader should be able to use a record in both directions. Starting
+from geometry, one follows the curve periods to masses, fixes the
+backgrounds, and takes the stated limit. Starting from a desired light
+sector, one asks which rows actually contain the required matter and
+which quantitative comparison has been performed. We will practice this
+by changing one input at a time. This avoids confusing a new value of a
+parameter with a new choice of what that parameter means.
+
+\section{Two marked geometries for a pure gauge sector}
+
+What compact information must we retain to compare two realizations of a
+pure rank-one sector? For \(X_n=\operatorname{Tot}(K_{F_n})\), the compact
+surface is \(F_n\). Mark its effective section \(S\) and ruling fiber
+\(F\). The fiber is the vanishing sphere of the split \(A_1\) construction;
+the section measures the base. Two distinct fibers do not meet, and a
+section meets each fiber once. The normal degree of the marked section
+supplies the last entry in the intersection form,
+\begin{equation}
+ I_n=
+ \begin{pmatrix} S^2 & S\cdot F\\ S\cdot F&F^2\end{pmatrix}
+ =
+ \begin{pmatrix}-n&1\\1&0\end{pmatrix}.
+ \label{GE-IX-A-8-eq-marked}
+\end{equation}
+These are intersections within the compact surface. The periods we
+will compare are \(A_s=J\cdot S\) and \(A_f=J\cdot F\), with \(J\)
+the Kähler class restricted to the surface. The period over \(F\)
+fixes the coefficient of \(S\) in \(J\). The period over \(S\) then
+fixes the coefficient of \(F\):
+\begin{align}
+ J&=A_f S+(A_s+n A_f)F,\label{GE-IX-A-8-eq-kaehler}\\
+ \frac12 J^2&=A_s A_f+\frac n2 A_f^2 .
+ \label{GE-IX-A-8-eq-volume}
+\end{align}
+At the same values of the two marked periods, the second term is
+absent on \(F_0\) and present on \(F_2\). The integral lattice alone
+would miss the distinction. In the \(F_0\) lattice the change from
+\((S,F)\) to \((S-F,F)\) gives
+\begin{equation}
+ \begin{pmatrix}1&-1\\0&1\end{pmatrix}
+ I_0
+ \begin{pmatrix}1&0\\-1&1\end{pmatrix}
+ = I_2 .
+ \label{GE-IX-A-8-eq-congruence}
+\end{equation}
+The class \(S-F\) is not the marked effective section on \(F_0\).
+For example, its area in the old marked periods is \(A_s-A_f\), not
+\(A_s\). Thus the congruence is an isometry of abstract forms, not an
+identification of the effective curve data.
+
+A numerical area comparison makes the marking visible. Choose a common
+area unit \(A_*>0\), and set \(A_s=3A_*\), \(A_f=A_*\).
+The two surface volumes are
+\begin{equation}
+ \frac{\operatorname{Vol}(F_0)}{A_*^2}=3,
+ \qquad \frac{\operatorname{Vol}(F_2)}{A_*^2}=4.
+ \label{GE-IX-A-8-eq-volume-example}
+\end{equation}
+The units matter here. These volumes have dimension length to the
+fourth power, whereas the periods have dimension length squared.
+Their unequal values do not obstruct the later gauge-sector comparison,
+which uses a scaling trajectory. They say that equal marked periods do
+not make the compact surfaces identical.
+
+One can instead rewrite the same \(F_0\) Kähler class in the basis
+\(\widetilde S=S-F\), \(\widetilde F=F\). Its periods become
+\(\widetilde A_s=A_s-A_f\), \(\widetilde A_f=A_f\).
+The volume is unchanged when periods and basis are transformed together:
+\begin{equation}
+ \widetilde A_s\widetilde A_f+\widetilde A_f^2
+ =(A_s-A_f)A_f+A_f^2=A_sA_f.
+ \label{GE-IX-A-8-eq-transformed-volume}
+\end{equation}
+For the numerical choice this gives \(2+1=3\), rather than \(4\).
+The comparison therefore has two distinct operations. Rewriting a
+single geometry changes the coordinate values assigned to a fixed
+Kähler class. Comparing \(F_0\) and \(F_2\) at common marked period
+values compares different geometric inputs. A row must say which
+operation is intended before its volume can be used.
+
+\begin{figure}[htbp]
+\centering
+\input{chapter-XI.8/figures/construction-map.tex}
+\caption{The two local Hirzebruch geometries are marked by their effective
+section \(S\) and fiber \(F\), shown as crossing curves. The dashed arrow
+selects the worked mirror of \(X_0\). The solid arrows take local limits
+with the light scales matched. The common light sector does not identify
+the two marked surfaces or supply a period comparison for \(X_2\).}
+\label{GE-IX-A-8-fig-construction-map}
+\end{figure}
+
+To follow the solid arrows in Fig.~\ref{GE-IX-A-8-fig-construction-map},
+one must match physical scales, not just set \(A_f\) to zero. In the
+\(F_0\) frame take zero fiber \(B\) period. The wrapped D2 tension gives
+\(M_W=A_f/((2\pi)^2g_s\alpha'^{3/2})\). In units with
+\(M_s=1/\sqrt{\alpha'}\), define the dimensionless complex action
+\(T_C=(\int_C J-i\int_C B)/(2\pi\alpha')\), the fugacity
+\(Q_C=e^{-T_C}\), and the length \(\epsilon=2\pi g_s/M_s\). The
+retained pure gauge trajectory is
+\begin{align}
+ T_f&=\epsilon M_W,
+ \qquad \epsilon\longrightarrow 0 ,
+ \label{GE-IX-A-8-eq-fiber-action}\\
+ Q_b&=C_b e^{i\theta}(\epsilon\Lambda)^4 .
+ \label{GE-IX-A-8-eq-base-action}
+\end{align}
+Here \(M_W\) and the weak matching scale \(\Lambda\) are held finite
+as \(M_s\) grows at fixed \(g_s\); \(C_b\) is a finite positive
+matching factor. Both sides of each action relation are dimensionless.
+The base carries the phase once. Its leading logarithmic growth is
+compatible with the pure vector coefficient. The matching of the bare
+base action to the gauge scale is a premise across the base KK threshold,
+not a use of four-dimensional running up to the string scale. For
+\(F_2\) we compare the same scaling class after matching the base and
+fiber coordinates and the phase.
+
+A controlled base metric gives a separate check. If the base radius
+squared is of order \(\alpha'\operatorname{Re}T_b\), then
+\begin{equation}
+ M_{\mathrm{KK},b}\ \sim \frac{M_s}{\sqrt{\operatorname{Re}T_b}}
+ \ \sim\ \frac{M_s}{\sqrt{\log(M_s/M_0)}}\ \longrightarrow\ \infty ,
+ \label{GE-IX-A-8-eq-base-gap}
+\end{equation}
+where \(M_0\) is a fixed reference mass and order-one geometric factors
+have been suppressed. This uses the base metric, not a radius estimate
+for the sub-stringy fiber. The wrapped D2 mass uses the ordinary
+protected continuation to the shrinking fiber.
+
+The calculation of a base gap does not constrain an unrelated bulk
+radius. To see the distinction, compare independent scales at fixed
+\(g_s\) and positive dimensionless compact volume \(v_6\):
+\begin{equation}
+ M_{\mathrm{Pl},4}^{\,2}\ \propto\ \frac{v_6 M_s^2}{g_s^2}
+ \ \longrightarrow\ \infty ,
+ \qquad
+ M_{\mathrm{KK,bulk}}\sim R_{\mathrm{bulk}}^{-1}
+ \quad\text{if }R_{\mathrm{bulk}}\text{ is fixed}.
+ \label{GE-IX-A-8-eq-two-scales}
+\end{equation}
+This is a comparison of scale estimates, not an example of a compact
+family realizing both simultaneously. An unwanted finite-mass mode
+would still matter if it coupled to the local sector. To claim the
+local theory, we require divergent gaps or vanishing couplings for
+such modes. With the ordinary split \(A_1\) dictionary, the matched
+trajectory and sufficient isolation, the two geometries describe the
+same local pure \(\mathfrak{su}(2)\) sector. The next step is to
+compare something more precise than that algebra.
+
+\section{Matching one instanton coefficient}
+
+Which part of the first instanton term survives the limit? At base
+degree one there is no positive-base multicover subtraction. Write
+\(q=Q_f\) for the flat fiber fugacity and let \(m\) be the fiber
+degree. The two explicit genus-zero sequences have the terms
+\begin{equation}
+ d^{(0)}_{1,m}=-2(m+1),\qquad
+ d^{(2)}_{1,m}=-2m,\qquad m\geq 1 .
+ \label{GE-IX-A-8-eq-degree-one-data}
+\end{equation}
+A term with \(m=0\) drops out of the calculation below. These inputs
+are from the two marked degree conventions of the comparison. We need
+no general shift rule relating higher degrees.
+
+Since \(q=e^{-T_f}\), differentiating with respect to \(T_f\) acts
+as \(-D=-q\,d/dq\). The second derivative therefore weights the
+\(m\)-th term by \(m^2\) in the same conversion on each side.
+Apply \(D\) to the geometric series. For \(0<q<1\),
+\begin{align}
+ \sum_{m\geq1}q^m&=\frac{q}{1-q},\label{GE-IX-A-8-eq-geometric}\\
+ D^2\frac{q}{1-q}&=\frac{q(1+q)}{(1-q)^3},\label{GE-IX-A-8-eq-m2}\\
+ D^3\frac{q}{1-q}&=\frac{q(1+4q+q^2)}{(1-q)^4}.
+ \label{GE-IX-A-8-eq-m3}
+\end{align}
+The extra constant in \(d^{(0)}_{1,m}\) adds a term proportional
+to the second sum. Therefore the two weighted functions are
+\begin{align}
+ W_0(q)&=-\frac{4q(1+2q)}{(1-q)^4},
+ \label{GE-IX-A-8-eq-weight-f0}\\
+ W_2(q)&=-\frac{2q(1+4q+q^2)}{(1-q)^4}.
+ \label{GE-IX-A-8-eq-weight-f2}
+\end{align}
+Setting \(q=1\) in the two numerators gives the same fourth-order
+coefficient. But the difference retains the extra \(m^2\) sum:
+\begin{equation}
+ W_0(q)-W_2(q)=-\frac{2q(1+q)}{(1-q)^3}.
+ \label{GE-IX-A-8-eq-difference}
+\end{equation}
+The coefficient of the difference is negative in the distance
+\(1-q\), the positive coordinate on this approach to the limit.
+
+Let the two trajectories have the same matching factor, phase and
+finite scales in Eqs.~\eqref{GE-IX-A-8-eq-fiber-action}
+and~\eqref{GE-IX-A-8-eq-base-action}. Since
+\(1-q=1-e^{-T_f}\sim\epsilon M_W\), the leading terms and their
+difference scale as
+\begin{align}
+ Q_b W_n(q)&\longrightarrow
+ C_b e^{i\theta}\left(\frac{\Lambda}{M_W}\right)^4
+ \lim_{q\to 1^-}(1-q)^4 W_n(q),\label{GE-IX-A-8-eq-survival}\\
+ Q_b(W_0-W_2)&=O(\epsilon)
+ \quad\text{at fixed }M_W,\Lambda .
+ \label{GE-IX-A-8-eq-suppression}
+\end{align}
+This explains why the two finite functions differ even though their
+leading terms agree after the limit. The sum over fiber degrees must
+be performed before taking this limit. With finitely many terms the
+sum would stay finite as \(q\to1\), and multiplication by \(Q_b\)
+would send it to zero.
+
+We can also determine the first size of the discrepancy without
+introducing another geometric model. Hold the matching factor and phase
+fixed and approach along the exact trajectory
+\(q=e^{-\epsilon M_W}\). The leading Laurent coefficients give
+\begin{align}
+ W_n(e^{-\epsilon M_W})
+ &=-\frac{12}{\epsilon^4M_W^4}+O(\epsilon^{-3}),
+ \label{GE-IX-A-8-eq-leading-epsilon}\\
+ Q_b(W_0-W_2)
+ &=-4C_b e^{i\theta}\epsilon\frac{\Lambda^4}{M_W^3}
+       +O(\epsilon^2).
+ \label{GE-IX-A-8-eq-first-discrepancy}
+\end{align}
+The second equation is a finite-cutoff diagnostic in the stated
+coordinates. It does not provide the first correction to an arbitrary
+compact completion, whose omitted sectors have not been specified.
+It tells us why a numerical comparison at small nonzero \(\epsilon\)
+should show a discrepancy even when the limiting coefficient agrees.
+
+Now change the retained mass from \(M_W\) to \(2M_W\), leaving
+\(\Lambda\), \(C_b\), and \(\theta\) fixed in this comparison.
+The common surviving term and the leading difference respond differently:
+\begin{equation}
+ \frac{[Q_bW_n]_{2M_W}}{[Q_bW_n]_{M_W}}
+ \longrightarrow\frac1{16},
+ \qquad
+ \frac{[Q_b(W_0-W_2)]_{2M_W}}{[Q_b(W_0-W_2)]_{M_W}}
+ \longrightarrow\frac18.
+ \label{GE-IX-A-8-eq-changed-mass}
+\end{equation}
+The brackets mean evaluation on the respective trajectories; the second
+ratio compares their nonzero leading discrepancies before they vanish.
+This is a useful use of the atlas. A reader can test the predicted mass
+power of the selected observable while keeping its scale and phase
+matching explicit. Merely comparing two numbers without their retained
+mass would miss this dependence.
+
+To see the truncation problem directly, keep a finite largest fiber
+degree \(m_{\max}\) independent of \(\epsilon\). The same operation gives
+\begin{equation}
+ \lim_{\epsilon\to0}\epsilon^4
+ \sum_{m=1}^{m_{\max}}m^2d^{(n)}_{1,m}e^{-m\epsilon M_W}=0,
+ \qquad
+ \lim_{\epsilon\to0}\epsilon^4W_n(e^{-\epsilon M_W})
+ =-\frac{12}{M_W^4}.
+ \label{GE-IX-A-8-eq-truncation}
+\end{equation}
+The fiber degrees that grow as \(1/(\epsilon M_W)\) contribute to
+the resummed pole. A finite list of enumerative coefficients therefore
+cannot replace the exact rational function for this limit. This is a
+failure of interchanging the sum and limit, within the fixed base-degree
+calculation already at hand.
+
+We have matched one specified observable in a common scale and phase.
+The common local gauge description of the previous section uses the
+ordinary physical construction and sufficient isolation in addition
+to this result. Nor does this computation compare all instanton
+orders. To record more than the leading term we need, among other
+things, a common period frame.
+
+\section{The mirror record and its particle frame}
+\label{GE-IX-A-8-sec-mirror}
+
+What makes a curve calculation part of the record? We need the mirror,
+the scale limit, and the cycles that give the gauge periods. The dashed
+arrow in Fig.~\ref{GE-IX-A-8-fig-construction-map} denotes the worked
+mirror of \(X_0\). It changes the description of the geometry. The
+local limit is a different operation.
+
+The selected mirror \(\widehat X_0\) is a conic bundle over the
+algebraic torus with multiplicative coordinates \(z,w\). Use the
+chart and scaling
+\begin{align}
+ UV&=G(z,w)=K-w-w^{-1}-C(z+z^{-1}),
+ \label{GE-IX-A-8-eq-mirror}\\
+ K&=2+\epsilon^2u,\qquad C=\tfrac12\epsilon^2 L,
+ \qquad L=\Lambda_{\mathrm{SW}}^2 .
+ \label{GE-IX-A-8-eq-mirror-scaling}
+\end{align}
+Here \(u\) is the scaled Coulomb coordinate and \(L\) has the same
+mass dimension two. The torus variable \(z\) is not the flat fiber
+fugacity \(q\) of the previous section. At nonzero \(C\), a critical
+point on the discriminant has \(G=0\) and
+\begin{equation}
+ z\partial_z G=-C(z-z^{-1})=0,\qquad
+ w\partial_w G=-(w-w^{-1})=0 .
+ \label{GE-IX-A-8-eq-mirror-crit}
+\end{equation}
+Thus \(z,w\) each take the values \(\pm1\). Substituting them in
+\(G=0\) gives \(K=2w+2Cz\). For \(w=+1\) the constant term matches
+that in Eq.~\eqref{GE-IX-A-8-eq-mirror-scaling}, and the finite
+critical values are \(u=\pm L\). For \(w=-1\) the mismatch in the
+constant term sends \(u\) to infinity. The scaled record therefore
+keeps two of the four torus critical values.
+
+The compact curve by itself does not fix the period units. Let
+\(A',B'\) be the primitive compact cycles of the curve in their
+given order with \(A'\cdot B'=+1\). A relative boundary with compact
+projection \(r A'+s B'\) can also contain puncture loops. In the
+three-loop basis of the worked mirror, write their coefficients
+as \(p_+,p_-,p_\infty\). The two torus windings are
+\begin{equation}
+ r+p_++p_--p_\infty=0,\qquad
+ p_+-p_-+p_\infty=0 .
+ \label{GE-IX-A-8-eq-windings}
+\end{equation}
+The equations impose that the boundary be trivial in the two
+ambient winding directions. Adding them yields \(r=-2p_+\), with
+\(s\) unrestricted. The compact projection is therefore generated
+by \(2A'\) and \(B'\), with the first lifted, for example, by
+\(p_+=p_-=-1,p_\infty=0\). The projection matrix and its pairing
+in this order are
+\begin{equation}
+ P=\begin{pmatrix}2&0\\0&1\end{pmatrix},
+ \qquad
+ P^{\mathsf T}\begin{pmatrix}0&1\\-1&0\end{pmatrix}P
+ =\begin{pmatrix}0&2\\-2&0\end{pmatrix}.
+ \label{GE-IX-A-8-eq-mirror-pair}
+\end{equation}
+The determinant gives the index of the projected particle lattice.
+The record specifies the signed particle frame \((a_D,a)\) and its based loops,
+with \(M_+M_-=M_\infty\). These are local relative charges. They
+do not select the genuine line operators of an absolute theory.
+
+For a concrete comparison, take the electric projection to be
+\(\gamma_e=2A'\) and the magnetic projection to be
+\(\gamma_m=B'\). Then
+\begin{equation}
+ \gamma_e\cdot\gamma_m=2,
+ \qquad [H_1(\overline\Sigma,\mathbb Z):
+             \langle\gamma_e,\gamma_m\rangle]=2,
+ \label{GE-IX-A-8-eq-frame-index}
+\end{equation}
+where \(\overline\Sigma\) denotes the compact curve. A proposed
+comparison using \(\widetilde\gamma_e=A'\) would give pairing one.
+It is not a unimodular change of the same projected particle basis.
+If its period were nevertheless used as the electric unit at fixed
+magnetic period, the resulting quantities would satisfy
+\begin{equation}
+ \widetilde a=\tfrac12a,\qquad
+ \widetilde\tau=
+ \frac{\partial_u a_D}{\partial_u\widetilde a}=2\tau.
+ \label{GE-IX-A-8-eq-false-frame}
+\end{equation}
+This locates a possible factor of two before any instanton coefficient
+is compared. It would change a physical normalization, even though the
+unmarked algebraic curve and its two critical values were unchanged.
+A matched mirror identifier alone is therefore insufficient. The
+comparison needs the cycle lift, ordering, normalization and continuation
+paths that turn that curve into the periods in the record.
+
+A comparison of prepotentials also requires a normalization. On the
+positive electric patch \(u>L>0\), write the leading physical W scale as
+\(w_{\mathrm{mass}}=\sqrt{2}a\). To see how the normalization is
+fixed before any instanton comparison, take the pure-fiber term
+\(-2\operatorname{Li}_3(e^{-\epsilon\sqrt{2}a})\) in the sine
+convention. Its rescaled second derivative is
+\begin{equation}
+ \partial_a^2\left[-2\epsilon^{-2}
+       \operatorname{Li}_3(e^{-\epsilon\sqrt{2}a})\right]
+ =4\log(1-e^{-\epsilon\sqrt{2}a}) .
+ \label{GE-IX-A-8-eq-one-loop}
+\end{equation}
+The coefficient of \(\log a\) is \(4\). In the signed period frame
+the weak derivative ratio has slope \(2i/\pi\) in \(\log a\).
+Their comparison fixes the conversion \(i/(2\pi)\) from the rescaled
+sine amplitude to the period prepotential.
+
+Let \(P_b=L^2/4\) be the fixed coefficient of \(\epsilon^4\) in the
+matched flat ratio \(Q_b/Q_f\). The connected positive-base amplitudes,
+resummed in the fiber and then taken to the limit, give the two terms
+\begin{equation}
+ -\frac{2P_b}{w_{\mathrm{mass}}^2}
+ -\frac{5P_b^2}{w_{\mathrm{mass}}^6}.
+ \label{GE-IX-A-8-eq-instanton-sine}
+\end{equation}
+The logarithm removes the disconnected terms. Its finite-scale
+degree-two coefficient still contains the double cover of a
+base-degree-one term. Subtract that cover to read the primitive
+coefficient. It belongs in the connected amplitude, but its
+contribution at this order is suppressed in the limit. With the fixed conversion and
+\(w_{\mathrm{mass}}=\sqrt{2}a\), Eq.~\eqref{GE-IX-A-8-eq-instanton-sine}
+gives the genus-zero answer in the signed frame,
+\begin{equation}
+ \frac{\pi}{i}\,\mathcal F_{\mathrm{inst}}
+ =-\frac{L^2}{8a^2}-\frac{5L^4}{256a^6}
+ \quad \text{through base degree two}.
+ \label{GE-IX-A-8-eq-signed-instantons}
+\end{equation}
+
+We can check these signs without the worldsheet sum. Use the
+independent inversion of the electric period through the same order:
+\begin{equation}
+ u=\tfrac12a^2+\frac{L^2}{4a^2}+\frac{5L^4}{64a^6}
+     +O(L^6/a^{10}) .
+ \label{GE-IX-A-8-eq-electric-inversion}
+\end{equation}
+With \(a_D=\partial_a\mathcal F\), the chain rule gives the first equality
+below. The independent signed-period calculation fixes the Wronskian
+on the right to \(2i/\pi\). Integration then gives the second line.
+\begin{align}
+ \partial_u(a a_D-2\mathcal F)
+ &=a\,\partial_u a_D-a_D\,\partial_u a=\frac{2i}{\pi},
+ \label{GE-IX-A-8-eq-wronskian}\\
+ (a\partial_a-2)\mathcal F&=\frac{2i}{\pi}u
+                   +\text{constant}.
+ \label{GE-IX-A-8-eq-euler}
+\end{align}
+At positive base degree \(k\), the operator on the left multiplies
+\(L^{2k}a^{2-4k}\) by \(-4k\). Inserting the two positive-base
+coefficients of \(u\) reproduces Eq.~\eqref{GE-IX-A-8-eq-signed-instantons}.
+The relation between the two positive-base coefficients also offers a
+quick internal check on a proposed normalization. If
+\(c_kL^{2k}a^{2-4k}\) is a term in
+\((\pi/i)\mathcal F\), its contribution to the period inversion is
+\begin{equation}
+ [u]_{L^{2k}a^{2-4k}}=-2k c_k,
+ \qquad
+ -2\Bigl(-\frac18\Bigr)=\frac14,
+ \qquad
+ -4\Bigl(-\frac5{256}\Bigr)=\frac5{64}.
+ \label{GE-IX-A-8-eq-coefficient-check}
+\end{equation}
+Here square brackets denote the numerical coefficient of the indicated
+monomial. The factor \(-2k\) follows from the Euler operator and the
+fixed Wronskian; it is not an adjustable sign for each order. This check
+uses an independently normalized period inversion as input. It does not
+extend the worldsheet calculation beyond the two displayed base orders.
+
+The genus-one coefficient tabulated below is a separate protected
+background coupling. It is neither part of this rigid genus-zero
+prepotential nor a count of all particles.
+
+This is the amount of information recorded for the \(F_0\) mirror.
+A mirror chart for \(F_2\) exists in the literature, but the comparison
+here does not work out its normalized relative periods. The agreement
+of the leading weighted poles gives no replacement for that calculation.
+
+\section{Matter, thresholds and parameter roles}
+
+A transverse root diagram fixes neither the number of four-dimensional
+adjoint hypers nor the roles of their parameters. In a split \(A_2\)
+fibration over a compact curve \(\Sigma_g\), use the prescribed twist
+and trivial adjoint local system. The vector mode is counted by
+\(H^0(\Sigma_g,\mathcal O)\); the adjoint hyper modes by
+\(H^0(\Sigma_g,K_{\Sigma_g})\). Connectedness and Riemann--Roch give
+\begin{equation}
+ h^0(\mathcal O)=1,\qquad
+ h^0(K_{\Sigma_g})=h^0(\mathcal O)+g-1=g .
+ \label{GE-IX-A-8-eq-genus}
+\end{equation}
+Thus the rational example has no adjoint hyper. The flat elliptic
+product with periodic spinors and trivial gauge and R holonomies has
+one massless adjoint hyper in four-dimensional \(\mathcal N=2\)
+language and preserves sixteen supercharges. In fundamental index
+units an adjoint hyper contributes \(2N\), so
+\begin{equation}
+ b_0=2N(1-g)
+ \label{GE-IX-A-8-eq-genus-running}
+\end{equation}
+for the vector and adjoint sector in these examples, with \(N=3\)
+for \(A_2\). The zeros and matter counts depend on the mode problem,
+not just on the transverse diagram. In particular a general elliptic
+fibration need not share the product holonomies or kernel.
+
+A different change adds a localized fundamental. In the selected
+ordinary split \(A_2\)-to-\(A_3\) example, a simple enhancement gives
+one full fundamental hyper in the local dictionary. We can compute
+its signed periods from the three wall periods. Write
+\(a_1=\lambda_1-\lambda_2\) and \(a_2=\lambda_2-\lambda_3\)
+for the root periods, and \(c\) for the third signed wall period.
+The tracelessness of the Coulomb eigenvalues gives
+\begin{align}
+ \lambda_3&=-\tfrac13(a_1+2a_2),\label{GE-IX-A-8-eq-tracezero}\\
+ (\lambda_1,\lambda_2,\lambda_3)&=
+ (\lambda_3+a_1+a_2,\,\lambda_3+a_2,\,\lambda_3).
+ \label{GE-IX-A-8-eq-eigenvalues}
+\end{align}
+Because \(c=\lambda_3+m\) in the fixed flavor lift, the mass parameter
+and the weight periods are
+\begin{align}
+ m&=c+\tfrac13(a_1+2a_2),
+ \label{GE-IX-A-8-eq-flavor-map}\\
+ (\lambda_i+m)_{i=1}^3&=(c+a_1+a_2,\,c+a_2,\,c).
+ \label{GE-IX-A-8-eq-weight-periods}
+\end{align}
+The signed sums on the right are the suffix sums of the wall periods.
+The three entries are the components of one hyper. Changing the
+Coulomb periods at fixed \(m\) changes \(c\). Therefore fixing the
+third wall period is not the same boundary condition as fixing the
+flavor mass. The magnitude for a physical threshold is taken only
+after forming a signed weight period.
+
+In the worked matter record the two root periods are \(a_1=a_2=3\)
+and the third wall period is \(c=2\). The eigenvalues are then evenly
+spaced about zero. The lowest is minus the common root period, so
+the fixed mass is the third wall period plus that spacing. Add
+one and two spacings to the third wall period to obtain the higher
+two signed weights. This recovers the mass and periods in the table.
+
+Explicitly, that row gives
+\begin{equation}
+ (\lambda_1,\lambda_2,\lambda_3)=(3,0,-3),\qquad
+ m=5,\qquad (\lambda_i+m)=(8,5,2).
+ \label{GE-IX-A-8-eq-matter-row}
+\end{equation}
+Use it to compare two possible changes of input. Increase \(a_1\)
+from \(3\) to \(6\), hold \(a_2=3\), and first keep the flavor
+mass fixed at \(5\). Tracelessness now requires
+\begin{equation}
+ (\lambda_1,\lambda_2,\lambda_3)=(5,-1,-4),\qquad
+ c=1,\qquad (\lambda_i+m)=(10,4,1).
+ \label{GE-IX-A-8-eq-fixed-m-change}
+\end{equation}
+The third wall period changes because it contains the lowest Coulomb
+eigenvalue. If we instead keep \(c=2\) under the same change of root
+period, we obtain
+\begin{equation}
+ m=6,\qquad (\lambda_i+m)=(11,5,2).
+ \label{GE-IX-A-8-eq-fixed-c-change}
+\end{equation}
+These are two paths through the parameter space, with different flavor
+backgrounds. Both have the same new root periods. The record's mass
+field tells us which path is relevant to a comparison at fixed flavor
+source. The full hyper count remains one on these paths within the
+stated local description; its three weights have changed, not its
+multiplicity.
+
+Take \(M=|m|\) large compared with the Coulomb splittings, so the
+three components give one leading heavy threshold. In the weak
+region take both the high and low descriptions in the same leading
+real matching scheme. Above \(M\) the full fundamental is active;
+below \(M\) it drops out. In the positive asymptotically free convention
+\(b_0=2N-N_f\), match the inverse couplings at \(M\):
+\begin{align}
+ (b_{\rm hi},b_{\rm lo})&=(2N-1,2N)\quad (N=3),
+ \label{GE-IX-A-8-eq-beta-threshold}\\
+ b_{\rm hi}\log\frac{M}{\Lambda_{\rm hi}}
+ &=b_{\rm lo}\log\frac{M}{\Lambda_{\rm lo}},
+ \label{GE-IX-A-8-eq-log-match}\\
+ \Lambda_{\rm lo}^{b_{\rm lo}}&=
+ M^{b_{\rm lo}-b_{\rm hi}}\Lambda_{\rm hi}^{b_{\rm hi}} .
+ \label{GE-IX-A-8-eq-threshold}
+\end{align}
+The powers give the same mass dimension on both sides. This is a
+relation between two energy windows. It does not identify the two
+geometries or the exact complex scales.
+
+For the selected \(N=3\) threshold the relation can be written as a
+dimensionless response to the heavy mass:
+\begin{equation}
+ \frac{\Lambda_{\rm lo}}{\Lambda_{\rm hi}}
+ =\left(\frac{M}{\Lambda_{\rm hi}}\right)^{1/6},
+ \qquad
+ \frac{\Lambda_{\rm lo}(2M)}{\Lambda_{\rm lo}(M)}=2^{1/6}
+ \quad(\Lambda_{\rm hi}\text{ fixed}).
+ \label{GE-IX-A-8-eq-threshold-response}
+\end{equation}
+The two evaluations must both remain in the overlap region where the
+mass is much larger than the Coulomb splittings and the matching is
+weak. This comparison changes an energy threshold. It does not require
+a change of the compact intersection matrix. The mass field and the
+energy-window field are the relevant entries to consult.
+
+For a product sector, the dimensions of the representations matter
+as well as the number of edges. Label the two fundamental
+dimensions \(n_1,n_2\) and the end fundamental counts \(f_1,f_2\).
+The open two-node strip of Fig.~\ref{GE-IX-A-8-fig-strip}
+has one full bifundamental between the compact gauge nodes and fixed
+flavor sectors at the noncompact ends.
+
+\begin{figure}[htbp]
+\centering
+\input{chapter-XI.8/figures/strip-matter.tex}
+\caption{Matter of the selected open strip. The solid boxes are gauge
+nodes with fundamental dimensions \(n_1,n_2\). The dashed boxes give
+the numbers \(f_1,f_2\) of full fundamentals supported by the fixed
+flavor ends. The central edge is one full bifundamental. Its index
+at either gauge node is multiplied by the dimension at the other node.}
+\label{GE-IX-A-8-fig-strip}
+\end{figure}
+
+Take a trace with two generators at node \(i\) on the bifundamental.
+The other tensor factor gives the trace of the identity, namely
+\(n_j\). Hence
+\begin{align}
+ T_i(\mathbf n_i\otimes\overline{\mathbf n}_j)
+ &=n_j T_i(\mathbf n_i),\label{GE-IX-A-8-eq-bridge-index}\\
+ b_i&=2n_i-f_i-n_j,\qquad j\ne i .
+ \label{GE-IX-A-8-eq-bridge-beta}
+\end{align}
+With \(n_1=n_2=2\), two full fundamentals per end give zero at both
+nodes. If the second gauge factor has \(n_2=3\) instead, keeping the same
+end matter no longer cancels the coefficients. Instead one solves
+\(f_i=2n_i-n_j\) separately at each node. This accounts for the
+neighboring-rank comparison in the atlas.
+
+The ordered values make the change easy to diagnose:
+\begin{align}
+ (n_1,n_2;f_1,f_2)=(2,2;2,2)&:
+ \quad (b_1,b_2)=(4-2-2,4-2-2)=(0,0),
+ \label{GE-IX-A-8-eq-strip22}\\
+ (n_1,n_2;f_1,f_2)=(2,3;1,4)&:
+ \quad (b_1,b_2)=(4-1-3,6-4-2)=(0,0),
+ \label{GE-IX-A-8-eq-strip23}\\
+ (n_1,n_2;f_1,f_2)=(2,3;2,2)&:
+ \quad (b_1,b_2)=(-1,2).
+ \label{GE-IX-A-8-eq-strip-wrong-ends}
+\end{align}
+Increasing the right rank increases its vector contribution and the
+matter contribution seen at the left node. Thus both end counts must
+be reconsidered, even though only one rank changed. An edge count
+alone cannot perform this comparison. A vanishing one-loop
+coefficient is an arithmetic check; the exact marginal couplings of
+the massless two-\(A_1\) theory are a separate field-theory input.
+
+The two-\(A_1\) period chart distinguishes the dynamical and fixed
+parameters. Denote the internal fibers by \(F_i\) and their compact
+section lifts by \(B_i\). The combinations \(K_i=B_i-F_i\) have
+zero compact gauge-divisor pairings in the chosen frame. They can be
+held fixed as bare coupling coordinates while the Coulomb periods
+vary. The five fixed mass directions are the two left masses, the
+bridge mass, and the two right masses. The puncture count gives a
+separate check of the number of parameters; it supplies no equality
+between a puncture coordinate and an exact toric coupling.
+
+Finally send the second bare fugacity to zero while keeping the
+second eigenvalues \(\pm a_2\) finite as background values. For a
+fixed weight \(x\) of the first node, the bifundamental contributes
+the two factors
+\begin{equation}
+ (x+m+a_2)(x+m-a_2),
+ \label{GE-IX-A-8-eq-frozen}
+\end{equation}
+where \(m\) is the bridge mass in this example. The frozen node
+supplies two induced fundamentals to the retained node. The
+neighborhood subfan has one compact gauge divisor, and the surviving
+interacting sector has four full fundamentals. With sufficient
+isolation this is the stated local limit. Free fields can remain
+outside that interacting sector; the fan calculation does not
+assert that all omitted states become heavy.
+
+The frozen row in the output panel uses \(m=4\), \(a_2=3/2\).
+At fixed \(m\), increasing the finite frozen eigenvalue to \(5/2\)
+changes the two induced signed masses to
+\begin{equation}
+ (m-a_2,m+a_2):\quad
+ \left(\frac52,\frac{11}2\right)
+ \longmapsto
+ \left(\frac32,\frac{13}2\right).
+ \label{GE-IX-A-8-eq-frozen-change}
+\end{equation}
+Their sum remains \(2m=8\), while their separation \(2a_2\)
+increases. Both are finite background masses. Together with the two
+original end fundamentals they still give the same four-flavor count
+above all these thresholds:
+\begin{equation}
+ b_{\rm retained}=2\cdot2-(2+2)=0.
+ \label{GE-IX-A-8-eq-frozen-beta}
+\end{equation}
+Sending a mass to infinity would require a different threshold
+comparison and scale matching. Freezing a coupling at finite eigenvalues
+has not performed that operation. This is why the frozen row keeps its
+induced masses in the parameter field as well as its surviving gauge
+node in the algebra field.
+
+\section{Read the atlas}
+
+Start with the gauge sector of interest and follow its row back to
+the geometric input. The first row is the unfibered six-dimensional
+\((1,1)\) gauge EFT, so the four-dimensional running column does
+not apply to it. All the four-dimensional coefficients refer to
+the stated light matter and energy window. A zero in that column
+is a one-loop statement.
+
+To select a row, first choose the observable and the regime in which
+you want to use it. For example, a pure rank-one weak coupling directs us
+to the Hirzebruch records. A fundamental threshold directs us to the
+simple \(A_2\)-enhancement record and its rational-base comparison.
+A background obtained by freezing a neighboring gauge node directs us
+to the strip pair. These choices use different operations on the input.
+The index below places them together so that the operation can be read
+before its output is compared.
+
+Read an individual row from geometry through limit to output. Then
+check the unresolved field before exporting the conclusion to another
+row. The six-dimensional ALE row illustrates the need for this order.
+Its compact intersection and kinetic Gram are valid input for the
+higher-dimensional gauge EFT. They are not a four-dimensional beta
+function, and the missing beta entry has no numerical value to compare
+with the zeros in the four-dimensional rows.
+
+\input{chapter-XI.8/figures/atlas-index.tex}
+
+\section{The two Hirzebruch records}
+
+For the two Hirzebruch geometries, read the full record before
+looking at the matched pole. The fiber and base entries specify
+which parameters vary and which remain fixed. \emph{Conditional} marks
+a result that needs the adjacent physical hypotheses. \emph{Open}
+means that the stated result has not been established for that
+field. An explicit source chart can therefore coexist with an open
+period field. The abbreviation KKV refers to Katz, Klemm and Vafa.
+
+{\small\input{chapter-XI.8/figures/atlas-local-records.tex}\par}
+
+\medskip
+The selected outputs below record the marked surface volumes, the
+weighted pole, and the protected information that was worked out
+for \(F_0\). The volume uses the periods \(A_s,A_f\) of
+Eq.~\eqref{GE-IX-A-8-eq-volume}. The signs of the prepotential coefficients
+use the convention of Eq.~\eqref{GE-IX-A-8-eq-signed-instantons}.
+The Laurent polynomial on the right of the mirror equation uses torus
+variables, whereas the weighted generating function in the \(F_2\)
+panel uses \(z\) for the flat fugacity denoted by \(q\) in the
+derivation.
+
+To use the two panels, first compare the marked curve field. It tells
+us why the same symbols \(A_s,A_f\) enter different volume polynomials.
+Next compare the retained-scale field. It identifies the common mass,
+weak scale and phase needed in Eq.~\eqref{GE-IX-A-8-eq-survival}.
+Only then compare the weighted poles. The result is the finite
+observable retained by that particular limiting operation.
+
+The mirror field answers a further question. For \(F_0\) it points to
+a chart, a compact projection and a signed-period normalization, so its
+finite-order prepotential coefficients can be read in that frame.
+For \(F_2\), a source chart is available but the normalized comparison
+has not been carried out here. An open entry tells the reader exactly
+where to resume a calculation. Copying the \(F_0\) coefficients into
+it would replace a missing period calculation by an assumption.
+
+\input{chapter-XI.8/figures/atlas-local-outputs.tex}
+
+\section{Four ways to compare records}
+
+The comparison panels answer different questions. The first
+retains one leading coefficient and records the finite difference.
+The second records the sourced common gauge sector under the
+matched local limit. The threshold relation instead changes the
+active matter as the observation scale crosses a fixed mass. The
+scale control tests an inference about decoupling; it is not a
+second geometric construction.
+
+A useful comparison therefore begins with a sentence of the form
+``we hold these backgrounds fixed, take this limit, and compare this
+quantity.'' For the first panel, the quantity is the leading weighted
+base-degree-one coupling contribution in the common flat frame.
+For the second, the conclusion is the local pure gauge sector under the
+ordinary construction and isolation hypotheses. The first panel's
+arithmetic can test a consequence of that sector assignment, but it
+does not supply the physical dictionary used by the second panel.
+
+For the third panel, the observation energy passes through a fixed
+heavy threshold. One compares the running coupling above and below
+that energy, in one matching scheme. For the fourth panel, the purpose
+is to test whether a scale estimate is sufficient. A fixed bulk radius
+has a finite inverse-radius gap even when a Planck-mass estimate grows.
+It identifies a missing isolation argument without constructing an
+alternative compact model. Matching, changing an energy window and
+testing an implication are different uses of the same record format.
+
+\input{chapter-XI.8/figures/atlas-comparisons.tex}
+
+\section{Other local sectors}
+
+For the other rows, the following quantitative fingerprints
+identify the calculation to reproduce. In the ALE entry the
+negative compact intersection \(I\) pairs the exceptional spheres.
+The positive kinetic Gram \(-I^{-1}\) pairs the normalizable forms
+dual to their unit periods. The two matrices refer to different
+bases and uses. For the fibrations the ordered
+counts refer to vector multiplets, adjoint hypers and Weyl species
+per adjoint, respectively. In the split fundamental entry the
+last charge column is the relative flavor unit. The strip
+vertex pairs are lattice coordinates; the end fundamental counts
+are multiplicities. The two-node puncture kernel dimension
+refers to the separate description at fixed double poles.
+The complete record of defining rays, cone and relation data,
+periods, and remaining assumptions is supplied with the atlas.
+
+The genus pair is a useful first comparison in this panel. Keep the
+transverse \(A_2\) diagram and the stated trivial local system, then
+change from the rational base to the flat elliptic product with its
+specified holonomies. The adjoint-hyper count changes from zero to one,
+and its contribution cancels the vector coefficient. The zero follows
+from that matter count; reading only the unchanged diagram would miss
+the cancellation. Altering the holonomies would require solving the
+mode problem again rather than retaining the same row.
+
+The two strip entries teach a different comparison. The compact-divisor
+vertices identify which gauge nodes remain dynamical; the induced
+masses identify which former Coulomb values have become background
+parameters. The separate puncture-kernel dimension is a check on the
+number of couplings in the two-node setting. Equal parameter counts
+can guide a proposed map, but a map also has to identify the periods
+and their boundary conditions. The panel intentionally supplies the
+count without assigning a puncture coordinate to an exact toric
+coupling.
+
+{\small\input{chapter-XI.8/figures/atlas-other-outputs.tex}\par}
+
+\section{Choose a higher-rank calculation}
+\label{GE-IX-A-8-sec-higher-rank}
+
+Suppose the required observable is a photon response rather than a
+one-loop flavor count. We must keep the independent Coulomb coordinates
+and differentiate before substituting their values. A rank-two sector
+has a matrix of responses, while a product of ranks one and two has
+three photon coordinates. The two beta coefficients of a product theory
+do not replace that three-by-three matrix. The following guide selects
+the calculations developed in Chapters XI.4--7. The algebra names
+specify local sectors; they do not add absolute gauge or line data.
+
+For the pure rank-two row, \(q=s^2\) is a curve parameter of mass
+dimension six, distinct from the earlier dimensionless fiber fugacity
+\(q=Q_f\). Write \((t_1,t_2)=(u,v)\), and let \(E_i\) and
+\(b_i^{\rm mag}\), \(i=1,2\), be the electric and magnetic periods.
+The period Jacobians are
+\(J_{ij}=\left.\partial E_i/\partial t_j\right|_q\) and
+\(D_{ij}=\left.\partial b_i^{\rm mag}/\partial t_j\right|_q\).
+Where \(J\) is invertible, their response is \(\tau=DJ^{-1}\).
+
+\begin{table}[htbp]
+\centering\small
+\begin{tabular}{@{}p{.25\linewidth}p{.66\linewidth}@{}}
+\toprule
+Question and chapter & Input, computed response and scope \\
+\midrule
+One fundamental threshold, XI.4 &
+Two Coulomb coordinates and one fixed flavor mass in the split
+\(\mathfrak{su}(3)\) construction. The full hyper gives a weak-electric
+\(2\times2\) Hessian, a single-light-component limit and a common-heavy
+threshold. This is a perturbative matter contribution. \\
+\midrule
+Coupled photons, \mbox{XI.5} &
+The balanced \(\mathfrak{su}(2)\oplus\mathfrak{su}(3)\) strip, with
+one full bridge and the stated end matter. Its \(3\times3\) weak response
+keeps finite mixing. Heavy bridge removal and freezing the right node
+at finite background eigenvalues are different limits. \\
+\midrule
+Pure rank-two periods, XI.6 &
+The explicit \(A_2\) fibration, local six-monomial mirror and genus-two
+curve. Two electric and two magnetic periods give
+\(\tau=D J^{-1}\), with the exact curve discriminant and a protected
+heavy-root reduction in the declared frame. \\
+\midrule
+One-base protected term, XI.7 &
+The actual one-box product resummed in two fiber variables, compared
+with independently reconstructed pure rank-two periods. The output is
+one instanton order and its two-coordinate response, conditional on
+one scalar instanton-scale match. \\
+\bottomrule
+\end{tabular}
+\caption{Select the observable before selecting a comparison. Weak
+matter determinants, a full curve response and a single protected
+instanton coefficient answer different questions. Each entry retains
+the physical engineering and isolation conditions of its chapter.}
+\label{GE-IX-A-8-tab-higher-rank}
+\end{table}
+
+For the product example, vanishing common-scale running coexists with
+finite off-diagonal Coulomb response. To test independence of the photons,
+use the finite Hessian, including its coordinate transformation. Its
+rational gradients in simple-root coordinates are not a replacement for
+the integral compact-divisor charges. To remove the bridge, follow the
+heavy-mass scale matching of Chapter XI.5. To keep a flavor source,
+freeze the neighboring coupling while retaining its finite eigenvalues.
+The latter operation preserves finite induced masses and a response to
+background parameters; it has not integrated out those flavors.
+
+For a pure rank-two protected comparison, start with the period frame
+of Chapter XI.6. In its normalization the curve and differential are
+\begin{equation}
+ y^2=P(x)^2-q,\qquad P(x)=x^3-ux-v,\qquad
+ \lambda=\frac{xP'(x)}{2\pi i y}\,dx.
+ \label{GE-IX-A-8-eq-su3-pointer}
+\end{equation}
+The electric root-charge projection has index three in the specified
+compact basis. This index belongs to the root-charge sublattice, not
+to the primitive eigenvalue-period coordinates.
+It is not obtained by applying the rank-one index-two replacement of
+\S\ref{GE-IX-A-8-sec-mirror}. The ordered cycle integrals, their
+Jacobian and their magnetic partners determine the response.
+
+Chapter XI.7 uses exact electric eigenvalue periods \(E_i\), with
+\(\sum_iE_i=0\). Let \(K_{\rm geo}\) be the geometric instanton-scale
+coefficient, also of mass dimension six. The leading protected function
+and the two coefficients are
+\begin{equation}
+ \begin{gathered}
+ R(E)=\sum_{i=1}^3\frac1{\prod_{j\ne i}(E_i-E_j)^2},\\
+ \mathcal F_{{\rm geo},1}=\frac{K_{\rm geo}}{2\pi i}R(E),\qquad
+ \mathcal F_{{\rm curve},1}=\frac q{8\pi i}R(E).
+ \end{gathered}
+ \label{GE-IX-A-8-eq-su3-comparison}
+\end{equation}
+The periods must be distinct on this weak patch. Their electric
+Vandermonde denominator is not the exact quantum discriminant of the
+curve. Choosing \(q=4K_{\rm geo}\) makes the two scalar coefficients
+agree. This is one chosen scale match using the calculated coefficient,
+so the resulting scalar equality is not an independent normalization
+test. The dependence on both Coulomb periods, direct magnetic-response
+checks and the heavy-root reduction give distinct comparisons. No exact
+flat-coordinate or ultraviolet threshold identification follows.
+
+The original panels retain their declared inputs and finite scope.
+Table~\ref{GE-IX-A-8-tab-higher-rank} points to the additional complete
+calculations; it does not fill an open field in an earlier record by
+analogy or change the numerical Hirzebruch comparisons.
+
+\section{Where a record stops}
+
+When a proposed row is missing information, first ask which
+inference needs it. The local gauge algebra does not fix boundary
+conditions for line charges. The equality of a protected
+coefficient does not fix a common period frame. The scaling of
+the Planck mass does not decide whether a coupled bulk mode
+survives. A stronger statement would require, respectively,
+absolute charge and boundary data, a matched relative period
+calculation, or a gap or coupling argument for the unwanted modes.
+This is why those fields are kept visible in the record.
+
+Three directions remain for further reading. Other Hirzebruch
+geometries would need a separately worked phase and scale matching.
+Outer twists and coincident enhancements need a compact fibration
+and a determination of the light charged modes. Further unworked ranks,
+alternative chambers and compact completions require explicit geometry
+and boundary, period and scale data. These are reading leads; they do
+not supply the inputs and reproduced outputs needed for new rows.
+
+\begin{keybox}{Take-home message of this chapter}
+Start with a marked geometry and specify the retained scales and
+fixed backgrounds. State exactly which observable agrees and in
+which frame. This lets the reader reproduce the match and see
+which further comparisons still require data.
+\end{keybox}
+
+\section*{Exercises}
+
+For E1--E4, give exact values in the indicated order. Use \path{benchmark/tasks.json} to find the question IDs and \path{benchmark/PROTOCOL.md} for submission. Include the requested explanations and the reasoning for E5.
+
+\begin{enumerate}
+\item[\textbf{E1.}] \textbf{Recover a flavor mass.}
+In the signed \(A_2\) wall-period frame take \(a_1=1\),
+\(a_2=3\), and \(c=-1\). This is a signed period exercise,
+without a claim about the stability of effective curves outside
+the original chamber. Compute the ordered traceless eigenvalues
+\((\lambda_1,\lambda_2,\lambda_3)\), the fixed flavor mass
+\(m\), and the ordered signed periods \(\lambda_i+m\).
+Explain why taking an absolute value before forming the sum
+would change a physical threshold.
+Submit \texttt{eigenvalues}, \texttt{mass}, and
+\texttt{signed\_periods}.
+
+\item[\textbf{E2.}] \textbf{Compare an equal residue with unequal functions.}
+Start from the two explicit degree-one sequences and apply the
+two fiber derivatives in the flat coordinate \(q\). Give the
+two fourth-order pole coefficients in the order \(F_0,F_2\),
+then give the order and coefficient of the difference
+\(W_0-W_2\) in the distance \(1-q\). Explain what survives
+multiplication by the common matched \(Q_b\).
+Submit \texttt{leading}, \texttt{difference\_order}, and
+\texttt{difference\_coefficient}.
+
+\item[\textbf{E3.}] \textbf{Match a heavy threshold.}
+Use the common leading real scheme with threshold \(M=8\)
+and \(\Lambda_{\rm hi}=1/4\) in the same mass units. Assume
+the Coulomb splittings are small relative to \(M\).
+Give the two one-loop coefficients in the order above, below,
+and calculate the dimensionless ratio
+\(\Lambda_{\rm lo}^{b_{\rm lo}}/\Lambda_{\rm hi}^{b_{\rm lo}}\).
+Check the mass dimensions in the matching equation.
+Submit \texttt{beta\_above\_below} and
+\texttt{scale\_power\_ratio}.
+
+\item[\textbf{E4.}] \textbf{Change the neighboring rank.}
+Use the strip with gauge fundamental dimensions \((2,3)\).
+Find the two full end fundamental counts that cancel the
+one-loop coefficients and check their beta vector. Then test
+the alternative of two fundamentals per end. Give all pairs
+in left-to-right order and explain the neighbor dimension in
+the bifundamental contribution.
+Submit \texttt{fundamentals}, \texttt{matched\_beta}, and
+\texttt{two\_each\_beta}.
+
+\item[\textbf{E5.}] \textbf{Reject an insufficient record.}
+A proposed \(F_0/F_2\) record gives a pure gauge algebra, a
+matched fourth-order pole coefficient and a divergent Planck
+mass. It concludes that the normalized mirror periods and
+the absolute line spectra agree. It gives neither a coupled
+bulk KK gap nor a vanishing coupling argument. State what
+the pole calculation permits, use an independent fixed
+radius to test the bulk claim, and say what additional
+information would make a mirror or line comparison possible.
+\end{enumerate}
+
+\noindent\textbf{Written transfer practice.}
+These questions use the same records with changed inputs and have no
+numerical submission contract.
+\begin{enumerate}
+\item At \(A_s=4A_*\), \(A_f=2A_*\), compare the two marked surface
+volumes. Then transform the \(F_0\) basis to \((S-F,F)\) and carry
+its periods along. Explain why the transformed volume is still that
+of the original \(F_0\) Kähler class.
+\item In the matter example increase \(a_2\) from \(3\) to \(6\)
+at fixed \(a_1=3\) and \(m=5\). Find the new third wall period
+and signed weights. Compare with the path keeping \(c=2\) fixed.
+State which background changed on the latter path.
+\item Keep the frozen-node bridge mass at \(m=4\) and set
+\(a_2=2\). Identify the two induced masses, the interacting node,
+and an energy window in which all four fundamentals are active.
+Explain which part of the record would have to change before one
+could integrate out an induced flavor.
+\end{enumerate}
+
+\section*{Status and sources}
+
+The source notes below describe the table entries. The conventions are those of XI.1--7.
+
+\begin{description}
+\item[Ordinary ALE input.]
+The compact pairing and unit-period Gram are \textsc{Math} in the
+stated complete ALE setting. Douglas and Moore, \S\S2.1--2.3,
+give the closed-string modes \cite{Douglas:1996sw}; the ALE
+normalizable-cohomology locator is Hausel, Hunsicker and Mazzeo,
+Theorem~1 and \S7.1.1 \cite{Hausel:2002hhm}. The ordinary
+gauge enhancement uses the unfrozen ALE construction \textsc{Geo-X}, with the root-cycle application in \cite[\S2.1]{Katz:1996ht}.
+The leading RR coefficient uses the \textsc{Sugra} normalization
+of XI.1 and \cite[Eqs.~(10), (12)--(15)]{Polchinski:1995mt}.
+The little-string scale trajectory uses the separate input of
+\cite[\S1]{Giveon:1999tq}.
+
+\item[Marked surfaces and local limits.]
+Equations~\eqref{GE-IX-A-8-eq-marked}--\eqref{GE-IX-A-8-eq-congruence}
+and the pole arithmetic
+\eqref{GE-IX-A-8-eq-degree-one-data}--\eqref{GE-IX-A-8-eq-suppression}
+are \textsc{Math} in the stated frames, using
+\cite[\S\S4.1, 4.3 and \S5, printed p.~14]{Katz:1996fh}.
+The common local gauge description is \textsc{Geo-E}, with the
+matched limit in \cite[\S\S2, 4.3 and 5--5.2]{Katz:1996fh}.
+The exact bare scale matching and sufficient local isolation remain
+premises of the trajectory; the latter is \textsc{Dec}.
+Equation~\eqref{GE-IX-A-8-eq-two-scales} is a scale control.
+
+\item[Relative mirror and fixed instanton orders.]
+The explicit critical points, compact projection, monodromies
+and coefficient arithmetic are \textsc{Math}.
+The local mirror dictionary and the selected background coupling
+are \textsc{Geo-E}. The protected pure-gauge mirror input is
+\cite[\S\S2, 6.2]{Aganagic:2001nx}
+and \cite[\S\S4.2--4.3, 5.2]{Katz:1996fh};
+\S5.1 of the latter gives the separate \(F_2\) chart.
+The relative period comparison uses
+\cite[\S\S5--6]{Seiberg:1994rs}.
+Equations~\eqref{GE-IX-A-8-eq-one-loop}--\eqref{GE-IX-A-8-eq-euler}
+use the finite-order product and signed period match of XI.7,
+with \cite[\S\S4--5.2]{GE_IXA07_IqbalKashaniPoor} and
+\cite[\S\S2--3]{FI_IV_08_Gopakumar1998II}.
+No absolute line lattice follows.
+
+\item[Using and changing records.]
+The marked-period examples
+\eqref{GE-IX-A-8-eq-volume-example}--\eqref{GE-IX-A-8-eq-transformed-volume}
+are \textsc{Math}. The same status applies to the exact-function consequences
+\eqref{GE-IX-A-8-eq-leading-epsilon}--\eqref{GE-IX-A-8-eq-truncation}.
+The frame checks \eqref{GE-IX-A-8-eq-frame-index}--\eqref{GE-IX-A-8-eq-false-frame}
+and \eqref{GE-IX-A-8-eq-coefficient-check} are \textsc{Math} consequences
+of the preceding signed-frame inputs. Equations~\eqref{GE-IX-A-8-eq-matter-row}--\eqref{GE-IX-A-8-eq-fixed-c-change},
+\eqref{GE-IX-A-8-eq-threshold-response}, and
+\eqref{GE-IX-A-8-eq-strip22}--\eqref{GE-IX-A-8-eq-frozen-beta}
+are \textsc{Math} parameter and one-loop comparisons within those same
+inputs and their energy windows. They supply no new geometric family,
+period identification or physical dictionary.
+
+\item[Higher-rank selection guide.]
+Table~\ref{GE-IX-A-8-tab-higher-rank} reuses the scoped calculations of
+XI.4--7.
+The weak full-hyper response is \textsc{QFT-E}, with its Hessian
+arithmetic \textsc{Math}, using \cite[Eq.~(2.1)]{DKPPrepotential}
+and the bounded product-theory input of
+\cite[Eq.~(23)]{EnnesProductGroups}. The pure rank-two geometric
+identification remains \textsc{Geo-E}, with isolation separate as
+\textsc{Dec}. Equation~\eqref{GE-IX-A-8-eq-su3-pointer}, its cycles
+and response reuse \cite[\S6.1]{Katz:1996fh}
+and \cite[\S\S4.1--4.2]{Klemm:1995wp}.
+Equation~\eqref{GE-IX-A-8-eq-su3-comparison} recalls the
+\textsc{Math} base-one calculation under the sourced product and
+resummation input \cite[Eqs.~(49)--(60)]{GE_IXA07_SU3Product},
+and the separately sourced residue-RG identity
+\cite[\S III]{GE_IXA07_DKPRG}. The single scalar scale match is a
+condition of comparison, not independent absolute normalization evidence.
+No original table status or absolute charge boundary is promoted.
+
+\item[Twists and matter.]
+The mode counts, charge and mass arithmetic, threshold powers,
+and strip indices are \textsc{Math} under their declared inputs.
+The four-dimensional matter identifications are \textsc{Geo-E},
+with isolation kept separate. The twist uses
+\cite[\S\S2.1--2.3]{Katz:1996ht}; the localized matter and compact
+chamber use \cite[\S\S2--4.1]{KatzVafa:9606086}
+and \cite[\S\S6.1--6.2]{Katz:1996fh}.
+The threshold method is compared with
+\cite[\S12.2]{Seiberg:1994aj}. The strip and its spectator limit
+use \cite[\S\S2, 5.2, 6]{Katz:1997eq}.
+The separate massless two-node field theory and puncture count
+use \cite[\S\S2.1--2.2]{GaiottoN2Dualities}.
+\end{description}
+
+\begingroup
+\renewcommand*{\bibfont}{\small}
+\printbibliography[heading=subbibliography,title=References]
+\endgroup
