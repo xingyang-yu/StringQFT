@@ -2,7 +2,7 @@
 
 This repository contains materials with different terms.
 
-- Original selected Python code: [Apache License 2.0](I/LICENSE-APACHE-2.0),
+- Original selected Python code: [Apache License 2.0](01_I_Supersymmetric_Field_Theory_2D-10D/LICENSE-APACHE-2.0),
   with exact paths in [CODE_LICENSE_SCOPE.json](CODE_LICENSE_SCOPE.json).
 - Selected retrieval and exercise content: [CC BY 4.0](LICENSE-CC-BY-4.0.txt),
   with the grant and scope in [CONTENT_LICENSE.md](CONTENT_LICENSE.md).

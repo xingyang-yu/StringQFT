@@ -2,7 +2,7 @@
 
 This guide describes version `1.0`. Download the release or clone the
 [repository](https://github.com/xingyang-yu/StringQFT). Start in a directory
-containing the volume folders `I/` through `XVIII/` and this guide.
+containing the volume folders `01_I_Supersymmetric_Field_Theory_2D-10D/` through `18_XVIII_Worldsheet_Constructions_of_Quantum_Field_Theory/` and this guide.
 
 ## Read and choose a route
 
@@ -16,14 +16,17 @@ Read its opening prerequisites and Chapter 8 for the multicover convention.
 The example checks a finite positive-degree series on one free ray; it does
 not establish that arbitrary input data are a physical spectrum.
 
+The commands below use the main branch directory names. In the archived
+`v1.0` download, use `V/` for the Volume V directory.
+
 ## Set up Volume V
 
-From the directory containing `V/`, create a Python environment. No API key
+From the directory containing `05_V_Topological_String_Preliminaries/`, create a Python environment. No API key
 or hosted service is needed. Python 3.9 or later is supported by this pilot;
 the pinned packages must be available to the selected interpreter.
 
 ```sh
-cd V
+cd 05_V_Topological_String_Preliminaries
 python3 -m venv .venv
 . .venv/bin/activate
 python -m pip install -r requirements.txt

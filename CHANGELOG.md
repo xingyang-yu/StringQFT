@@ -1,5 +1,11 @@
 # Changelog
 
+## Main branch — navigation update
+
+- Added full volume titles to folder names, the front page, the volume index
+  and each volume README. Updated paths and file manifests.
+- The archived `v1.0` release remains unchanged.
+
 ## 1.0 — 2026-11-14
 
 - Organized 18 volumes with reading PDFs, editable sources, retrieval

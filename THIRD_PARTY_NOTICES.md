@@ -9,12 +9,12 @@ TeX are separate runtimes; the TeX sources declare their required packages.
 
 ## Figure sources and attribution
 
-- The profile plot in `III/latex/chapter-III.8/figures/profile.pdf` was
+- The profile plot in `03_III_Brane_Preliminaries/latex/chapter-III.8/figures/profile.pdf` was
   generated for this project with PGFPlots. Its plotting source is
-  `III/figure_sources/profile_source.tex`.
-- The braid diagram in `XVIII/latex/ch03_wilson_knots/figures/diagram.png`
+  `03_III_Brane_Preliminaries/figure_sources/profile_source.tex`.
+- The braid diagram in `18_XVIII_Worldsheet_Constructions_of_Quantum_Field_Theory/latex/ch03_wilson_knots/figures/diagram.png`
   was drawn for this project to display the declared braid and smoothing
-  conventions. Its editable source is `XVIII/figure_sources/diagram.svg`.
+  conventions. Its editable source is `18_XVIII_Worldsheet_Constructions_of_Quantum_Field_Theory/figure_sources/diagram.svg`.
 - XI.5 uses the linear-chain geometric construction of Katz, Mayr and Vafa,
   *Mirror Symmetry and Exact Solution of 4D N=2 Gauge Theories I* (1997),
   Sections 2.1 and 5.2 and Figure 7,
