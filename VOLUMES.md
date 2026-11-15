@@ -20,7 +20,7 @@ buildable LaTeX source, a section corpus and a finite calculation tool.
 | [XIII](13_XIII_M-Theory_Geometric_Engineering/README.md) | M-Theory Geometric Engineering | 219 | 11 | 74 | 81 |
 | [XIV](14_XIV_F-Theory_Geometric_Dictionary_and_Four-Dimensional_Theories/README.md) | F-Theory: Geometric Dictionary and Four-Dimensional Theories | 277 | 13 | 82 | 78 |
 | [XV](15_XV_F-Theory_Six-Dimensional_Theories_SCFTs_and_Little_String_Theory/README.md) | F-Theory: Six-Dimensional Theories, SCFTs and Little String Theory | 254 | 11 | 68 | 63 |
-| [XVI](16_XVI_The_Six-Dimensional_2_0_Theory_and_Class_S/README.md) | The Six-Dimensional (2,0) Theory and Class S | 184 | 12 | 61 | 73 |
+| [XVI](16_XVI_M5-Brane_Theories_and_Class_S/README.md) | M5-Brane Theories and Class S | 184 | 12 | 61 | 73 |
 | [XVII](17_XVII_Protected_Structures_and_Further_M5_Compactifications/README.md) | Protected Structures and Further M5 Compactifications | 210 | 13 | 66 | 78 |
 | [XVIII](18_XVIII_Worldsheet_Constructions_of_Quantum_Field_Theory/README.md) | Worldsheet Constructions of Quantum Field Theory | 198 | 12 | 79 | 83 |
 

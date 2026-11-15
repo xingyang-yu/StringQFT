@@ -1,4 +1,4 @@
-# StringQFT Volume XVI · The Six-Dimensional (2,0) Theory and Class S
+# StringQFT Volume XVI · M5-Brane Theories and Class S
 
 [Reading PDF](StringQFT_Volume_XVI.pdf)
 

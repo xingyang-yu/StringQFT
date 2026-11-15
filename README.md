@@ -40,7 +40,7 @@ used in the textbooks.
 | XIII | [M-Theory Geometric Engineering](13_XIII_M-Theory_Geometric_Engineering/README.md) |
 | XIV | [F-Theory: Geometric Dictionary and Four-Dimensional Theories](14_XIV_F-Theory_Geometric_Dictionary_and_Four-Dimensional_Theories/README.md) |
 | XV | [F-Theory: Six-Dimensional Theories, SCFTs and Little String Theory](15_XV_F-Theory_Six-Dimensional_Theories_SCFTs_and_Little_String_Theory/README.md) |
-| XVI | [The Six-Dimensional (2,0) Theory and Class S](16_XVI_The_Six-Dimensional_2_0_Theory_and_Class_S/README.md) |
+| XVI | [M5-Brane Theories and Class S](16_XVI_M5-Brane_Theories_and_Class_S/README.md) |
 | XVII | [Protected Structures and Further M5 Compactifications](17_XVII_Protected_Structures_and_Further_M5_Compactifications/README.md) |
 | XVIII | [Worldsheet Constructions of Quantum Field Theory](18_XVIII_Worldsheet_Constructions_of_Quantum_Field_Theory/README.md) |
 
