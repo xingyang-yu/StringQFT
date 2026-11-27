@@ -4,8 +4,8 @@ Textbook infrastructure for reading, source retrieval, finite calculations,
 agent tools and open-book practice in string constructions of quantum field
 theory. Version `1.0` is available from the
 [public repository](https://github.com/xingyang-yu/StringQFT) and [v1.0 release](https://github.com/xingyang-yu/StringQFT/releases/tag/v1.0).
-The companion paper has no assigned arXiv identifier yet. The companion paper draft is
-**StringQFT: A Multiuse Textbook Resource for AI-Assisted Theoretical Physics**; see [paper and citation status](PAPER.md).
+The dataset is available on [Hugging Face](https://huggingface.co/datasets/xingyang-yu/StringQFT).
+The companion paper, [**StringQFT: A Multiuse Textbook Resource for AI-Assisted Theoretical Physics**](https://arxiv.org/abs/2611.23225), is available as arXiv:2611.23225. See [paper and citation details](PAPER.md).
 
 ## Choose a starting point
 
